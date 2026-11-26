@@ -3,10 +3,6 @@ import { createPortal } from 'react-dom';
 import jsPDF from 'jspdf';
 import html2canvas from 'html2canvas';
 import { toPng, toJpeg, toBlob } from 'html-to-image';
-import { sanitizeHtml } from '../utils/sanitizeHtml';
-import { getAdminAuthHeaders } from '../services/adminSession';
-import { AdminAuthGate } from './AdminAuthGate';
-import { appAlert, appConfirm } from '../utils/appDialogs';
 import { 
   PieChart, Pie, Cell, AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip, ResponsiveContainer, BarChart, Bar, Legend, LineChart, Line
 } from 'recharts';
@@ -418,7 +414,7 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
             try {
                 await fetch('/api/push/send', {
                     method: 'POST',
-                    headers: getAdminAuthHeaders({ 'Content-Type': 'application/json' }),
+                    headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
                         title: `GIPP SaaS: Teste de Transmissão`,
                         body: `Sinal recebido com sucesso no aparelho de ${device.userNome}`,
@@ -643,9 +639,7 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
 
             let backendKeys = [];
             try {
-                const res = await fetch("/api/admin/api-keys-status", {
-                    headers: getAdminAuthHeaders()
-                });
+                const res = await fetch("/api/admin/api-keys-status");
                 if (res.ok) {
                     const resData = await res.json();
                     if (resData.success && resData.keys) {
@@ -791,7 +785,7 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
 
             const response = await fetch("/api/admin/test-api-connection", {
                 method: "POST",
-                headers: getAdminAuthHeaders({ "Content-Type": "application/json" }),
+                headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(bodyPayload)
             });
 
@@ -836,23 +830,19 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
 
         // 2. Busca tenants do backend do servidor (persistência resiliente em disco)
         try {
-            const res = await fetch('/api/tenants', {
-                headers: getAdminAuthHeaders()
-            });
-            if (res.ok) {
-                const data = await res.json();
-                if (data?.tenants && Array.isArray(data.tenants) && data.tenants.length > 0) {
-                    setTenants((prev: any[]) => {
-                        const map = new Map();
-                        prev.forEach(item => map.set(item.id, item));
-                        data.tenants.forEach((item: any) => {
-                            map.set(item.id, { ...(map.get(item.id) || {}), ...item });
-                        });
-                        const merged = Array.from(map.values());
-                        try { localStorage.setItem('gipp_saas_tenants_cache', JSON.stringify(merged)); } catch (e) {}
-                        return merged;
+            const res = await fetch('/api/tenants');
+            const data = await res.json();
+            if (data?.tenants && Array.isArray(data.tenants) && data.tenants.length > 0) {
+                setTenants((prev: any[]) => {
+                    const map = new Map();
+                    prev.forEach(item => map.set(item.id, item));
+                    data.tenants.forEach((item: any) => {
+                        map.set(item.id, { ...(map.get(item.id) || {}), ...item });
                     });
-                }
+                    const merged = Array.from(map.values());
+                    try { localStorage.setItem('gipp_saas_tenants_cache', JSON.stringify(merged)); } catch (e) {}
+                    return merged;
+                });
             }
         } catch (e) {
             console.warn("Erro ao carregar tenants do backend", e);
@@ -875,7 +865,7 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                     // Sincroniza em lote com o servidor Express para garantir backup de longo prazo
                     fetch('/api/tenants/batch-sync', {
                         method: 'POST',
-                        headers: getAdminAuthHeaders({ 'Content-Type': 'application/json' }),
+                        headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({ tenants: list })
                     }).catch(() => {});
                 }
@@ -1252,10 +1242,7 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
 
             // Remove do backend local
             try {
-                await fetch(`/api/tenants/${encodeURIComponent(tenantToDelete.id)}`, {
-                    method: 'DELETE',
-                    headers: getAdminAuthHeaders()
-                });
+                await fetch(`/api/tenants/${tenantToDelete.id}`, { method: 'DELETE' });
             } catch (err) {}
 
             setTenants((prev: any[]) => {
@@ -1328,7 +1315,7 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
         try {
             await fetch('/api/tenants', {
                 method: 'POST',
-                headers: getAdminAuthHeaders({ 'Content-Type': 'application/json' }),
+                headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(newTenant)
             });
         } catch (e) {}
@@ -1692,7 +1679,7 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
         const file = e.target.files[0];
         if (file) {
              if (file.size > 800 * 1024) { 
-                 appAlert("A imagem de plano de fundo deve ter no máximo 800KB.", "warning");
+                 alert("A imagem de plano de fundo deve ter no máximo 800KB.");
                  return; 
              }
              const reader = new FileReader();
@@ -1886,13 +1873,6 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                     </span>
                 </div>
             </div>
-
-            <AdminAuthGate
-                onAuthenticated={() => {
-                    checkCloudAndFetchTenants();
-                    fetchApiKeysStatus();
-                }}
-            />
 
             <div className="bg-slate-900 p-2.5 rounded-3xl border border-slate-800 shadow-xl shrink-0">
                 <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2">
@@ -3628,7 +3608,7 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                                                     </div>
 
                                                     <div className="bg-white rounded-xl border border-slate-200 max-h-[350px] overflow-y-auto custom-scrollbar p-1">
-                                                        <div dangerouslySetInnerHTML={{ __html: sanitizeHtml(mCampaigns.emailHtml) }} />
+                                                        <div dangerouslySetInnerHTML={{ __html: mCampaigns.emailHtml }} />
                                                     </div>
                                                 </div>
                                             </div>
@@ -4307,7 +4287,7 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                                     <button
                                         type="button"
                                         onClick={async () => {
-                                            if (await appConfirm({ title: 'Limpar Loja Virtual', message: "Deseja realmente limpar todos os produtos e pedidos de teste da Loja Virtual? Esta ação deixará o banco zerado para que somente cadastros reais de usuários sejam usados.", variant: 'danger', confirmText: 'Limpar Loja' })) {
+                                            if (window.confirm("Deseja realmente limpar todos os produtos e pedidos de teste da Loja Virtual? Esta ação deixará o banco zerado para que somente cadastros reais de usuários sejam usados.")) {
                                                 try {
                                                     localStorage.setItem('gipp_loja_exemplos_limpos', 'true');
                                                     localStorage.setItem('gipp_loja_produtos', JSON.stringify([]));

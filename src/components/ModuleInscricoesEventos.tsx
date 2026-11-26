@@ -1,5 +1,4 @@
 import React, { useState, useContext, useEffect, useMemo } from 'react';
-import { appConfirm } from '../utils/appDialogs';
 import { 
   CalendarDays, Users, QrCode, MessageSquare, BarChart3, 
   Sparkles, Layers, ShieldCheck, UserCheck, ArrowRight, ArrowLeft,
@@ -104,8 +103,8 @@ export default function ModuleInscricoesEventos({
     saveEventos(updated);
   };
 
-  const handleDeleteEvento = async (eventoId: string) => {
-    if (await appConfirm({ title: 'Excluir Evento', message: 'Tem certeza que deseja excluir este evento e seus registros?', variant: 'danger' })) {
+  const handleDeleteEvento = (eventoId: string) => {
+    if (window.confirm('Tem certeza que deseja excluir este evento e seus registros?')) {
       const updatedEvts = eventos.filter((e) => e.id !== eventoId);
       const updatedIns = inscricoes.filter((i) => i.eventoId !== eventoId);
       saveEventos(updatedEvts);
@@ -140,8 +139,8 @@ export default function ModuleInscricoesEventos({
     saveInscricoes(updated);
   };
 
-  const handleDeleteInscricao = async (insId: string) => {
-    if (await appConfirm({ title: 'Remover Inscrição', message: 'Deseja realmente remover esta inscrição?', variant: 'danger' })) {
+  const handleDeleteInscricao = (insId: string) => {
+    if (window.confirm('Deseja realmente remover esta inscrição?')) {
       const updated = inscricoes.filter((i) => i.id !== insId);
       saveInscricoes(updated);
       addToast('Inscrição removida.', 'info');

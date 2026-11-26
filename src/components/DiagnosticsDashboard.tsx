@@ -7,8 +7,6 @@ import {
 } from 'lucide-react';
 import { collection, getDocs } from 'firebase/firestore';
 import { ChurchContext } from '../context/ChurchContext';
-import { getAdminAuthHeaders } from '../services/adminSession';
-import { AdminAuthGate } from './AdminAuthGate';
 
 interface TelemetryData {
   time: string;
@@ -90,9 +88,7 @@ export const DiagnosticsDashboard = ({ isCompact = false, onProgressChange = nul
   // Fetch real statistics from our Express caching & tracking backend
   const fetchApiStatsAndLogs = async () => {
     try {
-      const res = await fetch('/api/admin/api-usage-stats', {
-        headers: getAdminAuthHeaders()
-      });
+      const res = await fetch('/api/admin/api-usage-stats');
       if (res.ok) {
         const data = await res.json();
         if (data.success) {
@@ -109,14 +105,7 @@ export const DiagnosticsDashboard = ({ isCompact = false, onProgressChange = nul
 
   const clearBackendCache = async () => {
     try {
-      const res = await fetch('/api/admin/api-cache-clear', {
-        method: 'POST',
-        headers: getAdminAuthHeaders()
-      });
-      if (res.status === 401) {
-        if (addToast) addToast("Autentique a sessão administrativa do servidor para limpar o cache.", "warning");
-        return;
-      }
+      const res = await fetch('/api/admin/api-cache-clear', { method: 'POST' });
       if (res.ok) {
         const data = await res.json();
         if (data.success) {
@@ -302,7 +291,6 @@ export const DiagnosticsDashboard = ({ isCompact = false, onProgressChange = nul
   // Large Diagnostics Dashboard Mode with 3 Tabs
   return (
     <div className="space-y-6 w-full animate-entrance text-slate-800 dark:text-white">
-      <AdminAuthGate compact onAuthenticated={fetchApiStatsAndLogs} />
       
       {/* Upper Status / Action Bar */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center p-4 bg-slate-50 dark:bg-slate-850/50 rounded-2xl border border-slate-100 dark:border-white/10 gap-4">

@@ -7,12 +7,11 @@ import { doc, setDoc } from 'firebase/firestore';
 import { ChurchContext } from '../context/ChurchContext';
 import { Button, copyToClipboard } from '../utils/sharedHelpers';
 import { callGeminiAI } from '../services/geminiService';
-import { appAlert } from '../utils/appDialogs';
 
 // Exporting component
 const ModuleAssistenteAI = () => {
     const context = useContext(ChurchContext);
-    const addToast = context ? context.addToast : (msg: string, type?: any) => appAlert(msg, type || 'info');
+    const addToast = context ? context.addToast : (msg: string) => alert(msg);
     const [mode, setMode] = useState('sermon');
     const [input, setInput] = useState('');
     const [tone, setTone] = useState('inspirador');

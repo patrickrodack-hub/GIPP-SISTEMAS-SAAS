@@ -3,11 +3,13 @@ export const callGeminiAI = async (prompt: string, retries = 5): Promise<string>
 
   for (let i = 0; i < retries; i++) {
     try {
+      const clientKey = typeof window !== 'undefined' ? (localStorage.getItem('VITE_GEMINI_API_KEY') || '') : '';
       const response = await fetch("/api/gemini/generate", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ 
-          prompt: String(prompt)
+          prompt: String(prompt),
+          key: clientKey || undefined
         })
       });
       

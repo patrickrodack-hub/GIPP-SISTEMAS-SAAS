@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useContext, createContext, useMemo, memo, useRef, isValidElement } from 'react';
 import { createPortal } from 'react-dom';
 import jsPDF from 'jspdf';
-import { appAlert } from '../utils/appDialogs';
 import html2canvas from 'html2canvas';
 import { toPng, toJpeg, toBlob } from 'html-to-image';
 import { 
@@ -874,7 +873,7 @@ const ModuleSecretariaIntegrada = () => {
                                      </Button>
                                  </div>
                                  <div className="bg-slate-50 p-4 rounded-xl mb-4 border border-slate-200"><p className="text-xs text-slate-500 font-bold mb-1">{selectedMembers.length} membros selecionados</p><p className="text-[10px] text-slate-400">O sistema irá gerar links individuais.</p></div>
-                                 <Button onClick={() => { if(selectedMembers.length === 0) return appAlert("Selecione pelo menos um membro.", "warning"); selectedMembers.forEach(id => { const m = db.membros.find(x => x.id === id); if (m && m.telefone) { const text = encodeURIComponent(msgTemplate.replace('{nome}', m.nome.split(' ')[0])); const num = m.telefone.replace(/\D/g, ''); window.open(`https://wa.me/55${num}?text=${text}`, '_blank'); } }); }} variant="success" className="w-full shadow-emerald-500/20"><Send size={18}/> Enviar Mensagens</Button>
+                                 <Button onClick={() => { if(selectedMembers.length === 0) return alert("Selecione pelo menos um membro."); selectedMembers.forEach(id => { const m = db.membros.find(x => x.id === id); if (m && m.telefone) { const text = encodeURIComponent(msgTemplate.replace('{nome}', m.nome.split(' ')[0])); const num = m.telefone.replace(/\D/g, ''); window.open(`https://wa.me/55${num}?text=${text}`, '_blank'); } }); }} variant="success" className="w-full shadow-emerald-500/20"><Send size={18}/> Enviar Mensagens</Button>
                              </div>
                          </div>
                     </div>

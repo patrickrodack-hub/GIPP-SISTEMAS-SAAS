@@ -316,13 +316,15 @@ export const PortalRepertorio: React.FC<PortalRepertorioProps> = ({
         sourceLabel = 'Acervo Harpa & Louvor';
       } else {
         // 2. Consultar extrator multi-fonte do servidor (/api/gemini/gerar-cifra)
+        const clientKey = typeof window !== 'undefined' ? (localStorage.getItem('VITE_GEMINI_API_KEY') || '') : '';
         const resp = await fetch('/api/gemini/gerar-cifra', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             titulo: titleToSearch,
             artista: artistToSearch,
-            tom: targetTom
+            tom: targetTom,
+            key: clientKey || undefined
           })
         });
 

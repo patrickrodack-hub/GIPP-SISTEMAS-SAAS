@@ -5,7 +5,6 @@ import express from "express";
 import http from "http";
 import path from "path";
 import fs from "fs";
-import crypto from "crypto";
 import webpush from "web-push";
 import { GoogleGenAI, Type } from "@google/genai";
 import { createServer as createViteServer } from "vite";
@@ -22,8 +21,6 @@ import {
     ensureCompleteEBDLessonMarkdown
 } from './src/data/ebdCatalogDatabase';
 import { getFormattedBiblePassageARC } from './src/data/bibliaOfflineData';
-import { createAdminAuthMiddleware } from './server/auth';
-import { createPixRouter } from './server/routes/pix';
 
 // Suprime mensagens ruidosas de RestConnection RPC da biblioteca lite no console
 try {
@@ -123,14 +120,8 @@ if (!vapidPublicKey || !vapidPrivateKey) {
 }
 
 if (!vapidPublicKey || !vapidPrivateKey) {
-    // Gera par efêmero em memória quando não há chaves configuradas no ambiente (evita segredos fixos no código-fonte)
-    try {
-        const ephemeralVapid = webpush.generateVAPIDKeys();
-        vapidPublicKey = ephemeralVapid.publicKey;
-        vapidPrivateKey = ephemeralVapid.privateKey;
-    } catch (e) {
-        console.warn("[WebPush] Não foi possível gerar chaves VAPID efêmeras:", e);
-    }
+    vapidPublicKey = "BKSGpAtTNnSHclTe4jk9TTOz4_RvpFBFIqJC-e-FvP5HsUaydyCHQqu2HNLjFnPrZ825u4ojE6j9K0Li9GzPj0s";
+    vapidPrivateKey = "pWOXuAW_xGaFyFX-sI6s_j3bibSmNPRLJ1dzNHipI58";
 }
 
 if (vapidPublicKey && vapidPrivateKey) {
@@ -139,50 +130,6 @@ if (vapidPublicKey && vapidPrivateKey) {
         vapidPublicKey,
         vapidPrivateKey
     );
-}
-
-// Modelos oficiais padronizados do Google Gemini (SDK @google/genai)
-const DEFAULT_GEMINI_MODEL = "gemini-4-hydrogen";
-const FALLBACK_GEMINI_MODEL = "gemini-3.1-flash-lite";
-
-// Validador rigoroso de URLs externas para requisições realizadas pelo servidor (bloqueia redes privadas/locais/metadados)
-function isSafeExternalUrl(rawUrl: string, allowedHosts?: string[]): boolean {
-    if (!rawUrl || typeof rawUrl !== "string") return false;
-    try {
-        const parsed = new URL(rawUrl.trim());
-        if (parsed.protocol !== "https:" && parsed.protocol !== "http:") return false;
-        const host = parsed.hostname.toLowerCase().replace(/^\[|\]$/g, "");
-        if (!host) return false;
-
-        // Bloqueia endereços locais, loopback, redes privadas e metadados de nuvem
-        if (
-            host === "localhost" ||
-            host === "0.0.0.0" ||
-            host === "::1" ||
-            host.endsWith(".local") ||
-            host.endsWith(".internal") ||
-            host.startsWith("127.") ||
-            host.startsWith("10.") ||
-            host.startsWith("192.168.") ||
-            host.startsWith("169.254.") ||
-            /^172\.(1[6-9]|2\d|3[0-1])\./.test(host) ||
-            host.startsWith("fc") ||
-            host.startsWith("fd") ||
-            host.startsWith("fe80")
-        ) {
-            return false;
-        }
-
-        if (allowedHosts && allowedHosts.length > 0) {
-            return allowedHosts.some((allowed) => {
-                const cleanAllowed = allowed.toLowerCase();
-                return host === cleanAllowed || host.endsWith(`.${cleanAllowed}`);
-            });
-        }
-        return true;
-    } catch {
-        return false;
-    }
 }
 
 // --- SISTEMA DE PROTEÇÃO CONTRA ABUSO & SEGURANÇA (GOOGLE CLOUD / GEMINI COMPLIANCE) ---
@@ -266,12 +213,17 @@ app.use((req, res, next) => {
     next();
 });
 
-// =========================================================================
-// CORS ESTRITO & AUTENTICAÇÃO ADMINISTRATIVA (MODULARIZADO EM server/auth.ts)
-// =========================================================================
-const { requireAdminAuth, strictApiCorsMiddleware, authRouter } = createAdminAuthMiddleware(PORT);
-app.use("/api", generalRateLimiter, strictApiCorsMiddleware);
-app.use("/api/auth", authRouter);
+// CORS configuration for APIs com Rate Limiting
+app.use("/api", generalRateLimiter, (req, res, next) => {
+    res.setHeader('Access-Control-Allow-Origin', '*');
+    res.setHeader('Access-Control-Allow-Methods', 'POST, GET, OPTIONS, DELETE');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Requested-With');
+    if (req.method === 'OPTIONS') {
+        res.status(200).end();
+        return;
+    }
+    next();
+});
 
 // Proteção específica contra abuso em rotas de IA
 app.use("/api/gemini", aiRateLimiter);
@@ -300,7 +252,7 @@ let apiUsageLogs: APILog[] = [
         status: "success",
         latency: 4200,
         cost: 0.0175,
-        details: `Análise doutrinária de 45 páginas PDF. Input: 228,400 tokens, Output: 1,200 tokens. (Modelo: ${DEFAULT_GEMINI_MODEL})`
+        details: "Análise doutrinária de 45 páginas PDF. Input: 228,400 tokens, Output: 1,200 tokens. (Modelo: gemini-3.5-flash)"
     },
     {
         id: "log-2",
@@ -488,7 +440,7 @@ app.get("/api/system-diagnostics", async (req, res) => {
         },
         keys: {
             geminiApiKey: hasGemini ? "valid_configured" : "not_configured",
-            geminiModel: DEFAULT_GEMINI_MODEL,
+            geminiModel: "gemini-3.5-flash",
             vapidPushKeys: hasVapid ? "valid_configured" : "not_configured",
             googleOAuth: hasGoogleOAuth ? "configured" : "ready_client_gsi"
         },
@@ -518,7 +470,7 @@ app.get("/api/client-info", (req, res) => {
     }
 });
 
-app.get("/api/admin/api-usage-stats", requireAdminAuth, (req, res) => {
+app.get("/api/admin/api-usage-stats", (req, res) => {
     let totalRequests = apiUsageLogs.length;
     let cachedRequests = apiUsageLogs.filter(l => l.status === "cached").length;
     let totalCost = apiUsageLogs.reduce((acc, l) => acc + l.cost, 0);
@@ -562,7 +514,7 @@ app.get("/api/admin/api-usage-stats", requireAdminAuth, (req, res) => {
     });
 });
 
-app.post("/api/admin/api-cache-clear", requireAdminAuth, (req, res) => {
+app.post("/api/admin/api-cache-clear", (req, res) => {
     apiCache.clear();
     res.json({ success: true, message: "Cache de APIs limpo com sucesso!" });
 });
@@ -698,78 +650,58 @@ app.get("/api/cloud-status", async (req, res) => {
     });
 });
 
-const TENANT_ID_REGEX = /^[a-zA-Z0-9_.-]{2,64}$/;
-const ALLOWED_LICENSE_STATUSES = new Set(["ativo", "suspenso", "teste", "bloqueado", "inativo"]);
-
-function sanitizeTenantPayload(raw: any): Record<string, any> | null {
-    if (!raw || typeof raw !== "object" || typeof raw.id !== "string") return null;
-    const cleanId = raw.id.trim();
-    if (!TENANT_ID_REGEX.test(cleanId)) return null;
-    const licenca = typeof raw.licenca_status === "string" && ALLOWED_LICENSE_STATUSES.has(raw.licenca_status)
-        ? raw.licenca_status
-        : "ativo";
-    return {
-        id: cleanId,
-        nome: typeof raw.nome === "string" ? raw.nome.trim().slice(0, 200) : `Igreja (${cleanId})`,
-        pastor: typeof raw.pastor === "string" ? raw.pastor.trim().slice(0, 200) : "",
-        cidade: typeof raw.cidade === "string" ? raw.cidade.trim().slice(0, 120) : "",
-        uf: typeof raw.uf === "string" ? raw.uf.trim().slice(0, 10) : "",
-        telefone: typeof raw.telefone === "string" ? raw.telefone.trim().slice(0, 40) : "",
-        licenca_status: licenca,
-        plano: typeof raw.plano === "string" ? raw.plano.trim().slice(0, 40) : "avancado",
-        ultimo_atualizacao: new Date().toISOString()
-    };
-}
-
-// Listar todas as igrejas / tenants cadastrados (protegido)
-app.get("/api/tenants", requireAdminAuth, (req, res) => {
+// Listar todas as igrejas / tenants cadastrados
+app.get("/api/tenants", (req, res) => {
     const list = getStoredTenants();
     res.json({ success: true, tenants: list, count: list.length });
 });
 
-// Salvar ou atualizar um tenant / igreja (protegido + validação de campos)
-app.post("/api/tenants", requireAdminAuth, (req, res) => {
+// Salvar ou atualizar um tenant / igreja
+app.post("/api/tenants", (req, res) => {
     try {
-        const sanitized = sanitizeTenantPayload(req.body);
-        if (!sanitized) {
-            res.status(400).json({ error: "O ID da igreja (tenant.id) é obrigatório e deve conter apenas letras, números, '-', '_' ou '.'." });
+        const tenant = req.body;
+        if (!tenant || !tenant.id) {
+            res.status(400).json({ error: "O ID da igreja (tenant.id) é obrigatório." });
             return;
         }
 
         const list = getStoredTenants();
-        const index = list.findIndex((t: any) => t.id === sanitized.id);
+        const index = list.findIndex((t: any) => t.id === tenant.id);
+        const updatedTenant = {
+            ...tenant,
+            ultimo_atualizacao: new Date().toISOString()
+        };
 
         if (index >= 0) {
-            list[index] = { ...list[index], ...sanitized };
+            list[index] = { ...list[index], ...updatedTenant };
         } else {
-            list.push(sanitized);
+            list.push(updatedTenant);
         }
 
         saveStoredTenants(list);
-        res.json({ success: true, tenant: sanitized, tenants: list });
+        res.json({ success: true, tenant: updatedTenant, tenants: list });
     } catch (e: any) {
         res.status(500).json({ error: e?.message || "Erro ao salvar tenant" });
     }
 });
 
-// Sincronização em lote de múltiplos tenants (protegido + limite de lote)
-app.post("/api/tenants/batch-sync", requireAdminAuth, (req, res) => {
+// Sincronização em lote de múltiplos tenants (backup de recuperação)
+app.post("/api/tenants/batch-sync", (req, res) => {
     try {
         const { tenants } = req.body;
-        if (!Array.isArray(tenants) || tenants.length > 200) {
-            res.status(400).json({ error: "Array de tenants esperado (máximo de 200 registros por lote)." });
+        if (!Array.isArray(tenants)) {
+            res.status(400).json({ error: "Array de tenants esperado." });
             return;
         }
 
         const list = getStoredTenants();
         tenants.forEach((incoming: any) => {
-            const sanitized = sanitizeTenantPayload(incoming);
-            if (!sanitized) return;
-            const idx = list.findIndex((t: any) => t.id === sanitized.id);
+            if (!incoming || !incoming.id) return;
+            const idx = list.findIndex((t: any) => t.id === incoming.id);
             if (idx >= 0) {
-                list[idx] = { ...list[idx], ...sanitized };
+                list[idx] = { ...list[idx], ...incoming, ultimo_atualizacao: new Date().toISOString() };
             } else {
-                list.push(sanitized);
+                list.push({ ...incoming, ultimo_atualizacao: new Date().toISOString() });
             }
         });
 
@@ -780,14 +712,10 @@ app.post("/api/tenants/batch-sync", requireAdminAuth, (req, res) => {
     }
 });
 
-// Excluir tenant (protegido)
-app.delete("/api/tenants/:id", requireAdminAuth, (req, res) => {
+// Excluir tenant
+app.delete("/api/tenants/:id", (req, res) => {
     try {
         const { id } = req.params;
-        if (!TENANT_ID_REGEX.test(id)) {
-            res.status(400).json({ error: "ID da igreja inválido." });
-            return;
-        }
         if (id === 'default-app-id') {
             res.status(400).json({ error: "A igreja sede padrão não pode ser excluída." });
             return;
@@ -805,7 +733,7 @@ app.get("/api/push/public-key", (req, res) => {
     res.json({ publicKey: vapidPublicKey });
 });
 
-app.post("/api/push/send", requireAdminAuth, async (req, res) => {
+app.post("/api/push/send", async (req, res) => {
     try {
         const { title, body, subscriptions, url } = req.body;
         if (!subscriptions || !Array.isArray(subscriptions)) {
@@ -868,10 +796,10 @@ async function callGeminiWithFallback(params: {
     model?: string;
     config?: any;
 }): Promise<string> {
-    const { prompt, customKey, model = DEFAULT_GEMINI_MODEL, config } = params;
+    const { prompt, customKey, model = "gemini-3.8-flash", config } = params;
     const primaryKey = (customKey && customKey.trim() !== "MY_GEMINI_API_KEY")
         ? customKey.trim()
-        : (process.env.GEMINI_API_KEY || '');
+        : (process.env.GEMINI_API_KEY || process.env.VITE_GEMINI_API_KEY || '');
     const platformBackupKey = process.env.GEMINI_API_KEY || '';
 
     if (!primaryKey || primaryKey === "MY_GEMINI_API_KEY" || primaryKey.trim() === "") {
@@ -915,7 +843,7 @@ async function callGeminiWithFallback(params: {
                 const liteConfig = config ? { ...config } : undefined;
                 if (liteConfig && liteConfig.tools) delete liteConfig.tools;
                 const liteResp = await liteAi.models.generateContent({
-                    model: FALLBACK_GEMINI_MODEL,
+                    model: "gemini-3.1-flash-lite",
                     contents: prompt as any,
                     config: liteConfig
                 });
@@ -960,7 +888,7 @@ app.post("/api/gemini/generate", async (req, res) => {
         const responseText = await callGeminiWithFallback({
             prompt: String(prompt || ''),
             customKey: key,
-            model: DEFAULT_GEMINI_MODEL,
+            model: "gemini-3.8-flash",
             config
         });
 
@@ -972,7 +900,7 @@ app.post("/api/gemini/generate", async (req, res) => {
         const respTokens = Math.ceil(responseText.length / 4);
         const estimatedCost = (promptTokens * 0.075 / 1000000) + (respTokens * 0.30 / 1000000);
 
-        trackApiCall("gemini", "Assistente Pastoral IA", "success", latency, estimatedCost, `Input: ${promptTokens} tokens, Output: ${respTokens} tokens. (${DEFAULT_GEMINI_MODEL})`);
+        trackApiCall("gemini", "Assistente Pastoral IA", "success", latency, estimatedCost, `Input: ${promptTokens} tokens, Output: ${respTokens} tokens. (gemini-3.8-flash)`);
 
         res.json({ text: responseText });
     } catch (error: any) {
@@ -1407,7 +1335,7 @@ REGRAS OBRIGATÓRIAS (CRÍTICO - NUNCA CORTE A CANÇÃO PELA METADE):
             responseText = await callGeminiWithFallback({
                 prompt,
                 customKey: key,
-                model: DEFAULT_GEMINI_MODEL,
+                model: "gemini-3.8-flash",
                 config
             });
         } catch (apiErr: any) {
@@ -1566,7 +1494,7 @@ ATENÇÃO: Retorne APENAS um JSON válido no formato abaixo, sem delimitadores m
         const responseText = await callGeminiWithFallback({
             prompt: prompt,
             customKey: apiKey,
-            model: DEFAULT_GEMINI_MODEL,
+            model: "gemini-3.8-flash",
             config: {
                 systemInstruction: "Você é um Professor e Doutor de Teologia Pentecostal Clássica, especialista na Declaração de Fé da CGADB/CPAD. Responda exclusivamente em formato JSON válido e parseável.",
                 temperature: 0.2
@@ -1654,7 +1582,7 @@ Retorne em formato JSON estruturado:
         const responseText = await callGeminiWithFallback({
             prompt: prompt,
             customKey: apiKey,
-            model: DEFAULT_GEMINI_MODEL,
+            model: "gemini-3.8-flash",
             config: {
                 systemInstruction: "Você é um Professor Doutor em Teologia Bíblica e Sistemática da CGADB. Retorne exclusivamente JSON estruturado e válido.",
                 temperature: 0.2
@@ -1812,8 +1740,8 @@ async function fetchFromEscolaBiblicaDominicalOrg(params: {
         const controller = new AbortController();
         const timeout = setTimeout(() => controller.abort(), 5500);
 
-        // 1. Se o usuário informou uma URL específica de escolabiblicadominical.org, valida o domínio estritamente antes de extrair
-        if (params.specificUrl && isSafeExternalUrl(params.specificUrl, ['escolabiblicadominical.org'])) {
+        // 1. Se o usuário informou uma URL específica de escolabiblicadominical.org, extrair o artigo direto
+        if (params.specificUrl && params.specificUrl.includes('escolabiblicadominical.org')) {
             const pageResp = await fetch(params.specificUrl, {
                 signal: controller.signal,
                 headers: {
@@ -2110,7 +2038,7 @@ async function fetchEBDSubsidiesFromBooksIndex(params: {
  * para permitir armazenamento imediato e livre de bloqueios CORS no cache IndexedDB do GIPP.
  */
 async function downloadImageAsBase64DataUri(imageUrl: string): Promise<string | null> {
-    if (!isSafeExternalUrl(imageUrl)) return null;
+    if (!imageUrl || !imageUrl.startsWith('http')) return null;
     try {
         const controller = new AbortController();
         const timeout = setTimeout(() => controller.abort(), 5000);
@@ -2154,8 +2082,8 @@ app.post("/api/ebd/buscar-capa-online", async (req, res) => {
 
         const cleanQuery = [revista, tituloLicao, subtitulo, trimestre].filter(Boolean).join(' ').trim() || 'Revista EBD Lições Bíblicas';
 
-        // Se o usuário clicou para baixar uma URL específica da galeria de capas encontradas (validada contra endereços internos)
-        if (directImageUrl && isSafeExternalUrl(String(directImageUrl))) {
+        // Se o usuário clicou para baixar uma URL específica da galeria de capas encontradas
+        if (directImageUrl && String(directImageUrl).startsWith('http')) {
             const base64Img = await downloadImageAsBase64DataUri(String(directImageUrl).trim());
             return res.json({
                 success: true,
@@ -2596,7 +2524,7 @@ ${!capaExistente ? '3. No final da resposta, sugira uma URL de capa oficial no f
             const responseText = await callGeminiWithFallback({
                 prompt: prompt,
                 customKey: apiKey,
-                model: DEFAULT_GEMINI_MODEL,
+                model: "gemini-3.8-flash",
                 config: {
                     systemInstruction: `Você é o Comentarista Oficial (${finalAutor}) das Lições Bíblicas (${resolvedEditora}) e Professor Doutor em Teologia da CGADB, integrado à fonte de dados https://escolabiblicadominical.org. Gere o material de estudo completo e extenso para cada tópico e subtópico, 100% fiel aos dados informados pelo usuário.`,
                     tools: [{ googleSearch: {} }]
@@ -2764,7 +2692,7 @@ app.post("/api/gemini/analisar-ebd", async (req, res) => {
         let responseText = "";
         try {
             const response = await ai.models.generateContent({
-                model: DEFAULT_GEMINI_MODEL,
+                model: "gemini-3.8-flash",
                 contents: contents,
                 config: {
                     systemInstruction: "Você é um assistente teológico e pedagógico especialista. Seu objetivo é analisar materiais da Escola Bíblica Dominical (EBD) ou validar conteúdos à luz da Declaração de Fé da CPAD. Retorne SOMENTE JSON, sem formatações de markdown adicionais.",
@@ -2782,7 +2710,7 @@ app.post("/api/gemini/analisar-ebd", async (req, res) => {
                     httpOptions: { headers: { 'User-Agent': 'aistudio-build-server' } }
                 });
                 const response = await fallbackAi.models.generateContent({
-                    model: DEFAULT_GEMINI_MODEL,
+                    model: "gemini-3.8-flash",
                     contents: contents,
                     config: {
                         systemInstruction: "Você é um assistente teológico e pedagógico especialista. Seu objetivo é analisar materiais da Escola Bíblica Dominical (EBD) ou validar conteúdos à luz da Declaração de Fé da CPAD. Retorne SOMENTE JSON, sem formatações de markdown adicionais.",
@@ -2804,7 +2732,7 @@ app.post("/api/gemini/analisar-ebd", async (req, res) => {
         const respTokens = Math.ceil(responseText.length / 4);
         const estimatedCost = (promptTokens * 0.075 / 1000000) + (respTokens * 0.30 / 1000000);
 
-        trackApiCall("gemini", "Análise de EBD (PDF da Revista)", "success", latency, estimatedCost, `Input: ${promptTokens} tokens, Output: ${respTokens} tokens. (${DEFAULT_GEMINI_MODEL})`);
+        trackApiCall("gemini", "Análise de EBD (PDF da Revista)", "success", latency, estimatedCost, `Input: ${promptTokens} tokens, Output: ${respTokens} tokens. (gemini-3.8-flash)`);
 
         res.json({ text: responseText });
     } catch (error: any) {
@@ -2916,7 +2844,7 @@ app.post("/api/financeiro/analisar-extrato", async (req, res) => {
         };
 
         const response = await ai.models.generateContent({
-            model: DEFAULT_GEMINI_MODEL,
+            model: "gemini-3.8-flash",
             contents: [filePart, textPart],
             config: {
                 responseMimeType: "application/json",
@@ -2953,7 +2881,7 @@ app.post("/api/financeiro/analisar-extrato", async (req, res) => {
         const respTokens = Math.ceil(textResponse.length / 4);
         const estimatedCost = (promptTokens * 0.075 / 1000000) + (respTokens * 0.30 / 1000000);
 
-        trackApiCall("gemini", "Análise de Extrato Bancário", "success", latency, estimatedCost, `Input: ${promptTokens} tokens, Output: ${respTokens} tokens. (${DEFAULT_GEMINI_MODEL})`);
+        trackApiCall("gemini", "Análise de Extrato Bancário", "success", latency, estimatedCost, `Input: ${promptTokens} tokens, Output: ${respTokens} tokens. (gemini-3.8-flash)`);
 
         res.json(JSON.parse(textResponse.trim()));
     } catch (error: any) {
@@ -3383,8 +3311,353 @@ app.post("/api/financeiro/sondar-dda", async (req, res) => {
     }
 });
 
-// ==================== MOTOR DE PIX DINÂMICO (MODULARIZADO EM server/routes/pix.ts) ====================
-app.use("/api/financeiro/pix", createPixRouter(requireAdminAuth));
+// ==================== MOTOR DE PIX DINÂMICO REAL COM BAIXA INSTANTÂNEA & WEBHOOK ====================
+
+interface PixChargeRecord {
+    id: string; // txid
+    valor: number;
+    descricao: string;
+    categoria: string; // 'dizimo' | 'oferta' | 'loja' | 'carne' | 'ebd' | 'geral'
+    membroId?: string;
+    membroNome?: string;
+    referenciaId?: string;
+    chavePix: string;
+    beneficiario: string;
+    cidade: string;
+    status: 'PENDING' | 'RECEIVED' | 'CONFIRMED' | 'OVERDUE';
+    origem: 'asaas' | 'brcode_direto';
+    payload: string; // Copia e Cola
+    qrCodeBase64: string;
+    appId: string;
+    createdAt: string;
+    paidAt?: string;
+    comprovante?: string;
+}
+
+const pixChargesStore = new Map<string, PixChargeRecord>();
+
+// Cálculo de CRC-16/CCITT-FALSE para conformidade estrita com o padrão BACEN / EMVCo
+function calculateCrc16(payload: string): string {
+    let crc = 0xFFFF;
+    const polynomial = 0x1021;
+    for (let i = 0; i < payload.length; i++) {
+        crc ^= (payload.charCodeAt(i) << 8);
+        for (let j = 0; j < 8; j++) {
+            if ((crc & 0x8000) !== 0) {
+                crc = ((crc << 1) ^ polynomial) & 0xFFFF;
+            } else {
+                crc = (crc << 1) & 0xFFFF;
+            }
+        }
+    }
+    return crc.toString(16).toUpperCase().padStart(4, '0');
+}
+
+// Formatador EMVCo TLV (Tag-Length-Value)
+function formatTlv(id: string, value: string): string {
+    const len = value.length.toString().padStart(2, '0');
+    return `${id}${len}${value}`;
+}
+
+// Gerador oficial de BRCode BACEN (PIX Estático/Dinâmico com CRC-16)
+function generateOfficialPixPayload(params: {
+    chave: string;
+    nome: string;
+    cidade: string;
+    valor?: number;
+    txid: string;
+    info?: string;
+}): string {
+    const cleanKey = params.chave.trim();
+    const cleanName = params.nome.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-zA-Z0-9 ]/g, "").substring(0, 25).trim() || "IGREJA";
+    const cleanCity = params.cidade.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-zA-Z0-9 ]/g, "").substring(0, 15).trim() || "SAO PAULO";
+    const cleanTxid = (params.txid || 'GIPP').replace(/[^a-zA-Z0-9]/g, "").substring(0, 25);
+
+    // Merchant Account Information (Tag 26)
+    const gui = formatTlv("00", "br.gov.bcb.pix");
+    const key = formatTlv("01", cleanKey);
+    const info = params.info ? formatTlv("02", params.info.substring(0, 40)) : "";
+    const merchantAccount = formatTlv("26", `${gui}${key}${info}`);
+
+    let raw = "";
+    raw += formatTlv("00", "01"); // Payload Format Indicator
+    raw += formatTlv("01", "12"); // Point of Initiation: Dinâmico / Multiuso
+    raw += merchantAccount;
+    raw += formatTlv("52", "0000"); // Merchant Category Code
+    raw += formatTlv("53", "986");  // Transaction Currency (BRL)
+    if (params.valor && params.valor > 0) {
+        raw += formatTlv("54", params.valor.toFixed(2)); // Transaction Amount
+    }
+    raw += formatTlv("58", "BR"); // Country Code
+    raw += formatTlv("59", cleanName); // Merchant Name
+    raw += formatTlv("60", cleanCity); // Merchant City
+    
+    // Additional Data Field Template (Tag 62)
+    const txidField = formatTlv("05", cleanTxid);
+    raw += formatTlv("62", txidField);
+
+    // CRC16 (Tag 63)
+    raw += "6304";
+    const crc = calculateCrc16(raw);
+    return `${raw}${crc}`;
+}
+
+// 1. ROTA PARA GERAR COBRANÇA PIX DINÂMICA
+app.post("/api/financeiro/pix/gerar-cobranca", async (req, res) => {
+    try {
+        const { 
+            valor, 
+            descricao, 
+            categoria, 
+            membroId, 
+            membroNome, 
+            referenciaId, 
+            chavePix, 
+            beneficiario, 
+            cidade, 
+            appId,
+            bankApiKey,
+            bankSandbox
+        } = req.body;
+
+        if (!valor || Number(valor) <= 0) {
+            res.status(400).json({ error: "Valor da cobrança deve ser superior a zero." });
+            return;
+        }
+
+        const numValor = Number(valor);
+        const resolvedKey = (chavePix || "").trim() || "12.345.678/0001-90";
+        const resolvedBeneficiario = (beneficiario || "").trim() || "IGREJA SEDE ASSEMBLEIA DE DEUS";
+        const resolvedCidade = (cidade || "").trim() || "SAO PAULO";
+        const resolvedAppId = (appId || "").trim() || "gipp_default";
+        const uniqueTxid = `GIPP${Date.now().toString().slice(-8)}${Math.random().toString(36).substring(2, 6).toUpperCase()}`;
+
+        // Verifica se há chave Asaas configurada
+        const asaasEnvKey = process.env.ASAAS_API_KEY;
+        const asaasKey = (bankApiKey || asaasEnvKey || "").trim();
+        const isSandbox = bankSandbox !== false && !process.env.ASAAS_API_KEY;
+
+        let asaasSuccess = false;
+        let qrCodeBase64 = "";
+        let copiaECola = "";
+        let chargeId = uniqueTxid;
+        let providerMode: 'asaas' | 'brcode_direto' = 'brcode_direto';
+
+        // Tenta Asaas se a chave estiver presente
+        if (asaasKey) {
+            try {
+                const asaasBaseUrl = isSandbox ? "https://sandbox.asaas.com/api/v3" : "https://www.asaas.com/api/v3";
+                console.log(`[PIX Asaas] Gerando cobrança de R$ ${numValor.toFixed(2)} via gateway Asaas...`);
+
+                const createPaymentResp = await fetch(`${asaasBaseUrl}/payments`, {
+                    method: "POST",
+                    headers: {
+                        "access_token": asaasKey,
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        billingType: "PIX",
+                        value: numValor,
+                        dueDate: new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+                        description: descricao || `Dízimo/Oferta/Loja - ${resolvedBeneficiario}`,
+                        externalReference: uniqueTxid
+                    })
+                });
+
+                if (createPaymentResp.ok) {
+                    const payData: any = await createPaymentResp.json();
+                    chargeId = payData.id;
+
+                    // Busca o QR Code e payload copia-e-cola gerados pelo Asaas
+                    const qrResp = await fetch(`${asaasBaseUrl}/payments/${payData.id}/pixQrCode`, {
+                        headers: { "access_token": asaasKey }
+                    });
+
+                    if (qrResp.ok) {
+                        const qrData: any = await qrResp.json();
+                        copiaECola = qrData.payload || "";
+                        qrCodeBase64 = qrData.encodedImage ? `data:image/png;base64,${qrData.encodedImage}` : "";
+                        asaasSuccess = true;
+                        providerMode = 'asaas';
+                    }
+                }
+            } catch (errAsaas) {
+                console.warn("[PIX Asaas] Falha ao comunicar com API Asaas, utilizando motor de BRCode Dinâmico Nativo:", errAsaas);
+            }
+        }
+
+        // Fallback robusto: BRCode Dinâmico EMVCo com QRCode em alta definição
+        if (!asaasSuccess || !copiaECola) {
+            copiaECola = generateOfficialPixPayload({
+                chave: resolvedKey,
+                nome: resolvedBeneficiario,
+                cidade: resolvedCidade,
+                valor: numValor,
+                txid: uniqueTxid,
+                info: descricao || "GIPP PIX"
+            });
+            qrCodeBase64 = await QRCode.toDataURL(copiaECola, {
+                errorCorrectionLevel: 'M',
+                margin: 2,
+                scale: 8,
+                color: {
+                    dark: '#002B36',
+                    light: '#FFFFFF'
+                }
+            });
+            chargeId = uniqueTxid;
+            providerMode = 'brcode_direto';
+        }
+
+        const newRecord: PixChargeRecord = {
+            id: chargeId,
+            valor: numValor,
+            descricao: descricao || "Contribuição eclesiástica / Loja",
+            categoria: categoria || "geral",
+            membroId,
+            membroNome,
+            referenciaId,
+            chavePix: resolvedKey,
+            beneficiario: resolvedBeneficiario,
+            cidade: resolvedCidade,
+            status: 'PENDING',
+            origem: providerMode,
+            payload: copiaECola,
+            qrCodeBase64,
+            appId: resolvedAppId,
+            createdAt: new Date().toISOString()
+        };
+
+        pixChargesStore.set(chargeId, newRecord);
+
+        res.json({
+            success: true,
+            txid: chargeId,
+            valor: numValor,
+            descricao: newRecord.descricao,
+            payload: copiaECola,
+            qrCodeBase64,
+            status: 'PENDING',
+            provider: providerMode === 'asaas' ? 'Asaas Gateway PIX' : 'PIX Dinâmico BACEN (EMVCo)',
+            vencimento: new Date(Date.now() + 30 * 60 * 1000).toISOString() // 30 minutos de validade
+        });
+
+    } catch (e: any) {
+        console.error("Erro ao gerar PIX dinâmico:", e);
+        res.status(500).json({ success: false, error: e.message || "Erro interno ao gerar cobrança PIX." });
+    }
+});
+
+// 2. ROTA DE CONSULTA DE STATUS EM TEMPO REAL (POLLING INSTANTÂNEO)
+app.get("/api/financeiro/pix/status/:txid", async (req, res) => {
+    try {
+        const { txid } = req.params;
+        const charge = pixChargesStore.get(txid);
+
+        if (!charge) {
+            res.status(404).json({ success: false, error: "Cobrança PIX não localizada no servidor." });
+            return;
+        }
+
+        // Se for do provedor Asaas e ainda estiver pendente, faz checagem ao vivo no Asaas
+        if (charge.origem === 'asaas' && charge.status === 'PENDING') {
+            const asaasEnvKey = process.env.ASAAS_API_KEY;
+            if (asaasEnvKey) {
+                try {
+                    const asaasBaseUrl = asaasEnvKey.startsWith("$") ? "https://sandbox.asaas.com/api/v3" : "https://www.asaas.com/api/v3";
+                    const statusResp = await fetch(`${asaasBaseUrl}/payments/${txid}`, {
+                        headers: { "access_token": asaasEnvKey }
+                    });
+                    if (statusResp.ok) {
+                        const statusData: any = await statusResp.json();
+                        if (statusData.status === 'RECEIVED' || statusData.status === 'CONFIRMED') {
+                            charge.status = 'RECEIVED';
+                            charge.paidAt = new Date().toISOString();
+                            charge.comprovante = `COMP-${Date.now()}-${statusData.id || txid}`;
+                            pixChargesStore.set(txid, charge);
+                        }
+                    }
+                } catch (e) {
+                    console.warn("[PIX Status] Erro checando Asaas ao vivo:", e);
+                }
+            }
+        }
+
+        res.json({
+            success: true,
+            txid: charge.id,
+            status: charge.status,
+            valor: charge.valor,
+            paidAt: charge.paidAt,
+            comprovante: charge.comprovante,
+            descricao: charge.descricao,
+            categoria: charge.categoria,
+            membroNome: charge.membroNome
+        });
+
+    } catch (e: any) {
+        res.status(500).json({ success: false, error: e.message || "Erro ao consultar status do PIX." });
+    }
+});
+
+// 3. WEBHOOK ASSÍNCRONO PARA RECEBER NOTIFICAÇÕES DE PAGAMENTO REAL (ASAAS / BANCOS)
+app.post("/api/financeiro/pix/webhook", async (req, res) => {
+    try {
+        const eventData = req.body;
+        console.log("[PIX Webhook] Notificação recebida do Gateway de Pagamento:", JSON.stringify(eventData).substring(0, 300));
+
+        const payment = eventData.payment || eventData.data || eventData;
+        const paymentId = payment?.id || eventData.id;
+        const eventType = eventData.event || eventData.type || "";
+
+        if (paymentId && (eventType.includes("PAYMENT_RECEIVED") || eventType.includes("CONFIRMED") || eventType.includes("LIQUIDATED") || !eventType)) {
+            const charge = pixChargesStore.get(paymentId);
+            if (charge) {
+                charge.status = 'RECEIVED';
+                charge.paidAt = new Date().toISOString();
+                charge.comprovante = `WEBHOOK-${Date.now()}-${paymentId}`;
+                pixChargesStore.set(paymentId, charge);
+                console.log(`[PIX Webhook] Sucesso! Cobrança ${paymentId} confirmada e liquidada instantaneamente via Webhook.`);
+            }
+        }
+
+        // Responde com 200 OK para confirmar o recebimento do webhook junto ao gateway
+        res.status(200).json({ received: true, timestamp: new Date().toISOString() });
+    } catch (e: any) {
+        console.error("[PIX Webhook] Erro ao processar webhook bancário:", e);
+        res.status(200).json({ received: false, error: e.message });
+    }
+});
+
+// 4. ROTA DE SIMULAÇÃO DE PAGAMENTO INSTANTÂNEO (HOMOLOGAÇÃO / TESTE DE FLUXO)
+app.post("/api/financeiro/pix/simular-pagamento/:txid", (req, res) => {
+    try {
+        const { txid } = req.params;
+        const charge = pixChargesStore.get(txid);
+
+        if (!charge) {
+            res.status(404).json({ success: false, error: "Cobrança PIX não encontrada." });
+            return;
+        }
+
+        charge.status = 'RECEIVED';
+        charge.paidAt = new Date().toISOString();
+        charge.comprovante = `SIMULA-PIX-BACEN-${Date.now().toString().slice(-6)}`;
+        pixChargesStore.set(txid, charge);
+
+        console.log(`[PIX Sandbox] Simulação de pagamento concluída com sucesso para txid: ${txid}`);
+        res.json({
+            success: true,
+            txid: charge.id,
+            status: charge.status,
+            paidAt: charge.paidAt,
+            comprovante: charge.comprovante,
+            message: "Pagamento instantâneo baixado com sucesso!"
+        });
+    } catch (e: any) {
+        res.status(500).json({ success: false, error: e.message || "Erro ao simular liquidação PIX." });
+    }
+});
 
 // ==================== SERVIÇO DE SEGUNDO PLANO FINANCEIRO ====================
 
@@ -3540,8 +3813,8 @@ async function checkPendingFinancialTitlesAndNotify() {
     }
 }
 
-// Rota para administradores consultarem status das chaves no servidor
-app.get("/api/admin/api-keys-status", requireAdminAuth, (req, res) => {
+// Rota para administradores forçarem a verificação manualmente para fins de teste/gestão direta
+app.get("/api/admin/api-keys-status", (req, res) => {
     const keys = [];
     
     // Check Gemini API
@@ -3629,8 +3902,8 @@ app.get("/api/admin/api-keys-status", requireAdminAuth, (req, res) => {
     res.json({ success: true, keys });
 });
 
-// Endpoint para testar conexão com as APIs em tempo real (protegido)
-app.post("/api/admin/test-api-connection", requireAdminAuth, async (req, res) => {
+// Endpoint para testar conexão com as APIs em tempo real
+app.post("/api/admin/test-api-connection", async (req, res) => {
     const { api, key } = req.body;
     const start = Date.now();
     try {
@@ -3643,7 +3916,7 @@ app.post("/api/admin/test-api-connection", requireAdminAuth, async (req, res) =>
             // Teste real usando o SDK oficial do Google GenAI
             const ai = new GoogleGenAI({ apiKey: resolvedKey.trim() });
             const response = await ai.models.generateContent({
-                model: DEFAULT_GEMINI_MODEL,
+                model: "gemini-3.8-flash",
                 contents: "Diga apenas a palavra 'PONG'",
                 config: {
                     maxOutputTokens: 5,
@@ -3652,12 +3925,12 @@ app.post("/api/admin/test-api-connection", requireAdminAuth, async (req, res) =>
             });
             const text = response.text || "";
             const latency = Date.now() - start;
-            trackApiCall("gemini", "Teste de Conexão", "success", latency, 0.00001, `Teste de integridade bem-sucedido (${DEFAULT_GEMINI_MODEL}).`);
+            trackApiCall("gemini", "Teste de Conexão", "success", latency, 0.00001, "Teste de integridade bem-sucedido (gemini-3.8-flash).");
             return res.json({
                 success: true,
-                message: `Conexão bem sucedida com o modelo ${DEFAULT_GEMINI_MODEL}! Retorno da IA: "${text.trim()}"`,
+                message: `Conexão bem sucedida com o modelo gemini-3.8-flash! Retorno da IA: "${text.trim()}"`,
                 latency,
-                details: { model: DEFAULT_GEMINI_MODEL, version: "4.0", response: text.trim() }
+                details: { model: "gemini-3.8-flash", version: "3.8", response: text.trim() }
             });
         } else if (api === "asaas") {
             const resolvedKey = key || process.env.ASAAS_API_KEY;
@@ -3767,7 +4040,7 @@ app.post("/api/admin/test-api-connection", requireAdminAuth, async (req, res) =>
     }
 });
 
-app.post("/api/admin/trigger-financial-check", requireAdminAuth, async (req, res) => {
+app.post("/api/admin/trigger-financial-check", async (req, res) => {
     try {
         const checkResult = await checkPendingFinancialTitlesAndNotify();
         res.json({ success: true, ...checkResult });
@@ -3885,7 +4158,7 @@ async function checkScheduledEventRemindersAndNotify() {
 }
 
 // Rota para administradores forçarem a verificação manualmente para fins de teste/gestão direta
-app.post("/api/admin/trigger-agenda-reminders", requireAdminAuth, async (req, res) => {
+app.post("/api/admin/trigger-agenda-reminders", async (req, res) => {
     try {
         await checkScheduledEventRemindersAndNotify();
         res.json({ success: true, message: "Varredura de lembretes de agenda ativada e disparada com sucesso." });

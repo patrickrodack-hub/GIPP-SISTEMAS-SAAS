@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useContext, createContext, useMemo, memo, useRef, isValidElement } from 'react';
 import { createPortal } from 'react-dom';
 import jsPDF from 'jspdf';
-import { appAlert } from '../utils/appDialogs';
 import html2canvas from 'html2canvas';
 import { toPng, toJpeg, toBlob } from 'html-to-image';
 import { 
@@ -1284,8 +1283,8 @@ const ModuleMissoes = () => {
                                                     <p className="text-[10px] text-emerald-600 font-medium">O sistema abrirá janelas do WhatsApp Web com a mensagem pronta.</p>
                                                  </div>
                                                  <Button onClick={() => {
-                                                     if(selectedContacts.length === 0) return appAlert("Selecione pelo menos um contato.", "warning");
-                                                     if(!msgTemplate) return appAlert("Digite a mensagem.", "warning");
+                                                     if(selectedContacts.length === 0) return alert("Selecione pelo menos um contato.");
+                                                     if(!msgTemplate) return alert("Digite a mensagem.");
                                                      selectedContacts.forEach(id => {
                                                          const c = allContacts.find(x => x.id === id || x.telefone === id);
                                                          if (c && c.telefone) {

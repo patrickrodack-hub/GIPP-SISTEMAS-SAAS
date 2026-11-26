@@ -1,7 +1,6 @@
 import React, { useState, useMemo, useContext } from 'react';
 import { createPortal } from 'react-dom';
 import { ChurchContext } from '../context/ChurchContext';
-import { appConfirm } from '../utils/appDialogs';
 import { 
   ShoppingBag, Package, Plus, Search, Filter, Edit, Trash2, CheckCircle, 
   AlertTriangle, DollarSign, ArrowUpRight, ArrowDownRight, Clock, User, 
@@ -420,7 +419,7 @@ export default function ModuleLojaVirtualAdmin() {
   };
 
   const handleDeleteProduct = async (prodId: string) => {
-    if (!(await appConfirm({ title: 'Remover Produto', message: "Deseja realmente remover este produto do catálogo?", variant: 'danger' }))) return;
+    if (!window.confirm("Deseja realmente remover este produto do catálogo?")) return;
     const prodTarget = produtos.find(p => p.id === prodId);
     if (prodTarget && isProdutoExemplo(prodTarget)) {
       localStorage.setItem('gipp_loja_exemplos_limpos', 'true');
@@ -704,7 +703,7 @@ export default function ModuleLojaVirtualAdmin() {
     const temReais = rawList.some((p: any) => !isProdutoExemplo(p));
 
     if (temExemplos && temReais) {
-      if (await appConfirm({ title: 'Limpar Modelos de Teste', message: "Deseja remover todos os produtos de exemplo/modelo e MANTER apenas os seus produtos cadastrados?", variant: 'danger' })) {
+      if (window.confirm("Deseja remover todos os produtos de exemplo/modelo e MANTER apenas os seus produtos cadastrados?")) {
         localStorage.setItem('gipp_loja_exemplos_limpos', 'true');
         const apenasReais = rawList.filter((p: any) => !isProdutoExemplo(p));
         await syncProdutos(apenasReais);
@@ -713,7 +712,7 @@ export default function ModuleLojaVirtualAdmin() {
       }
     }
 
-    if (await appConfirm({ title: 'Zerar Catálogo de Teste', message: "Atenção: Deseja limpar todos os produtos de modelo/teste e zerar o catálogo da loja para manter apenas cadastros reais de usuários?", variant: 'danger' })) {
+    if (window.confirm("Atenção: Deseja limpar todos os produtos de modelo/teste e zerar o catálogo da loja para manter apenas cadastros reais de usuários?")) {
       localStorage.setItem('gipp_loja_exemplos_limpos', 'true');
       await syncProdutos([]);
       addToast("Catálogo da loja zerado com sucesso. Pronto para seus cadastros oficiais!", "info");

@@ -3,7 +3,6 @@ import { createPortal } from 'react-dom';
 import jsPDF from 'jspdf';
 import html2canvas from 'html2canvas';
 import { toPng, toJpeg, toBlob } from 'html-to-image';
-import { getAdminAuthHeaders } from '../services/adminSession';
 import { 
   PieChart, Pie, Cell, AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip, ResponsiveContainer, BarChart, Bar, Legend, LineChart, Line
 } from 'recharts';
@@ -224,7 +223,7 @@ const ModuleBoletim = () => {
         try {
             const response = await fetch('/api/push/send', {
                 method: 'POST',
-                headers: getAdminAuthHeaders({ 'Content-Type': 'application/json' }),
+                headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
                     title: alertTitle,
                     body: alertBody,
@@ -234,10 +233,7 @@ const ModuleBoletim = () => {
             });
 
             if (!response.ok) {
-                const errData = await response.json().catch(() => ({}));
-                if (response.status === 401) {
-                    throw new Error("Autentique a sessão administrativa no Painel Master para disparar alertas Push.");
-                }
+                const errData = await response.json();
                 throw new Error(errData.error || "Erro de encaminhamento no servidor");
             }
 
