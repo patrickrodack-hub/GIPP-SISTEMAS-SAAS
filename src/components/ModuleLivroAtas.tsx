@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useContext, useRef, useMemo } from 'react';
+import { appConfirm } from '../utils/appDialogs';
 import { 
   collection, doc, addDoc, updateDoc, deleteDoc, 
   onSnapshot, writeBatch, setDoc
@@ -526,7 +527,7 @@ Retorne o texto corrido direto, limpo, sem introduções ou observações, pront
     m.nome?.toLowerCase().includes((memberSearchQuery || '').toLowerCase())
   ).sort((a: any, b: any) => (a.nome || '').localeCompare(b.nome || '', 'pt-BR', { sensitivity: 'base' })).slice(0, 5) : [];
 
-  const fillMemberToData = (membro: any) => {
+  const fillMemberToData = async (membro: any) => {
     setSelectedMember(membro);
     setShowMemberSuggestions(false);
     setMemberSearchQuery('');
@@ -545,8 +546,13 @@ Retorne o texto corrido direto, limpo, sem introduções ou observações, pront
         cargo: membro.cargo || 'diacono'
       }));
     } else if (registroType === 'casamento') {
-      // Prompt user to select if groom or bride
-      const role = confirm(`Deseja selecionar ${membro.nome} como o NOIVO? (Cancelar para selecionar como NOIVA)`);
+      const role = await appConfirm({
+        title: 'Selecionar Papel no Casamento',
+        message: `Deseja definir ${membro.nome} como o NOIVO ou como a NOIVA?`,
+        confirmText: 'Noivo',
+        cancelText: 'Noiva',
+        variant: 'primary'
+      });
       if (role) {
         setEditingRegistro((prev: any) => ({
           ...prev,

@@ -3,24 +3,165 @@ service cloud.firestore {
   match /databases/{database}/documents {
     // -------------------------------------------------------------
     // DIRETRIZES DE SEGURANÇA E CONFORMIDADE GIPP (CGADB / LGPD)
+    // Regras endurecidas com validação de identidade, IDs e payloads
     // -------------------------------------------------------------
 
-    // Coleções públicas e de dados operacionais particionadas por App ID / Igreja
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_.\\-]+$');
+    }
+
+    function isAdmin() {
+      return isSignedIn()
+        && (
+          (request.auth.token.email == 'patrickrodack@gmail.com'
+            && request.auth.token.email_verified == true)
+          || (exists(/databases/$(database)/documents/artifacts/GIPP_MASTER/users/$(request.auth.uid))
+            && get(/databases/$(database)/documents/artifacts/GIPP_MASTER/users/$(request.auth.uid)).data.role == 'admin')
+        );
+    }
+
+    function isAllowedOperationalCollection(col) {
+      return col in [
+        'usuarios', 'membros', 'congregacoes', 'fornecedores', 'centro_custo',
+        'departamentos', 'loja_produtos', 'loja_pedidos', 'loja_movimentacoes',
+        'loja_transferencias', 'financeiro', 'carnes', 'celulas', 'celulas_relatorios',
+        'agenda', 'tarefas', 'ebd_turmas', 'ebd_alunos', 'ebd_licoes', 'ebd_escalas',
+        'missoes_missionarios', 'missoes_agencias', 'missoes_colaboradores',
+        'missoes_agenda', 'projetos_midia', 'solicitacoes', 'visitantes',
+        'patrimonio', 'emails', 'mural', 'pastor_agenda', 'pastor_mensagens',
+        'pastor_esbocos', 'pastor_atas', 'pastor_liturgias', 'support_chats',
+        'orcamentos', 'push_subscriptions', 'dispositivos_conectados', 'fcm_tokens',
+        'kids_criancas', 'kids_presencas', 'kids_ocorrencias', 'dp_colaboradores',
+        'dp_folhas', 'frotas_veiculos', 'frotas_motoristas', 'frotas_despesas',
+        'frotas_multas', 'secretaria_contatos', 'portal_acessos'
+      ];
+    }
+
+    function isValidOperationalDoc(data) {
+      return data is map
+        && data.keys().size() >= 1
+        && data.keys().size() <= 100
+        && (!('id' in data) || (data.id is string && data.id.size() >= 1 && data.id.size() <= 128))
+        && (!('deleted' in data) || data.deleted is bool)
+        && (!('nome' in data) || (data.nome is string && data.nome.size() <= 300))
+        && (!('titulo' in data) || (data.titulo is string && data.titulo.size() <= 300))
+        && (!('email' in data) || (data.email is string && data.email.size() <= 254));
+    }
+
+    function isValidSettingsDoc(data) {
+      return data is map
+        && data.keys().size() >= 1
+        && data.keys().size() <= 120
+        && (!('nome' in data) || (data.nome is string && data.nome.size() <= 300))
+        && (!('email' in data) || (data.email is string && data.email.size() <= 254));
+    }
+
+    function isValidTenantDoc(data) {
+      return data is map
+        && data.keys().hasAll(['id', 'nome'])
+        && data.keys().hasOnly([
+          'id', 'nome', 'pastor', 'cidade', 'uf', 'telefone',
+          'licenca_status', 'plano', 'ultimo_atualizacao'
+        ])
+        && isValidId(data.id)
+        && data.nome is string && data.nome.size() >= 1 && data.nome.size() <= 200
+        && (!('pastor' in data) || (data.pastor is string && data.pastor.size() <= 200))
+        && (!('cidade' in data) || (data.cidade is string && data.cidade.size() <= 120))
+        && (!('uf' in data) || (data.uf is string && data.uf.size() <= 10))
+        && (!('telefone' in data) || (data.telefone is string && data.telefone.size() <= 40))
+        && (!('licenca_status' in data) || data.licenca_status in ['ativo', 'suspenso', 'teste', 'bloqueado', 'inativo'])
+        && (!('plano' in data) || (data.plano is string && data.plano.size() <= 40))
+        && (!('ultimo_atualizacao' in data) || (data.ultimo_atualizacao is string && data.ultimo_atualizacao.size() <= 64));
+    }
+
+    function isValidAuditLogDoc(data) {
+      return data is map
+        && data.keys().size() >= 1
+        && data.keys().size() <= 25
+        && (!('acao' in data) || (data.acao is string && data.acao.size() <= 120))
+        && (!('detalhes' in data) || (data.detalhes is string && data.detalhes.size() <= 2000))
+        && (!('usuario' in data) || (data.usuario is string && data.usuario.size() <= 200));
+    }
+
+    function isValidUserPrivateDoc(data) {
+      return data is map
+        && data.keys().size() >= 1
+        && data.keys().size() <= 80;
+    }
+
+    // 1. Registro Mestre SaaS de Igrejas (GIPP_MASTER)
+    match /artifacts/GIPP_MASTER/public/data/tenants/{tenantId} {
+      allow list: if isSignedIn();
+      allow get: if isSignedIn() && isValidId(tenantId);
+      allow create, update: if isSignedIn()
+                            && isValidId(tenantId)
+                            && isValidTenantDoc(request.resource.data)
+                            && request.resource.data.id == tenantId;
+      allow delete: if isAdmin() && isValidId(tenantId);
+    }
+
+    // 2. Configurações da Igreja (somente documento 'config', sem exclusão física)
+    match /artifacts/{appId}/public/data/settings/{docId} {
+      allow list: if isSignedIn() && isValidId(appId);
+      allow get: if isSignedIn() && isValidId(appId) && docId == 'config';
+      allow create, update: if isSignedIn()
+                            && isValidId(appId)
+                            && docId == 'config'
+                            && isValidSettingsDoc(request.resource.data);
+      allow delete: if false;
+    }
+
+    // 3. Logs de Auditoria Imutáveis (somente criação e leitura; alteração/exclusão proibidas)
+    match /artifacts/{appId}/public/data/auditoria_logs/{docId} {
+      allow list: if isSignedIn() && isValidId(appId);
+      allow get: if isSignedIn() && isValidId(appId) && isValidId(docId);
+      allow create: if isSignedIn()
+                    && isValidId(appId)
+                    && isValidId(docId)
+                    && isValidAuditLogDoc(request.resource.data);
+      allow update, delete: if false;
+    }
+
+    // 4. Coleções operacionais permitidas (lista explícita, requer autenticação e validação)
+    // Exclusões físicas são reservadas a administradores; o sistema utiliza lixeira lógica (deleted: true)
     match /artifacts/{appId}/public/data/{collectionId}/{docId} {
-      // Leitura permitida para funcionamento do sistema e portais
-      allow read: if true;
-      
-      // Escrita controlada: valida que há payload e tamanho razoável (< 1MB), evitando injeções abusivas
-      allow write: if request.resource.data != null
-                   && request.resource.data.size() > 0;
+      allow list: if isSignedIn()
+                  && isValidId(appId)
+                  && isAllowedOperationalCollection(collectionId);
+      allow get: if isSignedIn()
+                 && isValidId(appId)
+                 && isValidId(docId)
+                 && isAllowedOperationalCollection(collectionId);
+      allow create, update: if isSignedIn()
+                            && isValidId(appId)
+                            && isValidId(docId)
+                            && isAllowedOperationalCollection(collectionId)
+                            && isValidOperationalDoc(request.resource.data);
+      allow delete: if isAdmin()
+                    && isValidId(appId)
+                    && isValidId(docId)
+                    && isAllowedOperationalCollection(collectionId);
     }
 
-    // Coleções de usuários autenticados (privativo por membro/pastor)
+    // 5. Coleções privativas por usuário autenticado
     match /artifacts/{appId}/users/{userId}/{allPaths=**} {
-      allow read, write: if request.auth != null && request.auth.uid == userId;
+      allow read: if isOwner(userId) && isValidId(appId) && isValidId(userId);
+      allow create, update: if isOwner(userId)
+                            && isValidId(appId)
+                            && isValidId(userId)
+                            && isValidUserPrivateDoc(request.resource.data);
+      allow delete: if isOwner(userId) && isValidId(appId) && isValidId(userId);
     }
 
-    // Bloqueia qualquer acesso arbitrário fora da estrutura do aplicativo
+    // 6. Bloqueia qualquer acesso fora da estrutura autorizada do aplicativo
     match /{document=**} {
       allow read, write: if false;
     }

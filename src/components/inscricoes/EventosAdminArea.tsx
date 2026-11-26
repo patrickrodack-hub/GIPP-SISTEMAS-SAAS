@@ -1,4 +1,5 @@
 import React, { useState, useRef } from 'react';
+import { appAlert } from '../../utils/appDialogs';
 import { 
   Calendar, MapPin, Users, DollarSign, Clock, Plus, Search, 
   Edit3, Trash2, Copy, Eye, CheckCircle2, AlertCircle, 
@@ -62,12 +63,12 @@ export const EventosAdminArea: React.FC<EventosAdminAreaProps> = ({
     if (!file) return;
 
     if (!file.type.startsWith('image/')) {
-      alert('Por favor, selecione um arquivo de imagem válido (JPG, PNG, WebP, etc).');
+      appAlert('Por favor, selecione um arquivo de imagem válido (JPG, PNG, WebP, etc).', 'warning');
       return;
     }
 
     if (file.size > 8 * 1024 * 1024) {
-      alert('A imagem selecionada é muito grande. Por favor escolha uma imagem de até 8MB.');
+      appAlert('A imagem selecionada é muito grande. Por favor escolha uma imagem de até 8MB.', 'warning');
       return;
     }
 

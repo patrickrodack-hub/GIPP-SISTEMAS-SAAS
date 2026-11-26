@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useContext, createContext, useMemo, memo, useRef, isValidElement } from 'react';
 import jsPDF from 'jspdf';
 import html2canvas from 'html2canvas';
+import { appConfirm } from '../utils/appDialogs';
 import { toPng, toJpeg, toBlob } from 'html-to-image';
 import { 
   PieChart, Pie, Cell, AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip, ResponsiveContainer, BarChart, Bar, Legend, LineChart, Line
@@ -51,7 +52,7 @@ const ModuleDevSuporte = () => {
     const [replyText, setReplyText] = useState("");
 
     const handleDeleteChat = async (id: string) => {
-        if (!confirm("Tem certeza que deseja excluir permanentemente esta conversa de suporte?")) return;
+        if (!(await appConfirm({ title: 'Excluir Conversa', message: "Tem certeza que deseja excluir permanentemente esta conversa de suporte?", variant: 'danger' }))) return;
         try {
             await deleteDoc(doc(dbFirestore, 'artifacts', appId, 'public', 'data', 'support_chats', id));
             setSelectedChatId(null);
@@ -63,7 +64,7 @@ const ModuleDevSuporte = () => {
     };
 
     const handleDeleteAllChats = async () => {
-        if (!confirm("⚠️ ATENÇÃO CRÍTICA: Isso excluirá permanentemente TODAS as conversas e históricos de mensagens de suporte do banco de dados! Deseja mesmo prosseguir com esta limpeza completa?")) return;
+        if (!(await appConfirm({ title: 'Limpeza Completa de Suporte', message: "ATENÇÃO: Isso excluirá permanentemente TODAS as conversas e históricos de mensagens de suporte do banco de dados! Deseja mesmo prosseguir?", variant: 'danger', confirmText: 'Excluir Tudo' }))) return;
         try {
             const batchPromises = chats.map((c: any) => 
                 deleteDoc(doc(doc.firestore || dbFirestore, 'artifacts', appId, 'public', 'data', 'support_chats', c.id))

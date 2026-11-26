@@ -31,6 +31,7 @@ export default function ModuleTeologia() {
     const [selectedCourse, setSelectedCourse] = useState<string | null>(null);
     const [activeLesson, setActiveLesson] = useState<number | null>(null);
     const [quizActive, setQuizActive] = useState<boolean>(false);
+    const [validatingEbdId, setValidatingEbdId] = useState<string | null>(null);
     
     // Interactive Bible Reference Reader Modal
     const [bibleModalOpen, setBibleModalOpen] = useState<boolean>(false);
@@ -2767,12 +2768,11 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                                 </div>
                                 
                                 <button 
-                                    onClick={async (e) => {
-                                        const btn = e.currentTarget;
-                                        const originalText = btn.innerHTML;
-                                        btn.innerHTML = '<span class="flex items-center gap-2"><svg class="animate-spin h-4 w-4" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" fill="none"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z"></path></svg> Analisando...</span>';
-                                        btn.disabled = true;
-                                        
+                                    type="button"
+                                    disabled={validatingEbdId === String(licao.id || licao.titulo || 'ebd')}
+                                    onClick={async () => {
+                                        const itemKey = String(licao.id || licao.titulo || 'ebd');
+                                        setValidatingEbdId(itemKey);
                                         try {
                                             const response = await fetch('/api/gemini/analisar-ebd', {
                                                 method: 'POST',
@@ -2791,19 +2791,24 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                                                 jsonStr = jsonStr.replace(/```json/g, '').replace(/```/g, '').trim();
                                             }
                                             const parsed = JSON.parse(jsonStr);
-                                            
-                                            alert("Status: " + parsed.status + "\nConformidade: " + parsed.conformidade + "%\nJustificativa: " + parsed.justificativa);
-                                            
-                                        } catch(err) {
-                                            alert('Erro ao analisar lição.');
+                                            addToast(`Status: ${parsed.status} (${parsed.conformidade}%) — ${parsed.justificativa}`, parsed.status === 'Aprovado' ? 'success' : 'info');
+                                        } catch {
+                                            addToast('Erro ao analisar lição. Tente novamente.', 'error');
                                         } finally {
-                                            btn.innerHTML = originalText;
-                                            btn.disabled = false;
+                                            setValidatingEbdId(null);
                                         }
                                     }}
-                                    className="w-full bg-slate-50 hover:bg-indigo-50 border border-slate-200 hover:border-indigo-200 text-slate-700 hover:text-indigo-700 font-bold py-2.5 rounded-xl text-sm transition-colors flex justify-center items-center gap-2"
+                                    className="w-full bg-slate-50 hover:bg-indigo-50 disabled:opacity-60 border border-slate-200 hover:border-indigo-200 text-slate-700 hover:text-indigo-700 font-bold py-2.5 rounded-xl text-sm transition-colors flex justify-center items-center gap-2 cursor-pointer"
                                 >
-                                    <Sparkles size={16} /> Validar Ortodoxia
+                                    {validatingEbdId === String(licao.id || licao.titulo || 'ebd') ? (
+                                        <>
+                                            <Loader2 size={16} className="animate-spin" /> Analisando...
+                                        </>
+                                    ) : (
+                                        <>
+                                            <Sparkles size={16} /> Validar Ortodoxia
+                                        </>
+                                    )}
                                 </button>
                             </div>
                         ))}

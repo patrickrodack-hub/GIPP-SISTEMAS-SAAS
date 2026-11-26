@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useContext, useMemo, memo } from 'react';
 import { createPortal } from 'react-dom';
 import { InteractiveWindow } from './InteractiveWindow';
+import { appConfirm } from '../utils/appDialogs';
 import jsPDF from 'jspdf';
 import { ChurchContext } from '../context/ChurchContext';
 import { Button, FormInput, FormSelect } from '../utils/sharedHelpers';
@@ -1729,14 +1730,9 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
     } catch (err: any) {
       addToast(`Erro ao salvar colaborador: ${err.message}`, 'error');
     }
-  };  // safeConfirm to bypass blocked window.confirm in sandboxed iframes
-  const safeConfirm = (message: string): boolean => {
-    try {
-      return window.confirm(message);
-    } catch (e) {
-      // In iframes, return true so the user is not locked out of actions
-      return true;
-    }
+  };  // safeConfirm using in-app modal dialog
+  const safeConfirm = async (message: string): Promise<boolean> => {
+    return appConfirm({ title: 'Confirmação', message, variant: 'danger' });
   };
 
   // --- AUTOMATED DEMO STAFF GENERATION FOR PROMPT TESTING ---
@@ -1932,7 +1928,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
 
   // Exclusão definitiva da lixeira
   const handlePermanentDeleteColaborador = async (colabId: string, name: string) => {
-    if (!safeConfirm(`🚨 ATENÇÃO EXTREMA: Deseja realmente excluir permanentemente "${name}" da lixeira? Esta ação não possui desfazer.`)) {
+    if (!(await safeConfirm(`ATENÇÃO: Deseja realmente excluir permanentemente "${name}" da lixeira? Esta ação não possui desfazer.`))) {
       return;
     }
 
@@ -2021,7 +2017,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
       return;
     }
 
-    if (!safeConfirm(`Deseja gerar a folha de pagamento para todos os ${activeStaffs.length} colaboradores ativos no mês ${selectedMonth}?`)) {
+    if (!(await safeConfirm(`Deseja gerar a folha de pagamento para todos os ${activeStaffs.length} colaboradores ativos no mês ${selectedMonth}?`))) {
       return;
     }
 
@@ -2343,8 +2339,8 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
     setEditingVaga(null);
   };
 
-  const handleDeleteVaga = (vagaId: string) => {
-    if (window.confirm('Deseja realmente remover esta vaga? Todos os candidatos associados precisarão ser remanejados.')) {
+  const handleDeleteVaga = async (vagaId: string) => {
+    if (await appConfirm({ title: 'Remover Vaga', message: 'Deseja realmente remover esta vaga? Todos os candidatos associados precisarão ser remanejados.', variant: 'danger' })) {
       setVagas(prev => prev.filter(v => v.id !== vagaId));
       setCandidatos(prev => prev.filter(cand => cand.vagaId !== vagaId));
       addToast('Vaga excluída com sucesso.', 'info');
@@ -2381,8 +2377,8 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
     setEditingCandidato(null);
   };
 
-  const handleDeleteCandidato = (candId: string) => {
-    if (window.confirm('Tem certeza de que deseja remover este candidato?')) {
+  const handleDeleteCandidato = async (candId: string) => {
+    if (await appConfirm({ title: 'Remover Candidato', message: 'Tem certeza de que deseja remover este candidato?', variant: 'danger' })) {
       setCandidatos(prev => prev.filter(c => c.id !== candId));
       addToast('Candidato removido do processo.', 'info');
     }
@@ -2474,16 +2470,16 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
     }));
   };
 
-  const handleDeleteOnboarding = (oId: string) => {
-    if (window.confirm('Deseja excluir esta jornada de onboarding?')) {
+  const handleDeleteOnboarding = async (oId: string) => {
+    if (await appConfirm({ title: 'Excluir Onboarding', message: 'Deseja excluir esta jornada de onboarding?', variant: 'danger' })) {
       setOnboardings(prev => prev.filter(o => o.id !== oId));
       addToast('Onboarding excluído.', 'info');
       setSelectedOnboardingDetail(null);
     }
   };
 
-  const handleFinalizeOnboarding = (onboard: any) => {
-    if (window.confirm(`Deseja efetivar "${onboard.colaboradorNome}" no quadro de colaboradores ativos?`)) {
+  const handleFinalizeOnboarding = async (onboard: any) => {
+    if (await appConfirm({ title: 'Efetivar Colaborador', message: `Deseja efetivar "${onboard.colaboradorNome}" no quadro de colaboradores ativos?`, variant: 'success', confirmText: 'Efetivar' })) {
       // Simulate adding a full clt record or simply updating
       const newColab = {
         id: `c_${Date.now()}`,
@@ -2536,8 +2532,8 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
     setEditingTreinamento(null);
   };
 
-  const handleDeleteTreinamento = (trId: string) => {
-    if (window.confirm('Remover esse treinamento do catálogo?')) {
+  const handleDeleteTreinamento = async (trId: string) => {
+    if (await appConfirm({ title: 'Remover Treinamento', message: 'Remover esse treinamento do catálogo?', variant: 'danger' })) {
       setTreinamentos(prev => prev.filter(t => t.id !== trId));
       addToast('Curso excluído.', 'info');
     }
@@ -2567,8 +2563,8 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
     setEditingDesempenho(null);
   };
 
-  const handleDeleteDesempenho = (dId: string) => {
-    if (window.confirm('Excluir este ciclo de avaliação? Os registros históricos serão excluídos.')) {
+  const handleDeleteDesempenho = async (dId: string) => {
+    if (await appConfirm({ title: 'Excluir Ciclo de Avaliação', message: 'Excluir este ciclo de avaliação? Os registros históricos serão excluídos.', variant: 'danger' })) {
       setDesempenhoCiclos(prev => prev.filter(d => d.id !== dId));
       addToast('Ciclo de avaliação excluído do histórico.', 'info');
     }
@@ -2576,7 +2572,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
 
   // Delete Individual Pay slip
   const handleDeleteSlip = async (slipId: string) => {
-    if (!safeConfirm("Deseja realmente excluir este holerite/contra-cheque?")) {
+    if (!(await safeConfirm("Deseja realmente excluir este holerite/contra-cheque?"))) {
       return;
     }
 
@@ -4997,8 +4993,8 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                                     <Edit size={13} />
                                   </button>
                                   <button 
-                                    onClick={() => {
-                                      if (confirm(`Confirma a exclusão da conta contábil "${c.codigo} - ${c.nome}"?`)) {
+                                    onClick={async () => {
+                                      if (await appConfirm({ title: 'Excluir Conta Contábil', message: `Confirma a exclusão da conta contábil "${c.codigo} - ${c.nome}"?`, variant: 'danger' })) {
                                         setPlanoDeContas(prev => prev.filter(item => item.id !== c.id));
                                         addToast('Conta contábil excluída com sucesso!', 'success');
                                       }
@@ -7139,8 +7135,8 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                                       Editar
                                     </button>
                                     <button 
-                                      onClick={() => {
-                                        const confirmed = window.confirm('Tem certeza que deseja excluir esse termo contratual?');
+                                      onClick={async () => {
+                                        const confirmed = await appConfirm({ title: 'Excluir Contrato', message: 'Tem certeza que deseja excluir esse termo contratual?', variant: 'danger' });
                                         if (confirmed) {
                                           setContratos(prev => prev.filter(item => item.id !== c.id));
                                           addToast('Contrato excluído com sucesso!', 'warning');
@@ -7307,8 +7303,8 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                                       {isSearchingProcessoId === p.id ? <Sparkles className="animate-spin" size={13} /> : <Search size={13} className="mr-0.5" />} Jusbrasil IA
                                     </button>
                                     <button 
-                                      onClick={() => {
-                                        const confirmed = window.confirm('Excluir ficha processual do sistema?');
+                                      onClick={async () => {
+                                        const confirmed = await appConfirm({ title: 'Excluir Processo', message: 'Excluir ficha processual do sistema?', variant: 'danger' });
                                         if (confirmed) {
                                           setProcessos(prev => prev.filter(item => item.id !== p.id));
                                           addToast('Ficha processual excluída!', 'info');

@@ -232,14 +232,36 @@ export const InteractiveMagazineView: React.FC<InteractiveMagazineViewProps> = (
   const storageKeyCustom = `gipp_ebd_custom_content_${licaoNum}_${revista}`;
   const magazineScrollRef = useRef<HTMLDivElement | null>(null);
   const [isFullscreen, setIsFullscreen] = useState<boolean>(initialFullscreen);
+  const [isFullscreenEntered, setIsFullscreenEntered] = useState<boolean>(false);
   const [readingZoom, setReadingZoom] = useState<number>(100);
   const [readingFontSize, setReadingFontSize] = useState<number>(18);
   const [readingContrast, setReadingContrast] = useState<'normal' | 'sepia' | 'high'>('normal');
-  const [showFullscreenSidebar, setShowFullscreenSidebar] = useState<boolean>(true);
+  const [showFullscreenSidebar, setShowFullscreenSidebar] = useState<boolean>(false);
 
   useEffect(() => {
     setIsFullscreen(initialFullscreen);
   }, [initialFullscreen]);
+
+  // Ao entrar em tela cheia: oculta barras laterais, bloqueia scroll do fundo e ativa transição suave de 300ms
+  useEffect(() => {
+    if (!isFullscreen) {
+      setIsFullscreenEntered(false);
+      return;
+    }
+
+    setShowFullscreenSidebar(false);
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const rafId = window.requestAnimationFrame(() => {
+      setIsFullscreenEntered(true);
+    });
+
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [isFullscreen]);
 
   const handleToggleFullscreen = useCallback((forceState?: boolean) => {
     const next = typeof forceState === 'boolean' ? forceState : !isFullscreen;
@@ -2643,7 +2665,7 @@ export const InteractiveMagazineView: React.FC<InteractiveMagazineViewProps> = (
   const renderSharedModalsAndPopups = () => (
     <>
       {inlineVersePopup && (
-        <div className="fixed bottom-5 right-5 z-[20050] w-[92vw] max-w-md bg-white border-2 border-amber-400 rounded-3xl shadow-2xl overflow-hidden animate-fadeIn text-slate-900">
+        <div className="fixed bottom-5 right-5 z-[100060] w-[92vw] max-w-md bg-white border-2 border-amber-400 rounded-3xl shadow-2xl overflow-hidden animate-fadeIn text-slate-900">
           <div className="bg-gradient-to-r from-amber-900 via-amber-800 to-slate-900 px-5 py-3.5 text-white flex items-center justify-between gap-2">
             <div className="flex items-center gap-2.5 min-w-0">
               <span className="p-2 rounded-xl bg-amber-400/20 text-amber-300 border border-amber-400/30 shrink-0">
@@ -2745,11 +2767,12 @@ export const InteractiveMagazineView: React.FC<InteractiveMagazineViewProps> = (
     </>
   );
 
-  // MODO TELA CHEIA REFORMULADO NO EXATO PADRÃO DO FORMULÁRIO DA BÍBLIA DE ESTUDO (ModuleBiblia)
+  // MODO TELA CHEIA ABSOLUTO (100% VIEWPORT, Z-INDEX SUPERIOR, SEM PADDINGS/MARGENS EXTERNAS E BARRAS LATERAIS OCULTAS)
   if (isFullscreen && typeof document !== 'undefined') {
     const bibleStyleFullscreenView = (
       <div
-        className={`fixed inset-0 z-[20000] flex flex-col overflow-hidden transition-colors duration-300 font-sans select-none ${
+        id="interactive-magazine-view"
+        className={`fixed inset-0 w-screen h-screen z-[100050] m-0 p-0 flex flex-col overflow-hidden transition-all duration-300 font-sans select-none ${
           readingContrast === 'high'
             ? 'bg-black text-white'
             : readingContrast === 'sepia'
@@ -2757,8 +2780,13 @@ export const InteractiveMagazineView: React.FC<InteractiveMagazineViewProps> = (
             : 'bg-[#f4f1ea] text-slate-900'
         }`}
       >
-        {/* BARRA DE CONTROLE SUPERIOR IDÊNTICA AO MODO LEITURA EXPANDIDO DA BÍBLIA */}
-        <div className="bg-slate-900 text-white border-b-2 border-amber-600 px-4 md:px-6 py-3.5 flex flex-wrap justify-between items-center gap-3 shrink-0 shadow-lg z-30">
+        <div
+          className={`magazine-container-wrapper flex-1 flex flex-col w-full h-full overflow-hidden transition-all duration-300 ${
+            isFullscreenEntered ? 'p-0 m-0 opacity-100 scale-100' : 'p-4 m-0 opacity-0 scale-[0.985]'
+          }`}
+        >
+        {/* BARRA DE CONTROLE E NAVEGAÇÃO NA CAMADA SUPERIOR (SEMPRE ACESSÍVEL) */}
+        <div className="bg-slate-900 text-white border-b-2 border-amber-600 px-4 md:px-6 py-3 flex flex-wrap justify-between items-center gap-3 shrink-0 shadow-lg z-40">
           <div className="flex items-center gap-3 min-w-0">
             <BookOpen className="text-amber-500 shrink-0" size={24} />
             <div className="min-w-0">
@@ -2772,7 +2800,36 @@ export const InteractiveMagazineView: React.FC<InteractiveMagazineViewProps> = (
           </div>
 
           <div className="flex flex-wrap items-center gap-2 md:gap-3">
-            {/* Alternar Menu Lateral (Estilo Bíblia de Estudo) */}
+            {/* Navegação Rápida de Páginas acessível na camada superior */}
+            {activeTab === 'magazine' && readingFormat === 'paginated' && (
+              <div className="flex items-center gap-1 bg-white/10 rounded-xl p-1 border border-white/10">
+                <button
+                  type="button"
+                  onClick={() => handleTurnPage(currentPageIndex - 1, true)}
+                  disabled={currentPageIndex === 0}
+                  className="px-2 py-1 hover:bg-white/15 disabled:opacity-30 rounded-lg text-xs font-black transition cursor-pointer text-white flex items-center gap-1"
+                  title="Página Anterior (←)"
+                >
+                  <ChevronLeft size={14} />
+                  <span className="hidden lg:inline">Anterior</span>
+                </button>
+                <span className="text-[11px] font-mono font-black px-2 text-amber-400">
+                  {currentPageIndex + 1}/{magazinePages.length}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => handleTurnPage(currentPageIndex + 1, true)}
+                  disabled={currentPageIndex >= magazinePages.length - 1}
+                  className="px-2 py-1 hover:bg-white/15 disabled:opacity-30 rounded-lg text-xs font-black transition cursor-pointer text-white flex items-center gap-1"
+                  title="Próxima Página (→)"
+                >
+                  <span className="hidden lg:inline">Próxima</span>
+                  <ChevronRight size={14} />
+                </button>
+              </div>
+            )}
+
+            {/* Alternar Menu Lateral (Oculto por padrão em Tela Cheia para 100% de imersão) */}
             <button
               type="button"
               onClick={() => setShowFullscreenSidebar(prev => !prev)}
@@ -2781,10 +2838,10 @@ export const InteractiveMagazineView: React.FC<InteractiveMagazineViewProps> = (
                   ? 'bg-amber-500/20 text-amber-300 border-amber-500/40'
                   : 'bg-white/10 hover:bg-white/20 text-slate-200 border-white/10'
               }`}
-              title="Mostrar ou ocultar a coluna lateral de navegação da Revista"
+              title="Mostrar ou ocultar a barra lateral de navegação da Revista"
             >
               <ListOrdered size={14} />
-              <span className="hidden sm:inline">{showFullscreenSidebar ? 'Ocultar Índice' : 'Mostrar Índice'}</span>
+              <span className="hidden sm:inline">{showFullscreenSidebar ? 'Ocultar Índice' : 'Índice'}</span>
             </button>
 
             {/* Botão de Áudio */}
@@ -3153,11 +3210,11 @@ export const InteractiveMagazineView: React.FC<InteractiveMagazineViewProps> = (
             </div>
           )}
 
-          {/* COLUNA DIREITA: FOLHA DE ESTUDO E LEITURA EXPANDIDA (ESTILO BÍBLIA SAGRADA) */}
-          <div className="flex-1 flex flex-col h-full relative overflow-hidden bg-[url('https://www.transparenttextures.com/patterns/cream-paper.png')]">
-            <div ref={magazineScrollRef} className="flex-1 overflow-y-auto p-4 sm:p-6 md:p-10 custom-scrollbar">
+          {/* ÁREA DE LEITURA IMERSIVA (SEM PADDINGS E MARGENS EXTERNAS EM TELA CHEIA) */}
+          <div className="flex-1 flex flex-col h-full relative overflow-hidden bg-[url('https://www.transparenttextures.com/patterns/cream-paper.png')] transition-all duration-300">
+            <div ref={magazineScrollRef} className="flex-1 overflow-y-auto p-0 m-0 custom-scrollbar transition-all duration-300">
               {activeTab === 'custom_input' ? (
-                <div className="max-w-4xl mx-auto space-y-6 text-slate-900">
+                <div className="w-full max-w-5xl mx-auto p-4 sm:p-6 space-y-6 text-slate-900">
                   <div className="bg-white rounded-2xl border border-[#e5e0d8] shadow-md p-6 sm:p-8 space-y-4">
                     <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100">
                       <h3 className="font-serif font-black text-base text-slate-900 flex items-center gap-2">
@@ -3297,14 +3354,14 @@ export const InteractiveMagazineView: React.FC<InteractiveMagazineViewProps> = (
                   )}
                 </div>
               ) : (
-                /* FOLHA DE PAPEL DE ESTUDO BÍBLICO (IDÊNTICA AO FORMULÁRIO DA BÍBLIA) */
+                /* FOLHA DE LEITURA IMERSIVA EDGE-TO-EDGE (SEM PADDINGS/MARGENS EXTERNAS) */
                 <div
-                  className={`max-w-5xl xl:max-w-6xl w-full mx-auto shadow-[0_10px_40px_rgba(0,0,0,0.08)] rounded-sm border p-5 sm:p-8 md:p-12 relative transition-colors duration-300 ${
+                  className={`w-full max-w-none mx-0 my-0 min-h-full rounded-none border-0 shadow-none px-4 sm:px-8 md:px-14 lg:px-20 py-6 sm:py-8 relative transition-all duration-300 ${
                     readingContrast === 'high'
-                      ? 'bg-zinc-950 border-zinc-800 text-white'
+                      ? 'bg-zinc-950 text-white'
                       : readingContrast === 'sepia'
-                      ? 'bg-[#f8f1d7] border-[#d6c7a1] text-[#433422]'
-                      : 'bg-[#faf8f5] border-[#e5e0d8] text-slate-900'
+                      ? 'bg-[#f8f1d7] text-[#433422]'
+                      : 'bg-[#faf8f5] text-slate-900'
                   }`}
                 >
                   {/* Cabeçalho Clássico da Folha da Bíblia */}
@@ -3407,8 +3464,8 @@ export const InteractiveMagazineView: React.FC<InteractiveMagazineViewProps> = (
               )}
             </div>
 
-            {/* BARRA INFERIOR ESCURA DE PAGINAÇÃO IDÊNTICA AO MODO LEITURA DA BÍBLIA */}
-            <div className="bg-slate-900 text-white border-t border-white/10 px-4 sm:px-8 py-3.5 flex justify-between items-center shrink-0 z-20">
+            {/* BARRA INFERIOR ESCURA DE PAGINAÇÃO NA CAMADA SUPERIOR */}
+            <div className="bg-slate-900 text-white border-t border-white/10 px-4 sm:px-8 py-3 flex justify-between items-center shrink-0 z-40">
               <button
                 type="button"
                 onClick={() => handleTurnPage(currentPageIndex - 1, true)}
@@ -3450,6 +3507,7 @@ export const InteractiveMagazineView: React.FC<InteractiveMagazineViewProps> = (
             </div>
           </div>
         </div>
+        </div>
 
         {renderSharedModalsAndPopups()}
       </div>
@@ -3459,7 +3517,8 @@ export const InteractiveMagazineView: React.FC<InteractiveMagazineViewProps> = (
   }
 
   const magazineFullContent = (
-    <div className="flex flex-col bg-slate-100/95 relative h-full">
+    <div id="interactive-magazine-view" className="flex flex-col bg-slate-100/95 relative h-full transition-all duration-300">
+      <div className="magazine-container-wrapper flex-1 flex flex-col overflow-hidden transition-all duration-300">
       {/* Barra Editorial Superior (.gipp-module-header) */}
       <div className="gipp-module-header !mb-0 flex flex-wrap items-center justify-between gap-3 !px-6 !py-3.5 bg-white border-b border-slate-200 shrink-0">
         <div className="flex items-center gap-2.5">
@@ -4305,6 +4364,8 @@ export const InteractiveMagazineView: React.FC<InteractiveMagazineViewProps> = (
             )}
           </div>
         )}
+      </div>
+
       </div>
 
       {renderSharedModalsAndPopups()}

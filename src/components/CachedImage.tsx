@@ -1,7 +1,7 @@
 import React, { useState, useEffect, memo } from 'react';
-import { getMedia, storeMedia } from '../lib/indexedDbService';
+import { storeMedia, getMedia } from '../lib/indexedDbService';
 
-export const CachedImage = memo(({ src, cacheKey, className, alt = "", referrerPolicy = "no-referrer", ...props }: any) => {
+export const CachedImage = memo(({ src, cacheKey, className, alt = '', referrerPolicy = 'no-referrer', ...props }: any) => {
   const [localSrc, setLocalSrc] = useState<string | null>(src);
 
   useEffect(() => {
@@ -28,8 +28,8 @@ export const CachedImage = memo(({ src, cacheKey, className, alt = "", referrerP
           setLocalSrc(src);
           if (src.startsWith('http')) {
             fetch(src, { mode: 'cors' })
-              .then(res => res.blob())
-              .then(blob => {
+              .then((res) => res.blob())
+              .then((blob) => {
                 const reader = new FileReader();
                 reader.onloadend = () => {
                   if (reader.result && isMounted) {
@@ -43,7 +43,7 @@ export const CachedImage = memo(({ src, cacheKey, className, alt = "", referrerP
         }
       })
       .catch((err) => {
-        console.error("Erro ao carregar do cache IndexedDB:", err);
+        console.error('Erro ao carregar do cache IndexedDB:', err);
         if (isMounted) setLocalSrc(src);
       });
 
@@ -55,5 +55,3 @@ export const CachedImage = memo(({ src, cacheKey, className, alt = "", referrerP
   if (!localSrc) return null;
   return <img src={localSrc} className={className} alt={alt} referrerPolicy={referrerPolicy} {...props} />;
 });
-
-export default CachedImage;

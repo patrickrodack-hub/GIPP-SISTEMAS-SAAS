@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { createPortal } from 'react-dom';
+import { appAlert } from '../utils/appDialogs';
 import { 
   Maximize, Minimize, ChevronLeft, ChevronRight, Play, Sparkles, 
   Download, Printer, X, Monitor, Palette, BookOpen, Flame, 
@@ -249,7 +250,7 @@ Retorne EXCLUSIVAMENTE um array JSON puro (sem markdown, sem prefixo) no seguint
         setShowAiModal(false);
       }
     } catch (e: any) {
-      alert('Falha ao gerar slides por IA: ' + e.message);
+      appAlert('Falha ao gerar slides por IA: ' + e.message, 'error');
     } finally {
       setGeneratingAi(false);
     }
@@ -308,7 +309,7 @@ Retorne EXCLUSIVAMENTE um array JSON puro (sem markdown, sem prefixo) no seguint
 
       doc.save(`Apresentacao_Slides_${selectedModuleId}_${Date.now()}.pdf`);
     } catch (e: any) {
-      alert('Erro ao exportar PDF: ' + e.message);
+      appAlert('Erro ao exportar PDF: ' + e.message, 'error');
     }
   };
 

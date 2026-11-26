@@ -18,6 +18,7 @@ import {
     getNextZIndex, 
     WindowState 
 } from '../utils/windowManager';
+import { sanitizeHtml } from '../utils/sanitizeHtml';
 
 
 export const validateFile = (file: File) => {
@@ -237,8 +238,9 @@ function TextEditor({ initialFile }: TextEditorProps) {
 
     useEffect(() => {
         if (editorRef.current) {
-            if (editorRef.current.innerHTML !== editorHtml) {
-                editorRef.current.innerHTML = editorHtml;
+            const safeHtml = sanitizeHtml(editorHtml);
+            if (editorRef.current.innerHTML !== safeHtml) {
+                editorRef.current.innerHTML = safeHtml;
             }
             updateDocumentStats();
         }
@@ -298,7 +300,7 @@ function TextEditor({ initialFile }: TextEditorProps) {
                 const mammoth = await import('mammoth');
                 const arrayBuffer = await file.arrayBuffer();
                 const result = await mammoth.convertToHtml({ arrayBuffer });
-                const html = result.value || '<p></p>';
+                const html = sanitizeHtml(result.value || '<p></p>');
                 setFileName(file.name.replace(/\.[^/.]+$/, ""));
                 setEditorHtml(html);
                 setEditorKey(k => k + 1);
@@ -313,7 +315,7 @@ function TextEditor({ initialFile }: TextEditorProps) {
         } else {
             const reader = new FileReader();
             reader.onload = (event) => {
-                const html = (event.target?.result as string) || '';
+                const html = sanitizeHtml((event.target?.result as string) || '');
                 setFileName(file.name.replace(/\.[^/.]+$/, ""));
                 setEditorHtml(html);
                 setEditorKey(k => k + 1);
@@ -501,10 +503,11 @@ function TextEditor({ initialFile }: TextEditorProps) {
         }
 
         if (html) {
-            setEditorHtml(html);
+            const safeTemplate = sanitizeHtml(html);
+            setEditorHtml(safeTemplate);
             setEditorKey(k => k + 1);
             if (editorRef.current) {
-                editorRef.current.innerHTML = html;
+                editorRef.current.innerHTML = safeTemplate;
             }
             addToast("Modelo eclesiástico carregado com sucesso!", "success");
         }
@@ -717,8 +720,9 @@ function TextEditor({ initialFile }: TextEditorProps) {
             `;
         }
         if (html) {
-            editorRef.current.innerHTML = html;
-            setEditorHtml(html);
+            const safeDoc = sanitizeHtml(html);
+            editorRef.current.innerHTML = safeDoc;
+            setEditorHtml(safeDoc);
             addToast("Modelo de documento carregado com sucesso!", "success");
         }
     };

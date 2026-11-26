@@ -2,6 +2,8 @@ import React, { useState, useEffect, useContext, createContext, useMemo, memo, u
 import jsPDF from 'jspdf';
 import html2canvas from 'html2canvas';
 import { toPng, toJpeg, toBlob } from 'html-to-image';
+import { getAdminAuthHeaders } from '../services/adminSession';
+import { appAlert } from '../utils/appDialogs';
 import { 
   PieChart, Pie, Cell, AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip, ResponsiveContainer, BarChart, Bar, Legend, LineChart, Line
 } from 'recharts';
@@ -248,7 +250,7 @@ const ModuleIgreja = () => {
             try {
                 fetch('/api/tenants', {
                     method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
+                    headers: getAdminAuthHeaders({ 'Content-Type': 'application/json' }),
                     body: JSON.stringify({
                         id: appId,
                         nome: data.nome || 'Igreja Sem Nome',
@@ -270,7 +272,7 @@ const ModuleIgreja = () => {
         const file = e.target.files[0];
         if (file) {
              if (file.size > 2 * 1024 * 1024) { 
-                 alert("O arquivo do Estatuto deve ter no máximo 2MB.");
+                 appAlert("O arquivo do Estatuto deve ter no máximo 2MB.", "warning");
                  return; 
              }
              const reader = new FileReader();

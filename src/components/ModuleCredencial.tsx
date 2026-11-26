@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useContext, createContext, useMemo, memo, useRef, isValidElement } from 'react';
 import jsPDF from 'jspdf';
 import html2canvas from 'html2canvas';
+import { appAlert } from '../utils/appDialogs';
 import { toPng, toJpeg, toBlob } from 'html-to-image';
 import { 
   PieChart, Pie, Cell, AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip, ResponsiveContainer, BarChart, Bar, Legend, LineChart, Line
@@ -47,7 +48,7 @@ const ModuleCredencial = () => {
     const [selectedMembers, setSelectedMembers] = useState([]);
 
     const handlePrintBatch = () => {
-        if (selectedMembers.length === 0) return alert("Selecione pelo menos um membro para gerar as credenciais.");
+        if (selectedMembers.length === 0) return appAlert("Selecione pelo menos um membro para gerar as credenciais.", "warning");
         const membrosParaImprimir = db.membros.filter(m => selectedMembers.includes(m.id));
         setPrintData({ membros: membrosParaImprimir, igreja: db.igreja });
         setPrintMode('credenciais_lote');

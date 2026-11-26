@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useContext, createContext, useMemo, memo, useRef, isValidElement } from 'react';
 import { createPortal } from 'react-dom';
+import { appConfirm } from '../utils/appDialogs';
 import { 
   LayoutDashboard, Users, Building2, CreditCard, FileText, Settings, 
   LogOut, ChevronDown, ChevronRight, Plus, Edit, Trash2, Printer, 
@@ -225,7 +226,7 @@ const ModuleAcessosPortal = () => {
 
     const handleClearLogs = async () => {
         if (!db.portal_acessos || db.portal_acessos.length === 0) return addToast("Não há logs para limpar.", "info");
-        if (!confirm("Tem certeza que deseja apagar permanentemente todo o histórico de monitoramento?")) return;
+        if (!(await appConfirm({ title: 'Limpar Histórico', message: "Tem certeza que deseja apagar permanentemente todo o histórico de monitoramento?", variant: 'danger' }))) return;
         
         try {
             for (let s of db.portal_acessos) {

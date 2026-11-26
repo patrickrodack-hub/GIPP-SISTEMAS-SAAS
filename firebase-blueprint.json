@@ -5,19 +5,67 @@
       "description": "Registro de tarefa e escala ministerial de membros da igreja",
       "type": "object",
       "properties": {
-        "id": { "type": "string", "description": "Identificador único da tarefa" },
-        "descricao": { "type": "string", "description": "Descrição detalhada da tarefa ou escala" },
-        "categoria": { "type": "string", "description": "Departamento ou categoria ministerial" },
-        "data": { "type": "string", "description": "Data agendada da tarefa no formato YYYY-MM-DD" },
-        "hora": { "type": "string", "description": "Horário previsto" },
-        "status": { "type": "string", "description": "Status de execução da tarefa" },
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_.\\-]+$", "description": "Identificador único da tarefa" },
+        "descricao": { "type": "string", "maxLength": 2000, "description": "Descrição detalhada da tarefa ou escala" },
+        "categoria": { "type": "string", "maxLength": 120, "description": "Departamento ou categoria ministerial" },
+        "data": { "type": "string", "maxLength": 32, "description": "Data agendada da tarefa no formato YYYY-MM-DD" },
+        "hora": { "type": "string", "maxLength": 16, "description": "Horário previsto" },
+        "status": { "type": "string", "maxLength": 64, "description": "Status de execução da tarefa" },
         "progresso": { "type": "number", "description": "Percentual de conclusão da tarefa" },
         "equipe": { "type": "array", "description": "Lista de membros escalados com status de presença" }
       },
       "required": ["descricao", "categoria"]
+    },
+    "Tenant": {
+      "title": "Igreja Tenant SaaS",
+      "description": "Registro mestre de congregação cliente no painel SaaS GIPP",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_.\\-]+$", "description": "Identificador único (appId) da congregação" },
+        "nome": { "type": "string", "maxLength": 200, "description": "Nome da igreja" },
+        "pastor": { "type": "string", "maxLength": 200, "description": "Pastor presidente" },
+        "cidade": { "type": "string", "maxLength": 120, "description": "Cidade da sede" },
+        "uf": { "type": "string", "maxLength": 10, "description": "Estado (UF)" },
+        "telefone": { "type": "string", "maxLength": 40, "description": "Telefone institucional" },
+        "licenca_status": { "type": "string", "enum": ["ativo", "suspenso", "teste", "bloqueado", "inativo"], "description": "Status da licença SaaS" },
+        "plano": { "type": "string", "maxLength": 40, "description": "Plano contratado" },
+        "ultimo_atualizacao": { "type": "string", "maxLength": 64, "description": "Timestamp ISO da última atualização" }
+      },
+      "required": ["id", "nome"]
+    },
+    "ChurchConfig": {
+      "title": "Configurações da Igreja",
+      "description": "Documento principal de configurações institucionais da congregação",
+      "type": "object",
+      "properties": {
+        "nome": { "type": "string", "maxLength": 300, "description": "Nome oficial da congregação" },
+        "email": { "type": "string", "maxLength": 254, "description": "E-mail institucional" }
+      }
+    },
+    "AuditLog": {
+      "title": "Log de Auditoria",
+      "description": "Registro imutável de ações administrativas e operacionais",
+      "type": "object",
+      "properties": {
+        "acao": { "type": "string", "maxLength": 120, "description": "Tipo da ação registrada" },
+        "detalhes": { "type": "string", "maxLength": 2000, "description": "Detalhes da operação" },
+        "usuario": { "type": "string", "maxLength": 200, "description": "Operador responsável" }
+      }
     }
   },
   "firestore": {
+    "/artifacts/GIPP_MASTER/public/data/tenants/{tenantId}": {
+      "schema": "Tenant",
+      "description": "Registro mestre de congregações SaaS"
+    },
+    "/artifacts/{appId}/public/data/settings/config": {
+      "schema": "ChurchConfig",
+      "description": "Configuração institucional da igreja"
+    },
+    "/artifacts/{appId}/public/data/auditoria_logs/{logId}": {
+      "schema": "AuditLog",
+      "description": "Trilha de auditoria imutável da congregação"
+    },
     "/artifacts/{appId}/public/data/tarefas/{tarefaId}": {
       "schema": "Tarefa",
       "description": "Escalas e tarefas operacionais da congregação"

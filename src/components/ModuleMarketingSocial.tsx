@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useContext, useMemo, useRef } from 'react';
+import { appAlert } from '../utils/appDialogs';
 import { 
     Send, Calendar, Image as ImageIcon, Video, FileText, 
     Smartphone, Facebook, Instagram, Linkedin, Clock, 
@@ -2735,7 +2736,7 @@ const ModuleMarketingSocial: React.FC = () => {
                                                 <td className="py-3 px-2 text-right whitespace-nowrap">
                                                     <button 
                                                         onClick={() => {
-                                                            alert(`-- PAYLOAD ENVIADO --\n${log.payload || 'Vazio'}\n\n-- RESPOSTA RECEBIDA --\n${log.response || 'Nenhuma'}`);
+                                                            appAlert(`-- PAYLOAD ENVIADO --\n${log.payload || 'Vazio'}\n\n-- RESPOSTA RECEBIDA --\n${log.response || 'Nenhuma'}`, 'info', 'Inspeção de Log');
                                                         }}
                                                         className="text-[10px] text-slate-400 hover:text-white underline"
                                                     >

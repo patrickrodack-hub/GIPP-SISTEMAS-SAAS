@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useContext, useMemo, memo } from 'react';
 import { createPortal } from 'react-dom';
+import { appAlert, appConfirm } from '../utils/appDialogs';
 import { 
   Settings, Save, Globe, Phone, Mail, Share2, Wallet, LayoutTemplate, 
   Sparkles, Loader2, Palette, Image as ImageIcon, Check, AlertTriangle, 
@@ -446,7 +447,7 @@ const ModuleConfiguracoesGerais = () => {
         const file = e.target.files[0];
         if (file) {
             if (file.size > 1000 * 1024) { 
-                alert("Para melhor carregamento, prefira imagens de até 1MB.");
+                appAlert("Para melhor carregamento, prefira imagens de até 1MB.", "warning");
                 return; 
             }
             const reader = new FileReader();
@@ -2334,8 +2335,8 @@ const ModuleConfiguracoesGerais = () => {
                                         </p>
                                     </div>
                                     <button
-                                        onClick={() => {
-                                            if (confirm("Deseja realmente limpar o histórico local de otimizações?")) {
+                                        onClick={async () => {
+                                            if (await appConfirm({ title: 'Limpar Histórico', message: "Deseja realmente limpar o histórico local de otimizações?", variant: 'danger' })) {
                                                 localStorage.removeItem('gipp_optimization_history');
                                                 setOptHistory([]);
                                                 addToast("Histórico limpo com sucesso.", "info");
