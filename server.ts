@@ -7,7 +7,6 @@ import path from "path";
 import fs from "fs";
 import webpush from "web-push";
 import { GoogleGenAI, Type } from "@google/genai";
-import { createServer as createViteServer } from "vite";
 import { initializeApp } from "firebase/app";
 import { getFirestore, collectionGroup, getDocs, doc, setDoc, query, limit, setLogLevel } from "firebase/firestore/lite";
 import { PDFDocument } from 'pdf-lib';
@@ -26,6 +25,74 @@ import { getFormattedBiblePassageARC } from './src/data/bibliaOfflineData';
 try {
     setLogLevel('silent');
 } catch (e) {}
+
+const IS_VERCEL = Boolean(process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME);
+const PRIMARY_GEMINI_MODEL = "gemini-4-hydrogen";
+const FALLBACK_GEMINI_MODEL = "gemini-3.1-flash-lite";
+const GEMINI_HTTP_OPTIONS = { headers: { 'User-Agent': 'aistudio-build' } };
+
+function sanitizeEnvKey(raw?: string): string {
+    const cleaned = String(raw || "").trim().replace(/^['"]|['"]$/g, "");
+    if (!cleaned || cleaned === "MY_GEMINI_API_KEY" || cleaned === "YOUR_API_KEY" || cleaned.length < 10) {
+        return "";
+    }
+    return cleaned;
+}
+
+function resolveServerGeminiKey(customKey?: string): string {
+    return (
+        sanitizeEnvKey(customKey) ||
+        sanitizeEnvKey(process.env.GEMINI_API_KEY) ||
+        sanitizeEnvKey(process.env.GOOGLE_API_KEY) ||
+        sanitizeEnvKey(process.env.GOOGLE_GENERATIVE_AI_API_KEY) ||
+        sanitizeEnvKey(process.env.VITE_GEMINI_API_KEY) ||
+        ""
+    );
+}
+
+function isSafePublicHttpUrl(rawUrl: string, allowedHostSuffixes?: string[]): boolean {
+    try {
+        const parsed = new URL(String(rawUrl || "").trim());
+        if (parsed.protocol !== "https:" && parsed.protocol !== "http:") return false;
+        const host = parsed.hostname.toLowerCase();
+        if (!host) return false;
+        if (
+            host === "localhost" ||
+            host.endsWith(".local") ||
+            host.endsWith(".internal") ||
+            host === "0.0.0.0" ||
+            host === "::1" ||
+            host.startsWith("127.") ||
+            host.startsWith("10.") ||
+            host.startsWith("192.168.") ||
+            host.startsWith("169.254.") ||
+            /^172\.(1[6-9]|2\d|3[01])\./.test(host) ||
+            host.startsWith("fc") ||
+            host.startsWith("fd") ||
+            host.startsWith("fe80")
+        ) {
+            return false;
+        }
+        if (allowedHostSuffixes && allowedHostSuffixes.length > 0) {
+            return allowedHostSuffixes.some(
+                (suffix) => host === suffix || host.endsWith(`.${suffix}`)
+            );
+        }
+        return true;
+    } catch {
+        return false;
+    }
+}
+
+async function fetchWithTimeout(url: string, init: RequestInit = {}, timeoutMs = 6500): Promise<Response> {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+        return await fetch(url, { ...init, signal: controller.signal });
+    } finally {
+        clearTimeout(timer);
+    }
+}
 
 const app = express();
 
@@ -141,15 +208,18 @@ const ipRequestCounts = new Map<string, ClientRateRecord>();
 const ipAiRequestCounts = new Map<string, ClientRateRecord>();
 
 // Limpeza periódica de memória de IPs inativos (a cada 5 minutos)
-setInterval(() => {
-    const now = Date.now();
-    ipRequestCounts.forEach((record, ip) => {
-        if (now > record.resetTime) ipRequestCounts.delete(ip);
-    });
-    ipAiRequestCounts.forEach((record, ip) => {
-        if (now > record.resetTime) ipAiRequestCounts.delete(ip);
-    });
-}, 5 * 60 * 1000);
+if (!IS_VERCEL) {
+    const rateCleanupTimer = setInterval(() => {
+        const now = Date.now();
+        ipRequestCounts.forEach((record, ip) => {
+            if (now > record.resetTime) ipRequestCounts.delete(ip);
+        });
+        ipAiRequestCounts.forEach((record, ip) => {
+            if (now > record.resetTime) ipAiRequestCounts.delete(ip);
+        });
+    }, 5 * 60 * 1000);
+    rateCleanupTimer.unref?.();
+}
 
 // Rate Limiter Geral (120 req/minuto por IP para tráfego de API)
 function generalRateLimiter(req: express.Request, res: express.Response, next: express.NextFunction) {
@@ -252,7 +322,7 @@ let apiUsageLogs: APILog[] = [
         status: "success",
         latency: 4200,
         cost: 0.0175,
-        details: "Análise doutrinária de 45 páginas PDF. Input: 228,400 tokens, Output: 1,200 tokens. (Modelo: gemini-3.5-flash)"
+        details: "Análise doutrinária de 45 páginas PDF. Input: 228,400 tokens, Output: 1,200 tokens. (Modelo: gemini-4-hydrogen)"
     },
     {
         id: "log-2",
@@ -374,9 +444,10 @@ app.get("/favicon.ico", (req, res) => {
 app.get("/health", (req, res) => {
     res.json({ 
         status: "ok", 
-        server: "Express Node.js", 
+        server: IS_VERCEL ? "Vercel Serverless Express" : "Express Node.js", 
         firestore: dbFirestore ? "connected" : "offline_cache",
-        gemini: !!process.env.GEMINI_API_KEY,
+        gemini: !!resolveServerGeminiKey(),
+        geminiModel: PRIMARY_GEMINI_MODEL,
         vapid: !!vapidPublicKey,
         uptime: Math.round(process.uptime()),
         timestamp: new Date().toISOString()
@@ -386,9 +457,10 @@ app.get("/health", (req, res) => {
 app.get("/api/health", (req, res) => {
     res.json({ 
         status: "ok", 
-        server: "Express Node.js", 
+        server: IS_VERCEL ? "Vercel Serverless Express" : "Express Node.js", 
         firestore: dbFirestore ? "connected" : "offline_cache",
-        gemini: !!process.env.GEMINI_API_KEY,
+        gemini: !!resolveServerGeminiKey(),
+        geminiModel: PRIMARY_GEMINI_MODEL,
         vapid: !!vapidPublicKey,
         uptime: Math.round(process.uptime()),
         timestamp: new Date().toISOString()
@@ -402,7 +474,7 @@ app.get("/api/system-diagnostics", async (req, res) => {
     const memUsage = process.memoryUsage();
     const serverDiagnostics = {
         status: "online",
-        engine: "Express Node.js",
+        engine: IS_VERCEL ? "Vercel Serverless Express" : "Express Node.js",
         nodeVersion: process.version,
         platform: process.platform,
         uptimeSeconds: Math.round(process.uptime()),
@@ -422,8 +494,7 @@ app.get("/api/system-diagnostics", async (req, res) => {
     }
 
     // 3. Verificação real de Chaves e Credenciais
-    const geminiKey = process.env.GEMINI_API_KEY || "";
-    const hasGemini = geminiKey.trim().length > 10;
+    const hasGemini = resolveServerGeminiKey().length > 10;
     const hasVapid = !!(vapidPublicKey && vapidPrivateKey);
     const hasGoogleOAuth = !!(process.env.GOOGLE_CLIENT_ID || process.env.VITE_GOOGLE_CLIENT_ID);
 
@@ -440,7 +511,7 @@ app.get("/api/system-diagnostics", async (req, res) => {
         },
         keys: {
             geminiApiKey: hasGemini ? "valid_configured" : "not_configured",
-            geminiModel: "gemini-3.5-flash",
+            geminiModel: PRIMARY_GEMINI_MODEL,
             vapidPushKeys: hasVapid ? "valid_configured" : "not_configured",
             googleOAuth: hasGoogleOAuth ? "configured" : "ready_client_gsi"
         },
@@ -522,7 +593,7 @@ app.post("/api/admin/api-cache-clear", (req, res) => {
 // ==========================================
 // PERSISTÊNCIA MULTI-TENANT SAAS E AUDITORIA DE IGREJAS
 // ==========================================
-const DATA_DIR = path.join(process.cwd(), 'data');
+const DATA_DIR = IS_VERCEL ? path.join('/tmp', 'gipp-data') : path.join(process.cwd(), 'data');
 const TENANTS_FILE = path.join(DATA_DIR, 'tenants.json');
 
 function getStoredTenants(): any[] {
@@ -790,60 +861,93 @@ function formatGeminiUserError(error: any): string {
     return `⚠️ ${errStr}`;
 }
 
+function normalizeGeminiConfig(model: string, config?: any): any {
+    if (!config) return undefined;
+    const cloned = { ...config };
+    if (model === PRIMARY_GEMINI_MODEL) {
+        delete cloned.temperature;
+        delete cloned.topP;
+        delete cloned.topK;
+    }
+    return cloned;
+}
+
 async function callGeminiWithFallback(params: {
     prompt: string | any[];
     customKey?: string;
     model?: string;
     config?: any;
 }): Promise<string> {
-    const { prompt, customKey, model = "gemini-3.8-flash", config } = params;
-    const primaryKey = (customKey && customKey.trim() !== "MY_GEMINI_API_KEY")
-        ? customKey.trim()
-        : (process.env.GEMINI_API_KEY || process.env.VITE_GEMINI_API_KEY || '');
-    const platformBackupKey = process.env.GEMINI_API_KEY || '';
+    const { prompt, customKey, model = PRIMARY_GEMINI_MODEL, config } = params;
+    const primaryKey = resolveServerGeminiKey(customKey);
+    const platformBackupKey = resolveServerGeminiKey();
 
-    if (!primaryKey || primaryKey === "MY_GEMINI_API_KEY" || primaryKey.trim() === "") {
+    if (!primaryKey) {
         throw new Error("A chave de API do Gemini não foi configurada nas variáveis de ambiente.");
     }
+
+    const sanitizedConfig = normalizeGeminiConfig(model, config);
 
     try {
         const ai = new GoogleGenAI({
             apiKey: primaryKey,
-            httpOptions: { headers: { 'User-Agent': 'aistudio-build-server' } }
+            httpOptions: GEMINI_HTTP_OPTIONS
         });
         const response = await ai.models.generateContent({
-            model: model,
+            model,
             contents: prompt as any,
-            config: config
+            config: sanitizedConfig
         });
         return response.text || "";
     } catch (err: any) {
         const errStr = String(err?.message || err || "");
-        // Se a chave primária falhou por restrição de serviço no Google Cloud e temos uma chave de plataforma diferente, recupera automaticamente
+
+        // 1. Se a chave primária falhou por restrição de serviço e existe uma chave de plataforma diferente, recupera automaticamente
         if (errStr.includes("API_KEY_SERVICE_BLOCKED") && platformBackupKey && platformBackupKey !== primaryKey) {
-            console.warn("[Gemini API] Chave primária falhou por API_KEY_SERVICE_BLOCKED. Recuperando automaticamente com a chave nativa do Google AI Studio...");
-            const fallbackAi = new GoogleGenAI({
-                apiKey: platformBackupKey,
-                httpOptions: { headers: { 'User-Agent': 'aistudio-build-server' } }
-            });
-            const response = await fallbackAi.models.generateContent({
-                model: model,
-                contents: prompt as any,
-                config: config
-            });
-            return response.text || "";
+            console.warn("[Gemini API] Chave primária falhou por API_KEY_SERVICE_BLOCKED. Recuperando automaticamente com a chave de ambiente...");
+            try {
+                const fallbackAi = new GoogleGenAI({
+                    apiKey: platformBackupKey,
+                    httpOptions: GEMINI_HTTP_OPTIONS
+                });
+                const response = await fallbackAi.models.generateContent({
+                    model,
+                    contents: prompt as any,
+                    config: sanitizedConfig
+                });
+                if (response.text) return response.text;
+            } catch (_) {}
         }
-        // Se atingiu limite de cota (429 / RESOURCE_EXHAUSTED), tenta modelo leve gemini-3.1-flash-lite sem search tool
-        if (errStr.includes("429") || errStr.includes("RESOURCE_EXHAUSTED")) {
+
+        // 2. Se falhou usando googleSearch tool (ex: ferramenta indisponível na conta ou erro 400/403/404), tenta novamente sem tools
+        if (sanitizedConfig && sanitizedConfig.tools) {
+            try {
+                const noToolsConfig = { ...sanitizedConfig };
+                delete noToolsConfig.tools;
+                const retryAi = new GoogleGenAI({
+                    apiKey: platformBackupKey || primaryKey,
+                    httpOptions: GEMINI_HTTP_OPTIONS
+                });
+                const retryResp = await retryAi.models.generateContent({
+                    model,
+                    contents: prompt as any,
+                    config: noToolsConfig
+                });
+                if (retryResp.text) return retryResp.text;
+            } catch (_) {}
+        }
+
+        // 3. Fallback automático para modelo leve gemini-3.1-flash-lite sem search tool (cota, 404, 429, 503 ou indisponibilidade momentânea)
+        if (model !== FALLBACK_GEMINI_MODEL) {
             try {
                 const liteAi = new GoogleGenAI({
                     apiKey: platformBackupKey || primaryKey,
-                    httpOptions: { headers: { 'User-Agent': 'aistudio-build-server' } }
+                    httpOptions: GEMINI_HTTP_OPTIONS
                 });
                 const liteConfig = config ? { ...config } : undefined;
                 if (liteConfig && liteConfig.tools) delete liteConfig.tools;
                 const liteResp = await liteAi.models.generateContent({
-                    model: "gemini-3.1-flash-lite",
+                    model: FALLBACK_GEMINI_MODEL,
                     contents: prompt as any,
                     config: liteConfig
                 });
@@ -858,11 +962,11 @@ app.post("/api/gemini/generate", async (req, res) => {
     const start = Date.now();
     try {
         const { prompt, key } = req.body;
-        const candidateKey = key || process.env.GEMINI_API_KEY || process.env.VITE_GEMINI_API_KEY;
+        const candidateKey = resolveServerGeminiKey(key);
 
-        if (!candidateKey || candidateKey === "MY_GEMINI_API_KEY" || candidateKey.trim() === "") {
+        if (!candidateKey) {
             res.json({
-                text: "⚠️ A chave de API do Gemini não foi configurada nas variáveis de ambiente. Por favor, acesse as Configurações do Sistema para ativá-la."
+                text: "⚠️ A chave de API do Gemini não foi configurada nas variáveis de ambiente do servidor (GEMINI_API_KEY)."
             });
             return;
         }
@@ -888,7 +992,7 @@ app.post("/api/gemini/generate", async (req, res) => {
         const responseText = await callGeminiWithFallback({
             prompt: String(prompt || ''),
             customKey: key,
-            model: "gemini-3.8-flash",
+            model: PRIMARY_GEMINI_MODEL,
             config
         });
 
@@ -900,7 +1004,7 @@ app.post("/api/gemini/generate", async (req, res) => {
         const respTokens = Math.ceil(responseText.length / 4);
         const estimatedCost = (promptTokens * 0.075 / 1000000) + (respTokens * 0.30 / 1000000);
 
-        trackApiCall("gemini", "Assistente Pastoral IA", "success", latency, estimatedCost, `Input: ${promptTokens} tokens, Output: ${respTokens} tokens. (gemini-3.8-flash)`);
+        trackApiCall("gemini", "Assistente Pastoral IA", "success", latency, estimatedCost, `Input: ${promptTokens} tokens, Output: ${respTokens} tokens. (${PRIMARY_GEMINI_MODEL})`);
 
         res.json({ text: responseText });
     } catch (error: any) {
@@ -1026,11 +1130,14 @@ async function searchCifraClubIndex(rawQuery: string): Promise<CifraSearchCandid
     if (!q) return [];
     try {
         const url = `https://solr.sscdn.co/cc/h2/?q=${encodeURIComponent(q)}`;
-        const resp = await fetch(url, {
+        const resp = await fetchWithTimeout(url, {
             headers: {
-                'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
+                'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+                'Accept': 'application/json, text/javascript, */*; q=0.01',
+                'Accept-Language': 'pt-BR,pt;q=0.9,en-US;q=0.8,en;q=0.7',
+                'Referer': 'https://www.cifraclub.com.br/'
             }
-        });
+        }, 6000);
         if (!resp.ok) return [];
         const rawText = await resp.text();
         const jsonStr = rawText.trim().replace(/^\(/, '').replace(/\);?\s*$/, '');
@@ -1087,12 +1194,20 @@ async function extractCifraFromCifraClub(
             foundArtist = best.artista || songArtist;
         }
 
-        const pageUrl = `https://www.cifraclub.com.br/${artistSlug}/${songSlug}/`;
-        const pageRes = await fetch(pageUrl, {
+        const safeSlugPattern = /^[a-z0-9-]+$/i;
+        if (!safeSlugPattern.test(artistSlug) || !safeSlugPattern.test(songSlug)) {
+            return null;
+        }
+
+        const pageUrl = `https://www.cifraclub.com.br/${encodeURIComponent(artistSlug)}/${encodeURIComponent(songSlug)}/`;
+        const pageRes = await fetchWithTimeout(pageUrl, {
             headers: {
-                'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
+                'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+                'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+                'Accept-Language': 'pt-BR,pt;q=0.9,en-US;q=0.8,en;q=0.7',
+                'Referer': 'https://www.cifraclub.com.br/'
             }
-        });
+        }, 7000);
         if (!pageRes.ok) return null;
 
         const html = await pageRes.text();
@@ -1153,9 +1268,12 @@ async function extractFromLrcLib(
 } | null> {
     try {
         const q = `${songTitle} ${songArtist}`.trim();
-        const res = await fetch(`https://lrclib.net/api/search?q=${encodeURIComponent(q)}`, {
-            headers: { 'User-Agent': 'GIPP-Worship-System/1.0' }
-        });
+        const res = await fetchWithTimeout(`https://lrclib.net/api/search?q=${encodeURIComponent(q)}`, {
+            headers: {
+                'User-Agent': 'GIPP-Worship-System/2.0',
+                'Accept': 'application/json'
+            }
+        }, 6000);
         if (!res.ok) return null;
         const list = await res.json();
         if (!Array.isArray(list) || list.length === 0) return null;
@@ -1335,7 +1453,7 @@ REGRAS OBRIGATÓRIAS (CRÍTICO - NUNCA CORTE A CANÇÃO PELA METADE):
             responseText = await callGeminiWithFallback({
                 prompt,
                 customKey: key,
-                model: "gemini-3.8-flash",
+                model: PRIMARY_GEMINI_MODEL,
                 config
             });
         } catch (apiErr: any) {
@@ -1416,9 +1534,9 @@ app.post("/api/gemini/gerar-grau-teologia", async (req, res) => {
     const start = Date.now();
     try {
         const { tema, grau, nivel, nivelMinisterial } = req.body;
-        const apiKey = process.env.GEMINI_API_KEY || process.env.VITE_GEMINI_API_KEY;
+        const apiKey = resolveServerGeminiKey();
 
-        if (!apiKey || apiKey === "MY_GEMINI_API_KEY" || apiKey.trim() === "") {
+        if (!apiKey) {
             return res.json({
                 success: false,
                 message: "⚠️ A chave de API do Gemini não está configurada.",
@@ -1494,10 +1612,9 @@ ATENÇÃO: Retorne APENAS um JSON válido no formato abaixo, sem delimitadores m
         const responseText = await callGeminiWithFallback({
             prompt: prompt,
             customKey: apiKey,
-            model: "gemini-3.8-flash",
+            model: PRIMARY_GEMINI_MODEL,
             config: {
-                systemInstruction: "Você é um Professor e Doutor de Teologia Pentecostal Clássica, especialista na Declaração de Fé da CGADB/CPAD. Responda exclusivamente em formato JSON válido e parseável.",
-                temperature: 0.2
+                systemInstruction: "Você é um Professor e Doutor de Teologia Pentecostal Clássica, especialista na Declaração de Fé da CGADB/CPAD. Responda exclusivamente em formato JSON válido e parseável."
             }
         });
         let cleanJSON = responseText.trim();
@@ -1540,9 +1657,9 @@ app.post("/api/gemini/expandir-teologia", async (req, res) => {
     const start = Date.now();
     try {
         const { titulo, capituloCGADB, conteudoAtual, destaqueExegese, nivel } = req.body;
-        const apiKey = process.env.GEMINI_API_KEY || process.env.VITE_GEMINI_API_KEY;
+        const apiKey = resolveServerGeminiKey();
 
-        if (!apiKey || apiKey === "MY_GEMINI_API_KEY" || apiKey.trim() === "") {
+        if (!apiKey) {
             return res.json({
                 success: false,
                 message: "⚠️ Chave de API do Gemini não configurada."
@@ -1582,10 +1699,9 @@ Retorne em formato JSON estruturado:
         const responseText = await callGeminiWithFallback({
             prompt: prompt,
             customKey: apiKey,
-            model: "gemini-3.8-flash",
+            model: PRIMARY_GEMINI_MODEL,
             config: {
-                systemInstruction: "Você é um Professor Doutor em Teologia Bíblica e Sistemática da CGADB. Retorne exclusivamente JSON estruturado e válido.",
-                temperature: 0.2
+                systemInstruction: "Você é um Professor Doutor em Teologia Bíblica e Sistemática da CGADB. Retorne exclusivamente JSON estruturado e válido."
             }
         });
         let cleanJSON = responseText.trim();
@@ -1740,13 +1856,14 @@ async function fetchFromEscolaBiblicaDominicalOrg(params: {
         const controller = new AbortController();
         const timeout = setTimeout(() => controller.abort(), 5500);
 
-        // 1. Se o usuário informou uma URL específica de escolabiblicadominical.org, extrair o artigo direto
-        if (params.specificUrl && params.specificUrl.includes('escolabiblicadominical.org')) {
+        // 1. Se o usuário informou uma URL específica de escolabiblicadominical.org, extrair o artigo direto com validação estrita de host
+        if (params.specificUrl && isSafePublicHttpUrl(params.specificUrl, ['escolabiblicadominical.org'])) {
             const pageResp = await fetch(params.specificUrl, {
                 signal: controller.signal,
                 headers: {
-                    'User-Agent': 'Mozilla/5.0 (compatible; ADAutomacaoEBD/2.5; +https://escolabiblicadominical.org)',
-                    'Accept': 'text/html,application/xhtml+xml'
+                    'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+                    'Accept': 'text/html,application/xhtml+xml',
+                    'Accept-Language': 'pt-BR,pt;q=0.9'
                 }
             });
             if (pageResp.ok) {
@@ -2038,14 +2155,14 @@ async function fetchEBDSubsidiesFromBooksIndex(params: {
  * para permitir armazenamento imediato e livre de bloqueios CORS no cache IndexedDB do GIPP.
  */
 async function downloadImageAsBase64DataUri(imageUrl: string): Promise<string | null> {
-    if (!imageUrl || !imageUrl.startsWith('http')) return null;
+    if (!isSafePublicHttpUrl(imageUrl)) return null;
     try {
         const controller = new AbortController();
-        const timeout = setTimeout(() => controller.abort(), 5000);
+        const timeout = setTimeout(() => controller.abort(), 5500);
         const resp = await fetch(imageUrl, {
             signal: controller.signal,
             headers: {
-                'User-Agent': 'Mozilla/5.0 (compatible; GIPPSystem/2.5; +https://escolabiblicadominical.org)',
+                'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
                 'Accept': 'image/avif,image/webp,image/apng,image/*,*/*;q=0.8'
             }
         });
@@ -2083,18 +2200,19 @@ app.post("/api/ebd/buscar-capa-online", async (req, res) => {
         const cleanQuery = [revista, tituloLicao, subtitulo, trimestre].filter(Boolean).join(' ').trim() || 'Revista EBD Lições Bíblicas';
 
         // Se o usuário clicou para baixar uma URL específica da galeria de capas encontradas
-        if (directImageUrl && String(directImageUrl).startsWith('http')) {
-            const base64Img = await downloadImageAsBase64DataUri(String(directImageUrl).trim());
+        if (directImageUrl && isSafePublicHttpUrl(String(directImageUrl).trim())) {
+            const safeImgUrl = String(directImageUrl).trim();
+            const base64Img = await downloadImageAsBase64DataUri(safeImgUrl);
             return res.json({
                 success: true,
                 sourcePortal: 'https://escolabiblicadominical.org',
-                primaryCoverUrl: String(directImageUrl).trim(),
+                primaryCoverUrl: safeImgUrl,
                 primaryCoverBase64: base64Img,
                 covers: [
                     {
                         id: `ebd-cover-direct-${Date.now()}`,
                         title: String(revista || tituloLicao || 'Capa Revista EBD'),
-                        coverUrl: String(directImageUrl).trim(),
+                        coverUrl: safeImgUrl,
                         sourceUrl: 'https://escolabiblicadominical.org'
                     }
                 ]
@@ -2391,7 +2509,7 @@ app.post("/api/gemini/gerar-revista-ebd", async (req, res) => {
             forceRefresh
         } = req.body || {};
 
-        const apiKey = process.env.GEMINI_API_KEY || process.env.VITE_GEMINI_API_KEY;
+        const apiKey = resolveServerGeminiKey();
 
         const resolvedRevista = (revista || temaCentral || "Lições Bíblicas EBD").trim();
         const resolvedSubtitulo = (subtitulo || temaCentral || "").trim();
@@ -2468,7 +2586,7 @@ app.post("/api/gemini/gerar-revista-ebd", async (req, res) => {
         // 2. Construtor Teológico Determinístico Completo (Funciona 100% sem precisar de chave paga)
         const buildRichDeterministicMagazine = () => buildCompleteEBDLessonMarkdown(buildParams);
 
-        if (!apiKey || apiKey === "MY_GEMINI_API_KEY" || apiKey.trim() === "") {
+        if (!apiKey) {
             const generatedText = buildRichDeterministicMagazine();
             apiCache.set(cacheKey, { response: generatedText, timestamp: Date.now(), key: cacheKey });
             return res.json({
@@ -2524,7 +2642,7 @@ ${!capaExistente ? '3. No final da resposta, sugira uma URL de capa oficial no f
             const responseText = await callGeminiWithFallback({
                 prompt: prompt,
                 customKey: apiKey,
-                model: "gemini-3.8-flash",
+                model: PRIMARY_GEMINI_MODEL,
                 config: {
                     systemInstruction: `Você é o Comentarista Oficial (${finalAutor}) das Lições Bíblicas (${resolvedEditora}) e Professor Doutor em Teologia da CGADB, integrado à fonte de dados https://escolabiblicadominical.org. Gere o material de estudo completo e extenso para cada tópico e subtópico, 100% fiel aos dados informados pelo usuário.`,
                     tools: [{ googleSearch: {} }]
@@ -2619,9 +2737,9 @@ app.post("/api/gemini/analisar-ebd", async (req, res) => {
     const start = Date.now();
     try {
         const { fileData, mimeType, prompt, isValidation } = req.body;
-        const apiKey = process.env.GEMINI_API_KEY || process.env.VITE_GEMINI_API_KEY;
+        const apiKey = resolveServerGeminiKey();
 
-        if (!apiKey || apiKey === "MY_GEMINI_API_KEY" || apiKey.trim() === "") {
+        if (!apiKey) {
             res.json({
                 text: JSON.stringify({
                     conformidade: 100,
@@ -2644,18 +2762,8 @@ app.post("/api/gemini/analisar-ebd", async (req, res) => {
             return;
         }
 
-        const ai = new GoogleGenAI({
-            apiKey: apiKey,
-            httpOptions: {
-                headers: {
-                    'User-Agent': 'aistudio-build-server',
-                }
-            }
-        });
-
         const contents = [];
         let modifiedPrompt = prompt || '';
-        let fileDataToUse = fileData;
         let wasSliced = false;
         let originalPages = 0;
         let slicedPages = 0;
@@ -2689,39 +2797,15 @@ app.post("/api/gemini/analisar-ebd", async (req, res) => {
             contents.push({ text: modifiedPrompt });
         }
 
-        let responseText = "";
-        try {
-            const response = await ai.models.generateContent({
-                model: "gemini-3.8-flash",
-                contents: contents,
-                config: {
-                    systemInstruction: "Você é um assistente teológico e pedagógico especialista. Seu objetivo é analisar materiais da Escola Bíblica Dominical (EBD) ou validar conteúdos à luz da Declaração de Fé da CPAD. Retorne SOMENTE JSON, sem formatações de markdown adicionais.",
-                    responseMimeType: "application/json"
-                }
-            });
-            responseText = response.text || "";
-        } catch (callErr: any) {
-            const callErrStr = String(callErr?.message || callErr || "");
-            const platformKey = process.env.GEMINI_API_KEY || "";
-            if (callErrStr.includes("API_KEY_SERVICE_BLOCKED") && platformKey && platformKey !== apiKey) {
-                console.warn("[Gemini EBD API] Chave primária falhou por API_KEY_SERVICE_BLOCKED. Recuperando automaticamente com a chave nativa do Google AI Studio...");
-                const fallbackAi = new GoogleGenAI({
-                    apiKey: platformKey,
-                    httpOptions: { headers: { 'User-Agent': 'aistudio-build-server' } }
-                });
-                const response = await fallbackAi.models.generateContent({
-                    model: "gemini-3.8-flash",
-                    contents: contents,
-                    config: {
-                        systemInstruction: "Você é um assistente teológico e pedagógico especialista. Seu objetivo é analisar materiais da Escola Bíblica Dominical (EBD) ou validar conteúdos à luz da Declaração de Fé da CPAD. Retorne SOMENTE JSON, sem formatações de markdown adicionais.",
-                        responseMimeType: "application/json"
-                    }
-                });
-                responseText = response.text || "";
-            } else {
-                throw callErr;
+        const responseText = await callGeminiWithFallback({
+            prompt: contents,
+            customKey: apiKey,
+            model: PRIMARY_GEMINI_MODEL,
+            config: {
+                systemInstruction: "Você é um assistente teológico e pedagógico especialista. Seu objetivo é analisar materiais da Escola Bíblica Dominical (EBD) ou validar conteúdos à luz da Declaração de Fé da CPAD. Retorne SOMENTE JSON, sem formatações de markdown adicionais.",
+                responseMimeType: "application/json"
             }
-        }
+        });
 
         // Save to cache
         apiCache.set(cacheKey, { response: responseText, timestamp: Date.now(), key: cacheKey });
@@ -2732,7 +2816,7 @@ app.post("/api/gemini/analisar-ebd", async (req, res) => {
         const respTokens = Math.ceil(responseText.length / 4);
         const estimatedCost = (promptTokens * 0.075 / 1000000) + (respTokens * 0.30 / 1000000);
 
-        trackApiCall("gemini", "Análise de EBD (PDF da Revista)", "success", latency, estimatedCost, `Input: ${promptTokens} tokens, Output: ${respTokens} tokens. (gemini-3.8-flash)`);
+        trackApiCall("gemini", "Análise de EBD (PDF da Revista)", "success", latency, estimatedCost, `Input: ${promptTokens} tokens, Output: ${respTokens} tokens. (${PRIMARY_GEMINI_MODEL})`);
 
         res.json({ text: responseText });
     } catch (error: any) {
@@ -2786,16 +2870,16 @@ app.post("/api/financeiro/analisar-extrato", async (req, res) => {
     const start = Date.now();
     try {
         const { fileData, mimeType } = req.body;
-        const apiKey = process.env.GEMINI_API_KEY || process.env.VITE_GEMINI_API_KEY;
+        const apiKey = resolveServerGeminiKey();
 
         if (!fileData || !mimeType) {
             res.json({ error: "Parâmetros 'fileData' (base64) e 'mimeType' são obrigatórios." });
             return;
         }
 
-        if (!apiKey || apiKey === "MY_GEMINI_API_KEY" || apiKey.trim() === "") {
+        if (!apiKey) {
             res.json({
-                error: "A chave de API do Gemini ('GEMINI_API_KEY') não foi definida. Por favor, adicione-a nas configurações do GIPP."
+                error: "A chave de API do Gemini ('GEMINI_API_KEY') não foi definida nas variáveis de ambiente do servidor."
             });
             return;
         }
@@ -2809,15 +2893,6 @@ app.post("/api/financeiro/analisar-extrato", async (req, res) => {
             res.json(JSON.parse(cached.response));
             return;
         }
-
-        const ai = new GoogleGenAI({
-            apiKey: apiKey,
-            httpOptions: {
-                headers: {
-                    'User-Agent': 'aistudio-build-server',
-                }
-            }
-        });
 
         // Extrai a parte base64 pura caso o cliente envie com o prefixo data:...
         const base64Data = fileData.includes(",") ? fileData.split(",")[1] : fileData;
@@ -2843,9 +2918,10 @@ app.post("/api/financeiro/analisar-extrato", async (req, res) => {
                   "- forma_pagamento: Forma de pagamento estimada (ex: 'PIX', 'Transferência', 'Boleto', 'Dinheiro', 'Cartão' ou 'Outro')"
         };
 
-        const response = await ai.models.generateContent({
-            model: "gemini-3.8-flash",
-            contents: [filePart, textPart],
+        const textResponse = await callGeminiWithFallback({
+            prompt: [filePart, textPart],
+            customKey: apiKey,
+            model: PRIMARY_GEMINI_MODEL,
             config: {
                 responseMimeType: "application/json",
                 responseSchema: {
@@ -2867,7 +2943,6 @@ app.post("/api/financeiro/analisar-extrato", async (req, res) => {
             }
         });
 
-        const textResponse = response.text;
         if (!textResponse) {
             throw new Error("Resposta vazia da API do Gemini.");
         }
@@ -2881,7 +2956,7 @@ app.post("/api/financeiro/analisar-extrato", async (req, res) => {
         const respTokens = Math.ceil(textResponse.length / 4);
         const estimatedCost = (promptTokens * 0.075 / 1000000) + (respTokens * 0.30 / 1000000);
 
-        trackApiCall("gemini", "Análise de Extrato Bancário", "success", latency, estimatedCost, `Input: ${promptTokens} tokens, Output: ${respTokens} tokens. (gemini-3.8-flash)`);
+        trackApiCall("gemini", "Análise de Extrato Bancário", "success", latency, estimatedCost, `Input: ${promptTokens} tokens, Output: ${respTokens} tokens. (${PRIMARY_GEMINI_MODEL})`);
 
         res.json(JSON.parse(textResponse.trim()));
     } catch (error: any) {
@@ -3818,11 +3893,12 @@ app.get("/api/admin/api-keys-status", (req, res) => {
     const keys = [];
     
     // Check Gemini API
-    const geminiKey = process.env.GEMINI_API_KEY || process.env.VITE_GEMINI_API_KEY;
-    if (geminiKey && geminiKey.trim() !== "" && geminiKey !== "MY_GEMINI_API_KEY") {
+    const geminiKey = resolveServerGeminiKey();
+    if (geminiKey) {
         keys.push({
             name: "Gemini AI",
             enabled: true,
+            model: PRIMARY_GEMINI_MODEL,
             services: [
                 "Assistente Pastoral IA",
                 "Geração de Esboços e Sermões",
@@ -3830,13 +3906,15 @@ app.get("/api/admin/api-keys-status", (req, res) => {
                 "Análise de Extrato Financeiro por IA",
                 "Aconselhamento e Mentoria IA",
                 "Roteiro de Culto Doméstico",
-                "Geração de Dinâmicas EBD"
+                "Geração de Dinâmicas EBD",
+                "Localizador de Cifras e Revistas EBD"
             ]
         });
     } else {
         keys.push({
             name: "Gemini AI",
             enabled: false,
+            model: PRIMARY_GEMINI_MODEL,
             services: [
                 "Assistente Pastoral IA",
                 "Geração de Esboços e Sermões",
@@ -3844,7 +3922,8 @@ app.get("/api/admin/api-keys-status", (req, res) => {
                 "Análise de Extrato Financeiro por IA",
                 "Aconselhamento e Mentoria IA",
                 "Roteiro de Culto Doméstico",
-                "Geração de Dinâmicas EBD"
+                "Geração de Dinâmicas EBD",
+                "Localizador de Cifras e Revistas EBD"
             ]
         });
     }
@@ -3899,7 +3978,7 @@ app.get("/api/admin/api-keys-status", (req, res) => {
         });
     }
 
-    res.json({ success: true, keys });
+    res.json({ success: true, keys, runtime: IS_VERCEL ? "vercel_serverless" : "express_node" });
 });
 
 // Endpoint para testar conexão com as APIs em tempo real
@@ -3908,29 +3987,26 @@ app.post("/api/admin/test-api-connection", async (req, res) => {
     const start = Date.now();
     try {
         if (api === "gemini") {
-            const resolvedKey = key || process.env.GEMINI_API_KEY || process.env.VITE_GEMINI_API_KEY;
-            if (!resolvedKey || resolvedKey.trim() === "" || resolvedKey === "MY_GEMINI_API_KEY") {
+            const resolvedKey = resolveServerGeminiKey(key);
+            if (!resolvedKey) {
                 trackApiCall("gemini", "Teste de Conexão", "error", 0, 0, "Chave de API do Gemini ausente ou padrão.");
-                return res.json({ success: false, message: "Chave não configurada ou vazia.", latency: 0 });
+                return res.json({ success: false, message: "Chave não configurada nas variáveis de ambiente (GEMINI_API_KEY).", latency: 0 });
             }
-            // Teste real usando o SDK oficial do Google GenAI
-            const ai = new GoogleGenAI({ apiKey: resolvedKey.trim() });
-            const response = await ai.models.generateContent({
-                model: "gemini-3.8-flash",
-                contents: "Diga apenas a palavra 'PONG'",
+            const text = await callGeminiWithFallback({
+                prompt: "Diga apenas a palavra 'PONG'",
+                customKey: resolvedKey,
+                model: PRIMARY_GEMINI_MODEL,
                 config: {
-                    maxOutputTokens: 5,
-                    temperature: 0.1
+                    maxOutputTokens: 16
                 }
             });
-            const text = response.text || "";
             const latency = Date.now() - start;
-            trackApiCall("gemini", "Teste de Conexão", "success", latency, 0.00001, "Teste de integridade bem-sucedido (gemini-3.8-flash).");
+            trackApiCall("gemini", "Teste de Conexão", "success", latency, 0.00001, `Teste de integridade bem-sucedido (${PRIMARY_GEMINI_MODEL}).`);
             return res.json({
                 success: true,
-                message: `Conexão bem sucedida com o modelo gemini-3.8-flash! Retorno da IA: "${text.trim()}"`,
+                message: `Conexão bem sucedida com o modelo ${PRIMARY_GEMINI_MODEL}! Retorno da IA: "${text.trim()}"`,
                 latency,
-                details: { model: "gemini-3.8-flash", version: "3.8", response: text.trim() }
+                details: { model: PRIMARY_GEMINI_MODEL, runtime: IS_VERCEL ? "Vercel Serverless" : "Express Node.js", response: text.trim() }
             });
         } else if (api === "asaas") {
             const resolvedKey = key || process.env.ASAAS_API_KEY;
@@ -4181,9 +4257,11 @@ app.use((err: any, _req: express.Request, res: express.Response, next: express.N
 });
 
 async function start() {
-    if (process.env.NODE_ENV !== "production") {
+    if (!IS_VERCEL && process.env.NODE_ENV !== "production") {
         console.log("[Vite] Inicializando servidor de desenvolvimento...");
         try {
+            const viteModuleName = "vite";
+            const { createServer: createViteServer } = await import(viteModuleName);
             const vite = await createViteServer({
                 server: { 
                     middlewareMode: true,
@@ -4197,7 +4275,7 @@ async function start() {
         } catch (err) {
             console.error("[Vite] Falha crítica ao inicializar o Vite:", err);
         }
-    } else {
+    } else if (!IS_VERCEL) {
         const distPath = path.join(process.cwd(), "dist");
         app.use(express.static(distPath));
         app.get("*", (req, res, next) => {
@@ -4263,7 +4341,7 @@ async function start() {
             } catch (err) {
                 console.error("[Serviço de Segundo Plano] Falha na verificação financeira diária programada:", err);
             }
-        }, 1000 * 60 * 60 * 24);
+        }, 1000 * 60 * 60 * 24).unref?.();
 
         // Agenda a checagem da agenda para rodar a cada 30 minutos (1800000 ms)
         setInterval(async () => {
@@ -4272,8 +4350,12 @@ async function start() {
             } catch (err) {
                 console.error("[Serviço de Segundo Plano] Falha na verificação programada da agenda:", err);
             }
-        }, 1000 * 60 * 30);
+        }, 1000 * 60 * 30).unref?.();
     });
 }
 
-start();
+if (!IS_VERCEL) {
+    start();
+}
+
+export default app;

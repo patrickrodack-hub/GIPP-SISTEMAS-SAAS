@@ -1,5 +1,6 @@
 import React, { useState, useMemo, useContext } from 'react';
 import { ChurchContext } from '../context/ChurchContext';
+import { appAlert } from '../utils/appDialogs';
 import { 
   BookOpen, Search, ChevronRight, HelpCircle, Users, Wallet, Calendar, 
   MapPin, Bell, Shield, Info, Download, Star, Settings, CheckCircle, 
@@ -900,7 +901,7 @@ Responda pura e estritamente com o objeto JSON estruturado acima para que eu pos
       doc.save('manual_ebook_completo_gipp.pdf');
     } catch (e) {
       console.error('PDF Conversion error:', e);
-      alert('Erro ao exportar PDF. Por favor, utilize o botão "Imprimir via Navegador" para salvar como PDF corporativo.');
+      appAlert('Erro ao exportar PDF. Por favor, utilize o botão "Imprimir via Navegador" para salvar como PDF corporativo.', 'error');
     }
   };
 
@@ -2827,7 +2828,7 @@ Responda pura e estritamente com o objeto JSON estruturado acima para que eu pos
       }
     } catch (err) {
       console.error(err);
-      alert('Erro ao exportar o PDF do material em modo leitura.');
+      appAlert('Erro ao exportar o PDF do material em modo leitura.', 'error');
     }
   };
 

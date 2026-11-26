@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { createPortal } from 'react-dom';
+import { appAlert } from '../utils/appDialogs';
 import { 
   Package, User, Phone, MessageCircle, CheckCircle2, Clock, 
   Store, AlertCircle, Printer, X, Check, ShieldCheck, DollarSign,
@@ -224,7 +225,7 @@ export default function LojaTratamentoModal({
   const handleNotifyWhatsApp = (tipo: 'recebido' | 'pago' | 'separado' | 'pronto' | 'entregue') => {
     const phone = (order.cliente_telefone || '').replace(/\D/g, '');
     if (!phone) {
-      alert("Telefone do cliente não cadastrado.");
+      appAlert("Telefone do cliente não cadastrado.", "warning");
       return;
     }
     let msg = '';

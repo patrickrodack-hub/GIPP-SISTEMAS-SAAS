@@ -4,6 +4,7 @@ import {
   QrCode, Copy, Check, AlertCircle, RefreshCw, X, ShieldCheck, 
   Sparkles, CheckCircle2, Clock, Zap, ArrowRight, Printer
 } from 'lucide-react';
+import { getAdminAuthHeaders } from '../services/adminSession';
 
 export interface ModalPixDinamicoProps {
   isOpen: boolean;
@@ -176,30 +177,34 @@ export const ModalPixDinamico: React.FC<ModalPixDinamicoProps> = ({
     setTimeout(() => setCopied(false), 3000);
   };
 
-  // Simulação de pagamento instantâneo para testes / sandbox
+  // Simulação de pagamento instantâneo para testes / sandbox (requer sessão administrativa do servidor)
   const handleSimularPagamento = async () => {
     if (!pixData?.txid || simulating) return;
     setSimulating(true);
+    setError(null);
     try {
-      const resp = await fetch(`/api/financeiro/pix/simular-pagamento/${pixData.txid}`, {
-        method: 'POST'
+      const resp = await fetch(`/api/financeiro/pix/simular-pagamento/${encodeURIComponent(pixData.txid)}`, {
+        method: 'POST',
+        headers: getAdminAuthHeaders()
       });
-      const data = await resp.json();
-      if (data.success) {
-        setPaymentStatus('RECEIVED');
-        const compId = data.comprovante || `SIMULA-${Date.now()}`;
-        setComprovante(compId);
-        if (onSuccess) {
-          onSuccess({
-            txid: pixData.txid,
-            valor,
-            comprovante: compId,
-            paidAt: data.paidAt || new Date().toISOString()
-          });
-        }
+      const data = await resp.json().catch(() => ({}));
+      if (!resp.ok || !data.success) {
+        setError(data.error || 'A simulação de pagamento PIX requer sessão administrativa ativa em ambiente de homologação.');
+        return;
+      }
+      setPaymentStatus('RECEIVED');
+      const compId = data.comprovante || `SIMULA-${Date.now()}`;
+      setComprovante(compId);
+      if (onSuccess) {
+        onSuccess({
+          txid: pixData.txid,
+          valor,
+          comprovante: compId,
+          paidAt: data.paidAt || new Date().toISOString()
+        });
       }
     } catch (err: any) {
-      alert("Erro ao simular: " + err.message);
+      setError('Erro ao simular pagamento PIX: ' + (err?.message || 'falha de comunicação.'));
     } finally {
       setSimulating(false);
     }

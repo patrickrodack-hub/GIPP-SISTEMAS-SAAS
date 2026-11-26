@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { appConfirm } from '../../utils/appDialogs';
 import { 
     Shield, CheckCircle2, AlertCircle, Award, UserCheck, 
     FileText, Calendar, Lock, BookOpen, Check, Save, UserCheck2,
@@ -85,7 +86,7 @@ export const TabDossiePastoral: React.FC<TabDossiePastoralProps> = ({
     };
 
     const handleEfetivar = async () => {
-        if (!window.confirm(`Confirma a EFETIVAÇÃO DA CONSAGRAÇÃO de ${candidato.nome} para ${nivel.nome.toUpperCase()}? Isto atualizará o cargo no cadastro oficial de membros da igreja.`)) {
+        if (!(await appConfirm({ title: 'Efetivar Consagração', message: `Confirma a EFETIVAÇÃO DA CONSAGRAÇÃO de ${candidato.nome} para ${nivel.nome.toUpperCase()}? Isto atualizará o cargo no cadastro oficial de membros da igreja.`, variant: 'success', confirmText: 'Efetivar Consagração' }))) {
             return;
         }
         setEfetivando(true);

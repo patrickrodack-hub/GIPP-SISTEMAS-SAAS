@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useContext, createContext, useMemo, memo, useRef, isValidElement } from 'react';
 import jsPDF from 'jspdf';
 import html2canvas from 'html2canvas';
+import { appConfirm } from '../utils/appDialogs';
 import { toPng, toJpeg, toBlob } from 'html-to-image';
 import { 
   PieChart, Pie, Cell, AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip, ResponsiveContainer, BarChart, Bar, Legend, LineChart, Line
@@ -521,7 +522,6 @@ const ModuleMinisterios = ({ initialTab = 1 }: { initialTab?: number }) => {
             }
 
             // 2. Busca Automática Multi-Fonte no Backend (Cifra Club Direto + LRCLIB + Gemini Grounding)
-            const clientKey = typeof window !== 'undefined' ? (localStorage.getItem('VITE_GEMINI_API_KEY') || '') : '';
             let obtainedText = "";
             let resolvedSongTitle = trimmedTitle;
             let resolvedArtistName = trimmedArtist;
@@ -536,8 +536,7 @@ const ModuleMinisterios = ({ initialTab = 1 }: { initialTab?: number }) => {
                         artista: trimmedArtist,
                         tom: targetTom,
                         ritmo: songRitmo,
-                        bpm: songBpm,
-                        key: clientKey || undefined
+                        bpm: songBpm
                     })
                 });
 
@@ -672,8 +671,8 @@ const ModuleMinisterios = ({ initialTab = 1 }: { initialTab?: number }) => {
         setNewFolderName('');
     };
 
-    const handleDeleteFolder = (folderName: string) => {
-        if (!confirm(`Deseja remover a pasta "${folderName}" do catálogo? As músicas não serão apagadas, passarão para "Sem pasta".`)) return;
+    const handleDeleteFolder = async (folderName: string) => {
+        if (!(await appConfirm({ title: 'Remover Pasta', message: `Deseja remover a pasta "${folderName}" do catálogo? As músicas não serão apagadas, passarão para "Sem pasta".`, variant: 'danger' }))) return;
         const updated = pastasRepertorio.filter(p => p !== folderName);
         setPastasRepertorio(updated);
         try { localStorage.setItem('louvor_pastas_repertorio', JSON.stringify(updated)); } catch(_) {}

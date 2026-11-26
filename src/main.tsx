@@ -2,6 +2,10 @@ import {StrictMode} from 'react';
 import {createRoot} from 'react-dom/client';
 import App from './App.tsx';
 import './index.css';
+import { installGlobalStorageQuotaGuard } from './utils/safeStorage';
+
+// Proteção global contra estouro de quota (QuotaExceededError) no localStorage
+installGlobalStorageQuotaGuard();
 
 // Proteção global contra "Uncaught TypeError: Illegal constructor"
 // O Chromium proíbe invocação de new Notification() dentro de iframes (como o ambiente de preview) e no Android

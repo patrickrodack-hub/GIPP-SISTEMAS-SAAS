@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useContext } from 'react';
+import { appAlert } from '../utils/appDialogs';
 import { 
   Tv, Radio, Play, Pause, ChevronLeft, ChevronRight, Eye, EyeOff, 
   Maximize2, Bell, BookOpen, Shield, X, Sparkles, Sliders, ExternalLink, 
@@ -233,7 +234,7 @@ Retorne EXCLUSIVAMENTE um JSON puro no formato:
         if (addToast) addToast('Apresentação gerada por IA carregada no Telão!', 'success');
       }
     } catch (e: any) {
-      alert('Erro ao gerar com IA: ' + e.message);
+      appAlert('Erro ao gerar com IA: ' + e.message, 'error');
     } finally {
       setLoadingAi(false);
     }

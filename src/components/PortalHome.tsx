@@ -1,6 +1,7 @@
 import { callGeminiAI } from "../services/geminiService";
 import { CURSOS_DISPONIVEIS as IMPORTED_CURSOS_DISPONIVEIS } from "./ModuleCoursesData";
 import React, { useState, useEffect, useContext, useMemo, useRef } from "react";
+import { appAlert } from "../utils/appDialogs";
 import { motion, AnimatePresence } from "motion/react";
 import { 
   Activity, ArrowRight, Award, Bell, BookOpen, BookOpenText, Calendar, Camera, 
@@ -956,7 +957,7 @@ const PortalHome = ({ user, db, setView }) => {
                                                 {devocional}
                                             </div>
                                             <div className="mt-6 flex gap-2 pt-4 border-t border-indigo-100/50">
-                                                <button onClick={() => { copyToClipboard(devocional); if (typeof window !== 'undefined') alert('Copiado para a área de transferência!'); }} className="flex-1 text-xs font-bold text-indigo-600 bg-white border border-indigo-200 px-3 py-2.5 rounded-xl shadow-sm hover:bg-indigo-50 transition-colors flex justify-center items-center gap-1.5"><Copy size={16}/> Copiar</button>
+                                                <button onClick={() => { copyToClipboard(devocional); appAlert('Copiado para a área de transferência!', 'success'); }} className="flex-1 text-xs font-bold text-indigo-600 bg-white border border-indigo-200 px-3 py-2.5 rounded-xl shadow-sm hover:bg-indigo-50 transition-colors flex justify-center items-center gap-1.5"><Copy size={16}/> Copiar</button>
                                                 <button onClick={gerarDevocional} disabled={loadingDev} className="text-xs font-bold text-slate-500 hover:text-indigo-600 transition-colors px-3 py-2.5 flex items-center gap-1.5 hover:bg-indigo-50 rounded-xl border border-transparent"><RefreshCw size={16}/></button>
                                             </div>
                                         </div>
@@ -1018,7 +1019,7 @@ const PortalHome = ({ user, db, setView }) => {
                                         {devocional}
                                     </div>
                                     <div className="mt-6 flex flex-wrap gap-3 pt-4 border-t border-indigo-100/60 justify-end">
-                                        <button onClick={() => { copyToClipboard(devocional); if (typeof window !== 'undefined') alert('Copiado para a área de transferência!'); }} className="text-xs font-bold text-indigo-600 bg-white border border-indigo-200 px-4 py-2.5 rounded-xl shadow-xs hover:bg-indigo-50 transition-colors flex items-center gap-1.5 cursor-pointer">
+                                        <button onClick={() => { copyToClipboard(devocional); appAlert('Copiado para a área de transferência!', 'success'); }} className="text-xs font-bold text-indigo-600 bg-white border border-indigo-200 px-4 py-2.5 rounded-xl shadow-xs hover:bg-indigo-50 transition-colors flex items-center gap-1.5 cursor-pointer">
                                             <Copy size={16}/> Copiar Mensagem
                                         </button>
                                         <button onClick={gerarDevocional} disabled={loadingDev} className="text-xs font-bold text-slate-600 hover:text-indigo-600 bg-white border border-slate-200 px-4 py-2.5 rounded-xl shadow-xs transition-colors flex items-center gap-1.5 cursor-pointer">
@@ -1214,7 +1215,7 @@ const PortalHome = ({ user, db, setView }) => {
                                         }
                                     });
                                     navigator.clipboard.writeText(relatorio);
-                                    if (typeof window !== 'undefined') alert('Relatório consolidado de conquistas copiado para a Área de Trabalho!');
+                                    appAlert('Relatório consolidado de conquistas copiado para a área de transferência!', 'success');
                                 }}
                                 className="w-full sm:w-auto px-4 py-2 border border-slate-200 hover:bg-slate-50 text-slate-600 rounded-xl text-[10px] font-black uppercase tracking-wider flex items-center justify-center gap-1.5 transition-all cursor-pointer shadow-2xs"
                             >
