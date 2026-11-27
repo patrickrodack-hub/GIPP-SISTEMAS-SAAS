@@ -806,7 +806,17 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                     addApiConsoleLog('error', apiType, `Erro de conexão/autenticação: ${resData.message}`);
                 }
             } else {
-                throw new Error(`Erro HTTP ${response.status}`);
+                const rawErr = await response.text().catch(() => '');
+                let detail = `Erro HTTP ${response.status}`;
+                try {
+                    const parsedErr = JSON.parse(rawErr);
+                    if (parsedErr?.error || parsedErr?.message) {
+                        detail = `${detail} (${parsedErr.error || parsedErr.message})`;
+                    }
+                } catch {
+                    if (rawErr && rawErr.length < 180) detail = `${detail} (${rawErr.trim()})`;
+                }
+                throw new Error(detail);
             }
         } catch (error: any) {
             const failedResult = { success: false, message: `Erro de comunicação: ${error.message || String(error)}` };

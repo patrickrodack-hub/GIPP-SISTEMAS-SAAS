@@ -11,15 +11,15 @@ import { initializeApp } from "firebase/app";
 import { getFirestore, collectionGroup, getDocs, doc, setDoc, query, limit, setLogLevel } from "firebase/firestore/lite";
 import { PDFDocument } from 'pdf-lib';
 import QRCode from 'qrcode';
-import { findAuthenticSong, transposeChordsInText } from './src/data/christianSongsDatabase';
+import { findAuthenticSong, transposeChordsInText } from './src/data/christianSongsDatabase.js';
 import {
     CATALOGO_OFICIAL_REVISTAS_EBD,
     resolveDogmaticChapter,
     build13LessonsForMagazine,
     buildCompleteEBDLessonMarkdown,
     ensureCompleteEBDLessonMarkdown
-} from './src/data/ebdCatalogDatabase';
-import { getFormattedBiblePassageARC } from './src/data/bibliaOfflineData';
+} from './src/data/ebdCatalogDatabase.js';
+import { getFormattedBiblePassageARC } from './src/data/bibliaOfflineData.js';
 
 // Suprime mensagens ruidosas de RestConnection RPC da biblioteca lite no console
 try {
@@ -139,6 +139,19 @@ const PORT = getPort();
 
 app.use(express.json({ limit: "50mb" }));
 app.use(express.urlencoded({ limit: "50mb", extended: true }));
+app.use((req, _res, next) => {
+    if (typeof req.body === "string") {
+        const trimmed = req.body.trim();
+        if (trimmed.startsWith("{") || trimmed.startsWith("[")) {
+            try {
+                req.body = JSON.parse(trimmed);
+            } catch {}
+        }
+    } else if (req.body === undefined || req.body === null) {
+        req.body = {};
+    }
+    next();
+});
 
 // --- BLINDAGEM DE PROCESSO & RESILIÊNCIA CONTRA FALHAS NÃO CAPTURADAS ---
 process.on("uncaughtException", (err) => {
@@ -3973,9 +3986,12 @@ app.get("/api/admin/api-keys-status", (req, res) => {
 
 // Endpoint para testar conexão com as APIs em tempo real
 app.post("/api/admin/test-api-connection", async (req, res) => {
-    const { api, key } = req.body;
     const start = Date.now();
+    let api = "gemini";
     try {
+        const body = req.body && typeof req.body === "object" ? req.body : {};
+        api = String(body.api || "gemini");
+        const key = body.key;
         if (api === "gemini") {
             const resolvedKey = resolveServerGeminiKey(key);
             if (!resolvedKey) {

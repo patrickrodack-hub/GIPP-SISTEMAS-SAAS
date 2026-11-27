@@ -10,8 +10,8 @@
  * 4. Versículos clássicos pré-categorizados para momentos litúrgicos do culto
  */
 
-import { getRawBibleArcBooks, RawBookJson } from './bibliaArcCompressed';
-import { getExactChapterVerseCount } from './bibleCanonicalVerseCounts';
+import { getRawBibleArcBooks, RawBookJson } from './bibliaArcCompressed.js';
+import { getExactChapterVerseCount } from './bibleCanonicalVerseCounts.js';
 
 export interface BibleBookInfo {
   id: string;

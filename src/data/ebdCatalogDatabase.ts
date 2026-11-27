@@ -8,7 +8,7 @@ import {
   resolveSingleVerseQuoteARC,
   getOfflineVerseText,
   parseBiblicalReference
-} from './bibliaOfflineData';
+} from './bibliaOfflineData.js';
 
 export interface EBDLicaoSumario {
   num?: number;
