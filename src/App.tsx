@@ -33,6 +33,7 @@ import {
 } from 'firebase/auth';
 
 import { preprocessImage, storeMedia, getMedia, clearMedia, fetchAndCacheEbdCoverFromEscolaBiblica, EBDCoverCandidate } from './lib/indexedDbService';
+import { serializeForLocalCache } from './utils/safeStorage';
 import { GippDocsIcon, GippSheetsIcon } from './components/GippOfficeIcons';
 import { 
     GoogleGLogo, GoogleMeetIcon, GoogleSheetsIcon, GoogleDocsIcon, 
@@ -8419,19 +8420,27 @@ export default function App() {
   useEffect(() => {
       try {
           if (db && db !== MOCK_DB && db.igreja) {
-              localStorage.setItem('gipp_portal_db_cache', JSON.stringify(db));
+              // Salva apenas um cache leve de metadados no localStorage (sem fotos Base64 pesadas e sem duplicar coleções da loja),
+              // pois o banco completo já é sincronizado online via Firebase Firestore + IndexedDB.
+              const compactCache = serializeForLocalCache(db, [
+                  'loja_pedidos',
+                  'loja_produtos',
+                  'loja_movimentacoes',
+                  'loja_transferencias'
+              ]);
+              localStorage.setItem('gipp_portal_db_cache', compactCache);
           }
           if (db?.loja_pedidos && Array.isArray(db.loja_pedidos)) {
-              localStorage.setItem('gipp_loja_pedidos', JSON.stringify(db.loja_pedidos));
+              localStorage.setItem('gipp_loja_pedidos', serializeForLocalCache(db.loja_pedidos));
           }
           if (db?.loja_produtos && Array.isArray(db.loja_produtos)) {
-              localStorage.setItem('gipp_loja_produtos', JSON.stringify(db.loja_produtos));
+              localStorage.setItem('gipp_loja_produtos', serializeForLocalCache(db.loja_produtos));
           }
           if (db?.loja_movimentacoes && Array.isArray(db.loja_movimentacoes)) {
-              localStorage.setItem('gipp_loja_movimentacoes', JSON.stringify(db.loja_movimentacoes));
+              localStorage.setItem('gipp_loja_movimentacoes', serializeForLocalCache(db.loja_movimentacoes));
           }
           if (db?.loja_transferencias && Array.isArray(db.loja_transferencias)) {
-              localStorage.setItem('gipp_loja_transferencias', JSON.stringify(db.loja_transferencias));
+              localStorage.setItem('gipp_loja_transferencias', serializeForLocalCache(db.loja_transferencias));
           }
       } catch (err) {
           console.warn("Could not sync DB state to localStorage cache:", err);
@@ -9457,19 +9466,8 @@ export default function App() {
           }
       });
 
-      let lastQuotaToastAt = 0;
-      const handleStorageQuotaWarning = () => {
-          const now = Date.now();
-          if (now - lastQuotaToastAt > 15000) {
-              lastQuotaToastAt = now;
-              addToast("Armazenamento local do navegador próximo do limite. Caches antigos foram otimizados automaticamente.", "warning");
-          }
-      };
-      window.addEventListener('gipp_storage_quota_warning', handleStorageQuotaWarning);
-
       return () => {
           unregister();
-          window.removeEventListener('gipp_storage_quota_warning', handleStorageQuotaWarning);
       };
   }, []);
 
