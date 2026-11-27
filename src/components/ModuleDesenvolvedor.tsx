@@ -698,7 +698,7 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                 {
                     name: "WhatsApp Cloud API (Meta)",
                     keyName: "VITE_WHATSAPP_TOKEN",
-                    enabled: whatsappActive,
+                    enabled: whatsappActive || backendKeys.find((k: any) => k.name === "WhatsApp Cloud API (Meta)")?.enabled,
                     isClientSide: true,
                     services: [
                         "Disparo de Informativos em Massa",
@@ -709,7 +709,7 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                 {
                     name: "Google Maps Platform",
                     keyName: "VITE_GOOGLE_MAPS_KEY",
-                    enabled: mapsActive,
+                    enabled: mapsActive || backendKeys.find((k: any) => k.name === "Google Maps Platform")?.enabled,
                     isClientSide: true,
                     services: [
                         "Localizador Geográfico de Pequenos Grupos",

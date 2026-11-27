@@ -1,85 +1,66 @@
-// Global in-app dialog & notification bridge replacing native window.alert / window.confirm.
-// Connected to GIPP's Toast system and ConfirmModal in App.tsx.
-
-export type AppToastType = 'success' | 'error' | 'info' | 'warning';
-
 export interface AppConfirmOptions {
   title?: string;
   message: string;
   confirmText?: string;
   cancelText?: string;
-  variant?: 'danger' | 'success' | 'primary' | 'info';
   hideCancel?: boolean;
+  variant?: 'danger' | 'warning' | 'success' | 'info' | 'primary';
+  onConfirm?: () => void;
+  onCancel?: () => void;
 }
 
-interface DialogHandlers {
-  notify: (message: string, type?: AppToastType) => void;
-  openConfirm: (options: AppConfirmOptions & { onConfirm: () => void; onCancel: () => void }) => void;
+interface RegisteredDialogHandlers {
+  notify: (message: string, type?: string) => void;
+  openConfirm: (options: AppConfirmOptions) => void;
 }
 
-let activeHandlers: DialogHandlers | null = null;
+let handlers: RegisteredDialogHandlers | null = null;
 
-export function registerAppDialogs(handlers: DialogHandlers): () => void {
-  activeHandlers = handlers;
+export function registerAppDialogs(nextHandlers: RegisteredDialogHandlers): () => void {
+  handlers = nextHandlers;
   return () => {
-    if (activeHandlers === handlers) {
-      activeHandlers = null;
+    if (handlers === nextHandlers) {
+      handlers = null;
     }
   };
 }
 
-export function appAlert(
-  message: string,
-  type: AppToastType = 'info',
-  modalTitle?: string
-): void {
-  const text = String(message ?? '').trim();
-  if (!text) return;
-
-  if (activeHandlers) {
-    // Use modal when an explicit title is requested or the message is multiline/long
-    if (modalTitle || text.includes('\n') || text.length > 180) {
-      activeHandlers.openConfirm({
-        title: modalTitle || (type === 'error' ? 'Atenção' : 'Informação'),
-        message: text,
-        confirmText: 'Fechar',
-        hideCancel: true,
-        variant: type === 'error' ? 'danger' : type === 'success' ? 'success' : 'info',
-        onConfirm: () => {},
-        onCancel: () => {},
-      });
-      return;
-    }
-    activeHandlers.notify(text, type);
+export function appAlert(message: string, type: string = 'info', _title?: string): void {
+  if (handlers?.notify) {
+    handlers.notify(message, type);
     return;
   }
-
-  console.warn('[GIPP Notice]', text);
+  console.info(`[AppAlert:${type}]`, message);
 }
 
-export function appConfirm(input: string | AppConfirmOptions): Promise<boolean> {
+export function appConfirm(optionsOrMessage: string | AppConfirmOptions): Promise<boolean> {
   const opts: AppConfirmOptions =
-    typeof input === 'string'
-      ? { title: 'Confirmação', message: input, variant: 'danger' }
-      : { title: 'Confirmação', variant: 'danger', ...input };
+    typeof optionsOrMessage === 'string'
+      ? { title: 'Confirmação', message: optionsOrMessage, variant: 'danger' }
+      : optionsOrMessage;
 
-  if (!activeHandlers) {
-    console.warn('[GIPP Confirm] Dialog handler not yet mounted for:', opts.message);
+  if (!handlers?.openConfirm) {
     return Promise.resolve(false);
   }
 
   return new Promise<boolean>((resolve) => {
     let settled = false;
-    const finish = (val: boolean) => {
+    const finish = (value: boolean) => {
       if (settled) return;
       settled = true;
-      resolve(val);
+      resolve(value);
     };
 
-    activeHandlers!.openConfirm({
+    handlers!.openConfirm({
       ...opts,
-      onConfirm: () => finish(true),
-      onCancel: () => finish(false),
+      onConfirm: () => {
+        opts.onConfirm?.();
+        finish(true);
+      },
+      onCancel: () => {
+        opts.onCancel?.();
+        finish(false);
+      },
     });
   });
 }

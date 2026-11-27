@@ -1,89 +1,97 @@
-import { isValidElement } from 'react';
-
-export const generatePixPayload = (pixKey: any, name = 'Igreja', city = 'Cidade', amount: any = null) => {
-  if (!pixKey) return '';
-  const sanitize = (str: string) =>
-    str
-      .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '')
-      .toUpperCase()
-      .trim();
-  const safeName = sanitize(name || 'IGREJA').substring(0, 25);
-  const safeCity = sanitize(city || 'CIDADE').substring(0, 15);
-  const safeKey = String(pixKey).trim();
-  const payloadFormat = '000201';
-  const pointOfInitiation = '010211';
-  const merchantAccountGui = '0014br.gov.bcb.pix';
-  const merchantAccountKey = '01' + safeKey.length.toString().padStart(2, '0') + safeKey;
-  const merchantAccountInfo = merchantAccountGui + merchantAccountKey;
-  const merchantAccountBlock = '26' + merchantAccountInfo.length.toString().padStart(2, '0') + merchantAccountInfo;
-  const merchantCategoryCode = '52040000';
-  const transactionCurrency = '5303986';
-  let transactionAmountBlock = '';
-  if (amount && parseFloat(amount) > 0) {
-    const amountStr = parseFloat(amount).toFixed(2);
-    transactionAmountBlock = '54' + amountStr.length.toString().padStart(2, '0') + amountStr;
-  }
-  const countryCode = '5802BR';
-  const merchantNameBlock = '59' + safeName.length.toString().padStart(2, '0') + safeName;
-  const merchantCityBlock = '60' + safeCity.length.toString().padStart(2, '0') + safeCity;
-  const additionalDataField = '0504GIPP';
-  const additionalDataBlock = '62' + additionalDataField.length.toString().padStart(2, '0') + additionalDataField;
-  const payloadToCrc =
-    payloadFormat +
-    pointOfInitiation +
-    merchantAccountBlock +
-    merchantCategoryCode +
-    transactionCurrency +
-    transactionAmountBlock +
-    countryCode +
-    merchantNameBlock +
-    merchantCityBlock +
-    additionalDataBlock +
-    '6304';
-  let crc = 0xffff;
-  for (let i = 0; i < payloadToCrc.length; i++) {
-    crc ^= payloadToCrc.charCodeAt(i) << 8;
-    for (let j = 0; j < 8; j++) {
-      if ((crc & 0x8000) !== 0) crc = (crc << 1) ^ 0x1021;
-      else crc = crc << 1;
-    }
-  }
-  const hex = (crc & 0xffff).toString(16).toUpperCase().padStart(4, '0');
-  return payloadToCrc + hex;
-};
-
-export const safeRender = (val: any) => {
-  if (val === null || val === undefined) return '';
-  if (isValidElement(val)) return val;
-  if (typeof val === 'string' || typeof val === 'number') return val;
-  if (typeof val === 'boolean') return val ? 'Sim' : 'Não';
-  if (typeof val === 'object' && val !== null) {
-    if (val?.label) return val.label;
-    if (val?.nome) return val.nome;
-    if (val?.titulo) return val.titulo;
-    if (val?.descricao) return val.descricao;
-    if (val?.value !== undefined) return val.value;
-    if (val.seconds !== undefined && val.nanoseconds !== undefined) {
-      return new Date(val.seconds * 1000).toLocaleDateString('pt-BR');
-    }
-    if (val.toDate && typeof val.toDate === 'function') {
+export function safeText(value: any): string {
+  if (value === null || value === undefined) return '';
+  if (typeof value === 'string') return value;
+  if (typeof value === 'number' || typeof value === 'boolean') return String(value);
+  if (value instanceof Date) return value.toISOString();
+  if (Array.isArray(value)) return value.map((item) => safeText(item)).filter(Boolean).join(', ');
+  if (typeof value === 'object') {
+    if (typeof value.nome === 'string') return value.nome;
+    if (typeof value.titulo === 'string') return value.titulo;
+    if (typeof value.label === 'string') return value.label;
+    if (typeof value.value === 'string' || typeof value.value === 'number') return String(value.value);
+    if (typeof value.seconds === 'number') {
       try {
-        return val.toDate().toLocaleDateString('pt-BR');
+        return new Date(value.seconds * 1000).toLocaleDateString('pt-BR');
       } catch {
         return '';
       }
     }
-    if (Array.isArray(val)) return `[${val.length} items]`;
-    return '';
+    try {
+      return JSON.stringify(value);
+    } catch {
+      return '';
+    }
   }
-  return String(val);
-};
+  return String(value);
+}
 
-export const safeText = (val: any): string => {
-  if (val === null || val === undefined) return '';
-  if (typeof val === 'object' && val !== null) {
-    return val?.nome || val?.label || (val?.value !== undefined ? String(val.value) : '');
+export function safeRender(value: any): string {
+  return safeText(value);
+}
+
+function formatEmvField(id: string, value: string): string {
+  const len = String(value.length).padStart(2, '0');
+  return `${id}${len}${value}`;
+}
+
+function crc16Ccitt(payload: string): string {
+  let crc = 0xffff;
+  for (let i = 0; i < payload.length; i++) {
+    crc ^= payload.charCodeAt(i) << 8;
+    for (let j = 0; j < 8; j++) {
+      if ((crc & 0x8000) !== 0) {
+        crc = ((crc << 1) ^ 0x1021) & 0xffff;
+      } else {
+        crc = (crc << 1) & 0xffff;
+      }
+    }
   }
-  return String(val);
-};
+  return crc.toString(16).toUpperCase().padStart(4, '0');
+}
+
+function stripDiacritics(str: string): string {
+  return str
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^A-Za-z0-9 .,-]/g, '')
+    .trim();
+}
+
+export function generatePixPayload(
+  chavePix: string,
+  nomeRecebedor: string = 'IGREJA',
+  cidade: string = 'SAO PAULO',
+  valor?: number | string,
+  txid: string = '***'
+): string {
+  const cleanKey = String(chavePix || '').trim();
+  const cleanName = (stripDiacritics(nomeRecebedor || 'IGREJA') || 'IGREJA').slice(0, 25);
+  const cleanCity = (stripDiacritics(cidade || 'BRASIL') || 'BRASIL').slice(0, 15);
+  const cleanTxid = (String(txid || '***').replace(/[^A-Za-z0-9*]/g, '') || '***').slice(0, 25);
+
+  const merchantAccount =
+    formatEmvField('00', 'br.gov.bcb.pix') +
+    formatEmvField('01', cleanKey);
+
+  const numericAmount =
+    valor !== undefined && valor !== null && valor !== '' ? Number(valor) : NaN;
+
+  let payload =
+    formatEmvField('00', '01') +
+    formatEmvField('26', merchantAccount) +
+    formatEmvField('52', '0000') +
+    formatEmvField('53', '986');
+
+  if (!Number.isNaN(numericAmount) && numericAmount > 0) {
+    payload += formatEmvField('54', numericAmount.toFixed(2));
+  }
+
+  payload +=
+    formatEmvField('58', 'BR') +
+    formatEmvField('59', cleanName) +
+    formatEmvField('60', cleanCity) +
+    formatEmvField('62', formatEmvField('05', cleanTxid)) +
+    '6304';
+
+  return payload + crc16Ccitt(payload);
+}
