@@ -40,19 +40,19 @@ const SyncStatusIndicator = ({ isOnline }: { isOnline: boolean }) => {
     return (
         <div className={`px-2.5 py-1 rounded-full border text-[10px] font-bold uppercase tracking-wider flex items-center gap-1.5 shadow-xs transition-all duration-300 select-none ${
             isOnline 
-                ? 'bg-white/10 text-white border-white/25' 
-                : 'bg-amber-500/20 text-amber-100 border-amber-500/25 animate-pulse'
+                ? 'bg-white/10 dark:bg-slate-900 text-white border-white/25 dark:border-slate-800' 
+                : 'bg-amber-500/20 text-amber-100 border-amber-500/25'
         }`}>
             {isOnline ? (
                 <>
-                    <Cloud className={`w-3.5 h-3.5 text-emerald-400 ${isSyncing ? 'animate-bounce' : ''}`} />
+                    <Cloud className={`w-3.5 h-3.5 text-emerald-400 ${isSyncing ? '' : ''}`} />
                     <span>
                         {isSyncing ? 'Sincronizando...' : minutesSinceSync === 0 ? 'Sincronizado' : `Sincronizado há ${minutesSinceSync} min`}
                     </span>
                 </>
             ) : (
                 <>
-                    <CloudOff className="w-3.5 h-3.5 text-amber-400 animate-pulse" />
+                    <CloudOff className="w-3.5 h-3.5 text-amber-400" />
                     <span>Offline (Salvo Local)</span>
                 </>
             )}
@@ -322,9 +322,9 @@ export const ModuleMidiaTab = ({
   return (
     <div className="h-full flex flex-col space-y-4 overflow-y-auto custom-scrollbar pr-2 pb-6">
       {/* Header Panel */}
-      <div className="bg-gradient-to-r from-teal-700 to-teal-900 text-white p-6 rounded-[2rem] shadow-md border border-teal-700/50 flex flex-wrap gap-4 items-center justify-between">
+      <div className="bg-gradient-to-r from-teal-700 to-teal-900 text-white p-6 rounded-2xl shadow-md border border-teal-700/50 flex flex-wrap gap-4 items-center justify-between">
         <div className="flex items-center gap-4">
-          <div className="p-4 bg-white/10 rounded-2xl backdrop-blur-md"><Video size={32}/></div>
+          <div className="p-4 bg-white/10 dark:bg-slate-900 rounded-2xl backdrop-blur-md"><Video size={32}/></div>
           <div>
             <div className="flex items-center gap-3 flex-wrap">
               <h3 className="font-extrabold text-2xl tracking-tight">Ministério de Mídia (Departamento Geral)</h3>
@@ -373,7 +373,7 @@ export const ModuleMidiaTab = ({
             <button
               type="button"
               onClick={() => setView('dashboard')}
-              className="px-4 py-2.5 bg-white/10 hover:bg-rose-600 hover:border-rose-600 text-white font-black text-xs rounded-2xl border border-white/20 shadow-md transition-all flex items-center gap-2 cursor-pointer active:scale-95"
+              className="px-4 py-2.5 bg-white/10 dark:bg-slate-900 hover:bg-rose-600 hover:border-rose-600 text-white font-black text-xs rounded-2xl border border-white/20 dark:border-slate-800 shadow-md transition-all flex items-center gap-2 cursor-pointer active:scale-95"
               title="Fechar o módulo e voltar ao Painel Geral"
             >
               <X size={16} />
@@ -384,12 +384,12 @@ export const ModuleMidiaTab = ({
       </div>
 
       {/* Media Sub tabs switcher */}
-      <div className="flex gap-2 border-b border-slate-200 pb-1 overflow-x-auto">
+      <div className="flex gap-2 border-b border-slate-200 dark:border-slate-800 pb-1 overflow-x-auto">
         {['holyrics', 'equipe', 'eventos', 'biblioteca', 'equipamentos', 'relatorios'].map((st) => (
           <button
             key={st}
             onClick={() => setSubTabMedia(st)}
-            className={`px-5 py-2.5 font-black text-xs uppercase tracking-wider rounded-xl transition-all whitespace-nowrap ${subTabMedia === st ? 'bg-teal-50 text-teal-700 border-b-2 border-teal-600' : 'text-slate-500 hover:text-teal-600'}`}
+            className={`px-5 py-2.5 font-black text-xs uppercase tracking-wider rounded-xl transition-all whitespace-nowrap ${subTabMedia === st ? 'bg-teal-50 dark:bg-teal-950/40 text-teal-700 dark:text-teal-300 border-b-2 border-teal-600' : 'text-slate-500 dark:text-slate-400 hover:text-teal-600 dark:hover:text-teal-300'}`}
           >
             {st === 'holyrics' && '📡 Holyrics (Telão & Púlpito)'}
             {st === 'equipe' && 'Escala & Equipe'}
@@ -408,11 +408,11 @@ export const ModuleMidiaTab = ({
       )}
 
       {subTabMedia === 'equipe' && (
-        <div className="flex-1 bg-white p-6 rounded-3xl border border-slate-100 shadow-sm overflow-hidden flex flex-col space-y-4">
+        <div className="flex-1 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-100 dark:border-slate-800 shadow-sm overflow-hidden flex flex-col space-y-4">
           <div className="flex justify-between items-center">
             <div>
-              <h4 className="font-black text-lg text-slate-800">Equipe Técnica de Mídia</h4>
-              <p className="text-xs text-slate-500">Fotógrafos, vídeomakers, operadores e editores com escala sincronizada</p>
+              <h4 className="font-black text-lg text-slate-800 dark:text-slate-100">Equipe Técnica de Mídia</h4>
+              <p className="text-xs text-slate-500 dark:text-slate-400">Fotógrafos, vídeomakers, operadores e editores com escala sincronizada</p>
             </div>
             <Button onClick={() => setShowEquipeModal(true)} variant="primary" className="!bg-teal-600 border-teal-700 text-white hover:bg-teal-700 flex items-center gap-2">
               <Plus size={16}/> Novo Integrante
@@ -422,7 +422,7 @@ export const ModuleMidiaTab = ({
           <div className="overflow-x-auto">
             <table className="w-full text-sm text-left border-collapse">
               <thead>
-                <tr className="bg-slate-50 text-xs font-bold uppercase text-slate-500">
+                <tr className="bg-slate-50 dark:bg-slate-800/50 text-xs font-bold uppercase text-slate-500 dark:text-slate-400">
                   <th className="p-4 rounded-l-xl">Integrante</th>
                   <th className="p-4">Função Principal</th>
                   <th className="p-4">Contato / Email</th>
@@ -437,26 +437,26 @@ export const ModuleMidiaTab = ({
                 ) : mediaEquipe.length === 0 ? (
                   <tr><td colSpan={6} className="p-8 text-center text-slate-400">Nenhum operador ou fotógrafo cadastrado neste módulo de mídia. Adicione um para iniciar as escalas.</td></tr>
                 ) : mediaEquipe.map((item: any) => (
-                  <tr key={item.id} className="border-b border-slate-100 hover:bg-slate-50/50">
-                    <td className="p-4 font-bold text-slate-850 flex items-center gap-2">
-                      <div className="w-8 h-8 rounded-full bg-teal-100 text-teal-700 flex items-center justify-center font-bold text-xs">
+                  <tr key={item.id} className="border-b border-slate-100 dark:border-slate-800 hover:bg-slate-50/50 dark:hover:bg-slate-800">
+                    <td className="p-4 font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2">
+                      <div className="w-8 h-8 rounded-full bg-teal-100 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300 flex items-center justify-center font-bold text-xs">
                         {item.nome.charAt(0).toUpperCase()}
                       </div>
                       {item.nome}
                     </td>
-                    <td className="p-4 font-semibold text-teal-700">{item.funcao}</td>
+                    <td className="p-4 font-semibold text-teal-700 dark:text-teal-300">{item.funcao}</td>
                     <td className="p-4">
-                      <div className="text-xs text-slate-600 font-medium">{item.telefone}</div>
+                      <div className="text-xs text-slate-600 dark:text-slate-300 font-medium">{item.telefone}</div>
                       <div className="text-[10px] text-slate-400">{item.email}</div>
                     </td>
-                    <td className="p-4 text-xs font-semibold text-slate-600">{item.disponibilidade}</td>
+                    <td className="p-4 text-xs font-semibold text-slate-600 dark:text-slate-300">{item.disponibilidade}</td>
                     <td className="p-4">
-                      <span className={`px-2.5 py-1 rounded-full text-[10px] font-black uppercase ${item.status === 'Ativo' ? 'bg-emerald-50 text-emerald-600 border border-emerald-200' : 'bg-slate-100 text-slate-500'}`}>
+                      <span className={`px-2.5 py-1 rounded-full text-[10px] font-black uppercase ${item.status === 'Ativo' ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800/70' : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400'}`}>
                         {item.status}
                       </span>
                     </td>
                     <td className="p-4 text-center">
-                      <button onClick={() => handleDeleteItem('midia_equipe', item.id)} className="text-slate-400 hover:text-red-500 p-1.5 rounded-lg hover:bg-red-50 transition-colors">
+                      <button onClick={() => handleDeleteItem('midia_equipe', item.id)} className="text-slate-400 hover:text-red-500 p-1.5 rounded-lg hover:bg-red-50 dark:hover:bg-red-950/60 transition-colors">
                         <Trash2 size={16}/>
                       </button>
                     </td>
@@ -469,11 +469,11 @@ export const ModuleMidiaTab = ({
       )}
 
       {subTabMedia === 'eventos' && (
-        <div className="flex-1 bg-white p-6 rounded-3xl border border-slate-100 shadow-sm overflow-hidden flex flex-col space-y-4">
+        <div className="flex-1 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-100 dark:border-slate-800 shadow-sm overflow-hidden flex flex-col space-y-4">
           <div className="flex justify-between items-center">
             <div>
-              <h4 className="font-black text-lg text-slate-800">Briefings & Checklist Técnico</h4>
-              <p className="text-xs text-slate-500">Organização técnica, pautas e controle de transmissão ao vivo por plataformas</p>
+              <h4 className="font-black text-lg text-slate-800 dark:text-slate-100">Briefings & Checklist Técnico</h4>
+              <p className="text-xs text-slate-500 dark:text-slate-400">Organização técnica, pautas e controle de transmissão ao vivo por plataformas</p>
             </div>
             <Button onClick={() => setShowEventoModal(true)} variant="primary" className="!bg-teal-600 border-teal-700 text-white hover:bg-teal-700 flex items-center gap-2">
               <Plus size={16}/> Agendar Briefing
@@ -484,29 +484,29 @@ export const ModuleMidiaTab = ({
             {loadingMediaEventos ? (
               <p className="text-center p-8 text-slate-400">Verificando agenda...</p>
             ) : mediaEventos.length === 0 ? (
-              <p className="text-center p-8 text-slate-400 border border-dashed border-slate-200 rounded-2xl">Sem briefings agendados. Crie o primeiro para gerenciar checklists de som, iluminação e live stream.</p>
+              <p className="text-center p-8 text-slate-400 border border-dashed border-slate-200 dark:border-slate-800 rounded-2xl">Sem briefings agendados. Crie o primeiro para gerenciar checklists de som, iluminação e live stream.</p>
             ) : (
               <div className="grid md:grid-cols-2 gap-4">
                 {mediaEventos.map((item: any) => (
-                  <div key={item.id} className="p-5 border border-slate-100 hover:border-slate-250 bg-white shadow-xs rounded-[2rem] flex flex-col justify-between space-y-4 relative">
+                  <div key={item.id} className="p-5 border border-slate-100 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-600 bg-white dark:bg-slate-900 shadow-xs rounded-2xl flex flex-col justify-between space-y-4 relative">
                     <button onClick={() => handleDeleteItem('midia_eventos', item.id)} className="absolute top-4 right-4 text-slate-400 hover:text-red-500 transition-colors">
                       <Trash2 size={16}/>
                     </button>
                     <div className="space-y-1">
-                      <div className="flex gap-2 items-center text-xs font-bold text-teal-600">
+                      <div className="flex gap-2 items-center text-xs font-bold text-teal-600 dark:text-teal-400">
                         <Activity size={14}/>
                         <span>{item.dataHora.replace('T', ' ')}</span>
                       </div>
-                      <h5 className="font-extrabold text-base text-slate-850">{item.titulo}</h5>
-                      <p className="text-xs text-slate-500 leading-relaxed font-semibold">{item.descricao}</p>
+                      <h5 className="font-extrabold text-base text-slate-800 dark:text-slate-100">{item.titulo}</h5>
+                      <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed font-semibold">{item.descricao}</p>
                     </div>
 
-                    <div className="pt-2 border-t border-slate-100 space-y-3">
+                    <div className="pt-2 border-t border-slate-100 dark:border-slate-800 space-y-3">
                       <div>
                         <span className="text-[10px] uppercase font-black tracking-wider text-slate-400 block mb-1">Canais / Transmissão</span>
                         <div className="flex gap-1.5 flex-wrap">
                           {item.streaming?.split(', ').map((str: any) => (
-                            <span key={str} className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-100 text-slate-700">{str}</span>
+                            <span key={str} className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">{str}</span>
                           ))}
                         </div>
                       </div>
@@ -514,24 +514,24 @@ export const ModuleMidiaTab = ({
                       <div>
                         <span className="text-[10px] uppercase font-black tracking-wider text-slate-400 block mb-1">Checklist de Equipamentos (Controle)</span>
                         <div className="grid grid-cols-2 gap-2 text-xs">
-                          <label className="flex items-center gap-1.5 text-slate-600 font-semibold pointer-events-none">
+                          <label className="flex items-center gap-1.5 text-slate-600 dark:text-slate-300 font-semibold pointer-events-none">
                             <input type="checkbox" checked={item.checklists?.audio} readOnly className="accent-teal-600" /> Sistema Som
                           </label>
-                          <label className="flex items-center gap-1.5 text-slate-600 font-semibold pointer-events-none">
+                          <label className="flex items-center gap-1.5 text-slate-600 dark:text-slate-300 font-semibold pointer-events-none">
                             <input type="checkbox" checked={item.checklists?.video} readOnly className="accent-teal-600" /> Câmeras/Vídeo
                           </label>
-                          <label className="flex items-center gap-1.5 text-slate-600 font-semibold pointer-events-none">
+                          <label className="flex items-center gap-1.5 text-slate-600 dark:text-slate-300 font-semibold pointer-events-none">
                             <input type="checkbox" checked={item.checklists?.iluminacao} readOnly className="accent-teal-600" /> Iluminação
                           </label>
-                          <label className="flex items-center gap-1.5 text-slate-600 font-semibold pointer-events-none">
+                          <label className="flex items-center gap-1.5 text-slate-600 dark:text-slate-300 font-semibold pointer-events-none">
                             <input type="checkbox" checked={item.checklists?.gravacao} readOnly className="accent-teal-600" /> Gravalive
                           </label>
                         </div>
                       </div>
 
                       <div className="pt-2">
-                        <span className="text-[10px] uppercase font-black text-teal-600 block">Operadores Escalados</span>
-                        <span className="text-xs text-slate-700 font-bold">{item.membrosEscalados}</span>
+                        <span className="text-[10px] uppercase font-black text-teal-600 dark:text-teal-400 block">Operadores Escalados</span>
+                        <span className="text-xs text-slate-700 dark:text-slate-200 font-bold">{item.membrosEscalados}</span>
                       </div>
                     </div>
                   </div>
@@ -543,11 +543,11 @@ export const ModuleMidiaTab = ({
       )}
 
       {subTabMedia === 'biblioteca' && (
-        <div className="flex-1 bg-white p-6 rounded-3xl border border-slate-100 shadow-sm overflow-hidden flex flex-col space-y-4">
+        <div className="flex-1 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-100 dark:border-slate-800 shadow-sm overflow-hidden flex flex-col space-y-4">
           <div className="flex justify-between items-center">
             <div>
-              <h4 className="font-black text-lg text-slate-800">Acervo & Biblioteca de Recursos</h4>
-              <p className="text-xs text-slate-500">Links para drive, templates de posts, vídeos brutos para edição e logomarcas</p>
+              <h4 className="font-black text-lg text-slate-800 dark:text-slate-100">Acervo & Biblioteca de Recursos</h4>
+              <p className="text-xs text-slate-500 dark:text-slate-400">Links para drive, templates de posts, vídeos brutos para edição e logomarcas</p>
             </div>
             <Button onClick={() => setShowBiblioModal(true)} variant="primary" className="!bg-teal-600 border-teal-700 text-white hover:bg-teal-700 flex items-center gap-2">
               <UploadCloud size={16}/> Upload / Gravar Link
@@ -557,7 +557,7 @@ export const ModuleMidiaTab = ({
           <div className="overflow-x-auto">
             <table className="w-full text-sm text-left border-collapse">
               <thead>
-                <tr className="bg-slate-50 text-xs font-bold uppercase text-slate-500">
+                <tr className="bg-slate-50 dark:bg-slate-800/50 text-xs font-bold uppercase text-slate-500 dark:text-slate-400">
                   <th className="p-4 rounded-l-xl">Arquivo/Link</th>
                   <th className="p-4">Categoria</th>
                   <th className="p-4">Tipo</th>
@@ -572,23 +572,23 @@ export const ModuleMidiaTab = ({
                 ) : mediaBiblioteca.length === 0 ? (
                   <tr><td colSpan={6} className="p-8 text-center text-slate-400">Nenhum recurso cadastrado nesta biblioteca. Armazene links para artes do Canva e pastas do Drive aqui.</td></tr>
                 ) : mediaBiblioteca.map((item: any) => (
-                  <tr key={item.id} className="border-b border-slate-100 hover:bg-slate-50/50">
-                    <td className="p-4 font-bold text-slate-850">
-                      <a href={item.url} target="_blank" rel="noopener noreferrer" className="text-teal-600 hover:underline flex items-center gap-1.5">
+                  <tr key={item.id} className="border-b border-slate-100 dark:border-slate-800 hover:bg-slate-50/50 dark:hover:bg-slate-800">
+                    <td className="p-4 font-bold text-slate-800 dark:text-slate-100">
+                      <a href={item.url} target="_blank" rel="noopener noreferrer" className="text-teal-600 dark:text-teal-400 hover:underline flex items-center gap-1.5">
                         <UploadCloud size={14}/>
                         {item.nome}
                       </a>
                     </td>
-                    <td className="p-4 text-xs font-semibold text-slate-500">{item.categoria}</td>
-                    <td className="p-4 text-xs font-semibold text-slate-600">{item.tipo}</td>
+                    <td className="p-4 text-xs font-semibold text-slate-500 dark:text-slate-400">{item.categoria}</td>
+                    <td className="p-4 text-xs font-semibold text-slate-600 dark:text-slate-300">{item.tipo}</td>
                     <td className="p-4 text-xs font-mono font-medium text-slate-400">{item.tamanho}</td>
                     <td className="p-4">
-                      <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${item.acesso === 'Público' ? 'bg-emerald-50 text-emerald-600' : 'bg-slate-100 text-slate-600'}`}>
+                      <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${item.acesso === 'Público' ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}`}>
                         {item.acesso}
                       </span>
                     </td>
                     <td className="p-4 text-center">
-                      <button onClick={() => handleDeleteItem('midia_biblioteca', item.id)} className="text-slate-400 hover:text-red-500 p-1.5 rounded-lg hover:bg-red-50 transition-colors">
+                      <button onClick={() => handleDeleteItem('midia_biblioteca', item.id)} className="text-slate-400 hover:text-red-500 p-1.5 rounded-lg hover:bg-red-50 dark:hover:bg-red-950/60 transition-colors">
                         <Trash2 size={16}/>
                       </button>
                     </td>
@@ -601,11 +601,11 @@ export const ModuleMidiaTab = ({
       )}
 
       {subTabMedia === 'equipamentos' && (
-        <div className="flex-1 bg-white p-6 rounded-3xl border border-slate-100 shadow-sm overflow-hidden flex flex-col space-y-4">
+        <div className="flex-1 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-100 dark:border-slate-800 shadow-sm overflow-hidden flex flex-col space-y-4">
           <div className="flex justify-between items-center">
             <div>
-              <h4 className="font-black text-lg text-slate-800">Aparato Técnico & Inventário de Ativos</h4>
-              <p className="text-xs text-slate-500">Câmeras, cartões SD, microfones de lapela, transmissores sem fio e lentes de cinema</p>
+              <h4 className="font-black text-lg text-slate-800 dark:text-slate-100">Aparato Técnico & Inventário de Ativos</h4>
+              <p className="text-xs text-slate-500 dark:text-slate-400">Câmeras, cartões SD, microfones de lapela, transmissores sem fio e lentes de cinema</p>
             </div>
             <Button onClick={() => setShowEquipModal(true)} variant="primary" className="!bg-teal-600 border-teal-700 text-white hover:bg-teal-700 flex items-center gap-2">
               <Plus size={16}/> Cadastrar Equipamento
@@ -615,7 +615,7 @@ export const ModuleMidiaTab = ({
           <div className="overflow-x-auto">
             <table className="w-full text-sm text-left border-collapse">
               <thead>
-                <tr className="bg-slate-50 text-xs font-bold uppercase text-slate-500">
+                <tr className="bg-slate-50 dark:bg-slate-800/50 text-xs font-bold uppercase text-slate-500 dark:text-slate-400">
                   <th className="p-4 rounded-l-xl">Equipamento</th>
                   <th className="p-4">Modelo / Ref</th>
                   <th className="p-4">Num. Série</th>
@@ -631,23 +631,23 @@ export const ModuleMidiaTab = ({
                 ) : mediaEquipamentos.length === 0 ? (
                   <tr><td colSpan={7} className="p-8 text-center text-slate-400">Sem equipamentos adicionados ao inventário. Cadastre suas lentes e câmeras para organizar manutenções preventivas.</td></tr>
                 ) : mediaEquipamentos.map((item: any) => (
-                  <tr key={item.id} className="border-b border-slate-100 hover:bg-slate-50/50">
-                    <td className="p-4 font-bold text-slate-800">{item.nome}</td>
-                    <td className="p-4 text-xs font-semibold text-slate-650">{item.modelo}</td>
+                  <tr key={item.id} className="border-b border-slate-100 dark:border-slate-800 hover:bg-slate-50/50 dark:hover:bg-slate-800">
+                    <td className="p-4 font-bold text-slate-800 dark:text-slate-100">{item.nome}</td>
+                    <td className="p-4 text-xs font-semibold text-slate-600 dark:text-slate-300">{item.modelo}</td>
                     <td className="p-4 text-xs font-mono text-slate-400">{item.serie}</td>
-                    <td className="p-4 text-xs font-semibold text-slate-500">{item.categoria}</td>
+                    <td className="p-4 text-xs font-semibold text-slate-500 dark:text-slate-400">{item.categoria}</td>
                     <td className="p-4">
                       <span className={`px-2.5 py-1 rounded-full text-[10px] font-black uppercase ${
-                        item.status === 'Excelente' ? 'bg-emerald-50 text-emerald-600' : 
-                        item.status === 'Bom' ? 'bg-indigo-50 text-indigo-600' : 
-                        'bg-amber-50 text-amber-600'
+                        item.status === 'Excelente' ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400' : 
+                        item.status === 'Bom' ? 'bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400' : 
+                        'bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400'
                       }`}>
                         {item.status}
                       </span>
                     </td>
-                    <td className="p-4 text-xs font-semibold text-slate-600">{item.ultimaRevisao}</td>
+                    <td className="p-4 text-xs font-semibold text-slate-600 dark:text-slate-300">{item.ultimaRevisao}</td>
                     <td className="p-4 text-center">
-                      <button onClick={() => handleDeleteItem('midia_equipamentos', item.id)} className="text-slate-400 hover:text-red-500 p-1.5 rounded-lg hover:bg-red-50 transition-colors">
+                      <button onClick={() => handleDeleteItem('midia_equipamentos', item.id)} className="text-slate-400 hover:text-red-500 p-1.5 rounded-lg hover:bg-red-50 dark:hover:bg-red-950/60 transition-colors">
                         <Trash2 size={16}/>
                       </button>
                     </td>
@@ -660,11 +660,11 @@ export const ModuleMidiaTab = ({
       )}
 
       {subTabMedia === 'relatorios' && (
-        <div className="flex-1 bg-white p-6 rounded-3xl border border-slate-100 shadow-sm flex flex-col space-y-6">
-          <div className="flex justify-between items-center bg-teal-50/40 p-4 rounded-2xl border border-teal-100/30">
+        <div className="flex-1 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-100 dark:border-slate-800 shadow-sm flex flex-col space-y-6">
+          <div className="flex justify-between items-center bg-teal-50/40 dark:bg-teal-950/40 p-4 rounded-2xl border border-teal-100/30 dark:border-teal-800/70">
             <div>
-              <h4 className="font-black text-lg text-teal-900">Métricas Consolidadas & Indicadores (KPI)</h4>
-              <p className="text-xs text-teal-800 font-semibold">Consumo e engajamento das transmissões ao vivo versus escalas de atuação</p>
+              <h4 className="font-black text-lg text-teal-900 dark:text-teal-200">Métricas Consolidadas & Indicadores (KPI)</h4>
+              <p className="text-xs text-teal-800 dark:text-teal-300 font-semibold">Consumo e engajamento das transmissões ao vivo versus escalas de atuação</p>
             </div>
             <Button onClick={handleProcessAnalytics} disabled={calculatingAnalytics} className="!bg-teal-600 border-teal-700 text-white hover:bg-teal-700 flex items-center gap-2">
               <Activity size={16} className={calculatingAnalytics ? 'animate-spin' : ''}/>
@@ -674,33 +674,33 @@ export const ModuleMidiaTab = ({
 
           {/* KPI Mini boxes */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <div className="p-5 bg-slate-50 rounded-2xl border border-slate-100/50 space-y-1">
+            <div className="p-5 bg-slate-50 dark:bg-slate-800/50 rounded-2xl border border-slate-100/50 dark:border-slate-800 space-y-1">
               <span className="text-[10px] font-black uppercase tracking-widest text-slate-400 block">Espectadores Semanal</span>
-              <p className="text-2xl font-black text-slate-800">{Math.round(4360 * engagementMultiplier)}</p>
+              <p className="text-2xl font-black text-slate-800 dark:text-slate-100">{Math.round(4360 * engagementMultiplier)}</p>
               <span className="text-[10px] font-semibold text-emerald-500 flex items-center gap-0.5">↑ 14% em relação ao mês anterior</span>
             </div>
-            <div className="p-5 bg-slate-50 rounded-2xl border border-slate-100/50 space-y-1">
+            <div className="p-5 bg-slate-50 dark:bg-slate-800/50 rounded-2xl border border-slate-100/50 dark:border-slate-800 space-y-1">
               <span className="text-[10px] font-black uppercase tracking-widest text-slate-400 block">Voluntários Engajados</span>
-              <p className="text-2xl font-black text-slate-800">{mediaEquipe.length || 23}</p>
-              <span className="text-[10px] font-semibold text-slate-500">Distribuição nas escalas semanais</span>
+              <p className="text-2xl font-black text-slate-800 dark:text-slate-100">{mediaEquipe.length || 23}</p>
+              <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400">Distribuição nas escalas semanais</span>
             </div>
-            <div className="p-5 bg-slate-50 rounded-2xl border border-slate-100/50 space-y-1">
+            <div className="p-5 bg-slate-50 dark:bg-slate-800/50 rounded-2xl border border-slate-100/50 dark:border-slate-800 space-y-1">
               <span className="text-[10px] font-black uppercase tracking-widest text-slate-400 block">Patrimônio Mídia (Geral)</span>
-              <p className="text-2xl font-black text-slate-800">{mediaEquipamentos.length || 24} Itens</p>
+              <p className="text-2xl font-black text-slate-800 dark:text-slate-100">{mediaEquipamentos.length || 24} Itens</p>
               <span className="text-[10px] font-semibold text-amber-500">3 necessitando revisão técnica</span>
             </div>
-            <div className="p-5 bg-slate-50 rounded-2xl border border-slate-100/50 space-y-1">
+            <div className="p-5 bg-slate-50 dark:bg-slate-800/50 rounded-2xl border border-slate-100/50 dark:border-slate-800 space-y-1">
               <span className="text-[10px] font-black uppercase tracking-widest text-slate-400 block">Retenção de Live Streams</span>
-              <p className="text-2xl font-black text-slate-800">42 Min.</p>
+              <p className="text-2xl font-black text-slate-800 dark:text-slate-100">42 Min.</p>
               <span className="text-[10px] font-semibold text-indigo-500">Média de tempo por usuário</span>
             </div>
           </div>
 
           {/* Interactive Recharts visual graphs */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-2">
-            <div className="p-6 border border-slate-100 rounded-3xl space-y-4">
+            <div className="p-6 border border-slate-100 dark:border-slate-800 rounded-3xl space-y-4">
               <div>
-                <h5 className="font-extrabold text-slate-800 text-sm">Visualizações Simultâneas por Plataforma (Média)</h5>
+                <h5 className="font-extrabold text-slate-800 dark:text-slate-100 text-sm">Visualizações Simultâneas por Plataforma (Média)</h5>
                 <p className="text-xs text-slate-400">Desempenho consolidado nos principais cultos da semana técnica</p>
               </div>
               <div className="h-64">
@@ -727,9 +727,9 @@ export const ModuleMidiaTab = ({
               </div>
             </div>
 
-            <div className="p-6 border border-slate-100 rounded-3xl space-y-4 animate-fade-in">
+            <div className="p-6 border border-slate-100 dark:border-slate-800 rounded-3xl space-y-4 animate-fade-in">
               <div>
-                <h5 className="font-extrabold text-slate-800 text-sm">Volume de Atuação e Voluntários por Setor</h5>
+                <h5 className="font-extrabold text-slate-800 dark:text-slate-100 text-sm">Volume de Atuação e Voluntários por Setor</h5>
                 <p className="text-xs text-slate-400">Total de escalas acumuladas nos últimos 30 dias de programação</p>
               </div>
               <div className="h-64">
@@ -746,18 +746,18 @@ export const ModuleMidiaTab = ({
               </div>
             </div>
 
-            <div className="lg:col-span-2 p-6 border border-slate-100 rounded-3xl grid md:grid-cols-2 gap-6 items-center">
+            <div className="lg:col-span-2 p-6 border border-slate-100 dark:border-slate-800 rounded-3xl grid md:grid-cols-2 gap-6 items-center">
               <div>
-                <h5 className="font-extrabold text-slate-800 text-sm mb-1">Estado de Conservação do Equipamento Técnico</h5>
+                <h5 className="font-extrabold text-slate-800 dark:text-slate-100 text-sm mb-1">Estado de Conservação do Equipamento Técnico</h5>
                 <p className="text-xs text-slate-400 mb-4">Divisão proporcional sobre o inventário catalogado para manutenção preventiva de câmeras, lentes, e mesas de som.</p>
                 <div className="space-y-2">
                   {dataGearStatus.map((g) => (
                     <div key={g.name} className="flex justify-between items-center text-xs">
-                      <span className="font-semibold text-slate-600 flex items-center gap-1.5">
+                      <span className="font-semibold text-slate-600 dark:text-slate-300 flex items-center gap-1.5">
                         <span className="w-2 h-2 rounded-full" style={{ backgroundColor: g.color }}></span>
                         {g.name}
                       </span>
-                      <span className="font-bold text-slate-800">{g.value} unidades</span>
+                      <span className="font-bold text-slate-800 dark:text-slate-100">{g.value} unidades</span>
                     </div>
                   ))}
                 </div>
@@ -792,7 +792,7 @@ export const ModuleMidiaTab = ({
         >
           <form onSubmit={handleAddTeammate} className="space-y-4">
             <div className="space-y-1">
-              <label className="text-xs font-black text-slate-600 uppercase">Vincular a Membro da Igreja (Opcional)</label>
+              <label className="text-xs font-black text-slate-600 dark:text-slate-300 uppercase">Vincular a Membro da Igreja (Opcional)</label>
               <select
                 value={selectedMembroId}
                 onChange={e => {
@@ -811,7 +811,7 @@ export const ModuleMidiaTab = ({
                     setEqEmail('');
                   }
                 }}
-                className="w-full text-sm p-3 border border-slate-200 rounded-xl focus:border-teal-500 focus:outline-none bg-white font-medium"
+                className="w-full text-sm p-3 border border-slate-200 dark:border-slate-800 rounded-xl focus:border-teal-500 focus:outline-none bg-white dark:bg-slate-900 font-medium"
               >
                 <option value="">-- Cadastro Avulso (Não-Membro / Manual) --</option>
                 {(db?.membros || []).map((m: any) => (
@@ -821,14 +821,14 @@ export const ModuleMidiaTab = ({
             </div>
 
             <div className="space-y-1">
-              <label className="text-xs font-black text-slate-600 uppercase">Nome Completo</label>
-              <input required type="text" value={eqNome} onChange={e => setEqNome(e.target.value)} placeholder="Ex: Samuel Silva de Paula" className="w-full text-sm p-3 border border-slate-200 rounded-xl focus:border-teal-500 focus:outline-none" />
+              <label className="text-xs font-black text-slate-600 dark:text-slate-300 uppercase">Nome Completo</label>
+              <input required type="text" value={eqNome} onChange={e => setEqNome(e.target.value)} placeholder="Ex: Samuel Silva de Paula" className="w-full text-sm p-3 border border-slate-200 dark:border-slate-800 rounded-xl focus:border-teal-500 focus:outline-none" />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-1">
-                <label className="text-xs font-black text-slate-600 uppercase">Função Principal</label>
-                <select value={eqFuncao} onChange={e => setEqFuncao(e.target.value)} className="w-full text-sm p-3 border border-slate-200 rounded-xl focus:border-teal-500 focus:outline-none bg-white">
+                <label className="text-xs font-black text-slate-600 dark:text-slate-300 uppercase">Função Principal</label>
+                <select value={eqFuncao} onChange={e => setEqFuncao(e.target.value)} className="w-full text-sm p-3 border border-slate-200 dark:border-slate-800 rounded-xl focus:border-teal-500 focus:outline-none bg-white dark:bg-slate-900">
                   <option>Fotógrafo</option>
                   <option>Cinegrafista / Vídeo</option>
                   <option>Operador de Som PA</option>
@@ -839,8 +839,8 @@ export const ModuleMidiaTab = ({
                 </select>
               </div>
               <div className="space-y-1">
-                <label className="text-xs font-black text-slate-600 uppercase">Status</label>
-                <select value={eqStatus} onChange={e => setEqStatus(e.target.value)} className="w-full text-sm p-3 border border-slate-200 rounded-xl focus:border-teal-500 focus:outline-none bg-white">
+                <label className="text-xs font-black text-slate-600 dark:text-slate-300 uppercase">Status</label>
+                <select value={eqStatus} onChange={e => setEqStatus(e.target.value)} className="w-full text-sm p-3 border border-slate-200 dark:border-slate-800 rounded-xl focus:border-teal-500 focus:outline-none bg-white dark:bg-slate-900">
                   <option>Ativo</option>
                   <option>Inativo</option>
                 </select>
@@ -849,18 +849,18 @@ export const ModuleMidiaTab = ({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-1">
-                <label className="text-xs font-black text-slate-600 uppercase">WhatsApp / Celular</label>
-                <input type="text" value={eqTelefone} onChange={e => setEqTelefone(e.target.value)} placeholder="Ex: (11) 98765-4321" className="w-full text-sm p-3 border border-slate-200 rounded-xl focus:border-teal-500 focus:outline-none" />
+                <label className="text-xs font-black text-slate-600 dark:text-slate-300 uppercase">WhatsApp / Celular</label>
+                <input type="text" value={eqTelefone} onChange={e => setEqTelefone(e.target.value)} placeholder="Ex: (11) 98765-4321" className="w-full text-sm p-3 border border-slate-200 dark:border-slate-800 rounded-xl focus:border-teal-500 focus:outline-none" />
               </div>
               <div className="space-y-1">
-                <label className="text-xs font-black text-slate-600 uppercase">Email</label>
-                <input type="email" value={eqEmail} onChange={e => setEqEmail(e.target.value)} placeholder="Ex: samuel@igreja.com" className="w-full text-sm p-3 border border-slate-200 rounded-xl focus:border-teal-500 focus:outline-none" />
+                <label className="text-xs font-black text-slate-600 dark:text-slate-300 uppercase">Email</label>
+                <input type="email" value={eqEmail} onChange={e => setEqEmail(e.target.value)} placeholder="Ex: samuel@igreja.com" className="w-full text-sm p-3 border border-slate-200 dark:border-slate-800 rounded-xl focus:border-teal-500 focus:outline-none" />
               </div>
             </div>
 
             <div className="space-y-1">
-              <label className="text-xs font-black text-slate-600 uppercase">Disponibilidade de Escala</label>
-              <input type="text" value={eqDisponibilidade} onChange={e => setEqDisponibilidade(e.target.value)} placeholder="Ex: Cultos de Domingo, Quintas à noite" className="w-full text-sm p-3 border border-slate-200 rounded-xl focus:border-teal-500 focus:outline-none" />
+              <label className="text-xs font-black text-slate-600 dark:text-slate-300 uppercase">Disponibilidade de Escala</label>
+              <input type="text" value={eqDisponibilidade} onChange={e => setEqDisponibilidade(e.target.value)} placeholder="Ex: Cultos de Domingo, Quintas à noite" className="w-full text-sm p-3 border border-slate-200 dark:border-slate-800 rounded-xl focus:border-teal-500 focus:outline-none" />
             </div>
 
             <div className="flex justify-end gap-3 pt-4 border-t border-slate-50">
@@ -886,68 +886,68 @@ export const ModuleMidiaTab = ({
           <form onSubmit={handleAddEventBriefing} className="space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-1">
-                <label className="text-xs font-black text-slate-600 uppercase">Título ou Tipo de Culto</label>
-                <input required type="text" value={evTitulo} onChange={e => setEvTitulo(e.target.value)} placeholder="Ex: Culto de Celebração de Domingo" className="w-full text-sm p-3 border border-slate-200 rounded-xl focus:border-teal-500 focus:outline-none" />
+                <label className="text-xs font-black text-slate-600 dark:text-slate-300 uppercase">Título ou Tipo de Culto</label>
+                <input required type="text" value={evTitulo} onChange={e => setEvTitulo(e.target.value)} placeholder="Ex: Culto de Celebração de Domingo" className="w-full text-sm p-3 border border-slate-200 dark:border-slate-800 rounded-xl focus:border-teal-500 focus:outline-none" />
               </div>
               <div className="space-y-1">
-                <label className="text-xs font-black text-slate-600 uppercase">Data e Horário</label>
-                <input required type="datetime-local" value={evDataHora} onChange={e => setEvDataHora(e.target.value)} className="w-full text-sm p-3 border border-slate-200 rounded-xl focus:border-teal-500 focus:outline-none" />
+                <label className="text-xs font-black text-slate-600 dark:text-slate-300 uppercase">Data e Horário</label>
+                <input required type="datetime-local" value={evDataHora} onChange={e => setEvDataHora(e.target.value)} className="w-full text-sm p-3 border border-slate-200 dark:border-slate-800 rounded-xl focus:border-teal-500 focus:outline-none" />
               </div>
             </div>
 
             <div className="space-y-1">
-              <label className="text-xs font-black text-slate-600 uppercase">Descrição da Pauta / Observações</label>
-              <textarea rows={2} value={evDescricao} onChange={e => setEvDescricao(e.target.value)} placeholder="Ex: Gravação de depoimentos de batismo no início e transmissão de encerramento da cantata de Páscoa." className="w-full text-sm p-3 border border-slate-200 rounded-xl focus:border-teal-500 focus:outline-none resize-none" />
+              <label className="text-xs font-black text-slate-600 dark:text-slate-300 uppercase">Descrição da Pauta / Observações</label>
+              <textarea rows={2} value={evDescricao} onChange={e => setEvDescricao(e.target.value)} placeholder="Ex: Gravação de depoimentos de batismo no início e transmissão de encerramento da cantata de Páscoa." className="w-full text-sm p-3 border border-slate-200 dark:border-slate-800 rounded-xl focus:border-teal-500 focus:outline-none resize-none" />
             </div>
 
             <div className="space-y-2">
-              <label className="text-xs font-black text-slate-600 uppercase block">Transmissão (Plataformas Multiselect)</label>
+              <label className="text-xs font-black text-slate-600 dark:text-slate-300 uppercase block">Transmissão (Plataformas Multiselect)</label>
               <div className="flex gap-4">
-                <label className="flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer">
+                <label className="flex items-center gap-2 text-xs font-bold text-slate-700 dark:text-slate-200 cursor-pointer">
                   <input type="checkbox" checked={evYouTube} onChange={e => setEvYouTube(e.target.checked)} className="accent-teal-600 w-4 h-4" /> YouTube Live
                 </label>
-                <label className="flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer">
+                <label className="flex items-center gap-2 text-xs font-bold text-slate-700 dark:text-slate-200 cursor-pointer">
                   <input type="checkbox" checked={evFacebook} onChange={e => setEvFacebook(e.target.checked)} className="accent-teal-600 w-4 h-4" /> Facebook Live
                 </label>
-                <label className="flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer">
+                <label className="flex items-center gap-2 text-xs font-bold text-slate-700 dark:text-slate-200 cursor-pointer">
                   <input type="checkbox" checked={evInstagram} onChange={e => setEvInstagram(e.target.checked)} className="accent-teal-600 w-4 h-4" /> Instagram Live
                 </label>
               </div>
             </div>
 
             <div className="space-y-2">
-              <label className="text-xs font-black text-slate-600 uppercase block">Checklist Preliminar Requerido</label>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-50 p-3 rounded-2xl border border-slate-100">
-                <label className="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+              <label className="text-xs font-black text-slate-600 dark:text-slate-300 uppercase block">Checklist Preliminar Requerido</label>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-50 dark:bg-slate-800/50 p-3 rounded-2xl border border-slate-100 dark:border-slate-800">
+                <label className="flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-200 cursor-pointer">
                   <input type="checkbox" checked={evCheckAud} onChange={e => setEvCheckAud(e.target.checked)} className="accent-teal-600" /> Afinação de Vozes / PA Som
                 </label>
-                <label className="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+                <label className="flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-200 cursor-pointer">
                   <input type="checkbox" checked={evCheckVid} onChange={e => setEvCheckVid(e.target.checked)} className="accent-teal-600" /> Cartões Vazios / Lentes Limpas
                 </label>
-                <label className="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+                <label className="flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-200 cursor-pointer">
                   <input type="checkbox" checked={evCheckLight} onChange={e => setEvCheckLight(e.target.checked)} className="accent-teal-600" /> Afinamento de Cenário & Luz
                 </label>
-                <label className="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+                <label className="flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-200 cursor-pointer">
                   <input type="checkbox" checked={evCheckRec} onChange={e => setEvCheckRec(e.target.checked)} className="accent-teal-600" /> Gravar Backup em SSD local
                 </label>
               </div>
             </div>
 
-            <div className="space-y-3 bg-slate-50 p-4 rounded-3xl border border-slate-200/60">
+            <div className="space-y-3 bg-slate-50 dark:bg-slate-800/50 p-4 rounded-3xl border border-slate-200/60 dark:border-slate-800">
               <div className="flex items-center justify-between">
-                <label className="text-xs font-black text-teal-800 uppercase flex items-center gap-1.5 mb-0">
+                <label className="text-xs font-black text-teal-800 dark:text-teal-300 uppercase flex items-center gap-1.5 mb-0">
                   <Users size={14} /> Equipe Escalada (Escala Técnica)
                 </label>
-                <span className="text-[10px] font-black text-teal-700 bg-teal-100/70 border border-teal-200/50 px-2 py-0.5 rounded-full">{evEscala.length} Integrantes</span>
+                <span className="text-[10px] font-black text-teal-700 dark:text-teal-300 bg-teal-100/70 dark:bg-teal-950/60 border border-teal-200/50 dark:border-teal-800/70 px-2 py-0.5 rounded-full">{evEscala.length} Integrantes</span>
               </div>
               
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 items-end">
                 <div className="space-y-1">
-                  <label className="block text-[10px] font-bold text-slate-500 uppercase">Pessoa</label>
+                  <label className="block text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase">Pessoa</label>
                   <select 
                     value={tempEscalaId} 
                     onChange={e => setTempEscalaId(e.target.value)}
-                    className="w-full text-xs p-2.5 bg-white border border-slate-200 rounded-xl focus:border-teal-500 focus:outline-none"
+                    className="w-full text-xs p-2.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl focus:border-teal-500 focus:outline-none"
                   >
                     <option value="">Selecione...</option>
                     {mediaEquipe && mediaEquipe.length > 0 && (
@@ -966,11 +966,11 @@ export const ModuleMidiaTab = ({
                 </div>
 
                 <div className="space-y-1">
-                  <label className="block text-[10px] font-bold text-slate-500 uppercase">Função da Escala</label>
+                  <label className="block text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase">Função da Escala</label>
                   <select
                     value={tempEscalaFuncao}
                     onChange={e => setTempEscalaFuncao(e.target.value)}
-                    className="w-full text-xs p-2.5 bg-white border border-slate-200 rounded-xl focus:border-teal-500 focus:outline-none"
+                    className="w-full text-xs p-2.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl focus:border-teal-500 focus:outline-none"
                   >
                     <option>Fotógrafo</option>
                     <option>Cinegrafista / Vídeo</option>
@@ -985,11 +985,11 @@ export const ModuleMidiaTab = ({
                 </div>
 
                 <div className="space-y-1">
-                  <label className="block text-[10px] font-bold text-slate-500 uppercase">Equipamento Vinculado</label>
+                  <label className="block text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase">Equipamento Vinculado</label>
                   <select
                     value={tempEscalaEquipamentoId}
                     onChange={e => setTempEscalaEquipamentoId(e.target.value)}
-                    className="w-full text-xs p-2.5 bg-white border border-slate-200 rounded-xl focus:border-teal-500 focus:outline-none"
+                    className="w-full text-xs p-2.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl focus:border-teal-500 focus:outline-none"
                   >
                     <option value="">Nenhum equipamento</option>
                     {(mediaEquipamentos || []).map((eq: any) => (
@@ -1045,18 +1045,18 @@ export const ModuleMidiaTab = ({
               {evEscala.length > 0 ? (
                 <div className="space-y-1.5 max-h-36 overflow-y-auto custom-scrollbar pt-1">
                   {evEscala.map((member, idx) => (
-                    <div key={idx} className="flex justify-between items-center bg-white px-3 py-2 rounded-xl border border-slate-200/50 shadow-xs animate-entrance">
+                    <div key={idx} className="flex justify-between items-center bg-white dark:bg-slate-900 px-3 py-2 rounded-xl border border-slate-200/50 dark:border-slate-800 shadow-xs animate-entrance">
                       <div className="flex items-center gap-2">
-                        <div className="w-5 h-5 rounded-full bg-teal-50 text-[10px] font-extrabold text-teal-700 flex items-center justify-center">
+                        <div className="w-5 h-5 rounded-full bg-teal-50 dark:bg-teal-950/40 text-[10px] font-extrabold text-teal-700 dark:text-teal-300 flex items-center justify-center">
                           {member.nome ? member.nome.charAt(0).toUpperCase() : '?'}
                         </div>
                         <div className="flex flex-wrap items-center gap-1.5">
-                          <span className="text-xs font-bold text-slate-700">{member.nome}</span>
-                          <span className="text-[10px] font-bold text-teal-600 bg-teal-50 border border-teal-100/70 px-1.5 py-0.5 rounded uppercase tracking-wide">
+                          <span className="text-xs font-bold text-slate-700 dark:text-slate-200">{member.nome}</span>
+                          <span className="text-[10px] font-bold text-teal-600 dark:text-teal-400 bg-teal-50 dark:bg-teal-950/40 border border-teal-100/70 dark:border-teal-800/70 px-1.5 py-0.5 rounded uppercase tracking-wide">
                             {member.funcao_escala}
                           </span>
                           {member.equipamentoNome && (
-                            <span className="text-[10px] font-bold text-amber-700 bg-amber-50/70 border border-amber-200/60 px-1.5 py-0.5 rounded tracking-wide flex items-center gap-1">
+                            <span className="text-[10px] font-bold text-amber-700 dark:text-amber-300 bg-amber-50/70 dark:bg-amber-950/40 border border-amber-200/60 dark:border-amber-800/70 px-1.5 py-0.5 rounded tracking-wide flex items-center gap-1">
                               🔧 {member.equipamentoNome}
                             </span>
                           )}
@@ -1069,7 +1069,7 @@ export const ModuleMidiaTab = ({
                           newTeam.splice(idx, 1);
                           setEvEscala(newTeam);
                         }}
-                        className="text-slate-400 hover:text-red-500 p-1 rounded hover:bg-slate-50 transition-colors"
+                        className="text-slate-400 hover:text-red-500 p-1 rounded hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
                       >
                         <Trash2 size={13} />
                       </button>
@@ -1077,7 +1077,7 @@ export const ModuleMidiaTab = ({
                   ))}
                 </div>
               ) : (
-                <p className="text-[10px] text-slate-400 italic text-center py-2 bg-white/60 rounded-xl border border-dashed border-slate-200/30">Nenhum operador voluntário escalado ainda.</p>
+                <p className="text-[10px] text-slate-400 italic text-center py-2 bg-white/60 dark:bg-slate-900 rounded-xl border border-dashed border-slate-200/30 dark:border-slate-800">Nenhum operador voluntário escalado ainda.</p>
               )}
             </div>
 
@@ -1103,14 +1103,14 @@ export const ModuleMidiaTab = ({
         >
           <form onSubmit={handleAddAsset} className="space-y-4">
             <div className="space-y-1">
-              <label className="text-xs font-black text-slate-600 uppercase">Nome da Arte / Recurso</label>
-              <input required type="text" value={biNome} onChange={e => setBiNome(e.target.value)} placeholder="Ex: Folder Campanha de Oração 2026" className="w-full text-sm p-3 border border-slate-200 rounded-xl focus:border-teal-500 focus:outline-none" />
+              <label className="text-xs font-black text-slate-600 dark:text-slate-300 uppercase">Nome da Arte / Recurso</label>
+              <input required type="text" value={biNome} onChange={e => setBiNome(e.target.value)} placeholder="Ex: Folder Campanha de Oração 2026" className="w-full text-sm p-3 border border-slate-200 dark:border-slate-800 rounded-xl focus:border-teal-500 focus:outline-none" />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-1">
-                <label className="text-xs font-black text-slate-600 uppercase">Categoria</label>
-                <select value={biCategoria} onChange={e => setBiCategoria(e.target.value)} className="w-full text-sm p-3 border border-slate-200 rounded-xl focus:border-teal-500 focus:outline-none bg-white">
+                <label className="text-xs font-black text-slate-600 dark:text-slate-300 uppercase">Categoria</label>
+                <select value={biCategoria} onChange={e => setBiCategoria(e.target.value)} className="w-full text-sm p-3 border border-slate-200 dark:border-slate-800 rounded-xl focus:border-teal-500 focus:outline-none bg-white dark:bg-slate-900">
                   <option>Cultos</option>
                   <option>Conferências</option>
                   <option>Campanhas</option>
@@ -1119,8 +1119,8 @@ export const ModuleMidiaTab = ({
                 </select>
               </div>
               <div className="space-y-1">
-                <label className="text-xs font-black text-slate-600 uppercase">Formato / Tipo</label>
-                <select value={biTipo} onChange={e => setBiTipo(e.target.value)} className="w-full text-sm p-3 border border-slate-200 rounded-xl focus:border-teal-500 focus:outline-none bg-white">
+                <label className="text-xs font-black text-slate-600 dark:text-slate-300 uppercase">Formato / Tipo</label>
+                <select value={biTipo} onChange={e => setBiTipo(e.target.value)} className="w-full text-sm p-3 border border-slate-200 dark:border-slate-800 rounded-xl focus:border-teal-500 focus:outline-none bg-white dark:bg-slate-900">
                   <option>Imagem PNG/JPG</option>
                   <option>Vídeo MP4</option>
                   <option>Arte Canva (Link)</option>
@@ -1132,12 +1132,12 @@ export const ModuleMidiaTab = ({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-1">
-                <label className="text-xs font-black text-slate-600 uppercase">Tamanho Estimado</label>
-                <input type="text" value={biTamanho} onChange={e => setBiTamanho(e.target.value)} placeholder="Ex: 12.4 MB" className="w-full text-sm p-3 border border-slate-200 rounded-xl focus:border-teal-500 focus:outline-none" />
+                <label className="text-xs font-black text-slate-600 dark:text-slate-300 uppercase">Tamanho Estimado</label>
+                <input type="text" value={biTamanho} onChange={e => setBiTamanho(e.target.value)} placeholder="Ex: 12.4 MB" className="w-full text-sm p-3 border border-slate-200 dark:border-slate-800 rounded-xl focus:border-teal-500 focus:outline-none" />
               </div>
               <div className="space-y-1">
-                <label className="text-xs font-black text-slate-600 uppercase">Controle de Acesso</label>
-                <select value={biAcesso} onChange={e => setBiAcesso(e.target.value)} className="w-full text-sm p-3 border border-slate-200 rounded-xl focus:border-teal-500 focus:outline-none bg-white">
+                <label className="text-xs font-black text-slate-600 dark:text-slate-300 uppercase">Controle de Acesso</label>
+                <select value={biAcesso} onChange={e => setBiAcesso(e.target.value)} className="w-full text-sm p-3 border border-slate-200 dark:border-slate-800 rounded-xl focus:border-teal-500 focus:outline-none bg-white dark:bg-slate-900">
                   <option>Somente Equipe</option>
                   <option>Público</option>
                   <option>Administração</option>
@@ -1146,8 +1146,8 @@ export const ModuleMidiaTab = ({
             </div>
 
             <div className="space-y-1">
-              <label className="text-xs font-black text-slate-600 uppercase">URL do Recurso / Google Drive / Canva Link</label>
-              <input type="url" value={biUrl} onChange={e => setBiUrl(e.target.value)} placeholder="Ex: https://drive.google.com/drive/folders/..." className="w-full text-sm p-3 border border-slate-200 rounded-xl focus:border-teal-500 focus:outline-none" />
+              <label className="text-xs font-black text-slate-600 dark:text-slate-300 uppercase">URL do Recurso / Google Drive / Canva Link</label>
+              <input type="url" value={biUrl} onChange={e => setBiUrl(e.target.value)} placeholder="Ex: https://drive.google.com/drive/folders/..." className="w-full text-sm p-3 border border-slate-200 dark:border-slate-800 rounded-xl focus:border-teal-500 focus:outline-none" />
             </div>
 
             <div className="flex justify-end gap-3 pt-4 border-t border-slate-50">
@@ -1172,7 +1172,7 @@ export const ModuleMidiaTab = ({
         >
           <form onSubmit={handleAddEquipment} className="space-y-4">
             <div className="space-y-1">
-              <label className="text-xs font-black text-slate-600 uppercase">Vincular a Bem do Patrimônio (Opcional)</label>
+              <label className="text-xs font-black text-slate-600 dark:text-slate-300 uppercase">Vincular a Bem do Patrimônio (Opcional)</label>
               <select
                 value={selectedPatrimonioId}
                 onChange={e => {
@@ -1192,7 +1192,7 @@ export const ModuleMidiaTab = ({
                     setEqpSerie('');
                   }
                 }}
-                className="w-full text-sm p-3 border border-slate-200 rounded-xl focus:border-teal-500 focus:outline-none bg-white font-medium"
+                className="w-full text-sm p-3 border border-slate-200 dark:border-slate-800 rounded-xl focus:border-teal-500 focus:outline-none bg-white dark:bg-slate-900 font-medium"
               >
                 <option value="">-- Cadastro Avulso (Não patrimoniado / Manufaturado) --</option>
                 {(db?.patrimonio || []).map((p: any) => (
@@ -1202,25 +1202,25 @@ export const ModuleMidiaTab = ({
             </div>
 
             <div className="space-y-1">
-              <label className="text-xs font-black text-slate-600 uppercase">Equipamento (Nome)</label>
-              <input required type="text" value={eqpNome} onChange={e => setEqpNome(e.target.value)} placeholder="Ex: Câmera Sony Mirrorless A7III" className="w-full text-sm p-3 border border-slate-200 rounded-xl focus:border-teal-500 focus:outline-none" />
+              <label className="text-xs font-black text-slate-600 dark:text-slate-300 uppercase">Equipamento (Nome)</label>
+              <input required type="text" value={eqpNome} onChange={e => setEqpNome(e.target.value)} placeholder="Ex: Câmera Sony Mirrorless A7III" className="w-full text-sm p-3 border border-slate-200 dark:border-slate-800 rounded-xl focus:border-teal-500 focus:outline-none" />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-1">
-                <label className="text-xs font-black text-slate-600 uppercase">Modelo / Marca</label>
-                <input type="text" value={eqpModelo} onChange={e => setEqpModelo(e.target.value)} placeholder="Ex: Sony Alpha" className="w-full text-sm p-3 border border-slate-200 rounded-xl focus:border-teal-500 focus:outline-none" />
+                <label className="text-xs font-black text-slate-600 dark:text-slate-300 uppercase">Modelo / Marca</label>
+                <input type="text" value={eqpModelo} onChange={e => setEqpModelo(e.target.value)} placeholder="Ex: Sony Alpha" className="w-full text-sm p-3 border border-slate-200 dark:border-slate-800 rounded-xl focus:border-teal-500 focus:outline-none" />
               </div>
               <div className="space-y-1">
-                <label className="text-xs font-black text-slate-600 uppercase">Num. de Série</label>
-                <input type="text" value={eqpSerie} onChange={e => setEqpSerie(e.target.value)} placeholder="Ex: SN-5489721-B" className="w-full text-sm p-3 border border-slate-200 rounded-xl focus:border-teal-500 focus:outline-none" />
+                <label className="text-xs font-black text-slate-600 dark:text-slate-300 uppercase">Num. de Série</label>
+                <input type="text" value={eqpSerie} onChange={e => setEqpSerie(e.target.value)} placeholder="Ex: SN-5489721-B" className="w-full text-sm p-3 border border-slate-200 dark:border-slate-800 rounded-xl focus:border-teal-500 focus:outline-none" />
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-1">
-                <label className="text-xs font-black text-slate-600 uppercase">Categoria</label>
-                <select value={eqpCategoria} onChange={e => setEqpCategoria(e.target.value)} className="w-full text-sm p-3 border border-slate-200 rounded-xl focus:border-teal-500 focus:outline-none bg-white">
+                <label className="text-xs font-black text-slate-600 dark:text-slate-300 uppercase">Categoria</label>
+                <select value={eqpCategoria} onChange={e => setEqpCategoria(e.target.value)} className="w-full text-sm p-3 border border-slate-200 dark:border-slate-800 rounded-xl focus:border-teal-500 focus:outline-none bg-white dark:bg-slate-900">
                   <option>Câmera</option>
                   <option>Lente</option>
                   <option>Microfone / Áudio</option>
@@ -1232,8 +1232,8 @@ export const ModuleMidiaTab = ({
                 </select>
               </div>
               <div className="space-y-1">
-                <label className="text-xs font-black text-slate-600 uppercase">Estado de Conservação</label>
-                <select value={eqpStatus} onChange={e => setEqpStatus(e.target.value)} className="w-full text-sm p-3 border border-slate-200 rounded-xl focus:border-teal-500 focus:outline-none bg-white">
+                <label className="text-xs font-black text-slate-600 dark:text-slate-300 uppercase">Estado de Conservação</label>
+                <select value={eqpStatus} onChange={e => setEqpStatus(e.target.value)} className="w-full text-sm p-3 border border-slate-200 dark:border-slate-800 rounded-xl focus:border-teal-500 focus:outline-none bg-white dark:bg-slate-900">
                   <option>Excelente</option>
                   <option>Bom</option>
                   <option>Necessita Manutenção</option>
@@ -1244,12 +1244,12 @@ export const ModuleMidiaTab = ({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-1">
-                <label className="text-xs font-black text-slate-600 uppercase">Última Revisão</label>
-                <input type="date" value={eqpUltRevisão} onChange={e => setEqpUltRevisão(e.target.value)} className="w-full text-sm p-3 border border-slate-200 rounded-xl focus:border-teal-500 focus:outline-none" />
+                <label className="text-xs font-black text-slate-600 dark:text-slate-300 uppercase">Última Revisão</label>
+                <input type="date" value={eqpUltRevisão} onChange={e => setEqpUltRevisão(e.target.value)} className="w-full text-sm p-3 border border-slate-200 dark:border-slate-800 rounded-xl focus:border-teal-500 focus:outline-none" />
               </div>
               <div className="space-y-1">
-                <label className="text-xs font-black text-slate-600 uppercase">Próxima Revisão Recomendada</label>
-                <input type="date" value={eqpProxRevisão} onChange={e => setEqpProxRevisão(e.target.value)} className="w-full text-sm p-3 border border-slate-200 rounded-xl focus:border-teal-500 focus:outline-none" />
+                <label className="text-xs font-black text-slate-600 dark:text-slate-300 uppercase">Próxima Revisão Recomendada</label>
+                <input type="date" value={eqpProxRevisão} onChange={e => setEqpProxRevisão(e.target.value)} className="w-full text-sm p-3 border border-slate-200 dark:border-slate-800 rounded-xl focus:border-teal-500 focus:outline-none" />
               </div>
             </div>
 

@@ -172,7 +172,7 @@ interface FieldState {
 }
 
 const ModuleCarteirinha = () => {
-  const { db, setDoc, doc, dbFirestore, appId, addToast, setPrintMode, setPrintData, setPreviewOpen } = useContext(ChurchContext);
+  const { db, setDoc, doc, dbFirestore, appId, addToast, setPrintMode, setPrintData, setPreviewOpen, theme: appTheme } = useContext(ChurchContext);
   
   const PRESET_TEMPLATES_DYNAMIC = useMemo(() => {
     const churchName = db?.igreja?.nome || '(Igreja do Cadastro)';
@@ -192,7 +192,7 @@ const ModuleCarteirinha = () => {
   }, [db?.igreja?.nome]);
 
   // High-level controls
-  const [themeMode, setThemeMode] = useState<'light' | 'dark'>('dark');
+  const [themeMode, setThemeMode] = useState<'light' | 'dark'>(appTheme === 'light' ? 'light' : 'dark');
   const [activeTab, setActiveTab] = useState<'editor' | 'batch_print' | 'projects'>('editor');
   const [isFullScreen, setIsFullScreen] = useState(false);
   const [zoom, setZoom] = useState(0.85);
@@ -662,99 +662,152 @@ const ModuleCarteirinha = () => {
   }, [db.membros, searchQuery]);
 
   const activeField = layout.fields.find(f => f.id === selectedFieldId);
+  const isDark = themeMode === 'dark';
 
   return (
-    <div className={`flex flex-col ${themeMode === 'dark' ? 'bg-slate-900 border-slate-700 text-white' : 'bg-slate-100 border-slate-200 text-slate-800'} overflow-hidden relative transition-all duration-300 ${isFullScreen ? 'fixed inset-0 z-[120] h-screen w-screen rounded-none' : 'h-[85vh] min-h-[650px] rounded-[2.5rem] shadow-2xl'}`}>
+    <div className={`flex flex-col border ${isDark ? 'bg-slate-900 border-slate-800 text-slate-100' : 'bg-slate-50 border-slate-200 text-slate-800'} overflow-hidden relative transition-colors duration-200 ${isFullScreen ? 'fixed inset-0 z-[120] h-screen w-screen rounded-none border-0' : 'h-[85vh] min-h-[650px] rounded-2xl shadow-sm'}`}>
       
       {/* 1. TOP CONTROL HEADER BAR */}
-      <div className={`h-20 border-b ${themeMode === 'dark' ? 'border-slate-800 bg-slate-950' : 'border-slate-200 bg-white'} flex items-center justify-between px-6 shrink-0 z-30 shadow-lg`}>
-        <div className="flex items-center gap-4">
-          <div className="bg-indigo-600 p-2.5 rounded-2xl text-white shadow-lg animate-pulse">
-            <IdCard size={22} />
+      <div className={`min-h-16 py-2.5 border-b ${isDark ? 'border-slate-800 bg-slate-950' : 'border-slate-200 bg-white'} flex flex-wrap items-center justify-between gap-3 px-4 md:px-5 shrink-0 z-30`}>
+        <div className="flex items-center gap-3 min-w-0">
+          <div className="w-10 h-10 bg-indigo-600 rounded-xl flex items-center justify-center text-white shadow-xs shrink-0">
+            <IdCard size={20} />
           </div>
-          <div>
+          <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <input 
-                type="text" 
-                value={projectName} 
-                onChange={(e) => setProjectName(e.target.value)} 
-                className={`bg-transparent font-black ${themeMode === 'dark' ? 'text-white' : 'text-slate-800'} text-sm border-b border-transparent focus:border-indigo-500 outline-none w-52 sm:w-64`}
-                placeholder="Nome do Modelo..." 
+              <input
+                type="text"
+                value={projectName}
+                onChange={(e) => setProjectName(e.target.value)}
+                className={`bg-transparent font-bold ${isDark ? 'text-white' : 'text-slate-900'} text-sm border-b border-transparent focus:border-indigo-500 outline-none w-44 sm:w-60 truncate`}
+                placeholder="Nome do Modelo..."
               />
-              <button onClick={handleSaveModel} className="text-emerald-400 hover:text-emerald-300 p-1 rounded bg-emerald-950/40 border border-emerald-900/30" title="Salvar Modelo no Sistema">
-                <Save size={14} className="inline mr-1" />
-                <span className="text-[10px] uppercase font-black tracking-wider">Salvar</span>
+              <button
+                type="button"
+                onClick={handleSaveModel}
+                className={`px-2.5 py-1 rounded-lg border text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                  isDark
+                    ? 'text-emerald-400 hover:bg-emerald-950/60 bg-emerald-950/40 border-emerald-800/60'
+                    : 'text-emerald-700 hover:bg-emerald-100 bg-emerald-50 border-emerald-200'
+                }`}
+                title="Salvar Modelo no Sistema"
+              >
+                <Save size={13} />
+                <span>Salvar</span>
               </button>
             </div>
-            <p className="text-[9px] text-indigo-400 font-bold uppercase tracking-wider">Estúdio Credenciais GIPP VIP Canva-Style</p>
+            <p className={`text-[11px] font-medium ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
+              Estúdio de Credenciais GIPP
+            </p>
           </div>
         </div>
 
         {/* UNDO / REDO / ZOOM */}
-        <div className="hidden md:flex items-center gap-3">
-          <button onClick={undo} disabled={historyPointer <= 0} className="p-2 rounded-xl text-slate-400 hover:bg-slate-800 disabled:opacity-30" title="Desfazer">
-            <RotateCcw size={16}/>
+        <div className="hidden md:flex items-center gap-2">
+          <button
+            type="button"
+            onClick={undo}
+            disabled={historyPointer <= 0}
+            className={`p-2 rounded-lg transition-colors cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed ${
+              isDark ? 'text-slate-400 hover:bg-slate-800 hover:text-white' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+            }`}
+            title="Desfazer"
+          >
+            <RotateCcw size={16} />
           </button>
-          <button onClick={redo} disabled={historyPointer >= history.length - 1} className="p-2 rounded-xl text-slate-400 hover:bg-slate-800 disabled:opacity-30" title="Refazer">
-            <RotateCw size={16}/>
+          <button
+            type="button"
+            onClick={redo}
+            disabled={historyPointer >= history.length - 1}
+            className={`p-2 rounded-lg transition-colors cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed ${
+              isDark ? 'text-slate-400 hover:bg-slate-800 hover:text-white' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+            }`}
+            title="Refazer"
+          >
+            <RotateCw size={16} />
           </button>
 
-          <div className="h-6 w-px bg-slate-850 mx-1"></div>
+          <div className={`h-5 w-px mx-1 ${isDark ? 'bg-slate-800' : 'bg-slate-200'}`}></div>
 
-          <div className={`flex items-center gap-1.5 ${themeMode === 'dark' ? 'bg-slate-900 border-slate-800 text-slate-300' : 'bg-slate-200 border-slate-300 text-slate-700'} px-3 py-1.5 rounded-xl border text-xs font-bold font-mono`}>
-            <button onClick={() => setZoom(Math.max(0.2, zoom - 0.05))} className="hover:text-indigo-400"><Minus size={14}/></button>
-            <span className="w-12 text-center text-[10px]">{(zoom * 100).toFixed(0)}%</span>
-            <button onClick={() => setZoom(Math.min(1.6, zoom + 0.05))} className="hover:text-indigo-400"><Plus size={14}/></button>
+          <div className={`flex items-center gap-1.5 ${isDark ? 'bg-slate-900 border-slate-800 text-slate-300' : 'bg-slate-100 border-slate-200 text-slate-700'} px-2.5 py-1.5 rounded-xl border text-xs font-semibold font-mono tabular-nums`}>
+            <button type="button" onClick={() => setZoom(Math.max(0.2, zoom - 0.05))} className="hover:text-indigo-500 cursor-pointer p-0.5"><Minus size={13} /></button>
+            <span className="w-11 text-center text-[11px]">{(zoom * 100).toFixed(0)}%</span>
+            <button type="button" onClick={() => setZoom(Math.min(1.6, zoom + 0.05))} className="hover:text-indigo-500 cursor-pointer p-0.5"><Plus size={13} /></button>
           </div>
         </div>
 
         {/* GENERAL ACTIONS BAR */}
-        <div className="flex items-center gap-2">
-          {/* THEME SELECTOR BUTTON */}
+        <div className="flex items-center gap-2 shrink-0">
           <button
-            onClick={() => setThemeMode(themeMode === 'dark' ? 'light' : 'dark')}
-            className={`p-3 rounded-xl font-bold transition-all border ${
-              themeMode === 'dark'
-                ? 'bg-slate-900 hover:bg-slate-850 text-amber-400 border-slate-800'
-                : 'bg-slate-200 hover:bg-slate-300 text-amber-600 border-slate-300'
+            type="button"
+            onClick={() => setThemeMode(isDark ? 'light' : 'dark')}
+            className={`p-2.5 rounded-xl transition-colors border cursor-pointer ${
+              isDark
+                ? 'bg-slate-900 hover:bg-slate-800 text-amber-400 border-slate-800'
+                : 'bg-slate-100 hover:bg-slate-200 text-amber-600 border-slate-200'
             }`}
-            title={themeMode === 'dark' ? "Mudar para Tema Claro" : "Mudar para Tema Escuro"}
+            title={isDark ? "Mudar estúdio para modo claro" : "Mudar estúdio para modo escuro"}
           >
-            {themeMode === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
+            {isDark ? <Sun size={16} /> : <Moon size={16} />}
           </button>
 
-          <button 
+          <button
+            type="button"
             onClick={() => setIsFullScreen(!isFullScreen)}
-            className={`p-3 ${themeMode === 'dark' ? 'bg-slate-900 hover:bg-slate-850 border-slate-800' : 'bg-slate-200 hover:bg-slate-300 border-slate-300'} text-indigo-400 hover:text-indigo-300 rounded-xl font-bold transition-all border`}
+            className={`p-2.5 rounded-xl transition-colors border cursor-pointer ${
+              isDark
+                ? 'bg-slate-900 hover:bg-slate-800 border-slate-800 text-indigo-400'
+                : 'bg-slate-100 hover:bg-slate-200 border-slate-200 text-indigo-600'
+            }`}
             title={isFullScreen ? "Sair da Tela Cheia" : "Tela Cheia"}
           >
-            {isFullScreen ? <Minimize size={18} /> : <Maximize size={18} />}
+            {isFullScreen ? <Minimize size={16} /> : <Maximize size={16} />}
           </button>
 
-          <div className={`flex ${themeMode === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-slate-200 border-slate-300'} p-1 rounded-xl border`}>
-            <button onClick={() => setActiveTab('editor')} className={`px-4 py-2 rounded-lg text-xs font-black uppercase tracking-wider transition-all ${activeTab === 'editor' ? 'bg-indigo-600 text-white' : themeMode === 'dark' ? 'text-slate-400 hover:text-white' : 'text-slate-650 hover:text-slate-900'}`}>Design</button>
-            <button onClick={() => setActiveTab('batch_print')} className={`px-4 py-2 rounded-lg text-xs font-black uppercase tracking-wider transition-all ${activeTab === 'batch_print' ? 'bg-indigo-600 text-white' : themeMode === 'dark' ? 'text-slate-400 hover:text-white' : 'text-slate-650 hover:text-slate-900'}`}>Fila Impressão ({printQueue.length})</button>
+          <div className={`flex ${isDark ? 'bg-slate-900 border-slate-800' : 'bg-slate-100 border-slate-200'} p-1 rounded-xl border`}>
+            <button
+              type="button"
+              onClick={() => setActiveTab('editor')}
+              className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
+                activeTab === 'editor'
+                  ? 'bg-indigo-600 text-white shadow-xs'
+                  : isDark ? 'text-slate-400 hover:text-white' : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              Design
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveTab('batch_print')}
+              className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap tabular-nums transition-colors cursor-pointer ${
+                activeTab === 'batch_print'
+                  ? 'bg-indigo-600 text-white shadow-xs'
+                  : isDark ? 'text-slate-400 hover:text-white' : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              Fila Impressão ({printQueue.length})
+            </button>
           </div>
         </div>
       </div>
 
       {/* 2. WORKSPACE CONSOLE */}
       <div className="flex-1 flex overflow-hidden">
-        
+
         {/* TAB 1: DESIGNER WORKSPACE */}
         {activeTab === 'editor' && (
           <>
             {/* LEFT BAR: CONTROLS & LAYERS */}
-            <div className={`w-72 ${themeMode === 'dark' ? 'bg-slate-950 border-slate-800 text-slate-300' : 'bg-white border-slate-200 text-slate-600'} border-r flex flex-col shrink-0 overflow-y-auto custom-scrollbar`}>
-              <div className={`p-4 border-b ${themeMode === 'dark' ? 'border-slate-800 bg-slate-900/40' : 'border-slate-200 bg-slate-50'} flex items-center justify-between`}>
-                <span className={`text-xs font-black uppercase tracking-widest ${themeMode === 'dark' ? 'text-slate-400' : 'text-slate-500'}`}>Elementos & Fundo</span>
-                <Sliders size={14} className="text-indigo-400"/>
+            <div className={`w-72 ${isDark ? 'bg-slate-950 border-slate-800 text-slate-300' : 'bg-white border-slate-200 text-slate-700'} border-r flex flex-col shrink-0 overflow-y-auto custom-scrollbar`}>
+              <div className={`px-4 py-3 border-b ${isDark ? 'border-slate-800 bg-slate-900/50' : 'border-slate-200 bg-slate-50'} flex items-center justify-between`}>
+                <span className={`text-xs font-semibold ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>Elementos & Fundo</span>
+                <Sliders size={14} className="text-indigo-500" />
               </div>
 
               <div className="p-4 space-y-5">
                 {/* PREVIEW MEMBER SELECT */}
                 <div>
-                  <FormSelect 
+                  <FormSelect
                     id="preview_member"
                     label="Visualizar Dados De:"
                     value={previewMemberId}
@@ -771,11 +824,14 @@ const ModuleCarteirinha = () => {
 
                 {/* TEMPLATE QUICK ACTIONS */}
                 <div>
-                  <label className="text-[10px] font-black uppercase tracking-wider text-slate-500 block mb-2">Modelos Rápidos GIPP</label>
-                  <div className="space-y-2">
+                  <label className={`text-xs font-semibold block mb-2 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+                    Modelos Rápidos GIPP
+                  </label>
+                  <div className="space-y-1.5">
                     {PRESET_TEMPLATES_DYNAMIC.map(p => (
-                      <button 
+                      <button
                         key={p.id}
+                        type="button"
                         onClick={() => {
                           setLayout({
                             bg: p.bgColor,
@@ -787,10 +843,14 @@ const ModuleCarteirinha = () => {
                           saveHistoryState(p.fields as FieldState[], p.bgColor, p.bgImage);
                           addToast(`Carregado: ${p.name}`, "success");
                         }}
-                        className="w-full text-left p-2.5 rounded-xl border border-slate-800 bg-slate-900 hover:bg-slate-850 hover:border-indigo-500 transition-all flex items-center gap-2"
+                        className={`w-full text-left p-2.5 rounded-xl border transition-colors flex items-center gap-2 cursor-pointer ${
+                          isDark
+                            ? 'border-slate-800 bg-slate-900 hover:bg-slate-800 hover:border-indigo-500 text-slate-200'
+                            : 'border-slate-200 bg-slate-50 hover:bg-indigo-50/60 hover:border-indigo-400 text-slate-800'
+                        }`}
                       >
-                        <Crown size={14} className="text-indigo-400"/>
-                        <span className="text-xs font-bold truncate text-slate-200">{p.name}</span>
+                        <Crown size={14} className="text-indigo-500 shrink-0" />
+                        <span className="text-xs font-medium truncate">{p.name}</span>
                       </button>
                     ))}
                   </div>
@@ -798,44 +858,82 @@ const ModuleCarteirinha = () => {
 
                 {/* ORIENTATION PICKER */}
                 <div>
-                  <label className="text-[10px] font-black uppercase tracking-wider text-slate-500 block mb-2">Formato / Proporção</label>
+                  <label className={`text-xs font-semibold block mb-2 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+                    Formato / Proporção
+                  </label>
                   <div className="grid grid-cols-2 gap-2">
-                    <button 
+                    <button
+                      type="button"
                       onClick={() => handleOrientationChange('horizontal')}
-                      className={`p-2.5 rounded-xl border text-xs font-bold flex flex-col items-center gap-1 ${orientation === 'horizontal' ? 'bg-indigo-950/40 border-indigo-500 text-indigo-400' : 'bg-slate-900 border-slate-800 text-slate-400'}`}
+                      className={`p-2.5 rounded-xl border text-xs font-semibold flex flex-col items-center gap-1 transition-colors cursor-pointer ${
+                        orientation === 'horizontal'
+                          ? isDark
+                            ? 'bg-indigo-950/60 border-indigo-500 text-indigo-300'
+                            : 'bg-indigo-50 border-indigo-500 text-indigo-700'
+                          : isDark
+                            ? 'bg-slate-900 border-slate-800 text-slate-400 hover:border-slate-700'
+                            : 'bg-slate-50 border-slate-200 text-slate-600 hover:border-slate-300'
+                      }`}
                     >
-                      <MonitorPlay size={16}/> Horizontal
+                      <MonitorPlay size={16} /> Horizontal
                     </button>
-                    <button 
+                    <button
+                      type="button"
                       onClick={() => handleOrientationChange('vertical')}
-                      className={`p-2.5 rounded-xl border text-xs font-bold flex flex-col items-center gap-1 ${orientation === 'vertical' ? 'bg-indigo-950/40 border-indigo-500 text-indigo-400' : 'bg-slate-900 border-slate-800 text-slate-400'}`}
+                      className={`p-2.5 rounded-xl border text-xs font-semibold flex flex-col items-center gap-1 transition-colors cursor-pointer ${
+                        orientation === 'vertical'
+                          ? isDark
+                            ? 'bg-indigo-950/60 border-indigo-500 text-indigo-300'
+                            : 'bg-indigo-50 border-indigo-500 text-indigo-700'
+                          : isDark
+                            ? 'bg-slate-900 border-slate-800 text-slate-400 hover:border-slate-700'
+                            : 'bg-slate-50 border-slate-200 text-slate-600 hover:border-slate-300'
+                      }`}
                     >
-                      <Smartphone size={16}/> Retrato
+                      <Smartphone size={16} /> Retrato
                     </button>
                   </div>
                 </div>
 
                 {/* CANVAS BACKGROUND */}
                 <div>
-                  <label className="text-[10px] font-black uppercase tracking-wider text-slate-500 block mb-2">Fundo Personalizado</label>
+                  <label className={`text-xs font-semibold block mb-2 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+                    Fundo Personalizado
+                  </label>
                   <div className="space-y-2">
-                    <label className="w-full flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-850 border border-slate-800 rounded-xl py-3 cursor-pointer text-xs font-bold text-indigo-400 transition-colors">
-                      <ImageIcon size={14}/> Carregar Background
-                      <input type="file" className="hidden" accept="image/*" onChange={handleBgUpload}/>
+                    <label className={`w-full flex items-center justify-center gap-2 border rounded-xl py-2.5 cursor-pointer text-xs font-semibold transition-colors ${
+                      isDark
+                        ? 'bg-slate-900 hover:bg-slate-800 border-slate-800 text-indigo-400'
+                        : 'bg-slate-50 hover:bg-indigo-50 border-slate-200 text-indigo-600'
+                    }`}>
+                      <ImageIcon size={14} /> Carregar Background
+                      <input type="file" className="hidden" accept="image/*" onChange={handleBgUpload} />
                     </label>
                     {layout.bgImage && (
-                      <button onClick={clearBgImage} className="w-full text-[10px] font-bold text-rose-400 uppercase py-1 border border-dashed border-rose-950 bg-rose-950/20 rounded-lg">Limpar Imagem de Fundo</button>
+                      <button
+                        type="button"
+                        onClick={clearBgImage}
+                        className={`w-full text-[11px] font-semibold py-1.5 border border-dashed rounded-lg transition-colors cursor-pointer ${
+                          isDark
+                            ? 'text-rose-400 border-rose-900 bg-rose-950/30 hover:bg-rose-950/50'
+                            : 'text-rose-600 border-rose-300 bg-rose-50 hover:bg-rose-100'
+                        }`}
+                      >
+                        Limpar imagem de fundo
+                      </button>
                     )}
-                    <div className="grid grid-cols-4 gap-1.5 pt-1.5">
+                    <div className="grid grid-cols-4 gap-1.5 pt-1">
                       {PRESET_COLORS.map(c => (
-                        <button 
-                          key={c} 
+                        <button
+                          key={c}
+                          type="button"
                           onClick={() => {
                             setLayout(prev => ({ ...prev, bg: c }));
                             saveHistoryState(layout.fields, c, layout.bgImage);
                           }}
-                          className="h-6 rounded border border-white/10 shadow-inner" 
+                          className={`h-6 rounded-md border shadow-inner cursor-pointer ${layout.bg === c ? 'ring-2 ring-indigo-500 border-white' : isDark ? 'border-white/15' : 'border-slate-300'}`}
                           style={{ backgroundColor: c }}
+                          title={c}
                         />
                       ))}
                     </div>
@@ -843,44 +941,93 @@ const ModuleCarteirinha = () => {
                 </div>
 
                 {/* ADD NEW ELEMENTS BAR */}
-                <div className="pt-3 border-t border-slate-850">
-                  <label className="text-[10px] font-black uppercase tracking-wider text-slate-500 block mb-2.5">Adicionar na Prancheta</label>
+                <div className={`pt-4 border-t ${isDark ? 'border-slate-800' : 'border-slate-200'}`}>
+                  <label className={`text-xs font-semibold block mb-2.5 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+                    Adicionar na Prancheta
+                  </label>
                   <div className="grid grid-cols-2 gap-2">
-                    <button onClick={() => addField('text')} className="p-2 bg-slate-900 hover:bg-slate-850 border border-slate-800 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5"><TypeIcon size={14}/> Texto</button>
-                    <button onClick={() => addField('shape')} className="p-2 bg-slate-900 hover:bg-slate-850 border border-slate-800 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5"><Shapes size={14}/> Retângulo</button>
+                    <button
+                      type="button"
+                      onClick={() => addField('text')}
+                      className={`p-2 border rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
+                        isDark
+                          ? 'bg-slate-900 hover:bg-slate-800 border-slate-800 text-slate-200'
+                          : 'bg-slate-50 hover:bg-slate-100 border-slate-200 text-slate-700'
+                      }`}
+                    >
+                      <TypeIcon size={14} /> Texto
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => addField('shape')}
+                      className={`p-2 border rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
+                        isDark
+                          ? 'bg-slate-900 hover:bg-slate-800 border-slate-800 text-slate-200'
+                          : 'bg-slate-50 hover:bg-slate-100 border-slate-200 text-slate-700'
+                      }`}
+                    >
+                      <Shapes size={14} /> Retângulo
+                    </button>
                   </div>
-                  <div className="grid grid-cols-4 gap-1 mt-2">
+                  <div className="grid grid-cols-4 gap-1.5 mt-2">
                     {STICKERS.map(s => (
-                      <button key={s.id} onClick={() => {
-                        const newId = `stk_${Date.now()}`;
-                        const fields = [...layout.fields, {
-                          id: newId, type: 'sticker', label: s.label, x: 50, y: 50, visible: true, size: 36, color: '#f59e0b', content: s.icon, rotation: 0
-                        } as FieldState];
-                        setLayout(p => ({ ...prevLayout => p, fields }));
-                        saveHistoryState(fields);
-                        setSelectedFieldId(newId);
-                      }} className="p-1.5 bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-sm" title={s.label}>{s.icon}</button>
+                      <button
+                        key={s.id}
+                        type="button"
+                        onClick={() => {
+                          const newId = `stk_${Date.now()}`;
+                          const fields = [...layout.fields, {
+                            id: newId, type: 'sticker', label: s.label, x: 50, y: 50, visible: true, size: 36, color: '#f59e0b', content: s.icon, rotation: 0
+                          } as FieldState];
+                          setLayout(p => ({ ...p, fields }));
+                          saveHistoryState(fields);
+                          setSelectedFieldId(newId);
+                        }}
+                        className={`p-1.5 border rounded-lg text-sm transition-colors cursor-pointer ${
+                          isDark
+                            ? 'bg-slate-900 hover:bg-slate-800 border-slate-800'
+                            : 'bg-slate-50 hover:bg-slate-100 border-slate-200'
+                        }`}
+                        title={s.label}
+                      >
+                        {s.icon}
+                      </button>
                     ))}
                   </div>
                 </div>
 
                 {/* LAYERS MANAGER */}
-                <div className="pt-4 border-t border-slate-850">
-                  <label className="text-[10px] font-black uppercase tracking-wider text-slate-500 block mb-2.5">Camadas de Elementos ({layout.fields.length})</label>
-                  <div className="space-y-1 bg-slate-900/60 p-1.5 rounded-xl border border-slate-800">
+                <div className={`pt-4 border-t ${isDark ? 'border-slate-800' : 'border-slate-200'}`}>
+                  <label className={`text-xs font-semibold block mb-2.5 tabular-nums ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+                    Camadas de Elementos ({layout.fields.length})
+                  </label>
+                  <div className={`space-y-1 p-1.5 rounded-xl border ${isDark ? 'bg-slate-900/60 border-slate-800' : 'bg-slate-50 border-slate-200'}`}>
                     {layout.fields.map((f, i) => (
-                      <div 
-                        key={f.id} 
+                      <div
+                        key={f.id}
                         onClick={() => setSelectedFieldId(f.id)}
-                        className={`flex items-center justify-between p-2 rounded-lg cursor-pointer transition-colors ${selectedFieldId === f.id ? 'bg-indigo-950/60 text-indigo-400 font-bold border border-indigo-900/40' : 'hover:bg-slate-800/50 text-slate-400'}`}
+                        className={`flex items-center justify-between p-2 rounded-lg cursor-pointer transition-colors ${
+                          selectedFieldId === f.id
+                            ? isDark
+                              ? 'bg-indigo-950/70 text-indigo-300 font-semibold border border-indigo-800/60'
+                              : 'bg-indigo-50 text-indigo-700 font-semibold border border-indigo-200'
+                            : isDark
+                              ? 'hover:bg-slate-800/60 text-slate-400 border border-transparent'
+                              : 'hover:bg-slate-100 text-slate-600 border border-transparent'
+                        }`}
                       >
                         <div className="flex items-center gap-2 truncate">
-                          <span className="text-[10px] text-slate-600 font-mono">#{i + 1}</span>
+                          <span className={`text-[10px] font-mono tabular-nums ${isDark ? 'text-slate-500' : 'text-slate-400'}`}>#{i + 1}</span>
                           <span className="text-xs truncate">{f.label}</span>
                         </div>
                         <div className="flex items-center gap-1">
-                          <button onClick={(e) => { e.stopPropagation(); updateFieldProperty(f.id, 'visible', !f.visible); }} className="p-1 rounded hover:bg-slate-700">
-                            {f.visible ? <Eye size={12}/> : <EyeOff size={12}/>}
+                          <button
+                            type="button"
+                            onClick={(e) => { e.stopPropagation(); updateFieldProperty(f.id, 'visible', !f.visible); }}
+                            className={`p-1 rounded cursor-pointer ${isDark ? 'hover:bg-slate-700' : 'hover:bg-slate-200'}`}
+                            title={f.visible ? 'Ocultar camada' : 'Exibir camada'}
+                          >
+                            {f.visible ? <Eye size={12} /> : <EyeOff size={12} />}
                           </button>
                         </div>
                       </div>
@@ -891,36 +1038,52 @@ const ModuleCarteirinha = () => {
             </div>
 
             {/* MAIN CANVAS AREA */}
-            <div ref={containerRef} className={`flex-1 ${themeMode === 'dark' ? 'bg-slate-950' : 'bg-slate-200/50'} p-6 flex flex-col items-center justify-center overflow-auto relative select-none`}>
-              
-              <div className="absolute top-4 left-6 text-slate-500 text-[10px] font-sans font-bold uppercase tracking-widest flex items-center gap-2 z-10">
-                <Sparkles size={12} className="text-indigo-400"/>
-                <span>Membro Selecionado para Preview: {activeMemberObj ? activeMemberObj.nome : 'Nenhum (Visualização Demonstração)'}</span>
+            <div ref={containerRef} className={`flex-1 ${isDark ? 'bg-slate-950' : 'bg-slate-200/70'} p-6 flex flex-col items-center justify-center overflow-auto relative select-none`}>
+
+              <div className={`absolute top-4 left-5 text-xs font-medium flex items-center gap-2 z-10 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+                <Sparkles size={13} className="text-indigo-500" />
+                <span>Prévia: <strong className={isDark ? 'text-slate-200' : 'text-slate-800'}>{activeMemberObj ? activeMemberObj.nome : 'Demonstração'}</strong></span>
               </div>
 
               {/* FLOATING QUICK EXPORT CONTROLS */}
-              <div className={`absolute top-4 right-6 ${themeMode === 'dark' ? 'bg-slate-900/95 border-slate-800' : 'bg-white/95 border-slate-200'} border p-1.5 rounded-2xl flex items-center gap-1.5 shadow-xl z-20`}>
-                <button onClick={saveToLocalFiles} className={`px-3.5 py-2 ${themeMode === 'dark' ? 'hover:bg-slate-800' : 'hover:bg-slate-100'} text-sky-500 rounded-xl text-xs font-black flex items-center gap-1.5 transition-all`}>
-                  <Download size={14}/> Baixar PNG
+              <div className={`absolute top-3.5 right-5 ${isDark ? 'bg-slate-900/95 border-slate-800' : 'bg-white/95 border-slate-200'} border p-1 rounded-xl flex items-center gap-1 shadow-md z-20`}>
+                <button
+                  type="button"
+                  onClick={saveToLocalFiles}
+                  className={`px-3 py-1.5 ${isDark ? 'hover:bg-slate-800 text-sky-400' : 'hover:bg-slate-100 text-sky-600'} rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap`}
+                >
+                  <Download size={14} /> Baixar PNG
                 </button>
-                <button onClick={handleWhatsApp} className={`px-3.5 py-2 ${themeMode === 'dark' ? 'hover:bg-slate-800' : 'hover:bg-slate-100'} text-emerald-500 rounded-xl text-xs font-black flex items-center gap-1.5 transition-all`}>
-                  <Phone size={14}/> Enviar Whats
+                <button
+                  type="button"
+                  onClick={handleWhatsApp}
+                  className={`px-3 py-1.5 ${isDark ? 'hover:bg-slate-800 text-emerald-400' : 'hover:bg-slate-100 text-emerald-600'} rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap`}
+                >
+                  <Phone size={14} /> Enviar Whats
                 </button>
-                <button onClick={openEmailModal} className={`px-3.5 py-2 ${themeMode === 'dark' ? 'hover:bg-slate-800' : 'hover:bg-slate-100'} text-pink-500 rounded-xl text-xs font-black flex items-center gap-1.5 transition-all`}>
-                  <Mail size={14}/> Email
+                <button
+                  type="button"
+                  onClick={openEmailModal}
+                  className={`px-3 py-1.5 ${isDark ? 'hover:bg-slate-800 text-pink-400' : 'hover:bg-slate-100 text-pink-600'} rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap`}
+                >
+                  <Mail size={14} /> Email
                 </button>
-                <button onClick={openPushModal} className={`px-3.5 py-2 ${themeMode === 'dark' ? 'hover:bg-slate-800' : 'hover:bg-slate-100'} text-yellow-500 rounded-xl text-xs font-black flex items-center gap-1.5 transition-all`}>
-                  <Bell size={14}/> Push Portal
+                <button
+                  type="button"
+                  onClick={openPushModal}
+                  className={`px-3 py-1.5 ${isDark ? 'hover:bg-slate-800 text-amber-400' : 'hover:bg-slate-100 text-amber-600'} rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap`}
+                >
+                  <Bell size={14} /> Push Portal
                 </button>
               </div>
 
-              {/* CANVAS GRAPHICS ENGINE */}
-              <div 
+              {/* CANVAS GRAPHICS ENGINE (Preservado integralmente para fidelidade WYSIWYG e impressão) */}
+              <div
                 ref={canvasRef}
                 onMouseMove={handleMouseMove}
                 onMouseUp={handleMouseUp}
                 onMouseLeave={handleMouseUp}
-                className="shadow-[0_25px_60px_-15px_rgba(0,0,0,0.8)] relative overflow-hidden transition-shadow duration-300 ring-1 ring-slate-800"
+                className="shadow-[0_25px_60px_-15px_rgba(0,0,0,0.6)] relative overflow-hidden transition-shadow duration-300 ring-1 ring-slate-800"
                 style={{
                   width: orientation === 'horizontal' ? '856px' : '540px',
                   height: orientation === 'horizontal' ? '540px' : '856px',
@@ -1019,7 +1182,7 @@ const ModuleCarteirinha = () => {
                           <img src={activeMemberObj.foto || activeMemberObj.foto_url} alt="Foto" className="w-full h-full object-cover" />
                         ) : (
                           <div className="flex flex-col items-center text-slate-500">
-                            <User size={36}/>
+                            <User size={36} />
                             <span className="text-[9px] font-black tracking-widest mt-1">FOTO</span>
                           </div>
                         )}
@@ -1053,22 +1216,27 @@ const ModuleCarteirinha = () => {
 
               {/* FLOATING ELEMENT PROPERTIES EDITOR */}
               {activeField && (
-                <div className="absolute bottom-6 left-6 right-6 bg-slate-950/95 border border-slate-800 p-4 rounded-3xl flex flex-wrap items-center justify-between gap-4 shadow-2xl z-20">
-                  <div className="flex items-center gap-3">
-                    <span className="text-xs font-black text-indigo-400 uppercase tracking-widest">{activeField.label}</span>
-                    <span className="text-[10px] text-slate-500 font-bold uppercase py-0.5 px-2 bg-slate-850 rounded">Mover ou Formatar</span>
+                <div className={`absolute bottom-4 left-4 right-4 border p-3.5 rounded-2xl flex flex-wrap items-center justify-between gap-3 shadow-xl z-20 ${
+                  isDark ? 'bg-slate-950/95 border-slate-800 text-slate-200' : 'bg-white/95 border-slate-200 text-slate-800'
+                }`}>
+                  <div className="flex items-center gap-2 text-xs">
+                    <span className="font-bold text-indigo-600 dark:text-indigo-400">{activeField.label}</span>
+                    <span aria-hidden="true" className="text-slate-400">·</span>
+                    <span className={isDark ? 'text-slate-400' : 'text-slate-500'}>Mover ou formatar</span>
                   </div>
 
-                  <div className="flex items-center gap-3 flex-wrap">
+                  <div className="flex items-center gap-2.5 flex-wrap">
                     {activeField.type === 'text' && (
                       <>
                         {/* Font family */}
-                        <select 
-                          value={activeField.fontFamily || 'Inter'}
+                        <select
+                          value={activeField.fontFamily || 'Outfit'}
                           onChange={(e) => updateFieldProperty(activeField.id, 'fontFamily', e.target.value)}
-                          className="bg-slate-900 border border-slate-800 rounded-xl text-xs font-bold text-slate-300 py-2 px-3 focus:outline-none"
+                          className={`border rounded-lg text-xs font-medium py-1.5 px-2.5 focus:outline-none cursor-pointer ${
+                            isDark ? 'bg-slate-900 border-slate-700 text-slate-200' : 'bg-slate-50 border-slate-200 text-slate-700'
+                          }`}
                         >
-                          <option value="Inter">Aparência Inter</option>
+                          <option value="Inter">Inter</option>
                           <option value="Outfit">Outfit Sharp</option>
                           <option value="Plus Jakarta Sans">Jakarta Tech</option>
                           <option value="Cinzel">Cinzel Regal</option>
@@ -1076,54 +1244,81 @@ const ModuleCarteirinha = () => {
                         </select>
 
                         {/* Font Size slider */}
-                        <div className="flex items-center gap-2 bg-slate-900 border border-slate-800 rounded-xl py-1.5 px-3">
-                          <span className="text-[10px] font-bold text-slate-500 uppercase leading-none">Tam:</span>
-                          <input 
-                            type="range" min="8" max="44" 
-                            value={activeField.size || 14} 
-                            onChange={(e) => updateFieldProperty(activeField.id, 'size', parseInt(e.target.value))} 
-                            className="w-24 accent-indigo-500"
+                        <div className={`flex items-center gap-2 border rounded-lg py-1 px-2.5 ${
+                          isDark ? 'bg-slate-900 border-slate-700' : 'bg-slate-50 border-slate-200'
+                        }`}>
+                          <span className="text-[11px] font-medium text-slate-500">Tam:</span>
+                          <input
+                            type="range" min="8" max="44"
+                            value={activeField.size || 14}
+                            onChange={(e) => updateFieldProperty(activeField.id, 'size', parseInt(e.target.value))}
+                            className="w-20 accent-indigo-600 cursor-pointer"
                           />
+                          <span className="text-[11px] font-mono tabular-nums text-slate-500 w-5">{activeField.size || 14}</span>
                         </div>
 
                         {/* Bold / Italic triggers */}
                         <div className="flex items-center gap-1">
-                          <button onClick={() => updateFieldProperty(activeField.id, 'bold', !activeField.bold)} className={`p-2 rounded-lg font-bold text-xs border ${activeField.bold ? 'bg-indigo-600 text-white border-indigo-600 shadow' : 'bg-slate-900 border-slate-800 text-slate-400'}`}>B</button>
-                          <button onClick={() => updateFieldProperty(activeField.id, 'italic', !activeField.italic)} className={`p-2 rounded-lg italic text-xs border ${activeField.italic ? 'bg-indigo-600 text-white border-indigo-600 shadow' : 'bg-slate-900 border-slate-800 text-slate-400'}`}>I</button>
+                          <button
+                            type="button"
+                            onClick={() => updateFieldProperty(activeField.id, 'bold', !activeField.bold)}
+                            className={`px-2.5 py-1.5 rounded-lg font-bold text-xs border cursor-pointer transition-colors ${
+                              activeField.bold
+                                ? 'bg-indigo-600 text-white border-indigo-600'
+                                : isDark ? 'bg-slate-900 border-slate-700 text-slate-300' : 'bg-slate-50 border-slate-200 text-slate-600'
+                            }`}
+                          >
+                            B
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => updateFieldProperty(activeField.id, 'italic', !activeField.italic)}
+                            className={`px-2.5 py-1.5 rounded-lg italic text-xs border cursor-pointer transition-colors ${
+                              activeField.italic
+                                ? 'bg-indigo-600 text-white border-indigo-600'
+                                : isDark ? 'bg-slate-900 border-slate-700 text-slate-300' : 'bg-slate-50 border-slate-200 text-slate-600'
+                            }`}
+                          >
+                            I
+                          </button>
                         </div>
 
                         {/* Alignments */}
-                        <div className="flex bg-slate-900 p-1 rounded-xl border border-slate-800">
-                          <button onClick={() => updateFieldProperty(activeField.id, 'alignment', 'left')} className={`p-1.5 rounded-lg ${activeField.alignment === 'left' ? 'bg-slate-800 text-white' : 'text-slate-500'}`}><AlignLeft size={14}/></button>
-                          <button onClick={() => updateFieldProperty(activeField.id, 'alignment', 'center')} className={`p-1.5 rounded-lg ${activeField.alignment === 'center' ? 'bg-slate-800 text-white' : 'text-slate-500'}`}><AlignCenter size={14}/></button>
-                          <button onClick={() => updateFieldProperty(activeField.id, 'alignment', 'right')} className={`p-1.5 rounded-lg ${activeField.alignment === 'right' ? 'bg-slate-800 text-white' : 'text-slate-500'}`}><AlignRight size={14}/></button>
+                        <div className={`flex p-0.5 rounded-lg border ${isDark ? 'bg-slate-900 border-slate-700' : 'bg-slate-50 border-slate-200'}`}>
+                          <button type="button" onClick={() => updateFieldProperty(activeField.id, 'alignment', 'left')} className={`p-1.5 rounded-md cursor-pointer ${activeField.alignment === 'left' ? 'bg-indigo-600 text-white' : 'text-slate-500'}`}><AlignLeft size={14} /></button>
+                          <button type="button" onClick={() => updateFieldProperty(activeField.id, 'alignment', 'center')} className={`p-1.5 rounded-md cursor-pointer ${activeField.alignment === 'center' ? 'bg-indigo-600 text-white' : 'text-slate-500'}`}><AlignCenter size={14} /></button>
+                          <button type="button" onClick={() => updateFieldProperty(activeField.id, 'alignment', 'right')} className={`p-1.5 rounded-md cursor-pointer ${activeField.alignment === 'right' ? 'bg-indigo-600 text-white' : 'text-slate-500'}`}><AlignRight size={14} /></button>
                         </div>
                       </>
                     )}
 
                     {/* Width & Height for shapes & qr & images */}
                     {['shape', 'image', 'qr'].includes(activeField.type) && (
-                      <div className="flex items-center gap-3 bg-slate-900 border border-slate-800 rounded-xl py-1 px-3">
-                        <span className="text-[10px] font-bold text-slate-500 uppercase">Dimensões:</span>
-                        <input 
-                          type="range" min="4" max="50" 
-                          value={activeField.w || 15} 
+                      <div className={`flex items-center gap-2.5 border rounded-lg py-1 px-2.5 ${
+                        isDark ? 'bg-slate-900 border-slate-700' : 'bg-slate-50 border-slate-200'
+                      }`}>
+                        <span className="text-[11px] font-medium text-slate-500">Dimensões:</span>
+                        <input
+                          type="range" min="4" max="50"
+                          value={activeField.w || 15}
                           onChange={(e) => {
                             const val = parseInt(e.target.value);
                             updateFieldProperty(activeField.id, 'w', val);
                             if (activeField.type === 'qr') updateFieldProperty(activeField.id, 'h', val);
-                          }} 
-                          className="w-32 accent-indigo-500 animate-pulse"
+                          }}
+                          className="w-28 accent-indigo-600 cursor-pointer"
                         />
                       </div>
                     )}
 
                     {/* Shapes toggle circle vs rect */}
                     {activeField.type === 'shape' && (
-                      <select 
+                      <select
                         value={activeField.content || 'rect'}
                         onChange={(e) => updateFieldProperty(activeField.id, 'content', e.target.value)}
-                        className="bg-slate-900 border border-slate-800 rounded-xl text-xs py-1.5 px-3 focus:outline-none"
+                        className={`border rounded-lg text-xs py-1.5 px-2.5 focus:outline-none cursor-pointer ${
+                          isDark ? 'bg-slate-900 border-slate-700 text-slate-200' : 'bg-slate-50 border-slate-200 text-slate-700'
+                        }`}
                       >
                         <option value="rect">Formato Retângulo</option>
                         <option value="circle">Formato Círculo</option>
@@ -1132,23 +1327,27 @@ const ModuleCarteirinha = () => {
 
                     {/* Element fill Color Picker */}
                     {['text', 'shape', 'sticker'].includes(activeField.type) && (
-                      <div className="flex items-center gap-1.5 bg-slate-900 border border-slate-800 rounded-xl py-1 px-2.5">
-                        <span className="text-[10px] font-black text-slate-500 uppercase leading-none">Cor:</span>
-                        <input 
-                          type="color" 
-                          value={activeField.color || '#ffffff'} 
-                          onChange={(e) => updateFieldProperty(activeField.id, 'color', e.target.value)} 
-                          className="h-8 w-11 rounded cursor-pointer border-0 bg-transparent p-0"
+                      <div className={`flex items-center gap-1.5 border rounded-lg py-1 px-2 ${
+                        isDark ? 'bg-slate-900 border-slate-700' : 'bg-slate-50 border-slate-200'
+                      }`}>
+                        <span className="text-[11px] font-medium text-slate-500">Cor:</span>
+                        <input
+                          type="color"
+                          value={activeField.color || '#ffffff'}
+                          onChange={(e) => updateFieldProperty(activeField.id, 'color', e.target.value)}
+                          className="h-6 w-8 rounded cursor-pointer border-0 bg-transparent p-0"
                         />
                       </div>
                     )}
 
                     {/* Operations duplicate, delete */}
-                    <div className="flex items-center gap-1 bg-slate-900/60 p-1 rounded-xl border border-slate-850">
-                      <button onClick={() => reorderField(activeField.id, 'up')} className="p-1.5 rounded-lg text-slate-400 hover:text-white" title="Subir camada"><ArrowUp size={14}/></button>
-                      <button onClick={() => reorderField(activeField.id, 'down')} className="p-1.5 rounded-lg text-slate-400 hover:text-white" title="Descer camada"><ArrowDown size={14}/></button>
-                      <button onClick={() => duplicateField(activeField.id)} className="p-1.5 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-emerald-400" title="Duplicar"><Copy size={14}/></button>
-                      <button onClick={() => deleteField(activeField.id)} className="p-1.5 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-rose-400" title="Excluir"><Trash size={14}/></button>
+                    <div className={`flex items-center gap-0.5 p-0.5 rounded-lg border ${
+                      isDark ? 'bg-slate-900 border-slate-700' : 'bg-slate-50 border-slate-200'
+                    }`}>
+                      <button type="button" onClick={() => reorderField(activeField.id, 'up')} className={`p-1.5 rounded-md cursor-pointer ${isDark ? 'text-slate-400 hover:text-white hover:bg-slate-800' : 'text-slate-500 hover:text-slate-900 hover:bg-slate-200'}`} title="Subir camada"><ArrowUp size={14} /></button>
+                      <button type="button" onClick={() => reorderField(activeField.id, 'down')} className={`p-1.5 rounded-md cursor-pointer ${isDark ? 'text-slate-400 hover:text-white hover:bg-slate-800' : 'text-slate-500 hover:text-slate-900 hover:bg-slate-200'}`} title="Descer camada"><ArrowDown size={14} /></button>
+                      <button type="button" onClick={() => duplicateField(activeField.id)} className={`p-1.5 rounded-md cursor-pointer ${isDark ? 'text-slate-400 hover:bg-slate-800 hover:text-emerald-400' : 'text-slate-500 hover:bg-emerald-50 hover:text-emerald-600'}`} title="Duplicar"><Copy size={14} /></button>
+                      <button type="button" onClick={() => deleteField(activeField.id)} className={`p-1.5 rounded-md cursor-pointer ${isDark ? 'text-slate-400 hover:bg-slate-800 hover:text-rose-400' : 'text-slate-500 hover:bg-rose-50 hover:text-rose-600'}`} title="Excluir"><Trash size={14} /></button>
                     </div>
                   </div>
                 </div>
@@ -1159,94 +1358,142 @@ const ModuleCarteirinha = () => {
 
         {/* TAB 2: BATCH PRINT MANAGER */}
         {activeTab === 'batch_print' && (
-          <div className="flex-1 bg-slate-950 p-6 flex flex-col md:flex-row gap-6 text-slate-300 overflow-hidden">
+          <div className={`flex-1 p-5 flex flex-col md:flex-row gap-5 overflow-hidden ${isDark ? 'bg-slate-950 text-slate-200' : 'bg-slate-50 text-slate-800'}`}>
             {/* Control Sidebar for Print Queue */}
-            <div className="w-full md:w-80 bg-slate-900 border border-slate-800 rounded-[2rem] p-6 flex flex-col gap-5 text-slate-300">
+            <div className={`w-full md:w-80 border rounded-2xl p-5 flex flex-col gap-5 shrink-0 ${
+              isDark ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
+            }`}>
               <div>
-                <h3 className="font-black text-white text-base tracking-widest uppercase mb-1">Painel de Impressão</h3>
-                <p className="text-[10px] text-slate-400 leading-relaxed">Gerencie a fila de impressão e imprima múltiplas identidades ao mesmo tempo.</p>
+                <h3 className={`font-bold text-base mb-1 ${isDark ? 'text-white' : 'text-slate-900'}`}>
+                  Painel de Impressão
+                </h3>
+                <p className={`text-xs leading-relaxed ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
+                  Gerencie a fila de impressão e emita múltiplas credenciais simultaneamente pelo Motor de Impressão do GIPP.
+                </p>
               </div>
 
-              <div className="p-4 bg-slate-950 border border-emerald-900/30 rounded-2xl flex flex-col gap-2">
-                <div className="flex items-center justify-between text-xs font-bold text-slate-400">
-                  <span>Membros Selecionados:</span>
-                  <span className="text-emerald-400 text-sm font-black">{printQueue.length} membros</span>
+              <div className={`p-4 border rounded-xl flex flex-col gap-3 ${
+                isDark ? 'bg-slate-950 border-emerald-900/50' : 'bg-emerald-50/50 border-emerald-200/80'
+              }`}>
+                <div className="flex items-center justify-between text-xs font-medium">
+                  <span className={isDark ? 'text-slate-400' : 'text-slate-600'}>Membros selecionados</span>
+                  <span className={`text-sm font-bold tabular-nums ${isDark ? 'text-emerald-400' : 'text-emerald-700'}`}>
+                    {printQueue.length} membros
+                  </span>
                 </div>
-                <Button 
-                  onClick={triggerBatchPrint} 
-                  variant="success" 
-                  disabled={printQueue.length === 0} 
-                  className="w-full py-3.5 shadow-lg flex items-center justify-center gap-2 font-black uppercase text-xs"
+                <Button
+                  onClick={triggerBatchPrint}
+                  variant="success"
+                  disabled={printQueue.length === 0}
+                  className="w-full py-3 shadow-xs flex items-center justify-center gap-2 font-semibold text-xs cursor-pointer"
                 >
-                  <Printer size={16}/> Imprimir Fila Comercial
+                  <Printer size={16} /> Imprimir Fila Comercial
                 </Button>
               </div>
 
               {/* Info text */}
-              <div className="text-[11px] text-slate-500 space-y-2 border-t border-slate-800 pt-4 leading-relaxed">
-                <p>💡 <b>Dica de Ouro GIPP:</b> Ao acionar a impressão, configure o papel do navegador como A4, defina Margens como 'Nenhuma' ou 'Mínima' e desative Cabeçalho e Rodapé para uma folha limpa.</p>
-                <p>📋 O layout atual gerará 4 credenciais padrão por folha sulfite ou papel fotográfico de alta densidade.</p>
+              <div className={`text-xs space-y-2.5 border-t pt-4 leading-relaxed ${
+                isDark ? 'text-slate-400 border-slate-800' : 'text-slate-500 border-slate-200'
+              }`}>
+                <p><strong>Dica de impressão GIPP:</strong> Configure o papel como A4, defina margens como Nenhuma ou Mínima e desative cabeçalho e rodapé do navegador.</p>
+                <p>O layout atual gera 4 credenciais padrão por folha sulfite ou papel fotográfico de alta densidade.</p>
               </div>
             </div>
 
             {/* Members Selector list */}
-            <div className="flex-1 bg-slate-900 border border-slate-800 rounded-[2rem] p-5 flex flex-col overflow-hidden">
-              <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mb-4">
+            <div className={`flex-1 border rounded-2xl p-5 flex flex-col overflow-hidden ${
+              isDark ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
+            }`}>
+              <div className="flex flex-col sm:flex-row items-center justify-between gap-3 mb-4">
                 <div className="relative w-full sm:w-72">
-                  <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-500"><Search size={14}/></span>
-                  <input 
-                    type="text" 
-                    placeholder="Filtrar por nome ou cargo..." 
+                  <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400"><Search size={14} /></span>
+                  <input
+                    type="text"
+                    placeholder="Filtrar por nome, cargo ou CPF..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full bg-slate-950 border border-slate-850 rounded-xl pl-9 pr-3 py-2 text-xs text-white placeholder-slate-550 focus:outline-none focus:border-indigo-500"
+                    className={`w-full border rounded-xl pl-9 pr-3 py-2 text-xs focus:outline-none focus:border-indigo-500 ${
+                      isDark
+                        ? 'bg-slate-950 border-slate-800 text-white placeholder:text-slate-500'
+                        : 'bg-slate-50 border-slate-200 text-slate-800 placeholder:text-slate-400'
+                    }`}
                   />
                 </div>
 
-                <div className="flex items-center gap-3">
-                  <button 
+                <div className="flex items-center gap-2 shrink-0">
+                  <button
+                    type="button"
                     onClick={() => handleSelectAll(true)}
-                    className="text-[10px] font-black text-indigo-400 uppercase tracking-wider bg-indigo-950/20 hover:bg-indigo-950/40 border border-indigo-900/40 px-3 py-1.5 rounded-lg transition-colors"
+                    className={`text-xs font-semibold px-3 py-1.5 rounded-lg border transition-colors cursor-pointer whitespace-nowrap tabular-nums ${
+                      isDark
+                        ? 'text-indigo-300 bg-indigo-950/50 hover:bg-indigo-950/80 border-indigo-800/60'
+                        : 'text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border-indigo-200'
+                    }`}
                   >
-                    Selecionar Todos ({db.membros?.length})
+                    Selecionar todos ({db.membros?.length || 0})
                   </button>
-                  <button 
+                  <button
+                    type="button"
                     onClick={() => handleSelectAll(false)}
-                    className="text-[10px] font-black text-slate-400 uppercase tracking-wider bg-slate-950 hover:bg-slate-850 border border-slate-800 px-3 py-1.5 rounded-lg transition-colors"
+                    className={`text-xs font-semibold px-3 py-1.5 rounded-lg border transition-colors cursor-pointer whitespace-nowrap ${
+                      isDark
+                        ? 'text-slate-300 bg-slate-950 hover:bg-slate-800 border-slate-800'
+                        : 'text-slate-600 bg-slate-50 hover:bg-slate-100 border-slate-200'
+                    }`}
                   >
-                    Limpar Fila
+                    Limpar fila
                   </button>
                 </div>
               </div>
 
               {/* Members Grid/List */}
-              <div className="flex-1 overflow-y-auto custom-scrollbar border border-slate-800 rounded-2xl bg-slate-950/60 p-2 space-y-1">
+              <div className={`flex-1 overflow-y-auto custom-scrollbar border rounded-xl p-2 space-y-1 ${
+                isDark ? 'border-slate-800 bg-slate-950/60' : 'border-slate-200 bg-slate-50/70'
+              }`}>
                 {filteredMembersList.map((m: any) => {
                   const isQueued = printQueue.includes(m.id);
                   return (
-                    <div 
+                    <div
                       key={m.id}
                       onClick={() => handleToggleQueue(m.id)}
-                      className={`flex items-center justify-between p-3 rounded-xl border transition-all cursor-pointer ${isQueued ? 'bg-indigo-950/40 border-indigo-500 text-indigo-300' : 'bg-slate-900 border-transparent hover:bg-slate-850 text-slate-400'}`}
+                      className={`flex items-center justify-between p-2.5 rounded-xl border transition-colors cursor-pointer ${
+                        isQueued
+                          ? isDark
+                            ? 'bg-indigo-950/50 border-indigo-500 text-indigo-200'
+                            : 'bg-indigo-50 border-indigo-400 text-indigo-900'
+                          : isDark
+                            ? 'bg-slate-900 border-transparent hover:bg-slate-800 text-slate-300'
+                            : 'bg-white border-transparent hover:bg-slate-100 text-slate-700'
+                      }`}
                     >
-                      <div className="flex items-center gap-3">
-                        <div className={`w-4 h-4 rounded border flex items-center justify-center transition-all ${isQueued ? 'bg-indigo-600 border-indigo-600 text-white' : 'border-slate-700 bg-slate-950'}`}>
-                          {isQueued && <Check size={10} className="stroke-[4]"/>}
+                      <div className="flex items-center gap-3 min-w-0">
+                        <div className={`w-4 h-4 rounded border flex items-center justify-center shrink-0 transition-colors ${
+                          isQueued
+                            ? 'bg-indigo-600 border-indigo-600 text-white'
+                            : isDark ? 'border-slate-700 bg-slate-950' : 'border-slate-300 bg-white'
+                        }`}>
+                          {isQueued && <Check size={10} className="stroke-[3]" />}
                         </div>
-                        <div className="w-8 h-8 rounded-full bg-slate-800 overflow-hidden border border-slate-750 shrink-0 flex items-center justify-center">
+                        <div className={`w-8 h-8 rounded-full overflow-hidden border shrink-0 flex items-center justify-center ${
+                          isDark ? 'bg-slate-800 border-slate-700' : 'bg-slate-100 border-slate-200'
+                        }`}>
                           {m.foto || m.foto_url ? (
-                            <img src={m.foto || m.foto_url} alt="" className="w-full h-full object-cover"/>
+                            <img src={m.foto || m.foto_url} alt="" className="w-full h-full object-cover" />
                           ) : (
-                            <User size={16} className="text-slate-500" />
+                            <User size={15} className="text-slate-400" />
                           )}
                         </div>
-                        <div>
-                          <span className="block font-black text-slate-200 text-xs">{m.nome}</span>
-                          <span className="block text-[10px] text-slate-500 uppercase font-black tracking-wider">{m.cargo || 'Membro sem cargo definido'}</span>
+                        <div className="min-w-0">
+                          <span className={`block font-semibold text-xs truncate ${isDark ? 'text-slate-100' : 'text-slate-900'}`}>
+                            {m.nome}
+                          </span>
+                          <span className={`block text-[11px] truncate ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
+                            {m.cargo || 'Membro'}
+                          </span>
                         </div>
                       </div>
 
-                      <div className="text-right text-[10px] font-mono text-slate-500">
+                      <div className={`text-right text-[11px] font-mono tabular-nums shrink-0 pl-3 ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
                         <span>CPF: {m.cpf || 'Não cadastrado'}</span>
                       </div>
                     </div>
@@ -1260,14 +1507,26 @@ const ModuleCarteirinha = () => {
 
       {/* --- MODAIS DE COMPARTILHAMENTO --- */}
       {isSendEmailOpen && (
-        <div className="fixed inset-0 z-[150] flex items-center justify-center bg-black/70 backdrop-blur-sm p-4 animate-entrance">
-          <form onSubmit={sendEmailReal} className="bg-slate-900 border border-slate-800 rounded-[2rem] w-full max-w-lg overflow-hidden shadow-2xl text-slate-300">
-            <div className="p-6 border-b border-slate-800 flex items-center justify-between">
-              <span className="text-sm font-black uppercase text-indigo-400 tracking-wider">Disparar Email Credencial</span>
-              <button type="button" onClick={() => setIsSendEmailOpen(false)} className="text-slate-500 hover:text-white">✕</button>
+        <div className="fixed inset-0 z-[150] flex items-center justify-center bg-slate-950/70 backdrop-blur-xs p-4 animate-entrance">
+          <form onSubmit={sendEmailReal} className={`border rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl ${
+            isDark ? 'bg-slate-900 border-slate-800 text-slate-200' : 'bg-white border-slate-200 text-slate-800'
+          }`}>
+            <div className={`px-5 py-4 border-b flex items-center justify-between ${isDark ? 'border-slate-800' : 'border-slate-200'}`}>
+              <span className={`text-sm font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>
+                Disparar Email com Credencial
+              </span>
+              <button
+                type="button"
+                onClick={() => setIsSendEmailOpen(false)}
+                className={`w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold cursor-pointer ${
+                  isDark ? 'text-slate-400 hover:bg-slate-800 hover:text-white' : 'text-slate-500 hover:bg-slate-100 hover:text-slate-900'
+                }`}
+              >
+                ✕
+              </button>
             </div>
-            
-            <div className="p-6 space-y-4">
+
+            <div className="p-5 space-y-4">
               <div>
                 <FormInput id="em_to" label="Destinatário" type="email" value={emailTo} onChange={(val: any) => setEmailTo(typeof val === 'string' ? val : (val?.target?.value ?? ''))} required />
               </div>
@@ -1275,29 +1534,49 @@ const ModuleCarteirinha = () => {
                 <FormInput id="em_sub" label="Assunto do Email" type="text" value={emailSubject} onChange={(val: any) => setEmailSubject(typeof val === 'string' ? val : (val?.target?.value ?? ''))} required />
               </div>
               <div>
-                <label className="text-[10px] font-black uppercase text-slate-500 block mb-1">Mensagem do corpo</label>
-                <textarea 
-                  value={emailBody} 
+                <label className={`text-xs font-semibold block mb-1.5 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+                  Mensagem do corpo
+                </label>
+                <textarea
+                  value={emailBody}
                   onChange={(e) => setEmailBody(e.target.value)}
-                  className="w-full bg-slate-950 border border-slate-850 rounded-xl p-3 text-xs text-white focus:outline-none focus:border-indigo-500 h-24"
+                  className={`w-full border rounded-xl p-3 text-xs focus:outline-none focus:border-indigo-500 h-24 ${
+                    isDark ? 'bg-slate-950 border-slate-800 text-white' : 'bg-slate-50 border-slate-200 text-slate-800'
+                  }`}
                 />
               </div>
 
               {sharingBase64 && (
-                <div className="p-3 bg-slate-950 border border-slate-850 rounded-2xl flex items-center gap-3">
-                  <div className="w-12 h-14 bg-slate-800 rounded border border-slate-700 overflow-hidden">
+                <div className={`p-3 border rounded-xl flex items-center gap-3 ${
+                  isDark ? 'bg-slate-950 border-slate-800' : 'bg-slate-50 border-slate-200'
+                }`}>
+                  <div className="w-12 h-14 bg-slate-800 rounded border border-slate-700 overflow-hidden shrink-0">
                     <img src={sharingBase64} alt="" className="w-full h-full object-cover" />
                   </div>
                   <div>
-                    <span className="block text-[11px] font-bold text-slate-200">credencial_digital.png</span>
-                    <span className="text-[9px] text-slate-500 uppercase font-bold">Arquivo de imagem alta resolução</span>
+                    <span className={`block text-xs font-semibold ${isDark ? 'text-slate-200' : 'text-slate-800'}`}>
+                      credencial_digital.png
+                    </span>
+                    <span className="text-[11px] text-slate-500">
+                      Arquivo de imagem em alta resolução
+                    </span>
                   </div>
                 </div>
               )}
             </div>
 
-            <div className="p-6 bg-slate-950/40 border-t border-slate-850 flex justify-end gap-2">
-              <button type="button" onClick={() => setIsSendEmailOpen(false)} className="px-4 py-2 text-xs font-bold hover:bg-slate-800 text-slate-400 rounded-lg">Suspender</button>
+            <div className={`px-5 py-4 border-t flex justify-end gap-2 ${
+              isDark ? 'bg-slate-950/40 border-slate-800' : 'bg-slate-50 border-slate-200'
+            }`}>
+              <button
+                type="button"
+                onClick={() => setIsSendEmailOpen(false)}
+                className={`px-4 py-2 text-xs font-semibold rounded-xl cursor-pointer transition-colors ${
+                  isDark ? 'hover:bg-slate-800 text-slate-300' : 'hover:bg-slate-200 text-slate-600'
+                }`}
+              >
+                Cancelar
+              </button>
               <Button type="submit" variant="primary" disabled={sendingEmail}>
                 {sendingEmail ? 'Disparando...' : 'Confirmar e Enviar'}
               </Button>
@@ -1307,36 +1586,64 @@ const ModuleCarteirinha = () => {
       )}
 
       {isSendPushOpen && (
-        <div className="fixed inset-0 z-[150] flex items-center justify-center bg-black/70 backdrop-blur-sm p-4 animate-entrance">
-          <form onSubmit={sendPushReal} className="bg-slate-900 border border-slate-800 rounded-[2rem] w-full max-w-lg overflow-hidden shadow-2xl text-slate-300">
-            <div className="p-6 border-b border-slate-800 flex items-center justify-between">
-              <span className="text-sm font-black uppercase text-indigo-400 tracking-wider">Lançar Aviso Push no Portal</span>
-              <button type="button" onClick={() => setIsSendPushOpen(false)} className="text-slate-500 hover:text-white">✕</button>
+        <div className="fixed inset-0 z-[150] flex items-center justify-center bg-slate-950/70 backdrop-blur-xs p-4 animate-entrance">
+          <form onSubmit={sendPushReal} className={`border rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl ${
+            isDark ? 'bg-slate-900 border-slate-800 text-slate-200' : 'bg-white border-slate-200 text-slate-800'
+          }`}>
+            <div className={`px-5 py-4 border-b flex items-center justify-between ${isDark ? 'border-slate-800' : 'border-slate-200'}`}>
+              <span className={`text-sm font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>
+                Lançar Aviso Push no Portal
+              </span>
+              <button
+                type="button"
+                onClick={() => setIsSendPushOpen(false)}
+                className={`w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold cursor-pointer ${
+                  isDark ? 'text-slate-400 hover:bg-slate-800 hover:text-white' : 'text-slate-500 hover:bg-slate-100 hover:text-slate-900'
+                }`}
+              >
+                ✕
+              </button>
             </div>
 
-            <div className="p-6 space-y-4">
+            <div className="p-5 space-y-4">
               <div>
                 <FormInput id="ps_title" label="Título de Destaque" type="text" value={pushTitle} onChange={(val: any) => setPushTitle(typeof val === 'string' ? val : (val?.target?.value ?? ''))} required />
               </div>
               <div>
-                <label className="text-[10px] font-black uppercase text-slate-500 block mb-1">Conteúdo do Aviso</label>
-                <textarea 
-                  value={pushBody} 
+                <label className={`text-xs font-semibold block mb-1.5 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+                  Conteúdo do Aviso
+                </label>
+                <textarea
+                  value={pushBody}
                   onChange={(e) => setPushBody(e.target.value)}
-                  className="w-full bg-slate-950 border border-slate-850 rounded-xl p-3 text-xs text-white focus:outline-none focus:border-indigo-500 h-24"
+                  className={`w-full border rounded-xl p-3 text-xs focus:outline-none focus:border-indigo-500 h-24 ${
+                    isDark ? 'bg-slate-950 border-slate-800 text-white' : 'bg-slate-50 border-slate-200 text-slate-800'
+                  }`}
                   required
                 />
               </div>
-              <div className="p-3 bg-indigo-950/20 border border-indigo-900/30 rounded-xl flex items-center gap-2">
-                <Users size={16} className="text-indigo-400"/>
-                <div className="text-[10px] leading-relaxed text-slate-400">
-                  <span>Destinatário: <b>{activeMemberObj?.nome || 'Multicanal'}</b>. O aviso será anexado na timeline principal do portal deste integrante.</span>
+              <div className={`p-3 border rounded-xl flex items-center gap-2.5 ${
+                isDark ? 'bg-indigo-950/30 border-indigo-900/50 text-slate-300' : 'bg-indigo-50 border-indigo-200 text-slate-700'
+              }`}>
+                <Users size={16} className="text-indigo-500 shrink-0" />
+                <div className="text-xs leading-relaxed">
+                  <span>Destinatário: <strong>{activeMemberObj?.nome || 'Multicanal'}</strong>. O aviso será anexado na timeline principal do portal deste integrante.</span>
                 </div>
               </div>
             </div>
 
-            <div className="p-6 bg-slate-950/40 border-t border-slate-850 flex justify-end gap-2">
-              <button type="button" onClick={() => setIsSendPushOpen(false)} className="px-4 py-2 text-xs font-bold hover:bg-slate-800 text-slate-400 rounded-lg">Suspender</button>
+            <div className={`px-5 py-4 border-t flex justify-end gap-2 ${
+              isDark ? 'bg-slate-950/40 border-slate-800' : 'bg-slate-50 border-slate-200'
+            }`}>
+              <button
+                type="button"
+                onClick={() => setIsSendPushOpen(false)}
+                className={`px-4 py-2 text-xs font-semibold rounded-xl cursor-pointer transition-colors ${
+                  isDark ? 'hover:bg-slate-800 text-slate-300' : 'hover:bg-slate-200 text-slate-600'
+                }`}
+              >
+                Cancelar
+              </button>
               <Button type="submit" variant="primary" disabled={sendingPush}>
                 {sendingPush ? 'Enviando...' : 'Lançar Aviso'}
               </Button>

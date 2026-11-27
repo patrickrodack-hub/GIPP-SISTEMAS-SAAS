@@ -167,16 +167,18 @@ const ModuleMembros = memo(() => {
             header:'Nome', 
             key:'nome', 
             render: (m) => (
-                <div className="font-bold text-slate-700">
-                    <div className="flex items-center flex-wrap gap-1.5">
+                <div className="font-semibold text-slate-900 dark:text-slate-100">
+                    <div className="flex items-center flex-wrap gap-2">
                         <span>{safeText(m.nome)}</span>
                         {m.procedencia === 'outra_igreja' && (
-                            <span className="inline-flex items-center gap-0.5 text-[8px] font-black bg-indigo-50 border border-indigo-100 text-indigo-600 px-1.5 py-0.5 rounded uppercase tracking-wider" title={`Vindo de: ${m.igreja_origem}`}>
-                                ⛪ {m.igreja_origem || 'Igreja Origem'}
+                            <span className="text-[11px] font-medium text-indigo-600 dark:text-indigo-400" title={`Vindo de: ${m.igreja_origem}`}>
+                                · Origem: {m.igreja_origem || 'Outra Igreja'}
                             </span>
                         )}
                     </div>
-                    <div className="text-[10px] text-slate-400 font-normal uppercase tracking-wider">{safeText(m.cargo)}{m.funcao_administrativa && m.funcao_administrativa !== 'NENHUMA' ? ` (${safeText(m.funcao_administrativa)})` : ''} • {!m.congregacao_id || m.congregacao_id === 'sede' ? 'SEDE' : db.congregacoes.find(c=>c.id===m.congregacao_id)?.nome}</div>
+                    <div className="text-xs text-slate-500 dark:text-slate-400 font-normal mt-0.5">
+                        {safeText(m.cargo)}{m.funcao_administrativa && m.funcao_administrativa !== 'NENHUMA' ? ` (${safeText(m.funcao_administrativa)})` : ''} · {!m.congregacao_id || m.congregacao_id === 'sede' ? 'Sede' : db.congregacoes.find(c=>c.id===m.congregacao_id)?.nome}
+                    </div>
                 </div>
             )
         }, 
@@ -184,55 +186,63 @@ const ModuleMembros = memo(() => {
         {header:'Status', key:'status'}
     ]; 
     return (
-        <div className="h-full flex flex-col space-y-6 animate-entrance">
-            <div className="flex justify-between items-center bg-white/40 p-4 rounded-2xl border border-white/50 shadow-sm flex-wrap gap-4">
-                <div className="flex items-center gap-4">
-                    <div className="p-3 bg-indigo-50 text-indigo-500 rounded-2xl shadow-sm border border-indigo-100"><Users size={28}/></div>
+        <div className="h-full flex flex-col space-y-5 animate-entrance">
+            <div className="flex justify-between items-center bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex-wrap gap-4">
+                <div className="flex items-center gap-3.5">
+                    <div className="w-12 h-12 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 border border-indigo-200/60 dark:border-indigo-800/60 flex items-center justify-center shrink-0">
+                        <Users size={24}/>
+                    </div>
                     <div>
-                        <h2 className="text-3xl font-black text-slate-800 tracking-tight">Membros</h2>
-                        <p className="text-xs text-slate-500 font-bold mt-1 uppercase tracking-wider">Rol de membros da igreja</p>
+                        <h2 className="text-2xl font-bold text-slate-900 dark:text-slate-100 tracking-tight">Membros</h2>
+                        <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 tabular-nums">
+                            Rol de membros da igreja · {membrosFiltrados.length} {membrosFiltrados.length === 1 ? 'registro' : 'registros'}
+                        </p>
                     </div>
                 </div>
-                <div className="flex items-center gap-3 flex-wrap">
-                    <select value={congregacaoFilter} onChange={e => setCongregacaoFilter(e.target.value)} className="bg-white p-2.5 rounded-xl border border-slate-200 text-sm font-bold text-slate-700 outline-none shadow-sm">
+                <div className="flex items-center gap-2.5 flex-wrap">
+                    <select
+                        value={congregacaoFilter}
+                        onChange={e => setCongregacaoFilter(e.target.value)}
+                        className="bg-slate-50/80 dark:bg-slate-800/80 px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 outline-none focus:bg-white dark:focus:bg-slate-800 focus:border-indigo-500 transition-colors cursor-pointer"
+                    >
                         <option value="todas">Filtro: Todas as Filiais</option>
                         <option value="sede">Sede Principal</option>
                         {(db.congregacoes||[]).map(c=><option key={c.id} value={c.id}>{c.nome}</option>)}
                     </select>
                     <button 
                         onClick={() => setInformeIrpfMembroId(membrosFiltrados[0]?.id || 'geral')} 
-                        className="bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 shadow-sm text-xs font-bold py-2.5 px-3.5 rounded-xl flex items-center gap-1.5 transition-all cursor-pointer"
+                        className="bg-emerald-50/80 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:hover:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 text-xs font-semibold py-2.5 px-3.5 rounded-xl flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                         title="Emitir Comprovante Anual de Dízimos para Imposto de Renda"
                     >
-                        <Receipt size={16} className="text-emerald-600" />
+                        <Receipt size={15} className="text-emerald-600 dark:text-emerald-400" />
                         Informe IRPF
                     </button>
                     <button 
                         onClick={() => setProntuarioModalMembroId(membrosFiltrados[0]?.id || 'geral')} 
-                        className="bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 shadow-sm text-xs font-bold py-2.5 px-3.5 rounded-xl flex items-center gap-1.5 transition-all cursor-pointer"
+                        className="bg-amber-50/80 hover:bg-amber-100 dark:bg-amber-950/40 dark:hover:bg-amber-900/50 text-amber-800 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/60 text-xs font-semibold py-2.5 px-3.5 rounded-xl flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                         title="Prontuário Histórico Ministerial de Obreiros"
                     >
-                        <Award size={16} className="text-amber-600" />
+                        <Award size={15} className="text-amber-600 dark:text-amber-400" />
                         Prontuários Ministeriais
                     </button>
                     <button 
                         onClick={() => setCartaTransferenciaMembroId(membrosFiltrados[0]?.id || 'geral')} 
-                        className="bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 shadow-sm text-xs font-bold py-2.5 px-3.5 rounded-xl flex items-center gap-1.5 transition-all cursor-pointer"
+                        className="bg-indigo-50/80 hover:bg-indigo-100 dark:bg-indigo-950/40 dark:hover:bg-indigo-900/50 text-indigo-800 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 text-xs font-semibold py-2.5 px-3.5 rounded-xl flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                         title="Cartas de Transferência Eclesiástica"
                     >
-                        <ArrowRightLeft size={16} className="text-indigo-600" />
+                        <ArrowRightLeft size={15} className="text-indigo-600 dark:text-indigo-400" />
                         Cartas de Transferência
                     </button>
                     <button 
                         onClick={() => setVisitasModalMembroId(membrosFiltrados[0]?.id || 'geral')} 
-                        className="bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 shadow-sm text-xs font-bold py-2.5 px-3.5 rounded-xl flex items-center gap-1.5 transition-all cursor-pointer"
+                        className="bg-rose-50/80 hover:bg-rose-100 dark:bg-rose-950/40 dark:hover:bg-rose-900/50 text-rose-800 dark:text-rose-300 border border-rose-200/80 dark:border-rose-800/60 text-xs font-semibold py-2.5 px-3.5 rounded-xl flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                         title="Central de Visitas Pastorais & Aconselhamentos"
                     >
-                        <HeartHandshake size={16} className="text-rose-600" />
+                        <HeartHandshake size={15} className="text-rose-600 dark:text-rose-400" />
                         Visitas Pastorais
                     </button>
-                    <Button onClick={handleExportMembrosCSV} variant="secondary" className="bg-white text-slate-700 hover:bg-slate-50 border border-slate-200 shadow-sm text-xs font-bold py-2.5 px-4 rounded-xl flex items-center gap-1.5 transition-all">
-                        <FileSpreadsheet size={16} className="text-emerald-500" />
+                    <Button onClick={handleExportMembrosCSV} variant="secondary" className="bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-xs font-semibold py-2.5 px-4 rounded-xl flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0">
+                        <FileSpreadsheet size={15} className="text-emerald-600 dark:text-emerald-400" />
                         Exportar CSV
                     </Button>
                 </div>
@@ -240,13 +250,13 @@ const ModuleMembros = memo(() => {
             <div className="flex-1 overflow-hidden">
                 <GenericTable title="Listagem de Membros" type="membro" data={membrosFiltrados} columns={cols} customActions={(item) => (
                     <div className="flex gap-1.5">
-                        <button onClick={() => setCartaTransferenciaMembroId(item.id)} className="p-2 text-indigo-700 hover:bg-indigo-50 rounded-lg transition-all border border-slate-200 bg-white hover:border-indigo-300 cursor-pointer" title="Emitir Carta de Transferência Eclesiástica"><ArrowRightLeft size={16}/></button>
-                        <button onClick={() => setVisitasModalMembroId(item.id)} className="p-2 text-rose-700 hover:bg-rose-50 rounded-lg transition-all border border-slate-200 bg-white hover:border-rose-300 cursor-pointer" title="Registrar / Consultar Visitas Pastorais e Aconselhamentos"><HeartHandshake size={16}/></button>
-                        <button onClick={() => setProntuarioModalMembroId(item.id)} className="p-2 text-amber-700 hover:bg-amber-50 rounded-lg transition-all border border-slate-200 bg-white hover:border-amber-300 cursor-pointer" title="Prontuário Ministerial / Carreira Eclesiástica"><Award size={16}/></button>
-                        <button onClick={() => setInformeIrpfMembroId(item.id)} className="p-2 text-emerald-700 hover:bg-emerald-50 rounded-lg transition-all border border-slate-200 bg-white hover:border-emerald-300 cursor-pointer" title="Informe Anual de Rendimentos / IRPF"><Receipt size={16}/></button>
-                        <button onClick={() => { setPrintData({ membro: item, igreja: db.igreja, data: new Date().toISOString() }); setPrintMode('carteirinha'); setPreviewOpen(true); }} className="p-2 text-indigo-600 hover:bg-indigo-50 rounded-lg transition-all border border-slate-200 bg-white hover:border-indigo-300 cursor-pointer" title="Carteirinha"><FileBadge size={16}/></button>
-                        <button onClick={() => { setPrintData({ membro: item, igreja: db.igreja, data: new Date().toISOString() }); setPrintMode('rel_ficha_membro'); setPreviewOpen(true); }} className="p-2 text-amber-600 hover:bg-amber-50 rounded-lg transition-all border border-slate-200 bg-white hover:border-amber-300 cursor-pointer" title="Ficha do Membro"><FileText size={16}/></button>
-                        <button onClick={() => { setPrintData({ membro: item, tarefas: db.tarefas || [], igreja: db.igreja }); setPrintMode('membro_escala_print'); setPreviewOpen(true); }} className="p-2 text-blue-600 hover:bg-blue-50 rounded-lg transition-all border border-slate-200 bg-white hover:border-blue-300 cursor-pointer" title="Escala de Compromissos"><ClipboardList size={16}/></button>
+                        <button onClick={() => setCartaTransferenciaMembroId(item.id)} className="p-2 text-indigo-700 dark:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 rounded-lg transition-colors border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:border-indigo-300 dark:hover:border-indigo-700 cursor-pointer" title="Emitir Carta de Transferência Eclesiástica"><ArrowRightLeft size={15}/></button>
+                        <button onClick={() => setVisitasModalMembroId(item.id)} className="p-2 text-rose-700 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/60 rounded-lg transition-colors border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:border-rose-300 dark:hover:border-rose-700 cursor-pointer" title="Registrar / Consultar Visitas Pastorais e Aconselhamentos"><HeartHandshake size={15}/></button>
+                        <button onClick={() => setProntuarioModalMembroId(item.id)} className="p-2 text-amber-700 dark:text-amber-400 hover:bg-amber-50 dark:hover:bg-amber-950/60 rounded-lg transition-colors border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:border-amber-300 dark:hover:border-amber-700 cursor-pointer" title="Prontuário Ministerial / Carreira Eclesiástica"><Award size={15}/></button>
+                        <button onClick={() => setInformeIrpfMembroId(item.id)} className="p-2 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/60 rounded-lg transition-colors border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:border-emerald-300 dark:hover:border-emerald-700 cursor-pointer" title="Informe Anual de Rendimentos / IRPF"><Receipt size={15}/></button>
+                        <button onClick={() => { setPrintData({ membro: item, igreja: db.igreja, data: new Date().toISOString() }); setPrintMode('carteirinha'); setPreviewOpen(true); }} className="p-2 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 rounded-lg transition-colors border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:border-indigo-300 dark:hover:border-indigo-700 cursor-pointer" title="Carteirinha"><FileBadge size={15}/></button>
+                        <button onClick={() => { setPrintData({ membro: item, igreja: db.igreja, data: new Date().toISOString() }); setPrintMode('rel_ficha_membro'); setPreviewOpen(true); }} className="p-2 text-amber-600 dark:text-amber-400 hover:bg-amber-50 dark:hover:bg-amber-950/60 rounded-lg transition-colors border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:border-amber-300 dark:hover:border-amber-700 cursor-pointer" title="Ficha do Membro"><FileText size={15}/></button>
+                        <button onClick={() => { setPrintData({ membro: item, tarefas: db.tarefas || [], igreja: db.igreja }); setPrintMode('membro_escala_print'); setPreviewOpen(true); }} className="p-2 text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/60 rounded-lg transition-colors border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:border-blue-300 dark:hover:border-blue-700 cursor-pointer" title="Escala de Compromissos"><ClipboardList size={15}/></button>
                         
                         {item.procedencia === 'outra_igreja' && item.carta_recomendacao && (
                             <button onClick={() => {
@@ -256,14 +266,14 @@ const ModuleMembros = memo(() => {
                                 document.body.appendChild(link);
                                 link.click();
                                 document.body.removeChild(link);
-                            }} className="p-2 text-rose-600 hover:bg-rose-50 rounded-lg transition-all border border-slate-200 bg-white hover:border-rose-300 cursor-pointer" title="Baixar Carta de Recomendação"><ScrollText size={16}/></button>
+                            }} className="p-2 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/60 rounded-lg transition-colors border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:border-rose-300 dark:hover:border-rose-700 cursor-pointer" title="Baixar Carta de Recomendação"><ScrollText size={15}/></button>
                         )}
 
-                        <button onClick={() => handleExportVouchers(item)} className="p-2 text-emerald-600 hover:bg-emerald-50 rounded-lg transition-all border border-slate-200 bg-white hover:border-emerald-300 cursor-pointer" title="Exportar Comprovantes (.ZIP)"><Download size={16}/></button>
+                        <button onClick={() => handleExportVouchers(item)} className="p-2 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/60 rounded-lg transition-colors border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:border-emerald-300 dark:hover:border-emerald-700 cursor-pointer" title="Exportar Comprovantes (.ZIP)"><Download size={15}/></button>
                         <button onClick={() => {
                             const text = encodeURIComponent(`Olá ${item.nome}, a Paz do Senhor!`);
                             window.open(`https://wa.me/55${item.telefone?.replace(/\D/g,'')}?text=${text}`, '_blank');
-                        }} className="p-2 text-emerald-600 hover:bg-emerald-50 rounded-lg transition-all border border-slate-200 bg-white hover:border-emerald-300 cursor-pointer" title="WhatsApp"><MessageCircle size={16}/></button>
+                        }} className="p-2 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/60 rounded-lg transition-colors border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:border-emerald-300 dark:hover:border-emerald-700 cursor-pointer" title="WhatsApp"><MessageCircle size={15}/></button>
                     </div>
                 )} />
             </div>
@@ -271,7 +281,7 @@ const ModuleMembros = memo(() => {
             {/* MODAL / VIEW: PRONTUÁRIO HISTÓRICO MINISTERIAL */}
             {prontuarioModalMembroId && (
                 <div className="fixed inset-0 bg-slate-950/70 z-[11000] overflow-y-auto p-4 md:p-8 backdrop-blur-xs flex justify-center items-start">
-                    <div className="w-full max-w-5xl bg-slate-100 dark:bg-slate-900 rounded-3xl shadow-2xl p-4 md:p-6 my-auto">
+                    <div className="w-full max-w-5xl bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-2xl p-4 md:p-6 my-auto">
                         <ProntuarioMinisterial 
                             initialMembroId={prontuarioModalMembroId === 'geral' ? undefined : prontuarioModalMembroId} 
                             onClose={() => setProntuarioModalMembroId(null)} 
@@ -283,7 +293,7 @@ const ModuleMembros = memo(() => {
             {/* MODAL / VIEW: INFORME DE RENDIMENTOS IRPF */}
             {informeIrpfMembroId && (
                 <div className="fixed inset-0 bg-slate-950/70 z-[11000] overflow-y-auto p-4 md:p-8 backdrop-blur-xs flex justify-center items-start">
-                    <div className="w-full max-w-5xl bg-slate-100 dark:bg-slate-900 rounded-3xl shadow-2xl p-4 md:p-6 my-auto">
+                    <div className="w-full max-w-5xl bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-2xl p-4 md:p-6 my-auto">
                         <InformeRendimentosIRPF 
                             initialMembroId={informeIrpfMembroId === 'geral' ? undefined : informeIrpfMembroId} 
                             onClose={() => setInformeIrpfMembroId(null)} 
@@ -300,7 +310,7 @@ const ModuleMembros = memo(() => {
                         if (e.target === e.currentTarget) setCartaTransferenciaMembroId(null);
                     }}
                 >
-                    <div className="w-full max-w-5xl bg-slate-100 dark:bg-slate-900 rounded-3xl shadow-2xl p-4 md:p-6 my-auto">
+                    <div className="w-full max-w-5xl bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-2xl p-4 md:p-6 my-auto">
                         <CartaTransferenciaEclesiastica 
                             initialMembroId={cartaTransferenciaMembroId === 'geral' ? undefined : cartaTransferenciaMembroId} 
                             onClose={() => setCartaTransferenciaMembroId(null)} 
@@ -318,7 +328,7 @@ const ModuleMembros = memo(() => {
                         if (e.target === e.currentTarget) setVisitasModalMembroId(null);
                     }}
                 >
-                    <div className="w-full max-w-6xl bg-slate-100 dark:bg-slate-900 rounded-3xl shadow-2xl p-4 md:p-6 my-auto">
+                    <div className="w-full max-w-6xl bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-2xl p-4 md:p-6 my-auto">
                         <GestaoVisitasPastorais 
                             initialMembroId={visitasModalMembroId === 'geral' ? undefined : visitasModalMembroId} 
                             onClose={() => setVisitasModalMembroId(null)} 

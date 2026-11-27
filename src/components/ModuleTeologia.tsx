@@ -731,7 +731,7 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
             return (
                 <div className="space-y-6 animate-fadeIn max-w-7xl mx-auto px-4 py-6 print:py-0 print:px-0">
                     {/* Header Controls */}
-                    <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 pb-4 print:hidden">
+                    <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-4 print:hidden">
                         <div className="flex items-center gap-3">
                             <Button 
                                 variant="ghost" 
@@ -739,37 +739,37 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                                     playMenuSound();
                                     setActiveLesson(null);
                                 }} 
-                                className="text-slate-600 hover:text-indigo-600 font-bold gap-2"
+                                className="text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-300 font-bold gap-2"
                             >
                                 <ArrowLeft size={16} /> Voltar ao Módulo
                             </Button>
                             <span className="h-4 w-px bg-slate-300"></span>
                             <div>
                                 <h3 className="text-sm font-bold text-slate-400 uppercase tracking-widest">{course.title}</h3>
-                                <h1 className="text-lg font-black text-slate-800 leading-none">Capítulo {activeLesson}: {lessonData.title}</h1>
+                                <h1 className="text-lg font-black text-slate-800 dark:text-slate-100 leading-none">Capítulo {activeLesson}: {lessonData.title}</h1>
                             </div>
                         </div>
 
                         <div className="flex items-center gap-3">
                             <div className="flex items-center gap-2">
                                 <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">Progresso da Leitura:</span>
-                                <div className="w-32 bg-slate-200 rounded-full h-2">
+                                <div className="w-32 bg-slate-200 dark:bg-slate-700 rounded-full h-2">
                                     <div 
                                         className="bg-indigo-600 h-2 rounded-full transition-all duration-300" 
                                         style={{ width: `${((currentPage + 1) / totalPages) * 100}%` }}
                                     ></div>
                                 </div>
-                                <span className="text-xs font-black text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-md">{currentPage + 1} / {totalPages} Pág.</span>
+                                <span className="text-xs font-black text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/40 px-2.5 py-1 rounded-md">{currentPage + 1} / {totalPages} Pág.</span>
                             </div>
 
                             {downloadedModules[course.id] ? (
-                                <span className="hidden sm:inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-xl">
-                                    <CheckCircle size={14} className="text-emerald-600"/> Offline Ativo
+                                <span className="hidden sm:inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70 px-3 py-1.5 rounded-xl">
+                                    <CheckCircle size={14} className="text-emerald-600 dark:text-emerald-400"/> Offline Ativo
                                 </span>
                             ) : (
                                 <button
                                     onClick={(e) => handleDownloadModule(course, e)}
-                                    className="hidden sm:inline-flex items-center gap-1.5 text-xs font-bold text-indigo-700 bg-indigo-50 border border-indigo-200 px-3 py-1.5 rounded-xl hover:bg-indigo-100 transition-colors cursor-pointer"
+                                    className="hidden sm:inline-flex items-center gap-1.5 text-xs font-bold text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800/70 px-3 py-1.5 rounded-xl hover:bg-indigo-100 dark:hover:bg-indigo-950/60 transition-colors cursor-pointer"
                                     title="Baixar este módulo para ter acesso sem internet"
                                 >
                                     <Download size={13}/> Salvar Offline
@@ -779,7 +779,7 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                             <Button
                                 onClick={() => { playMenuSound(); setIsReadingMode(true); }}
                                 variant="ghost"
-                                className="text-slate-600 hover:text-indigo-600 font-bold gap-1.5 px-3 py-1.5 border border-slate-200 hover:border-indigo-200 rounded-xl text-xs flex items-center shrink-0"
+                                className="text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-300 font-bold gap-1.5 px-3 py-1.5 border border-slate-200 dark:border-slate-800 hover:border-indigo-200 dark:hover:border-indigo-700 rounded-xl text-xs flex items-center shrink-0"
                                 title="Modo Leitura de Tela Cheia"
                             >
                                 <BookOpen size={16} /> <span className="hidden sm:inline">Tela Cheia</span>
@@ -802,10 +802,10 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                     <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
                         
                         {/* Column 1: Page Index / Outline */}
-                        <div className="lg:col-span-1 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col h-fit space-y-4 print:hidden">
+                        <div className="lg:col-span-1 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col h-fit space-y-4 print:hidden">
                             <div>
                                 <h4 className="font-bold text-xs uppercase tracking-widest text-slate-400 mb-3 block">Sumário da Lição</h4>
-                                <p className="text-xs text-slate-500 font-medium leading-relaxed">Clique para avançar rapidamente entre as 10 páginas virtuais catalogadas de estudo:</p>
+                                <p className="text-xs text-slate-500 dark:text-slate-400 font-medium leading-relaxed">Clique para avançar rapidamente entre as 10 páginas virtuais catalogadas de estudo:</p>
                             </div>
                             <div className="space-y-1.5 max-h-[400px] overflow-y-auto pr-1">
                                 {pages.map((p, idx) => {
@@ -819,12 +819,12 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                                             }}
                                             className={`w-full text-left p-2.5 rounded-xl border text-xs font-semibold flex items-start gap-2.5 transition-all duration-150 ${
                                                 isCurrent 
-                                                    ? 'bg-indigo-50 border-indigo-200 text-indigo-800 shadow-sm' 
-                                                    : 'bg-slate-50/50 border-transparent text-slate-600 hover:bg-slate-100 hover:text-slate-800'
+                                                    ? 'bg-indigo-50 dark:bg-indigo-950/40 border-indigo-200 dark:border-indigo-800/70 text-indigo-800 dark:text-indigo-300 shadow-sm' 
+                                                    : 'bg-slate-50/50 dark:bg-slate-800/50 border-transparent text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-800 dark:hover:text-slate-100'
                                             }`}
                                         >
                                             <span className={`w-5 h-5 rounded flex items-center justify-center text-[10px] font-black shrink-0 ${
-                                                isCurrent ? 'bg-indigo-600 text-white' : 'bg-slate-200 text-slate-500'
+                                                isCurrent ? 'bg-indigo-600 text-white' : 'bg-slate-200 dark:bg-slate-700 text-slate-500 dark:text-slate-400'
                                             }`}>
                                                 {idx + 1}
                                             </span>
@@ -842,12 +842,12 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                                 const illustrations = downloadedModules[course.id]?.images || getTheologicalModuleIllustrations(course.id, course.title);
                                 if (!illustrations || illustrations.length === 0) return null;
                                 return (
-                                    <div className="pt-3 border-t border-slate-100 space-y-2.5">
+                                    <div className="pt-3 border-t border-slate-100 dark:border-slate-800 space-y-2.5">
                                         <div className="flex items-center justify-between">
-                                            <span className="text-[11px] font-black uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
-                                                <Layers size={13} className="text-indigo-600"/> Diagramas Salvos
+                                            <span className="text-[11px] font-black uppercase tracking-wider text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
+                                                <Layers size={13} className="text-indigo-600 dark:text-indigo-400"/> Diagramas Salvos
                                             </span>
-                                            <span className="text-[9px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
+                                            <span className="text-[9px] font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/40 px-2 py-0.5 rounded-full border border-emerald-200 dark:border-emerald-800/70">
                                                 Offline
                                             </span>
                                         </div>
@@ -856,9 +856,9 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                                                 <div 
                                                     key={diag.id}
                                                     onClick={() => { playMenuSound(); setSelectedOfflineDiagram(diag); }}
-                                                    className="group flex items-center gap-2 p-1.5 rounded-xl border border-slate-100 bg-slate-50 hover:bg-indigo-50 hover:border-indigo-200 transition-all cursor-pointer"
+                                                    className="group flex items-center gap-2 p-1.5 rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 hover:border-indigo-200 dark:hover:border-indigo-700 transition-all cursor-pointer"
                                                 >
-                                                    <div className="w-8 h-8 rounded-lg overflow-hidden shrink-0 bg-slate-900 border border-slate-200 flex items-center justify-center">
+                                                    <div className="w-8 h-8 rounded-lg overflow-hidden shrink-0 bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-center">
                                                         {diag.dataBase64 ? (
                                                             <img src={diag.dataBase64} alt={diag.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform" />
                                                         ) : (
@@ -866,7 +866,7 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                                                         )}
                                                     </div>
                                                     <div className="min-w-0 flex-1">
-                                                        <h5 className="text-[11px] font-bold text-slate-800 truncate group-hover:text-indigo-600">{diag.title}</h5>
+                                                        <h5 className="text-[11px] font-bold text-slate-800 dark:text-slate-100 truncate group-hover:text-indigo-600">{diag.title}</h5>
                                                         <span className="text-[9px] text-slate-400 capitalize">{diag.type || 'diagrama'}</span>
                                                     </div>
                                                     <Eye size={13} className="text-slate-400 group-hover:text-indigo-600 shrink-0"/>
@@ -883,7 +883,7 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                             <div 
                                 className={`p-6 md:p-10 rounded-3xl shadow-md border transition-all duration-300 min-h-[500px] flex flex-col justify-between ${
                                     readerTheme === 'white' 
-                                        ? 'bg-white border-slate-200 text-slate-800' 
+                                        ? 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-100' 
                                         : readerTheme === 'sepia'
                                             ? 'bg-[#fcf8f2] border-[#ebd6bc] text-[#5c4033]'
                                             : 'bg-slate-950 border-slate-800 text-slate-100'
@@ -891,7 +891,7 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                             >
                                 {/* Paged Text Body */}
                                 <div>
-                                    <div className="flex items-center justify-between border-b pb-4 mb-6 opacity-80 border-slate-200 print:hidden">
+                                    <div className="flex items-center justify-between border-b pb-4 mb-6 opacity-80 border-slate-200 dark:border-slate-800 print:hidden">
                                         <span className="text-xs font-black uppercase tracking-widest">{currentPageData.subtitle || `Página ${currentPage + 1}`}</span>
                                         <span className="text-xs font-serif italic">Universidade Teológica Apostólica</span>
                                     </div>
@@ -912,7 +912,7 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                                 </div>
 
                                 {/* Pagination Trigger buttons */}
-                                <div className="mt-12 pt-6 border-t border-slate-100 flex items-center justify-between print:hidden">
+                                <div className="mt-12 pt-6 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between print:hidden">
                                     <Button
                                         variant="ghost"
                                         disabled={currentPage === 0}
@@ -920,7 +920,7 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                                             playMenuSound();
                                             setCurrentPage(prev => Math.max(0, prev - 1));
                                         }}
-                                        className="text-slate-500 font-bold hover:text-indigo-600 disabled:opacity-30 disabled:pointer-events-none"
+                                        className="text-slate-500 dark:text-slate-400 font-bold hover:text-indigo-600 dark:hover:text-indigo-300 disabled:opacity-30 disabled:pointer-events-none"
                                     >
                                         Página Anterior
                                     </Button>
@@ -954,22 +954,22 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                         {/* Column 4: Student Toolbar / Notes & Controls */}
                         <div className="lg:col-span-1 space-y-5 print:hidden">
                             {/* 🔊 Professor Particular de Teologia - Áudio-Aula */}
-                            <div className="bg-gradient-to-br from-indigo-50 to-indigo-100/50 p-5 rounded-3xl border border-indigo-200/60 shadow-xs space-y-4">
+                            <div className="bg-gradient-to-br from-indigo-50 dark:from-indigo-950/40 to-indigo-100/50 dark:to-indigo-950/30 p-5 rounded-3xl border border-indigo-200/60 dark:border-indigo-800/70 shadow-xs space-y-4">
                                 <div className="flex items-center justify-between">
                                     <div className="flex items-center gap-2">
-                                        <Volume2 className="text-indigo-600" size={18} />
-                                        <span className="font-extrabold text-slate-800 text-xs uppercase tracking-tight">Áudio-Aula Exegética</span>
+                                        <Volume2 className="text-indigo-600 dark:text-indigo-400" size={18} />
+                                        <span className="font-extrabold text-slate-800 dark:text-slate-100 text-xs uppercase tracking-tight">Áudio-Aula Exegética</span>
                                     </div>
                                     {isPlayingAudio && (
                                         <span className="flex gap-0.5 items-end h-3">
-                                            <span className="w-0.5 bg-indigo-600 h-2 rounded-full animate-bounce"></span>
-                                            <span className="w-0.5 bg-indigo-500 h-3 rounded-full animate-bounce delay-150"></span>
-                                            <span className="w-0.5 bg-indigo-600 h-1.5 rounded-full animate-bounce delay-300"></span>
+                                            <span className="w-0.5 bg-indigo-600 h-2 rounded-full"></span>
+                                            <span className="w-0.5 bg-indigo-500 h-3 rounded-full delay-150"></span>
+                                            <span className="w-0.5 bg-indigo-600 h-1.5 rounded-full delay-300"></span>
                                         </span>
                                     )}
                                 </div>
 
-                                <p className="text-[10px] text-slate-500 font-semibold leading-relaxed">
+                                <p className="text-[10px] text-slate-500 dark:text-slate-400 font-semibold leading-relaxed">
                                     Ouça os ensinamentos, referências exegéticas e fundamentação CGADB desta lição narrados por voz sintetizada de alta fidelidade.
                                 </p>
 
@@ -981,8 +981,8 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                                         }}
                                         className={`flex-1 py-2.5 px-4 rounded-xl font-bold text-xs tracking-wider uppercase transition-all duration-200 flex items-center justify-center gap-2 border-0 shadow-md ${
                                             isPlayingAudio 
-                                                ? 'bg-rose-600 hover:bg-rose-700 text-white shadow-rose-550/10' 
-                                                : 'bg-indigo-600 hover:bg-indigo-700 text-white shadow-indigo-550/10'
+                                                ? 'bg-rose-600 hover:bg-rose-700 text-white shadow-rose-500/10' 
+                                                : 'bg-indigo-600 hover:bg-indigo-700 text-white shadow-indigo-500/10'
                                         }`}
                                     >
                                         {isPlayingAudio ? (
@@ -1004,7 +1004,7 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                                                 className={`px-2 py-1.5 text-[9px] font-bold rounded-lg border transition-all ${
                                                     playbackSpeed === speed 
                                                         ? 'bg-indigo-600 border-indigo-700 text-white' 
-                                                        : 'bg-white border-slate-200 text-slate-500 hover:border-slate-350'
+                                                        : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 hover:border-slate-300 dark:hover:border-slate-600'
                                                 }`}
                                             >
                                                 {speed}x
@@ -1014,8 +1014,8 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                                 </div>
 
                                 {availableVoices.length > 0 && (
-                                    <div className="space-y-1.5 pt-2 border-t border-indigo-200/40">
-                                        <label className="text-[9px] font-black uppercase tracking-wider text-indigo-700 block">Voz do Narrador:</label>
+                                    <div className="space-y-1.5 pt-2 border-t border-indigo-200/40 dark:border-indigo-800/70">
+                                        <label className="text-[9px] font-black uppercase tracking-wider text-indigo-700 dark:text-indigo-300 block">Voz do Narrador:</label>
                                         <select
                                             value={selectedVoice}
                                             onChange={(e) => {
@@ -1026,7 +1026,7 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                                                     setTimeout(() => setIsPlayingAudio(true), 150);
                                                 }
                                             }}
-                                            className="w-full bg-white border border-indigo-200/60 rounded-xl p-2.5 text-[10px] font-extrabold text-indigo-950 outline-none focus:border-indigo-500 cursor-pointer shadow-xs"
+                                            className="w-full bg-white dark:bg-slate-900 border border-indigo-200/60 dark:border-indigo-800/70 rounded-xl p-2.5 text-[10px] font-extrabold text-indigo-950 outline-none focus:border-indigo-500 cursor-pointer shadow-xs"
                                         >
                                             <option value="default_pastor">Voz Padrão (Pastor Virtual)</option>
                                             {availableVoices.map((v) => {
@@ -1051,7 +1051,7 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
 
                                 {audioProgress > 0 && (
                                     <div className="space-y-1">
-                                        <div className="w-full bg-slate-200 h-1 rounded-full overflow-hidden">
+                                        <div className="w-full bg-slate-200 dark:bg-slate-700 h-1 rounded-full overflow-hidden">
                                             <div className="bg-indigo-600 h-full transition-all duration-300" style={{ width: `${audioProgress}%` }}></div>
                                         </div>
                                         <div className="flex justify-between items-center text-[8px] font-extrabold uppercase text-slate-400">
@@ -1063,17 +1063,17 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                             </div>
 
                             {/* Toolbar Panel */}
-                            <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                            <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
                                 <h4 className="font-bold text-xs uppercase tracking-widest text-slate-400 block">Estilo de Leitura</h4>
                                 
                                 {/* Theme Picker */}
                                 <div className="space-y-2">
-                                    <span className="text-[11px] font-bold text-slate-500">Tema do E-livro:</span>
+                                    <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400">Tema do E-livro:</span>
                                     <div className="grid grid-cols-3 gap-1.5">
                                         <button 
                                             onClick={() => setReaderTheme('white')}
                                             className={`py-1.5 rounded-lg text-xs font-bold border transition-all ${
-                                                readerTheme === 'white' ? 'bg-white border-slate-800 text-slate-800 ring-1 ring-slate-800' : 'bg-slate-50 text-slate-600 border-slate-200'
+                                                readerTheme === 'white' ? 'bg-white dark:bg-slate-900 border-slate-800 text-slate-800 dark:text-slate-100 ring-1 ring-slate-800' : 'bg-slate-50 dark:bg-slate-800/50 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-800'
                                             }`}
                                         >
                                             Dia
@@ -1081,7 +1081,7 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                                         <button 
                                             onClick={() => setReaderTheme('sepia')}
                                             className={`py-1.5 rounded-lg text-xs font-bold border transition-all ${
-                                                readerTheme === 'sepia' ? 'bg-[#fcf8f2] border-[#ebd6bc] text-[#5c4033] ring-1 ring-[#ebd6bc]' : 'bg-slate-50 text-slate-600 border-slate-200'
+                                                readerTheme === 'sepia' ? 'bg-[#fcf8f2] border-[#ebd6bc] text-[#5c4033] ring-1 ring-[#ebd6bc]' : 'bg-slate-50 dark:bg-slate-800/50 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-800'
                                             }`}
                                         >
                                             Sépia
@@ -1089,7 +1089,7 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                                         <button 
                                             onClick={() => setReaderTheme('dark')}
                                             className={`py-1.5 rounded-lg text-xs font-bold border transition-all ${
-                                                readerTheme === 'dark' ? 'bg-slate-900 border-slate-800 text-slate-100 ring-1 ring-slate-700' : 'bg-slate-50 text-slate-600 border-slate-200'
+                                                readerTheme === 'dark' ? 'bg-slate-900 border-slate-800 text-slate-100 ring-1 ring-slate-700' : 'bg-slate-50 dark:bg-slate-800/50 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-800'
                                             }`}
                                         >
                                             Noite
@@ -1099,22 +1099,22 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
 
                                 {/* Font Scale Slider */}
                                 <div className="space-y-2">
-                                    <div className="flex justify-between items-center text-[11px] font-bold text-slate-500">
+                                    <div className="flex justify-between items-center text-[11px] font-bold text-slate-500 dark:text-slate-400">
                                         <span>Tamanho da Fonte:</span>
-                                        <span className="capitalize text-indigo-600">{readerFontSize}</span>
+                                        <span className="capitalize text-indigo-600 dark:text-indigo-400">{readerFontSize}</span>
                                     </div>
                                     <div className="flex items-center gap-1">
                                         <button 
                                             disabled={readerFontSize === 'base'}
                                             onClick={() => setReaderFontSize(readerFontSize === '2xl' ? 'xl' : readerFontSize === 'xl' ? 'lg' : 'base')}
-                                            className="w-1/2 py-2 rounded-lg bg-slate-50 border border-slate-200 hover:border-indigo-300 font-bold text-xs text-slate-600 disabled:opacity-35"
+                                            className="w-1/2 py-2 rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-700 font-bold text-xs text-slate-600 dark:text-slate-300 disabled:opacity-35"
                                         >
                                             A -
                                         </button>
                                         <button 
                                             disabled={readerFontSize === '2xl'}
                                             onClick={() => setReaderFontSize(readerFontSize === 'base' ? 'lg' : readerFontSize === 'lg' ? 'xl' : '2xl')}
-                                            className="w-1/2 py-2 rounded-lg bg-slate-50 border border-slate-200 hover:border-indigo-300 font-bold text-xs text-slate-600 disabled:opacity-35"
+                                            className="w-1/2 py-2 rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-700 font-bold text-xs text-slate-600 dark:text-slate-300 disabled:opacity-35"
                                         >
                                             A +
                                         </button>
@@ -1123,23 +1123,23 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                             </div>
 
                             {/* Auto-Saved Student Notes Pad */}
-                            <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col space-y-3">
+                            <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col space-y-3">
                                 <div className="flex justify-between items-center">
                                     <h4 className="font-bold text-xs uppercase tracking-widest text-slate-400 block">Caderno de Notas</h4>
                                     <span className="text-[9px] font-bold flex items-center gap-1">
                                         {savingNotes ? (
-                                            <span className="text-indigo-600 animate-pulse">Gravando...</span>
+                                            <span className="text-indigo-600 dark:text-indigo-400">Gravando...</span>
                                         ) : (
-                                            <span className="text-emerald-600">● Salvo</span>
+                                            <span className="text-emerald-600 dark:text-emerald-400">● Salvo</span>
                                         )}
                                     </span>
                                 </div>
-                                <p className="text-[10px] text-slate-500 font-medium leading-tight">Suas anotações privadas são persistidas localmente no navegador:</p>
+                                <p className="text-[10px] text-slate-500 dark:text-slate-400 font-medium leading-tight">Suas anotações privadas são persistidas localmente no navegador:</p>
                                 <textarea
                                     value={currentNotes}
                                     placeholder="Escreva aqui suas reflexões, anotações de aula, dúvidas ou referências bíblicas..."
                                     onChange={(e) => handleSaveLessonNotes(course.id, activeLesson, e.target.value)}
-                                    className="w-full h-32 p-3 text-xs font-medium border border-slate-200 rounded-xl bg-slate-50/50 focus:outline-none focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500 text-slate-700 leading-relaxed resize-none"
+                                    className="w-full h-32 p-3 text-xs font-medium border border-slate-200 dark:border-slate-800 rounded-xl bg-slate-50/50 dark:bg-slate-800/50 focus:outline-none focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500 text-slate-700 dark:text-slate-200 leading-relaxed resize-none"
                                 ></textarea>
                             </div>
 
@@ -1163,7 +1163,7 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                                     {showGlossary && (
                                         <div className="space-y-2 mt-4 max-h-[160px] overflow-y-auto pr-1">
                                             {GLOSSARY_TERMS.map((t, idx) => (
-                                                <div key={idx} className="bg-white/5 p-2 rounded-lg border border-white/5 space-y-0.5">
+                                                <div key={idx} className="bg-white/5 dark:bg-slate-900 p-2 rounded-lg border border-white/5 dark:border-slate-800 space-y-0.5">
                                                     <span className="text-[11px] font-black text-indigo-300 block">{t.term}</span>
                                                     <span className="text-[10px] text-slate-300/90 leading-tight block font-medium">{t.definition}</span>
                                                 </div>
@@ -1182,7 +1182,7 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                         <div className={`fixed inset-0 z-[20000] flex flex-col overflow-hidden animate-fadeIn ${
                             readerTheme === 'dark' ? 'bg-[#0b0f19] text-slate-100' : 
                             readerTheme === 'sepia' ? 'bg-[#fcf8f2] text-[#5c4033]' : 
-                            'bg-[#f8f9fa] text-slate-900'
+                            'bg-[#f8f9fa] text-slate-900 dark:text-slate-100'
                         }`}>
                             {/* Control Panel Bar */}
                             <div className="border-b border-white/10 px-6 py-4 flex flex-col md:flex-row justify-between items-center gap-4 shadow-md bg-slate-900 text-white select-none shrink-0">
@@ -1197,18 +1197,18 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                                 {/* Controls */}
                                 <div className="flex flex-wrap items-center gap-6 text-xs font-black uppercase tracking-wider">
                                     {/* Font Size Adjusters */}
-                                    <div className="flex items-center gap-2 bg-white/10 rounded-xl p-1 border border-white/10">
+                                    <div className="flex items-center gap-2 bg-white/10 dark:bg-slate-900 rounded-xl p-1 border border-white/10 dark:border-slate-800">
                                         <button 
                                             disabled={readerFontSize === 'base'}
                                             onClick={() => setReaderFontSize(readerFontSize === '2xl' ? 'xl' : readerFontSize === 'xl' ? 'lg' : 'base')}
-                                            className="px-3 py-1.5 hover:bg-white/10 rounded-lg transition-colors font-mono disabled:opacity-30 border-0 bg-transparent text-white cursor-pointer"
+                                            className="px-3 py-1.5 hover:bg-white/10 dark:hover:bg-slate-800 rounded-lg transition-colors font-mono disabled:opacity-30 border-0 bg-transparent text-white cursor-pointer"
                                             title="Diminuir Fonte"
                                         >
                                             A-
                                         </button>
                                         <button 
                                             onClick={() => setReaderFontSize('lg')} 
-                                            className="px-3 py-1.5 hover:bg-white/10 rounded-lg transition-colors border-0 bg-transparent text-white cursor-pointer"
+                                            className="px-3 py-1.5 hover:bg-white/10 dark:hover:bg-slate-800 rounded-lg transition-colors border-0 bg-transparent text-white cursor-pointer"
                                             title="Tamanho Padrão"
                                         >
                                             A
@@ -1216,7 +1216,7 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                                         <button 
                                             disabled={readerFontSize === '2xl'}
                                             onClick={() => setReaderFontSize(readerFontSize === 'base' ? 'lg' : readerFontSize === 'lg' ? 'xl' : '2xl')}
-                                            className="px-3 py-1.5 hover:bg-white/10 rounded-lg transition-colors font-mono disabled:opacity-30 border-0 bg-transparent text-white cursor-pointer"
+                                            className="px-3 py-1.5 hover:bg-white/10 dark:hover:bg-slate-800 rounded-lg transition-colors font-mono disabled:opacity-30 border-0 bg-transparent text-white cursor-pointer"
                                             title="Aumentar Fonte"
                                         >
                                             A+
@@ -1224,22 +1224,22 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                                     </div>
 
                                     {/* Contrast Choices */}
-                                    <div className="flex items-center gap-1 bg-white/10 rounded-xl p-1 border border-white/10">
+                                    <div className="flex items-center gap-1 bg-white/10 dark:bg-slate-900 rounded-xl p-1 border border-white/10 dark:border-slate-800">
                                         <button 
                                             onClick={() => setReaderTheme('white')} 
-                                            className={`px-3 py-1.5 rounded-lg transition-colors border-0 bg-transparent cursor-pointer ${readerTheme === 'white' ? 'bg-indigo-600 text-white' : 'hover:bg-white/10 text-white'}`}
+                                            className={`px-3 py-1.5 rounded-lg transition-colors border-0 bg-transparent cursor-pointer ${readerTheme === 'white' ? 'bg-indigo-600 text-white' : 'hover:bg-white/10 dark:hover:bg-slate-800 text-white'}`}
                                         >
                                             Dia
                                         </button>
                                         <button 
                                             onClick={() => setReaderTheme('sepia')} 
-                                            className={`px-3 py-1.5 rounded-lg transition-colors border-0 bg-transparent cursor-pointer ${readerTheme === 'sepia' ? 'bg-[#5c4033] text-[#fcf8f2]' : 'hover:bg-white/10 text-white'}`}
+                                            className={`px-3 py-1.5 rounded-lg transition-colors border-0 bg-transparent cursor-pointer ${readerTheme === 'sepia' ? 'bg-[#5c4033] text-[#fcf8f2]' : 'hover:bg-white/10 dark:hover:bg-slate-800 text-white'}`}
                                         >
                                             Sépia
                                         </button>
                                         <button 
                                             onClick={() => setReaderTheme('dark')} 
-                                            className={`px-3 py-1.5 rounded-lg transition-colors border-0 bg-transparent cursor-pointer ${readerTheme === 'dark' ? 'bg-slate-950 text-white border border-white/10' : 'hover:bg-white/10 text-white'}`}
+                                            className={`px-3 py-1.5 rounded-lg transition-colors border-0 bg-transparent cursor-pointer ${readerTheme === 'dark' ? 'bg-slate-950 text-white border border-white/10' : 'hover:bg-white/10 dark:hover:bg-slate-800 text-white'}`}
                                         >
                                             Noite
                                         </button>
@@ -1262,7 +1262,7 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                                     readerFontSize === 'lg' ? 'text-lg' :
                                     readerFontSize === 'xl' ? 'text-xl' : 'text-2xl'
                                 }`}>
-                                    <div className="flex items-center justify-between border-b pb-4 mb-6 opacity-65 border-slate-500 text-xs text-slate-500">
+                                    <div className="flex items-center justify-between border-b pb-4 mb-6 opacity-65 border-slate-500 text-xs text-slate-500 dark:text-slate-400">
                                         <span className="font-black uppercase tracking-widest">{currentPageData.subtitle || `Página ${currentPage + 1}`}</span>
                                         <span className="font-serif italic">Universidade Teológica Apostólica</span>
                                     </div>
@@ -1281,7 +1281,7 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                                     onClick={() => { playMenuSound(); setCurrentPage(p => Math.max(0, p - 1)); }} 
                                     disabled={currentPage === 0}
                                     variant="ghost"
-                                    className="border border-white/10 bg-white/5 hover:bg-white/10 text-white gap-1.5"
+                                    className="border border-white/10 dark:border-slate-800 bg-white/5 dark:bg-slate-900 hover:bg-white/10 dark:hover:bg-slate-800 text-white gap-1.5"
                                 >
                                     <ChevronLeft size={18}/> <span className="font-sans font-bold text-xs uppercase tracking-wider">Anterior</span>
                                 </Button>
@@ -1346,28 +1346,28 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
 
             return (
                 <div className="space-y-6 animate-fadeIn max-w-3xl mx-auto px-4 py-8">
-                    <div className="bg-white p-8 rounded-2xl shadow-sm border border-slate-200">
+                    <div className="bg-white dark:bg-slate-900 p-8 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800">
                         <div className="text-center mb-10">
-                            <h2 className="text-2xl font-black text-slate-800 tracking-tight">Avaliação Teológica Final</h2>
-                            <p className="text-slate-500 mt-2 font-medium">Módulo: {course.title}</p>
+                            <h2 className="text-2xl font-black text-slate-800 dark:text-slate-100 tracking-tight">Avaliação Teológica Final</h2>
+                            <p className="text-slate-500 dark:text-slate-400 mt-2 font-medium">Módulo: {course.title}</p>
                             <p className="text-xs text-indigo-500 font-bold uppercase mt-2">Nota mínima: 70</p>
                         </div>
 
                         <div className="space-y-8">
                             {course.quiz.map((q, idx) => (
-                                <div key={idx} className="p-6 bg-slate-50 border border-slate-100 rounded-xl">
-                                    <h3 className="font-bold text-slate-800 mb-4">{idx + 1}. {q.question}</h3>
+                                <div key={idx} className="p-6 bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800 rounded-xl">
+                                    <h3 className="font-bold text-slate-800 dark:text-slate-100 mb-4">{idx + 1}. {q.question}</h3>
                                     <div className="space-y-3">
                                         {q.options.map((option, optIdx) => (
-                                            <label key={optIdx} className={`flex items-center gap-3 p-3 bg-white border rounded-lg cursor-pointer transition-colors ${selectedAnswers[idx] === optIdx ? 'border-indigo-500 ring-1 ring-indigo-500' : 'border-slate-200 hover:border-indigo-300'}`}>
+                                            <label key={optIdx} className={`flex items-center gap-3 p-3 bg-white dark:bg-slate-900 border rounded-lg cursor-pointer transition-colors ${selectedAnswers[idx] === optIdx ? 'border-indigo-500 ring-1 ring-indigo-500' : 'border-slate-200 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-700'}`}>
                                                 <input 
                                                     type="radio" 
                                                     name={`q_${idx}`} 
                                                     checked={selectedAnswers[idx] === optIdx}
                                                     onChange={() => setSelectedAnswers({...selectedAnswers, [idx]: optIdx})}
-                                                    className="w-5 h-5 text-indigo-600 focus:ring-indigo-500" 
+                                                    className="w-5 h-5 text-indigo-600 dark:text-indigo-400 focus:ring-indigo-500" 
                                                 />
-                                                <span className={`font-medium ${selectedAnswers[idx] === optIdx ? 'text-indigo-700' : 'text-slate-700'}`}>{option}</span>
+                                                <span className={`font-medium ${selectedAnswers[idx] === optIdx ? 'text-indigo-700 dark:text-indigo-300' : 'text-slate-700 dark:text-slate-200'}`}>{option}</span>
                                             </label>
                                         ))}
                                     </div>
@@ -1393,12 +1393,12 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
 
         return (
             <div className="space-y-6 animate-fadeIn py-6 px-4 max-w-6xl mx-auto">
-                <div className="flex items-center justify-between border-b border-slate-200 pb-4">
+                <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-4">
                     <div className="flex items-center gap-3">
-                        <Button variant="ghost" onClick={handleBack} className="text-slate-600">
+                        <Button variant="ghost" onClick={handleBack} className="text-slate-600 dark:text-slate-300">
                             <ArrowLeft size={18} className="mr-2" /> Voltar
                         </Button>
-                        <h2 className="text-2xl font-black text-slate-800 flex items-center gap-2">
+                        <h2 className="text-2xl font-black text-slate-800 dark:text-slate-100 flex items-center gap-2">
                             {course.icon && <course.icon className={`text-${course.color}-600`} size={28} />}
                             {course.title}
                         </h2>
@@ -1407,10 +1407,10 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
 
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 pt-4">
                     <div className="lg:col-span-2 space-y-6">
-                        <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                        <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800">
                             <div className="flex justify-between items-center mb-6">
-                                <h3 className="text-lg font-black text-slate-800">Trilha Acadêmica</h3>
-                                <div className="text-xs font-bold text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full uppercase tracking-wider">
+                                <h3 className="text-lg font-black text-slate-800 dark:text-slate-100">Trilha Acadêmica</h3>
+                                <div className="text-xs font-bold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/40 px-3 py-1 rounded-full uppercase tracking-wider">
                                     Progresso: {Math.round((currentProg / course.lessons.length) * 100)}%
                                 </div>
                             </div>
@@ -1438,21 +1438,21 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                                             }}
                                             className={`flex items-center justify-between p-4 rounded-xl border transition-all ${
                                                 isCompleted 
-                                                    ? 'bg-emerald-50/50 border-emerald-100 hover:border-emerald-200 cursor-pointer' 
+                                                    ? 'bg-emerald-50/50 dark:bg-emerald-950/40 border-emerald-100 dark:border-emerald-800/70 hover:border-emerald-200 dark:hover:border-emerald-700 cursor-pointer' 
                                                     : isLocked
-                                                        ? 'bg-slate-50 border-slate-100 opacity-60 cursor-not-allowed'
-                                                        : 'bg-indigo-50/40 border-indigo-150/80 hover:bg-indigo-50/80 hover:border-indigo-300 shadow-sm cursor-pointer text-slate-800'
+                                                        ? 'bg-slate-50 dark:bg-slate-800/50 border-slate-100 dark:border-slate-800 opacity-60 cursor-not-allowed'
+                                                        : 'bg-indigo-50/40 dark:bg-indigo-950/40 border-indigo-200/80 dark:border-indigo-800/70 hover:bg-indigo-50/80 dark:hover:bg-indigo-950/60 hover:border-indigo-300 dark:hover:border-indigo-700 shadow-sm cursor-pointer text-slate-800 dark:text-slate-100'
                                             }`}
                                         >
                                             <div className="flex items-center gap-4">
                                                 <div className={`w-10 h-10 rounded-full flex items-center justify-center font-bold ${
-                                                    isCompleted ? 'bg-emerald-100 text-emerald-600' : isLocked ? 'bg-slate-200 text-slate-400' : 'bg-indigo-100 text-indigo-600'
+                                                    isCompleted ? 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400' : isLocked ? 'bg-slate-200 dark:bg-slate-700 text-slate-400' : 'bg-indigo-100 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400'
                                                 }`}>
                                                     {isCompleted ? <CheckCircle size={18} /> : lessonNum}
                                                 </div>
                                                 <div>
-                                                    <h4 className={`font-bold ${isLocked ? 'text-slate-500' : 'text-slate-800'}`}>Lição {lessonNum}: {lesson.title}</h4>
-                                                    <p className="text-xs text-slate-500 font-medium">{lesson.readingTime}</p>
+                                                    <h4 className={`font-bold ${isLocked ? 'text-slate-500 dark:text-slate-400' : 'text-slate-800 dark:text-slate-100'}`}>Lição {lessonNum}: {lesson.title}</h4>
+                                                    <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">{lesson.readingTime}</p>
                                                 </div>
                                             </div>
                                             {isLocked ? <Lock className="text-slate-300" size={20} /> : <ChevronRight className={isCompleted ? "text-emerald-400" : "text-indigo-400"} />}
@@ -1464,12 +1464,12 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                     </div>
 
                     <div className="space-y-6">
-                        <div className={`p-6 rounded-2xl border ${allCompleted ? (passedQuiz ? 'bg-emerald-50 border-emerald-200' : 'bg-indigo-50 border-indigo-200') : 'bg-slate-50 border-slate-200'}`}>
-                            <h3 className={`font-black mb-2 flex items-center gap-2 ${allCompleted ? (passedQuiz ? 'text-emerald-800' : 'text-indigo-900') : 'text-slate-700'}`}>
-                                {passedQuiz ? <Award size={20} className="text-emerald-600" /> : <Shield size={20} />} 
+                        <div className={`p-6 rounded-2xl border ${allCompleted ? (passedQuiz ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800/70' : 'bg-indigo-50 dark:bg-indigo-950/40 border-indigo-200 dark:border-indigo-800/70') : 'bg-slate-50 dark:bg-slate-800/50 border-slate-200 dark:border-slate-800'}`}>
+                            <h3 className={`font-black mb-2 flex items-center gap-2 ${allCompleted ? (passedQuiz ? 'text-emerald-800 dark:text-emerald-300' : 'text-indigo-900 dark:text-indigo-200') : 'text-slate-700 dark:text-slate-200'}`}>
+                                {passedQuiz ? <Award size={20} className="text-emerald-600 dark:text-emerald-400" /> : <Shield size={20} />} 
                                 Avaliação Final
                             </h3>
-                            <p className={`text-sm mb-4 ${allCompleted ? (passedQuiz ? 'text-emerald-700' : 'text-indigo-700') : 'text-slate-500'}`}>
+                            <p className={`text-sm mb-4 ${allCompleted ? (passedQuiz ? 'text-emerald-700 dark:text-emerald-300' : 'text-indigo-700 dark:text-indigo-300') : 'text-slate-500 dark:text-slate-400'}`}>
                                 {passedQuiz 
                                     ? `Você foi aprovado com nota ${quizScore[selectedCourse]}! Seu certificado já pode ser emitido.`
                                     : allCompleted 
@@ -1478,7 +1478,7 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                             </p>
                             {!passedQuiz && (
                                 <Button 
-                                    className={`w-full font-bold ${allCompleted ? 'bg-indigo-600 hover:bg-indigo-700 text-white shadow-md' : 'bg-slate-200 text-slate-400 cursor-not-allowed'}`}
+                                    className={`w-full font-bold ${allCompleted ? 'bg-indigo-600 hover:bg-indigo-700 text-white shadow-md' : 'bg-slate-200 dark:bg-slate-700 text-slate-400 cursor-not-allowed'}`}
                                     onClick={() => {
                                         if (allCompleted) setQuizActive(true);
                                     }}
@@ -1488,16 +1488,16 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                             )}
                         </div>
                         
-                        <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm relative overflow-hidden">
+                        <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm relative overflow-hidden">
                             {!passedQuiz && (
-                                <div className="absolute inset-0 z-10 bg-white/70 backdrop-blur-[2px] flex items-center justify-center">
-                                    <div className="bg-white/90 p-3 rounded-full shadow-sm border border-slate-200 text-slate-500">
+                                <div className="absolute inset-0 z-10 bg-white/70 dark:bg-slate-900 backdrop-blur-[2px] flex items-center justify-center">
+                                    <div className="bg-white/90 dark:bg-slate-900 p-3 rounded-full shadow-sm border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400">
                                         <Lock size={24} />
                                     </div>
                                 </div>
                             )}
-                            <div className="flex items-center gap-3 mb-4 text-slate-800">
-                                <div className="w-12 h-12 bg-amber-100 rounded-full flex items-center justify-center text-amber-600">
+                            <div className="flex items-center gap-3 mb-4 text-slate-800 dark:text-slate-100">
+                                <div className="w-12 h-12 bg-amber-100 dark:bg-amber-950/60 rounded-full flex items-center justify-center text-amber-600 dark:text-amber-400">
                                     <GraduationCap size={24} />
                                 </div>
                                 <div>
@@ -1505,11 +1505,11 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                                     <p className="text-xs font-bold text-slate-400 uppercase tracking-widest">{course.title}</p>
                                 </div>
                             </div>
-                            <p className="text-sm text-slate-500 mb-6 font-medium leading-relaxed">
+                            <p className="text-sm text-slate-500 dark:text-slate-400 mb-6 font-medium leading-relaxed">
                                 Certificado de formação reconhecido pela diretoria local. Atribui honras acadêmicas básicas em teologia.
                             </p>
                             <Button 
-                                className="w-full bg-amber-600 hover:bg-amber-700 text-white font-extrabold flex items-center justify-center gap-2 shadow-md hover:shadow-lg transition-all animate-pulse" 
+                                className="w-full bg-amber-600 hover:bg-amber-700 text-white font-extrabold flex items-center justify-center gap-2 shadow-md hover:shadow-lg transition-all" 
                                 onClick={() => {
                                     playMenuSound();
                                     setCertifiedCourse(course);
@@ -1640,7 +1640,7 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                 ? 'bg-white border-slate-200 text-slate-800' 
                 : readerTheme === 'sepia'
                     ? 'bg-[#fcf8f2] border-[#ebd6bc] text-[#5c4033]'
-                    : 'bg-slate-950 border-slate-850 text-slate-100';
+                    : 'bg-slate-950 border-slate-800 text-slate-100';
 
             const activeIndex = selectedGeneratedIndex;
 
@@ -1922,7 +1922,7 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
             return (
                 <div className="space-y-6 animate-fadeIn max-w-7xl mx-auto px-4 py-6 print:py-0 print:px-0">
                     {/* Header Controls */}
-                    <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 pb-4 print:hidden">
+                    <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-4 print:hidden">
                         <div className="flex items-center gap-3">
                             <Button 
                                 variant="ghost" 
@@ -1931,30 +1931,30 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                                     setSelectedGeneratedIndex(null);
                                     setCurrentPage(0);
                                 }} 
-                                className="text-slate-600 hover:text-indigo-600 font-bold gap-2"
+                                className="text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-300 font-bold gap-2"
                             >
                                 <ArrowLeft size={16} /> Voltar ao Painel IA
                             </Button>
-                            <span className="h-4 w-px bg-slate-200"></span>
+                            <span className="h-4 w-px bg-slate-200 dark:bg-slate-700"></span>
                             <div className="flex items-center gap-2">
-                                <Sparkles className="text-indigo-500 animate-pulse shrink-0" size={18} />
-                                <h1 className="text-sm font-black text-slate-800 truncate max-w-[280px] md:max-w-[450px]">{booklet.title || booklet.theme}</h1>
+                                <Sparkles className="text-indigo-500 shrink-0" size={18} />
+                                <h1 className="text-sm font-black text-slate-800 dark:text-slate-100 truncate max-w-[280px] md:max-w-[450px]">{booklet.title || booklet.theme}</h1>
                             </div>
                         </div>
 
                         <div className="flex items-center gap-3">
                             <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">Progresso:</span>
-                            <div className="w-24 bg-slate-200 rounded-full h-2">
+                            <div className="w-24 bg-slate-200 dark:bg-slate-700 rounded-full h-2">
                                 <div 
                                     className="bg-indigo-600 h-2 rounded-full transition-all duration-300" 
                                     style={{ width: `${((currentPage + 1) / totalPages) * 100}%` }}
                                 ></div>
                             </div>
-                            <span className="text-xs font-black text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded">{currentPage + 1} / {totalPages} Pág.</span>
+                            <span className="text-xs font-black text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/40 px-2 py-0.5 rounded">{currentPage + 1} / {totalPages} Pág.</span>
                             <Button
                                 onClick={() => { playMenuSound(); setIsReadingMode(true); }}
                                 variant="ghost"
-                                className="text-slate-600 hover:text-indigo-600 font-bold gap-1.5 px-3 py-1.5 border border-slate-200 hover:border-indigo-200 rounded-xl text-xs flex items-center shrink-0"
+                                className="text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-300 font-bold gap-1.5 px-3 py-1.5 border border-slate-200 dark:border-slate-800 hover:border-indigo-200 dark:hover:border-indigo-700 rounded-xl text-xs flex items-center shrink-0"
                                 title="Modo Leitura de Tela Cheia"
                             >
                                 <BookOpen size={16} /> <span className="hidden sm:inline">Tela Cheia</span>
@@ -1966,10 +1966,10 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                     <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
                         
                         {/* Summary / Sidebar navigation */}
-                        <div className="lg:col-span-1 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col h-fit space-y-4 print:hidden">
+                        <div className="lg:col-span-1 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col h-fit space-y-4 print:hidden">
                             <div>
                                 <h4 className="font-bold text-xs uppercase tracking-widest text-slate-400 mb-3 block text-[10px]">Linha de Estudo</h4>
-                                <p className="text-xs text-slate-500 font-medium leading-relaxed">Etapas estruturais exigidas para capacitação ministerial:</p>
+                                <p className="text-xs text-slate-500 dark:text-slate-400 font-medium leading-relaxed">Etapas estruturais exigidas para capacitação ministerial:</p>
                             </div>
                             <div className="space-y-1">
                                 {pageTitles.map((p, idx) => {
@@ -1983,12 +1983,12 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                                             }}
                                             className={`w-full text-left p-2.5 rounded-xl border text-xs font-semibold flex items-start gap-2.5 transition-all duration-150 ${
                                                 isCurrent 
-                                                    ? 'bg-indigo-50 border-indigo-200 text-indigo-800 shadow-sm' 
-                                                    : 'bg-slate-50/50 border-transparent text-slate-600 hover:bg-slate-100/50 hover:text-slate-800'
+                                                    ? 'bg-indigo-50 dark:bg-indigo-950/40 border-indigo-200 dark:border-indigo-800/70 text-indigo-800 dark:text-indigo-300 shadow-sm' 
+                                                    : 'bg-slate-50/50 dark:bg-slate-800/50 border-transparent text-slate-600 dark:text-slate-300 hover:bg-slate-100/50 dark:hover:bg-slate-800 hover:text-slate-800 dark:hover:text-slate-100'
                                             }`}
                                         >
                                             <span className={`w-5 h-5 rounded flex items-center justify-center text-[10px] font-black shrink-0 ${
-                                                isCurrent ? 'bg-indigo-600 text-white' : 'bg-slate-200 text-slate-500'
+                                                isCurrent ? 'bg-indigo-600 text-white' : 'bg-slate-200 dark:bg-slate-700 text-slate-500 dark:text-slate-400'
                                             }`}>
                                                 {idx + 1}
                                             </span>
@@ -2010,7 +2010,7 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
 
                             <button
                                 onClick={handleDeleteBooklet}
-                                className="w-full mt-1 flex items-center justify-center gap-2 p-2.5 border border-red-100 text-red-600 hover:bg-red-50 hover:text-red-700 bg-red-50/10 text-xs font-bold rounded-xl transition-all"
+                                className="w-full mt-1 flex items-center justify-center gap-2 p-2.5 border border-red-100 dark:border-red-800/70 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/60 hover:text-red-700 dark:hover:text-red-300 bg-red-50/10 dark:bg-red-950/40 text-xs font-bold rounded-xl transition-all"
                             >
                                 <Trash2 size={14} /> Excluir Apostila
                             </button>
@@ -2020,7 +2020,7 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                         <div className="lg:col-span-2 space-y-4">
                             <div className={`p-6 md:p-10 rounded-3xl shadow-sm border transition-all duration-300 min-h-[500px] flex flex-col justify-between ${currentThemeStyle}`}>
                                 <div>
-                                    <div className="flex items-center justify-between border-b pb-4 mb-6 opacity-80 border-slate-200 print:hidden text-xs">
+                                    <div className="flex items-center justify-between border-b pb-4 mb-6 opacity-80 border-slate-200 dark:border-slate-800 print:hidden text-xs">
                                         <span className="font-black uppercase tracking-widest">{pageTitleData.subtitle}</span>
                                         <span className="font-serif italic text-indigo-500 font-bold">Universidade Assembleiana</span>
                                     </div>
@@ -2059,7 +2059,7 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                                             <div className="space-y-4">
                                                 <div className="p-3 bg-indigo-50/60 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800/40 rounded-2xl flex items-center justify-between text-xs">
                                                     <span className="font-sans font-bold text-indigo-900 dark:text-indigo-200 flex items-center gap-1.5">
-                                                        <BookOpen size={14} className="text-indigo-600" />
+                                                        <BookOpen size={14} className="text-indigo-600 dark:text-indigo-400" />
                                                         Clique em qualquer versículo para abrir o texto bíblico e a exegese teológica oficial:
                                                     </span>
                                                 </div>
@@ -2094,8 +2094,8 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                                                                 className="p-4 rounded-2xl border border-indigo-100 dark:border-indigo-900 bg-white/80 dark:bg-slate-900/80 hover:border-indigo-400 cursor-pointer transition-all space-y-1.5"
                                                             >
                                                                 <div className="flex items-center justify-between text-xs">
-                                                                    <span className="font-black text-indigo-600 uppercase">Referência Dogmática #{idx+1}</span>
-                                                                    <span className="text-[11px] font-bold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded">Ver Exegese</span>
+                                                                    <span className="font-black text-indigo-600 dark:text-indigo-400 uppercase">Referência Dogmática #{idx+1}</span>
+                                                                    <span className="text-[11px] font-bold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/40 px-2 py-0.5 rounded">Ver Exegese</span>
                                                                 </div>
                                                                 <p className="italic font-medium">{para}</p>
                                                             </div>
@@ -2122,10 +2122,10 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                                                         {booklet.quiz.map((q: any, qIdx: number) => (
                                                             <div key={qIdx} className="p-5 rounded-2xl bg-black/5 hover:bg-black/10 transition-colors border border-black/5 space-y-3">
                                                                 <div className="flex items-center gap-2">
-                                                                    <HelpCircle className="text-indigo-600" size={16} />
-                                                                    <span className="font-extrabold text-xs text-indigo-700 uppercase tracking-wider">Questão {qIdx + 1} de {booklet.quiz.length}</span>
+                                                                    <HelpCircle className="text-indigo-600 dark:text-indigo-400" size={16} />
+                                                                    <span className="font-extrabold text-xs text-indigo-700 dark:text-indigo-300 uppercase tracking-wider">Questão {qIdx + 1} de {booklet.quiz.length}</span>
                                                                 </div>
-                                                                <p className="text-sm font-black tracking-tight text-slate-800 leading-snug">{q.question}</p>
+                                                                <p className="text-sm font-black tracking-tight text-slate-800 dark:text-slate-100 leading-snug">{q.question}</p>
                                                                 <div className="space-y-1.5 pt-2">
                                                                     {q.options.map((opt: string, optIdx: number) => {
                                                                         const isSelected = generatedAnswers[qIdx] === optIdx;
@@ -2160,9 +2160,9 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                                                                 </div>
 
                                                                 {generatedQuizTested && (
-                                                                    <div className="p-3 bg-indigo-50/30 border border-indigo-100 rounded-xl space-y-1 mt-3">
-                                                                        <span className="text-[10px] font-black text-indigo-700 block uppercase tracking-wider">Explicação do Professor:</span>
-                                                                        <p className="text-[11.5px] font-medium leading-relaxed font-sans text-slate-600">{q.explanation || "A alternativa responde corretamente respaldada na verdade canônica."}</p>
+                                                                    <div className="p-3 bg-indigo-50/30 dark:bg-indigo-950/40 border border-indigo-100 dark:border-indigo-800/70 rounded-xl space-y-1 mt-3">
+                                                                        <span className="text-[10px] font-black text-indigo-700 dark:text-indigo-300 block uppercase tracking-wider">Explicação do Professor:</span>
+                                                                        <p className="text-[11.5px] font-medium leading-relaxed font-sans text-slate-600 dark:text-slate-300">{q.explanation || "A alternativa responde corretamente respaldada na verdade canônica."}</p>
                                                                     </div>
                                                                 )}
                                                             </div>
@@ -2185,16 +2185,16 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                                                                 Validar Respostas ({answeredCount}/{totalQuizCount})
                                                             </Button>
                                                         ) : (
-                                                            <div className="text-center p-5 rounded-2xl bg-indigo-50 border border-indigo-100 space-y-1 mt-4">
-                                                                <h5 className="font-black text-sm text-indigo-900">Aproveitamento Final: {quizScorePercent}%</h5>
-                                                                <p className="text-xs text-indigo-700 font-medium font-sans">Nota mínima de aproveitamento: 70%</p>
+                                                            <div className="text-center p-5 rounded-2xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-100 dark:border-indigo-800/70 space-y-1 mt-4">
+                                                                <h5 className="font-black text-sm text-indigo-900 dark:text-indigo-200">Aproveitamento Final: {quizScorePercent}%</h5>
+                                                                <p className="text-xs text-indigo-700 dark:text-indigo-300 font-medium font-sans">Nota mínima de aproveitamento: 70%</p>
                                                                 <button
                                                                     onClick={() => {
                                                                         playMenuSound();
                                                                         setGeneratedAnswers({});
                                                                         setGeneratedQuizTested(false);
                                                                     }}
-                                                                    className="text-xs font-bold underline mt-2 text-indigo-600 hover:text-indigo-800 font-sans block mx-auto"
+                                                                    className="text-xs font-bold underline mt-2 text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 font-sans block mx-auto"
                                                                 >
                                                                     Refazer Teste de Fixação
                                                                 </button>
@@ -2208,7 +2208,7 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                                 </div>
 
                                 {/* Pagination Controls */}
-                                <div className="mt-12 pt-6 border-t border-slate-100 flex items-center justify-between print:hidden text-sans text-xs">
+                                <div className="mt-12 pt-6 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between print:hidden text-sans text-xs">
                                     <Button
                                         variant="ghost"
                                         disabled={currentPage === 0}
@@ -2216,7 +2216,7 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                                             playMenuSound();
                                             setCurrentPage(prev => Math.max(0, prev - 1));
                                         }}
-                                        className="text-slate-500 font-bold hover:text-indigo-600 disabled:opacity-30"
+                                        className="text-slate-500 dark:text-slate-400 font-bold hover:text-indigo-600 dark:hover:text-indigo-300 disabled:opacity-30"
                                     >
                                         Pág. Anterior
                                     </Button>
@@ -2255,17 +2255,17 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                         {/* Theme and Custom Actions */}
                         <div className="lg:col-span-1 space-y-5 print:hidden">
                             {/* Toolbar */}
-                            <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                            <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
                                 <h4 className="font-bold text-xs uppercase tracking-widest text-slate-400 block text-[10px]">Configurar Leitura</h4>
                                 
                                 {/* Theme Selector */}
                                 <div className="space-y-2">
-                                    <span className="text-[11px] font-bold text-slate-500 font-sans">Paleta Cromática:</span>
+                                    <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 font-sans">Paleta Cromática:</span>
                                     <div className="grid grid-cols-3 gap-1.5 font-sans">
                                         <button 
                                             onClick={() => setReaderTheme('white')}
                                             className={`py-1 rounded-lg text-[10px] font-bold border transition-all ${
-                                                readerTheme === 'white' ? 'bg-white border-slate-800 text-slate-800 ring-1 ring-slate-800' : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-slate-300'
+                                                readerTheme === 'white' ? 'bg-white dark:bg-slate-900 border-slate-800 text-slate-800 dark:text-slate-100 ring-1 ring-slate-800' : 'bg-slate-50 dark:bg-slate-800/50 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-600'
                                             }`}
                                         >
                                             Alba
@@ -2273,7 +2273,7 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                                         <button 
                                             onClick={() => setReaderTheme('sepia')}
                                             className={`py-1 rounded-lg text-[10px] font-bold border transition-all ${
-                                                readerTheme === 'sepia' ? 'bg-[#fcf8f2] border-[#ebd6bc] text-[#5c4033] ring-1 ring-[#ebd6bc]' : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-slate-300'
+                                                readerTheme === 'sepia' ? 'bg-[#fcf8f2] border-[#ebd6bc] text-[#5c4033] ring-1 ring-[#ebd6bc]' : 'bg-slate-50 dark:bg-slate-800/50 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-600'
                                             }`}
                                         >
                                             Sépia
@@ -2281,7 +2281,7 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                                         <button 
                                             onClick={() => setReaderTheme('dark')}
                                             className={`py-1 rounded-lg text-[10px] font-bold border transition-all ${
-                                                readerTheme === 'dark' ? 'bg-slate-900 border-slate-800 text-slate-100 ring-1 ring-slate-700' : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-slate-300'
+                                                readerTheme === 'dark' ? 'bg-slate-900 border-slate-800 text-slate-100 ring-1 ring-slate-700' : 'bg-slate-50 dark:bg-slate-800/50 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-600'
                                             }`}
                                         >
                                             Noctis
@@ -2291,22 +2291,22 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
 
                                 {/* Font Scaling */}
                                 <div className="space-y-2 font-sans">
-                                    <div className="flex justify-between items-center text-[11px] font-bold text-slate-500">
+                                    <div className="flex justify-between items-center text-[11px] font-bold text-slate-500 dark:text-slate-400">
                                         <span>Tamanho do Texto:</span>
-                                        <span className="capitalize text-indigo-600">{readerFontSize}</span>
+                                        <span className="capitalize text-indigo-600 dark:text-indigo-400">{readerFontSize}</span>
                                     </div>
                                     <div className="flex items-center gap-1.5">
                                         <button 
                                             disabled={readerFontSize === 'base'}
                                             onClick={() => setReaderFontSize(readerFontSize === '2xl' ? 'xl' : readerFontSize === 'xl' ? 'lg' : 'base')}
-                                            className="w-1/2 py-1 bg-slate-50 border border-slate-200 hover:border-indigo-300 font-bold text-xs text-slate-600 disabled:opacity-35 rounded"
+                                            className="w-1/2 py-1 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-700 font-bold text-xs text-slate-600 dark:text-slate-300 disabled:opacity-35 rounded"
                                         >
                                             Reduzir
                                         </button>
                                         <button 
                                             disabled={readerFontSize === '2xl'}
                                             onClick={() => setReaderFontSize(readerFontSize === 'base' ? 'lg' : readerFontSize === 'lg' ? 'xl' : '2xl')}
-                                            className="w-1/2 py-1 bg-slate-50 border border-slate-200 hover:border-indigo-300 font-bold text-xs text-slate-600 disabled:opacity-35 rounded"
+                                            className="w-1/2 py-1 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-700 font-bold text-xs text-slate-600 dark:text-slate-300 disabled:opacity-35 rounded"
                                         >
                                             Aumentar
                                         </button>
@@ -2342,12 +2342,12 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                         <div className={`fixed inset-0 z-[20000] flex flex-col overflow-hidden animate-fadeIn ${
                             readerTheme === 'dark' ? 'bg-[#0b0f19] text-slate-100' : 
                             readerTheme === 'sepia' ? 'bg-[#fcf8f2] text-[#5c4033]' : 
-                            'bg-[#f8f9fa] text-slate-900'
+                            'bg-[#f8f9fa] text-slate-900 dark:text-slate-100'
                         }`}>
                             {/* Control Panel Bar */}
                             <div className="border-b border-white/10 px-6 py-4 flex flex-col md:flex-row justify-between items-center gap-4 shadow-md bg-slate-900 text-white select-none shrink-0">
                                 <div className="flex items-center gap-3 text-left">
-                                    <Sparkles className="text-indigo-400 animate-pulse" size={24}/>
+                                    <Sparkles className="text-indigo-400" size={24}/>
                                     <div>
                                         <h3 className="font-serif text-lg font-black tracking-wide uppercase leading-none">{booklet.title || booklet.theme}</h3>
                                         <p className="text-[10px] text-slate-400 font-mono mt-1 uppercase tracking-wider font-bold">Nível {booklet.level || 'Avançado'} • Página {currentPage + 1} de {totalPages} • Modo Leitura Expandido</p>
@@ -2357,18 +2357,18 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                                 {/* Controls */}
                                 <div className="flex flex-wrap items-center gap-6 text-xs font-black uppercase tracking-wider">
                                     {/* Font Size Adjusters */}
-                                    <div className="flex items-center gap-2 bg-white/10 rounded-xl p-1 border border-white/10">
+                                    <div className="flex items-center gap-2 bg-white/10 dark:bg-slate-900 rounded-xl p-1 border border-white/10 dark:border-slate-800">
                                         <button 
                                             disabled={readerFontSize === 'base'}
                                             onClick={() => setReaderFontSize(readerFontSize === '2xl' ? 'xl' : readerFontSize === 'xl' ? 'lg' : 'base')}
-                                            className="px-3 py-1.5 hover:bg-white/10 rounded-lg transition-colors font-mono disabled:opacity-30 border-0 bg-transparent text-white cursor-pointer"
+                                            className="px-3 py-1.5 hover:bg-white/10 dark:hover:bg-slate-800 rounded-lg transition-colors font-mono disabled:opacity-30 border-0 bg-transparent text-white cursor-pointer"
                                             title="Diminuir Fonte"
                                         >
                                             A-
                                         </button>
                                         <button 
                                             onClick={() => setReaderFontSize('lg')} 
-                                            className="px-3 py-1.5 hover:bg-white/10 rounded-lg transition-colors border-0 bg-transparent text-white cursor-pointer"
+                                            className="px-3 py-1.5 hover:bg-white/10 dark:hover:bg-slate-800 rounded-lg transition-colors border-0 bg-transparent text-white cursor-pointer"
                                             title="Tamanho Padrão"
                                         >
                                             A
@@ -2376,7 +2376,7 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                                         <button 
                                             disabled={readerFontSize === '2xl'}
                                             onClick={() => setReaderFontSize(readerFontSize === 'base' ? 'lg' : readerFontSize === 'lg' ? 'xl' : '2xl')}
-                                            className="px-3 py-1.5 hover:bg-white/10 rounded-lg transition-colors font-mono disabled:opacity-30 border-0 bg-transparent text-white cursor-pointer"
+                                            className="px-3 py-1.5 hover:bg-white/10 dark:hover:bg-slate-800 rounded-lg transition-colors font-mono disabled:opacity-30 border-0 bg-transparent text-white cursor-pointer"
                                             title="Aumentar Fonte"
                                         >
                                             A+
@@ -2384,22 +2384,22 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                                     </div>
 
                                     {/* Contrast Choices */}
-                                    <div className="flex items-center gap-1 bg-white/10 rounded-xl p-1 border border-white/10">
+                                    <div className="flex items-center gap-1 bg-white/10 dark:bg-slate-900 rounded-xl p-1 border border-white/10 dark:border-slate-800">
                                         <button 
                                             onClick={() => setReaderTheme('white')} 
-                                            className={`px-3 py-1.5 rounded-lg transition-colors border-0 bg-transparent cursor-pointer ${readerTheme === 'white' ? 'bg-indigo-600 text-white' : 'hover:bg-white/10 text-white'}`}
+                                            className={`px-3 py-1.5 rounded-lg transition-colors border-0 bg-transparent cursor-pointer ${readerTheme === 'white' ? 'bg-indigo-600 text-white' : 'hover:bg-white/10 dark:hover:bg-slate-800 text-white'}`}
                                         >
                                             Alba
                                         </button>
                                         <button 
                                             onClick={() => setReaderTheme('sepia')} 
-                                            className={`px-3 py-1.5 rounded-lg transition-colors border-0 bg-transparent cursor-pointer ${readerTheme === 'sepia' ? 'bg-[#5c4033] text-[#fcf8f2]' : 'hover:bg-white/10 text-white'}`}
+                                            className={`px-3 py-1.5 rounded-lg transition-colors border-0 bg-transparent cursor-pointer ${readerTheme === 'sepia' ? 'bg-[#5c4033] text-[#fcf8f2]' : 'hover:bg-white/10 dark:hover:bg-slate-800 text-white'}`}
                                         >
                                             Sépia
                                         </button>
                                         <button 
                                             onClick={() => setReaderTheme('dark')} 
-                                            className={`px-3 py-1.5 rounded-lg transition-colors border-0 bg-transparent cursor-pointer ${readerTheme === 'dark' ? 'bg-slate-950 text-white border border-white/10' : 'hover:bg-white/10 text-white'}`}
+                                            className={`px-3 py-1.5 rounded-lg transition-colors border-0 bg-transparent cursor-pointer ${readerTheme === 'dark' ? 'bg-slate-950 text-white border border-white/10' : 'hover:bg-white/10 dark:hover:bg-slate-800 text-white'}`}
                                         >
                                             Noctis
                                         </button>
@@ -2422,7 +2422,7 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                                     readerFontSize === 'lg' ? 'text-lg' :
                                     readerFontSize === 'xl' ? 'text-xl' : 'text-2xl'
                                 }`}>
-                                    <div className="flex items-center justify-between border-b pb-4 mb-6 opacity-65 border-slate-500 text-xs text-slate-500">
+                                    <div className="flex items-center justify-between border-b pb-4 mb-6 opacity-65 border-slate-500 text-xs text-slate-500 dark:text-slate-400">
                                         <span className="font-black uppercase tracking-widest">{pageTitleData.subtitle}</span>
                                         <span className="font-serif italic text-indigo-500 font-bold">Universidade Assembleiana</span>
                                     </div>
@@ -2456,8 +2456,8 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                                                 {Array.isArray(booklet.biblicalReferences) ? (
                                                     <div className="space-y-4 font-sans text-sm">
                                                         {booklet.biblicalReferences.map((ref: string, idx: number) => (
-                                                            <div key={idx} className="p-4 rounded-xl border border-indigo-100 bg-indigo-50/10 text-slate-700 leading-relaxed font-serif text-base space-y-2">
-                                                                <span className="font-sans font-black text-xs text-indigo-600 block uppercase">Passagem Bíblica #{idx+1}</span>
+                                                            <div key={idx} className="p-4 rounded-xl border border-indigo-100 dark:border-indigo-800/70 bg-indigo-50/10 dark:bg-indigo-950/40 text-slate-700 dark:text-slate-200 leading-relaxed font-serif text-base space-y-2">
+                                                                <span className="font-sans font-black text-xs text-indigo-600 dark:text-indigo-400 block uppercase">Passagem Bíblica #{idx+1}</span>
                                                                 <p className="italic font-medium">{ref}</p>
                                                             </div>
                                                         ))}
@@ -2486,13 +2486,13 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                                                     <div className="space-y-6 text-left">
                                                         {booklet.quiz.map((q: any, qIdx: number) => (
                                                             <div key={qIdx} className={`p-5 rounded-2xl border space-y-3 transition-colors ${
-                                                                readerTheme === 'dark' ? 'bg-white/5 border-white/10' : 'bg-black/5 border-black/5'
+                                                                readerTheme === 'dark' ? 'bg-white/5 dark:bg-slate-900 border-white/10 dark:border-slate-800' : 'bg-black/5 border-black/5'
                                                             }`}>
                                                                 <div className="flex items-center gap-2">
-                                                                    <HelpCircle className="text-indigo-600" size={16} />
-                                                                    <span className="font-extrabold text-xs text-indigo-700 uppercase tracking-wider">Questão {qIdx + 1} de {booklet.quiz.length}</span>
+                                                                    <HelpCircle className="text-indigo-600 dark:text-indigo-400" size={16} />
+                                                                    <span className="font-extrabold text-xs text-indigo-700 dark:text-indigo-300 uppercase tracking-wider">Questão {qIdx + 1} de {booklet.quiz.length}</span>
                                                                 </div>
-                                                                <p className={`text-sm font-black tracking-tight leading-snug ${readerTheme === 'dark' ? 'text-white' : 'text-slate-800'}`}>{q.question}</p>
+                                                                <p className={`text-sm font-black tracking-tight leading-snug ${readerTheme === 'dark' ? 'text-white' : 'text-slate-800 dark:text-slate-100'}`}>{q.question}</p>
                                                                 <div className="space-y-1.5 pt-2">
                                                                     {q.options.map((opt: string, optIdx: number) => {
                                                                         const isSelected = generatedAnswers[qIdx] === optIdx;
@@ -2530,7 +2530,7 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
 
                                                                 {generatedQuizTested && (
                                                                     <div className={`p-3 border rounded-xl space-y-1 mt-3 ${
-                                                                        readerTheme === 'dark' ? 'bg-indigo-950/40 border-indigo-900 text-slate-300' : 'bg-indigo-50/30 border-indigo-100 text-slate-600'
+                                                                        readerTheme === 'dark' ? 'bg-indigo-950/40 border-indigo-900 text-slate-300' : 'bg-indigo-50/30 dark:bg-indigo-950/40 border-indigo-100 dark:border-indigo-800/70 text-slate-600 dark:text-slate-300'
                                                                     }`}>
                                                                         <span className="text-[10px] font-black block uppercase tracking-wider">Explicação do Professor:</span>
                                                                         <p className="text-[11.5px] font-medium leading-relaxed font-sans">{q.explanation || "A alternativa responde corretamente respaldada na verdade canônica."}</p>
@@ -2557,7 +2557,7 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                                                             </Button>
                                                         ) : (
                                                             <div className={`text-center p-5 rounded-2xl space-y-1 mt-4 border ${
-                                                                readerTheme === 'dark' ? 'bg-indigo-950/45 border-indigo-900 text-white' : 'bg-indigo-50 border-indigo-100 text-indigo-900'
+                                                                readerTheme === 'dark' ? 'bg-indigo-950/45 border-indigo-900 text-white' : 'bg-indigo-50 dark:bg-indigo-950/40 border-indigo-100 dark:border-indigo-800/70 text-indigo-900 dark:text-indigo-200'
                                                             }`}>
                                                                 <h5 className="font-black text-sm">Aproveitamento Final: {quizScorePercent}%</h5>
                                                                 <p className="text-xs font-medium font-sans">Nota mínima de aproveitamento: 70%</p>
@@ -2587,7 +2587,7 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                                     onClick={() => { playMenuSound(); setCurrentPage(p => Math.max(0, p - 1)); }} 
                                     disabled={currentPage === 0}
                                     variant="ghost"
-                                    className="border border-white/10 bg-white/5 hover:bg-white/10 text-white gap-1.5"
+                                    className="border border-white/10 dark:border-slate-800 bg-white/5 dark:bg-slate-900 hover:bg-white/10 dark:hover:bg-slate-800 text-white gap-1.5"
                                 >
                                     <ChevronLeft size={18}/> <span className="font-sans font-bold text-xs uppercase tracking-wider">Anterior</span>
                                 </Button>
@@ -2636,7 +2636,7 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                 <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
                     <div>
                         <h1 className="text-3xl md:text-5xl font-black flex items-center gap-4 tracking-tight">
-                            <GraduationCap className="text-indigo-400 animate-bounce" size={48} />
+                            <GraduationCap className="text-indigo-400" size={48} />
                             Estudo de Teologia Básico GIPP
                         </h1>
                         <p className="text-indigo-200 font-medium mt-4 text-xs sm:text-lg max-w-2xl leading-relaxed">
@@ -2645,7 +2645,7 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                     </div>
 
                     {/* Central de Acesso e Cache Offline */}
-                    <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4 shrink-0 flex flex-col gap-3 min-w-[260px]">
+                    <div className="bg-white/10 dark:bg-slate-900 backdrop-blur-md border border-white/20 dark:border-slate-800 rounded-2xl p-4 shrink-0 flex flex-col gap-3 min-w-[260px]">
                         <div className="flex items-center justify-between">
                             <div className="flex items-center gap-1.5 text-xs font-bold">
                                 {isOnline ? (
@@ -2654,11 +2654,11 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                                     </span>
                                 ) : (
                                     <span className="flex items-center gap-1.5 text-amber-300">
-                                        <WifiOff size={14} className="text-amber-300 animate-pulse"/> Modo Offline Ativo
+                                        <WifiOff size={14} className="text-amber-300"/> Modo Offline Ativo
                                     </span>
                                 )}
                             </div>
-                            <span className="text-[11px] font-black text-indigo-200 bg-white/10 px-2 py-0.5 rounded-md">
+                            <span className="text-[11px] font-black text-indigo-200 bg-white/10 dark:bg-slate-900 px-2 py-0.5 rounded-md">
                                 {storageStats?.formattedSize || '0 B'} em Disco
                             </span>
                         </div>
@@ -2682,11 +2682,11 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
             </div>
 
             {/* Elegant Academico Tab Bar */}
-            <div className="flex border-b border-indigo-100 gap-1 sm:gap-4 pb-0.5 print:hidden">
+            <div className="flex border-b border-indigo-100 dark:border-indigo-800/70 gap-1 sm:gap-4 pb-0.5 print:hidden">
                 <button
                     onClick={() => { playMenuSound(); setActiveTab('grade'); }}
                     className={`pb-3 px-3 relative text-xs sm:text-sm font-black transition-all ${
-                        activeTab === 'grade' ? 'text-indigo-600 font-extrabold' : 'text-slate-500 hover:text-slate-800'
+                        activeTab === 'grade' ? 'text-indigo-600 dark:text-indigo-400 font-extrabold' : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-100'
                     }`}
                 >
                     <span className="flex items-center gap-1.5 font-sans uppercase tracking-wider text-[11px] sm:text-xs">
@@ -2700,12 +2700,12 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                 <button
                     onClick={() => { playMenuSound(); setActiveTab('ai_generator'); }}
                     className={`pb-3 px-3 relative text-xs sm:text-sm font-black transition-all ${
-                        activeTab === 'ai_generator' ? 'text-indigo-600 font-extrabold' : 'text-slate-500 hover:text-slate-800'
+                        activeTab === 'ai_generator' ? 'text-indigo-600 dark:text-indigo-400 font-extrabold' : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-100'
                     }`}
                 >
                     <span className="flex items-center gap-1.5 font-sans uppercase tracking-wider text-[11px] sm:text-xs">
-                        <Sparkles className="text-indigo-500 animate-ping absolute shrink-0 opacity-20" size={14} />
-                        <Sparkles className="text-indigo-600 shrink-0" size={14} /> Gerador de Apostila (IA)
+                        <Sparkles className="text-indigo-500 absolute shrink-0 opacity-20" size={14} />
+                        <Sparkles className="text-indigo-600 dark:text-indigo-400 shrink-0" size={14} /> Gerador de Apostila (IA)
                     </span>
                     {activeTab === 'ai_generator' && (
                         <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-indigo-600 rounded-full animate-fadeIn" />
@@ -2715,7 +2715,7 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                 <button
                     onClick={() => { playMenuSound(); setActiveTab('notes'); }}
                     className={`pb-3 px-3 relative text-xs sm:text-sm font-black transition-all ${
-                        activeTab === 'notes' ? 'text-indigo-600 font-extrabold' : 'text-slate-500 hover:text-slate-800'
+                        activeTab === 'notes' ? 'text-indigo-600 dark:text-indigo-400 font-extrabold' : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-100'
                     }`}
                 >
                     <span className="flex items-center gap-1.5 font-sans uppercase tracking-wider text-[11px] sm:text-xs">
@@ -2729,7 +2729,7 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                 <button
                     onClick={() => { playMenuSound(); setActiveTab('diretoria'); }}
                     className={`pb-3 px-3 relative text-xs sm:text-sm font-black transition-all ${
-                        activeTab === 'diretoria' ? 'text-indigo-600 font-extrabold' : 'text-slate-500 hover:text-slate-800'
+                        activeTab === 'diretoria' ? 'text-indigo-600 dark:text-indigo-400 font-extrabold' : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-100'
                     }`}
                 >
                     <span className="flex items-center gap-1.5 font-sans uppercase tracking-wider text-[11px] sm:text-xs">
@@ -2757,12 +2757,12 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
 
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
                         {(db?.ebd?.licoes || []).map((licao: any, index: number) => (
-                            <div key={licao.id || index} className="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition-shadow relative">
-                                <h3 className="font-bold text-slate-800 text-lg mb-1 leading-tight">{licao.revista || 'Revista Sem Título'}</h3>
+                            <div key={licao.id || index} className="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-shadow relative">
+                                <h3 className="font-bold text-slate-800 dark:text-slate-100 text-lg mb-1 leading-tight">{licao.revista || 'Revista Sem Título'}</h3>
                                 <p className="text-xs font-bold text-slate-400 uppercase mb-4">Lição {licao.licao_numero || index + 1}</p>
                                 
                                 <div className="space-y-3 mb-6">
-                                    <div className="text-sm text-slate-600 line-clamp-3">
+                                    <div className="text-sm text-slate-600 dark:text-slate-300 line-clamp-3">
                                         {licao.conteudo_estudo ? String(licao.conteudo_estudo).substring(0, 150) + '...' : 'Nenhum conteúdo detalhado disponível.'}
                                     </div>
                                 </div>
@@ -2798,7 +2798,7 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                                             setValidatingEbdId(null);
                                         }
                                     }}
-                                    className="w-full bg-slate-50 hover:bg-indigo-50 disabled:opacity-60 border border-slate-200 hover:border-indigo-200 text-slate-700 hover:text-indigo-700 font-bold py-2.5 rounded-xl text-sm transition-colors flex justify-center items-center gap-2 cursor-pointer"
+                                    className="w-full bg-slate-50 dark:bg-slate-800/50 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 disabled:opacity-60 border border-slate-200 dark:border-slate-800 hover:border-indigo-200 dark:hover:border-indigo-700 text-slate-700 dark:text-slate-200 hover:text-indigo-700 dark:hover:text-indigo-300 font-bold py-2.5 rounded-xl text-sm transition-colors flex justify-center items-center gap-2 cursor-pointer"
                                 >
                                     {validatingEbdId === String(licao.id || licao.titulo || 'ebd') ? (
                                         <>
@@ -2814,7 +2814,7 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                         ))}
                         
                         {(db?.ebd?.licoes || []).length === 0 && (
-                            <div className="col-span-full py-12 text-center text-slate-400 bg-slate-50 rounded-3xl border-2 border-dashed border-slate-200">
+                            <div className="col-span-full py-12 text-center text-slate-400 bg-slate-50 dark:bg-slate-800/50 rounded-3xl border-2 border-dashed border-slate-200 dark:border-slate-800">
                                 <BookOpen className="mx-auto mb-3 opacity-50" size={32} />
                                 <p className="font-medium">Nenhuma lição da EBD cadastrada no sistema.</p>
                             </div>
@@ -2838,7 +2838,7 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                         return (
                             <div 
                                 key={mod.id} 
-                                className="bg-white rounded-3xl p-8 shadow-sm border border-slate-200 hover:border-indigo-300 hover:shadow-xl transition-all cursor-pointer group flex flex-col h-full bg-gradient-to-b from-white to-slate-50"
+                                className="bg-white dark:bg-slate-900 rounded-3xl p-8 shadow-sm border border-slate-200 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-700 hover:shadow-xl transition-all cursor-pointer group flex flex-col h-full bg-gradient-to-b from-white dark:from-slate-900 to-slate-50 dark:to-slate-900"
                                 onClick={() => handleOpenCourse(mod.id)}
                             >
                                 <div className="flex items-start justify-between mb-6">
@@ -2846,61 +2846,61 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                                         <mod.icon size={32} />
                                     </div>
                                     {downloaded ? (
-                                        <span className="flex items-center gap-1 text-[11px] font-black text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full shadow-2xs">
-                                            <CheckCircle size={12} className="text-emerald-600"/> Offline Pronto
+                                        <span className="flex items-center gap-1 text-[11px] font-black text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70 px-2.5 py-1 rounded-full shadow-2xs">
+                                            <CheckCircle size={12} className="text-emerald-600 dark:text-emerald-400"/> Offline Pronto
                                         </span>
                                     ) : (
-                                        <span className="text-[10px] font-bold text-slate-400 bg-slate-100 px-2 py-0.5 rounded-full">
+                                        <span className="text-[10px] font-bold text-slate-400 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-full">
                                             Online
                                         </span>
                                     )}
                                 </div>
 
-                                <h3 className="text-xl font-black text-slate-800 mb-2 leading-tight">{mod.title}</h3>
-                                <p className="text-xs text-slate-600 mb-6 flex-grow leading-relaxed font-semibold">{mod.description}</p>
+                                <h3 className="text-xl font-black text-slate-800 dark:text-slate-100 mb-2 leading-tight">{mod.title}</h3>
+                                <p className="text-xs text-slate-600 dark:text-slate-300 mb-6 flex-grow leading-relaxed font-semibold">{mod.description}</p>
                                 
                                 <div className="space-y-3 mt-auto">
-                                    <div className="flex justify-between text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                                    <div className="flex justify-between text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                                         <span>Progresso Acadêmico</span>
-                                        <span className="text-indigo-600 font-extrabold">{percent}%</span>
+                                        <span className="text-indigo-600 dark:text-indigo-400 font-extrabold">{percent}%</span>
                                     </div>
-                                    <div className="w-full bg-slate-200 rounded-full h-1.5">
+                                    <div className="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-1.5">
                                         <div className="bg-indigo-600 h-1.5 rounded-full transition-all duration-500" style={{ width: `${percent}%` }}></div>
                                     </div>
 
                                     {/* Bloco de Download e Gestão Offline do Módulo */}
-                                    <div className="pt-3 border-t border-slate-100" onClick={(e) => e.stopPropagation()}>
+                                    <div className="pt-3 border-t border-slate-100 dark:border-slate-800" onClick={(e) => e.stopPropagation()}>
                                         {prog ? (
                                             <div className="space-y-1">
-                                                <div className="flex items-center justify-between text-[11px] font-bold text-indigo-700">
+                                                <div className="flex items-center justify-between text-[11px] font-bold text-indigo-700 dark:text-indigo-300">
                                                     <span className="flex items-center gap-1.5">
-                                                        <Loader2 size={12} className="animate-spin text-indigo-600"/> Baixando...
+                                                        <Loader2 size={12} className="animate-spin text-indigo-600 dark:text-indigo-400"/> Baixando...
                                                     </span>
                                                     <span>{prog.percentage}%</span>
                                                 </div>
-                                                <div className="w-full bg-slate-200 rounded-full h-1.5 overflow-hidden">
+                                                <div className="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-1.5 overflow-hidden">
                                                     <div className="bg-indigo-600 h-1.5 transition-all duration-300" style={{ width: `${prog.percentage}%` }}></div>
                                                 </div>
-                                                <p className="text-[10px] text-slate-500 truncate">{prog.message}</p>
+                                                <p className="text-[10px] text-slate-500 dark:text-slate-400 truncate">{prog.message}</p>
                                             </div>
                                         ) : downloaded ? (
-                                            <div className="flex items-center justify-between bg-emerald-50/80 border border-emerald-200/90 rounded-xl px-3 py-2">
-                                                <div className="flex items-center gap-1.5 text-xs font-bold text-emerald-800">
-                                                    <CheckCircle size={14} className="text-emerald-600"/>
+                                            <div className="flex items-center justify-between bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200/90 dark:border-emerald-800/70 rounded-xl px-3 py-2">
+                                                <div className="flex items-center gap-1.5 text-xs font-bold text-emerald-800 dark:text-emerald-300">
+                                                    <CheckCircle size={14} className="text-emerald-600 dark:text-emerald-400"/>
                                                     <span>Salvo ({downloaded.formattedSize})</span>
                                                 </div>
                                                 <div className="flex items-center gap-1">
                                                     <button 
                                                         onClick={(e) => handleDownloadModule(mod, e)}
                                                         title="Atualizar / Re-baixar"
-                                                        className="p-1.5 text-slate-400 hover:text-indigo-600 hover:bg-white rounded-lg transition-colors cursor-pointer"
+                                                        className="p-1.5 text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-300 hover:bg-white dark:hover:bg-slate-800 rounded-lg transition-colors cursor-pointer"
                                                     >
                                                         <RefreshCw size={13}/>
                                                     </button>
                                                     <button 
                                                         onClick={(e) => handleRemoveDownloadedModule(mod.id, mod.title, e)} 
                                                         title="Remover do Cache Offline"
-                                                        className="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-white rounded-lg transition-colors cursor-pointer"
+                                                        className="p-1.5 text-slate-400 hover:text-rose-600 dark:hover:text-rose-300 hover:bg-white dark:hover:bg-slate-800 rounded-lg transition-colors cursor-pointer"
                                                     >
                                                         <Trash2 size={13}/>
                                                     </button>
@@ -2909,7 +2909,7 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                                         ) : (
                                             <button
                                                 onClick={(e) => handleDownloadModule(mod, e)}
-                                                className="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-xl border border-indigo-200/80 bg-indigo-50/80 hover:bg-indigo-100/90 text-indigo-700 text-xs font-bold transition-all shadow-2xs hover:shadow-xs active:scale-[0.98] cursor-pointer"
+                                                className="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-xl border border-indigo-200/80 dark:border-indigo-800/70 bg-indigo-50/80 dark:bg-indigo-950/40 hover:bg-indigo-100/90 dark:hover:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 text-xs font-bold transition-all shadow-2xs hover:shadow-xs active:scale-[0.98] cursor-pointer"
                                             >
                                                 <Download size={13}/>
                                                 <span>Baixar Módulo Offline</span>
@@ -2926,27 +2926,27 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
             {activeTab === 'ai_generator' && (
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 pt-4 animate-slideUp font-sans text-xs">
                     {/* Left Column: Form block */}
-                    <div className="lg:col-span-1 bg-white border border-slate-200 rounded-3xl p-6 shadow-sm space-y-6">
+                    <div className="lg:col-span-1 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-sm space-y-6">
                         <div>
                             <div className="flex items-center gap-2 mb-2">
                                 <Sparkles className="text-indigo-500" size={18} />
-                                <h2 className="text-lg font-black text-slate-800">Compilador Teológico AI</h2>
+                                <h2 className="text-lg font-black text-slate-800 dark:text-slate-100">Compilador Teológico AI</h2>
                             </div>
-                            <p className="text-xs text-slate-500 font-medium leading-relaxed">
+                            <p className="text-xs text-slate-500 dark:text-slate-400 font-medium leading-relaxed">
                                 Produza uma apostila sob medida de altíssimo valor de estudo. Escolha um tema personalizado ou selecione as diretrizes históricas homologadas pela CGADB abaixo.
                             </p>
                         </div>
 
                         {/* Theme text field */}
                         <div className="space-y-2">
-                            <label className="text-[10px] font-extrabold uppercase tracking-wide text-slate-500 block">Escreva um Tema de Estudo:</label>
+                            <label className="text-[10px] font-extrabold uppercase tracking-wide text-slate-500 dark:text-slate-400 block">Escreva um Tema de Estudo:</label>
                             <div className="relative">
                                 <input 
                                     type="text" 
                                     value={aiTheme}
                                     placeholder="Ex: Bibliologia, O Batismo com o Espírito Santo..."
                                     onChange={(e) => setAiTheme(e.target.value)}
-                                    className="w-full pl-3.5 pr-10 py-3 rounded-xl border border-slate-200 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 outline-none text-xs text-slate-800 font-semibold"
+                                    className="w-full pl-3.5 pr-10 py-3 rounded-xl border border-slate-200 dark:border-slate-800 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 outline-none text-xs text-slate-800 dark:text-slate-100 font-semibold"
                                 />
                                 <Search className="absolute right-3.5 top-3.5 text-slate-400" size={15} />
                             </div>
@@ -2954,8 +2954,8 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
 
                         {/* CGADB Predefined Chapters list selection */}
                         <div className="space-y-2">
-                            <label className="text-[10px] font-extrabold uppercase tracking-wide text-slate-500 block">Diretrizes de Referência CGADB:</label>
-                            <div className="space-y-1 max-h-[180px] overflow-y-auto border border-slate-100 rounded-xl p-2 bg-slate-50/40">
+                            <label className="text-[10px] font-extrabold uppercase tracking-wide text-slate-500 dark:text-slate-400 block">Diretrizes de Referência CGADB:</label>
+                            <div className="space-y-1 max-h-[180px] overflow-y-auto border border-slate-100 dark:border-slate-800 rounded-xl p-2 bg-slate-50/40 dark:bg-slate-800/50">
                                 {[
                                     "A Inspiração Verbal Plenária e Inerrância da Bíblia (Cap. 1)",
                                     "A Existência do Único Deus Verdadeiro e o Mistério da Trindade (Cap. 2 e 3)",
@@ -2977,8 +2977,8 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                                             playMenuSound();
                                             setAiTheme(topic);
                                         }}
-                                        className={`w-full text-left p-2 rounded-lg hover:bg-white text-[10.5px] font-bold text-slate-600 hover:text-indigo-600 transition-colors border border-transparent hover:border-slate-150 flex items-start gap-1.5 ${
-                                            aiTheme === topic ? 'bg-indigo-50/60 border-indigo-150 text-indigo-700' : ''
+                                        className={`w-full text-left p-2 rounded-lg hover:bg-white dark:hover:bg-slate-800 text-[10.5px] font-bold text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-300 transition-colors border border-transparent hover:border-slate-200 dark:hover:border-slate-600 flex items-start gap-1.5 ${
+                                            aiTheme === topic ? 'bg-indigo-50/60 dark:bg-indigo-950/40 border-indigo-200 dark:border-indigo-800/70 text-indigo-700 dark:text-indigo-300' : ''
                                         }`}
                                     >
                                         <BookOpenText size={12} className="shrink-0 mt-0.5 text-indigo-500" />
@@ -2990,7 +2990,7 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
 
                         {/* Theological academic Level selection */}
                         <div className="space-y-2">
-                            <label className="text-[10px] font-extrabold uppercase tracking-wide text-slate-500 block">Nível de Rigor Científico:</label>
+                            <label className="text-[10px] font-extrabold uppercase tracking-wide text-slate-500 dark:text-slate-400 block">Nível de Rigor Científico:</label>
                             <div className="grid grid-cols-3 gap-1.5">
                                 {['Básico', 'Médio', 'Avançado'].map((lvl) => (
                                     <button
@@ -3003,7 +3003,7 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                                         className={`py-2 rounded-xl border text-[11px] font-bold transition-all ${
                                             aiLevel === lvl 
                                                 ? 'bg-indigo-600 border-indigo-600 text-white shadow-sm font-extrabold' 
-                                                : 'bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100 hover:border-indigo-200'
+                                                : 'bg-slate-50 dark:bg-slate-800/50 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:border-indigo-200 dark:hover:border-indigo-700'
                                         }`}
                                     >
                                         {lvl}
@@ -3034,8 +3034,8 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                     <div className="lg:col-span-2 space-y-4">
                         <div className="flex items-center justify-between border-b border-indigo-50 pb-3">
                             <div className="flex items-center gap-2">
-                                <ClipboardList className="text-indigo-600" size={18} />
-                                <h3 className="text-sm font-black text-slate-800">Sua Biblioteca Digital Privada ({generatedBooklets.length})</h3>
+                                <ClipboardList className="text-indigo-600 dark:text-indigo-400" size={18} />
+                                <h3 className="text-sm font-black text-slate-800 dark:text-slate-100">Sua Biblioteca Digital Privada ({generatedBooklets.length})</h3>
                             </div>
                             {generatedBooklets.length > 0 && (
                                 <button
@@ -3055,7 +3055,7 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                                             }
                                         });
                                     }}
-                                    className="text-xs font-bold text-red-500 hover:text-red-700 underline"
+                                    className="text-xs font-bold text-red-500 hover:text-red-700 dark:hover:text-red-300 underline"
                                 >
                                     Limpar Total
                                 </button>
@@ -3063,11 +3063,11 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                         </div>
 
                         {generatedBooklets.length === 0 ? (
-                            <div className="bg-white border border-slate-250 rounded-3xl p-10 text-center flex flex-col items-center justify-center space-y-4 text-slate-400 shadow-sm border-dashed min-h-[350px]">
-                                <Brain size={44} className="text-indigo-200 animate-pulse" />
+                            <div className="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-3xl p-10 text-center flex flex-col items-center justify-center space-y-4 text-slate-400 shadow-sm border-dashed min-h-[350px]">
+                                <Brain size={44} className="text-indigo-200" />
                                 <div className="space-y-1">
-                                    <h4 className="font-extrabold text-slate-700 text-sm">Biblioteca Virtual Vazia</h4>
-                                    <p className="text-xs text-slate-500 max-w-sm leading-relaxed">
+                                    <h4 className="font-extrabold text-slate-700 dark:text-slate-200 text-sm">Biblioteca Virtual Vazia</h4>
+                                    <p className="text-xs text-slate-500 dark:text-slate-400 max-w-sm leading-relaxed">
                                         Nenhuma apostila teológica compilada neste terminal. Escolha as diretrizes ou escreva o tema no painel ao lado para começar seu estudo avançado!
                                     </p>
                                 </div>
@@ -3077,17 +3077,17 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                                 {generatedBooklets.map((bk, idx) => (
                                     <div 
                                         key={idx}
-                                        className="bg-white border border-slate-200 p-5 rounded-2xl shadow-sm hover:shadow-md hover:border-indigo-300 transition-all flex flex-col justify-between"
+                                        className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 rounded-2xl shadow-sm hover:shadow-md hover:border-indigo-300 dark:hover:border-indigo-700 transition-all flex flex-col justify-between"
                                     >
                                         <div className="space-y-2">
                                             <div className="flex items-center justify-between">
-                                                <span className="text-[9px] uppercase font-bold tracking-wider bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded border border-indigo-100 font-sans">
+                                                <span className="text-[9px] uppercase font-bold tracking-wider bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 px-2 py-0.5 rounded border border-indigo-100 dark:border-indigo-800/70 font-sans">
                                                     Rigor {bk.level || 'Avançado'}
                                                 </span>
                                                 <span className="text-[9px] text-slate-400 font-bold font-sans">{bk.quiz ? `${bk.quiz.length} Exercícios` : 'Fixação'}</span>
                                             </div>
-                                            <h4 className="text-sm font-black text-slate-800 leading-snug line-clamp-2">{bk.title || bk.theme}</h4>
-                                            <p className="text-[11px] text-slate-500 line-clamp-3 leading-relaxed font-serif">{bk.introduction?.substring(0, 140)}...</p>
+                                            <h4 className="text-sm font-black text-slate-800 dark:text-slate-100 leading-snug line-clamp-2">{bk.title || bk.theme}</h4>
+                                            <p className="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-3 leading-relaxed font-serif">{bk.introduction?.substring(0, 140)}...</p>
                                         </div>
 
                                         <div className="flex items-center gap-1.5 pt-4 mt-4 border-t border-slate-50 font-sans">
@@ -3099,7 +3099,7 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                                                     setGeneratedAnswers({});
                                                     setGeneratedQuizTested(false);
                                                 }}
-                                                className="flex-grow bg-indigo-50 text-indigo-700 hover:bg-indigo-100 font-black text-[11px] py-2 px-3 rounded-xl flex items-center justify-center gap-1.5 transition-all"
+                                                className="flex-grow bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-950/60 font-black text-[11px] py-2 px-3 rounded-xl flex items-center justify-center gap-1.5 transition-all"
                                             >
                                                 <BookOpenText size={13} /> Abrir E-Book
                                             </button>
@@ -3121,7 +3121,7 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                                                         }
                                                     });
                                                 }}
-                                                className="p-2 bg-red-50 text-red-600 hover:bg-red-100 rounded-xl hover:text-red-700 transition-all border border-red-100 shrink-0 text-red-500"
+                                                className="p-2 bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 hover:bg-red-100 dark:hover:bg-red-950/60 rounded-xl hover:text-red-700 dark:hover:text-red-300 transition-all border border-red-100 dark:border-red-800/70 shrink-0 text-red-500"
                                             >
                                                 <Trash2 size={13} />
                                             </button>
@@ -3138,8 +3138,8 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                 <div className="space-y-5 pt-4 animate-slideUp font-sans">
                     <div className="flex flex-col md:flex-row md:items-center justify-between border-b border-indigo-50 pb-3 gap-3">
                         <div className="flex items-center gap-2">
-                            <FileText className="text-indigo-600" size={18} />
-                            <h3 className="text-base font-black text-slate-850">Seu Caderno Digital de Estudos ({savedNotesList.length})</h3>
+                            <FileText className="text-indigo-600 dark:text-indigo-400" size={18} />
+                            <h3 className="text-base font-black text-slate-800 dark:text-slate-100">Seu Caderno Digital de Estudos ({savedNotesList.length})</h3>
                         </div>
                         {savedNotesList.length > 0 && (
                             <div className="flex items-center gap-2">
@@ -3168,7 +3168,7 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                                 placeholder="Filtrar notas de estudo por palavras-chave ou matéria..."
                                 value={notesSearch}
                                 onChange={(e) => setNotesSearch(e.target.value)}
-                                className="w-full pl-10 pr-4 py-2 text-xs font-semibold border border-slate-200 rounded-xl focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 bg-slate-50/50"
+                                className="w-full pl-10 pr-4 py-2 text-xs font-semibold border border-slate-200 dark:border-slate-800 rounded-xl focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 bg-slate-50/50 dark:bg-slate-800/50"
                             />
                         </div>
                     )}
@@ -3177,11 +3177,11 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                         {/* Seção das Notas: Coluna 1 a 8 se houver notas */}
                         <div className="lg:col-span-8 space-y-4">
                             {savedNotesList.length === 0 ? (
-                                <div className="bg-white border border-slate-200 rounded-3xl p-12 text-center flex flex-col items-center justify-center space-y-4 text-slate-400 shadow-sm border-dashed min-h-[300px]">
-                                    <FileText size={44} className="text-slate-300 animate-pulse" />
+                                <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-12 text-center flex flex-col items-center justify-center space-y-4 text-slate-400 shadow-sm border-dashed min-h-[300px]">
+                                    <FileText size={44} className="text-slate-300" />
                                     <div className="space-y-1">
-                                        <h4 className="font-extrabold text-slate-700 text-sm">Nenhuma Anotação Realizada</h4>
-                                        <p className="text-xs text-slate-500 max-w-sm leading-relaxed">
+                                        <h4 className="font-extrabold text-slate-700 dark:text-slate-200 text-sm">Nenhuma Anotação Realizada</h4>
+                                        <p className="text-xs text-slate-500 dark:text-slate-400 max-w-sm leading-relaxed">
                                             Para criar anotações, use o leitor digital ao estudar lições da nossa grade curricular. Elas aparecerão centralizadas e prontas para exportar aqui!
                                         </p>
                                     </div>
@@ -3194,13 +3194,13 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                                             n.text.toLowerCase().includes(notesSearch.toLowerCase())
                                         )
                                         .map((n) => (
-                                            <div key={n.key} className="bg-white border border-slate-200 p-4 rounded-2xl shadow-2xs space-y-3 relative flex flex-col justify-between">
+                                            <div key={n.key} className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 rounded-2xl shadow-2xs space-y-3 relative flex flex-col justify-between">
                                                 <div>
-                                                    <span className="text-[8px] uppercase font-bold tracking-wider text-slate-400 bg-slate-100 px-2 py-0.5 rounded">
+                                                    <span className="text-[8px] uppercase font-bold tracking-wider text-slate-400 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded">
                                                         Matéria de Referência
                                                     </span>
-                                                    <h4 className="text-xs font-black text-slate-700 mt-1 leading-tight line-clamp-1" title={n.label}>{n.label}</h4>
-                                                    <div className="mt-2 text-slate-600 text-xs">
+                                                    <h4 className="text-xs font-black text-slate-700 dark:text-slate-200 mt-1 leading-tight line-clamp-1" title={n.label}>{n.label}</h4>
+                                                    <div className="mt-2 text-slate-600 dark:text-slate-300 text-xs">
                                                         <textarea
                                                             value={n.text}
                                                             onChange={(e) => {
@@ -3212,12 +3212,12 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                                                             }}
                                                             placeholder="Sua anotação teológica..."
                                                             rows={4}
-                                                            className="w-full p-2.5 rounded-xl border border-slate-200 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 outline-none text-xs font-serif text-slate-600 leading-relaxed bg-slate-50/10"
+                                                            className="w-full p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 outline-none text-xs font-serif text-slate-600 dark:text-slate-300 leading-relaxed bg-slate-50/10 dark:bg-slate-800/50"
                                                         />
                                                     </div>
                                                 </div>
 
-                                                <div className="flex justify-between items-center pt-2 border-t border-slate-100">
+                                                <div className="flex justify-between items-center pt-2 border-t border-slate-100 dark:border-slate-800">
                                                     <span className="text-[8px] text-slate-400 font-bold font-mono">Status: Sincronizado</span>
                                                     <div className="flex items-center gap-1.5">
                                                         <button
@@ -3225,7 +3225,7 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                                                                 navigator.clipboard.writeText(n.text);
                                                                 addToast("Copiado com sucesso!", "success");
                                                             }}
-                                                            className="p-1 px-2 bg-slate-100 hover:bg-slate-200 rounded text-[10px] font-bold text-slate-600 flex items-center gap-1"
+                                                            className="p-1 px-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 rounded text-[10px] font-bold text-slate-600 dark:text-slate-300 flex items-center gap-1"
                                                             title="Copiar texto"
                                                         >
                                                             Copiar
@@ -3249,7 +3249,7 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                                                                     }
                                                                 });
                                                             }}
-                                                            className="p-1 px-2 bg-red-50 text-red-600 hover:bg-red-100 hover:text-red-700 text-[10px] font-bold rounded flex items-center gap-1"
+                                                            className="p-1 px-2 bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 hover:bg-red-100 dark:hover:bg-red-950/60 hover:text-red-700 dark:hover:text-red-300 text-[10px] font-bold rounded flex items-center gap-1"
                                                             title="Excluir"
                                                         >
                                                             Excluir
@@ -3283,7 +3283,7 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                                         className={`p-2.5 rounded-xl border transition-all cursor-pointer text-left ${
                                             selectedCgadbCap === item.cap
                                                 ? 'bg-amber-400/10 border-amber-400 text-amber-200'
-                                                : 'bg-white/5 border-white/5 hover:bg-white/10 text-slate-200'
+                                                : 'bg-white/5 dark:bg-slate-900 border-white/5 dark:border-slate-800 hover:bg-white/10 dark:hover:bg-slate-800 text-slate-200'
                                         }`}
                                         onClick={() => {
                                             playMenuSound();
@@ -3297,7 +3297,7 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                                         <h5 className="text-[11px] font-black mt-0.5">{item.tema}</h5>
                                         
                                         {selectedCgadbCap === item.cap && (
-                                            <div className="mt-2 pt-2 border-t border-white/10 space-y-2 animate-fadeIn text-[10px] font-medium text-slate-300">
+                                            <div className="mt-2 pt-2 border-t border-white/10 dark:border-slate-800 space-y-2 animate-fadeIn text-[10px] font-medium text-slate-300">
                                                 <p className="leading-relaxed">{item.resumo}</p>
                                                 <button
                                                     onClick={(e) => {
@@ -3305,7 +3305,7 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                                                         navigator.clipboard.writeText(`[Declaração de Fé CGADB - Cap. ${item.cap}: ${item.tema} (${item.ref})] - ${item.resumo}`);
                                                         addToast("Referência copiada para a Área de Transferência!", "success");
                                                     }}
-                                                    className="w-full py-1 bg-amber-400 text-slate-900 font-black rounded-lg text-center text-[9px] uppercase tracking-wider hover:bg-amber-350 transition-colors"
+                                                    className="w-full py-1 bg-amber-400 text-slate-900 dark:text-slate-100 font-black rounded-lg text-center text-[9px] uppercase tracking-wider hover:bg-amber-300 transition-colors"
                                                 >
                                                     Copiar Referência Completa
                                                 </button>
@@ -3322,19 +3322,19 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
             {activeTab === 'diretoria' && (
                 <div className="space-y-6 pt-4 animate-slideUp font-sans text-left">
                     {/* Header and Subtabs */}
-                    <div className="flex flex-col md:flex-row justify-between items-start md:items-center border-b border-indigo-100 pb-4 gap-4">
+                    <div className="flex flex-col md:flex-row justify-between items-start md:items-center border-b border-indigo-100 dark:border-indigo-800/70 pb-4 gap-4">
                         <div>
-                            <span className="text-[10px] bg-indigo-100 text-indigo-700 font-black uppercase tracking-wider px-3 py-1 rounded-full text-left inline-block">
+                            <span className="text-[10px] bg-indigo-100 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 font-black uppercase tracking-wider px-3 py-1 rounded-full text-left inline-block">
                                 Área do Diretor Acadêmico & Professor
                             </span>
-                            <h3 className="text-xl font-black text-slate-850 mt-1">Painel Geral de Gestão Universitária</h3>
+                            <h3 className="text-xl font-black text-slate-800 dark:text-slate-100 mt-1">Painel Geral de Gestão Universitária</h3>
                         </div>
-                        <div className="flex bg-slate-100 p-1 rounded-2xl border border-slate-200">
+                        <div className="flex bg-slate-100 dark:bg-slate-800 p-1 rounded-2xl border border-slate-200 dark:border-slate-800">
                             <button
                                 type="button"
                                 onClick={() => { playMenuSound(); setDiretoriaSubTab('secretaria'); }}
                                 className={`px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-all ${
-                                    diretoriaSubTab === 'secretaria' ? 'bg-white text-indigo-700 shadow-xs' : 'text-slate-500 hover:text-slate-850'
+                                    diretoriaSubTab === 'secretaria' ? 'bg-white dark:bg-slate-900 text-indigo-700 dark:text-indigo-300 shadow-xs' : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-100'
                                 }`}
                             >
                                 <span className="flex items-center gap-1.5">
@@ -3345,7 +3345,7 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                                 type="button"
                                 onClick={() => { playMenuSound(); setDiretoriaSubTab('pedagogico'); }}
                                 className={`px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-all ${
-                                    diretoriaSubTab === 'pedagogico' ? 'bg-white text-indigo-700 shadow-xs' : 'text-slate-500 hover:text-slate-850'
+                                    diretoriaSubTab === 'pedagogico' ? 'bg-white dark:bg-slate-900 text-indigo-700 dark:text-indigo-300 shadow-xs' : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-100'
                                 }`}
                             >
                                 <span className="flex items-center gap-1.5">
@@ -3357,29 +3357,29 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
 
                     {/* Academic KPIs Dashboard */}
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                        <div className="bg-gradient-to-br from-indigo-50 to-indigo-100/50 border border-indigo-200/30 p-4 rounded-3xl space-y-1 shadow-2xs text-left">
+                        <div className="bg-gradient-to-br from-indigo-50 dark:from-indigo-950/40 to-indigo-100/50 dark:to-indigo-950/30 border border-indigo-200/30 dark:border-indigo-800/70 p-4 rounded-3xl space-y-1 shadow-2xs text-left">
                             <span className="text-[9px] font-black uppercase tracking-wider text-indigo-500">Total Matriculados</span>
-                            <div className="text-2xl font-black text-slate-800">{studentsList.length} alunos</div>
-                            <p className="text-[9px] text-slate-500 font-bold uppercase">Formação ativa</p>
+                            <div className="text-2xl font-black text-slate-800 dark:text-slate-100">{studentsList.length} alunos</div>
+                            <p className="text-[9px] text-slate-500 dark:text-slate-400 font-bold uppercase">Formação ativa</p>
                         </div>
-                        <div className="bg-gradient-to-br from-emerald-50 to-emerald-100/50 border border-emerald-200/30 p-4 rounded-3xl space-y-1 shadow-2xs text-left">
+                        <div className="bg-gradient-to-br from-emerald-50 dark:from-emerald-950/40 to-emerald-100/50 dark:to-emerald-950/30 border border-emerald-200/30 dark:border-emerald-800/70 p-4 rounded-3xl space-y-1 shadow-2xs text-left">
                             <span className="text-[9px] font-black uppercase tracking-wider text-emerald-500">Média Geral Universitária</span>
-                            <div className="text-2xl font-black text-slate-800">
+                            <div className="text-2xl font-black text-slate-800 dark:text-slate-100">
                                 {studentsList.length > 0 ? (studentsList.reduce((acc, s) => acc + s.mediaGeral, 0) / studentsList.length).toFixed(1) : '0.0'} / 10
                             </div>
-                            <p className="text-[9px] text-slate-500 font-bold uppercase">Coeficiente de Rendimento</p>
+                            <p className="text-[9px] text-slate-500 dark:text-slate-400 font-bold uppercase">Coeficiente de Rendimento</p>
                         </div>
-                        <div className="bg-gradient-to-br from-amber-50 to-amber-100/50 border border-amber-200/30 p-4 rounded-3xl space-y-1 shadow-2xs text-left">
+                        <div className="bg-gradient-to-br from-amber-50 dark:from-amber-950/40 to-amber-100/50 dark:to-amber-950/30 border border-amber-200/30 dark:border-amber-800/70 p-4 rounded-3xl space-y-1 shadow-2xs text-left">
                             <span className="text-[9px] font-black uppercase tracking-wider text-amber-500">Aproveitamento Médio</span>
-                            <div className="text-2xl font-black text-slate-800">
+                            <div className="text-2xl font-black text-slate-800 dark:text-slate-100">
                                 {studentsList.length > 0 ? Math.round(studentsList.reduce((acc, s) => acc + s.progresso, 0) / studentsList.length) : '0'}%
                             </div>
-                            <p className="text-[9px] text-slate-500 font-bold uppercase">Aulas concluídas</p>
+                            <p className="text-[9px] text-slate-500 dark:text-slate-400 font-bold uppercase">Aulas concluídas</p>
                         </div>
-                        <div className="bg-gradient-to-br from-slate-50 to-slate-100 p-4 rounded-3xl space-y-1 shadow-2xs border border-slate-200/30 text-left">
-                            <span className="text-[9px] font-black uppercase tracking-wider text-slate-500">Alinhamento Dogmático</span>
-                            <div className="text-2xl font-black text-slate-800">100% CGADB</div>
-                            <p className="text-[9px] text-slate-500 font-bold uppercase">24 Capítulos da Declaração</p>
+                        <div className="bg-gradient-to-br from-slate-50 dark:from-slate-900 to-slate-100 dark:to-slate-900 p-4 rounded-3xl space-y-1 shadow-2xs border border-slate-200/30 dark:border-slate-800 text-left">
+                            <span className="text-[9px] font-black uppercase tracking-wider text-slate-500 dark:text-slate-400">Alinhamento Dogmático</span>
+                            <div className="text-2xl font-black text-slate-800 dark:text-slate-100">100% CGADB</div>
+                            <p className="text-[9px] text-slate-500 dark:text-slate-400 font-bold uppercase">24 Capítulos da Declaração</p>
                         </div>
                     </div>
 
@@ -3387,11 +3387,11 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                     {diretoriaSubTab === 'secretaria' && (
                         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
                             {/* Student Ledger: 7 cols */}
-                            <div className="lg:col-span-7 bg-white border border-slate-200 rounded-3xl p-5 space-y-4 shadow-sm text-left">
-                                <div className="flex justify-between items-center pb-2 border-b border-slate-100">
+                            <div className="lg:col-span-7 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 space-y-4 shadow-sm text-left">
+                                <div className="flex justify-between items-center pb-2 border-b border-slate-100 dark:border-slate-800">
                                     <div className="flex items-center gap-2">
-                                        <ClipboardList className="text-indigo-600" size={18} />
-                                        <h4 className="text-sm font-black text-slate-800">Livro de Registro de Notas Acadêmicas</h4>
+                                        <ClipboardList className="text-indigo-600 dark:text-indigo-400" size={18} />
+                                        <h4 className="text-sm font-black text-slate-800 dark:text-slate-100">Livro de Registro de Notas Acadêmicas</h4>
                                     </div>
                                     <button
                                         type="button"
@@ -3404,25 +3404,25 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
 
                                 {/* Form to Add Student */}
                                 {isAddingStudent && (
-                                    <div className="bg-slate-50/80 p-4 border border-slate-200 rounded-2xl space-y-3 animate-fadeIn text-left">
-                                        <h5 className="text-xs font-black text-slate-700 uppercase">Matricular Novo Aluno Teológico</h5>
+                                    <div className="bg-slate-50/80 dark:bg-slate-800/50 p-4 border border-slate-200 dark:border-slate-800 rounded-2xl space-y-3 animate-fadeIn text-left">
+                                        <h5 className="text-xs font-black text-slate-700 dark:text-slate-200 uppercase">Matricular Novo Aluno Teológico</h5>
                                         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                                             <div className="space-y-1">
-                                                <label className="text-[10px] font-bold text-slate-500 uppercase">Nome Completo</label>
+                                                <label className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase">Nome Completo</label>
                                                 <input
                                                     type="text"
                                                     placeholder="Nome do aluno(a)"
                                                     value={newStudentForm.nome}
                                                     onChange={e => setNewStudentForm({ ...newStudentForm, nome: e.target.value })}
-                                                    className="w-full px-3 py-1.5 text-xs border border-slate-200 rounded-xl focus:outline-none focus:border-indigo-500 bg-white"
+                                                    className="w-full px-3 py-1.5 text-xs border border-slate-200 dark:border-slate-800 rounded-xl focus:outline-none focus:border-indigo-500 bg-white dark:bg-slate-900"
                                                 />
                                             </div>
                                             <div className="space-y-1">
-                                                <label className="text-[10px] font-bold text-slate-500 uppercase">Cargo Ministerial</label>
+                                                <label className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase">Cargo Ministerial</label>
                                                 <select
                                                     value={newStudentForm.cargo}
                                                     onChange={e => setNewStudentForm({ ...newStudentForm, cargo: e.target.value })}
-                                                    className="w-full px-3 py-1.5 text-xs border border-slate-200 rounded-xl focus:outline-none focus:border-indigo-500 bg-white cursor-pointer"
+                                                    className="w-full px-3 py-1.5 text-xs border border-slate-200 dark:border-slate-800 rounded-xl focus:outline-none focus:border-indigo-500 bg-white dark:bg-slate-900 cursor-pointer"
                                                 >
                                                     <option value="Membro Vocacionado">Membro Vocacionado</option>
                                                     <option value="Auxiliar de Trabalho">Auxiliar de Trabalho</option>
@@ -3435,12 +3435,12 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                                             </div>
                                         </div>
                                         <div className="flex flex-col md:flex-row md:justify-between md:items-center gap-3">
-                                            <label className="flex items-center gap-2 text-xs font-bold text-slate-600 cursor-pointer">
+                                            <label className="flex items-center gap-2 text-xs font-bold text-slate-600 dark:text-slate-300 cursor-pointer">
                                                 <input
                                                     type="checkbox"
                                                     checked={newStudentForm.batizado}
                                                     onChange={e => setNewStudentForm({ ...newStudentForm, batizado: e.target.checked })}
-                                                    className="rounded border-slate-300 text-indigo-650 focus:ring-indigo-500"
+                                                    className="rounded border-slate-300 dark:border-slate-700 text-indigo-600 dark:text-indigo-400 focus:ring-indigo-500"
                                                 />
                                                 Batizado em Águas (Por Imersão - Requisito CGADB)
                                             </label>
@@ -3448,7 +3448,7 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                                                 <button
                                                     type="button"
                                                     onClick={() => setIsAddingStudent(false)}
-                                                    className="py-1 px-2 text-slate-500 hover:text-slate-700 text-xs font-bold cursor-pointer"
+                                                    className="py-1 px-2 text-slate-500 dark:text-slate-400 hover:text-slate-700 text-xs font-bold cursor-pointer"
                                                 >
                                                     Cancelar
                                                 </button>
@@ -3484,10 +3484,10 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                                 )}
 
                                 {/* Students List Table */}
-                                <div className="overflow-x-auto rounded-2xl border border-slate-100">
+                                <div className="overflow-x-auto rounded-2xl border border-slate-100 dark:border-slate-800">
                                     <table className="w-full text-xs">
                                         <thead>
-                                            <tr className="bg-slate-50 border-b border-slate-200 text-slate-500 font-black uppercase text-[10px]">
+                                            <tr className="bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 font-black uppercase text-[10px]">
                                                 <th className="p-3 text-left">Aluno / Cargo</th>
                                                 <th className="p-3 text-center">Progresso</th>
                                                 <th className="p-3 text-center">Média Geral</th>
@@ -3495,34 +3495,34 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                                                 <th className="p-3 text-right">Ações</th>
                                             </tr>
                                         </thead>
-                                        <tbody className="divide-y divide-slate-100">
+                                        <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                                             {studentsList.map(st => (
                                                 <tr 
                                                     key={st.id} 
-                                                    className={`hover:bg-slate-50/50 transition-colors ${
-                                                        selectedStudentId === st.id ? 'bg-indigo-50/25' : ''
+                                                    className={`hover:bg-slate-50/50 dark:hover:bg-slate-800 transition-colors ${
+                                                        selectedStudentId === st.id ? 'bg-indigo-50/25 dark:bg-indigo-950/40' : ''
                                                     }`}
                                                 >
                                                     <td className="p-3 text-left">
-                                                        <div className="font-extrabold text-slate-800">{st.nome}</div>
-                                                        <div className="text-[10px] text-indigo-600 font-bold font-mono">{st.cargo}</div>
+                                                        <div className="font-extrabold text-slate-800 dark:text-slate-100">{st.nome}</div>
+                                                        <div className="text-[10px] text-indigo-600 dark:text-indigo-400 font-bold font-mono">{st.cargo}</div>
                                                     </td>
                                                     <td className="p-3 text-center">
                                                         <div className="flex items-center justify-center gap-1.5">
-                                                            <div className="w-12 bg-slate-100 h-1.5 rounded-full overflow-hidden">
+                                                            <div className="w-12 bg-slate-100 dark:bg-slate-800 h-1.5 rounded-full overflow-hidden">
                                                                 <div className="bg-indigo-600 h-full rounded-full" style={{ width: `${st.progresso}%` }}></div>
                                                             </div>
-                                                            <span className="font-bold text-slate-600">{st.progresso}%</span>
+                                                            <span className="font-bold text-slate-600 dark:text-slate-300">{st.progresso}%</span>
                                                         </div>
                                                     </td>
-                                                    <td className="p-3 text-center font-black text-slate-700">
+                                                    <td className="p-3 text-center font-black text-slate-700 dark:text-slate-200">
                                                         {st.mediaGeral > 0 ? `${st.mediaGeral.toFixed(1)}` : 'N/D'}
                                                     </td>
                                                     <td className="p-3 text-center">
                                                         {st.batizado ? (
-                                                            <span className="bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-md font-bold text-[9px] uppercase border border-emerald-200/50">Sim</span>
+                                                            <span className="bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 px-2 py-0.5 rounded-md font-bold text-[9px] uppercase border border-emerald-200/50 dark:border-emerald-800/70">Sim</span>
                                                         ) : (
-                                                            <span className="bg-rose-50 text-rose-700 px-2 py-0.5 rounded-md font-bold text-[9px] uppercase border border-rose-200/50">Não</span>
+                                                            <span className="bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 px-2 py-0.5 rounded-md font-bold text-[9px] uppercase border border-rose-200/50 dark:border-rose-800/70">Não</span>
                                                         )}
                                                     </td>
                                                     <td className="p-3 text-right">
@@ -3530,7 +3530,7 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                                                             <button
                                                                 type="button"
                                                                 onClick={() => { playMenuSound(); setSelectedStudentId(st.id); }}
-                                                                className="px-2.5 py-1 bg-slate-100 hover:bg-indigo-100 hover:text-indigo-700 text-slate-600 font-bold rounded-lg border border-slate-200 transition-colors cursor-pointer"
+                                                                className="px-2.5 py-1 bg-slate-100 dark:bg-slate-800 hover:bg-indigo-100 dark:hover:bg-indigo-950/60 hover:text-indigo-700 dark:hover:text-indigo-300 text-slate-600 dark:text-slate-300 font-bold rounded-lg border border-slate-200 dark:border-slate-800 transition-colors cursor-pointer"
                                                             >
                                                                 Gerenciar
                                                             </button>
@@ -3552,7 +3552,7 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                                                                         }
                                                                     });
                                                                 }}
-                                                                className="p-1 text-rose-600 hover:bg-rose-50 rounded-lg border border-transparent hover:border-rose-100 cursor-pointer"
+                                                                className="p-1 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/60 rounded-lg border border-transparent hover:border-rose-100 cursor-pointer"
                                                                 title="Desvincular"
                                                             >
                                                                 <Trash2 size={13} />
@@ -3572,13 +3572,13 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                                     const activeStudent = studentsList.find(s => s.id === selectedStudentId);
                                     if (!activeStudent) return null;
                                     return (
-                                        <div className="bg-white border border-slate-200 rounded-3xl p-5 space-y-5 shadow-sm text-left">
+                                        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 space-y-5 shadow-sm text-left">
                                             {/* Student Card Header */}
                                             <div className="flex justify-between items-start">
                                                 <div className="space-y-1">
-                                                    <span className="text-[8px] bg-slate-100 text-slate-500 font-bold px-2 py-0.5 rounded uppercase font-mono">ID Aluno: #{activeStudent.id}</span>
-                                                    <h4 className="text-base font-black text-slate-850 leading-tight">{activeStudent.nome}</h4>
-                                                    <p className="text-xs text-indigo-600 font-bold uppercase tracking-wider">{activeStudent.cargo}</p>
+                                                    <span className="text-[8px] bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 font-bold px-2 py-0.5 rounded uppercase font-mono">ID Aluno: #{activeStudent.id}</span>
+                                                    <h4 className="text-base font-black text-slate-800 dark:text-slate-100 leading-tight">{activeStudent.nome}</h4>
+                                                    <p className="text-xs text-indigo-600 dark:text-indigo-400 font-bold uppercase tracking-wider">{activeStudent.cargo}</p>
                                                 </div>
                                                 <button
                                                     type="button"
@@ -3590,14 +3590,14 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                                             </div>
 
                                             {/* Fast stats inside card */}
-                                            <div className="grid grid-cols-2 gap-3 bg-slate-50 p-3 rounded-2xl border border-slate-100 text-center">
-                                                <div className="p-2 bg-white rounded-xl shadow-3xs">
+                                            <div className="grid grid-cols-2 gap-3 bg-slate-50 dark:bg-slate-800/50 p-3 rounded-2xl border border-slate-100 dark:border-slate-800 text-center">
+                                                <div className="p-2 bg-white dark:bg-slate-900 rounded-xl shadow-3xs">
                                                     <span className="text-[8px] text-slate-400 font-bold uppercase block">Coeficiente</span>
-                                                    <div className="text-base font-black text-slate-800">{activeStudent.mediaGeral > 0 ? activeStudent.mediaGeral.toFixed(1) : "N/D"}</div>
+                                                    <div className="text-base font-black text-slate-800 dark:text-slate-100">{activeStudent.mediaGeral > 0 ? activeStudent.mediaGeral.toFixed(1) : "N/D"}</div>
                                                 </div>
-                                                <div className="p-2 bg-white rounded-xl shadow-3xs">
+                                                <div className="p-2 bg-white dark:bg-slate-900 rounded-xl shadow-3xs">
                                                     <span className="text-[8px] text-slate-400 font-bold uppercase block">Status</span>
-                                                    <div className={`text-xs font-black uppercase mt-1 ${activeStudent.progresso >= 100 ? 'text-emerald-600' : 'text-amber-600'}`}>
+                                                    <div className={`text-xs font-black uppercase mt-1 ${activeStudent.progresso >= 100 ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400'}`}>
                                                         {activeStudent.progresso >= 100 ? 'Formado' : 'Estudando'}
                                                     </div>
                                                 </div>
@@ -3605,16 +3605,16 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
 
                                             {/* Manual Grades Form */}
                                             <div className="space-y-3">
-                                                <h5 className="text-[10px] font-black text-slate-700 uppercase tracking-wider border-b pb-1.5 flex items-center gap-1.5">
-                                                    <Award size={13} className="text-indigo-600" /> Notas por Matéria de Estudo
+                                                <h5 className="text-[10px] font-black text-slate-700 dark:text-slate-200 uppercase tracking-wider border-b pb-1.5 flex items-center gap-1.5">
+                                                    <Award size={13} className="text-indigo-600 dark:text-indigo-400" /> Notas por Matéria de Estudo
                                                 </h5>
                                                 <div className="space-y-2">
                                                     {MODULES_TEOLOGIA.map(mod => {
                                                         const nota = activeStudent.notasPorModulo[mod.id] ?? '';
                                                         return (
-                                                            <div key={mod.id} className="flex justify-between items-center p-2 bg-slate-50/40 rounded-xl border border-slate-200/50">
+                                                            <div key={mod.id} className="flex justify-between items-center p-2 bg-slate-50/40 dark:bg-slate-800/50 rounded-xl border border-slate-200/50 dark:border-slate-800">
                                                                 <div className="max-w-[70%] text-left">
-                                                                    <div className="font-extrabold text-[11px] text-slate-800 truncate" title={mod.title}>{mod.title}</div>
+                                                                    <div className="font-extrabold text-[11px] text-slate-800 dark:text-slate-100 truncate" title={mod.title}>{mod.title}</div>
                                                                     <span className="text-[8px] text-slate-400 font-bold uppercase">Curso Curricular</span>
                                                                 </div>
                                                                 <div className="flex items-center gap-1.5 shrink-0">
@@ -3646,7 +3646,7 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                                                                                 progresso: prog
                                                                             } : s));
                                                                         }}
-                                                                        className="w-12 px-2 py-1 text-center font-black text-xs border border-slate-300 rounded-lg outline-none focus:border-indigo-500 bg-white"
+                                                                        className="w-12 px-2 py-1 text-center font-black text-xs border border-slate-300 dark:border-slate-700 rounded-lg outline-none focus:border-indigo-500 bg-white dark:bg-slate-900"
                                                                     />
                                                                     <span className="text-[10px] text-slate-400 font-bold">/10</span>
                                                                 </div>
@@ -3657,7 +3657,7 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                                             </div>
 
                                             {/* Action: Generate Transcript or Diploma */}
-                                            <div className="pt-2 border-t border-slate-100 flex flex-col gap-2">
+                                            <div className="pt-2 border-t border-slate-100 dark:border-slate-800 flex flex-col gap-2">
                                                 <button
                                                     type="button"
                                                     onClick={() => {
@@ -3699,11 +3699,11 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                                         </div>
                                     );
                                 })() : (
-                                    <div className="bg-white border border-slate-200 border-dashed rounded-3xl p-10 text-center flex flex-col items-center justify-center space-y-3 text-slate-400 min-h-[300px]">
-                                        <GraduationCap size={40} className="text-slate-300 animate-pulse" />
+                                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 border-dashed rounded-3xl p-10 text-center flex flex-col items-center justify-center space-y-3 text-slate-400 min-h-[300px]">
+                                        <GraduationCap size={40} className="text-slate-300" />
                                         <div className="space-y-1">
-                                            <h5 className="font-extrabold text-slate-700 text-xs">Nenhum Aluno Selecionado</h5>
-                                            <p className="text-[11px] text-slate-500 max-w-xs leading-relaxed mx-auto">
+                                            <h5 className="font-extrabold text-slate-700 dark:text-slate-200 text-xs">Nenhum Aluno Selecionado</h5>
+                                            <p className="text-[11px] text-slate-500 dark:text-slate-400 max-w-xs leading-relaxed mx-auto">
                                                 Clique em **"Gerenciar"** ao lado do nome de qualquer estudante da grade na tabela ao lado para gerenciar suas notas, emitir comprovantes e expedir históricos.
                                             </p>
                                         </div>
@@ -3717,11 +3717,11 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                     {diretoriaSubTab === 'pedagogico' && (
                         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
                             {/* Generator Form panel: 5 cols */}
-                            <div className="lg:col-span-5 bg-white border border-slate-200 rounded-3xl p-5 space-y-4 shadow-sm text-left">
+                            <div className="lg:col-span-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 space-y-4 shadow-sm text-left">
                                 <div className="border-b pb-2 flex items-center gap-2">
-                                    <BookOpenText className="text-indigo-600" size={18} />
+                                    <BookOpenText className="text-indigo-600 dark:text-indigo-400" size={18} />
                                     <div>
-                                        <h4 className="text-sm font-black text-slate-800">Criar Plano de Aula Teológico</h4>
+                                        <h4 className="text-sm font-black text-slate-800 dark:text-slate-100">Criar Plano de Aula Teológico</h4>
                                         <p className="text-[9px] text-slate-400 font-bold uppercase">Planejamento didático alinhado à Convenção</p>
                                     </div>
                                 </div>
@@ -3729,7 +3729,7 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                                 <div className="space-y-3.5 text-xs text-left">
                                     {/* 1. Select CGADB Chapter */}
                                     <div className="space-y-1">
-                                        <label className="text-[10px] font-black text-slate-500 uppercase tracking-wider">Capítulo da Declaração de Fé (CGADB)</label>
+                                        <label className="text-[10px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-wider">Capítulo da Declaração de Fé (CGADB)</label>
                                         <select
                                             value={lpCgadbCap}
                                             onChange={e => {
@@ -3740,7 +3740,7 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                                                     setLpObjective(`Compreender sistematicamente a fundamentação doutrinária sobre "${capData.tema}" com base nas referências bíblicas exegéticas (${capData.ref}) e no Capítulo ${capData.cap} oficial da Declaração.`);
                                                 }
                                             }}
-                                            className="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:border-indigo-500 font-semibold bg-white cursor-pointer"
+                                            className="w-full px-3 py-2 border border-slate-200 dark:border-slate-800 rounded-xl focus:outline-none focus:border-indigo-500 font-semibold bg-white dark:bg-slate-900 cursor-pointer"
                                         >
                                             {CAPITULOS_CGADB.map(cap => (
                                                 <option key={cap.cap} value={cap.cap}>
@@ -3752,55 +3752,55 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
 
                                     {/* 2. Metadata: Instructor, Duration, Audience */}
                                     <div className="space-y-1">
-                                        <label className="text-[10px] font-black text-slate-500 uppercase tracking-wider">Professor / Instrutor</label>
+                                        <label className="text-[10px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-wider">Professor / Instrutor</label>
                                         <input
                                             type="text"
                                             value={lpProfName}
                                             onChange={e => setLpProfName(e.target.value)}
-                                            className="w-full px-3 py-1.5 border border-slate-200 rounded-xl focus:outline-none focus:border-indigo-500 font-semibold bg-white"
+                                            className="w-full px-3 py-1.5 border border-slate-200 dark:border-slate-800 rounded-xl focus:outline-none focus:border-indigo-500 font-semibold bg-white dark:bg-slate-900"
                                         />
                                     </div>
 
                                     <div className="grid grid-cols-2 gap-3 text-left">
                                         <div className="space-y-1">
-                                            <label className="text-[10px] font-black text-slate-500 uppercase tracking-wider">Duração Estimada</label>
+                                            <label className="text-[10px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-wider">Duração Estimada</label>
                                             <input
                                                 type="text"
                                                 value={lpDuration}
                                                 onChange={e => setLpDuration(e.target.value)}
-                                                className="w-full px-3 py-1.5 border border-slate-200 rounded-xl focus:outline-none focus:border-indigo-500 font-semibold bg-white"
+                                                className="w-full px-3 py-1.5 border border-slate-200 dark:border-slate-800 rounded-xl focus:outline-none focus:border-indigo-500 font-semibold bg-white dark:bg-slate-900"
                                             />
                                         </div>
                                         <div className="space-y-1">
-                                            <label className="text-[10px] font-black text-slate-500 uppercase tracking-wider">Público-Alvo</label>
+                                            <label className="text-[10px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-wider">Público-Alvo</label>
                                             <input
                                                 type="text"
                                                 value={lpAudience}
                                                 onChange={e => setLpAudience(e.target.value)}
-                                                className="w-full px-3 py-1.5 border border-slate-200 rounded-xl focus:outline-none focus:border-indigo-500 font-semibold bg-white"
+                                                className="w-full px-3 py-1.5 border border-slate-200 dark:border-slate-800 rounded-xl focus:outline-none focus:border-indigo-500 font-semibold bg-white dark:bg-slate-900"
                                             />
                                         </div>
                                     </div>
 
                                     {/* 3. Objective */}
                                     <div className="space-y-1">
-                                        <label className="text-[10px] font-black text-slate-500 uppercase tracking-wider">Objetivo Geral do Ensino</label>
+                                        <label className="text-[10px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-wider">Objetivo Geral do Ensino</label>
                                         <textarea
                                             rows={2}
                                             value={lpObjective}
                                             onChange={e => setLpObjective(e.target.value)}
-                                            className="w-full p-2.5 border border-slate-200 rounded-xl focus:outline-none focus:border-indigo-500 font-medium bg-white"
+                                            className="w-full p-2.5 border border-slate-200 dark:border-slate-800 rounded-xl focus:outline-none focus:border-indigo-500 font-medium bg-white dark:bg-slate-900"
                                         />
                                     </div>
 
                                     {/* 4. Methodology */}
                                     <div className="space-y-1">
-                                        <label className="text-[10px] font-black text-slate-500 uppercase tracking-wider">Metodologia Didática</label>
+                                        <label className="text-[10px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-wider">Metodologia Didática</label>
                                         <textarea
                                             rows={2}
                                             value={lpMethodology}
                                             onChange={e => setLpMethodology(e.target.value)}
-                                            className="w-full p-2.5 border border-slate-200 rounded-xl focus:outline-none focus:border-indigo-500 font-medium bg-white"
+                                            className="w-full p-2.5 border border-slate-200 dark:border-slate-800 rounded-xl focus:outline-none focus:border-indigo-500 font-medium bg-white dark:bg-slate-900"
                                         />
                                     </div>
 
@@ -3850,48 +3850,48 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                             {/* Plan Display Panel: 7 cols */}
                             <div className="lg:col-span-7 text-left">
                                 {generatedLessonPlan ? (
-                                    <div className="bg-white border-2 border-indigo-600 rounded-3xl p-6 space-y-5 shadow-md relative text-left">
+                                    <div className="bg-white dark:bg-slate-900 border-2 border-indigo-600 rounded-3xl p-6 space-y-5 shadow-md relative text-left">
                                         {/* Watermark/Header Banner */}
-                                        <div className="flex justify-between items-start border-b border-indigo-100 pb-3">
+                                        <div className="flex justify-between items-start border-b border-indigo-100 dark:border-indigo-800/70 pb-3">
                                             <div className="space-y-0.5 text-left">
-                                                <span className="text-[8px] bg-indigo-50 border border-indigo-150 text-indigo-700 font-bold px-2 py-0.5 rounded-md uppercase tracking-wider font-mono">
+                                                <span className="text-[8px] bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800/70 text-indigo-700 dark:text-indigo-300 font-bold px-2 py-0.5 rounded-md uppercase tracking-wider font-mono">
                                                     Documento Curricular Acadêmico
                                                 </span>
-                                                <h4 className="text-sm font-black text-slate-800 uppercase tracking-tight">Plano de Aula Oficial - Teologia</h4>
+                                                <h4 className="text-sm font-black text-slate-800 dark:text-slate-100 uppercase tracking-tight">Plano de Aula Oficial - Teologia</h4>
                                                 <p className="text-[9px] text-slate-400 font-bold uppercase font-mono">Alinhado com a Declaração de Fé da CGADB</p>
                                             </div>
-                                            <div className="p-2.5 bg-indigo-50 border border-indigo-100 text-indigo-600 rounded-2xl shrink-0">
+                                            <div className="p-2.5 bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-100 dark:border-indigo-800/70 text-indigo-600 dark:text-indigo-400 rounded-2xl shrink-0">
                                                 <BookOpenText size={20} />
                                             </div>
                                         </div>
 
                                         {/* Metadata block */}
-                                        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 bg-slate-50 p-3 rounded-2xl text-[10px] font-bold text-slate-600 border border-slate-100 text-left">
+                                        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 bg-slate-50 dark:bg-slate-800/50 p-3 rounded-2xl text-[10px] font-bold text-slate-600 dark:text-slate-300 border border-slate-100 dark:border-slate-800 text-left">
                                             <div>
                                                 <span className="text-[8px] text-slate-400 uppercase leading-none block">Professor:</span>
-                                                <span className="text-slate-800 block truncate" title={generatedLessonPlan.professor}>{generatedLessonPlan.professor}</span>
+                                                <span className="text-slate-800 dark:text-slate-100 block truncate" title={generatedLessonPlan.professor}>{generatedLessonPlan.professor}</span>
                                             </div>
                                             <div>
                                                 <span className="text-[8px] text-slate-400 uppercase leading-none block">Duração:</span>
-                                                <span className="text-slate-800 block">{generatedLessonPlan.duracao}</span>
+                                                <span className="text-slate-800 dark:text-slate-100 block">{generatedLessonPlan.duracao}</span>
                                             </div>
                                             <div>
                                                 <span className="text-[8px] text-slate-400 uppercase leading-none block">Data:</span>
-                                                <span className="text-slate-800 block">{generatedLessonPlan.dataGeracao}</span>
+                                                <span className="text-slate-800 dark:text-slate-100 block">{generatedLessonPlan.dataGeracao}</span>
                                             </div>
                                             <div>
                                                 <span className="text-[8px] text-slate-400 uppercase leading-none block">Público:</span>
-                                                <span className="text-slate-800 block truncate" title={generatedLessonPlan.publico}>{generatedLessonPlan.publico}</span>
+                                                <span className="text-slate-800 dark:text-slate-100 block truncate" title={generatedLessonPlan.publico}>{generatedLessonPlan.publico}</span>
                                             </div>
                                         </div>
 
                                         {/* Reference Section */}
                                         <div className="p-3.5 bg-amber-500/10 border border-amber-500/30 rounded-2xl space-y-1.5 text-left">
-                                            <div className="flex justify-between items-center text-[10px] font-black text-amber-800">
+                                            <div className="flex justify-between items-center text-[10px] font-black text-amber-800 dark:text-amber-300">
                                                 <span>Doutrina: Cap. {generatedLessonPlan.capitulo} - {generatedLessonPlan.tema}</span>
                                                 <span className="font-mono">{generatedLessonPlan.referencias}</span>
                                             </div>
-                                            <p className="text-[10px] text-slate-700 leading-relaxed font-semibold">
+                                            <p className="text-[10px] text-slate-700 dark:text-slate-200 leading-relaxed font-semibold">
                                                 {generatedLessonPlan.doutrinaResumo}
                                             </p>
                                         </div>
@@ -3899,25 +3899,25 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
                                         {/* Goals & Methodology */}
                                         <div className="space-y-3 text-xs text-left">
                                             <div className="space-y-1">
-                                                <h5 className="font-black text-slate-800 text-[10px] uppercase tracking-wider text-indigo-600">I. Objetivo Pedagógico Geral</h5>
-                                                <p className="text-slate-600 font-medium leading-relaxed bg-slate-50 p-2.5 rounded-xl border border-slate-100">{generatedLessonPlan.objetivo}</p>
+                                                <h5 className="font-black text-slate-800 dark:text-slate-100 text-[10px] uppercase tracking-wider text-indigo-600 dark:text-indigo-400">I. Objetivo Pedagógico Geral</h5>
+                                                <p className="text-slate-600 dark:text-slate-300 font-medium leading-relaxed bg-slate-50 dark:bg-slate-800/50 p-2.5 rounded-xl border border-slate-100 dark:border-slate-800">{generatedLessonPlan.objetivo}</p>
                                             </div>
                                             <div className="space-y-1">
-                                                <h5 className="font-black text-slate-800 text-[10px] uppercase tracking-wider text-indigo-600">II. Metodologia de Ensino</h5>
-                                                <p className="text-slate-600 font-medium leading-relaxed bg-slate-50 p-2.5 rounded-xl border border-slate-100">{generatedLessonPlan.metodologia}</p>
+                                                <h5 className="font-black text-slate-800 dark:text-slate-100 text-[10px] uppercase tracking-wider text-indigo-600 dark:text-indigo-400">II. Metodologia de Ensino</h5>
+                                                <p className="text-slate-600 dark:text-slate-300 font-medium leading-relaxed bg-slate-50 dark:bg-slate-800/50 p-2.5 rounded-xl border border-slate-100 dark:border-slate-800">{generatedLessonPlan.metodologia}</p>
                                             </div>
                                         </div>
 
                                         {/* Lesson Content Outline */}
                                         <div className="space-y-2 text-left">
-                                            <h5 className="font-black text-slate-800 text-[10px] uppercase tracking-wider text-indigo-600">III. Esboço Sequencial de Aula</h5>
+                                            <h5 className="font-black text-slate-800 dark:text-slate-100 text-[10px] uppercase tracking-wider text-indigo-600 dark:text-indigo-400">III. Esboço Sequencial de Aula</h5>
                                             <div className="space-y-1.5 text-left">
                                                 {generatedLessonPlan.esboco.map((item: any, idx: number) => (
-                                                    <div key={idx} className="flex gap-3 text-xs p-2 rounded-xl border border-slate-100 hover:bg-slate-50/40 transition-colors text-left">
-                                                        <span className="font-mono font-black text-indigo-700 w-16 shrink-0 bg-indigo-50 rounded-lg py-1 px-1.5 text-center leading-none flex items-center justify-center">{item.tempo}</span>
+                                                    <div key={idx} className="flex gap-3 text-xs p-2 rounded-xl border border-slate-100 dark:border-slate-800 hover:bg-slate-50/40 dark:hover:bg-slate-800 transition-colors text-left">
+                                                        <span className="font-mono font-black text-indigo-700 dark:text-indigo-300 w-16 shrink-0 bg-indigo-50 dark:bg-indigo-950/40 rounded-lg py-1 px-1.5 text-center leading-none flex items-center justify-center">{item.tempo}</span>
                                                         <div className="text-left">
-                                                            <div className="font-extrabold text-slate-800">{item.titulo}</div>
-                                                            <p className="text-[10px] text-slate-500 font-medium mt-0.5">{item.desc}</p>
+                                                            <div className="font-extrabold text-slate-800 dark:text-slate-100">{item.titulo}</div>
+                                                            <p className="text-[10px] text-slate-500 dark:text-slate-400 font-medium mt-0.5">{item.desc}</p>
                                                         </div>
                                                     </div>
                                                 ))}
@@ -3926,14 +3926,14 @@ REGRA CRÍTICA DE FORMATO DE RESPOSTA (SINTAXE JSON):
 
                                         {/* Debate questions */}
                                         <div className="space-y-2 text-left">
-                                            <h5 className="font-black text-slate-800 text-[10px] uppercase tracking-wider text-indigo-600">IV. Perguntas de Fixação e Debate</h5>
-                                            <ul className="list-disc pl-5 space-y-1.5 text-xs text-slate-600 font-semibold leading-relaxed text-left">
+                                            <h5 className="font-black text-slate-800 dark:text-slate-100 text-[10px] uppercase tracking-wider text-indigo-600 dark:text-indigo-400">IV. Perguntas de Fixação e Debate</h5>
+                                            <ul className="list-disc pl-5 space-y-1.5 text-xs text-slate-600 dark:text-slate-300 font-semibold leading-relaxed text-left">
                                                 {generatedLessonPlan.perguntasDebate.map((q: string, idx: number) => <li key={idx}>{q}</li>)}
                                             </ul>
                                         </div>
 
                                         {/* Print / Copy actions */}
-                                        <div className="pt-3 border-t border-slate-100 flex flex-col sm:flex-row gap-2.5">
+                                        <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row gap-2.5">
                                             <button
                                                 type="button"
                                                 onClick={() => {
@@ -3967,7 +3967,7 @@ ${generatedLessonPlan.perguntasDebate.map((q: string, i: number) => `${i + 1}. $
                                                     navigator.clipboard.writeText(formattedText);
                                                     addToast("Plano de aula copiado para área de transferência!", "success");
                                                 }}
-                                                className="flex-1 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-black text-[11px] uppercase tracking-wider rounded-xl transition-all border border-slate-200 flex items-center justify-center gap-1.5 cursor-pointer"
+                                                className="flex-1 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-black text-[11px] uppercase tracking-wider rounded-xl transition-all border border-slate-200 dark:border-slate-800 flex items-center justify-center gap-1.5 cursor-pointer"
                                             >
                                                 Copiar Texto Completo
                                             </button>
@@ -3984,11 +3984,11 @@ ${generatedLessonPlan.perguntasDebate.map((q: string, i: number) => `${i + 1}. $
                                         </div>
                                     </div>
                                 ) : (
-                                    <div className="bg-white border border-slate-200 border-dashed rounded-3xl p-10 text-center flex flex-col items-center justify-center space-y-3 text-slate-400 min-h-[350px]">
-                                        <BookOpenText size={40} className="text-slate-300 animate-pulse" />
+                                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 border-dashed rounded-3xl p-10 text-center flex flex-col items-center justify-center space-y-3 text-slate-400 min-h-[350px]">
+                                        <BookOpenText size={40} className="text-slate-300" />
                                         <div className="space-y-1 text-center">
-                                            <h5 className="font-extrabold text-slate-700 text-xs">Aguardando Parâmetros do Plano</h5>
-                                            <p className="text-[11px] text-slate-500 max-w-xs leading-relaxed mx-auto">
+                                            <h5 className="font-extrabold text-slate-700 dark:text-slate-200 text-xs">Aguardando Parâmetros do Plano</h5>
+                                            <p className="text-[11px] text-slate-500 dark:text-slate-400 max-w-xs leading-relaxed mx-auto">
                                                 Preencha as informações do instrutor, metodologia e selecione um capítulo da Declaração no painel ao lado, depois clique em **"Gerar Plano de Aula"**.
                                             </p>
                                         </div>
@@ -4003,19 +4003,19 @@ ${generatedLessonPlan.perguntasDebate.map((q: string, i: number) => `${i + 1}. $
             {/* Golden Elegant Certificate / Diploma Modal overlay */}
             {showCertificateModal && certifiedCourse && (
                 <div className="fixed inset-0 z-[100] bg-slate-900/80 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto animate-fadeIn font-sans text-xs">
-                    <div className="bg-white max-w-4xl w-full rounded-3xl border border-slate-200 shadow-2xl p-6 md:p-8 space-y-6 relative overflow-hidden">
+                    <div className="bg-white dark:bg-slate-900 max-w-4xl w-full rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl p-6 md:p-8 space-y-6 relative overflow-hidden">
                         <button 
                             onClick={() => { playMenuSound(); setShowCertificateModal(false); }}
-                            className="absolute right-5 top-5 p-1.5 rounded-full hover:bg-slate-100 text-slate-500 hover:text-slate-800 transition-colors"
+                            className="absolute right-5 top-5 p-1.5 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-100 transition-colors"
                         >
                             <X size={18} />
                         </button>
 
                         <div className="text-center space-y-1">
-                            <h2 className="text-lg font-black text-slate-900 uppercase tracking-wider flex items-center justify-center gap-2">
+                            <h2 className="text-lg font-black text-slate-900 dark:text-slate-100 uppercase tracking-wider flex items-center justify-center gap-2">
                                 <Award className="text-amber-500" size={20} /> Credencial Certificada de Formação
                             </h2>
-                            <p className="text-xs text-slate-500 font-semibold">Pré-visualização do diploma acadêmico sob os requisitos doutrinários CGADB</p>
+                            <p className="text-xs text-slate-500 dark:text-slate-400 font-semibold">Pré-visualização do diploma acadêmico sob os requisitos doutrinários CGADB</p>
                         </div>
 
                         {/* Interactive Certificate Paper Frame */}
@@ -4026,19 +4026,19 @@ ${generatedLessonPlan.perguntasDebate.map((q: string, i: number) => `${i + 1}. $
                             </div>
 
                             <div className="space-y-1">
-                                <h1 className="text-2xl md:text-3xl font-black font-serif text-slate-800 leading-tight">UNIVERSIDADE TEOLÓGICA GIPP</h1>
-                                <h3 className="text-[10px] md:text-xs font-bold text-amber-700 uppercase tracking-widest">Convenção Geral das Assembleias de Deus no Brasil — CGADB</h3>
+                                <h1 className="text-2xl md:text-3xl font-black font-serif text-slate-800 dark:text-slate-100 leading-tight">UNIVERSIDADE TEOLÓGICA GIPP</h1>
+                                <h3 className="text-[10px] md:text-xs font-bold text-amber-700 dark:text-amber-300 uppercase tracking-widest">Convenção Geral das Assembleias de Deus no Brasil — CGADB</h3>
                             </div>
 
                             <div className="space-y-3 max-w-lg relative z-10">
-                                <p className="text-xs md:text-sm text-slate-500 italic">Conferimos solenemente ao aluno(a)</p>
-                                <h2 className="text-xl md:text-2xl font-black font-serif text-slate-900 underline decoration-amber-500 decoration-2 underline-offset-4">
+                                <p className="text-xs md:text-sm text-slate-500 dark:text-slate-400 italic">Conferimos solenemente ao aluno(a)</p>
+                                <h2 className="text-xl md:text-2xl font-black font-serif text-slate-900 dark:text-slate-100 underline decoration-amber-500 decoration-2 underline-offset-4">
                                     {user?.nome ? user.nome.toUpperCase() : "OBREIRO EM FORMAÇÃO ACADÊMICA"}
                                 </h2>
-                                <p className="text-xs md:text-sm text-slate-500 leading-relaxed font-serif">
+                                <p className="text-xs md:text-sm text-slate-500 dark:text-slate-400 leading-relaxed font-serif">
                                     o presente diploma de conclusão contendo honras teológicas acadêmicas de excelência, por haver concluído com maestria de estudos o módulo curricular avançado de:
                                 </p>
-                                <h3 className="text-base md:text-lg font-extrabold text-indigo-700 uppercase tracking-wide">
+                                <h3 className="text-base md:text-lg font-extrabold text-indigo-700 dark:text-indigo-300 uppercase tracking-wide">
                                     {certifiedCourse.title}
                                 </h3>
                             </div>
@@ -4049,14 +4049,14 @@ ${generatedLessonPlan.perguntasDebate.map((q: string, i: number) => `${i + 1}. $
                                 </p>
                             </div>
 
-                            <div className="w-full grid grid-cols-2 gap-8 pt-8 border-t border-slate-200/50">
+                            <div className="w-full grid grid-cols-2 gap-8 pt-8 border-t border-slate-200/50 dark:border-slate-800">
                                 <div className="space-y-1">
                                     <div className="h-0.5 bg-slate-300 w-32 md:w-48 mx-auto"></div>
-                                    <p className="text-[9px] font-bold text-slate-500 uppercase">Presidente Congregacional</p>
+                                    <p className="text-[9px] font-bold text-slate-500 dark:text-slate-400 uppercase">Presidente Congregacional</p>
                                 </div>
                                 <div className="space-y-1">
                                     <div className="h-0.5 bg-slate-300 w-32 md:w-48 mx-auto"></div>
-                                    <p className="text-[9px] font-bold text-slate-500 uppercase">Diretor De Cursos</p>
+                                    <p className="text-[9px] font-bold text-slate-500 dark:text-slate-400 uppercase">Diretor De Cursos</p>
                                 </div>
                             </div>
                         </div>
@@ -4066,7 +4066,7 @@ ${generatedLessonPlan.perguntasDebate.map((q: string, i: number) => `${i + 1}. $
                             <Button 
                                 variant="ghost" 
                                 onClick={() => { playMenuSound(); setShowCertificateModal(false); }}
-                                className="font-bold border border-slate-200"
+                                className="font-bold border border-slate-200 dark:border-slate-800"
                             >
                                 Fechar Lousa
                             </Button>
@@ -4118,21 +4118,21 @@ ${generatedLessonPlan.perguntasDebate.map((q: string, i: number) => `${i + 1}. $
             {/* Modal de Gestão da Biblioteca e Cache Offline (IndexedDB) */}
             {offlineModalOpen && (
                 <div className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4 animate-fadeIn">
-                    <div className="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-slate-200 max-h-[90vh] flex flex-col space-y-6 animate-scaleUp">
+                    <div className="bg-white dark:bg-slate-900 rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-slate-200 dark:border-slate-800 max-h-[90vh] flex flex-col space-y-6 animate-scaleUp">
                         {/* Header */}
-                        <div className="flex items-center justify-between border-b border-slate-100 pb-4">
+                        <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4">
                             <div className="flex items-center gap-3">
-                                <div className="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center">
+                                <div className="w-12 h-12 rounded-2xl bg-indigo-100 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
                                     <HardDrive size={24} />
                                 </div>
                                 <div>
-                                    <h3 className="text-xl font-black text-slate-800">Biblioteca Teológica Offline</h3>
-                                    <p className="text-xs text-slate-500 font-medium">Armazenamento local persistente via IndexedDB</p>
+                                    <h3 className="text-xl font-black text-slate-800 dark:text-slate-100">Biblioteca Teológica Offline</h3>
+                                    <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">Armazenamento local persistente via IndexedDB</p>
                                 </div>
                             </div>
                             <button
                                 onClick={() => { playMenuSound(); setOfflineModalOpen(false); }}
-                                className="p-2 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-full transition-colors cursor-pointer"
+                                className="p-2 text-slate-400 hover:text-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-colors cursor-pointer"
                             >
                                 <X size={20} />
                             </button>
@@ -4140,27 +4140,27 @@ ${generatedLessonPlan.perguntasDebate.map((q: string, i: number) => `${i + 1}. $
 
                         {/* Status Grid */}
                         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                            <div className="bg-slate-50 border border-slate-200/80 rounded-2xl p-3.5">
+                            <div className="bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-3.5">
                                 <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Módulos Salvos</span>
-                                <span className="text-xl font-black text-indigo-700">
-                                    {Object.keys(downloadedModules).length} <span className="text-xs font-semibold text-slate-500">/ {MODULES_TEOLOGIA.length}</span>
+                                <span className="text-xl font-black text-indigo-700 dark:text-indigo-300">
+                                    {Object.keys(downloadedModules).length} <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">/ {MODULES_TEOLOGIA.length}</span>
                                 </span>
                             </div>
-                            <div className="bg-slate-50 border border-slate-200/80 rounded-2xl p-3.5">
+                            <div className="bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-3.5">
                                 <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Espaço em Disco</span>
-                                <span className="text-xl font-black text-slate-800">
+                                <span className="text-xl font-black text-slate-800 dark:text-slate-100">
                                     {storageStats?.formattedSize || '0 B'}
                                 </span>
                             </div>
-                            <div className="bg-slate-50 border border-slate-200/80 rounded-2xl p-3.5">
+                            <div className="bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-3.5">
                                 <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Conexão Atual</span>
                                 <span className="text-sm font-black flex items-center gap-1.5 mt-1">
                                     {isOnline ? (
-                                        <span className="text-emerald-600 flex items-center gap-1">
+                                        <span className="text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
                                             <Wifi size={14}/> Online (Conectado)
                                         </span>
                                     ) : (
-                                        <span className="text-amber-600 flex items-center gap-1">
+                                        <span className="text-amber-600 dark:text-amber-400 flex items-center gap-1">
                                             <WifiOff size={14}/> Offline (Sem Rede)
                                         </span>
                                     )}
@@ -4190,7 +4190,7 @@ ${generatedLessonPlan.perguntasDebate.map((q: string, i: number) => `${i + 1}. $
                             <button
                                 onClick={handleClearAllStorage}
                                 disabled={Object.keys(downloadedModules).length === 0}
-                                className="flex items-center justify-center gap-1.5 py-3 px-4 bg-rose-50 hover:bg-rose-100 disabled:opacity-40 disabled:pointer-events-none text-rose-700 border border-rose-200 rounded-xl text-xs font-bold transition-all cursor-pointer"
+                                className="flex items-center justify-center gap-1.5 py-3 px-4 bg-rose-50 dark:bg-rose-950/40 hover:bg-rose-100 dark:hover:bg-rose-950/60 disabled:opacity-40 disabled:pointer-events-none text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800/70 rounded-xl text-xs font-bold transition-all cursor-pointer"
                             >
                                 <Trash2 size={15} />
                                 <span>Limpar Cache</span>
@@ -4205,14 +4205,14 @@ ${generatedLessonPlan.perguntasDebate.map((q: string, i: number) => `${i + 1}. $
                                 const prog = downloadProgress[mod.id];
 
                                 return (
-                                    <div key={mod.id} className="p-3 rounded-2xl border border-slate-200/90 bg-white hover:bg-slate-50 transition-colors flex items-center justify-between gap-3">
+                                    <div key={mod.id} className="p-3 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors flex items-center justify-between gap-3">
                                         <div className="flex items-center gap-3 min-w-0">
                                             <div className={`w-10 h-10 rounded-xl bg-${mod.color}-100 text-${mod.color}-600 flex items-center justify-center shrink-0`}>
                                                 <mod.icon size={20} />
                                             </div>
                                             <div className="min-w-0">
-                                                <h4 className="text-xs font-black text-slate-800 truncate">{mod.title}</h4>
-                                                <span className="text-[10px] text-slate-500">
+                                                <h4 className="text-xs font-black text-slate-800 dark:text-slate-100 truncate">{mod.title}</h4>
+                                                <span className="text-[10px] text-slate-500 dark:text-slate-400">
                                                     {mod.lessons.length} capítulos • {mod.quiz.length} perguntas de fixação
                                                 </span>
                                             </div>
@@ -4220,20 +4220,20 @@ ${generatedLessonPlan.perguntasDebate.map((q: string, i: number) => `${i + 1}. $
 
                                         <div className="flex items-center gap-2 shrink-0">
                                             {prog ? (
-                                                <div className="flex items-center gap-2 text-xs font-bold text-indigo-600 bg-indigo-50 px-3 py-1.5 rounded-xl border border-indigo-200">
+                                                <div className="flex items-center gap-2 text-xs font-bold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/40 px-3 py-1.5 rounded-xl border border-indigo-200 dark:border-indigo-800/70">
                                                     <Loader2 size={13} className="animate-spin"/>
                                                     <span>{prog.percentage}%</span>
                                                 </div>
                                             ) : downloaded ? (
                                                 <div className="flex items-center gap-1.5">
-                                                    <span className="flex items-center gap-1 text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-xl">
-                                                        <CheckCircle size={12} className="text-emerald-600"/>
+                                                    <span className="flex items-center gap-1 text-[11px] font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70 px-2.5 py-1 rounded-xl">
+                                                        <CheckCircle size={12} className="text-emerald-600 dark:text-emerald-400"/>
                                                         <span>{downloaded.formattedSize}</span>
                                                     </span>
                                                     <button
                                                         onClick={(e) => handleRemoveDownloadedModule(mod.id, mod.title, e)}
                                                         title="Remover do Cache"
-                                                        className="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors cursor-pointer"
+                                                        className="p-1.5 text-slate-400 hover:text-rose-600 dark:hover:text-rose-300 hover:bg-rose-50 dark:hover:bg-rose-950/60 rounded-lg transition-colors cursor-pointer"
                                                     >
                                                         <Trash2 size={14}/>
                                                     </button>
@@ -4241,7 +4241,7 @@ ${generatedLessonPlan.perguntasDebate.map((q: string, i: number) => `${i + 1}. $
                                             ) : (
                                                 <button
                                                     onClick={(e) => handleDownloadModule(mod, e)}
-                                                    className="flex items-center gap-1.5 py-1.5 px-3 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 rounded-xl text-xs font-bold transition-all cursor-pointer"
+                                                    className="flex items-center gap-1.5 py-1.5 px-3 bg-indigo-50 dark:bg-indigo-950/40 hover:bg-indigo-100 dark:hover:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800/70 rounded-xl text-xs font-bold transition-all cursor-pointer"
                                                 >
                                                     <Download size={13}/>
                                                     <span>Baixar</span>
@@ -4286,7 +4286,7 @@ ${generatedLessonPlan.perguntasDebate.map((q: string, i: number) => `${i + 1}. $
                                     className="max-w-full max-h-[60vh] object-contain rounded-xl"
                                 />
                             ) : (
-                                <div className="text-center text-slate-500 py-12">
+                                <div className="text-center text-slate-500 dark:text-slate-400 py-12">
                                     <Layers size={48} className="mx-auto mb-2 opacity-40"/>
                                     <p>Ilustração não disponível em cache.</p>
                                 </div>

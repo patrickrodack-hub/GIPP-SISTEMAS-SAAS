@@ -221,53 +221,53 @@ export default function ModuleAmparoLegal() {
     );
 
     return (
-        <div className="p-4 md:p-8 space-y-8 flex flex-col h-full custom-scrollbar overflow-y-auto">
+        <div className="p-4 md:p-6 space-y-6 flex flex-col h-full custom-scrollbar overflow-y-auto max-w-7xl mx-auto w-full">
             {/* Header Module */}
-            <div className="flex flex-wrap items-center justify-between gap-6 bg-white/70 backdrop-blur-md p-6 md:p-8 rounded-[2.5rem] border border-white mx-1 my-1 shadow-sm">
+            <div className="flex flex-wrap items-center justify-between gap-4 bg-white dark:bg-slate-900 p-5 md:p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs">
                 <div className="flex items-center gap-4">
-                    <div className="bg-amber-100 text-amber-800 p-4 rounded-3xl border border-amber-200">
-                        <Scale size={36} className="animate-pulse" />
+                    <div className="w-12 h-12 bg-amber-50 dark:bg-amber-500/10 text-amber-700 dark:text-amber-400 rounded-xl border border-amber-200/70 dark:border-amber-800/60 flex items-center justify-center shrink-0">
+                        <Scale size={24} />
                     </div>
                     <div>
-                        <span className="text-[10px] font-black tracking-widest text-indigo-600 uppercase bg-indigo-50 px-3 py-1 rounded-full border border-indigo-100">Constituição Federal & Amparo Eclesiástico</span>
-                        <h1 className="text-2xl md:text-3xl font-black text-slate-800 tracking-tight font-[Outfit] mt-1.5">Liberdade de Expressão e Culto</h1>
-                        <p className="text-xs text-slate-500 font-medium">Bases normativas e certidões jurídicas protetivas para as igrejas protestantes no Brasil</p>
+                        <p className="text-xs font-semibold text-indigo-600 dark:text-indigo-400">Constituição Federal · Amparo Eclesiástico</p>
+                        <h1 className="text-xl md:text-2xl font-bold text-slate-900 dark:text-slate-100 tracking-tight mt-0.5">Liberdade de Expressão e Culto</h1>
+                        <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Bases normativas e certidões jurídicas protetivas para as igrejas protestantes no Brasil</p>
                     </div>
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2 shrink-0">
                     <button 
                         onClick={handlePrint}
-                        className="flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs px-5 py-3 rounded-xl shadow-lg shadow-indigo-500/20 transition-all hover:scale-105"
+                        className="flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs px-4 py-2.5 rounded-xl shadow-xs transition-colors cursor-pointer whitespace-nowrap shrink-0"
                     >
-                        <Printer size={16}/> Imprimir Certificado
+                        <Printer size={15}/> Imprimir Certificado
                     </button>
                     <button 
                         onClick={handleDownloadPDF}
-                        className="flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs px-5 py-3 rounded-xl shadow-lg shadow-emerald-500/20 transition-all hover:scale-105"
+                        className="flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs px-4 py-2.5 rounded-xl shadow-xs transition-colors cursor-pointer whitespace-nowrap shrink-0"
                     >
-                        <Download size={16}/> Baixar PDF Oficial
+                        <Download size={15}/> Baixar PDF Oficial
                     </button>
                 </div>
             </div>
 
             {/* Tabs & Search */}
-            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200/80 pb-4">
-                <div className="flex gap-2 bg-slate-100 p-1.5 rounded-full border">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+                <div className="flex flex-wrap gap-1 bg-slate-100/90 dark:bg-slate-900/90 p-1 rounded-xl border border-slate-200/70 dark:border-slate-800">
                     <button 
                         onClick={() => setActiveSection('certidao')}
-                        className={`flex items-center gap-2 font-bold text-xs px-5 py-2.5 rounded-full transition-all ${activeSection === 'certidao' ? 'bg-indigo-600 text-white shadow-md' : 'text-slate-500 hover:text-slate-800'}`}
+                        className={`flex items-center gap-2 font-semibold text-xs px-4 py-2 rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0 ${activeSection === 'certidao' ? 'bg-white dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 shadow-xs' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'}`}
                     >
                         <Award size={14} /> Certidão de Amparo
                     </button>
                     <button 
                         onClick={() => setActiveSection('artigos')}
-                        className={`flex items-center gap-2 font-bold text-xs px-5 py-2.5 rounded-full transition-all ${activeSection === 'artigos' ? 'bg-indigo-600 text-white shadow-md' : 'text-slate-500 hover:text-slate-800'}`}
+                        className={`flex items-center gap-2 font-semibold text-xs px-4 py-2 rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0 ${activeSection === 'artigos' ? 'bg-white dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 shadow-xs' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'}`}
                     >
                         <BookOpen size={14} /> Artigos & Leis Completas
                     </button>
                     <button 
                         onClick={() => setActiveSection('jurisprudencia')}
-                        className={`flex items-center gap-2 font-bold text-xs px-5 py-2.5 rounded-full transition-all ${activeSection === 'jurisprudencia' ? 'bg-indigo-600 text-white shadow-md' : 'text-slate-500 hover:text-slate-800'}`}
+                        className={`flex items-center gap-2 font-semibold text-xs px-4 py-2 rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0 ${activeSection === 'jurisprudencia' ? 'bg-white dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 shadow-xs' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'}`}
                     >
                         <Landmark size={14} /> Jurisprudência Protetora
                     </button>
@@ -280,50 +280,47 @@ export default function ModuleAmparoLegal() {
                             placeholder="Buscar termos protetivos..."
                             value={searchTerm}
                             onChange={(e) => setSearchTerm(e.target.value)}
-                            className="w-full bg-white border border-slate-250 py-2.5 pl-10 pr-4 rounded-full text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
+                            className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 py-2.5 pl-9 pr-4 rounded-xl text-xs font-medium text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500 transition-colors"
                         />
-                        <Search size={14} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />
+                        <Search size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
                     </div>
                 )}
             </div>
 
             {/* Main Segment */}
-            <div className="grid grid-cols-1 xl:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
                 {/* Left Side Info / Guide Panel */}
-                <div className="space-y-6 xl:col-span-1">
-                    <div className="bg-white/80 border rounded-3xl p-6 shadow-xs space-y-4">
-                        <div className="flex items-center gap-2 text-indigo-700">
-                            <ShieldCheck size={20} />
-                            <h3 className="font-extrabold text-sm uppercase tracking-wider">A Blindagem Jurídica</h3>
+                <div className="space-y-5 xl:col-span-1">
+                    <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 shadow-xs space-y-4">
+                        <div className="flex items-center gap-2 text-indigo-700 dark:text-indigo-400">
+                            <ShieldCheck size={18} />
+                            <h3 className="font-bold text-sm text-slate-900 dark:text-slate-100">A Blindagem Jurídica</h3>
                         </div>
-                        <p className="text-xs text-slate-600 leading-relaxed font-semibold">
+                        <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
                             A Constituição Federal do Brasil institui uma blindagem completa à liberdade de expressão religiosa das igrejas protestantes históricas, pentecostais e neopentecostais.
                         </p>
-                        <ul className="text-xs text-slate-500 space-y-2 font-medium">
-                            <li className="flex gap-2 items-start">
-                                <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 mt-1.5 shrink-0" />
-                                <span><strong className="text-slate-700">Livre Doutrina:</strong> Nenhuma esfera governamental pode ditar o teor de sermões baseados em convicção bíblica moral.</span>
+                        <ul className="text-xs text-slate-600 dark:text-slate-400 space-y-2.5 list-disc pl-4 leading-relaxed">
+                            <li>
+                                <strong className="text-slate-900 dark:text-slate-100 font-semibold">Livre Doutrina:</strong> Nenhuma esfera governamental pode ditar o teor de sermões baseados em convicção bíblica moral.
                             </li>
-                            <li className="flex gap-2 items-start">
-                                <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 mt-1.5 shrink-0" />
-                                <span><strong className="text-slate-700">Não embaraço:</strong> Prefeituras e governos são proibidos de criar leis estaduais ou municipais restritivas aos credos devidamente qualificados.</span>
+                            <li>
+                                <strong className="text-slate-900 dark:text-slate-100 font-semibold">Não embaraço:</strong> Prefeituras e governos são proibidos de criar leis estaduais ou municipais restritivas aos credos devidamente qualificados.
                             </li>
-                            <li className="flex gap-2 items-start">
-                                <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 mt-1.5 shrink-0" />
-                                <span><strong className="text-slate-700">Imunidade Total:</strong> Dízimos, ofertas pastorais e propriedades eclesiásticas em serviço são imunes a impostos.</span>
+                            <li>
+                                <strong className="text-slate-900 dark:text-slate-100 font-semibold">Imunidade Total:</strong> Dízimos, ofertas pastorais e propriedades eclesiásticas em serviço são imunes a impostos.
                             </li>
                         </ul>
                     </div>
 
-                    <div className="bg-amber-50 border border-amber-200 rounded-3xl p-6 shadow-xs space-y-4">
-                        <div className="flex items-center gap-2 text-amber-800">
-                            <ShieldAlert size={20} className="shrink-0" />
-                            <h3 className="font-extrabold text-sm uppercase tracking-wider">Orientação Pastoral Importante</h3>
+                    <div className="bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-800/60 rounded-2xl p-5 shadow-xs space-y-3.5">
+                        <div className="flex items-center gap-2 text-amber-800 dark:text-amber-300">
+                            <ShieldAlert size={18} className="shrink-0" />
+                            <h3 className="font-bold text-sm">Orientação Pastoral Importante</h3>
                         </div>
-                        <p className="text-xs text-slate-700 leading-relaxed font-bold">
+                        <p className="text-xs text-slate-700 dark:text-slate-200 leading-relaxed font-semibold">
                             Para usufruir da segurança jurídica constitucional no Brasil, a igreja local deve sempre:
                         </p>
-                        <ol className="text-xs text-slate-600 space-y-2 list-decimal pl-4 font-semibold leading-relaxed">
+                        <ol className="text-xs text-slate-600 dark:text-slate-300 space-y-2 list-decimal pl-4 leading-relaxed">
                             <li>Manter o Estatuto Social devidamente registrado no Cartório de Pessoa Jurídica da Comarca correspondente;</li>
                             <li>Registrar todas as atas de eleição e posse da Diretoria Executiva;</li>
                             <li>Efetuar a escrituração contábil idônea de receitas e despesas por meio do sistema unificado GIPP;</li>
@@ -335,10 +332,10 @@ export default function ModuleAmparoLegal() {
                 {/* Main Content Pane (Certidão, Artigos ou Jurisprudencia) */}
                 <div className="xl:col-span-2">
                     {activeSection === 'certidao' && (
-                        <div className="bg-slate-100 rounded-[2.5rem] p-4 md:p-8 border border-slate-200 overflow-x-auto flex justify-center custom-scrollbar shadow-inner">
+                        <div className="bg-slate-100/90 dark:bg-slate-900/60 rounded-2xl p-4 md:p-6 border border-slate-200/80 dark:border-slate-800 overflow-x-auto flex justify-center custom-scrollbar">
                             <div 
                                 ref={documentRef}
-                                className="w-[794px] bg-white p-12 md:p-14 border-[14px] border-double border-amber-600 rounded-[2.2rem] shadow-xl text-slate-900 relative flex flex-col justify-between"
+                                className="w-[794px] bg-white p-12 md:p-14 border-[14px] border-double border-amber-600 rounded-2xl shadow-lg text-slate-900 relative flex flex-col justify-between shrink-0"
                                 style={{ fontFamily: "Inter, sans-serif", minHeight: "1020px" }}
                             >
                                 {/* Ornate Metal Corner Caps */}
@@ -366,15 +363,15 @@ export default function ModuleAmparoLegal() {
                                         </h3>
                                         
                                         <p className="text-xs text-justify text-slate-700 leading-relaxed max-w-[650px] mx-auto font-medium">
-                                            DECLARAMOS, em face de todas as instâncias estatais da República Federativa do Brasil, em cumprimento às garantias constitucionais vigentes, que a organização eclesiástica <strong className="text-slate-950 uppercase font-black">{igrejaData.nome}</strong>, inscrita regularmente no CNPJ sob o número <strong className="text-slate-950 font-mono font-black">{igrejaData.cnpj}</strong>, sediada no endereço <strong className="text-slate-950 uppercase">{igrejaData.endereco}</strong> — cidade de <strong className="text-slate-950 uppercase font-black">{igrejaData.cidade}</strong>, Estado do <strong className="text-slate-950 font-black">{igrejaData.uf}</strong>, goza de plena liberdade, autonomia jurídica, dogmática e eclesiástica doutrinária nos termos expressos na legislação federal brasileira.
+                                            DECLARAMOS, em face de todas as instâncias estatais da República Federativa do Brasil, em cumprimento às garantias constitucionais vigentes, que a organização eclesiástica <strong className="text-slate-950 uppercase font-black">{igrejaData.nome}</strong>, inscrita regularmente no CNPJ sob o número <strong className="text-slate-950 font-mono tabular-nums font-black">{igrejaData.cnpj}</strong>, sediada no endereço <strong className="text-slate-950 uppercase">{igrejaData.endereco}</strong> — cidade de <strong className="text-slate-950 uppercase font-black">{igrejaData.cidade}</strong>, Estado do <strong className="text-slate-950 font-black">{igrejaData.uf}</strong>, goza de plena liberdade, autonomia jurídica, dogmática e eclesiástica doutrinária nos termos expressos na legislação federal brasileira.
                                         </p>
                                     </div>
 
                                     {/* Transcriptions Grid */}
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4 max-w-[660px] mx-auto text-left">
-                                        <div className="bg-amber-50/40 p-4 rounded-xl border border-amber-250 shadow-inner">
-                                            <h4 className="text-[10px] font-black text-amber-900 uppercase tracking-widest mb-2 border-b border-amber-200 pb-1 flex items-center gap-1">
-                                                <span className="w-1 h-1 rounded-full bg-amber-500"></span> Constituição Federal de 1988
+                                        <div className="bg-amber-50/40 p-4 rounded-xl border border-amber-200">
+                                            <h4 className="text-[10px] font-black text-amber-900 uppercase tracking-widest mb-2 border-b border-amber-200 pb-1">
+                                                Constituição Federal de 1988
                                             </h4>
                                             <div className="space-y-3">
                                                 <div>
@@ -392,9 +389,9 @@ export default function ModuleAmparoLegal() {
                                             </div>
                                         </div>
 
-                                        <div className="bg-emerald-50/40 p-4 rounded-xl border border-emerald-250 shadow-inner">
-                                            <h4 className="text-[10px] font-black text-emerald-900 uppercase tracking-widest mb-2 border-b border-emerald-200 pb-1 flex items-center gap-1">
-                                                <span className="w-1 h-1 rounded-full bg-emerald-500"></span> Código Civil (Lei 10.825/2003)
+                                        <div className="bg-emerald-50/40 p-4 rounded-xl border border-emerald-200">
+                                            <h4 className="text-[10px] font-black text-emerald-900 uppercase tracking-widest mb-2 border-b border-emerald-200 pb-1">
+                                                Código Civil (Lei 10.825/2003)
                                             </h4>
                                             <div className="space-y-3">
                                                 <div>
@@ -423,7 +420,7 @@ export default function ModuleAmparoLegal() {
                                             </div>
                                             <div className="flex-1 text-center min-w-[180px]">
                                                 <div className="w-full h-px bg-slate-300 mb-1 max-w-[200px] mx-auto" />
-                                                <span className="block text-xs uppercase font-black text-slate-800">{igrejaData.canon_registro_geral || 'RE-AD-1911'}</span>
+                                                <span className="block text-xs uppercase font-black text-slate-800 font-mono tabular-nums">{igrejaData.canon_registro_geral || 'RE-AD-1911'}</span>
                                                 <span className="block text-[7px] text-slate-400 font-black uppercase tracking-widest">Inscrição Eclesiástica Consocial</span>
                                             </div>
                                         </div>
@@ -431,10 +428,10 @@ export default function ModuleAmparoLegal() {
 
                                     {/* Footer Authenticity */}
                                     <div className="pt-8 flex flex-col items-center gap-1.5">
-                                        <div className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-slate-100 border border-slate-200 text-slate-500 text-[7px] font-black tracking-widest uppercase">
-                                            <ShieldCheck size={9} className="text-indigo-600" /> autenticado via sistema gipp v8.9.0
+                                        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-slate-50 border border-slate-200 text-slate-600 text-[7.5px] font-bold tracking-widest uppercase">
+                                            <ShieldCheck size={10} className="text-indigo-600" /> Autenticado via Sistema GIPP
                                         </div>
-                                        <span className="text-[6.5px] text-slate-400 font-semibold">Este documento oficial comprova as prerrogativas de fé e impede embargos infundados.</span>
+                                        <span className="text-[7px] text-slate-400 font-semibold">Este documento oficial comprova as prerrogativas de fé e impede embargos infundados.</span>
                                     </div>
                                 </div>
                             </div>
@@ -444,40 +441,41 @@ export default function ModuleAmparoLegal() {
                     {activeSection === 'artigos' && (
                         <div className="space-y-4 animate-entrance">
                             {filteredArticles.length === 0 ? (
-                                <div className="text-center bg-white border rounded-2xl p-12">
-                                    <HelpCircle size={40} className="mx-auto text-slate-400 mb-2" />
-                                    <p className="text-sm font-bold text-slate-700">Nenhum termo legal protetor encontrado para "{searchTerm}"</p>
-                                    <p className="text-xs text-slate-500 mt-1">Tente buscar por palavras como "Imunidade", "Culto" ou "Organização".</p>
+                                <div className="text-center bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-12 shadow-xs">
+                                    <HelpCircle size={36} className="mx-auto text-slate-400 dark:text-slate-500 mb-2" />
+                                    <p className="text-sm font-bold text-slate-800 dark:text-slate-100">Nenhum termo legal protetor encontrado para "{searchTerm}"</p>
+                                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Tente buscar por palavras como "Imunidade", "Culto" ou "Organização".</p>
                                 </div>
                             ) : (
                                 filteredArticles.map((art, idx) => (
-                                    <div key={idx} className="bg-white border rounded-3xl p-6 shadow-xs hover:border-indigo-400 transition-all space-y-4">
+                                    <div key={idx} className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-6 shadow-xs hover:border-indigo-300 dark:hover:border-indigo-700 transition-colors space-y-4">
                                         <div className="flex justify-between items-start gap-4">
                                             <div>
-                                                <span className="text-[9px] font-black text-indigo-600 uppercase tracking-wider bg-indigo-50 border border-indigo-100 px-2.5 py-1 rounded-full">
+                                                <p className="text-xs font-semibold text-indigo-600 dark:text-indigo-400">
                                                     {art.source}
-                                                </span>
-                                                <h3 className="text-base font-black text-slate-800 tracking-tight font-[Outfit] mt-2">{art.title}</h3>
+                                                </p>
+                                                <h3 className="text-base font-bold text-slate-900 dark:text-slate-100 tracking-tight mt-1">{art.title}</h3>
                                             </div>
-                                            <Quote size={20} className="text-slate-200 shrink-0" />
+                                            <Quote size={20} className="text-slate-200 dark:text-slate-700 shrink-0" />
                                         </div>
 
-                                        <p className="text-xs leading-relaxed italic text-slate-600 border-l-2 border-amber-500 pl-4 py-1 font-serif bg-slate-50/50 pr-4">
+                                        <p className="text-xs leading-relaxed italic text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/80 p-4 font-serif bg-slate-50 dark:bg-slate-800/50 rounded-xl">
                                             "{art.content}"
                                         </p>
 
-                                        <div className="pt-2 bg-indigo-50/30 p-4 rounded-xl border border-indigo-100/50">
-                                            <p className="text-xs text-indigo-950 font-semibold">
-                                                <span className="font-extrabold uppercase tracking-wide text-indigo-650 text-[10px] block mb-1">Como Isso Protege Sua Igreja:</span>
+                                        <div className="bg-indigo-50/50 dark:bg-indigo-950/30 p-4 rounded-xl border border-indigo-200/60 dark:border-indigo-900/50">
+                                            <p className="text-xs text-slate-700 dark:text-slate-200 leading-relaxed">
+                                                <span className="font-bold text-indigo-700 dark:text-indigo-400 text-xs block mb-1">Como Isso Protege Sua Igreja</span>
                                                 {art.highlight}
                                             </p>
                                         </div>
 
-                                        <div className="flex flex-wrap gap-2 pt-2">
+                                        <div className="flex flex-wrap items-center gap-2 pt-1 text-xs text-slate-500 dark:text-slate-400">
                                             {art.tags.map((tag, tIdx) => (
-                                                <span key={tIdx} className="text-[9px] font-black uppercase text-slate-400 bg-slate-100 px-2.5 py-1 rounded-full tracking-wider">
-                                                    #{tag}
-                                                </span>
+                                                <React.Fragment key={tIdx}>
+                                                    <span>{tag}</span>
+                                                    {tIdx < art.tags.length - 1 && <span aria-hidden="true">·</span>}
+                                                </React.Fragment>
                                             ))}
                                         </div>
                                     </div>
@@ -489,23 +487,23 @@ export default function ModuleAmparoLegal() {
                     {activeSection === 'jurisprudencia' && (
                         <div className="space-y-4 animate-entrance">
                             {jurisprudences.map((jur, idx) => (
-                                <div key={idx} className="bg-white border rounded-3xl p-6 shadow-xs space-y-4">
+                                <div key={idx} className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-6 shadow-xs space-y-4">
                                     <div className="flex items-center gap-3">
-                                        <div className="w-8 h-8 rounded-full bg-emerald-100 border border-emerald-250 flex items-center justify-center text-emerald-800">
-                                            <Landmark size={14} />
+                                        <div className="w-9 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200/70 dark:border-emerald-800/60 flex items-center justify-center text-emerald-700 dark:text-emerald-400 shrink-0">
+                                            <Landmark size={16} />
                                         </div>
-                                        <h3 className="font-extrabold text-sm text-slate-800 uppercase tracking-wider">{jur.title}</h3>
+                                        <h3 className="font-bold text-sm text-slate-900 dark:text-slate-100">{jur.title}</h3>
                                     </div>
                                     
-                                    <p className="text-xs text-slate-600 leading-relaxed font-semibold">
+                                    <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
                                         {jur.content}
                                     </p>
 
-                                    <div className="bg-emerald-50 border border-emerald-150 p-4 rounded-2xl flex items-start gap-3">
-                                        <ShieldCheck size={16} className="text-emerald-700 shrink-0 mt-0.5" />
+                                    <div className="bg-emerald-50/70 dark:bg-emerald-950/25 border border-emerald-200/70 dark:border-emerald-800/60 p-4 rounded-xl flex items-start gap-3">
+                                        <ShieldCheck size={16} className="text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
                                         <div>
-                                            <span className="block text-[9px] font-black text-emerald-800 uppercase tracking-wider">Recomendação do GIPP:</span>
-                                            <p className="text-[11px] text-slate-600 leading-relaxed font-bold mt-1">
+                                            <span className="block text-xs font-bold text-emerald-800 dark:text-emerald-300">Recomendação do GIPP</span>
+                                            <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed mt-1">
                                                 {jur.recommendation}
                                             </p>
                                         </div>

@@ -928,16 +928,16 @@ Responda pura e estritamente com o objeto JSON estruturado acima para que eu pos
     if (modules.length === 0) return null;
 
     return (
-      <div className="mt-8 pt-6 border-t border-slate-150 space-y-4 no-print text-left">
+      <div className="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800 space-y-4 no-print text-left">
         <div className="flex items-center justify-between">
-          <h4 className="text-xs font-black text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
-            <Sparkles size={14} className="text-indigo-600 animate-pulse" />
+          <h4 className="text-xs font-black text-slate-800 dark:text-slate-100 uppercase tracking-wider flex items-center gap-1.5">
+            <Sparkles size={14} className="text-indigo-600 dark:text-indigo-400" />
             Explorar Guias Detalhados via IA ({modules.length} Módulos)
           </h4>
-          <span className="text-[10px] text-slate-400 font-bold bg-indigo-50 border border-indigo-100 py-0.5 px-2 rounded-md">Gemini 3.5-Flash</span>
+          <span className="text-[10px] text-slate-400 font-bold bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-100 dark:border-indigo-800/70 py-0.5 px-2 rounded-md">Gemini 3.5-Flash</span>
         </div>
         
-        <p className="text-[11px] text-slate-500 font-bold leading-normal">
+        <p className="text-[11px] text-slate-500 dark:text-slate-400 font-bold leading-normal">
           Clique em qualquer recurso complementar abaixo para que a IA analise suas diretrizes e elabore um guia de operacao sob medida com indice próprio, passo a passo síncrono e perguntas frequentes.
         </p>
 
@@ -949,14 +949,14 @@ Responda pura e estritamente com o objeto JSON estruturado acima para que eu pos
                 setSelectedSubModule(mod);
                 generateAiContent(mod);
               }}
-              className="p-3 bg-slate-50 hover:bg-indigo-50/30 border border-slate-200 hover:border-indigo-200 rounded-xl transition-all cursor-pointer flex justify-between items-start group text-left"
+              className="p-3 bg-slate-50 dark:bg-slate-800/50 hover:bg-indigo-50/30 dark:hover:bg-indigo-950/60 border border-slate-200 dark:border-slate-800 hover:border-indigo-200 dark:hover:border-indigo-700 rounded-xl transition-all cursor-pointer flex justify-between items-start group text-left"
             >
               <div className="space-y-1 min-w-0 pr-2">
-                <span className="text-[9px] font-black text-indigo-600 block">GIPP-{mod.id.toUpperCase()}</span>
-                <span className="text-xs font-black text-slate-800 group-hover:text-indigo-950 block transition-colors truncate">{mod.name}</span>
+                <span className="text-[9px] font-black text-indigo-600 dark:text-indigo-400 block">GIPP-{mod.id.toUpperCase()}</span>
+                <span className="text-xs font-black text-slate-800 dark:text-slate-100 group-hover:text-indigo-950 block transition-colors truncate">{mod.name}</span>
                 <p className="text-[10px] text-slate-400 font-medium leading-snug line-clamp-2">{mod.desc}</p>
               </div>
-              <div className="p-1.5 bg-white border border-slate-150 rounded-lg group-hover:bg-indigo-600 group-hover:text-white transition-all text-slate-400 shrink-0 self-center">
+              <div className="p-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg group-hover:bg-indigo-600 group-hover:text-white transition-all text-slate-400 shrink-0 self-center">
                 <ChevronRight size={14} />
               </div>
             </div>
@@ -974,12 +974,12 @@ Responda pura e estritamente com o objeto JSON estruturado acima para que eu pos
     return (
       <div className="space-y-6">
         {/* Breadcrumb / Nav */}
-        <div className="flex flex-wrap items-center justify-between gap-3 bg-slate-50 p-3.5 rounded-2xl border border-slate-150 text-xs no-print text-left">
-          <div className="flex items-center gap-1.5 text-slate-500 font-bold">
+        <div className="flex flex-wrap items-center justify-between gap-3 bg-slate-50 dark:bg-slate-800/50 p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 text-xs no-print text-left">
+          <div className="flex items-center gap-1.5 text-slate-500 dark:text-slate-400 font-bold">
             <BookOpen size={14} />
             <span>Manual GIPP</span>
             <ChevronRight size={10} />
-            <span className="text-indigo-600">Manual IA GIPP-{mod.id.toUpperCase()}</span>
+            <span className="text-indigo-600 dark:text-indigo-400">Manual IA GIPP-{mod.id.toUpperCase()}</span>
           </div>
           <button 
             onClick={() => {
@@ -987,7 +987,7 @@ Responda pura e estritamente com o objeto JSON estruturado acima para que eu pos
               setAiContent(null);
               setAiError(null);
             }}
-            className="px-3 py-1.5 bg-white border border-slate-200 text-slate-600 hover:text-indigo-600 font-extrabold rounded-md hover:bg-slate-100 transition-all cursor-pointer shadow-sm text-[11px]"
+            className="px-3 py-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-300 font-extrabold rounded-md hover:bg-slate-100 dark:hover:bg-slate-800 transition-all cursor-pointer shadow-sm text-[11px]"
           >
             ← Voltar ao Capítulo
           </button>
@@ -995,52 +995,52 @@ Responda pura e estritamente com o objeto JSON estruturado acima para que eu pos
 
         {/* Title Block */}
         <div className="space-y-2 text-left">
-          <span className="text-[9px] font-black uppercase tracking-wider text-indigo-600 bg-indigo-50 border border-indigo-150/40 py-1 px-2.5 rounded-md inline-block">
+          <span className="text-[9px] font-black uppercase tracking-wider text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200/40 dark:border-indigo-800/70 py-1 px-2.5 rounded-md inline-block">
             MÓDULO DIGITAL GIPP-{mod.id.toUpperCase()}
           </span>
-          <h2 className="text-2xl font-black text-slate-800 tracking-tight">{mod.name}</h2>
+          <h2 className="text-2xl font-black text-slate-800 dark:text-slate-100 tracking-tight">{mod.name}</h2>
           <p className="text-xs text-slate-400 font-bold leading-relaxed">{mod.desc}</p>
         </div>
 
         {/* Dynamic Offline / Online Sync State Info Bar */}
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-indigo-50/50 p-4.5 rounded-3xl border border-indigo-100 text-left text-xs no-print">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-indigo-50/50 dark:bg-indigo-950/40 p-4.5 rounded-3xl border border-indigo-100 dark:border-indigo-800/70 text-left text-xs no-print">
           <div className="space-y-1">
             <div className="flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse block shrink-0" />
-              <span className="text-[10px] font-black uppercase tracking-wider text-emerald-700 bg-emerald-100/50 px-2 py-0.5 rounded">
+              <span className="w-2 h-2 rounded-full bg-emerald-500 block shrink-0" />
+              <span className="text-[10px] font-black uppercase tracking-wider text-emerald-700 dark:text-emerald-300 bg-emerald-100/50 dark:bg-emerald-950/60 px-2 py-0.5 rounded">
                 Manual Off-line Ativo
               </span>
             </div>
             <h4 className="text-indigo-950 font-black text-xs uppercase tracking-wide">Manual Integrado Oferece Consulta 100% Offline</h4>
-            <p className="text-slate-500 font-medium text-[10px] leading-relaxed">
+            <p className="text-slate-500 dark:text-slate-400 font-medium text-[10px] leading-relaxed">
               Dispomos de guias completos, passos operacionais de segurança e FAQs para todos os 200+ submódulos salvos diretamente no código.
             </p>
           </div>
           <button
             onClick={() => generateAiContent(mod, true)}
-            className="px-3.5 py-2 bg-indigo-600 text-white font-extrabold rounded-xl hover:bg-indigo-750 active:scale-95 transition-all flex items-center gap-1.5 cursor-pointer shadow-lg shadow-indigo-600/15 text-[11px]"
+            className="px-3.5 py-2 bg-indigo-600 text-white font-extrabold rounded-xl hover:bg-indigo-700 active:scale-95 transition-all flex items-center gap-1.5 cursor-pointer shadow-lg shadow-indigo-600/15 text-[11px]"
           >
-            <Sparkles size={12} className="text-white animate-pulse shrink-0" />
+            <Sparkles size={12} className="text-white shrink-0" />
             <span>Consultar IA (Online)</span>
           </button>
         </div>
 
         {/* Dynamic Loading Selector */}
         {aiLoading && (
-          <div className="glass-modern border border-slate-150 rounded-[2rem] p-8 text-center space-y-6 bg-slate-50/50">
-            <RefreshCw className="mx-auto text-indigo-600 animate-spin" size={40} />
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-8 text-center space-y-6 bg-slate-50/50">
+            <RefreshCw className="mx-auto text-indigo-600 dark:text-indigo-400 animate-spin" size={40} />
             <div className="space-y-2">
-              <h4 className="text-xs font-black text-slate-800 uppercase tracking-widest animate-pulse">Sintetizando Manual de Instruções via IA...</h4>
-              <p className="text-[10px] text-indigo-605 font-black uppercase tracking-wider">Gemini está compilando o índice e seções explicativas</p>
+              <h4 className="text-xs font-black text-slate-800 dark:text-slate-100 uppercase tracking-widest">Sintetizando Manual de Instruções via IA...</h4>
+              <p className="text-[10px] text-indigo-600 dark:text-indigo-400 font-black uppercase tracking-wider">Gemini está compilando o índice e seções explicativas</p>
             </div>
             
-            <div className="max-w-xs mx-auto text-left bg-white border border-slate-200 rounded-2xl p-4.5 space-y-2.5 text-[10px] font-bold text-slate-500 shadow-sm">
+            <div className="max-w-xs mx-auto text-left bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4.5 space-y-2.5 text-[10px] font-bold text-slate-500 dark:text-slate-400 shadow-sm">
               <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 block animate-ping" />
+                <span className="w-2 h-2 rounded-full bg-emerald-500 block" />
                 <span>Analisando parâmetros de GIPP-{mod.id.toUpperCase()}</span>
               </div>
               <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-indigo-500 block animate-pulse" />
+                <span className="w-2 h-2 rounded-full bg-indigo-500 block" />
                 <span>Interpretando fluxos de trabalho eclesiásticos</span>
               </div>
               <div className="flex items-center gap-2">
@@ -1053,20 +1053,20 @@ Responda pura e estritamente com o objeto JSON estruturado acima para que eu pos
 
         {/* Error Boundary Screen */}
         {aiError && (
-          <div className="bg-red-50 border border-red-150 rounded-3xl p-6 text-red-950 space-y-4 text-left">
+          <div className="bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800/70 rounded-3xl p-6 text-red-950 space-y-4 text-left">
             <div className="flex items-start gap-3">
-              <AlertTriangle className="text-red-650 shrink-0 mt-0.5" size={24} />
+              <AlertTriangle className="text-red-600 dark:text-red-400 shrink-0 mt-0.5" size={24} />
               <div>
                 <h4 className="text-xs font-black uppercase tracking-wide">Interface de IA Temporariamente Indisponível</h4>
-                <p className="text-xs text-red-800 mt-1 leading-relaxed">
+                <p className="text-xs text-red-800 dark:text-red-300 mt-1 leading-relaxed">
                   Ocorreu um erro ao consultar o servidor de inteligência artificial Gemini: <span className="font-mono">{aiError}</span>
                 </p>
               </div>
             </div>
 
-            <div className="bg-white border border-red-100 rounded-2xl p-4 space-y-2">
-              <h5 className="text-[10px] font-black text-slate-800 uppercase tracking-wide">Manual Padrão Offline (Fallback)</h5>
-              <p className="text-[11px] text-slate-500 leading-relaxed font-bold">
+            <div className="bg-white dark:bg-slate-900 border border-red-100 dark:border-red-800/70 rounded-2xl p-4 space-y-2">
+              <h5 className="text-[10px] font-black text-slate-800 dark:text-slate-100 uppercase tracking-wide">Manual Padrão Offline (Fallback)</h5>
+              <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed font-bold">
                 Módulo GIPP-{mod.id.toUpperCase()} - {mod.name}: recurso projetado para gerenciar {mod.desc.toLowerCase()}. Use-o através do atalho correspondente para registrar ações, auditar logs e sincronizar alterações em tempo real de forma segura.
               </p>
             </div>
@@ -1074,7 +1074,7 @@ Responda pura e estritamente com o objeto JSON estruturado acima para que eu pos
             <div className="flex gap-2">
               <button 
                 onClick={() => generateAiContent(mod, true)}
-                className="px-4 py-2 bg-red-600 hover:bg-red-750 active:scale-95 text-white text-xs font-bold rounded-xl transition-all cursor-pointer shadow-sm"
+                className="px-4 py-2 bg-red-600 hover:bg-red-700 active:scale-95 text-white text-xs font-bold rounded-xl transition-all cursor-pointer shadow-sm"
               >
                 Tentar Consultar IA Novamente
               </button>
@@ -1092,14 +1092,14 @@ Responda pura e estritamente com o objeto JSON estruturado acima para que eu pos
         {aiContent && (
           <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start animate-entrance text-left">
             {/* Embedded index / sidebar */}
-            <div className="md:col-span-4 bg-slate-50 p-4.5 rounded-[1.5rem] border border-slate-200 space-y-3.5 sticky top-4 md:block hidden no-print pr-1">
+            <div className="md:col-span-4 bg-slate-50 dark:bg-slate-800/50 p-4.5 rounded-[1.5rem] border border-slate-200 dark:border-slate-800 space-y-3.5 sticky top-4 md:block hidden no-print pr-1">
               <h5 className="text-[10px] uppercase font-black tracking-widest text-slate-400">Sumário da Seção</h5>
               <div className="space-y-1">
                 {aiContent.index.map((idxItem: any) => (
                   <a
                     key={idxItem.anchor}
                     href={`#ai-${idxItem.anchor}`}
-                    className="block text-[11px] font-bold text-slate-500 hover:text-indigo-650 py-1.5 px-2 rounded-lg hover:bg-white transition-all transition-colors border border-transparent hover:border-slate-150"
+                    className="block text-[11px] font-bold text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-300 py-1.5 px-2 rounded-lg hover:bg-white dark:hover:bg-slate-800 transition-all transition-colors border border-transparent hover:border-slate-200 dark:hover:border-slate-600"
                   >
                     {idxItem.title}
                   </a>
@@ -1117,14 +1117,14 @@ Responda pura e estritamente com o objeto JSON estruturado acima para que eu pos
 
                 return (
                   <div key={sect.anchor} id={`ai-${sect.anchor}`} className="space-y-3 scroll-mt-6 text-left">
-                    <h4 className="text-sm font-black text-slate-850 uppercase tracking-wider flex items-center gap-1.5 border-b border-slate-100 pb-1">
+                    <h4 className="text-sm font-black text-slate-800 dark:text-slate-100 uppercase tracking-wider flex items-center gap-1.5 border-b border-slate-100 dark:border-slate-800 pb-1">
                       <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 block shrink-0" />
                       {sect.title}
                     </h4>
 
                     {/* Standard paragraphs */}
                     {sect.content && (
-                      <p className="text-xs text-slate-600 leading-relaxed font-semibold whitespace-pre-line">
+                      <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-semibold whitespace-pre-line">
                         {sect.content}
                       </p>
                     )}
@@ -1137,7 +1137,7 @@ Responda pura e estritamente com o objeto JSON estruturado acima para que eu pos
                             <div className="w-5.5 h-5.5 bg-slate-900 border border-slate-800 rounded-full flex items-center justify-center font-mono text-[10px] font-black text-white shrink-0 mt-0.5">
                               {sIdx + 1}
                             </div>
-                            <p className="text-xs text-slate-600 leading-normal font-semibold">
+                            <p className="text-xs text-slate-600 dark:text-slate-300 leading-normal font-semibold">
                               {st}
                             </p>
                           </div>
@@ -1147,13 +1147,13 @@ Responda pura e estritamente com o objeto JSON estruturado acima para que eu pos
 
                     {/* Safety Levels and Governance */}
                     {isSafety && (
-                      <div className="bg-amber-50 border border-amber-200/50 rounded-2xl p-4 flex gap-3 text-amber-950">
-                        <Shield className="text-amber-600 shrink-0 mt-0.5 animate-pulse" size={18} />
+                      <div className="bg-amber-50 dark:bg-amber-950/40 border border-amber-200/50 dark:border-amber-800/70 rounded-2xl p-4 flex gap-3 text-amber-950">
+                        <Shield className="text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" size={18} />
                         <div>
-                          <span className="text-[9px] font-black uppercase text-amber-600 bg-amber-100/50 py-0.5 px-2 rounded-md inline-block mb-1">
+                          <span className="text-[9px] font-black uppercase text-amber-600 dark:text-amber-400 bg-amber-100/50 dark:bg-amber-950/60 py-0.5 px-2 rounded-md inline-block mb-1">
                             Acesso Recomendado: {sect.levelRequired}
                           </span>
-                          <p className="text-xs text-amber-800 leading-normal font-semibold">
+                          <p className="text-xs text-amber-800 dark:text-amber-300 leading-normal font-semibold">
                             {sect.content}
                           </p>
                         </div>
@@ -1166,19 +1166,19 @@ Responda pura e estritamente com o objeto JSON estruturado acima para que eu pos
                         {sect.questions.map((qItem: any, qIdx: number) => {
                           const isOpen = activeFaqIndex === qIdx;
                           return (
-                            <div key={qIdx} className="bg-white border border-slate-150 rounded-xl overflow-hidden shadow-sm">
+                            <div key={qIdx} className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-sm">
                               <button
                                 onClick={() => setActiveFaqIndex(isOpen ? null : qIdx)}
-                                className="w-full flex items-center justify-between text-left p-3.5 bg-slate-50 hover:bg-slate-100/70 transition-colors font-bold text-[11px] text-slate-850 cursor-pointer"
+                                className="w-full flex items-center justify-between text-left p-3.5 bg-slate-50 dark:bg-slate-800/50 hover:bg-slate-100/70 dark:hover:bg-slate-800 transition-colors font-bold text-[11px] text-slate-800 dark:text-slate-100 cursor-pointer"
                               >
                                 <span className="flex items-center gap-2">
-                                  <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 block animate-pulse" />
+                                  <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 block" />
                                   {qItem.q}
                                 </span>
                                 <span className="text-slate-400 font-normal">{isOpen ? '▲' : '▼'}</span>
                               </button>
                               {isOpen && (
-                                <div className="p-4 border-t border-slate-100 bg-white text-xs text-slate-500 leading-relaxed font-semibold animate-entrance whitespace-pre-line">
+                                <div className="p-4 border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs text-slate-500 dark:text-slate-400 leading-relaxed font-semibold animate-entrance whitespace-pre-line">
                                   {qItem.a}
                                 </div>
                               )}
@@ -1192,9 +1192,9 @@ Responda pura e estritamente com o objeto JSON estruturado acima para que eu pos
                     {isTips && (
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1.5">
                         {sect.tips.map((tp: string, tIdx: number) => (
-                          <div key={tIdx} className="bg-indigo-50/50 hover:bg-indigo-50 border border-indigo-100 rounded-2xl p-4 flex gap-3 text-indigo-950 transition-all">
-                            <Lightbulb className="text-indigo-600 shrink-0 mt-0.5" size={16} />
-                            <p className="text-xs text-indigo-900 leading-normal font-semibold">
+                          <div key={tIdx} className="bg-indigo-50/50 dark:bg-indigo-950/40 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 border border-indigo-100 dark:border-indigo-800/70 rounded-2xl p-4 flex gap-3 text-indigo-950 transition-all">
+                            <Lightbulb className="text-indigo-600 dark:text-indigo-400 shrink-0 mt-0.5" size={16} />
+                            <p className="text-xs text-indigo-900 dark:text-indigo-200 leading-normal font-semibold">
                               {tp}
                             </p>
                           </div>
@@ -1412,7 +1412,7 @@ Responda pura e estritamente com o objeto JSON estruturado acima para que eu pos
       category: 'Geral',
       content: (
         <div className="space-y-6">
-          <p className="text-sm text-slate-600 leading-relaxed font-semibold">
+          <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-semibold">
             Bem-vindo ao manual completo do **GIPP (Gestão Integrada de Portais Pastorais e Administrativos)**. 
             Esta plataforma representa o estado da arte na operação eclesiástica digitalizada. Projetada com foco
             em robustez contábil, acessibilidade de liderança e conformidade pastoral, o sistema organiza centenas de 
@@ -1430,19 +1430,19 @@ Responda pura e estritamente com o objeto JSON estruturado acima para que eu pos
                   <span className="w-3 h-3 rounded-full bg-amber-500 block" />
                   <span className="w-3 h-3 rounded-full bg-emerald-500 block" />
                 </div>
-                <span className="text-[9px] font-mono tracking-widest text-slate-500 uppercase">Arquitetura Unificada GIPP v14.0.0 Ultimate Platinum v19</span>
+                <span className="text-[9px] font-mono tracking-widest text-slate-500 dark:text-slate-400 uppercase">Arquitetura Unificada GIPP v14.0.0 Ultimate Platinum v19</span>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
-                <div className="p-4 bg-slate-850 rounded-2xl border border-shadow border-slate-700/50">
+                <div className="p-4 bg-slate-800 rounded-2xl border border-shadow border-slate-700/50">
                   <h5 className="text-indigo-400 font-extrabold text-xs uppercase tracking-wider mb-1">Membros (Rol)</h5>
                   <p className="text-[10px] text-slate-400 leading-normal">Fichamentos offline-first equipados com controle de dízimos históricos, credenciais digitais de identificação.</p>
                 </div>
-                <div className="p-4 bg-slate-850 rounded-2xl border border-shadow border-slate-700/50">
+                <div className="p-4 bg-slate-800 rounded-2xl border border-shadow border-slate-700/50">
                   <h5 className="text-emerald-400 font-extrabold text-xs uppercase tracking-wider mb-1">Finanças & Balancetes</h5>
                   <p className="text-[10px] text-slate-400 leading-normal">Caixa, conciliação OFX eletrônica, geração de DRE e balancetes contábeis assinados com alta legibilidade.</p>
                 </div>
-                <div className="p-4 bg-slate-850 rounded-2xl border border-shadow border-slate-700/50">
+                <div className="p-4 bg-slate-800 rounded-2xl border border-shadow border-slate-700/50">
                   <h5 className="text-purple-400 font-extrabold text-xs uppercase tracking-wider mb-1">Portal do Membro</h5>
                   <p className="text-[10px] text-slate-400 leading-normal">Página responsiva móvel permitindo consultas diretas de escalas de cultos, faturas, credenciais e agenda.</p>
                 </div>
@@ -1450,11 +1450,11 @@ Responda pura e estritamente com o objeto JSON estruturado acima para que eu pos
             </div>
           </div>
 
-          <div className="bg-indigo-50 border border-indigo-100 rounded-2xl p-4 flex gap-3">
-            <Lightbulb className="text-indigo-600 shrink-0 mt-0.5" size={20} />
+          <div className="bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-100 dark:border-indigo-800/70 rounded-2xl p-4 flex gap-3">
+            <Lightbulb className="text-indigo-600 dark:text-indigo-400 shrink-0 mt-0.5" size={20} />
             <div>
               <h4 className="text-xs font-black text-indigo-950 uppercase tracking-wide">Subsídio Especial: Tecnologia Offline-First</h4>
-              <p className="text-xs text-indigo-800 mt-1 leading-relaxed">
+              <p className="text-xs text-indigo-800 dark:text-indigo-300 mt-1 leading-relaxed">
                 O GIPP opera em sincronização dupla. Caso ocorra queda de conexões com a Internet em áreas rurais ou templos fechados, todos os lançamentos financeiros, agendas e presenças ficam operantes na memória segura do navegador. Ao restabelecer a rede, o sistema executa o envio sem duplicamento.
               </p>
             </div>
@@ -1470,27 +1470,27 @@ Responda pura e estritamente com o objeto JSON estruturado acima para que eu pos
       category: 'Geral',
       content: (
         <div className="space-y-6">
-          <p className="text-sm text-slate-600 leading-relaxed font-semibold">
+          <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-semibold">
             O ecossistema GIPP organiza mais de 200 recursos e sub-módulos divididos por pastas e competências.
             Use os filtros interativos abaixo para consultar a ficha explicativa detalhada de cada utilitário e sua aplicação.
           </p>
 
           {/* Directory Panel */}
-          <div className="bg-slate-50 p-6 rounded-3xl border border-slate-200 space-y-4 no-print">
+          <div className="bg-slate-50 dark:bg-slate-800/50 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 space-y-4 no-print">
             <div className="flex flex-col md:flex-row justify-between gap-4">
               <div className="relative flex-1">
                 <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 font-bold" size={14} />
                 <input 
                   type="text"
                   placeholder="Pesquisar por recurso eclesiástico..."
-                  className="w-full pl-9 pr-4 py-2.5 bg-white border border-slate-200 rounded-xl text-xs font-semibold text-slate-700 outline-none focus:border-indigo-500"
+                  className="w-full pl-9 pr-4 py-2.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 outline-none focus:border-indigo-500"
                   value={directorySearch}
                   onChange={e => setDirectorySearch(e.target.value)}
                 />
               </div>
 
               <select
-                className="bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-700 outline-none"
+                className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs font-bold text-slate-700 dark:text-slate-200 outline-none"
                 value={directoryFilter}
                 onChange={e => setDirectoryFilter(e.target.value)}
               >
@@ -1508,24 +1508,24 @@ Responda pura e estritamente com o objeto JSON estruturado acima para que eu pos
             {/* Render items */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3 max-h-[350px] overflow-y-auto custom-scrollbar pr-1">
               {filteredDirectory.map((mod) => (
-                <div key={mod.id} className="p-3 bg-white hover:bg-indigo-50/20 border border-slate-150 rounded-xl transition-all flex flex-col justify-between">
+                <div key={mod.id} className="p-3 bg-white dark:bg-slate-900 hover:bg-indigo-50/20 dark:hover:bg-indigo-950/60 border border-slate-200 dark:border-slate-800 rounded-xl transition-all flex flex-col justify-between">
                   <div>
                     <div className="flex justify-between items-start gap-2">
-                      <span className="text-xs font-black text-slate-800 leading-tight block">{mod.name}</span>
-                      <span className="text-[8px] bg-slate-100 text-slate-500 font-bold px-1.5 py-0.5 rounded uppercase">{mod.category}</span>
+                      <span className="text-xs font-black text-slate-800 dark:text-slate-100 leading-tight block">{mod.name}</span>
+                      <span className="text-[8px] bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 font-bold px-1.5 py-0.5 rounded uppercase">{mod.category}</span>
                     </div>
                     <p className="text-[10px] text-slate-400 mt-1 leading-normal font-bold">{mod.desc}</p>
                   </div>
-                  <div className="flex justify-between items-center mt-2 pt-1 border-t border-slate-100 text-[8.5px] text-slate-400">
+                  <div className="flex justify-between items-center mt-2 pt-1 border-t border-slate-100 dark:border-slate-800 text-[8.5px] text-slate-400">
                     <span className="font-semibold">ID: GIPP-{mod.id.toUpperCase()}</span>
                     <button 
                       onClick={() => {
                         setSelectedSubModule(mod);
                         generateAiContent(mod);
                       }}
-                      className="text-indigo-600 font-extrabold flex items-center gap-1 hover:underline cursor-pointer bg-transparent border-none outline-none hover:bg-slate-50 py-0.5 px-1.5 rounded transition-all"
+                      className="text-indigo-600 dark:text-indigo-400 font-extrabold flex items-center gap-1 hover:underline cursor-pointer bg-transparent border-none outline-none hover:bg-slate-50 dark:hover:bg-slate-800 py-0.5 px-1.5 rounded transition-all"
                     >
-                      Gerar Manual IA <Sparkles size={10} className="text-indigo-500 animate-pulse" />
+                      Gerar Manual IA <Sparkles size={10} className="text-indigo-500" />
                     </button>
                   </div>
                 </div>
@@ -1538,13 +1538,13 @@ Responda pura e estritamente com o objeto JSON estruturado acima para que eu pos
               )}
             </div>
 
-            <div className="flex items-center justify-between text-[11px] text-slate-500 font-bold border-t border-slate-200 pt-3">
+            <div className="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 font-bold border-t border-slate-200 dark:border-slate-800 pt-3">
               <span>Listando {filteredDirectory.length} recursos correspondentes</span>
-              <span className="text-indigo-600 font-extrabold">200+ Sub-módulos Operantes</span>
+              <span className="text-indigo-600 dark:text-indigo-400 font-extrabold">200+ Sub-módulos Operantes</span>
             </div>
           </div>
 
-          <div className="p-5 bg-indigo-50 border border-indigo-150 rounded-2xl flex gap-3 text-indigo-900">
+          <div className="p-5 bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800/70 rounded-2xl flex gap-3 text-indigo-900 dark:text-indigo-200">
             <Cpu className="shrink-0 mt-0.5" size={18} />
             <p className="text-xs leading-relaxed">
               Todos os sub-recursos acima utilizam a API reativa de estados do GIPP. As alterações contábeis ou cadastros em qualquer uma dessas páginas refletem dinamicamente e em frações de milissegundos nos painéis master e de visualização dos pastores.
@@ -1561,38 +1561,38 @@ Responda pura e estritamente com o objeto JSON estruturado acima para que eu pos
       category: 'Módulos',
       content: (
         <div className="space-y-6">
-          <p className="text-sm text-slate-600 leading-relaxed font-semibold">
+          <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-semibold">
             O **Módulo de Rol de Membros** gerencia o cadastro eclesiástico formal de cada congregação. Contendo dados civis, familiares, e o histórico de dízimos do indivíduo.
           </p>
 
           {/* User Guide Card */}
           <div className="space-y-4">
-            <h4 className="text-xs font-black text-slate-800 uppercase tracking-wider ml-1">Como Cadastrar um Novo Membro de Forma Correta:</h4>
+            <h4 className="text-xs font-black text-slate-800 dark:text-slate-100 uppercase tracking-wider ml-1">Como Cadastrar um Novo Membro de Forma Correta:</h4>
             
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <div className="bg-white border border-slate-150 p-4 rounded-2xl relative shadow-sm">
+              <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 rounded-2xl relative shadow-sm">
                 <span className="absolute -top-3 left-4 bg-indigo-600 text-white w-6 h-6 rounded-full flex items-center justify-center text-xs font-black">1</span>
-                <h5 className="text-xs font-black text-slate-800 uppercase tracking-wide mt-2">Dados Civis</h5>
+                <h5 className="text-xs font-black text-slate-800 dark:text-slate-100 uppercase tracking-wide mt-2">Dados Civis</h5>
                 <p className="text-[10px] text-slate-400 mt-1 font-bold">Insira Nome Completo, E-mail, Sexo, Estado Civil e Telefone. Evite codificações ou abreviações informais.</p>
               </div>
 
-              <div className="bg-white border border-slate-150 p-4 rounded-2xl relative shadow-sm">
+              <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 rounded-2xl relative shadow-sm">
                 <span className="absolute -top-3 left-4 bg-indigo-600 text-white w-6 h-6 rounded-full flex items-center justify-center text-xs font-black">2</span>
-                <h5 className="text-xs font-black text-slate-800 uppercase tracking-wide mt-2">Cargo & Igreja</h5>
+                <h5 className="text-xs font-black text-slate-800 dark:text-slate-100 uppercase tracking-wide mt-2">Cargo & Igreja</h5>
                 <p className="text-[10px] text-slate-400 mt-1 font-bold">Defina o Cargo Eclesiástico do fiel (Auxiliar, Diácono, Presbítero, Obreiro, Pastor) e a Congregação de atuação.</p>
               </div>
 
-              <div className="bg-white border border-slate-150 p-4 rounded-2xl relative shadow-sm">
+              <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 rounded-2xl relative shadow-sm">
                 <span className="absolute -top-3 left-4 bg-indigo-600 text-white w-6 h-6 rounded-full flex items-center justify-center text-xs font-black">3</span>
-                <h5 className="text-xs font-black text-slate-800 uppercase tracking-wide mt-2">Avatar & Biometria</h5>
+                <h5 className="text-xs font-black text-slate-800 dark:text-slate-100 uppercase tracking-wide mt-2">Avatar & Biometria</h5>
                 <p className="text-[10px] text-slate-400 mt-1 font-bold">Use o botão de câmera integrada para capturar o retrato oficial destinado às carteirinhas e de credenciamento em lote.</p>
               </div>
             </div>
           </div>
 
-          <div className="bg-slate-50 border border-slate-200 rounded-3xl p-5 space-y-4">
-            <div className="flex justify-between items-center border-b border-slate-200 pb-3">
-              <span className="text-[10px] font-black uppercase text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded">Ficha de Membro Ilustrada</span>
+          <div className="bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 space-y-4">
+            <div className="flex justify-between items-center border-b border-slate-200 dark:border-slate-800 pb-3">
+              <span className="text-[10px] font-black uppercase text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/40 px-2 py-0.5 rounded">Ficha de Membro Ilustrada</span>
               <span className="text-[9px] text-slate-400 font-bold">Modelo GIPP Sede</span>
             </div>
 
@@ -1601,22 +1601,22 @@ Responda pura e estritamente com o objeto JSON estruturado acima para que eu pos
                 AF
               </div>
               <div className="space-y-1 text-center sm:text-left select-none">
-                <h4 className="text-xs font-black text-slate-800 uppercase tracking-wide">André de Figueiredo Souza</h4>
+                <h4 className="text-xs font-black text-slate-800 dark:text-slate-100 uppercase tracking-wide">André de Figueiredo Souza</h4>
                 <p className="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Cargo: Evangelista | Matriz Porto Alegre</p>
                 <div className="flex gap-2 justify-center sm:justify-start mt-1">
-                  <span className="text-[8px] bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-md font-bold uppercase">Rol Ativo</span>
-                  <span className="text-[8px] bg-indigo-100 text-indigo-700 px-2 py-0.5 rounded-md font-bold uppercase">Dizimista Fiel</span>
-                  <span className="text-[8px] bg-purple-100 text-purple-700 px-2 py-0.5 rounded-md font-bold uppercase">Classe EBD: Líderes</span>
+                  <span className="text-[8px] bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 px-2 py-0.5 rounded-md font-bold uppercase">Rol Ativo</span>
+                  <span className="text-[8px] bg-indigo-100 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 px-2 py-0.5 rounded-md font-bold uppercase">Dizimista Fiel</span>
+                  <span className="text-[8px] bg-purple-100 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300 px-2 py-0.5 rounded-md font-bold uppercase">Classe EBD: Líderes</span>
                 </div>
               </div>
             </div>
           </div>
 
-          <div className="bg-amber-50 border border-amber-100 rounded-2xl p-4 flex gap-3">
-            <AlertTriangle className="text-amber-600 shrink-0 mt-0.5" size={20} />
+          <div className="bg-amber-50 dark:bg-amber-950/40 border border-amber-100 dark:border-amber-800/70 rounded-2xl p-4 flex gap-3">
+            <AlertTriangle className="text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" size={20} />
             <div>
-              <h4 className="text-xs font-black text-amber-900 uppercase tracking-wide">Subsídio de Integração de Visitantes (CRM)</h4>
-              <p className="text-xs text-amber-700 mt-1 leading-relaxed">
+              <h4 className="text-xs font-black text-amber-900 dark:text-amber-200 uppercase tracking-wide">Subsídio de Integração de Visitantes (CRM)</h4>
+              <p className="text-xs text-amber-700 dark:text-amber-300 mt-1 leading-relaxed">
                 Não encare visitantes apenas como cadastrais. O GIPP possui um **pipeline de consolidação** dedicado. Para cada visitante, registre o pedido de oração especial no topo e delegue para uma das redes de intercessão acompanhar. O obreiro receberá um lembrete no celular para telefonar no prazo de 48 horas.
               </p>
             </div>
@@ -1632,18 +1632,18 @@ Responda pura e estritamente com o objeto JSON estruturado acima para que eu pos
       category: 'Módulos',
       content: (
         <div className="space-y-6">
-          <p className="text-sm text-slate-600 leading-relaxed font-semibold">
+          <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-semibold">
             O **Módulo Financeiro** opera sob rigorosas regras contábeis comerciais. Unindo conciliação automatizada por arquivos extrato (OFX) com gráficos de indicadores de retenção de dízimos.
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="p-5 bg-white border border-slate-150 rounded-2xl space-y-2 shadow-sm">
-              <h4 className="text-xs font-black text-slate-800 uppercase tracking-wide flex items-center gap-1"><CheckCircle className="text-emerald-500" size={14} /> Lançamento de Receitas</h4>
+            <div className="p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl space-y-2 shadow-sm">
+              <h4 className="text-xs font-black text-slate-800 dark:text-slate-100 uppercase tracking-wide flex items-center gap-1"><CheckCircle className="text-emerald-500" size={14} /> Lançamento de Receitas</h4>
               <p className="text-[10px] text-slate-400 font-bold leading-relaxed">Dízimos nominais vinculantes aos obreiros, ofertas gerais de cultos domésticos ou presenciais, carnes de campanhas para reformas e dízimos recolhidos por distritos.</p>
             </div>
             
-            <div className="p-5 bg-white border border-slate-150 rounded-2xl space-y-2 shadow-sm">
-              <h4 className="text-xs font-black text-slate-800 uppercase tracking-wide flex items-center gap-1"><AlertTriangle className="text-rose-500" size={14} /> Centro de Custo de Despesas</h4>
+            <div className="p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl space-y-2 shadow-sm">
+              <h4 className="text-xs font-black text-slate-800 dark:text-slate-100 uppercase tracking-wide flex items-center gap-1"><AlertTriangle className="text-rose-500" size={14} /> Centro de Custo de Despesas</h4>
               <p className="text-[10px] text-slate-400 font-bold leading-relaxed">Classificação formal de saídas contábeis por categoria (Infraestrutura, Missões, Proventos Pastorais, Aluguel, Água e Energia).</p>
             </div>
           </div>
@@ -1654,7 +1654,7 @@ Responda pura e estritamente com o objeto JSON estruturado acima para que eu pos
               A conciliação bancária reduz o tempo operacional da tesouraria em até 85%. Em vez de cadastrar lançamentos repetitivos de tarifas e taxas bancárias à mão:
             </p>
             
-            <ol className="text-xs text-white space-y-1.5 font-bold list-decimal list-inside pl-1 bg-slate-850 p-4 rounded-xl border border-slate-800">
+            <ol className="text-xs text-white space-y-1.5 font-bold list-decimal list-inside pl-1 bg-slate-800 p-4 rounded-xl border border-slate-800">
               <li>Acesse o menu **Financeiro** &gt; Aba **Conciliação Bancária** (Aba 8).</li>
               <li>Faça download do arquivo de Extrato de Conta no formato **OFX** no Internet Banking de sua instituição.</li>
               <li>Importe o arquivo no campo de Upload do painel GIPP.</li>
@@ -1662,11 +1662,11 @@ Responda pura e estritamente com o objeto JSON estruturado acima para que eu pos
             </ol>
           </div>
 
-          <div className="bg-indigo-50 border border-indigo-150 rounded-2xl p-4 flex gap-3">
-            <Lightbulb className="text-indigo-600 shrink-0 mt-0.5" size={20} />
+          <div className="bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800/70 rounded-2xl p-4 flex gap-3">
+            <Lightbulb className="text-indigo-600 dark:text-indigo-400 shrink-0 mt-0.5" size={20} />
             <div>
               <h4 className="text-xs font-black text-indigo-950 uppercase tracking-wide">DRE & Transparência Ministerial</h4>
-              <p className="text-xs text-indigo-800 mt-1 leading-relaxed">
+              <p className="text-xs text-indigo-800 dark:text-indigo-300 mt-1 leading-relaxed">
                 Utilize a sub-seccional de **Relatório DRE** para verificar o fluxo líquido anualizado da igreja. Ele compila o faturamento agregando as receitas ministeriais deduzidas das amortizações estruturadas para facilitar auditorias anuais de conselhos fiscais.
               </p>
             </div>
@@ -1682,7 +1682,7 @@ Responda pura e estritamente com o objeto JSON estruturado acima para que eu pos
       category: 'Módulos',
       content: (
         <div className="space-y-6">
-          <p className="text-sm text-slate-600 leading-relaxed font-semibold">
+          <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-semibold">
             As células ou pequenos grupos domésticos são células vitais no crescimento sadio da igreja. O GIPP possui um hub completo para registro de encontros, frequência nominal de frequentadores e relatórios de ofertas.
           </p>
 
@@ -1690,35 +1690,35 @@ Responda pura e estritamente com o objeto JSON estruturado acima para que eu pos
             <h4 className="text-xs font-black text-indigo-300 uppercase tracking-widest flex items-center gap-1.5"><Layers size={14} /> Cadeia de Supervisão Hierárquica</h4>
             
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
-              <div className="p-3 bg-indigo-900 border border-indigo-850 rounded-xl">
-                <span className="text-[9px] font-bold text-indigo-350 uppercase block">Supervisor de Rede</span>
+              <div className="p-3 bg-indigo-900 border border-indigo-800 rounded-xl">
+                <span className="text-[9px] font-bold text-indigo-300 uppercase block">Supervisor de Rede</span>
                 <p className="text-xs font-extrabold text-white mt-1">Supervisão de Área</p>
               </div>
 
-              <div className="p-3 bg-indigo-900 border border-indigo-850 rounded-xl">
-                <span className="text-[9px] font-bold text-indigo-350 uppercase block">Líderes de Célula</span>
+              <div className="p-3 bg-indigo-900 border border-indigo-800 rounded-xl">
+                <span className="text-[9px] font-bold text-indigo-300 uppercase block">Líderes de Célula</span>
                 <p className="text-xs font-extrabold text-white mt-1">Controle de Reunião</p>
               </div>
 
-              <div className="p-3 bg-indigo-900 border border-indigo-850 rounded-xl">
-                <span className="text-[9px] font-bold text-indigo-350 uppercase block">Anfitrião Leste</span>
+              <div className="p-3 bg-indigo-900 border border-indigo-800 rounded-xl">
+                <span className="text-[9px] font-bold text-indigo-300 uppercase block">Anfitrião Leste</span>
                 <p className="text-xs font-extrabold text-white mt-1">Sedes Residenciais</p>
               </div>
             </div>
           </div>
 
           <div className="space-y-3">
-            <h4 className="text-xs font-black text-slate-800 uppercase tracking-wider ml-1">Frequência e Sincronismo Semanal:</h4>
-            <p className="text-xs text-slate-500 leading-relaxed">
+            <h4 className="text-xs font-black text-slate-800 dark:text-slate-100 uppercase tracking-wider ml-1">Frequência e Sincronismo Semanal:</h4>
+            <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
               Ao término de cada reunião nas quintas ou sextas-feiras, o Líder realiza a chamada via dispositivo celular de forma imediata. O relatório gera contagem de dízimos nominais ou ofertas de células que serão validados na tesouraria de Sábado pelo Tesoureiro Unificado para integridade fiscal.
             </p>
           </div>
 
-          <div className="p-4 bg-emerald-50 border border-emerald-150 rounded-2xl flex gap-3 text-emerald-950">
-            <CheckCircle className="text-emerald-600 shrink-0 mt-0.5" size={18} />
+          <div className="p-4 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70 rounded-2xl flex gap-3 text-emerald-950">
+            <CheckCircle className="text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" size={18} />
             <div>
               <h4 className="text-xs font-black uppercase tracking-wide">Fórmula de Multiplicação de Célula</h4>
-              <p className="text-xs text-emerald-800 mt-1 leading-relaxed">
+              <p className="text-xs text-emerald-800 dark:text-emerald-300 mt-1 leading-relaxed">
                 O sistema de crescimento alerta o supervisor de área quando o limite máximo recomendado de participantes de uma reunião caseira (15 pessoas) for excedido por mais de 3 semanas consecutivas, instigando o planejamento de multiplicação ministerial.
               </p>
             </div>
@@ -1734,29 +1734,29 @@ Responda pura e estritamente com o objeto JSON estruturado acima para que eu pos
       category: 'Módulos',
       content: (
         <div className="space-y-6">
-          <p className="text-sm text-slate-600 leading-relaxed font-semibold">
+          <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-semibold">
             Evite conflitos de agendas de cultos e ensaios ministeriais. Consolidando eventos, classes da Escola Bíblica Dominical, notas de andamento de salas teológicas e registros de atas em um só lugar.
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-3">
-              <span className="text-[9px] font-black uppercase text-indigo-600 bg-indigo-50 py-0.5 px-2 rounded-md inline-block">Módulo EBD</span>
-              <h5 className="text-xs font-black text-slate-800 uppercase tracking-wide">Classes e Estágios Teológicos</h5>
+            <div className="bg-slate-50 dark:bg-slate-800/50 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-3">
+              <span className="text-[9px] font-black uppercase text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/40 py-0.5 px-2 rounded-md inline-block">Módulo EBD</span>
+              <h5 className="text-xs font-black text-slate-800 dark:text-slate-100 uppercase tracking-wide">Classes e Estágios Teológicos</h5>
               <p className="text-[10px] text-slate-400 font-bold leading-normal">Cadastre lições bíblicas, presença bimestral de alunos das filiais, atribua professores titulados e confira o percentual acumulado de engajamento doutrinário da congregação.</p>
             </div>
 
-            <div className="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-3">
-              <span className="text-[9px] font-black uppercase text-purple-600 bg-purple-50 py-0.5 px-2 rounded-md inline-block">Agenda Central</span>
-              <h5 className="text-xs font-black text-slate-800 uppercase tracking-wide">Espaço Multi-Templos</h5>
+            <div className="bg-slate-50 dark:bg-slate-800/50 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-3">
+              <span className="text-[9px] font-black uppercase text-purple-600 dark:text-purple-400 bg-purple-50 dark:bg-purple-950/40 py-0.5 px-2 rounded-md inline-block">Agenda Central</span>
+              <h5 className="text-xs font-black text-slate-800 dark:text-slate-100 uppercase tracking-wide">Espaço Multi-Templos</h5>
               <p className="text-[10px] text-slate-400 font-bold leading-normal">Unifique reservas e agendas de auditórios, templos, batistérios de filiais de forma síncrona, evitando reuniões conflitantes de departamentos diversos na congregação.</p>
             </div>
           </div>
 
-          <div className="bg-indigo-50 border border-indigo-150 rounded-2xl p-4 flex gap-3 text-indigo-900">
-            <Lightbulb className="text-indigo-600 shrink-0 mt-0.5" size={20} />
+          <div className="bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800/70 rounded-2xl p-4 flex gap-3 text-indigo-900 dark:text-indigo-200">
+            <Lightbulb className="text-indigo-600 dark:text-indigo-400 shrink-0 mt-0.5" size={20} />
             <div>
               <h4 className="text-xs font-black uppercase tracking-wide">Recurso de Envio Rápidos WhatsApp</h4>
-              <p className="text-xs text-indigo-800 mt-1 leading-relaxed">
+              <p className="text-xs text-indigo-800 dark:text-indigo-300 mt-1 leading-relaxed">
                 Na tela de Escalas da Secretaria, selecione a equipe pastoral encarregada, clique no botão "WhatsApp Lembrete" no cabeçalho. O sistema sintetiza uma convocação visual detalhada contendo horários e tarefas que pode ser remetida de forma automatizada ao obreiro selecionado.
               </p>
             </div>
@@ -1772,7 +1772,7 @@ Responda pura e estritamente com o objeto JSON estruturado acima para que eu pos
       category: 'Módulos',
       content: (
         <div className="space-y-6">
-          <p className="text-sm text-slate-600 leading-relaxed font-semibold">
+          <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-semibold">
             O GIPP integra as inteligências artificiais inovadoras do ecossistema Google Gemini para acelerar a confecção de materiais de ensino ministerial de alta qualidade e relatórios gerenciais estruturados.
           </p>
 
@@ -1789,12 +1789,12 @@ Responda pura e estritamente com o objeto JSON estruturado acima para que eu pos
               </p>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-left">
-                <div className="p-3 bg-slate-850 rounded-xl border border-slate-800">
+                <div className="p-3 bg-slate-800 rounded-xl border border-slate-800">
                   <span className="text-[10px] font-semibold text-indigo-400 uppercase">1. Esboços Homiléticos</span>
                   <p className="text-[10px] text-slate-400 mt-0.5 font-bold">Insira temas (ex: Retidão ou Generosidade) para obter esboços estruturados de cultos teológicos contendo introdução, versículos e ilustrações.</p>
                 </div>
 
-                <div className="p-3 bg-slate-850 rounded-xl border border-slate-800">
+                <div className="p-3 bg-slate-800 rounded-xl border border-slate-800">
                   <span className="text-[10px] font-semibold text-emerald-400 uppercase">2. Aconselhamento de Suporte</span>
                   <p className="text-[10px] text-slate-400 mt-0.5 font-bold">Consulte subsídios éticos e baseados na psicologia cristã pastoral para aconselhar famílias em momentos difíceis.</p>
                 </div>
@@ -1802,11 +1802,11 @@ Responda pura e estritamente com o objeto JSON estruturado acima para que eu pos
             </div>
           </div>
 
-          <div className="bg-indigo-50 border border-indigo-150 rounded-2xl p-4 flex gap-3 text-indigo-950">
-            <Info className="text-indigo-600 shrink-0 mt-0.5" size={18} />
+          <div className="bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800/70 rounded-2xl p-4 flex gap-3 text-indigo-950">
+            <Info className="text-indigo-600 dark:text-indigo-400 shrink-0 mt-0.5" size={18} />
             <div>
               <h4 className="text-xs font-black uppercase tracking-wide">Uso e Segurança Ética de Dados</h4>
-              <p className="text-xs text-indigo-800 mt-1 leading-relaxed">
+              <p className="text-xs text-indigo-800 dark:text-indigo-300 mt-1 leading-relaxed">
                 Todas as consultas feitas no Assistente AI GIPP são unificadas e interpretadas estritamente de forma server-side protegida. Nenhum dado de sua igreja ou informações confidenciais de membros dízimos são compartilhadas no treinamento público de redes externas de inteligência artificial.
               </p>
             </div>
@@ -1822,31 +1822,31 @@ Responda pura e estritamente com o objeto JSON estruturado acima para que eu pos
       category: 'Módulos',
       content: (
         <div className="space-y-6">
-          <p className="text-sm text-slate-600 leading-relaxed font-semibold">
+          <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-semibold">
             O **Controle de Carteirinhas** e inventário patrimonial garante a legitimidade dos bens físicos de sua congregação e a padronização profissional da apresentação ministerial de seus obreiros graduados.
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="bg-white border border-slate-150 rounded-2xl p-5 shadow-sm space-y-2">
-              <h4 className="text-xs font-black text-indigo-900 uppercase tracking-wide flex items-center gap-1"><Printer size={14} className="text-indigo-600" /> Designer de Carteirinhas de Membros</h4>
+            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm space-y-2">
+              <h4 className="text-xs font-black text-indigo-900 dark:text-indigo-200 uppercase tracking-wide flex items-center gap-1"><Printer size={14} className="text-indigo-600 dark:text-indigo-400" /> Designer de Carteirinhas de Membros</h4>
               <p className="text-[10px] text-slate-400 font-bold leading-normal">
                 Gere carteiras individuais ou credenciais ministeriais de diaconato, presbitério e pastorado no padrão convencional de PVC. O sistema anexa fotos de biometria e QRCode unificado validável na tela do Portal do Membro.
               </p>
             </div>
 
-            <div className="bg-white border border-slate-150 rounded-2xl p-5 shadow-sm space-y-2">
-              <h4 className="text-xs font-black text-emerald-900 uppercase tracking-wide flex items-center gap-1"><Layers size={14} className="text-emerald-600" /> Inventário de Patrimônio de Bens</h4>
-              <p className="text-[10px] text-slate-500 leading-normal font-bold">
+            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm space-y-2">
+              <h4 className="text-xs font-black text-emerald-900 dark:text-emerald-200 uppercase tracking-wide flex items-center gap-1"><Layers size={14} className="text-emerald-600 dark:text-emerald-400" /> Inventário de Patrimônio de Bens</h4>
+              <p className="text-[10px] text-slate-500 dark:text-slate-400 leading-normal font-bold">
                 Cadastre todo o acervo instrumental e de sonorização de sua congregação. Insira localizadores de sala, depreciação acumulada ao ano e gere termos de comodato assinados para evitar desvios patrimoniais de bens.
               </p>
             </div>
           </div>
 
-          <div className="bg-indigo-50 border border-indigo-150 rounded-2xl p-4 flex gap-3 text-indigo-950">
-            <BookOpen className="text-indigo-600 shrink-0 mt-0.5" size={20} />
+          <div className="bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800/70 rounded-2xl p-4 flex gap-3 text-indigo-950">
+            <BookOpen className="text-indigo-600 dark:text-indigo-400 shrink-0 mt-0.5" size={20} />
             <div>
               <h4 className="text-xs font-black uppercase tracking-wide">Como Efetuar Emissão de Credenciais em Lote</h4>
-              <p className="text-xs text-indigo-800 mt-1 leading-relaxed">
+              <p className="text-xs text-indigo-800 dark:text-indigo-300 mt-1 leading-relaxed">
                 Na barra superior de Controle de Credenciamento, selecione os obreiros desejados usando a caixa de seleção de dízimos. Clique em "Imprimir em Lote (PDF)" para exportar um layout grade A4 unificado, pronto para laminação e uso profissional imediato em convenções.
               </p>
             </div>
@@ -1862,42 +1862,42 @@ Responda pura e estritamente com o objeto JSON estruturado acima para que eu pos
       category: 'Segurança',
       content: (
         <div className="space-y-6">
-          <p className="text-sm text-slate-600 leading-relaxed font-semibold">
+          <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-semibold">
             O GIPP opera sob severas medidas de sigilo e integridade estrutural contábil. Contendo trilhas de auditoria pontuais de alteração e lixeiras virtuais dedicadas ao resgate inteligente instantâneo de lançamentos.
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
-            <div className="bg-slate-50 border border-slate-200 p-4 rounded-xl">
+            <div className="bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 p-4 rounded-xl">
               <span className="text-[9px] font-bold text-slate-400 uppercase tracking-wide block mb-1">Nível Master (Pastores)</span>
-              <p className="text-[10px] text-slate-500 leading-snug font-bold">Acesso total irrestrito para parametrização do faturamento e restauração de dados críticos de filiais.</p>
+              <p className="text-[10px] text-slate-500 dark:text-slate-400 leading-snug font-bold">Acesso total irrestrito para parametrização do faturamento e restauração de dados críticos de filiais.</p>
             </div>
 
-            <div className="bg-slate-50 border border-slate-200 p-4 rounded-xl">
+            <div className="bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 p-4 rounded-xl">
               <span className="text-[9px] font-bold text-slate-400 uppercase tracking-wide block mb-1">Nível Secretaria</span>
-              <p className="text-[10px] text-slate-500 leading-snug font-bold">Atribuível ao cadastro de fiéis em Rol de Membro, CRM de Visitantes e controle pedagógico da Escola EBD.</p>
+              <p className="text-[10px] text-slate-500 dark:text-slate-400 leading-snug font-bold">Atribuível ao cadastro de fiéis em Rol de Membro, CRM de Visitantes e controle pedagógico da Escola EBD.</p>
             </div>
 
-            <div className="bg-slate-50 border border-slate-200 p-4 rounded-xl">
+            <div className="bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 p-4 rounded-xl">
               <span className="text-[9px] font-bold text-slate-400 uppercase tracking-wide block mb-1">Seccional Tesouraria</span>
-              <p className="text-[10px] text-slate-500 leading-snug font-bold">Competências limitadas estritamente ao controle de lançamentos, fechamentos e conciliação bancária.</p>
+              <p className="text-[10px] text-slate-500 dark:text-slate-400 leading-snug font-bold">Competências limitadas estritamente ao controle de lançamentos, fechamentos e conciliação bancária.</p>
             </div>
           </div>
 
-          <div className="bg-amber-50 border border-amber-100 rounded-2xl p-4 flex gap-3 text-amber-950">
-            <AlertTriangle className="text-amber-600 shrink-0 mt-0.5" size={20} />
+          <div className="bg-amber-50 dark:bg-amber-950/40 border border-amber-100 dark:border-amber-800/70 rounded-2xl p-4 flex gap-3 text-amber-950">
+            <AlertTriangle className="text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" size={20} />
             <div>
               <h4 className="text-xs font-black uppercase tracking-wide">Trilha de Auditoria com Deltas Detalhados</h4>
-              <p className="text-xs text-amber-800 mt-1 leading-relaxed">
+              <p className="text-xs text-amber-800 dark:text-amber-300 mt-1 leading-relaxed">
                 Cada salvamento do Rol de Memembros ou faturas do faturamento gera um log automático na aba **Auditoria**. A tabela armazena a alteração feita na base relatando o id do operador, data, hora, e o delta do registro antes e depois da edição para controle inquebrável.
               </p>
             </div>
           </div>
 
-          <div className="bg-indigo-50 border border-indigo-150 rounded-2xl p-4 flex gap-3 text-indigo-950">
-            <Lightbulb className="text-indigo-600 shrink-0 mt-0.5" size={20} />
+          <div className="bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800/70 rounded-2xl p-4 flex gap-3 text-indigo-950">
+            <Lightbulb className="text-indigo-600 dark:text-indigo-400 shrink-0 mt-0.5" size={20} />
             <div>
               <h4 className="text-xs font-black uppercase tracking-wide">Lixeira Virtual & Importações JSON de Emergência</h4>
-              <p className="text-xs text-indigo-800 mt-1 leading-relaxed">
+              <p className="text-xs text-indigo-800 dark:text-indigo-300 mt-1 leading-relaxed">
                 Excluiu um membro importante do Rol por engano? Não se desespere. O GIPP possui a aba **Lixeira Inteligente**. Cadastros apagados permanecem lá por até 90 dias e podem ser restaurados ao Rol Ativo em 1 clique sem perdas de dízimos históricos. Realize backups recorrentes salvando o arquivo JSON em cartões de memória.
               </p>
             </div>
@@ -1913,37 +1913,37 @@ Responda pura e estritamente com o objeto JSON estruturado acima para que eu pos
       category: 'Suporte',
       content: (
         <div className="space-y-6">
-          <p className="text-sm text-slate-600 leading-relaxed font-semibold">
+          <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-semibold">
             Reunimos abaixo as resoluções técnicas de problemas comuns documentados nos canais corporativos de engenharia GIPP.
           </p>
 
           <div className="space-y-4">
-            <div className="bg-white border border-slate-150 p-4 rounded-2xl space-y-1.5 shadow-sm">
-              <h4 className="text-xs font-black text-slate-800 flex items-center gap-2">
+            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 rounded-2xl space-y-1.5 shadow-sm">
+              <h4 className="text-xs font-black text-slate-800 dark:text-slate-100 flex items-center gap-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 block shrink-0" />
                 Como redefinir a senha de acesso ao Portal dos Membros?
               </h4>
-              <p className="text-xs text-slate-450 leading-relaxed font-bold">
+              <p className="text-xs text-slate-400 leading-relaxed font-bold">
                 Acesse o menu **Acessos do Portal** como administrador Master. Localize o membro, clique em "Resetar Credencial". O sistema redefinirá a senha padrão associada ao CPF ou código do indivíduo no Portal.
               </p>
             </div>
 
-            <div className="bg-white border border-slate-150 p-4 rounded-2xl space-y-1.5 shadow-sm">
-              <h4 className="text-xs font-black text-slate-800 flex items-center gap-2">
+            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 rounded-2xl space-y-1.5 shadow-sm">
+              <h4 className="text-xs font-black text-slate-800 dark:text-slate-100 flex items-center gap-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 block shrink-0" />
                 Não recebo notificações de dispositivo celular GIPP?
               </h4>
-              <p className="text-xs text-slate-450 leading-relaxed font-bold">
+              <p className="text-xs text-slate-400 leading-relaxed font-bold">
                 Ao abrir o sistema em seu smartphone de preferência, verifique se concedeu a autorização física de notificações em "Configurações do Google" de seu aparelho ou resete o Token móvel nas configurações do app.
               </p>
             </div>
 
-            <div className="bg-white border border-slate-150 p-4 rounded-2xl space-y-1.5 shadow-sm">
-              <h4 className="text-xs font-black text-slate-800 flex items-center gap-2">
+            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 rounded-2xl space-y-1.5 shadow-sm">
+              <h4 className="text-xs font-black text-slate-800 dark:text-slate-100 flex items-center gap-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 block shrink-0" />
                 Dizimistas irregulares na listagem nominal do Rol?
               </h4>
-              <p className="text-xs text-slate-450 leading-relaxed font-bold">
+              <p className="text-xs text-slate-400 leading-relaxed font-bold">
                 O GIPP categoriza dizimistas de acordo com dízimos do faturamento registrados nominalmente e síncronos nos últimos 3 meses correspondentes. Caso haja pendências de digitação pelo Tesoureiro, a tag sofrerá decréscimo.
               </p>
             </div>
@@ -1959,7 +1959,7 @@ Responda pura e estritamente com o objeto JSON estruturado acima para que eu pos
                 Toda a equipe de infraestrutura e engenheiros GIPP está às ordens do seu ministério para garantir treinamento local e migrações tranquilas de suas bases antigas:
               </p>
               
-              <div className="flex flex-col sm:flex-row gap-4 pt-2 text-xs font-bold text-indigo-150">
+              <div className="flex flex-col sm:flex-row gap-4 pt-2 text-xs font-bold text-indigo-200">
                 <a href={db.igreja?.saas_site || "https://gipp-site.vercel.app/"} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 hover:underline">
                   Website Oficial: {db.igreja?.saas_site ? db.igreja.saas_site.replace(/^https?:\/\//, '') : "gipp-site.vercel.app"}
                 </a>
@@ -1993,33 +1993,33 @@ Responda pura e estritamente com o objeto JSON estruturado acima para que eu pos
       category: 'Secretaria',
       content: (
         <div className="space-y-6">
-          <p className="text-sm text-slate-600 leading-relaxed font-semibold font-sans">
+          <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-semibold font-sans">
             O GIPP Versão 14.0.0 Ultimate Platinum v19 estende as fronteiras da governança com subsistemas focados na preservação de herança das crianças (Salinha Kids), na suíte de produtividade eclesiástica (GIPP Escritório: DOCs e Planilhas), no ensino acadêmico teológico oficial (EBD dominical estruturada com exegese bíblica e metadados editoriais, e Universidade Teológica CGADB/CPAD), na Loja Virtual com emissão de DAV/Nota Fiscal, no Ministério de Louvor com cifras 100% integrais sem cortes, e na Auditoria de Aparelhos SaaS com telemetria de hardware e rede 100% real.
           </p>
 
-          <div className="bg-gradient-to-r from-blue-50 to-emerald-50 border border-blue-200/80 rounded-2xl p-4 space-y-3 text-slate-900 shadow-xs">
-            <div className="flex items-center gap-2 border-b border-blue-200/60 pb-2">
+          <div className="bg-gradient-to-r from-blue-50 dark:from-blue-950/40 to-emerald-50 dark:to-emerald-950/30 border border-blue-200/80 dark:border-blue-800/70 rounded-2xl p-4 space-y-3 text-slate-900 dark:text-slate-100 shadow-xs">
+            <div className="flex items-center gap-2 border-b border-blue-200/60 dark:border-blue-800/70 pb-2">
               <span className="p-1.5 bg-blue-600 text-white rounded-lg shadow-xs"><FileText size={18} /></span>
               <span className="p-1.5 bg-emerald-600 text-white rounded-lg shadow-xs"><Table size={18} /></span>
               <h4 className="text-xs font-black uppercase tracking-wide text-blue-950">Suíte GIPP Escritório: GIPP DOCs & GIPP Planilhas</h4>
             </div>
-            <p className="text-xs text-slate-700 leading-relaxed font-medium">
+            <p className="text-xs text-slate-700 dark:text-slate-200 leading-relaxed font-medium">
               O GIPP Escritório oferece ferramentas de produção de documentos e planilhas integradas diretamente no ambiente do sistema, sem necessidade de softwares externos.
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
-              <div className="bg-white/90 p-3 rounded-xl border border-blue-100 shadow-2xs">
-                <span className="text-[11px] font-black text-blue-900 flex items-center gap-1.5 mb-1">
-                  <FileText size={14} className="text-blue-600" /> GIPP DOCs (Processador de Texto)
+              <div className="bg-white/90 dark:bg-slate-900 p-3 rounded-xl border border-blue-100 dark:border-blue-800/70 shadow-2xs">
+                <span className="text-[11px] font-black text-blue-900 dark:text-blue-200 flex items-center gap-1.5 mb-1">
+                  <FileText size={14} className="text-blue-600 dark:text-blue-400" /> GIPP DOCs (Processador de Texto)
                 </span>
-                <p className="text-[10px] text-slate-600 leading-normal">
+                <p className="text-[10px] text-slate-600 dark:text-slate-300 leading-normal">
                   Editor rico em formato Google Docs com salvamento de arquivos .gdoc, exportação para .docx e suporte a modelos predefinidos: Cartas de Recomendação, Ofícios Pastorais, Atas de Reunião, Certificados de Batismo e Regimentos Internos.
                 </p>
               </div>
-              <div className="bg-white/90 p-3 rounded-xl border border-emerald-100 shadow-2xs">
-                <span className="text-[11px] font-black text-emerald-900 flex items-center gap-1.5 mb-1">
-                  <Table size={14} className="text-emerald-600" /> GIPP Planilhas (Planilhas Eletrônicas)
+              <div className="bg-white/90 dark:bg-slate-900 p-3 rounded-xl border border-emerald-100 dark:border-emerald-800/70 shadow-2xs">
+                <span className="text-[11px] font-black text-emerald-900 dark:text-emerald-200 flex items-center gap-1.5 mb-1">
+                  <Table size={14} className="text-emerald-600 dark:text-emerald-400" /> GIPP Planilhas (Planilhas Eletrônicas)
                 </span>
-                <p className="text-[10px] text-slate-600 leading-normal">
+                <p className="text-[10px] text-slate-600 dark:text-slate-300 leading-normal">
                   Editor de planilhas estilo Google Sheets/Excel com suporte a fórmulas, múltiplas abas, exportação para .xlsx e modelos eclesiásticos inclusos: Chamada EBD, Inventário de Patrimônio, Fluxo de Caixa, Dízimos/Ofertas e Escala de Louvor.
                 </p>
               </div>
@@ -2027,50 +2027,50 @@ Responda pura e estritamente com o objeto JSON estruturado acima para que eu pos
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="bg-slate-50 border border-slate-200 p-4 rounded-xl">
-              <span className="text-xs font-black text-slate-800 flex items-center gap-1.5 mb-1">
+            <div className="bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 p-4 rounded-xl">
+              <span className="text-xs font-black text-slate-800 dark:text-slate-100 flex items-center gap-1.5 mb-1">
                 <Baby size={16} className="text-rose-500" /> Salinha Kids & Segurança
               </span>
-              <p className="text-[10px] text-slate-500 leading-snug font-bold">
+              <p className="text-[10px] text-slate-500 dark:text-slate-400 leading-snug font-bold">
                 Controle de entrada e saída por PIN secreto de responsáveis legais. Emissão de alertas de incidentes urgentes via Portal do Membro para garantir total transparência junto aos familiares.
               </p>
             </div>
 
-            <div className="bg-slate-50 border border-slate-200 p-4 rounded-xl">
-              <span className="text-xs font-black text-slate-800 flex items-center gap-1.5 mb-1">
+            <div className="bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 p-4 rounded-xl">
+              <span className="text-xs font-black text-slate-800 dark:text-slate-100 flex items-center gap-1.5 mb-1">
                 <GraduationCap size={16} className="text-indigo-500" /> Estudo de Teologia Básico GIPP
               </span>
-              <p className="text-[10px] text-slate-500 leading-snug font-bold">
+              <p className="text-[10px] text-slate-500 dark:text-slate-400 leading-snug font-bold">
                 Ensino sistemático canônico de acordo com a Declaração de Fé da CGADB. Dividido em níveis Básico, Médio e Avançado com quizzes, gabarito inteligente e caderno de anotações persistentes.
               </p>
             </div>
           </div>
 
-          <div className="bg-rose-50 border border-rose-100 rounded-2xl p-4 flex gap-3 text-rose-950">
-            <Baby className="text-rose-600 shrink-0 mt-0.5" size={20} />
+          <div className="bg-rose-50 dark:bg-rose-950/40 border border-rose-100 dark:border-rose-800/70 rounded-2xl p-4 flex gap-3 text-rose-950">
+            <Baby className="text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" size={20} />
             <div>
               <h4 className="text-xs font-black uppercase tracking-wide">Salinha Kids: Controle de Segurança & Relatórios</h4>
-              <p className="text-xs text-rose-800 mt-1 leading-relaxed">
+              <p className="text-xs text-rose-800 dark:text-rose-300 mt-1 leading-relaxed">
                 As ocorrências registradas pela liderança de Salinha Kids são sincronizadas imediatamente com a coordenação geral. O coordenador pode emitir e exportar Relatórios de Ocorrências Diários ou Semanais em PDF para subsidiar as reuniões periódicas da denominação.
               </p>
             </div>
           </div>
 
-          <div className="bg-indigo-50 border border-indigo-150 rounded-2xl p-4 flex gap-3 text-indigo-950">
-            <GraduationCap className="text-indigo-600 shrink-0 mt-0.5" size={20} />
+          <div className="bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800/70 rounded-2xl p-4 flex gap-3 text-indigo-950">
+            <GraduationCap className="text-indigo-600 dark:text-indigo-400 shrink-0 mt-0.5" size={20} />
             <div>
               <h4 className="text-xs font-black uppercase tracking-wide">Estudo de Teologia Básico GIPP & Declaração de Fé CGADB</h4>
-              <p className="text-xs text-indigo-800 mt-1 leading-relaxed">
+              <p className="text-xs text-indigo-800 dark:text-indigo-300 mt-1 leading-relaxed">
                 Desenvolvido em total consonância com as diretrizes e os 24 capítulos da Declaração de Fé das Assembleias de Deus (CGADB). Os alunos contam com módulos teológicos estruturados que cobrem Bibliologia, Teontologia, Cristologia, Pneumatologia, Hamartiologia, Soteriologia, Eclesiologia, Distintivos Pentecostais, Cura Divina, Escatologia Pré-Tribulacionista e Família. O sistema inclui questionários de fixação doutrinária de 2 questões ao final de cada lição, correção de gabarito em tempo real, além de um Caderno de Anotações integrado com salvamento em disco e exportador TXT imediato para consulta segura no púlpito.
               </p>
             </div>
           </div>
 
-          <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex gap-3 text-slate-900">
-            <Plus className="text-emerald-600 shrink-0 mt-0.5" size={20} />
+          <div className="bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 flex gap-3 text-slate-900 dark:text-slate-100">
+            <Plus className="text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" size={20} />
             <div>
               <h4 className="text-xs font-black uppercase tracking-wide">Departamentos & Ministérios Estruturados</h4>
-              <p className="text-xs text-slate-600 mt-1 leading-relaxed">
+              <p className="text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
                 Facilita a divisão e gestão por diretorias com canais específicos para o Ministério de Louvor (escalas de músicos e ensaios), Ministério de Mídia (equipamentos e escalas de transmissão) e Ministério da Família (aconselhamento conjugal e cursos de formação tradicional do lar baseados no Cap. 24 da CGADB).
               </p>
             </div>
@@ -2086,57 +2086,57 @@ Responda pura e estritamente com o objeto JSON estruturado acima para que eu pos
       category: 'google',
       content: (
         <div className="space-y-6">
-          <div className="bg-gradient-to-r from-emerald-50 via-teal-50 to-blue-50 border border-emerald-200/80 rounded-3xl p-6 shadow-xs relative overflow-hidden">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-emerald-250/60 pb-4 mb-4">
+          <div className="bg-gradient-to-r from-emerald-50 dark:from-emerald-950/40 via-teal-50 dark:via-teal-950/30 to-blue-50 dark:to-blue-950/30 border border-emerald-200/80 dark:border-emerald-800/70 rounded-3xl p-6 shadow-xs relative overflow-hidden">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-emerald-300/60 dark:border-emerald-800/70 pb-4 mb-4">
               <div className="flex items-center gap-3">
-                <div className="p-2.5 bg-white rounded-2xl shadow-xs border border-emerald-150">
+                <div className="p-2.5 bg-white dark:bg-slate-900 rounded-2xl shadow-xs border border-emerald-200 dark:border-emerald-800/70">
                   <GoogleGLogo size={28} />
                 </div>
                 <div>
-                  <h3 className="text-base font-black text-slate-900 tracking-tight">Divisão Oficial Google Integração</h3>
-                  <p className="text-xs text-emerald-800 font-semibold">Conectividade Segura via Google OAuth 2.0 & APIs Oficiais Google Cloud</p>
+                  <h3 className="text-base font-black text-slate-900 dark:text-slate-100 tracking-tight">Divisão Oficial Google Integração</h3>
+                  <p className="text-xs text-emerald-800 dark:text-emerald-300 font-semibold">Conectividade Segura via Google OAuth 2.0 & APIs Oficiais Google Cloud</p>
                 </div>
               </div>
               <GoogleAuthorizedBadge />
             </div>
 
-            <p className="text-xs text-slate-700 leading-relaxed font-medium">
+            <p className="text-xs text-slate-700 dark:text-slate-200 leading-relaxed font-medium">
               O GIPP v14.0.0 integra de maneira nativa e oficial os 8 pilares da suíte Google Workspace, proporcionando à igreja conectividade global com proteção de dados corporativa, autenticação segura OAuth 2.0 e criptografia de ponta a ponta sem expor credenciais sensíveis.
             </p>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 pt-4">
-              <div className="bg-white/90 p-3.5 rounded-2xl border border-emerald-100 shadow-2xs space-y-1">
-                <div className="flex items-center gap-2 text-slate-900 font-black text-xs">
+              <div className="bg-white/90 dark:bg-slate-900 p-3.5 rounded-2xl border border-emerald-100 dark:border-emerald-800/70 shadow-2xs space-y-1">
+                <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100 font-black text-xs">
                   <span className="w-2 h-2 rounded-full bg-emerald-500"></span> Google Meet (Videoconferências)
                 </div>
-                <p className="text-[11px] text-slate-600 leading-normal">
+                <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-normal">
                   Criação e agendamento instantâneo de reuniões virtuais de diretoria, aconselhamentos pastorais remotos e ensaios de louvor com links diretos seguros.
                 </p>
               </div>
 
-              <div className="bg-white/90 p-3.5 rounded-2xl border border-emerald-100 shadow-2xs space-y-1">
-                <div className="flex items-center gap-2 text-slate-900 font-black text-xs">
+              <div className="bg-white/90 dark:bg-slate-900 p-3.5 rounded-2xl border border-emerald-100 dark:border-emerald-800/70 shadow-2xs space-y-1">
+                <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100 font-black text-xs">
                   <span className="w-2 h-2 rounded-full bg-emerald-500"></span> Google Sheets & Docs (Nuvem)
                 </div>
-                <p className="text-[11px] text-slate-600 leading-normal">
+                <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-normal">
                   Acesso direto a planilhas contábeis e ofícios oficiais armazenados em sua conta Google Drive, permitindo colaboração simultânea em tempo real com diáconos e secretários.
                 </p>
               </div>
 
-              <div className="bg-white/90 p-3.5 rounded-2xl border border-emerald-100 shadow-2xs space-y-1">
-                <div className="flex items-center gap-2 text-slate-900 font-black text-xs">
+              <div className="bg-white/90 dark:bg-slate-900 p-3.5 rounded-2xl border border-emerald-100 dark:border-emerald-800/70 shadow-2xs space-y-1">
+                <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100 font-black text-xs">
                   <span className="w-2 h-2 rounded-full bg-emerald-500"></span> Google Forms & Gestão no Drive
                 </div>
-                <p className="text-[11px] text-slate-600 leading-normal">
+                <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-normal">
                   Criação e gerenciamento completo de formulários para retiros, conferências e pesquisas. Permite visualização de respostas e exclusão definitiva de formulários indesejados diretamente no Drive.
                 </p>
               </div>
 
-              <div className="bg-white/90 p-3.5 rounded-2xl border border-emerald-100 shadow-2xs space-y-1">
-                <div className="flex items-center gap-2 text-slate-900 font-black text-xs">
+              <div className="bg-white/90 dark:bg-slate-900 p-3.5 rounded-2xl border border-emerald-100 dark:border-emerald-800/70 shadow-2xs space-y-1">
+                <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100 font-black text-xs">
                   <span className="w-2 h-2 rounded-full bg-emerald-500"></span> Google Calendar, Tasks, Gmail & Classroom
                 </div>
-                <p className="text-[11px] text-slate-600 leading-normal">
+                <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-normal">
                   Sincronização de agendas litúrgicas, gestão de metas departamentais, disparo de emails corporativos e administração de turmas virtuais para discipulado.
                 </p>
               </div>
@@ -2163,53 +2163,53 @@ Responda pura e estritamente com o objeto JSON estruturado acima para que eu pos
       category: 'Geral',
       content: (
         <div className="space-y-6">
-          <p className="text-sm text-slate-600 leading-relaxed font-semibold font-sans">
+          <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-semibold font-sans">
             O GIPP disponibiliza a visualização e impressão da Declaração de Amparo Legal com as garantias fundamentais da República Federativa do Brasil, que asseguram o pleno funcionamento e a liberdade de culto e de expressão de todas as igrejas e organizações religiosas do país.
           </p>
 
-          <div className="bg-amber-50 border border-amber-200 rounded-3xl p-6 shadow-xs relative overflow-hidden">
+          <div className="bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/70 rounded-3xl p-6 shadow-xs relative overflow-hidden">
             <div className="absolute right-0 top-0 w-24 h-24 bg-amber-500/10 rounded-full blur-xl pointer-events-none" />
-            <span className="text-[10px] font-black tracking-widest text-amber-700 uppercase bg-amber-100 px-3 py-1 rounded-full inline-block border border-amber-250 mb-3">CONSTITUIÇÃO FEDERAL DE 1988</span>
+            <span className="text-[10px] font-black tracking-widest text-amber-700 dark:text-amber-300 uppercase bg-amber-100 dark:bg-amber-950/60 px-3 py-1 rounded-full inline-block border border-amber-300 dark:border-amber-800/70 mb-3">CONSTITUIÇÃO FEDERAL DE 1988</span>
             <div className="space-y-4">
               <div>
-                <h4 className="text-xs font-black text-slate-800 uppercase tracking-wider mb-1 flex items-center gap-1.5">
+                <h4 className="text-xs font-black text-slate-800 dark:text-slate-100 uppercase tracking-wider mb-1 flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-amber-500"></span> Artigo 5º, Inciso VI (Liberdade de Culto)
                 </h4>
-                <p className="text-xs text-slate-600 leading-relaxed pl-3 italic font-serif">
+                <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed pl-3 italic font-serif">
                   "É inviolável a liberdade de consciência e de crença, sendo assegurado o livre exercício dos cultos religiosos e garantida, na forma da lei, a proteção aos locais de culto e a suas liturgias."
                 </p>
               </div>
               
               <div>
-                <h4 className="text-xs font-black text-slate-800 uppercase tracking-wider mb-1 flex items-center gap-1.5">
+                <h4 className="text-xs font-black text-slate-800 dark:text-slate-100 uppercase tracking-wider mb-1 flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-amber-500"></span> Artigo 5º, Inciso VIII (Objeção de Consciência)
                 </h4>
-                <p className="text-xs text-slate-600 leading-relaxed pl-3 italic font-serif">
+                <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed pl-3 italic font-serif">
                   "Ninguém será privado de direitos por motivo de crença religiosa ou de convicção filosófica ou política, salvo se as invocar para eximir-se de obrigação legal a todos imposta e recusar-se a cumprir prestação alternativa, fixada em lei."
                 </p>
               </div>
 
               <div>
-                <h4 className="text-xs font-black text-slate-800 uppercase tracking-wider mb-1 flex items-center gap-1.5">
+                <h4 className="text-xs font-black text-slate-800 dark:text-slate-100 uppercase tracking-wider mb-1 flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-amber-500"></span> Artigo 19º, Inciso I (Laicidade do Estado & Não Embaraço)
                 </h4>
-                <p className="text-xs text-slate-600 leading-relaxed pl-3 italic font-serif">
+                <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed pl-3 italic font-serif">
                   "É vedado à União, aos Estados, ao Distrito Federal e aos Municípios: I - estabelecer cultos religiosos ou igrejas, subvencioná-los, embaraçar-lhes o funcionamento ou manter com eles ou seus representantes relações de dependência ou aliança, ressalvada, na forma da lei, a colaboração de interesse público."
                 </p>
               </div>
             </div>
           </div>
 
-          <div className="bg-emerald-50 border border-emerald-150 rounded-3xl p-6 shadow-xs">
-            <span className="text-[10px] font-black tracking-widest text-emerald-700 uppercase bg-emerald-100 px-3 py-1 rounded-full inline-block border border-emerald-200 mb-3">PROTEÇÃO AO CÓDIGO CIVIL (LEI 10.825/2003)</span>
+          <div className="bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70 rounded-3xl p-6 shadow-xs">
+            <span className="text-[10px] font-black tracking-widest text-emerald-700 dark:text-emerald-300 uppercase bg-emerald-100 dark:bg-emerald-950/60 px-3 py-1 rounded-full inline-block border border-emerald-200 dark:border-emerald-800/70 mb-3">PROTEÇÃO AO CÓDIGO CIVIL (LEI 10.825/2003)</span>
             <div className="space-y-2">
-              <h4 className="text-xs font-black text-slate-800 uppercase tracking-wider mb-1 flex items-center gap-1.5">
+              <h4 className="text-xs font-black text-slate-800 dark:text-slate-100 uppercase tracking-wider mb-1 flex items-center gap-1.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Autonomia das Organizações Religiosas (Art. 44, §1º)
               </h4>
-              <p className="text-xs text-slate-600 leading-relaxed italic font-serif">
+              <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed italic font-serif">
                 "São livres a criação, a organização, a estruturação interna e o funcionamento das organizações religiosas, sendo vedado ao poder público negar-lhes reconhecimento ou registro dos atos constitutivos e de caráter necessário ao seu funcionamento."
               </p>
-              <p className="text-[10px] text-emerald-800 font-bold leading-relaxed pt-2">
+              <p className="text-[10px] text-emerald-800 dark:text-emerald-300 font-bold leading-relaxed pt-2">
                 * Nota Interpretativa: Esta legislação blinda expressamente as igrejas contra quaisquer embaraços administrativos ou intromissões estatais sobre suas doutrinas, estruturas hierárquicas, credos confessados e condutas litúrgicas internas.
               </p>
             </div>
@@ -2232,69 +2232,69 @@ Responda pura e estritamente com o objeto JSON estruturado acima para que eu pos
       category: 'Financeiro',
       content: (
         <div className="space-y-6">
-          <div className="bg-gradient-to-r from-emerald-50 via-teal-50 to-indigo-50 border border-emerald-200/80 rounded-3xl p-6 shadow-xs relative overflow-hidden">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-emerald-250/60 pb-4 mb-4">
+          <div className="bg-gradient-to-r from-emerald-50 dark:from-emerald-950/40 via-teal-50 dark:via-teal-950/30 to-indigo-50 dark:to-indigo-950/30 border border-emerald-200/80 dark:border-emerald-800/70 rounded-3xl p-6 shadow-xs relative overflow-hidden">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-emerald-300/60 dark:border-emerald-800/70 pb-4 mb-4">
               <div>
-                <h3 className="text-base font-black text-slate-900 tracking-tight flex items-center gap-2">
-                  <CreditCard className="text-emerald-600" size={22} />
+                <h3 className="text-base font-black text-slate-900 dark:text-slate-100 tracking-tight flex items-center gap-2">
+                  <CreditCard className="text-emerald-600 dark:text-emerald-400" size={22} />
                   Loja Virtual Eclesiástica & Emissão de Documentos Fiscais / DAV
                 </h3>
-                <p className="text-xs text-emerald-800 font-semibold mt-0.5">Retaguarda de Vendas, Estoque, Pedidos de Compra e Notas Fiscais Auxiliares (DAV)</p>
+                <p className="text-xs text-emerald-800 dark:text-emerald-300 font-semibold mt-0.5">Retaguarda de Vendas, Estoque, Pedidos de Compra e Notas Fiscais Auxiliares (DAV)</p>
               </div>
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-emerald-600 text-white shadow-xs">
                 Novo v11.0.0
               </span>
             </div>
 
-            <p className="text-xs text-slate-700 leading-relaxed font-medium">
+            <p className="text-xs text-slate-700 dark:text-slate-200 leading-relaxed font-medium">
               A **Loja Virtual Eclesiástica GIPP** permite que a igreja disponibilize para seus membros bíblias, livros teológicos, uniformes, camisetas de congressos e artigos com catálogo interativo, checkout transparente e motor completo de emissão de documentos.
             </p>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 pt-4">
-              <div className="bg-white/90 p-3.5 rounded-2xl border border-emerald-100 shadow-2xs space-y-1">
-                <div className="flex items-center gap-2 text-slate-900 font-black text-xs">
+              <div className="bg-white/90 dark:bg-slate-900 p-3.5 rounded-2xl border border-emerald-100 dark:border-emerald-800/70 shadow-2xs space-y-1">
+                <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100 font-black text-xs">
                   <span className="w-2 h-2 rounded-full bg-emerald-500"></span> Emissão de Nota Fiscal / DAV
                 </div>
-                <p className="text-[11px] text-slate-600 leading-normal">
+                <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-normal">
                   Geração automática do **Documento Auxiliar de Venda (DAV)** contendo número sequencial, série 001, chave de acesso digital de 44 dígitos, discriminação detalhada de produtos, alíquotas de impostos e QR Code de autenticação.
                 </p>
               </div>
 
-              <div className="bg-white/90 p-3.5 rounded-2xl border border-emerald-100 shadow-2xs space-y-1">
-                <div className="flex items-center gap-2 text-slate-900 font-black text-xs">
+              <div className="bg-white/90 dark:bg-slate-900 p-3.5 rounded-2xl border border-emerald-100 dark:border-emerald-800/70 shadow-2xs space-y-1">
+                <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100 font-black text-xs">
                   <span className="w-2 h-2 rounded-full bg-indigo-500"></span> Pedido de Compra Oficial
                 </div>
-                <p className="text-[11px] text-slate-600 leading-normal">
+                <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-normal">
                   Impressão e envio multicanal de **Pedido de Compra** estruturado com dados completos do comprador, dados da igreja sede/filial e esteira de expedição.
                 </p>
               </div>
 
-              <div className="bg-white/90 p-3.5 rounded-2xl border border-emerald-100 shadow-2xs space-y-1">
-                <div className="flex items-center gap-2 text-slate-900 font-black text-xs">
+              <div className="bg-white/90 dark:bg-slate-900 p-3.5 rounded-2xl border border-emerald-100 dark:border-emerald-800/70 shadow-2xs space-y-1">
+                <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100 font-black text-xs">
                   <span className="w-2 h-2 rounded-full bg-amber-500"></span> Controle Rígido de Visualização
                 </div>
-                <p className="text-[11px] text-slate-600 leading-normal">
+                <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-normal">
                   No Portal do Membro, a Nota Fiscal / DAV fica bloqueada com selo informativo até que a administração da igreja aprove e confirme o recebimento do pagamento.
                 </p>
               </div>
 
-              <div className="bg-white/90 p-3.5 rounded-2xl border border-emerald-100 shadow-2xs space-y-1">
-                <div className="flex items-center gap-2 text-slate-900 font-black text-xs">
+              <div className="bg-white/90 dark:bg-slate-900 p-3.5 rounded-2xl border border-emerald-100 dark:border-emerald-800/70 shadow-2xs space-y-1">
+                <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100 font-black text-xs">
                   <span className="w-2 h-2 rounded-full bg-teal-500"></span> Envio Multicanal (WhatsApp / E-mail)
                 </div>
-                <p className="text-[11px] text-slate-600 leading-normal">
+                <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-normal">
                   Envio instantâneo do resumo da nota fiscal e do pedido diretamente para o WhatsApp do cliente ou pelo Webmail integrado, com link direto e comprovante.
                 </p>
               </div>
             </div>
           </div>
 
-          <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
-            <h4 className="text-xs font-black uppercase tracking-wide text-slate-900 flex items-center gap-2">
-              <CheckCircle size={16} className="text-emerald-600" />
+          <div className="bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 space-y-3">
+            <h4 className="text-xs font-black uppercase tracking-wide text-slate-900 dark:text-slate-100 flex items-center gap-2">
+              <CheckCircle size={16} className="text-emerald-600 dark:text-emerald-400" />
               Fluxo Operacional de Venda e Emissão
             </h4>
-            <ol className="list-decimal list-inside text-xs text-slate-600 space-y-1.5 leading-relaxed font-medium">
+            <ol className="list-decimal list-inside text-xs text-slate-600 dark:text-slate-300 space-y-1.5 leading-relaxed font-medium">
               <li>O membro navega na Loja Virtual no Portal de Membros e realiza o pedido escolhendo a forma de pagamento (PIX, Cartão ou Boleto).</li>
               <li>O membro pode imprimir ou visualizar seu <strong>Pedido de Compra</strong> imediatamente.</li>
               <li>A tesouraria/secretaria confere o pagamento na Retaguarda Administrativa e clica em <strong>Confirmar Pagamento</strong>.</li>
@@ -2313,69 +2313,69 @@ Responda pura e estritamente com o objeto JSON estruturado acima para que eu pos
       category: 'Ministérios',
       content: (
         <div className="space-y-6">
-          <div className="bg-gradient-to-r from-violet-50 via-purple-50 to-indigo-50 border border-violet-200/80 rounded-3xl p-6 shadow-xs relative overflow-hidden">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-violet-250/60 pb-4 mb-4">
+          <div className="bg-gradient-to-r from-violet-50 dark:from-violet-950/40 via-purple-50 dark:via-purple-950/30 to-indigo-50 dark:to-indigo-950/30 border border-violet-200/80 dark:border-violet-800/70 rounded-3xl p-6 shadow-xs relative overflow-hidden">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-violet-300/60 dark:border-violet-800/70 pb-4 mb-4">
               <div>
-                <h3 className="text-base font-black text-slate-900 tracking-tight flex items-center gap-2">
-                  <Music className="text-violet-600" size={22} />
+                <h3 className="text-base font-black text-slate-900 dark:text-slate-100 tracking-tight flex items-center gap-2">
+                  <Music className="text-violet-600 dark:text-violet-400" size={22} />
                   Ministério de Louvor, Cifras Inteligentes & Culto ao Vivo
                 </h3>
-                <p className="text-xs text-violet-800 font-semibold mt-0.5">Repertório Musical, Transposição Harmônica, Capotraste, Auto-Scroll e Worship Live Reader</p>
+                <p className="text-xs text-violet-800 dark:text-violet-300 font-semibold mt-0.5">Repertório Musical, Transposição Harmônica, Capotraste, Auto-Scroll e Worship Live Reader</p>
               </div>
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-violet-600 text-white shadow-xs">
                 Atualizado v14.0.0
               </span>
             </div>
 
-            <p className="text-xs text-slate-700 leading-relaxed font-medium">
+            <p className="text-xs text-slate-700 dark:text-slate-200 leading-relaxed font-medium">
               O ecossistema do **Ministério de Louvor GIPP v14.0.0** transforma o acompanhamento musical nos cultos e ensaios, fornecendo aos músicos e regentes um leitor digital interativo de cifras harmônicas 100% integrais sem cortes (todas as estrofes, refrões, pontes e finalizações), rolagem automatizada contínua, metrônomo calibrado via Web Audio API e modo palco de alta legibilidade.
             </p>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 pt-4">
-              <div className="bg-white/90 p-3.5 rounded-2xl border border-violet-100 shadow-2xs space-y-1">
-                <div className="flex items-center gap-2 text-slate-900 font-black text-xs">
+              <div className="bg-white/90 dark:bg-slate-900 p-3.5 rounded-2xl border border-violet-100 dark:border-violet-800/70 shadow-2xs space-y-1">
+                <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100 font-black text-xs">
                   <span className="w-2 h-2 rounded-full bg-violet-500"></span> Transposição Harmônica & Capotraste
                 </div>
-                <p className="text-[11px] text-slate-600 leading-normal">
+                <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-normal">
                   Mudança instantânea do tom original (+/- semitons) com recálculo matemático de notas, acidentes (# e b) e baixos invertidos (ex: G/B, C/E, D/F#). Inclui cálculo de afinação com capotraste de 1ª a 7ª casa, exibindo as formas simples dedilhadas ideais para violão e guitarra.
                 </p>
               </div>
 
-              <div className="bg-white/90 p-3.5 rounded-2xl border border-violet-100 shadow-2xs space-y-1">
-                <div className="flex items-center gap-2 text-slate-900 font-black text-xs">
+              <div className="bg-white/90 dark:bg-slate-900 p-3.5 rounded-2xl border border-violet-100 dark:border-violet-800/70 shadow-2xs space-y-1">
+                <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100 font-black text-xs">
                   <span className="w-2 h-2 rounded-full bg-indigo-500"></span> Auto-Scroll Contínuo & Foco Vertical
                 </div>
-                <p className="text-[11px] text-slate-600 leading-normal">
+                <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-normal">
                   Rolagem automática suave a 60fps com seletor de velocidade (0.5x a 3.0x), acionamento rápido por teclado (Barra de Espaço ou pedais Bluetooth), realce da linha ativa a 30% da tela e barra vertical de foco âmbar. Permite toque em qualquer verso para recentralização imediata.
                 </p>
               </div>
 
-              <div className="bg-white/90 p-3.5 rounded-2xl border border-violet-100 shadow-2xs space-y-1">
-                <div className="flex items-center gap-2 text-slate-900 font-black text-xs">
+              <div className="bg-white/90 dark:bg-slate-900 p-3.5 rounded-2xl border border-violet-100 dark:border-violet-800/70 shadow-2xs space-y-1">
+                <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100 font-black text-xs">
                   <span className="w-2 h-2 rounded-full bg-purple-500"></span> Leitor de Culto ao Vivo (Live Reader)
                 </div>
-                <p className="text-[11px] text-slate-600 leading-normal">
+                <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-normal">
                   Estação imersiva para o palco com navegação sequencial da setlist litúrgica pelas teclas de setas, suporte a tela cheia, modo escuro de alto contraste (Dark Stage) para não ofuscar o templo e visualização em 2 colunas para tablets.
                 </p>
               </div>
 
-              <div className="bg-white/90 p-3.5 rounded-2xl border border-violet-100 shadow-2xs space-y-1">
-                <div className="flex items-center gap-2 text-slate-900 font-black text-xs">
+              <div className="bg-white/90 dark:bg-slate-900 p-3.5 rounded-2xl border border-violet-100 dark:border-violet-800/70 shadow-2xs space-y-1">
+                <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100 font-black text-xs">
                   <span className="w-2 h-2 rounded-full bg-emerald-500"></span> Metrônomo Sonoro & Visual Integrado
                 </div>
-                <p className="text-[11px] text-slate-600 leading-normal">
+                <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-normal">
                   Gerador rítmico nativo de estúdio via Web Audio API com latência zero (&lt;5ms), acentuação sonora do primeiro tempo, seletor de compassos (2/4, 3/4, 4/4, 6/8), botão Tap Tempo e pulso luminoso sincronizado para monitoração in-ear.
                 </p>
               </div>
             </div>
           </div>
 
-          <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
-            <h4 className="text-xs font-black uppercase tracking-wide text-slate-900 flex items-center gap-2">
-              <CheckCircle size={16} className="text-violet-600" />
+          <div className="bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 space-y-3">
+            <h4 className="text-xs font-black uppercase tracking-wide text-slate-900 dark:text-slate-100 flex items-center gap-2">
+              <CheckCircle size={16} className="text-violet-600 dark:text-violet-400" />
               Fluxo Litúrgico de Uso no Culto e Ensaios
             </h4>
-            <ol className="list-decimal list-inside text-xs text-slate-600 space-y-1.5 leading-relaxed font-medium">
+            <ol className="list-decimal list-inside text-xs text-slate-600 dark:text-slate-300 space-y-1.5 leading-relaxed font-medium">
               <li>O ministro de louvor cria a pasta litúrgica da reunião (ex: "Culto de Santa Ceia") e insere os hinos e cânticos.</li>
               <li>A equipe musical abre a pasta no tablet, celular ou notebook e confere o tom e o andamento (BPM) das canções.</li>
               <li>Violonistas e solistas ajustam o capotraste e a tonalidade ideal diretamente na cifra, sem alterar a partitura dos demais.</li>
@@ -2394,69 +2394,69 @@ Responda pura e estritamente com o objeto JSON estruturado acima para que eu pos
       category: 'Segurança',
       content: (
         <div className="space-y-6">
-          <div className="bg-gradient-to-r from-emerald-50 to-teal-50 border border-emerald-200 rounded-2xl p-4 space-y-3">
-            <div className="flex items-center justify-between border-b border-emerald-200/60 pb-3">
+          <div className="bg-gradient-to-r from-emerald-50 dark:from-emerald-950/40 to-teal-50 dark:to-teal-950/30 border border-emerald-200 dark:border-emerald-800/70 rounded-2xl p-4 space-y-3">
+            <div className="flex items-center justify-between border-b border-emerald-200/60 dark:border-emerald-800/70 pb-3">
               <div>
-                <h3 className="text-base font-black text-slate-900 tracking-tight flex items-center gap-2">
-                  <Smartphone className="text-emerald-600" size={22} />
+                <h3 className="text-base font-black text-slate-900 dark:text-slate-100 tracking-tight flex items-center gap-2">
+                  <Smartphone className="text-emerald-600 dark:text-emerald-400" size={22} />
                   Auditoria de Aparelhos SaaS & Telemetria em Tempo Real (100% Real)
                 </h3>
-                <p className="text-xs text-emerald-800 font-semibold mt-0.5">Identificação Contínua de Hardware, IP Público Verídico, Status Online e Notificações Criptografadas</p>
+                <p className="text-xs text-emerald-800 dark:text-emerald-300 font-semibold mt-0.5">Identificação Contínua de Hardware, IP Público Verídico, Status Online e Notificações Criptografadas</p>
               </div>
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-emerald-600 text-white shadow-xs">
                 Versão v14.0.0
               </span>
             </div>
 
-            <p className="text-xs text-slate-700 leading-relaxed font-medium">
-              O módulo de **Auditoria de Aparelhos SaaS** opera em regime de telemetria autêntica, eliminando quaisquer dados simulados ou estáticos. Toda a informação apresentada no painel provém de sessões criptografadas ativas registradas na coleção <code className="text-emerald-800 font-bold bg-white/70 px-1 py-0.5 rounded text-[11px]">dispositivos_conectados</code> no Firestore, com atualização instantânea via ouvintes reativos (<code className="text-emerald-800 font-bold bg-white/70 px-1 py-0.5 rounded text-[11px]">onSnapshot</code>).
+            <p className="text-xs text-slate-700 dark:text-slate-200 leading-relaxed font-medium">
+              O módulo de **Auditoria de Aparelhos SaaS** opera em regime de telemetria autêntica, eliminando quaisquer dados simulados ou estáticos. Toda a informação apresentada no painel provém de sessões criptografadas ativas registradas na coleção <code className="text-emerald-800 dark:text-emerald-300 font-bold bg-white/70 dark:bg-slate-900 px-1 py-0.5 rounded text-[11px]">dispositivos_conectados</code> no Firestore, com atualização instantânea via ouvintes reativos (<code className="text-emerald-800 dark:text-emerald-300 font-bold bg-white/70 dark:bg-slate-900 px-1 py-0.5 rounded text-[11px]">onSnapshot</code>).
             </p>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 pt-4">
-              <div className="bg-white/90 p-3.5 rounded-2xl border border-emerald-100 shadow-2xs space-y-1">
-                <div className="flex items-center gap-2 text-slate-900 font-black text-xs">
+              <div className="bg-white/90 dark:bg-slate-900 p-3.5 rounded-2xl border border-emerald-100 dark:border-emerald-800/70 shadow-2xs space-y-1">
+                <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100 font-black text-xs">
                   <span className="w-2 h-2 rounded-full bg-emerald-500"></span> Resolução de IP & Geolocalização Física
                 </div>
-                <p className="text-[11px] text-slate-600 leading-normal">
-                  Identificação do endereço IP de internet público real do terminal através do endpoint nativo <code className="text-indigo-700 font-semibold">/api/client-info</code>, mapeando cidade, unidade federativa e provedor de acesso com total acurácia para auditoria ministerial.
+                <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-normal">
+                  Identificação do endereço IP de internet público real do terminal através do endpoint nativo <code className="text-indigo-700 dark:text-indigo-300 font-semibold">/api/client-info</code>, mapeando cidade, unidade federativa e provedor de acesso com total acurácia para auditoria ministerial.
                 </p>
               </div>
 
-              <div className="bg-white/90 p-3.5 rounded-2xl border border-emerald-100 shadow-2xs space-y-1">
-                <div className="flex items-center gap-2 text-slate-900 font-black text-xs">
+              <div className="bg-white/90 dark:bg-slate-900 p-3.5 rounded-2xl border border-emerald-100 dark:border-emerald-800/70 shadow-2xs space-y-1">
+                <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100 font-black text-xs">
                   <span className="w-2 h-2 rounded-full bg-teal-500"></span> Identificação do Terminal do Operador
                 </div>
-                <p className="text-[11px] text-slate-600 leading-normal">
-                  Distinção visual imediata entre o aparelho utilizado pelo operador no momento (sinalizado com tag animada <span className="text-emerald-700 font-bold bg-emerald-100 px-1 py-0.5 rounded text-[10px]">Este Aparelho</span>) e os demais smartphones ou computadores autorizados da congregação.
+                <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-normal">
+                  Distinção visual imediata entre o aparelho utilizado pelo operador no momento (sinalizado com tag animada <span className="text-emerald-700 dark:text-emerald-300 font-bold bg-emerald-100 dark:bg-emerald-950/60 px-1 py-0.5 rounded text-[10px]">Este Aparelho</span>) e os demais smartphones ou computadores autorizados da congregação.
                 </p>
               </div>
 
-              <div className="bg-white/90 p-3.5 rounded-2xl border border-emerald-100 shadow-2xs space-y-1">
-                <div className="flex items-center gap-2 text-slate-900 font-black text-xs">
+              <div className="bg-white/90 dark:bg-slate-900 p-3.5 rounded-2xl border border-emerald-100 dark:border-emerald-800/70 shadow-2xs space-y-1">
+                <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100 font-black text-xs">
                   <span className="w-2 h-2 rounded-full bg-indigo-500"></span> Gestão Multicanal de Notificações Push
                 </div>
-                <p className="text-[11px] text-slate-600 leading-normal">
+                <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-normal">
                   Auditoria de canais ativos de comunicação institucional criptografada: Web Push W3C com chaves públicas VAPID, Firebase Cloud Messaging (FCM) e sessões integradas ao Portal do Membro via Progressive Web App (PWA).
                 </p>
               </div>
 
-              <div className="bg-white/90 p-3.5 rounded-2xl border border-emerald-100 shadow-2xs space-y-1">
-                <div className="flex items-center gap-2 text-slate-900 font-black text-xs">
+              <div className="bg-white/90 dark:bg-slate-900 p-3.5 rounded-2xl border border-emerald-100 dark:border-emerald-800/70 shadow-2xs space-y-1">
+                <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100 font-black text-xs">
                   <span className="w-2 h-2 rounded-full bg-amber-500"></span> Pareamento Rápido via QR Code
                 </div>
-                <p className="text-[11px] text-slate-600 leading-normal">
+                <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-normal">
                   Conexão simplificada de novos tablets ou celulares de obreiros e líderes de departamento através de leitura direta de QR Code na tela, permitindo instalação de atalho nativo e sincronização segura com a Sede.
                 </p>
               </div>
             </div>
           </div>
 
-          <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
-            <h4 className="text-xs font-black uppercase tracking-wide text-slate-900 flex items-center gap-2">
-              <CheckCircle size={16} className="text-emerald-600" />
+          <div className="bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 space-y-3">
+            <h4 className="text-xs font-black uppercase tracking-wide text-slate-900 dark:text-slate-100 flex items-center gap-2">
+              <CheckCircle size={16} className="text-emerald-600 dark:text-emerald-400" />
               Diretrizes de Segurança & Desconexão Remota
             </h4>
-            <ol className="list-decimal list-inside text-xs text-slate-600 space-y-1.5 leading-relaxed font-medium">
+            <ol className="list-decimal list-inside text-xs text-slate-600 dark:text-slate-300 space-y-1.5 leading-relaxed font-medium">
               <li>Caso um aparelho cadastrado seja extraviado ou um operador seja desligado do ministério, o administrador MASTER pode revogar a credencial com um único clique.</li>
               <li>A sessão é encerrada na nuvem e o aparelho perderá permissão para receber ordens de serviço, mensagens e dados sigilosos da tesouraria ou rol de membros.</li>
               <li>O sistema mantém trilhas de auditoria criptografadas protegidas pela LGPD (Lei 13.709/2018) e Lei do Software (Lei 9.609/1998).</li>
@@ -2492,44 +2492,44 @@ Responda pura e estritamente com o objeto JSON estruturado acima para que eu pos
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-2">
-              <div className="p-2.5 rounded-xl bg-amber-50 text-amber-600 w-fit">
+            <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-2">
+              <div className="p-2.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 w-fit">
                 <Music size={22} />
               </div>
-              <h4 className="text-xs font-black text-slate-900 uppercase tracking-wide">Cifras 100% Integrais (Sem Cortes)</h4>
-              <p className="text-[11px] text-slate-600 leading-relaxed">
+              <h4 className="text-xs font-black text-slate-900 dark:text-slate-100 uppercase tracking-wide">Cifras 100% Integrais (Sem Cortes)</h4>
+              <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
                 Todas as músicas do repertório e hinos da Harpa Cristã contêm a estrutura completa: [Intro], [Verso 1], [Pré-Refrão], [Refrão], [Verso 2], [Ponte], [Refrão Final] e [Outro]. Canções salvas anteriormente em formato reduzido recebem auto-upgrade transparente.
               </p>
             </div>
 
-            <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-2">
-              <div className="p-2.5 rounded-xl bg-emerald-50 text-emerald-600 w-fit">
+            <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-2">
+              <div className="p-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 w-fit">
                 <BookOpen size={22} />
               </div>
-              <h4 className="text-xs font-black text-slate-900 uppercase tracking-wide">Revista EBD Estruturada</h4>
-              <p className="text-[11px] text-slate-600 leading-relaxed">
+              <h4 className="text-xs font-black text-slate-900 dark:text-slate-100 uppercase tracking-wide">Revista EBD Estruturada</h4>
+              <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
                 Metadados completos: Título da Revista, Trimestre, Turma, Editora, Data da Lição, Número e Título. Permite importar capa direto do computador (com compressão rápida) ou via busca web, gerando conteúdo exegético e histórico aprofundado.
               </p>
             </div>
 
-            <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-2">
-              <div className="p-2.5 rounded-xl bg-indigo-50 text-indigo-600 w-fit">
+            <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-2">
+              <div className="p-2.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400 w-fit">
                 <Bell size={22} />
               </div>
-              <h4 className="text-xs font-black text-slate-900 uppercase tracking-wide">Janela de Novidades no Login</h4>
-              <p className="text-[11px] text-slate-600 leading-relaxed">
+              <h4 className="text-xs font-black text-slate-900 dark:text-slate-100 uppercase tracking-wide">Janela de Novidades no Login</h4>
+              <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
                 Sempre que uma nova atualização é disponibilizada, o operador ou membro recebe uma janela ilustrada logo após autenticar-se. Ao fechar a janela, a confirmação é gravada para que não torne a aparecer até o próximo update oficial.
               </p>
             </div>
           </div>
 
-          <div className="bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-3">
-            <h4 className="text-xs font-black uppercase tracking-wide text-slate-900 flex items-center gap-2">
-              <CheckCircle size={16} className="text-emerald-600" />
+          <div className="bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 space-y-3">
+            <h4 className="text-xs font-black uppercase tracking-wide text-slate-900 dark:text-slate-100 flex items-center gap-2">
+              <CheckCircle size={16} className="text-emerald-600 dark:text-emerald-400" />
               Como Consultar as Notas de Atualização Manualmente
             </h4>
-            <p className="text-xs text-slate-600 leading-relaxed font-medium">
-              Mesmo após fechar a janela automática de atualização, qualquer usuário pode revisitar o resumo de novidades a qualquer momento clicando no botão com ícone de brilho (<strong className="text-indigo-600">NOVO</strong>) na barra superior ou clicando sobre o selo de versão (<strong className="text-emerald-700">GIPP Versão 14.0.0</strong>) no rodapé da tela de login.
+            <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
+              Mesmo após fechar a janela automática de atualização, qualquer usuário pode revisitar o resumo de novidades a qualquer momento clicando no botão com ícone de brilho (<strong className="text-indigo-600 dark:text-indigo-400">NOVO</strong>) na barra superior ou clicando sobre o selo de versão (<strong className="text-emerald-700 dark:text-emerald-300">GIPP Versão 14.0.0</strong>) no rodapé da tela de login.
             </p>
           </div>
         </div>
@@ -2544,57 +2544,57 @@ Responda pura e estritamente com o objeto JSON estruturado acima para que eu pos
       content: (
         <div className="space-y-6">
           <div className="border-b border-indigo-50 pb-3">
-            <h3 className="text-base font-black text-slate-800">Perguntas Frequentes (FAQ Geral)</h3>
-            <p className="text-xs text-slate-500 font-medium">Respostas diretas e resoluções para as dúvidas operacionais e eclesiásticas mais comuns dos obreiros e secretários.</p>
+            <h3 className="text-base font-black text-slate-800 dark:text-slate-100">Perguntas Frequentes (FAQ Geral)</h3>
+            <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">Respostas diretas e resoluções para as dúvidas operacionais e eclesiásticas mais comuns dos obreiros e secretários.</p>
           </div>
 
           <div className="space-y-3.5">
-            <details className="group border border-slate-200 rounded-2xl p-4 bg-white hover:bg-slate-50/50 transition-all cursor-pointer">
-              <summary className="flex justify-between items-center text-xs font-black text-slate-800 uppercase tracking-wider list-none outline-none">
+            <details className="group border border-slate-200 dark:border-slate-800 rounded-2xl p-4 bg-white dark:bg-slate-900 hover:bg-slate-50/50 dark:hover:bg-slate-800 transition-all cursor-pointer">
+              <summary className="flex justify-between items-center text-xs font-black text-slate-800 dark:text-slate-100 uppercase tracking-wider list-none outline-none">
                 <span>1. Como conciliar o extrato bancário usando o arquivo de fluxo OFX?</span>
-                <span className="text-indigo-600 transition-transform duration-300 group-open:rotate-180">▼</span>
+                <span className="text-indigo-600 dark:text-indigo-400 transition-transform duration-300 group-open:rotate-180">▼</span>
               </summary>
-              <p className="mt-3 text-xs text-slate-600 leading-relaxed font-medium pl-2 border-l-2 border-indigo-500">
+              <p className="mt-3 text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-medium pl-2 border-l-2 border-indigo-500">
                 Acesse o **Módulo de Tesouraria e Finanças**, clique na aba **Importação OFX**, selecione o arquivo gerado pelo internet banking da igreja e faça o upload. O GIPP irá analisar eletronicamente cada débito e crédito, permitindo associar entradas diretamente com os dízimos e as saídas com as despesas, gerando balancetes contábeis precisos e auditáveis.
               </p>
             </details>
 
-            <details className="group border border-slate-200 rounded-2xl p-4 bg-white hover:bg-slate-50/50 transition-all cursor-pointer">
-              <summary className="flex justify-between items-center text-xs font-black text-slate-800 uppercase tracking-wider list-none outline-none">
+            <details className="group border border-slate-200 dark:border-slate-800 rounded-2xl p-4 bg-white dark:bg-slate-900 hover:bg-slate-50/50 dark:hover:bg-slate-800 transition-all cursor-pointer">
+              <summary className="flex justify-between items-center text-xs font-black text-slate-800 dark:text-slate-100 uppercase tracking-wider list-none outline-none">
                 <span>2. Como funciona o controle descentralizado das sub-congregações filiais?</span>
-                <span className="text-indigo-600 transition-transform duration-300 group-open:rotate-180">▼</span>
+                <span className="text-indigo-600 dark:text-indigo-400 transition-transform duration-300 group-open:rotate-180">▼</span>
               </summary>
-              <p className="mt-3 text-xs text-slate-600 leading-relaxed font-medium pl-2 border-l-2 border-indigo-500">
+              <p className="mt-3 text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-medium pl-2 border-l-2 border-indigo-500">
                 No GIPP, cada congregação filha possui um perfil administrativo exclusivo. Os obreiros locais podem lançar dízimos, despesas de custeio locais e cadastrar membros daquela filial. Todavia, em consonância com as regras da CGADB, o CNPJ permanece centralizado na Sede Geral, que consolida todos os lançamentos para relatórios fiscais integrais.
               </p>
             </details>
 
-            <details className="group border border-slate-200 rounded-2xl p-4 bg-white hover:bg-slate-50/50 transition-all cursor-pointer">
-              <summary className="flex justify-between items-center text-xs font-black text-slate-800 uppercase tracking-wider list-none outline-none">
+            <details className="group border border-slate-200 dark:border-slate-800 rounded-2xl p-4 bg-white dark:bg-slate-900 hover:bg-slate-50/50 dark:hover:bg-slate-800 transition-all cursor-pointer">
+              <summary className="flex justify-between items-center text-xs font-black text-slate-800 dark:text-slate-100 uppercase tracking-wider list-none outline-none">
                 <span>3. Como emitir a Credencial de Membro e Obreiro com validação via QR Code?</span>
-                <span className="text-indigo-600 transition-transform duration-300 group-open:rotate-180">▼</span>
+                <span className="text-indigo-600 dark:text-indigo-400 transition-transform duration-300 group-open:rotate-180">▼</span>
               </summary>
-              <p className="mt-3 text-xs text-slate-600 leading-relaxed font-medium pl-2 border-l-2 border-indigo-500">
+              <p className="mt-3 text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-medium pl-2 border-l-2 border-indigo-500">
                 No **Módulo da Secretaria (Fichas)**, localize a pessoa desejada, clique em **Opções** e escolha **Gerar Credencial / ID Digital**. O sistema gera instantaneamente um arquivo PDF com o brasão oficial da igreja, as informações de cargo eclesiástico e um QR Code inviolável. Qualquer smartphone que ler este QR Code acessará um validador seguro do GIPP, certificando o status ativo do obreiro ou membro.
               </p>
             </details>
 
-            <details className="group border border-slate-200 rounded-2xl p-4 bg-white hover:bg-slate-50/50 transition-all cursor-pointer">
-              <summary className="flex justify-between items-center text-xs font-black text-slate-800 uppercase tracking-wider list-none outline-none">
+            <details className="group border border-slate-200 dark:border-slate-800 rounded-2xl p-4 bg-white dark:bg-slate-900 hover:bg-slate-50/50 dark:hover:bg-slate-800 transition-all cursor-pointer">
+              <summary className="flex justify-between items-center text-xs font-black text-slate-800 dark:text-slate-100 uppercase tracking-wider list-none outline-none">
                 <span>4. Como funciona o bloqueio ou reativação rápida de um operador do sistema?</span>
-                <span className="text-indigo-600 transition-transform duration-300 group-open:rotate-180">▼</span>
+                <span className="text-indigo-600 dark:text-indigo-400 transition-transform duration-300 group-open:rotate-180">▼</span>
               </summary>
-              <p className="mt-3 text-xs text-slate-600 leading-relaxed font-medium pl-2 border-l-2 border-indigo-500">
+              <p className="mt-3 text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-medium pl-2 border-l-2 border-indigo-500">
                 O administrador MASTER da igreja Sede tem controle total sobre os perfis operacionais no **Módulo de Usuários**. Se um obreiro mudar de congregação ou for temporariamente suspenso, o administrador MASTER pode abrir o cadastro do usuário, ativar a chave de **Bloqueado** e salvar. A conta de operador perderá o acesso instantaneamente. Para reativar o perfil, basta desativar a chave de bloqueio e o operador terá seus acessos originais devolvidos.
               </p>
             </details>
 
-            <details className="group border border-slate-200 rounded-2xl p-4 bg-white hover:bg-slate-50/50 transition-all cursor-pointer">
-              <summary className="flex justify-between items-center text-xs font-black text-slate-800 uppercase tracking-wider list-none outline-none">
+            <details className="group border border-slate-200 dark:border-slate-800 rounded-2xl p-4 bg-white dark:bg-slate-900 hover:bg-slate-50/50 dark:hover:bg-slate-800 transition-all cursor-pointer">
+              <summary className="flex justify-between items-center text-xs font-black text-slate-800 dark:text-slate-100 uppercase tracking-wider list-none outline-none">
                 <span>5. Onde encontro o suporte dogmático da Declaração de Fé da CGADB?</span>
-                <span className="text-indigo-600 transition-transform duration-300 group-open:rotate-180">▼</span>
+                <span className="text-indigo-600 dark:text-indigo-400 transition-transform duration-300 group-open:rotate-180">▼</span>
               </summary>
-              <p className="mt-3 text-xs text-slate-600 leading-relaxed font-medium pl-2 border-l-2 border-indigo-500">
+              <p className="mt-3 text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-medium pl-2 border-l-2 border-indigo-500">
                 No **Módulo da Universidade Teológica**, além das lições didáticas da grade, o estudante conta com o **Guia Dogmático da CGADB** integrado diretamente na aba **Anotações**. Lá estão resumidos os 24 capítulos fundamentais da doutrina assembleiana com suas respectivas referências bíblicas exegéticas. O estudante pode consultar e copiar o resumo de cada dogma de fé com um único clique para apoiar seus sermões ou trabalhos acadêmicos.
               </p>
             </details>
@@ -2891,9 +2891,9 @@ Responda pura e estritamente com o objeto JSON estruturado acima para que eu pos
         </div>
 
         {/* Sumário */}
-        <div className="bg-white p-8 md:p-12 rounded-[2.5rem] border border-slate-150 shadow-sm print-page-break">
-          <h2 className="text-2xl font-black text-slate-800 tracking-tight mb-6 flex items-center gap-2">
-            <Layers size={22} className="text-indigo-600" />
+        <div className="bg-white dark:bg-slate-900 p-8 md:p-12 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm print-page-break">
+          <h2 className="text-2xl font-black text-slate-800 dark:text-slate-100 tracking-tight mb-6 flex items-center gap-2">
+            <Layers size={22} className="text-indigo-600 dark:text-indigo-400" />
             Sumário Técnico do Manual GIPP
           </h2>
           <p className="text-xs text-slate-400 font-semibold mb-8 leading-normal">
@@ -2904,11 +2904,11 @@ Responda pura e estritamente com o objeto JSON estruturado acima para que eu pos
               <a 
                 href={`#chap_${sec.id}`}
                 key={sec.id}
-                className="flex items-center justify-between p-3.5 hover:bg-slate-50 border border-slate-100 rounded-2xl group transition-all"
+                className="flex items-center justify-between p-3.5 hover:bg-slate-50 dark:hover:bg-slate-800 border border-slate-100 dark:border-slate-800 rounded-2xl group transition-all"
               >
                 <div className="flex items-center gap-3.5">
                   <span className="text-xs font-black font-mono text-indigo-500 w-6">{(idx + 1).toString().padStart(2, '0')}.</span>
-                  <span className="text-xs font-extrabold text-slate-700 group-hover:text-indigo-600 transition-colors">{sec.title}</span>
+                  <span className="text-xs font-extrabold text-slate-700 dark:text-slate-200 group-hover:text-indigo-600 transition-colors">{sec.title}</span>
                 </div>
                 <div className="flex items-center gap-2 text-[10px] font-bold text-slate-400">
                   <span className="uppercase tracking-wider">Capítulo {sec.category}</span>
@@ -2944,33 +2944,33 @@ Responda pura e estritamente com o objeto JSON estruturado acima para que eu pos
             <div 
               id={`chap_${sec.id}`}
               key={sec.id}
-              className="bg-white p-8 md:p-12 rounded-[2.5rem] border border-slate-150 shadow-sm space-y-8 print-page-break relative text-left"
+              className="bg-white dark:bg-slate-900 p-8 md:p-12 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-8 print-page-break relative text-left"
             >
               {/* Floating ID badge */}
-              <div className="flex justify-between items-start border-b border-slate-100 pb-5">
+              <div className="flex justify-between items-start border-b border-slate-100 dark:border-slate-800 pb-5">
                 <div>
-                  <span className="text-[10px] font-black uppercase text-indigo-600 tracking-wider bg-indigo-50 py-1.5 px-3.5 rounded-full inline-block">
+                  <span className="text-[10px] font-black uppercase text-indigo-600 dark:text-indigo-400 tracking-wider bg-indigo-50 dark:bg-indigo-950/40 py-1.5 px-3.5 rounded-full inline-block">
                     Capítulo {(idx + 1).toString().padStart(2, '0')} — {sec.category.toUpperCase()}
                   </span>
-                  <h2 className="text-2xl font-black text-slate-800 tracking-tight mt-3">
+                  <h2 className="text-2xl font-black text-slate-800 dark:text-slate-100 tracking-tight mt-3">
                     {sec.title}
                   </h2>
                 </div>
-                <div className="p-3 bg-slate-50 border border-slate-150 rounded-2xl text-slate-400">
-                  <sec.icon size={22} className="text-indigo-600" />
+                <div className="p-3 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-2xl text-slate-400">
+                  <sec.icon size={22} className="text-indigo-600 dark:text-indigo-400" />
                 </div>
               </div>
 
               {/* General introductory text from sec.content */}
-              <div className="text-xs text-slate-600 font-semibold leading-relaxed space-y-4">
+              <div className="text-xs text-slate-600 dark:text-slate-300 font-semibold leading-relaxed space-y-4">
                 {sec.content}
               </div>
 
               {/* Sub-modules expanded list */}
               {submods.length > 0 && (
-                <div className="space-y-8 pt-6 border-t border-slate-100">
-                  <h3 className="text-xs font-black text-slate-800 uppercase tracking-widest flex items-center gap-1.5">
-                    <Layers size={14} className="text-indigo-600" />
+                <div className="space-y-8 pt-6 border-t border-slate-100 dark:border-slate-800">
+                  <h3 className="text-xs font-black text-slate-800 dark:text-slate-100 uppercase tracking-widest flex items-center gap-1.5">
+                    <Layers size={14} className="text-indigo-600 dark:text-indigo-400" />
                     Guias Operacionais de Sub-módulos ({submods.length} Recursos)
                   </h3>
 
@@ -2981,28 +2981,28 @@ Responda pura e estritamente com o objeto JSON estruturado acima para que eu pos
                       return (
                         <div 
                           key={sm.id} 
-                          className="bg-slate-50/50 p-6 rounded-2xl border border-slate-200/60 space-y-5 text-left"
+                          className="bg-slate-50/50 dark:bg-slate-800/50 p-6 rounded-2xl border border-slate-200/60 dark:border-slate-800 space-y-5 text-left"
                         >
                           {/* Submod Header */}
                           <div className="flex items-center justify-between flex-wrap gap-2">
                             <div>
-                              <span className="text-[9px] font-black font-mono text-indigo-600 uppercase tracking-wider block">GIPP-{sm.id.toUpperCase()}</span>
-                              <h4 className="text-sm font-black text-slate-800 leading-tight">{sm.name}</h4>
+                              <span className="text-[9px] font-black font-mono text-indigo-600 dark:text-indigo-400 uppercase tracking-wider block">GIPP-{sm.id.toUpperCase()}</span>
+                              <h4 className="text-sm font-black text-slate-800 dark:text-slate-100 leading-tight">{sm.name}</h4>
                             </div>
-                            <span className="text-[9px] font-black text-slate-400 uppercase tracking-widest bg-white border border-slate-150/80 px-2 py-0.5 rounded">
+                            <span className="text-[9px] font-black text-slate-400 uppercase tracking-widest bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 px-2 py-0.5 rounded">
                               Disponível Offline
                             </span>
                           </div>
 
-                          <p className="text-[11.5px] text-slate-500 font-bold leading-normal">{sm.desc}</p>
+                          <p className="text-[11.5px] text-slate-500 dark:text-slate-400 font-bold leading-normal">{sm.desc}</p>
 
                           {/* Dynamic detailed sections */}
-                          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-semibold pt-2 border-t border-slate-100">
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-semibold pt-2 border-t border-slate-100 dark:border-slate-800">
                             {/* Step By Step */}
                             {details.sections.find((s: any) => s.anchor === 'operacao') && (
                               <div className="space-y-2">
-                                <h5 className="text-[10px] font-black text-slate-700 uppercase tracking-wider">Passo a Passo de Operação</h5>
-                                <ul className="space-y-1.5 pl-4 list-decimal text-[11px] text-slate-500 leading-normal">
+                                <h5 className="text-[10px] font-black text-slate-700 dark:text-slate-200 uppercase tracking-wider">Passo a Passo de Operação</h5>
+                                <ul className="space-y-1.5 pl-4 list-decimal text-[11px] text-slate-500 dark:text-slate-400 leading-normal">
                                   {details.sections.find((s: any) => s.anchor === 'operacao')?.steps?.map((step: string, sIdx: number) => (
                                     <li key={sIdx}>{step}</li>
                                   ))}
@@ -3012,11 +3012,11 @@ Responda pura e estritamente com o objeto JSON estruturado acima para que eu pos
 
                             {/* Security Role */}
                             {details.sections.find((s: any) => s.anchor === 'seguranca') && (
-                              <div className="space-y-2 bg-white/70 p-3.5 rounded-xl border border-slate-150">
-                                <h5 className="text-[10px] font-black text-amber-700 uppercase tracking-wider flex items-center gap-1">
+                              <div className="space-y-2 bg-white/70 dark:bg-slate-900 p-3.5 rounded-xl border border-slate-200 dark:border-slate-800">
+                                <h5 className="text-[10px] font-black text-amber-700 dark:text-amber-300 uppercase tracking-wider flex items-center gap-1">
                                   <Shield size={11} className="text-amber-500" /> Compliance & Governança
                                 </h5>
-                                <p className="text-[10.5px] font-black text-slate-700 font-mono">Cargo: {details.sections.find((s: any) => s.anchor === 'seguranca')?.levelRequired}</p>
+                                <p className="text-[10.5px] font-black text-slate-700 dark:text-slate-200 font-mono">Cargo: {details.sections.find((s: any) => s.anchor === 'seguranca')?.levelRequired}</p>
                                 <p className="text-[10.5px] text-slate-400 leading-relaxed font-bold">{details.sections.find((s: any) => s.anchor === 'seguranca')?.content}</p>
                               </div>
                             )}
@@ -3024,13 +3024,13 @@ Responda pura e estritamente com o objeto JSON estruturado acima para que eu pos
 
                           {/* FAQs if present */}
                           {details.sections.find((s: any) => s.anchor === 'faq')?.questions && (
-                            <div className="pt-2.5 border-t border-slate-100/65 space-y-2">
+                            <div className="pt-2.5 border-t border-slate-100/65 dark:border-slate-800 space-y-2">
                               <h5 className="text-[10px] font-black text-indigo-950 uppercase tracking-wider">Dúvidas Práticas e Respostas</h5>
                               <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-[10.5px]">
                                 {details.sections.find((s: any) => s.anchor === 'faq')?.questions?.map((item: any, fIdx: number) => (
-                                  <div key={fIdx} className="bg-indigo-50/20 p-2.5 rounded-lg border border-indigo-100/60 leading-normal">
-                                    <p className="font-extrabold text-indigo-900">P: {item.q}</p>
-                                    <p className="text-slate-500 font-bold mt-1">R: {item.a}</p>
+                                  <div key={fIdx} className="bg-indigo-50/20 dark:bg-indigo-950/40 p-2.5 rounded-lg border border-indigo-100/60 dark:border-indigo-800/70 leading-normal">
+                                    <p className="font-extrabold text-indigo-900 dark:text-indigo-200">P: {item.q}</p>
+                                    <p className="text-slate-500 dark:text-slate-400 font-bold mt-1">R: {item.a}</p>
                                   </div>
                                 ))}
                               </div>
@@ -3040,7 +3040,7 @@ Responda pura e estritamente com o objeto JSON estruturado acima para que eu pos
                           {/* Tips & Recommendations */}
                           {details.sections.find((s: any) => s.anchor === 'sugestoes')?.tips && (
                             <div className="text-[10.5px] font-bold text-slate-400/90 italic flex items-start gap-1.5 pt-1">
-                              <Sparkles size={11} className="text-amber-500 bg-amber-50 rounded p-[1px] shrink-0 inline-block mt-0.5" />
+                              <Sparkles size={11} className="text-amber-500 bg-amber-50 dark:bg-amber-950/40 rounded p-[1px] shrink-0 inline-block mt-0.5" />
                               <span>Excelência: {details.sections.find((s: any) => s.anchor === 'sugestoes')?.tips?.[0]}</span>
                             </div>
                           )}
@@ -3062,7 +3062,7 @@ Responda pura e estritamente com o objeto JSON estruturado acima para que eu pos
   return (
     <div className="space-y-6 pb-12">
       {/* Dynamic Header */}
-      <div className="relative overflow-hidden p-8 md:p-10 rounded-[2.5rem] shadow-2xl bg-gradient-to-r from-slate-900 to-indigo-950 text-white select-none">
+      <div className="relative overflow-hidden p-8 md:p-10 rounded-2xl shadow-2xl bg-gradient-to-r from-slate-900 to-indigo-950 text-white select-none">
         <div className="absolute right-0 top-0 translate-x-1/4 -translate-y-1/4 w-80 h-80 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute left-10 bottom-0 w-60 h-60 bg-purple-500/10 rounded-full blur-3xl pointer-events-none" />
         
@@ -3115,7 +3115,7 @@ Responda pura e estritamente com o objeto JSON estruturado acima para que eu pos
         {/* Table of Contents and Search Bar */}
         <div className="lg:col-span-4 space-y-6 no-print">
           {/* Search Box */}
-          <div className="glass-modern p-4 rounded-3xl border border-white/60 space-y-3 shadow-md shadow-indigo-500/[0.02] bg-white">
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 rounded-3xl border-white/60 space-y-3 shadow-md shadow-indigo-500/[0.02]">
             <label className="block text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1">Pesquisar Tópicos</label>
             <div className="relative">
               <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" size={16} />
@@ -3124,14 +3124,14 @@ Responda pura e estritamente com o objeto JSON estruturado acima para que eu pos
                 value={searchQuery}
                 onChange={e => setSearchQuery(e.target.value)}
                 placeholder="Ex. OFX, credencias, dízimo, EBD..." 
-                className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 focus:border-indigo-500 rounded-2xl text-xs font-semibold text-slate-705 placeholder-slate-400 outline-none transition-all"
+                className="w-full pl-10 pr-4 py-3 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 focus:border-indigo-500 rounded-2xl text-xs font-semibold text-slate-700 dark:text-slate-200 placeholder-slate-400 dark:placeholder-slate-500 outline-none transition-all"
               />
             </div>
           </div>
 
           {/* Interactive Index */}
-          <div className="glass-modern p-5 rounded-[2rem] border border-white/60 space-y-4 bg-white">
-            <h3 className="font-black text-xs text-slate-800 uppercase tracking-widest ml-1 flex items-center gap-1">Sumário dos Capítulos</h3>
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 rounded-2xl border-white/60 space-y-4">
+            <h3 className="font-black text-xs text-slate-800 dark:text-slate-100 uppercase tracking-widest ml-1 flex items-center gap-1">Sumário dos Capítulos</h3>
             
             <div className="space-y-1.5 max-h-[500px] overflow-y-auto custom-scrollbar">
               {filteredSections.map(sec => {
@@ -3144,11 +3144,11 @@ Responda pura e estritamente com o objeto JSON estruturado acima para que eu pos
                     className={`w-full flex items-center justify-between text-left p-3 rounded-2xl transition-all cursor-pointer ${
                       isSelected 
                         ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-500/25 scale-[1.01]' 
-                        : 'bg-white hover:bg-indigo-50/50 text-slate-600 hover:text-indigo-600 border border-slate-100'
+                        : 'bg-white dark:bg-slate-900 hover:bg-indigo-50/50 dark:hover:bg-indigo-950/60 text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-300 border border-slate-100 dark:border-slate-800'
                     }`}
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <div className={`p-2 rounded-xl shrink-0 ${isSelected ? 'bg-white/20 text-white' : 'bg-slate-50 text-slate-400'}`}>
+                      <div className={`p-2 rounded-xl shrink-0 ${isSelected ? 'bg-white/20 text-white' : 'bg-slate-50 dark:bg-slate-800/50 text-slate-400'}`}>
                         <ItemIcon size={16} />
                       </div>
                       <div className="min-w-0">
@@ -3171,21 +3171,21 @@ Responda pura e estritamente com o objeto JSON estruturado acima para que eu pos
         </div>
 
         {/* Content viewer */}
-        <div className="lg:col-span-8 glass-modern p-6 sm:p-10 rounded-[2.5rem] border border-white/60 space-y-6 shadow-sm min-h-[500px] bg-white">
-          <div className="border-b border-slate-100 pb-5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+        <div className="lg:col-span-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-10 rounded-2xl border-white/60 space-y-6 shadow-sm min-h-[500px]">
+          <div className="border-b border-slate-100 dark:border-slate-800 pb-5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
             <div className="space-y-1">
-              <span className="text-[10px] font-black uppercase text-indigo-600 tracking-wider bg-indigo-50 py-1.5 px-3.5 rounded-full inline-block">
+              <span className="text-[10px] font-black uppercase text-indigo-600 dark:text-indigo-400 tracking-wider bg-indigo-50 dark:bg-indigo-950/40 py-1.5 px-3.5 rounded-full inline-block">
                 {selectedSubModule ? 'Assessoria IA GIPP' : `Seção ${activeContent.category}`}
               </span>
-              <h2 className="text-2xl font-black text-slate-800 tracking-tight mt-2 flex items-center gap-2">
+              <h2 className="text-2xl font-black text-slate-800 dark:text-slate-100 tracking-tight mt-2 flex items-center gap-2">
                 {selectedSubModule ? (
                   <>
-                    <Sparkles size={24} className="text-indigo-600 animate-pulse" />
+                    <Sparkles size={24} className="text-indigo-600 dark:text-indigo-400" />
                     Módulo GIPP-{selectedSubModule.id.toUpperCase()}
                   </>
                 ) : (
                   <>
-                    <activeContent.icon size={24} className="text-indigo-600" />
+                    <activeContent.icon size={24} className="text-indigo-600 dark:text-indigo-400" />
                     {activeContent.title}
                   </>
                 )}
@@ -3225,7 +3225,7 @@ Responda pura e estritamente com o objeto JSON estruturado acima para que eu pos
           </div>
 
           {/* Nav buttons inside pages */}
-          <div className="border-t border-slate-100 pt-6 flex justify-between items-center text-xs font-bold text-slate-500 no-print">
+          <div className="border-t border-slate-100 dark:border-slate-800 pt-6 flex justify-between items-center text-xs font-bold text-slate-500 dark:text-slate-400 no-print">
             <span>Página de Consulta Dinâmica</span>
             <div className="flex gap-2">
               {manualData.map((sec, idx) => {
@@ -3234,7 +3234,7 @@ Responda pura e estritamente com o objeto JSON estruturado acima para que eu pos
                   <button 
                     key={sec.id} 
                     onClick={() => { setActiveSection(sec.id); setSelectedSubModule(null); }} 
-                    className={`w-3 h-3 rounded-full transition-all cursor-pointer ${isSelected ? 'bg-indigo-600 scale-125 shadow-sm' : 'bg-slate-200 hover:bg-slate-300'}`} 
+                    className={`w-3 h-3 rounded-full transition-all cursor-pointer ${isSelected ? 'bg-indigo-600 scale-125 shadow-sm' : 'bg-slate-200 dark:bg-slate-700 hover:bg-slate-300'}`} 
                     title={sec.shortTitle}
                   />
                 );
@@ -3251,7 +3251,7 @@ Responda pura e estritamente com o objeto JSON estruturado acima para que eu pos
         <div className={`fixed inset-0 z-[20000] flex flex-col overflow-hidden animate-fadeIn ${
           readingContrast === 'high' ? 'bg-black text-white' : 
           readingContrast === 'sepia' ? 'bg-[#f4eccf] text-[#433422]' : 
-          'bg-[#f4f1ea] text-slate-900'
+          'bg-[#f4f1ea] text-slate-900 dark:text-slate-100'
         }`}>
           {/* Control Panel Bar */}
           <div className="border-b border-white/10 px-6 py-4 flex flex-col md:flex-row justify-between items-center gap-4 shadow-md bg-slate-900 text-white select-none shrink-0">

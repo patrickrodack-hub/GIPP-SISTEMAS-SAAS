@@ -1310,7 +1310,7 @@ const ModuleMarketingSocial: React.FC = () => {
                 </div>
                 <div className="flex items-center gap-3">
                     <span className="bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 px-3.5 py-1.5 rounded-2xl text-xs font-extrabold flex items-center gap-1.5">
-                        <span className="w-2 h-2 rounded-full bg-indigo-400 animate-pulse"></span>
+                        <span className="w-2 h-2 rounded-full bg-indigo-400"></span>
                         Disparador GIPP Ativo
                     </span>
                     <span className="bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-3.5 py-1.5 rounded-2xl text-xs font-extrabold flex items-center gap-1.5">
@@ -1353,15 +1353,15 @@ const ModuleMarketingSocial: React.FC = () => {
             </div>
 
             {/* --- CONTEÚDO PRINCIPAL --- */}
-            <div className="glass-modern p-6 md:p-8 rounded-[2.5rem] flex-1 overflow-y-auto custom-scrollbar border border-slate-200/80 shadow-md bg-white/70 backdrop-blur-md">
+            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 md:p-8 rounded-2xl flex-1 overflow-y-auto custom-scrollbar shadow-sm">
                 
                 {/* === ABA: CENTRAL DE GESTÃO E FILA REAL === */}
                 {activeTab === 'gestao' && (
                     <div className="space-y-6 animate-entrance">
                         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                             <div>
-                                <h3 className="text-xl font-black text-slate-800 font-[Outfit]">Gerenciador de Postagens em Redes Sociais</h3>
-                                <p className="text-xs text-slate-500 font-bold">Acompanhe métricas, visualizações orgânicas, curtidas e cliques de todos os posts agendados e disparados no sistema.</p>
+                                <h3 className="text-xl font-black text-slate-800 dark:text-slate-100 font-[Outfit]">Gerenciador de Postagens em Redes Sociais</h3>
+                                <p className="text-xs text-slate-500 dark:text-slate-400 font-bold">Acompanhe métricas, visualizações orgânicas, curtidas e cliques de todos os posts agendados e disparados no sistema.</p>
                             </div>
                             <div className="flex gap-2 w-full sm:w-auto">
                                 <button 
@@ -1372,7 +1372,7 @@ const ModuleMarketingSocial: React.FC = () => {
                                 </button>
                                 <button 
                                     onClick={() => setActiveTab('dashboard')}
-                                    className="flex-1 sm:flex-none bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-black px-4 py-2.5 rounded-xl flex items-center justify-center gap-2 transition-all border border-slate-200"
+                                    className="flex-1 sm:flex-none bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-black px-4 py-2.5 rounded-xl flex items-center justify-center gap-2 transition-all border border-slate-200 dark:border-slate-800"
                                 >
                                     <TrendingUp size={14} /> Ver Métricas Consolidadas
                                 </button>
@@ -1380,15 +1380,15 @@ const ModuleMarketingSocial: React.FC = () => {
                         </div>
 
                         {/* Filtros da Esteira */}
-                        <div className="flex gap-1.5 bg-slate-100 p-1 rounded-2xl w-fit">
+                        <div className="flex gap-1.5 bg-slate-100 dark:bg-slate-800 p-1 rounded-2xl w-fit">
                             {(['Todos', 'Pendente', 'Disparado'] as const).map(status => (
                                 <button
                                     key={status}
                                     onClick={() => setFilterStatus(status)}
                                     className={`px-4 py-1.5 rounded-xl text-xs font-black transition-all ${
                                         filterStatus === status 
-                                        ? 'bg-white text-slate-800 shadow-sm' 
-                                        : 'text-slate-500 hover:text-slate-800'
+                                        ? 'bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 shadow-sm' 
+                                        : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-100'
                                     }`}
                                 >
                                     {status}
@@ -1403,7 +1403,7 @@ const ModuleMarketingSocial: React.FC = () => {
                                 const isDispatched = item.status === 'Disparado';
                                 
                                 return (
-                                    <div key={item.id} className="bg-white border border-slate-200 p-5 rounded-[2rem] shadow-sm flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 transition-all hover:border-slate-300">
+                                    <div key={item.id} className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 rounded-2xl shadow-sm flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 transition-all hover:border-slate-300 dark:hover:border-slate-600">
                                         
                                         {/* Informações Básicas */}
                                         <div className="flex items-start gap-4 flex-1">
@@ -1412,48 +1412,48 @@ const ModuleMarketingSocial: React.FC = () => {
                                             </div>
                                             <div className="space-y-1 overflow-hidden">
                                                 <div className="flex flex-wrap items-center gap-2">
-                                                    <span className="font-black text-sm text-slate-800 leading-none">Módulo: {item.moduleName}</span>
+                                                    <span className="font-black text-sm text-slate-800 dark:text-slate-100 leading-none">Módulo: {item.moduleName}</span>
                                                     <span className={`text-[9px] font-extrabold px-2 py-0.5 rounded-md leading-none ${
-                                                        isDispatched ? 'bg-emerald-50 text-emerald-600 border border-emerald-100' : 'bg-amber-50 text-amber-600 border border-amber-100'
+                                                        isDispatched ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 border border-emerald-100 dark:border-emerald-800/70' : 'bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 border border-amber-100 dark:border-amber-800/70'
                                                     }`}>
                                                         {item.status}
                                                     </span>
                                                     <span className="text-[10px] text-slate-400 font-bold capitalize">@{item.platform}</span>
                                                 </div>
-                                                <p className="text-xs text-slate-500 font-bold uppercase tracking-wider">{item.postType}</p>
-                                                <p className="text-xs text-slate-600 font-medium leading-relaxed max-w-[550px] line-clamp-2 italic">{item.copyText}</p>
+                                                <p className="text-xs text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wider">{item.postType}</p>
+                                                <p className="text-xs text-slate-600 dark:text-slate-300 font-medium leading-relaxed max-w-[550px] line-clamp-2 italic">{item.copyText}</p>
                                                 
                                                 <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[10px] text-slate-400 font-bold pt-1">
                                                     <span className="flex items-center gap-1"><Calendar size={11} /> {item.scheduleDate}</span>
                                                     <span className="flex items-center gap-1"><Clock size={11} /> {item.scheduleTime}</span>
-                                                    <span className="bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md text-[8px] font-extrabold uppercase">ALCANCE ORGÂNICO</span>
+                                                    <span className="bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 px-2 py-0.5 rounded-md text-[8px] font-extrabold uppercase">ALCANCE ORGÂNICO</span>
                                                 </div>
                                             </div>
                                         </div>
 
                                         {/* MÉTRICAS EM TEMPO REAL INDIVIDUAIS */}
-                                        <div className="grid grid-cols-3 gap-3 bg-slate-50 border border-slate-100 p-3 rounded-2xl w-full lg:w-auto min-w-[280px]">
+                                        <div className="grid grid-cols-3 gap-3 bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800 p-3 rounded-2xl w-full lg:w-auto min-w-[280px]">
                                             <div className="text-center">
                                                 <p className="text-[9px] font-black text-slate-400 uppercase tracking-wider">Visualizações</p>
-                                                <p className="text-base font-black text-slate-800 mt-0.5">{item.views}</p>
+                                                <p className="text-base font-black text-slate-800 dark:text-slate-100 mt-0.5">{item.views}</p>
                                             </div>
-                                            <div className="text-center border-x border-slate-200">
+                                            <div className="text-center border-x border-slate-200 dark:border-slate-800">
                                                 <p className="text-[9px] font-black text-slate-400 uppercase tracking-wider">Curtidas</p>
-                                                <p className="text-base font-black text-slate-800 mt-0.5">{item.likes}</p>
+                                                <p className="text-base font-black text-slate-800 dark:text-slate-100 mt-0.5">{item.likes}</p>
                                             </div>
                                             <div className="text-center">
                                                 <p className="text-[9px] font-black text-slate-400 uppercase tracking-wider">Cliques Link</p>
-                                                <p className="text-base font-black text-indigo-600 mt-0.5">{item.clicks}</p>
+                                                <p className="text-base font-black text-indigo-600 dark:text-indigo-400 mt-0.5">{item.clicks}</p>
                                             </div>
                                         </div>
 
                                         {/* AÇÕES REAIS */}
-                                        <div className="flex flex-wrap lg:flex-nowrap gap-2 w-full lg:w-auto justify-end shrink-0 pt-3 lg:pt-0 border-t lg:border-t-0 border-slate-100">
+                                        <div className="flex flex-wrap lg:flex-nowrap gap-2 w-full lg:w-auto justify-end shrink-0 pt-3 lg:pt-0 border-t lg:border-t-0 border-slate-100 dark:border-slate-800">
                                             {isDispatched ? (
                                                 <>
                                                     <button 
                                                         onClick={() => handleTriggerPreviewBeforeDispatch(item.id)}
-                                                        className="flex-1 lg:flex-none px-3.5 py-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-extrabold text-xs rounded-xl flex items-center justify-center gap-1.5 transition-all"
+                                                        className="flex-1 lg:flex-none px-3.5 py-2 bg-indigo-50 dark:bg-indigo-950/40 hover:bg-indigo-100 dark:hover:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 font-extrabold text-xs rounded-xl flex items-center justify-center gap-1.5 transition-all"
                                                         title="Publicar novamente no feed das redes"
                                                     >
                                                         <RefreshCw size={13} /> Reenviar
@@ -1477,7 +1477,7 @@ const ModuleMarketingSocial: React.FC = () => {
                                             
                                             <button 
                                                 onClick={() => handleDeleteSchedule(item.id)}
-                                                className="p-2.5 bg-slate-50 hover:bg-rose-50 text-slate-400 hover:text-rose-600 rounded-xl transition-all border border-slate-100"
+                                                className="p-2.5 bg-slate-50 dark:bg-slate-800/50 hover:bg-rose-50 dark:hover:bg-rose-950/60 text-slate-400 hover:text-rose-600 dark:hover:text-rose-300 rounded-xl transition-all border border-slate-100 dark:border-slate-800"
                                                 title="Excluir agendamento"
                                             >
                                                 <Trash2 size={14} />
@@ -1489,9 +1489,9 @@ const ModuleMarketingSocial: React.FC = () => {
                             })}
 
                             {filteredSchedulesList.length === 0 && (
-                                <div className="text-center p-12 bg-slate-50 border border-dashed border-slate-200 rounded-[2rem]">
-                                    <Calendar size={42} className="text-slate-300 mx-auto mb-3 animate-pulse"/>
-                                    <h4 className="font-black text-slate-700 text-sm">Nenhum post nesta categoria</h4>
+                                <div className="text-center p-12 bg-slate-50 dark:bg-slate-800/50 border border-dashed border-slate-200 dark:border-slate-800 rounded-2xl">
+                                    <Calendar size={42} className="text-slate-300 mx-auto mb-3"/>
+                                    <h4 className="font-black text-slate-700 dark:text-slate-200 text-sm">Nenhum post nesta categoria</h4>
                                     <p className="text-xs text-slate-400 font-semibold mt-1">Crie um agendamento ou limpe o filtro para acompanhar a esteira.</p>
                                 </div>
                             )}
@@ -1505,15 +1505,15 @@ const ModuleMarketingSocial: React.FC = () => {
                         
                         {/* Seletor Lateral */}
                         <div className="lg:col-span-4 flex flex-col gap-4">
-                            <div className="bg-slate-50 border border-slate-200 p-5 rounded-[2rem] flex flex-col gap-3">
-                                <h3 className="font-black text-slate-800 text-sm tracking-tight">{isDevOrSupport ? 'Buscar Recurso GIPP (41 Módulos)' : 'Buscar Áreas & Módulos (41 Departamentos)'}</h3>
+                            <div className="bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 p-5 rounded-2xl flex flex-col gap-3">
+                                <h3 className="font-black text-slate-800 dark:text-slate-100 text-sm tracking-tight">{isDevOrSupport ? 'Buscar Recurso GIPP (41 Módulos)' : 'Buscar Áreas & Módulos (41 Departamentos)'}</h3>
                                 <div className="relative">
                                     <input 
                                         type="text" 
                                         placeholder="Buscar por nome ou categoria..." 
                                         value={searchModule}
                                         onChange={(e) => setSearchModule(e.target.value)}
-                                        className="w-full bg-white border border-slate-200 rounded-xl py-2 pl-3 pr-8 text-xs font-semibold focus:ring-2 focus:ring-indigo-500 outline-none"
+                                        className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl py-2 pl-3 pr-8 text-xs font-semibold focus:ring-2 focus:ring-indigo-500 outline-none"
                                     />
                                     {searchModule && (
                                         <button onClick={() => setSearchModule('')} className="absolute right-2 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400 hover:text-slate-600">×</button>
@@ -1528,10 +1528,10 @@ const ModuleMarketingSocial: React.FC = () => {
                                             className={`flex items-start gap-3 p-3 rounded-2xl text-left transition-all border ${
                                                 selectedModuleId === m.id 
                                                     ? 'bg-indigo-600 border-indigo-600 text-white shadow-md' 
-                                                    : 'bg-white border-slate-100 hover:bg-slate-100 hover:border-slate-200 text-slate-700'
+                                                    : 'bg-white dark:bg-slate-900 border-slate-100 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 hover:border-slate-200 dark:hover:border-slate-600 text-slate-700 dark:text-slate-200'
                                             }`}
                                         >
-                                            <div className={`p-2 rounded-xl shrink-0 ${selectedModuleId === m.id ? 'bg-indigo-500 text-white' : 'bg-slate-100 text-indigo-600'}`}>
+                                            <div className={`p-2 rounded-xl shrink-0 ${selectedModuleId === m.id ? 'bg-indigo-500 text-white' : 'bg-slate-100 dark:bg-slate-800 text-indigo-600 dark:text-indigo-400'}`}>
                                                 <Target size={15} />
                                             </div>
                                             <div className="overflow-hidden">
@@ -1544,26 +1544,26 @@ const ModuleMarketingSocial: React.FC = () => {
                             </div>
 
                             {/* Configuração de Revenda */}
-                            <div className="bg-white border border-slate-200 p-5 rounded-[2rem] space-y-3.5">
-                                <h3 className="font-black text-slate-800 text-sm tracking-tight flex items-center gap-1.5">
-                                    <Settings size={15} className="text-indigo-600"/> {isDevOrSupport ? 'Dados de Revenda Integrada' : 'Dados de Divulgação da Igreja'}
+                            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 rounded-2xl space-y-3.5">
+                                <h3 className="font-black text-slate-800 dark:text-slate-100 text-sm tracking-tight flex items-center gap-1.5">
+                                    <Settings size={15} className="text-indigo-600 dark:text-indigo-400"/> {isDevOrSupport ? 'Dados de Revenda Integrada' : 'Dados de Divulgação da Igreja'}
                                 </h3>
                                 <div className="grid grid-cols-1 gap-2.5">
                                     <div>
-                                        <label className="block text-[8px] font-black text-slate-500 uppercase tracking-wider mb-1">{isDevOrSupport ? 'Nome do Sistema Comercial' : 'Nome da Igreja'}</label>
-                                        <input type="text" value={gippName} onChange={(e) => setGippName(e.target.value)} className="w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs font-semibold outline-none focus:ring-1 focus:ring-indigo-500" />
+                                        <label className="block text-[8px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">{isDevOrSupport ? 'Nome do Sistema Comercial' : 'Nome da Igreja'}</label>
+                                        <input type="text" value={gippName} onChange={(e) => setGippName(e.target.value)} className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-lg px-2.5 py-1.5 text-xs font-semibold outline-none focus:ring-1 focus:ring-indigo-500" />
                                     </div>
                                     <div>
-                                        <label className="block text-[8px] font-black text-slate-500 uppercase tracking-wider mb-1">{isDevOrSupport ? 'Seu Link de Divulgação (UTM)' : 'Site / Portal Oficial da Igreja'}</label>
-                                        <input type="text" value={gippUrl} onChange={(e) => setGippUrl(e.target.value)} className="w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs font-semibold outline-none focus:ring-1 focus:ring-indigo-500" />
+                                        <label className="block text-[8px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">{isDevOrSupport ? 'Seu Link de Divulgação (UTM)' : 'Site / Portal Oficial da Igreja'}</label>
+                                        <input type="text" value={gippUrl} onChange={(e) => setGippUrl(e.target.value)} className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-lg px-2.5 py-1.5 text-xs font-semibold outline-none focus:ring-1 focus:ring-indigo-500" />
                                     </div>
                                     <div>
-                                        <label className="block text-[8px] font-black text-slate-500 uppercase tracking-wider mb-1">{isDevOrSupport ? 'WhatsApp Comercial' : 'WhatsApp de Contato'}</label>
-                                        <input type="text" value={gippWhatsApp} onChange={(e) => setGippWhatsApp(e.target.value)} className="w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs font-semibold outline-none focus:ring-1 focus:ring-indigo-500" />
+                                        <label className="block text-[8px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">{isDevOrSupport ? 'WhatsApp Comercial' : 'WhatsApp de Contato'}</label>
+                                        <input type="text" value={gippWhatsApp} onChange={(e) => setGippWhatsApp(e.target.value)} className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-lg px-2.5 py-1.5 text-xs font-semibold outline-none focus:ring-1 focus:ring-indigo-500" />
                                     </div>
                                     <div>
-                                        <label className="block text-[8px] font-black text-slate-500 uppercase tracking-wider mb-1">{isDevOrSupport ? 'Seu Nome / Revendedor' : 'Pastor / Liderança Responsável'}</label>
-                                        <input type="text" value={gippSeller} onChange={(e) => setGippSeller(e.target.value)} className="w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs font-semibold outline-none focus:ring-1 focus:ring-indigo-500" />
+                                        <label className="block text-[8px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">{isDevOrSupport ? 'Seu Nome / Revendedor' : 'Pastor / Liderança Responsável'}</label>
+                                        <input type="text" value={gippSeller} onChange={(e) => setGippSeller(e.target.value)} className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-lg px-2.5 py-1.5 text-xs font-semibold outline-none focus:ring-1 focus:ring-indigo-500" />
                                     </div>
                                 </div>
                             </div>
@@ -1571,7 +1571,7 @@ const ModuleMarketingSocial: React.FC = () => {
 
                         {/* Detalhes da Campanha */}
                         <div className="lg:col-span-8 space-y-6">
-                            <div className="bg-indigo-950 p-6 rounded-[2rem] text-white shadow-lg relative overflow-hidden">
+                            <div className="bg-indigo-950 p-6 rounded-2xl text-white shadow-lg relative overflow-hidden">
                                 <span className="bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 px-3 py-1 rounded-full text-[9px] font-extrabold uppercase tracking-widest">{activeModule.categoria}</span>
                                 <h3 className="text-xl font-black mt-2 font-[Outfit]">Campanha Pronta: {activeModule.nome}</h3>
                                 <p className="text-indigo-200/90 text-xs mt-1.5 font-medium leading-relaxed">{activeModule.descricaoCurta}</p>
@@ -1588,7 +1588,7 @@ const ModuleMarketingSocial: React.FC = () => {
                                 <div className="mt-5 flex gap-2">
                                     <button 
                                         onClick={handleGeneratePdfManual}
-                                        className="bg-white hover:bg-indigo-50 text-indigo-900 text-xs font-black px-4 py-2 rounded-xl flex items-center gap-1.5 transition-all shadow-md"
+                                        className="bg-white dark:bg-slate-900 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 text-indigo-900 dark:text-indigo-200 text-xs font-black px-4 py-2 rounded-xl flex items-center gap-1.5 transition-all shadow-md"
                                     >
                                         <Download size={14}/> Baixar Isca E-book PDF
                                     </button>
@@ -1608,20 +1608,20 @@ const ModuleMarketingSocial: React.FC = () => {
                                 
                                 {/* Instagram Feed Preview */}
                                 <div className="space-y-3">
-                                    <h4 className="text-xs font-black text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
-                                        <Instagram size={14} className="text-pink-600"/> Arte de Rede Social (Pré-visualização)
+                                    <h4 className="text-xs font-black text-slate-500 dark:text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
+                                        <Instagram size={14} className="text-pink-600 dark:text-pink-400"/> Arte de Rede Social (Pré-visualização)
                                     </h4>
                                     
-                                    <div className="bg-white border border-slate-200 rounded-3xl overflow-hidden shadow-sm max-w-[320px] mx-auto">
-                                        <div className="p-3 flex items-center justify-between border-b border-slate-100 bg-white">
+                                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl overflow-hidden shadow-sm max-w-[320px] mx-auto">
+                                        <div className="p-3 flex items-center justify-between border-b border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900">
                                             <div className="flex items-center gap-2">
                                                 <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-indigo-500 to-purple-600 flex items-center justify-center text-white text-[10px] font-black">{isDevOrSupport ? 'GIPP' : (db?.igreja?.nome?.substring(0, 4).toUpperCase() || 'AD')}</div>
                                                 <div>
-                                                    <h5 className="text-[10px] font-extrabold text-slate-800 leading-none">{isDevOrSupport ? 'gipp_oficial' : (db?.igreja?.nome?.toLowerCase().replace(/[^a-z0-9]/g, '') || 'igreja_local')}</h5>
+                                                    <h5 className="text-[10px] font-extrabold text-slate-800 dark:text-slate-100 leading-none">{isDevOrSupport ? 'gipp_oficial' : (db?.igreja?.nome?.toLowerCase().replace(/[^a-z0-9]/g, '') || 'igreja_local')}</h5>
                                                     <span className="text-[8px] text-slate-400 leading-none">{isDevOrSupport ? 'Patrocinado' : 'Membresia'}</span>
                                                 </div>
                                             </div>
-                                            <button className="text-slate-400 font-extrabold hover:text-slate-800">•••</button>
+                                            <button className="text-slate-400 font-extrabold hover:text-slate-800 dark:hover:text-slate-100">•••</button>
                                         </div>
 
                                         <div className="aspect-square bg-gradient-to-br from-indigo-900 via-indigo-950 to-slate-900 relative overflow-hidden flex flex-col justify-between p-6 text-white">
@@ -1638,7 +1638,7 @@ const ModuleMarketingSocial: React.FC = () => {
                                                 </div>
                                                 <div className="space-y-0.5">
                                                     <h4 className="text-[10px] font-black tracking-tight leading-tight uppercase font-[Outfit] text-indigo-100">{isDevOrSupport ? 'Destaque Comercial' : 'Destaque e Edificação'}</h4>
-                                                    <h3 className="text-base font-black bg-gradient-to-r from-white via-indigo-100 to-indigo-200 bg-clip-text text-transparent tracking-tight leading-none uppercase">{activeModule.nome}</h3>
+                                                    <h3 className="text-base font-black bg-gradient-to-r from-white dark:from-slate-900 via-indigo-100 dark:via-indigo-950/30 to-indigo-200 bg-clip-text text-transparent tracking-tight leading-none uppercase">{activeModule.nome}</h3>
                                                 </div>
                                                 <p className="text-[9px] text-slate-300 font-semibold px-2 line-clamp-2">{activeModule.descricaoCurta}</p>
                                             </div>
@@ -1654,22 +1654,22 @@ const ModuleMarketingSocial: React.FC = () => {
                                             </div>
                                         </div>
 
-                                        <div className="p-3 bg-white space-y-1.5">
-                                            <div className="flex justify-between items-center text-slate-700">
+                                        <div className="p-3 bg-white dark:bg-slate-900 space-y-1.5">
+                                            <div className="flex justify-between items-center text-slate-700 dark:text-slate-200">
                                                 <div className="flex items-center gap-3">
                                                     <button onClick={() => handleLike(activeModule.id)} className="hover:text-red-500 text-red-500">
                                                         <ThumbsUp size={15} />
                                                     </button>
-                                                    <button className="hover:text-indigo-600"><MessageCircle size={15} /></button>
-                                                    <button className="hover:text-emerald-600" onClick={() => handleCopy(campaigns.whatsapp, 'Texto do Post')}><Copy size={15} /></button>
+                                                    <button className="hover:text-indigo-600 dark:hover:text-indigo-300"><MessageCircle size={15} /></button>
+                                                    <button className="hover:text-emerald-600 dark:hover:text-emerald-300" onClick={() => handleCopy(campaigns.whatsapp, 'Texto do Post')}><Copy size={15} /></button>
                                                 </div>
                                                 <span className="text-slate-400 text-xs">★</span>
                                             </div>
-                                            <div className="text-[9px] font-extrabold text-slate-800">
+                                            <div className="text-[9px] font-extrabold text-slate-800 dark:text-slate-100">
                                                 Reação Real Integrada
                                             </div>
-                                            <div className="text-[9px] font-semibold text-slate-600 leading-tight">
-                                                <span className="font-extrabold text-slate-800 mr-1">{isDevOrSupport ? 'gipp_oficial' : (db?.igreja?.nome?.toLowerCase().replace(/[^a-z0-9]/g, '') || 'igreja_local')}</span>
+                                            <div className="text-[9px] font-semibold text-slate-600 dark:text-slate-300 leading-tight">
+                                                <span className="font-extrabold text-slate-800 dark:text-slate-100 mr-1">{isDevOrSupport ? 'gipp_oficial' : (db?.igreja?.nome?.toLowerCase().replace(/[^a-z0-9]/g, '') || 'igreja_local')}</span>
                                                 {isDevOrSupport ? `Sua congregação em outro patamar técnico! Conheça o recurso de ` : `Comunidade unida e edificada! Saiba mais sobre o departamento de `}<b>{activeModule.nome}</b>.
                                             </div>
                                         </div>
@@ -1678,21 +1678,21 @@ const ModuleMarketingSocial: React.FC = () => {
 
                                 {/* Copys Comerciais */}
                                 <div className="space-y-4">
-                                    <h4 className="text-xs font-black text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
-                                        <Smartphone size={14} className="text-emerald-600"/> Copys Persuasivas Prontas
+                                    <h4 className="text-xs font-black text-slate-500 dark:text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
+                                        <Smartphone size={14} className="text-emerald-600 dark:text-emerald-400"/> Copys Persuasivas Prontas
                                     </h4>
 
-                                    <div className="bg-white border border-slate-200 p-5 rounded-[2rem] space-y-3">
+                                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 rounded-2xl space-y-3">
                                         <div className="flex justify-between items-center">
-                                            <span className="text-[9px] font-black text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-lg">WhatsApp Comercial</span>
+                                            <span className="text-[9px] font-black text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 px-2.5 py-1 rounded-lg">WhatsApp Comercial</span>
                                             <button 
                                                 onClick={() => handleCopy(campaigns.whatsapp, "WhatsApp Copy")}
-                                                className="text-[10px] font-bold text-slate-500 hover:text-slate-800 flex items-center gap-1 bg-slate-50 px-2 py-1 rounded-lg"
+                                                className="text-[10px] font-bold text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-100 flex items-center gap-1 bg-slate-50 dark:bg-slate-800/50 px-2 py-1 rounded-lg"
                                             >
                                                 <Copy size={11}/> Copiar
                                             </button>
                                         </div>
-                                        <div className="bg-slate-50 p-3 rounded-2xl max-h-[140px] overflow-y-auto custom-scrollbar border border-slate-100 text-xs text-slate-800 font-mono whitespace-pre-wrap">
+                                        <div className="bg-slate-50 dark:bg-slate-800/50 p-3 rounded-2xl max-h-[140px] overflow-y-auto custom-scrollbar border border-slate-100 dark:border-slate-800 text-xs text-slate-800 dark:text-slate-100 font-mono whitespace-pre-wrap">
                                             {campaigns.whatsapp}
                                         </div>
                                         <button 
@@ -1707,17 +1707,17 @@ const ModuleMarketingSocial: React.FC = () => {
                                         </button>
                                     </div>
 
-                                    <div className="bg-white border border-slate-200 p-5 rounded-[2rem] space-y-3">
+                                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 rounded-2xl space-y-3">
                                         <div className="flex justify-between items-center">
-                                            <span className="text-[9px] font-black text-blue-600 bg-blue-50 px-2.5 py-1 rounded-lg">Email HTML de Venda</span>
+                                            <span className="text-[9px] font-black text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/40 px-2.5 py-1 rounded-lg">Email HTML de Venda</span>
                                             <button 
                                                 onClick={() => handleCopy(campaigns.emailHtml, "E-mail HTML")}
-                                                className="text-[10px] font-bold text-slate-500 hover:text-slate-800 flex items-center gap-1 bg-slate-50 px-2 py-1 rounded-lg"
+                                                className="text-[10px] font-bold text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-100 flex items-center gap-1 bg-slate-50 dark:bg-slate-800/50 px-2 py-1 rounded-lg"
                                             >
                                                 <Copy size={11}/> Copiar Código
                                             </button>
                                         </div>
-                                        <div className="bg-slate-50 p-3 rounded-2xl max-h-[100px] overflow-y-auto custom-scrollbar border border-slate-100 text-[9px] text-slate-600 font-mono">
+                                        <div className="bg-slate-50 dark:bg-slate-800/50 p-3 rounded-2xl max-h-[100px] overflow-y-auto custom-scrollbar border border-slate-100 dark:border-slate-800 text-[9px] text-slate-600 dark:text-slate-300 font-mono">
                                             {campaigns.emailHtml}
                                         </div>
                                     </div>
@@ -1734,18 +1734,18 @@ const ModuleMarketingSocial: React.FC = () => {
                 {activeTab === 'agendamento' && (
                     <div className="max-w-3xl mx-auto space-y-6 animate-entrance">
                         <div>
-                            <h3 className="text-xl font-black text-slate-800 font-[Outfit]">Programar Nova Publicação Comercial</h3>
-                            <p className="text-xs text-slate-500 font-bold">Injete qualquer copy persuasiva e configure data/hora de envio automático pelas integrações.</p>
+                            <h3 className="text-xl font-black text-slate-800 dark:text-slate-100 font-[Outfit]">Programar Nova Publicação Comercial</h3>
+                            <p className="text-xs text-slate-500 dark:text-slate-400 font-bold">Injete qualquer copy persuasiva e configure data/hora de envio automático pelas integrações.</p>
                         </div>
                         
-                        <form onSubmit={handleAddSchedule} className="bg-slate-50 border border-slate-200 rounded-[2.5rem] p-6 sm:p-8 space-y-5">
+                        <form onSubmit={handleAddSchedule} className="bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-8 space-y-5">
                             
                             <div className="space-y-3">
-                                <label className="block text-[10px] font-black text-slate-700 uppercase tracking-wider">1. Escolha o Módulo de Foco</label>
+                                <label className="block text-[10px] font-black text-slate-700 dark:text-slate-200 uppercase tracking-wider">1. Escolha o Módulo de Foco</label>
                                 <select 
                                     value={selectedModuleId}
                                     onChange={(e) => setSelectedModuleId(e.target.value)}
-                                    className="w-full bg-white border border-slate-200 rounded-xl p-3 text-xs font-bold text-slate-700 focus:ring-2 focus:ring-indigo-500 outline-none"
+                                    className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-3 text-xs font-bold text-slate-700 dark:text-slate-200 focus:ring-2 focus:ring-indigo-500 outline-none"
                                 >
                                     {SAAS_MODULES_LIST.map(m => (
                                         <option key={m.id} value={m.id}>{m.nome} ({m.categoria})</option>
@@ -1754,7 +1754,7 @@ const ModuleMarketingSocial: React.FC = () => {
                             </div>
 
                             <div className="space-y-3">
-                                <label className="block text-[10px] font-black text-slate-700 uppercase tracking-wider">2. Selecione a Rede Alvo</label>
+                                <label className="block text-[10px] font-black text-slate-700 dark:text-slate-200 uppercase tracking-wider">2. Selecione a Rede Alvo</label>
                                 <div className="flex flex-wrap gap-2">
                                     {[
                                         { id: 'instagram', icon: Instagram, label: 'Instagram' },
@@ -1770,7 +1770,7 @@ const ModuleMarketingSocial: React.FC = () => {
                                             className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl font-black text-xs transition-all border-2 ${
                                                 selectedPlatform === p.id 
                                                 ? `border-indigo-500 bg-indigo-50 text-indigo-700` 
-                                                : 'border-slate-200 bg-white text-slate-500 hover:border-slate-300'
+                                                : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-500 dark:text-slate-400 hover:border-slate-300 dark:hover:border-slate-600'
                                             }`}
                                         >
                                             <p.icon size={13}/> {p.label}
@@ -1780,7 +1780,7 @@ const ModuleMarketingSocial: React.FC = () => {
                             </div>
 
                             <div className="space-y-3">
-                                <label className="block text-[10px] font-black text-slate-700 uppercase tracking-wider">3. Formato da Mídia</label>
+                                <label className="block text-[10px] font-black text-slate-700 dark:text-slate-200 uppercase tracking-wider">3. Formato da Mídia</label>
                                 <div className="flex flex-wrap gap-2">
                                     {[
                                         { id: 'imagem', icon: ImageIcon, label: 'Imagem de Feed' },
@@ -1795,7 +1795,7 @@ const ModuleMarketingSocial: React.FC = () => {
                                             className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl font-black text-xs transition-all ${
                                                 selectedPostType === t.id 
                                                 ? 'bg-indigo-600 text-white shadow-md' 
-                                                : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50'
+                                                : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
                                             }`}
                                         >
                                             <t.icon size={13}/> {t.label}
@@ -1804,9 +1804,9 @@ const ModuleMarketingSocial: React.FC = () => {
                                 </div>
                             </div>
 
-                            <div className="space-y-3 p-5 bg-white border border-slate-200 rounded-3xl">
-                                <label className="block text-[10px] font-black text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
-                                    <ImageIcon size={14} className="text-indigo-600"/> 4. Carregar Mídia ou Selecionar Layout de Imagem
+                            <div className="space-y-3 p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl">
+                                <label className="block text-[10px] font-black text-slate-700 dark:text-slate-200 uppercase tracking-wider flex items-center gap-1.5">
+                                    <ImageIcon size={14} className="text-indigo-600 dark:text-indigo-400"/> 4. Carregar Mídia ou Selecionar Layout de Imagem
                                 </label>
                                 <p className="text-[10px] text-slate-400 font-bold -mt-1">Insira seu arquivo real (imagem, vídeo/Reels ou PDF) para que apareça de forma autêntica nas telas das redes sociais.</p>
                                 
@@ -1816,10 +1816,10 @@ const ModuleMarketingSocial: React.FC = () => {
                                     onDrop={handleDrop}
                                     className={`border-2 border-dashed rounded-2xl p-5 text-center transition-all cursor-pointer flex flex-col items-center justify-center gap-2 ${
                                         dragOver 
-                                        ? 'border-indigo-600 bg-indigo-50/50' 
+                                        ? 'border-indigo-600 bg-indigo-50/50 dark:bg-indigo-950/40' 
                                         : uploadedFile 
-                                          ? 'border-emerald-500 bg-emerald-50/20' 
-                                          : 'border-slate-200 hover:border-slate-300 bg-slate-50'
+                                          ? 'border-emerald-500 bg-emerald-50/20 dark:bg-emerald-950/40' 
+                                          : 'border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-600 bg-slate-50 dark:bg-slate-800/50'
                                     }`}
                                     onClick={() => document.getElementById('media-upload-input')?.click()}
                                 >
@@ -1841,7 +1841,7 @@ const ModuleMarketingSocial: React.FC = () => {
                                                     <img 
                                                         src={uploadedFile.url} 
                                                         alt="Preview" 
-                                                        className="w-16 h-16 object-cover rounded-xl border border-slate-200 shadow-sm"
+                                                        className="w-16 h-16 object-cover rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm"
                                                     />
                                                 )}
                                                 <button 
@@ -1855,15 +1855,15 @@ const ModuleMarketingSocial: React.FC = () => {
                                                     <Trash2 size={10} />
                                                 </button>
                                             </div>
-                                            <p className="text-xs font-black text-emerald-700 truncate max-w-[280px]">{uploadedFile.name}</p>
+                                            <p className="text-xs font-black text-emerald-700 dark:text-emerald-300 truncate max-w-[280px]">{uploadedFile.name}</p>
                                             <p className="text-[9px] text-slate-400 font-bold">{uploadedFile.size} • {uploadedFile.type.toUpperCase()}</p>
                                         </div>
                                     ) : (
                                         <>
-                                            <div className="p-3 bg-white rounded-full shadow-sm text-slate-400 border border-slate-100">
-                                                <FilePlus size={20} className="text-indigo-600" />
+                                            <div className="p-3 bg-white dark:bg-slate-900 rounded-full shadow-sm text-slate-400 border border-slate-100 dark:border-slate-800">
+                                                <FilePlus size={20} className="text-indigo-600 dark:text-indigo-400" />
                                             </div>
-                                            <p className="text-xs font-black text-slate-700">Arraste seu arquivo de Imagem ou Vídeo aqui, ou clique para explorar</p>
+                                            <p className="text-xs font-black text-slate-700 dark:text-slate-200">Arraste seu arquivo de Imagem ou Vídeo aqui, ou clique para explorar</p>
                                             <p className="text-[9px] text-slate-400 font-bold font-mono">Formatos suportados: JPG, PNG, MP4 (Máximo 25MB)</p>
                                         </>
                                     )}
@@ -1900,29 +1900,29 @@ const ModuleMarketingSocial: React.FC = () => {
                             </div>
 
                             <div className="space-y-3">
-                                <label className="block text-[10px] font-black text-slate-700 uppercase tracking-wider">5. Conteúdo da Publicação (Copy)</label>
+                                <label className="block text-[10px] font-black text-slate-700 dark:text-slate-200 uppercase tracking-wider">5. Conteúdo da Publicação (Copy)</label>
                                 <textarea 
                                     rows={4}
                                     value={customCopy}
                                     onChange={(e) => setCustomCopy(e.target.value)}
                                     placeholder="Insira a copy comercial do post..."
-                                    className="w-full bg-white border border-slate-300 rounded-2xl p-4 text-xs font-semibold focus:ring-2 focus:ring-indigo-500 outline-none resize-none custom-scrollbar font-sans"
+                                    className="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-2xl p-4 text-xs font-semibold focus:ring-2 focus:ring-indigo-500 outline-none resize-none custom-scrollbar font-sans"
                                 ></textarea>
                             </div>
 
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <div>
-                                    <label className="block text-[10px] font-black text-slate-500 uppercase tracking-wider mb-1">Data do Disparo</label>
+                                    <label className="block text-[10px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">Data do Disparo</label>
                                     <div className="relative">
                                         <Calendar size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"/>
-                                        <input name="scheduleDate" type="date" required className="w-full bg-white border border-slate-300 rounded-xl py-2 pl-9 pr-3 text-xs font-bold text-slate-700 focus:ring-2 focus:ring-indigo-500 outline-none" />
+                                        <input name="scheduleDate" type="date" required className="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl py-2 pl-9 pr-3 text-xs font-bold text-slate-700 dark:text-slate-200 focus:ring-2 focus:ring-indigo-500 outline-none" />
                                     </div>
                                 </div>
                                 <div>
-                                    <label className="block text-[10px] font-black text-slate-500 uppercase tracking-wider mb-1">Horário</label>
+                                    <label className="block text-[10px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">Horário</label>
                                     <div className="relative">
                                         <Clock size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"/>
-                                        <input name="scheduleTime" type="time" required className="w-full bg-white border border-slate-300 rounded-xl py-2 pl-9 pr-3 text-xs font-bold text-slate-700 focus:ring-2 focus:ring-indigo-500 outline-none" />
+                                        <input name="scheduleTime" type="time" required className="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl py-2 pl-9 pr-3 text-xs font-bold text-slate-700 dark:text-slate-200 focus:ring-2 focus:ring-indigo-500 outline-none" />
                                     </div>
                                 </div>
                             </div>
@@ -1947,8 +1947,8 @@ const ModuleMarketingSocial: React.FC = () => {
                     <div className="space-y-6 animate-entrance">
                         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                             <div>
-                                <h3 className="text-xl font-black text-slate-800 font-[Outfit]">Pipeline de Leads (Igrejas Prospectadas)</h3>
-                                <p className="text-xs text-slate-500 font-bold">Pastores interessados que entraram em contato através dos links das redes sociais. Conclua vendas para gerar MRR real.</p>
+                                <h3 className="text-xl font-black text-slate-800 dark:text-slate-100 font-[Outfit]">Pipeline de Leads (Igrejas Prospectadas)</h3>
+                                <p className="text-xs text-slate-500 dark:text-slate-400 font-bold">Pastores interessados que entraram em contato através dos links das redes sociais. Conclua vendas para gerar MRR real.</p>
                             </div>
                             <button 
                                 onClick={() => setShowAddLeadModal(true)}
@@ -1962,10 +1962,10 @@ const ModuleMarketingSocial: React.FC = () => {
                         <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
                             
                             {/* Coluna 1: Novo Contato */}
-                            <div className="bg-slate-50 border border-slate-200 p-4 rounded-3xl space-y-3">
-                                <div className="flex justify-between items-center pb-2 border-b border-slate-200">
-                                    <span className="font-black text-xs text-slate-700 uppercase">Novos Contatos</span>
-                                    <span className="bg-slate-200 text-slate-700 text-[10px] font-black px-2 py-0.5 rounded-md">
+                            <div className="bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 p-4 rounded-3xl space-y-3">
+                                <div className="flex justify-between items-center pb-2 border-b border-slate-200 dark:border-slate-800">
+                                    <span className="font-black text-xs text-slate-700 dark:text-slate-200 uppercase">Novos Contatos</span>
+                                    <span className="bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 text-[10px] font-black px-2 py-0.5 rounded-md">
                                         {leads.filter(l => l.status === 'Novo Contato').length}
                                     </span>
                                 </div>
@@ -1977,10 +1977,10 @@ const ModuleMarketingSocial: React.FC = () => {
                             </div>
 
                             {/* Coluna 2: Demonstração Ativa */}
-                            <div className="bg-blue-50/50 border border-blue-100 p-4 rounded-3xl space-y-3">
-                                <div className="flex justify-between items-center pb-2 border-b border-blue-200">
-                                    <span className="font-black text-xs text-blue-800 uppercase">Demonstração</span>
-                                    <span className="bg-blue-100 text-blue-800 text-[10px] font-black px-2 py-0.5 rounded-md">
+                            <div className="bg-blue-50/50 dark:bg-blue-950/40 border border-blue-100 dark:border-blue-800/70 p-4 rounded-3xl space-y-3">
+                                <div className="flex justify-between items-center pb-2 border-b border-blue-200 dark:border-blue-800/70">
+                                    <span className="font-black text-xs text-blue-800 dark:text-blue-300 uppercase">Demonstração</span>
+                                    <span className="bg-blue-100 dark:bg-blue-950/60 text-blue-800 dark:text-blue-300 text-[10px] font-black px-2 py-0.5 rounded-md">
                                         {leads.filter(l => l.status === 'Demonstração').length}
                                     </span>
                                 </div>
@@ -1992,10 +1992,10 @@ const ModuleMarketingSocial: React.FC = () => {
                             </div>
 
                             {/* Coluna 3: Proposta Enviada */}
-                            <div className="bg-amber-50/50 border border-amber-100 p-4 rounded-3xl space-y-3">
-                                <div className="flex justify-between items-center pb-2 border-b border-amber-200">
-                                    <span className="font-black text-xs text-amber-800 uppercase">Propostas</span>
-                                    <span className="bg-amber-100 text-amber-800 text-[10px] font-black px-2 py-0.5 rounded-md">
+                            <div className="bg-amber-50/50 dark:bg-amber-950/40 border border-amber-100 dark:border-amber-800/70 p-4 rounded-3xl space-y-3">
+                                <div className="flex justify-between items-center pb-2 border-b border-amber-200 dark:border-amber-800/70">
+                                    <span className="font-black text-xs text-amber-800 dark:text-amber-300 uppercase">Propostas</span>
+                                    <span className="bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 text-[10px] font-black px-2 py-0.5 rounded-md">
                                         {leads.filter(l => l.status === 'Proposta').length}
                                     </span>
                                 </div>
@@ -2007,10 +2007,10 @@ const ModuleMarketingSocial: React.FC = () => {
                             </div>
 
                             {/* Coluna 4: Contrato Assinado / Fechado */}
-                            <div className="bg-emerald-50/50 border border-emerald-100 p-4 rounded-3xl space-y-3">
-                                <div className="flex justify-between items-center pb-2 border-b border-emerald-200">
-                                    <span className="font-black text-xs text-emerald-800 uppercase">Fechado / Ativo</span>
-                                    <span className="bg-emerald-100 text-emerald-800 text-[10px] font-black px-2 py-0.5 rounded-md">
+                            <div className="bg-emerald-50/50 dark:bg-emerald-950/40 border border-emerald-100 dark:border-emerald-800/70 p-4 rounded-3xl space-y-3">
+                                <div className="flex justify-between items-center pb-2 border-b border-emerald-200 dark:border-emerald-800/70">
+                                    <span className="font-black text-xs text-emerald-800 dark:text-emerald-300 uppercase">Fechado / Ativo</span>
+                                    <span className="bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 text-[10px] font-black px-2 py-0.5 rounded-md">
                                         {leads.filter(l => l.status === 'Fechado').length}
                                     </span>
                                 </div>
@@ -2026,43 +2026,43 @@ const ModuleMarketingSocial: React.FC = () => {
                         {/* Modal para Adicionar Lead */}
                         {showAddLeadModal && (
                             <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-                                <div className="bg-white p-6 sm:p-8 rounded-[2.5rem] w-full max-w-lg shadow-2xl border border-slate-200 space-y-5 animate-entrance">
+                                <div className="bg-white dark:bg-slate-900 p-6 sm:p-8 rounded-2xl w-full max-w-lg shadow-2xl border border-slate-200 dark:border-slate-800 space-y-5 animate-entrance">
                                     <div className="flex justify-between items-center">
-                                        <h3 className="font-black text-lg text-slate-800 font-[Outfit]">Novo Lead de Venda SaaS</h3>
+                                        <h3 className="font-black text-lg text-slate-800 dark:text-slate-100 font-[Outfit]">Novo Lead de Venda SaaS</h3>
                                         <button onClick={() => setShowAddLeadModal(false)} className="text-xl font-bold text-slate-400 hover:text-slate-600">×</button>
                                     </div>
 
                                     <form onSubmit={handleCreateLead} className="space-y-4">
                                         <div>
-                                            <label className="block text-[10px] font-black text-slate-500 uppercase tracking-wider mb-1">Nome da Congregação / Igreja *</label>
-                                            <input type="text" required placeholder="Ex: AD Ministério Belém - Congregação Sul" value={newLeadIgreja} onChange={(e) => setNewLeadIgreja(e.target.value)} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold outline-none focus:ring-1 focus:ring-indigo-500" />
+                                            <label className="block text-[10px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">Nome da Congregação / Igreja *</label>
+                                            <input type="text" required placeholder="Ex: AD Ministério Belém - Congregação Sul" value={newLeadIgreja} onChange={(e) => setNewLeadIgreja(e.target.value)} className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs font-semibold outline-none focus:ring-1 focus:ring-indigo-500" />
                                         </div>
                                         <div className="grid grid-cols-2 gap-3">
                                             <div>
-                                                <label className="block text-[10px] font-black text-slate-500 uppercase tracking-wider mb-1">Pastor Responsável *</label>
-                                                <input type="text" required placeholder="Ex: Pr. Joel Ramos" value={newLeadPastor} onChange={(e) => setNewLeadPastor(e.target.value)} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold outline-none focus:ring-1 focus:ring-indigo-500" />
+                                                <label className="block text-[10px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">Pastor Responsável *</label>
+                                                <input type="text" required placeholder="Ex: Pr. Joel Ramos" value={newLeadPastor} onChange={(e) => setNewLeadPastor(e.target.value)} className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs font-semibold outline-none focus:ring-1 focus:ring-indigo-500" />
                                             </div>
                                             <div>
-                                                <label className="block text-[10px] font-black text-slate-500 uppercase tracking-wider mb-1">Celular / WhatsApp *</label>
-                                                <input type="text" required placeholder="Ex: (11) 98888-7777" value={newLeadTel} onChange={(e) => setNewLeadTel(e.target.value)} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold outline-none focus:ring-1 focus:ring-indigo-500" />
+                                                <label className="block text-[10px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">Celular / WhatsApp *</label>
+                                                <input type="text" required placeholder="Ex: (11) 98888-7777" value={newLeadTel} onChange={(e) => setNewLeadTel(e.target.value)} className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs font-semibold outline-none focus:ring-1 focus:ring-indigo-500" />
                                             </div>
                                         </div>
                                         <div>
-                                            <label className="block text-[10px] font-black text-slate-500 uppercase tracking-wider mb-1">E-mail de Contato</label>
-                                            <input type="email" placeholder="Ex: pastor@igreja.com" value={newLeadEmail} onChange={(e) => setNewLeadEmail(e.target.value)} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold outline-none focus:ring-1 focus:ring-indigo-500" />
+                                            <label className="block text-[10px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">E-mail de Contato</label>
+                                            <input type="email" placeholder="Ex: pastor@igreja.com" value={newLeadEmail} onChange={(e) => setNewLeadEmail(e.target.value)} className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs font-semibold outline-none focus:ring-1 focus:ring-indigo-500" />
                                         </div>
                                         <div className="grid grid-cols-2 gap-3">
                                             <div>
-                                                <label className="block text-[10px] font-black text-slate-500 uppercase tracking-wider mb-1">Módulo de Interesse</label>
-                                                <select value={newLeadModulo} onChange={(e) => setNewLeadModulo(e.target.value)} className="w-full bg-slate-50 border border-slate-200 rounded-xl p-2 text-xs font-bold text-slate-700">
+                                                <label className="block text-[10px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">Módulo de Interesse</label>
+                                                <select value={newLeadModulo} onChange={(e) => setNewLeadModulo(e.target.value)} className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-xl p-2 text-xs font-bold text-slate-700 dark:text-slate-200">
                                                     {SAAS_MODULES_LIST.map(m => (
                                                         <option key={m.id} value={m.nome}>{m.nome}</option>
                                                     ))}
                                                 </select>
                                             </div>
                                             <div>
-                                                <label className="block text-[10px] font-black text-slate-500 uppercase tracking-wider mb-1">Origem do Tráfego</label>
-                                                <select value={newLeadRede} onChange={(e) => setNewLeadRede(e.target.value)} className="w-full bg-slate-50 border border-slate-200 rounded-xl p-2 text-xs font-bold text-slate-700">
+                                                <label className="block text-[10px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">Origem do Tráfego</label>
+                                                <select value={newLeadRede} onChange={(e) => setNewLeadRede(e.target.value)} className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-xl p-2 text-xs font-bold text-slate-700 dark:text-slate-200">
                                                     <option value="instagram">Instagram Campaign</option>
                                                     <option value="facebook">Facebook Ads</option>
                                                     <option value="whatsapp">WhatsApp Compartilhamento</option>
@@ -2072,8 +2072,8 @@ const ModuleMarketingSocial: React.FC = () => {
                                         </div>
 
                                         <div>
-                                            <label className="block text-[10px] font-black text-slate-500 uppercase tracking-wider mb-1">Pacote de Plano SaaS</label>
-                                            <select value={newLeadPlano} onChange={(e) => setNewLeadPlano(e.target.value as any)} className="w-full bg-slate-50 border border-slate-200 rounded-xl p-2 text-xs font-bold text-slate-700">
+                                            <label className="block text-[10px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">Pacote de Plano SaaS</label>
+                                            <select value={newLeadPlano} onChange={(e) => setNewLeadPlano(e.target.value as any)} className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-xl p-2 text-xs font-bold text-slate-700 dark:text-slate-200">
                                                 <option value="basico">Plano Básico (R$ 97,00/mês)</option>
                                                 <option value="standard">Plano Standard (R$ 147,00/mês)</option>
                                                 <option value="avancado">Plano Avançado (R$ 197,00/mês)</option>
@@ -2098,43 +2098,43 @@ const ModuleMarketingSocial: React.FC = () => {
                 {activeTab === 'dashboard' && (
                     <div className="space-y-8 animate-entrance">
                         <div>
-                            <h3 className="text-xl font-black text-slate-800 mb-1 font-[Outfit]">Painel Comercial & Tráfego GIPP</h3>
-                            <p className="text-sm text-slate-500 font-medium">Resultados reais calculados a partir da consolidação do tráfego das suas redes sociais.</p>
+                            <h3 className="text-xl font-black text-slate-800 dark:text-slate-100 mb-1 font-[Outfit]">Painel Comercial & Tráfego GIPP</h3>
+                            <p className="text-sm text-slate-500 dark:text-slate-400 font-medium">Resultados reais calculados a partir da consolidação do tráfego das suas redes sociais.</p>
                         </div>
 
                         {/* Top Indicators Consolidados do localStorage */}
                         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                            <div className="bg-gradient-to-br from-indigo-50 to-white border border-indigo-100 p-5 rounded-3xl shadow-sm">
+                            <div className="bg-gradient-to-br from-indigo-50 dark:from-indigo-950/40 to-white dark:to-slate-900 border border-indigo-100 dark:border-indigo-800/70 p-5 rounded-3xl shadow-sm">
                                 <div className="flex justify-between items-center mb-3">
-                                    <span className="text-xs font-bold text-slate-500">Visualizações Totais</span>
-                                    <span className="p-2 bg-indigo-50 text-indigo-600 rounded-xl"><Eye size={16}/></span>
+                                    <span className="text-xs font-bold text-slate-500 dark:text-slate-400">Visualizações Totais</span>
+                                    <span className="p-2 bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400 rounded-xl"><Eye size={16}/></span>
                                 </div>
-                                <h3 className="text-2xl font-black text-slate-800">{totalViews}</h3>
-                                <p className="text-[10px] text-indigo-600 font-extrabold mt-1">Alcance real consolidado</p>
+                                <h3 className="text-2xl font-black text-slate-800 dark:text-slate-100">{totalViews}</h3>
+                                <p className="text-[10px] text-indigo-600 dark:text-indigo-400 font-extrabold mt-1">Alcance real consolidado</p>
                             </div>
-                            <div className="bg-gradient-to-br from-pink-50 to-white border border-pink-100 p-5 rounded-3xl shadow-sm">
+                            <div className="bg-gradient-to-br from-pink-50 dark:from-pink-950/40 to-white dark:to-slate-900 border border-pink-100 dark:border-pink-800/70 p-5 rounded-3xl shadow-sm">
                                 <div className="flex justify-between items-center mb-3">
-                                    <span className="text-xs font-bold text-slate-500">Cliques nos Links</span>
-                                    <span className="p-2 bg-pink-50 text-pink-600 rounded-xl"><ArrowUpRight size={16}/></span>
+                                    <span className="text-xs font-bold text-slate-500 dark:text-slate-400">Cliques nos Links</span>
+                                    <span className="p-2 bg-pink-50 dark:bg-pink-950/40 text-pink-600 dark:text-pink-400 rounded-xl"><ArrowUpRight size={16}/></span>
                                 </div>
-                                <h3 className="text-2xl font-black text-slate-800">{totalClicks}</h3>
-                                <p className="text-[10px] text-pink-600 font-extrabold mt-1">Taxa cliques: {totalViews > 0 ? ((totalClicks / totalViews) * 100).toFixed(1) : 0}%</p>
+                                <h3 className="text-2xl font-black text-slate-800 dark:text-slate-100">{totalClicks}</h3>
+                                <p className="text-[10px] text-pink-600 dark:text-pink-400 font-extrabold mt-1">Taxa cliques: {totalViews > 0 ? ((totalClicks / totalViews) * 100).toFixed(1) : 0}%</p>
                             </div>
-                            <div className="bg-gradient-to-br from-amber-50 to-white border border-amber-100 p-5 rounded-3xl shadow-sm">
+                            <div className="bg-gradient-to-br from-amber-50 dark:from-amber-950/40 to-white dark:to-slate-900 border border-amber-100 dark:border-amber-800/70 p-5 rounded-3xl shadow-sm">
                                 <div className="flex justify-between items-center mb-3">
-                                    <span className="text-xs font-bold text-slate-500">Leads Quentes</span>
-                                    <span className="p-2 bg-amber-50 text-amber-600 rounded-xl"><Users size={16}/></span>
+                                    <span className="text-xs font-bold text-slate-500 dark:text-slate-400">Leads Quentes</span>
+                                    <span className="p-2 bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 rounded-xl"><Users size={16}/></span>
                                 </div>
-                                <h3 className="text-2xl font-black text-slate-800">{totalLeads}</h3>
-                                <p className="text-[10px] text-amber-600 font-extrabold mt-1">Pastores no pipeline de CRM</p>
+                                <h3 className="text-2xl font-black text-slate-800 dark:text-slate-100">{totalLeads}</h3>
+                                <p className="text-[10px] text-amber-600 dark:text-amber-400 font-extrabold mt-1">Pastores no pipeline de CRM</p>
                             </div>
-                            <div className="bg-gradient-to-br from-emerald-50 to-white border border-emerald-100 p-5 rounded-3xl shadow-sm">
+                            <div className="bg-gradient-to-br from-emerald-50 dark:from-emerald-950/40 to-white dark:to-slate-900 border border-emerald-100 dark:border-emerald-800/70 p-5 rounded-3xl shadow-sm">
                                 <div className="flex justify-between items-center mb-3">
-                                    <span className="text-xs font-bold text-slate-500">MRR Ativo Gerado</span>
-                                    <span className="p-2 bg-emerald-50 text-emerald-600 rounded-xl"><DollarSign size={16}/></span>
+                                    <span className="text-xs font-bold text-slate-500 dark:text-slate-400">MRR Ativo Gerado</span>
+                                    <span className="p-2 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 rounded-xl"><DollarSign size={16}/></span>
                                 </div>
-                                <h3 className="text-2xl font-black text-slate-800">R$ {realMRR.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</h3>
-                                <p className="text-[10px] text-emerald-600 font-extrabold mt-1">{closedLeads} Assinaturas Ativas (SaaS GIPP)</p>
+                                <h3 className="text-2xl font-black text-slate-800 dark:text-slate-100">R$ {realMRR.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</h3>
+                                <p className="text-[10px] text-emerald-600 dark:text-emerald-400 font-extrabold mt-1">{closedLeads} Assinaturas Ativas (SaaS GIPP)</p>
                             </div>
                         </div>
 
@@ -2142,8 +2142,8 @@ const ModuleMarketingSocial: React.FC = () => {
                         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
                             
                             {/* Cliques por Canal */}
-                            <div className="lg:col-span-7 bg-white border border-slate-200 p-6 rounded-[2rem] space-y-4 shadow-sm">
-                                <h4 className="text-sm font-black text-slate-800 tracking-tight">Distribuição de Cliques por Plataforma</h4>
+                            <div className="lg:col-span-7 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 rounded-2xl space-y-4 shadow-sm">
+                                <h4 className="text-sm font-black text-slate-800 dark:text-slate-100 tracking-tight">Distribuição de Cliques por Plataforma</h4>
                                 
                                 <div className="space-y-4 pt-2">
                                     {[
@@ -2155,11 +2155,11 @@ const ModuleMarketingSocial: React.FC = () => {
                                         const percent = totalClicks > 0 ? (c.clicks / totalClicks) * 100 : 0;
                                         return (
                                             <div key={idx} className="space-y-1.5">
-                                                <div className="flex justify-between text-xs font-semibold text-slate-700">
+                                                <div className="flex justify-between text-xs font-semibold text-slate-700 dark:text-slate-200">
                                                     <span className="flex items-center gap-1.5"><c.icon size={13} /> {c.label}</span>
                                                     <span>{c.clicks} cliques ({percent.toFixed(1)}%)</span>
                                                 </div>
-                                                <div className="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                                                <div className="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
                                                     <div className={`h-full ${c.color} transition-all duration-500`} style={{ width: `${percent}%` }}></div>
                                                 </div>
                                             </div>
@@ -2169,7 +2169,7 @@ const ModuleMarketingSocial: React.FC = () => {
                             </div>
 
                             {/* Eficiência do Algoritmo */}
-                            <div className="lg:col-span-5 bg-indigo-950 text-white p-6 rounded-[2rem] shadow-lg space-y-4">
+                            <div className="lg:col-span-5 bg-indigo-950 text-white p-6 rounded-2xl shadow-lg space-y-4">
                                 <h4 className="text-sm font-black font-[Outfit]">Eficiência de Engajamento Orgânico</h4>
                                 
                                 <div className="space-y-4 pt-2">
@@ -2207,11 +2207,11 @@ const ModuleMarketingSocial: React.FC = () => {
                     <div className="space-y-8 animate-entrance">
                         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                             <div>
-                                <h3 className="text-xl font-black text-slate-800 mb-1 font-[Outfit]">APIs das Redes Sociais Conectadas</h3>
-                                <p className="text-sm text-slate-500 font-medium">Gerencie credenciais e dispare publicações reais na nuvem e integradas ao Firestore.</p>
+                                <h3 className="text-xl font-black text-slate-800 dark:text-slate-100 mb-1 font-[Outfit]">APIs das Redes Sociais Conectadas</h3>
+                                <p className="text-sm text-slate-500 dark:text-slate-400 font-medium">Gerencie credenciais e dispare publicações reais na nuvem e integradas ao Firestore.</p>
                             </div>
-                            <div className="bg-slate-100 px-4 py-2 rounded-2xl border border-slate-200 text-xs font-bold text-slate-700 flex items-center gap-2">
-                                <span className="w-2.5 h-2.5 bg-emerald-500 rounded-full animate-ping"></span>
+                            <div className="bg-slate-100 dark:bg-slate-800 px-4 py-2 rounded-2xl border border-slate-200 dark:border-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 flex items-center gap-2">
+                                <span className="w-2.5 h-2.5 bg-emerald-500 rounded-full"></span>
                                 Banco de Dados Ativo: Firestore
                             </div>
                         </div>
@@ -2220,144 +2220,144 @@ const ModuleMarketingSocial: React.FC = () => {
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
                             
                             {/* Instagram */}
-                            <div className={`p-5 rounded-[2rem] border transition-all duration-300 flex flex-col justify-between ${
-                                selectedApiToConfigure === 'instagram' ? 'bg-indigo-50 border-indigo-200 ring-2 ring-indigo-500/20' : 'bg-white hover:bg-slate-50 border-slate-200'
+                            <div className={`p-5 rounded-2xl border transition-all duration-300 flex flex-col justify-between ${
+                                selectedApiToConfigure === 'instagram' ? 'bg-indigo-50 dark:bg-indigo-950/40 border-indigo-200 dark:border-indigo-800/70 ring-2 ring-indigo-500/20' : 'bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 border-slate-200 dark:border-slate-800'
                             }`}>
                                 <div className="space-y-3">
-                                    <div className="w-10 h-10 bg-pink-100 text-pink-600 rounded-2xl flex items-center justify-center shadow-sm"><Instagram size={20}/></div>
+                                    <div className="w-10 h-10 bg-pink-100 dark:bg-pink-950/60 text-pink-600 dark:text-pink-400 rounded-2xl flex items-center justify-center shadow-sm"><Instagram size={20}/></div>
                                     <div>
-                                        <h4 className="font-black text-slate-800 text-sm">Instagram Graph</h4>
+                                        <h4 className="font-black text-slate-800 dark:text-slate-100 text-sm">Instagram Graph</h4>
                                         <p className="text-[10px] text-slate-400 font-bold leading-tight">Stories e Feed</p>
                                     </div>
                                     <span className={`inline-flex items-center gap-1.5 text-[10px] font-black px-2.5 py-0.5 rounded-full ${
-                                        apiConfigs.instagram.enabled ? 'text-emerald-700 bg-emerald-100' : 'text-slate-500 bg-slate-100'
+                                        apiConfigs.instagram.enabled ? 'text-emerald-700 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-950/60' : 'text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800'
                                     }`}>
                                         {apiConfigs.instagram.enabled ? 'ATIVO' : 'INATIVO'}
                                     </span>
                                 </div>
                                 <button 
                                     onClick={() => setSelectedApiToConfigure('instagram')} 
-                                    className="w-full text-center mt-4 bg-slate-100 hover:bg-pink-100 hover:text-pink-700 text-slate-700 text-xs font-black py-2 rounded-xl transition-all"
+                                    className="w-full text-center mt-4 bg-slate-100 dark:bg-slate-800 hover:bg-pink-100 dark:hover:bg-pink-950/60 hover:text-pink-700 dark:hover:text-pink-300 text-slate-700 dark:text-slate-200 text-xs font-black py-2 rounded-xl transition-all"
                                 >
                                     Configurar
                                 </button>
                             </div>
 
                             {/* Facebook */}
-                            <div className={`p-5 rounded-[2rem] border transition-all duration-300 flex flex-col justify-between ${
-                                selectedApiToConfigure === 'facebook' ? 'bg-indigo-50 border-indigo-200 ring-2 ring-indigo-500/20' : 'bg-white hover:bg-slate-50 border-slate-200'
+                            <div className={`p-5 rounded-2xl border transition-all duration-300 flex flex-col justify-between ${
+                                selectedApiToConfigure === 'facebook' ? 'bg-indigo-50 dark:bg-indigo-950/40 border-indigo-200 dark:border-indigo-800/70 ring-2 ring-indigo-500/20' : 'bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 border-slate-200 dark:border-slate-800'
                             }`}>
                                 <div className="space-y-3">
-                                    <div className="w-10 h-10 bg-blue-100 text-blue-600 rounded-2xl flex items-center justify-center shadow-sm"><Facebook size={20}/></div>
+                                    <div className="w-10 h-10 bg-blue-100 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 rounded-2xl flex items-center justify-center shadow-sm"><Facebook size={20}/></div>
                                     <div>
-                                        <h4 className="font-black text-slate-800 text-sm">Facebook Pages</h4>
+                                        <h4 className="font-black text-slate-800 dark:text-slate-100 text-sm">Facebook Pages</h4>
                                         <p className="text-[10px] text-slate-400 font-bold leading-tight">Feed da Página</p>
                                     </div>
                                     <span className={`inline-flex items-center gap-1.5 text-[10px] font-black px-2.5 py-0.5 rounded-full ${
-                                        apiConfigs.facebook.enabled ? 'text-emerald-700 bg-emerald-100' : 'text-slate-500 bg-slate-100'
+                                        apiConfigs.facebook.enabled ? 'text-emerald-700 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-950/60' : 'text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800'
                                     }`}>
                                         {apiConfigs.facebook.enabled ? 'ATIVO' : 'INATIVO'}
                                     </span>
                                 </div>
                                 <button 
                                     onClick={() => setSelectedApiToConfigure('facebook')} 
-                                    className="w-full text-center mt-4 bg-slate-100 hover:bg-blue-100 hover:text-blue-700 text-slate-700 text-xs font-black py-2 rounded-xl transition-all"
+                                    className="w-full text-center mt-4 bg-slate-100 dark:bg-slate-800 hover:bg-blue-100 dark:hover:bg-blue-950/60 hover:text-blue-700 dark:hover:text-blue-300 text-slate-700 dark:text-slate-200 text-xs font-black py-2 rounded-xl transition-all"
                                 >
                                     Configurar
                                 </button>
                             </div>
 
                             {/* WhatsApp */}
-                            <div className={`p-5 rounded-[2rem] border transition-all duration-300 flex flex-col justify-between ${
-                                selectedApiToConfigure === 'whatsapp' ? 'bg-indigo-50 border-indigo-200 ring-2 ring-indigo-500/20' : 'bg-white hover:bg-slate-50 border-slate-200'
+                            <div className={`p-5 rounded-2xl border transition-all duration-300 flex flex-col justify-between ${
+                                selectedApiToConfigure === 'whatsapp' ? 'bg-indigo-50 dark:bg-indigo-950/40 border-indigo-200 dark:border-indigo-800/70 ring-2 ring-indigo-500/20' : 'bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 border-slate-200 dark:border-slate-800'
                             }`}>
                                 <div className="space-y-3">
-                                    <div className="w-10 h-10 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center shadow-sm"><Smartphone size={20}/></div>
+                                    <div className="w-10 h-10 bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 rounded-2xl flex items-center justify-center shadow-sm"><Smartphone size={20}/></div>
                                     <div>
-                                        <h4 className="font-black text-slate-800 text-sm">WhatsApp Cloud</h4>
+                                        <h4 className="font-black text-slate-800 dark:text-slate-100 text-sm">WhatsApp Cloud</h4>
                                         <p className="text-[10px] text-slate-400 font-bold leading-tight">Envio de Alertas</p>
                                     </div>
                                     <span className={`inline-flex items-center gap-1.5 text-[10px] font-black px-2.5 py-0.5 rounded-full ${
-                                        apiConfigs.whatsapp.enabled ? 'text-emerald-700 bg-emerald-100' : 'text-slate-500 bg-slate-100'
+                                        apiConfigs.whatsapp.enabled ? 'text-emerald-700 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-950/60' : 'text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800'
                                     }`}>
                                         {apiConfigs.whatsapp.enabled ? 'ATIVO' : 'INATIVO'}
                                     </span>
                                 </div>
                                 <button 
                                     onClick={() => setSelectedApiToConfigure('whatsapp')} 
-                                    className="w-full text-center mt-4 bg-slate-100 hover:bg-emerald-100 hover:text-emerald-700 text-slate-700 text-xs font-black py-2 rounded-xl transition-all"
+                                    className="w-full text-center mt-4 bg-slate-100 dark:bg-slate-800 hover:bg-emerald-100 dark:hover:bg-emerald-950/60 hover:text-emerald-700 dark:hover:text-emerald-300 text-slate-700 dark:text-slate-200 text-xs font-black py-2 rounded-xl transition-all"
                                 >
                                     Configurar
                                 </button>
                             </div>
 
                             {/* LinkedIn */}
-                            <div className={`p-5 rounded-[2rem] border transition-all duration-300 flex flex-col justify-between ${
-                                selectedApiToConfigure === 'linkedin' ? 'bg-indigo-50 border-indigo-200 ring-2 ring-indigo-500/20' : 'bg-white hover:bg-slate-50 border-slate-200'
+                            <div className={`p-5 rounded-2xl border transition-all duration-300 flex flex-col justify-between ${
+                                selectedApiToConfigure === 'linkedin' ? 'bg-indigo-50 dark:bg-indigo-950/40 border-indigo-200 dark:border-indigo-800/70 ring-2 ring-indigo-500/20' : 'bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 border-slate-200 dark:border-slate-800'
                             }`}>
                                 <div className="space-y-3">
-                                    <div className="w-10 h-10 bg-sky-100 text-sky-600 rounded-2xl flex items-center justify-center shadow-sm"><Linkedin size={20}/></div>
+                                    <div className="w-10 h-10 bg-sky-100 dark:bg-sky-950/60 text-sky-600 dark:text-sky-400 rounded-2xl flex items-center justify-center shadow-sm"><Linkedin size={20}/></div>
                                     <div>
-                                        <h4 className="font-black text-slate-800 text-sm">LinkedIn UGC</h4>
+                                        <h4 className="font-black text-slate-800 dark:text-slate-100 text-sm">LinkedIn UGC</h4>
                                         <p className="text-[10px] text-slate-400 font-bold leading-tight">Posts Corporativos</p>
                                     </div>
                                     <span className={`inline-flex items-center gap-1.5 text-[10px] font-black px-2.5 py-0.5 rounded-full ${
-                                        apiConfigs.linkedin.enabled ? 'text-emerald-700 bg-emerald-100' : 'text-slate-500 bg-slate-100'
+                                        apiConfigs.linkedin.enabled ? 'text-emerald-700 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-950/60' : 'text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800'
                                     }`}>
                                         {apiConfigs.linkedin.enabled ? 'ATIVO' : 'INATIVO'}
                                     </span>
                                 </div>
                                 <button 
                                     onClick={() => setSelectedApiToConfigure('linkedin')} 
-                                    className="w-full text-center mt-4 bg-slate-100 hover:bg-sky-100 hover:text-sky-700 text-slate-700 text-xs font-black py-2 rounded-xl transition-all"
+                                    className="w-full text-center mt-4 bg-slate-100 dark:bg-slate-800 hover:bg-sky-100 dark:hover:bg-sky-950/60 hover:text-sky-700 dark:hover:text-sky-300 text-slate-700 dark:text-slate-200 text-xs font-black py-2 rounded-xl transition-all"
                                 >
                                     Configurar
                                 </button>
                             </div>
 
                             {/* TikTok */}
-                            <div className={`p-5 rounded-[2rem] border transition-all duration-300 flex flex-col justify-between ${
-                                selectedApiToConfigure === 'tiktok' ? 'bg-indigo-50 border-indigo-200 ring-2 ring-indigo-500/20' : 'bg-white hover:bg-slate-50 border-slate-200'
+                            <div className={`p-5 rounded-2xl border transition-all duration-300 flex flex-col justify-between ${
+                                selectedApiToConfigure === 'tiktok' ? 'bg-indigo-50 dark:bg-indigo-950/40 border-indigo-200 dark:border-indigo-800/70 ring-2 ring-indigo-500/20' : 'bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 border-slate-200 dark:border-slate-800'
                             }`}>
                                 <div className="space-y-3">
                                     <div className="w-10 h-10 bg-slate-900 text-white rounded-2xl flex items-center justify-center shadow-sm"><Video size={20}/></div>
                                     <div>
-                                        <h4 className="font-black text-slate-800 text-sm">TikTok API</h4>
+                                        <h4 className="font-black text-slate-800 dark:text-slate-100 text-sm">TikTok API</h4>
                                         <p className="text-[10px] text-slate-400 font-bold leading-tight">Vídeos e Shorts</p>
                                     </div>
                                     <span className={`inline-flex items-center gap-1.5 text-[10px] font-black px-2.5 py-0.5 rounded-full ${
-                                        apiConfigs.tiktok?.enabled ? 'text-emerald-700 bg-emerald-100' : 'text-slate-500 bg-slate-100'
+                                        apiConfigs.tiktok?.enabled ? 'text-emerald-700 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-950/60' : 'text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800'
                                     }`}>
                                         {apiConfigs.tiktok?.enabled ? 'ATIVO' : 'INATIVO'}
                                     </span>
                                 </div>
                                 <button 
                                     onClick={() => setSelectedApiToConfigure('tiktok')} 
-                                    className="w-full text-center mt-4 bg-slate-100 hover:bg-slate-900 hover:text-white text-slate-700 text-xs font-black py-2 rounded-xl transition-all"
+                                    className="w-full text-center mt-4 bg-slate-100 dark:bg-slate-800 hover:bg-slate-900 hover:text-white text-slate-700 dark:text-slate-200 text-xs font-black py-2 rounded-xl transition-all"
                                 >
                                     Configurar
                                 </button>
                             </div>
 
                             {/* Custom Webhook */}
-                            <div className={`p-5 rounded-[2rem] border transition-all duration-300 flex flex-col justify-between ${
-                                selectedApiToConfigure === 'customWebhook' ? 'bg-indigo-50 border-indigo-200 ring-2 ring-indigo-500/20' : 'bg-white hover:bg-slate-50 border-slate-200'
+                            <div className={`p-5 rounded-2xl border transition-all duration-300 flex flex-col justify-between ${
+                                selectedApiToConfigure === 'customWebhook' ? 'bg-indigo-50 dark:bg-indigo-950/40 border-indigo-200 dark:border-indigo-800/70 ring-2 ring-indigo-500/20' : 'bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 border-slate-200 dark:border-slate-800'
                             }`}>
                                 <div className="space-y-3">
-                                    <div className="w-10 h-10 bg-slate-100 text-slate-700 rounded-2xl flex items-center justify-center shadow-sm"><Send size={20}/></div>
+                                    <div className="w-10 h-10 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 rounded-2xl flex items-center justify-center shadow-sm"><Send size={20}/></div>
                                     <div>
-                                        <h4 className="font-black text-slate-800 text-sm">Custom Webhook</h4>
+                                        <h4 className="font-black text-slate-800 dark:text-slate-100 text-sm">Custom Webhook</h4>
                                         <p className="text-[10px] text-slate-400 font-bold leading-tight">n8n / Make.com</p>
                                     </div>
                                     <span className={`inline-flex items-center gap-1.5 text-[10px] font-black px-2.5 py-0.5 rounded-full ${
-                                        apiConfigs.customWebhook.enabled ? 'text-emerald-700 bg-emerald-100' : 'text-slate-500 bg-slate-100'
+                                        apiConfigs.customWebhook.enabled ? 'text-emerald-700 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-950/60' : 'text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800'
                                     }`}>
                                         {apiConfigs.customWebhook.enabled ? 'ATIVO' : 'INATIVO'}
                                     </span>
                                 </div>
                                 <button 
                                     onClick={() => setSelectedApiToConfigure('customWebhook')} 
-                                    className="w-full text-center mt-4 bg-slate-100 hover:bg-indigo-100 hover:text-indigo-700 text-slate-700 text-xs font-black py-2 rounded-xl transition-all"
+                                    className="w-full text-center mt-4 bg-slate-100 dark:bg-slate-800 hover:bg-indigo-100 dark:hover:bg-indigo-950/60 hover:text-indigo-700 dark:hover:text-indigo-300 text-slate-700 dark:text-slate-200 text-xs font-black py-2 rounded-xl transition-all"
                                 >
                                     Configurar
                                 </button>
@@ -2366,14 +2366,14 @@ const ModuleMarketingSocial: React.FC = () => {
                         </div>
 
                         {/* Formulário de Configuração Selecionado */}
-                        <div className="bg-white border border-slate-200 p-6 sm:p-8 rounded-[2.5rem] shadow-sm space-y-6">
-                            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-5">
+                        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 rounded-2xl shadow-sm space-y-6">
+                            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 dark:border-slate-800 pb-5">
                                 <div className="flex items-center gap-3">
-                                    <div className="w-10 h-10 bg-indigo-50 text-indigo-600 rounded-xl flex items-center justify-center">
+                                    <div className="w-10 h-10 bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400 rounded-xl flex items-center justify-center">
                                         <Settings size={20}/>
                                     </div>
                                     <div>
-                                        <h4 className="text-base font-black text-slate-800">
+                                        <h4 className="text-base font-black text-slate-800 dark:text-slate-100">
                                             Configuração: {
                                                 selectedApiToConfigure === 'instagram' ? 'Instagram Graph API' :
                                                 selectedApiToConfigure === 'facebook' ? 'Facebook Pages API' :
@@ -2387,7 +2387,7 @@ const ModuleMarketingSocial: React.FC = () => {
                                     </div>
                                 </div>
                                 <div className="flex items-center gap-3">
-                                    <label className="text-xs font-bold text-slate-600">Integração Ativa?</label>
+                                    <label className="text-xs font-bold text-slate-600 dark:text-slate-300">Integração Ativa?</label>
                                     <button 
                                         onClick={() => {
                                             const updated = { ...apiConfigs };
@@ -2395,10 +2395,10 @@ const ModuleMarketingSocial: React.FC = () => {
                                             saveApiConfigs(updated);
                                         }}
                                         className={`w-12 h-6 rounded-full p-1 transition-colors duration-200 ${
-                                            apiConfigs[selectedApiToConfigure]?.enabled ? 'bg-emerald-500' : 'bg-slate-200'
+                                            apiConfigs[selectedApiToConfigure]?.enabled ? 'bg-emerald-500' : 'bg-slate-200 dark:bg-slate-700'
                                         }`}
                                     >
-                                        <div className={`w-4 h-4 bg-white rounded-full shadow-sm transition-transform duration-200 ${
+                                        <div className={`w-4 h-4 bg-white dark:bg-slate-900 rounded-full shadow-sm transition-transform duration-200 ${
                                             apiConfigs[selectedApiToConfigure]?.enabled ? 'translate-x-6' : 'translate-x-0'
                                         }`} />
                                     </button>
@@ -2411,10 +2411,10 @@ const ModuleMarketingSocial: React.FC = () => {
                                 {selectedApiToConfigure === 'customWebhook' && (
                                     <>
                                         <div className="md:col-span-2 space-y-2">
-                                            <label className="text-xs font-black text-slate-700 uppercase tracking-wider block">URL do Webhook Receptor (Ex: n8n, Make, Zapier)</label>
+                                            <label className="text-xs font-black text-slate-700 dark:text-slate-200 uppercase tracking-wider block">URL do Webhook Receptor (Ex: n8n, Make, Zapier)</label>
                                             <input 
                                                 type="url"
-                                                className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-slate-800 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 font-medium"
+                                                className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-2xl text-slate-800 dark:text-slate-100 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 font-medium"
                                                 placeholder="https://sua-instancia.n8n.cloud/webhook/..."
                                                 value={apiConfigs.customWebhook.webhookUrl}
                                                 onChange={(e) => {
@@ -2425,9 +2425,9 @@ const ModuleMarketingSocial: React.FC = () => {
                                             />
                                         </div>
                                         <div className="md:col-span-2 space-y-2">
-                                            <label className="text-xs font-black text-slate-700 uppercase tracking-wider block">Cabeçalhos HTTP (JSON format)</label>
+                                            <label className="text-xs font-black text-slate-700 dark:text-slate-200 uppercase tracking-wider block">Cabeçalhos HTTP (JSON format)</label>
                                             <textarea 
-                                                className="w-full h-24 px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-slate-800 text-xs font-mono focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                                                className="w-full h-24 px-4 py-3 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-2xl text-slate-800 dark:text-slate-100 text-xs font-mono focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
                                                 value={apiConfigs.customWebhook.webhookHeaders}
                                                 onChange={(e) => {
                                                     const updated = { ...apiConfigs };
@@ -2442,10 +2442,10 @@ const ModuleMarketingSocial: React.FC = () => {
                                 {selectedApiToConfigure === 'instagram' && (
                                     <>
                                         <div className="space-y-2">
-                                            <label className="text-xs font-black text-slate-700 uppercase tracking-wider block">Instagram Business Account ID</label>
+                                            <label className="text-xs font-black text-slate-700 dark:text-slate-200 uppercase tracking-wider block">Instagram Business Account ID</label>
                                             <input 
                                                 type="text"
-                                                className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-slate-800 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 font-medium"
+                                                className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-2xl text-slate-800 dark:text-slate-100 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 font-medium"
                                                 placeholder="Ex: 178414002345678"
                                                 value={apiConfigs.instagram.instagramAccountId}
                                                 onChange={(e) => {
@@ -2456,10 +2456,10 @@ const ModuleMarketingSocial: React.FC = () => {
                                             />
                                         </div>
                                         <div className="space-y-2">
-                                            <label className="text-xs font-black text-slate-700 uppercase tracking-wider block">Page ID (Facebook vinculada)</label>
+                                            <label className="text-xs font-black text-slate-700 dark:text-slate-200 uppercase tracking-wider block">Page ID (Facebook vinculada)</label>
                                             <input 
                                                 type="text"
-                                                className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-slate-800 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 font-medium"
+                                                className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-2xl text-slate-800 dark:text-slate-100 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 font-medium"
                                                 placeholder="Ex: 1045612398"
                                                 value={apiConfigs.instagram.pageId}
                                                 onChange={(e) => {
@@ -2470,10 +2470,10 @@ const ModuleMarketingSocial: React.FC = () => {
                                             />
                                         </div>
                                         <div className="md:col-span-2 space-y-2">
-                                            <label className="text-xs font-black text-slate-700 uppercase tracking-wider block">Token de Acesso do Usuário (Meta Developer)</label>
+                                            <label className="text-xs font-black text-slate-700 dark:text-slate-200 uppercase tracking-wider block">Token de Acesso do Usuário (Meta Developer)</label>
                                             <input 
                                                 type="password"
-                                                className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-slate-800 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 font-mono"
+                                                className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-2xl text-slate-800 dark:text-slate-100 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 font-mono"
                                                 placeholder="EAACW..."
                                                 value={apiConfigs.instagram.accessToken}
                                                 onChange={(e) => {
@@ -2489,10 +2489,10 @@ const ModuleMarketingSocial: React.FC = () => {
                                 {selectedApiToConfigure === 'facebook' && (
                                     <>
                                         <div className="space-y-2">
-                                            <label className="text-xs font-black text-slate-700 uppercase tracking-wider block">ID da Página do Facebook</label>
+                                            <label className="text-xs font-black text-slate-700 dark:text-slate-200 uppercase tracking-wider block">ID da Página do Facebook</label>
                                             <input 
                                                 type="text"
-                                                className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-slate-800 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 font-medium"
+                                                className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-2xl text-slate-800 dark:text-slate-100 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 font-medium"
                                                 placeholder="Ex: 1029381029"
                                                 value={apiConfigs.facebook.pageId}
                                                 onChange={(e) => {
@@ -2503,10 +2503,10 @@ const ModuleMarketingSocial: React.FC = () => {
                                             />
                                         </div>
                                         <div className="space-y-2">
-                                            <label className="text-xs font-black text-slate-700 uppercase tracking-wider block">Token de Acesso da Página (Page Access Token)</label>
+                                            <label className="text-xs font-black text-slate-700 dark:text-slate-200 uppercase tracking-wider block">Token de Acesso da Página (Page Access Token)</label>
                                             <input 
                                                 type="password"
-                                                className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-slate-800 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 font-mono"
+                                                className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-2xl text-slate-800 dark:text-slate-100 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 font-mono"
                                                 placeholder="EAAK..."
                                                 value={apiConfigs.facebook.accessToken}
                                                 onChange={(e) => {
@@ -2522,10 +2522,10 @@ const ModuleMarketingSocial: React.FC = () => {
                                 {selectedApiToConfigure === 'whatsapp' && (
                                     <>
                                         <div className="space-y-2">
-                                            <label className="text-xs font-black text-slate-700 uppercase tracking-wider block">Phone Number ID (ID do Telefone na Meta)</label>
+                                            <label className="text-xs font-black text-slate-700 dark:text-slate-200 uppercase tracking-wider block">Phone Number ID (ID do Telefone na Meta)</label>
                                             <input 
                                                 type="text"
-                                                className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-slate-800 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 font-medium"
+                                                className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-2xl text-slate-800 dark:text-slate-100 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 font-medium"
                                                 placeholder="Ex: 102938102910"
                                                 value={apiConfigs.whatsapp.phoneNumberId}
                                                 onChange={(e) => {
@@ -2536,10 +2536,10 @@ const ModuleMarketingSocial: React.FC = () => {
                                             />
                                         </div>
                                         <div className="space-y-2">
-                                            <label className="text-xs font-black text-slate-700 uppercase tracking-wider block">WhatsApp Business Account ID (WABA ID)</label>
+                                            <label className="text-xs font-black text-slate-700 dark:text-slate-200 uppercase tracking-wider block">WhatsApp Business Account ID (WABA ID)</label>
                                             <input 
                                                 type="text"
-                                                className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-slate-800 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 font-medium"
+                                                className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-2xl text-slate-800 dark:text-slate-100 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 font-medium"
                                                 placeholder="Ex: 10982739812739"
                                                 value={apiConfigs.whatsapp.wabaId}
                                                 onChange={(e) => {
@@ -2550,10 +2550,10 @@ const ModuleMarketingSocial: React.FC = () => {
                                             />
                                         </div>
                                         <div className="md:col-span-2 space-y-2">
-                                            <label className="text-xs font-black text-slate-700 uppercase tracking-wider block">Permanent Access Token (Token Permanente)</label>
+                                            <label className="text-xs font-black text-slate-700 dark:text-slate-200 uppercase tracking-wider block">Permanent Access Token (Token Permanente)</label>
                                             <input 
                                                 type="password"
-                                                className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-slate-800 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 font-mono"
+                                                className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-2xl text-slate-800 dark:text-slate-100 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 font-mono"
                                                 placeholder="EAAP..."
                                                 value={apiConfigs.whatsapp.accessToken}
                                                 onChange={(e) => {
@@ -2569,10 +2569,10 @@ const ModuleMarketingSocial: React.FC = () => {
                                 {selectedApiToConfigure === 'linkedin' && (
                                     <>
                                         <div className="space-y-2">
-                                            <label className="text-xs font-black text-slate-700 uppercase tracking-wider block">Organization URN ID (ou Member URN)</label>
+                                            <label className="text-xs font-black text-slate-700 dark:text-slate-200 uppercase tracking-wider block">Organization URN ID (ou Member URN)</label>
                                             <input 
                                                 type="text"
-                                                className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-slate-800 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 font-medium"
+                                                className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-2xl text-slate-800 dark:text-slate-100 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 font-medium"
                                                 placeholder="urn:li:organization:12345"
                                                 value={apiConfigs.linkedin.orgId}
                                                 onChange={(e) => {
@@ -2583,10 +2583,10 @@ const ModuleMarketingSocial: React.FC = () => {
                                             />
                                         </div>
                                         <div className="space-y-2">
-                                            <label className="text-xs font-black text-slate-700 uppercase tracking-wider block">LinkedIn Access Token (OAuth2)</label>
+                                            <label className="text-xs font-black text-slate-700 dark:text-slate-200 uppercase tracking-wider block">LinkedIn Access Token (OAuth2)</label>
                                             <input 
                                                 type="password"
-                                                className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-slate-800 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 font-mono"
+                                                className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-2xl text-slate-800 dark:text-slate-100 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 font-mono"
                                                 placeholder="AQV..."
                                                 value={apiConfigs.linkedin.accessToken}
                                                 onChange={(e) => {
@@ -2602,10 +2602,10 @@ const ModuleMarketingSocial: React.FC = () => {
                                 {selectedApiToConfigure === 'tiktok' && (
                                     <>
                                         <div className="space-y-2">
-                                            <label className="text-xs font-black text-slate-700 uppercase tracking-wider block">TikTok Advertiser ID / Client Key</label>
+                                            <label className="text-xs font-black text-slate-700 dark:text-slate-200 uppercase tracking-wider block">TikTok Advertiser ID / Client Key</label>
                                             <input 
                                                 type="text"
-                                                className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-slate-800 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 font-medium"
+                                                className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-2xl text-slate-800 dark:text-slate-100 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 font-medium"
                                                 placeholder="Ex: clk_129873912739"
                                                 value={apiConfigs.tiktok?.advertiserId || ''}
                                                 onChange={(e) => {
@@ -2617,10 +2617,10 @@ const ModuleMarketingSocial: React.FC = () => {
                                             />
                                         </div>
                                         <div className="space-y-2">
-                                            <label className="text-xs font-black text-slate-700 uppercase tracking-wider block">TikTok User Open ID</label>
+                                            <label className="text-xs font-black text-slate-700 dark:text-slate-200 uppercase tracking-wider block">TikTok User Open ID</label>
                                             <input 
                                                 type="text"
-                                                className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-slate-800 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 font-medium"
+                                                className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-2xl text-slate-800 dark:text-slate-100 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 font-medium"
                                                 placeholder="Ex: open_981273912389"
                                                 value={apiConfigs.tiktok?.openId || ''}
                                                 onChange={(e) => {
@@ -2632,10 +2632,10 @@ const ModuleMarketingSocial: React.FC = () => {
                                             />
                                         </div>
                                         <div className="md:col-span-2 space-y-2">
-                                            <label className="text-xs font-black text-slate-700 uppercase tracking-wider block">TikTok Business / Creator API Access Token</label>
+                                            <label className="text-xs font-black text-slate-700 dark:text-slate-200 uppercase tracking-wider block">TikTok Business / Creator API Access Token</label>
                                             <input 
                                                 type="password"
-                                                className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-slate-800 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 font-mono"
+                                                className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-2xl text-slate-800 dark:text-slate-100 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 font-mono"
                                                 placeholder="act.tkt..."
                                                 value={apiConfigs.tiktok?.accessToken || ''}
                                                 onChange={(e) => {
@@ -2651,7 +2651,7 @@ const ModuleMarketingSocial: React.FC = () => {
 
                             </div>
 
-                            <div className="flex flex-col sm:flex-row items-center gap-4 pt-4 border-t border-slate-100">
+                            <div className="flex flex-col sm:flex-row items-center gap-4 pt-4 border-t border-slate-100 dark:border-slate-800">
                                 <button 
                                     onClick={() => handleTestApiConnection(selectedApiToConfigure)}
                                     disabled={isTestingApi}
@@ -2669,7 +2669,7 @@ const ModuleMarketingSocial: React.FC = () => {
                                         saveApiConfigs(updated);
                                         addToast("Configuração salva com sucesso!", "success");
                                     }}
-                                    className="w-full sm:w-auto bg-gradient-to-r from-indigo-50 to-indigo-600 text-white hover:from-indigo-600 hover:to-indigo-700 px-6 py-3 rounded-2xl text-xs font-black tracking-wider uppercase transition-all shadow-md flex items-center justify-center gap-2"
+                                    className="w-full sm:w-auto bg-gradient-to-r from-indigo-50 dark:from-indigo-950/40 to-indigo-600 text-white hover:from-indigo-600 hover:to-indigo-700 px-6 py-3 rounded-2xl text-xs font-black tracking-wider uppercase transition-all shadow-md flex items-center justify-center gap-2"
                                 >
                                     Salvar e Sincronizar na Nuvem
                                 </button>
@@ -2677,7 +2677,7 @@ const ModuleMarketingSocial: React.FC = () => {
                         </div>
 
                         {/* Logs de Integração */}
-                        <div className="bg-slate-900 text-slate-100 p-6 sm:p-8 rounded-[2.5rem] shadow-xl border border-slate-800 space-y-6">
+                        <div className="bg-slate-900 text-slate-100 p-6 sm:p-8 rounded-2xl shadow-xl border border-slate-800 space-y-6">
                             <div className="flex items-center justify-between border-b border-slate-800 pb-5">
                                 <div>
                                     <h4 className="text-base font-black tracking-tight font-[Outfit] text-white">Log de Execução do Servidor de Integrações GIPP</h4>
@@ -2755,20 +2755,20 @@ const ModuleMarketingSocial: React.FC = () => {
 
                 {/* === ABA: ENDOMARKETING & EQUIPE === */}
                 {activeTab === 'endomarketing' && (
-                    <div className="space-y-8 animate-entrance text-slate-800">
+                    <div className="space-y-8 animate-entrance text-slate-800 dark:text-slate-100">
                         {/* Header da Seção */}
-                        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-5">
+                        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 dark:border-slate-800 pb-5">
                             <div>
-                                <h3 className="text-2xl font-black text-slate-800 font-[Outfit] flex items-center gap-2">
-                                    <Heart className="text-pink-600 fill-pink-500 animate-pulse" size={26} />
+                                <h3 className="text-2xl font-black text-slate-800 dark:text-slate-100 font-[Outfit] flex items-center gap-2">
+                                    <Heart className="text-pink-600 dark:text-pink-400 fill-pink-500" size={26} />
                                     Central de Endo-marketing & Engajamento de Voluntários
                                 </h3>
-                                <p className="text-xs text-slate-500 font-bold mt-1">
+                                <p className="text-xs text-slate-500 dark:text-slate-400 font-bold mt-1">
                                     Ações estratégicas de comunicação interna, valorização dos obreiros e incentivo à comunhão da igreja.
                                 </p>
                             </div>
-                            <div className="bg-gradient-to-r from-pink-50 to-indigo-50 border border-pink-200/50 px-4 py-2 rounded-2xl text-xs font-black text-slate-700 flex items-center gap-2">
-                                <Award className="text-pink-600" size={16} />
+                            <div className="bg-gradient-to-r from-pink-50 dark:from-pink-950/40 to-indigo-50 dark:to-indigo-950/30 border border-pink-200/50 dark:border-pink-800/70 px-4 py-2 rounded-2xl text-xs font-black text-slate-700 dark:text-slate-200 flex items-center gap-2">
+                                <Award className="text-pink-600 dark:text-pink-400" size={16} />
                                 Gestão Ativa de Equipes de Voluntariado
                             </div>
                         </div>
@@ -2778,25 +2778,25 @@ const ModuleMarketingSocial: React.FC = () => {
                             
                             {/* COLUNA ESQUERDA: MURAL DE GRATIDÃO (7 COLS) */}
                             <div className="lg:col-span-7 space-y-6">
-                                <div className="bg-white border border-slate-200 p-6 sm:p-8 rounded-[2rem] shadow-sm space-y-6">
+                                <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 rounded-2xl shadow-sm space-y-6">
                                     <div className="flex justify-between items-center">
                                         <div>
-                                            <h4 className="font-black text-slate-800 text-base">Mural de Honra & Reconhecimento</h4>
-                                            <p className="text-xs text-slate-500 font-bold">Publique notas de gratidão aos departamentos e veja a equipe reagir!</p>
+                                            <h4 className="font-black text-slate-800 dark:text-slate-100 text-base">Mural de Honra & Reconhecimento</h4>
+                                            <p className="text-xs text-slate-500 dark:text-slate-400 font-bold">Publique notas de gratidão aos departamentos e veja a equipe reagir!</p>
                                         </div>
                                         <Smile className="text-amber-500" size={24} />
                                     </div>
 
                                     {/* Formulário de Afixação */}
-                                    <div className="bg-slate-50 border border-slate-150 p-4 rounded-2xl space-y-4 text-left">
-                                        <span className="text-[10px] font-black uppercase text-indigo-600 tracking-wider">Afixar Nova Gratidão no Mural</span>
+                                    <div className="bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 p-4 rounded-2xl space-y-4 text-left">
+                                        <span className="text-[10px] font-black uppercase text-indigo-600 dark:text-indigo-400 tracking-wider">Afixar Nova Gratidão no Mural</span>
                                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                             <div>
-                                                <label className="text-[10px] font-bold text-slate-500 uppercase block mb-1">Ministério / Equipe:</label>
+                                                <label className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase block mb-1">Ministério / Equipe:</label>
                                                 <select 
                                                     value={newNoteDept} 
                                                     onChange={(e) => setNewNoteDept(e.target.value)}
-                                                    className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                                                    className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-indigo-500"
                                                 >
                                                     <option value="Mídia & Transmissão">Mídia & Transmissão</option>
                                                     <option value="Ministério de Louvor">Ministério de Louvor</option>
@@ -2808,24 +2808,24 @@ const ModuleMarketingSocial: React.FC = () => {
                                                 </select>
                                             </div>
                                             <div>
-                                                <label className="text-[10px] font-bold text-slate-500 uppercase block mb-1">Seu Nome / Cargo:</label>
+                                                <label className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase block mb-1">Seu Nome / Cargo:</label>
                                                 <input 
                                                     type="text" 
                                                     placeholder="Ex: Pr. Geraldo / Coordenação" 
                                                     value={newNoteAuthor}
                                                     onChange={(e) => setNewNoteAuthor(e.target.value)}
-                                                    className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                                                    className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-indigo-500"
                                                 />
                                             </div>
                                         </div>
                                         <div>
-                                            <label className="text-[10px] font-bold text-slate-500 uppercase block mb-1">Mensagem de Gratidão (Exortação Pentecostal):</label>
+                                            <label className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase block mb-1">Mensagem de Gratidão (Exortação Pentecostal):</label>
                                             <textarea 
                                                 rows={3}
                                                 placeholder="Agradeça de coração à dedicação e ao empenho do ministério..." 
                                                 value={newNoteText}
                                                 onChange={(e) => setNewNoteText(e.target.value)}
-                                                className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs font-medium focus:outline-none focus:ring-1 focus:ring-indigo-500 resize-none"
+                                                className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs font-medium focus:outline-none focus:ring-1 focus:ring-indigo-500 resize-none"
                                             />
                                         </div>
                                         <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
@@ -2839,10 +2839,10 @@ const ModuleMarketingSocial: React.FC = () => {
                                                         className={`w-6 h-6 rounded-full transition-all border-2 ${
                                                             newNoteColor === col ? 'border-slate-800 scale-110' : 'border-transparent'
                                                         } ${
-                                                            col === 'indigo' ? 'bg-indigo-100' :
-                                                            col === 'rose' ? 'bg-rose-100' :
-                                                            col === 'amber' ? 'bg-amber-100' :
-                                                            'bg-emerald-100'
+                                                            col === 'indigo' ? 'bg-indigo-100 dark:bg-indigo-950/60' :
+                                                            col === 'rose' ? 'bg-rose-100 dark:bg-rose-950/60' :
+                                                            col === 'amber' ? 'bg-amber-100 dark:bg-amber-950/60' :
+                                                            'bg-emerald-100 dark:bg-emerald-950/60'
                                                         }`}
                                                     />
                                                 ))}
@@ -2880,19 +2880,19 @@ const ModuleMarketingSocial: React.FC = () => {
                                             <div 
                                                 key={note.id}
                                                 className={`p-5 rounded-2xl border transition-all hover:scale-[1.02] hover:shadow-md text-left flex flex-col justify-between space-y-4 ${
-                                                    note.color === 'indigo' ? 'bg-indigo-50/70 border-indigo-100 text-indigo-950' :
-                                                    note.color === 'rose' ? 'bg-rose-50/70 border-rose-100 text-rose-950' :
-                                                    note.color === 'amber' ? 'bg-amber-50/70 border-amber-100 text-amber-950' :
-                                                    'bg-emerald-50/70 border-emerald-100 text-emerald-950'
+                                                    note.color === 'indigo' ? 'bg-indigo-50/70 dark:bg-indigo-950/40 border-indigo-100 dark:border-indigo-800/70 text-indigo-950' :
+                                                    note.color === 'rose' ? 'bg-rose-50/70 dark:bg-rose-950/40 border-rose-100 dark:border-rose-800/70 text-rose-950' :
+                                                    note.color === 'amber' ? 'bg-amber-50/70 dark:bg-amber-950/40 border-amber-100 dark:border-amber-800/70 text-amber-950' :
+                                                    'bg-emerald-50/70 dark:bg-emerald-950/40 border-emerald-100 dark:border-emerald-800/70 text-emerald-950'
                                                 }`}
                                             >
                                                 <div>
                                                     <div className="flex items-center justify-between mb-2">
                                                         <span className={`text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full ${
-                                                            note.color === 'indigo' ? 'bg-indigo-100 text-indigo-700' :
-                                                            note.color === 'rose' ? 'bg-rose-100 text-rose-700' :
-                                                            note.color === 'amber' ? 'bg-amber-100 text-amber-700' :
-                                                            'bg-emerald-100 text-emerald-700'
+                                                            note.color === 'indigo' ? 'bg-indigo-100 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300' :
+                                                            note.color === 'rose' ? 'bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300' :
+                                                            note.color === 'amber' ? 'bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300' :
+                                                            'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300'
                                                         }`}>
                                                             {note.dept}
                                                         </span>
@@ -2901,7 +2901,7 @@ const ModuleMarketingSocial: React.FC = () => {
                                                                 setMuralNotes(muralNotes.filter(n => n.id !== note.id));
                                                                 addToast("Nota removida do mural.", "info");
                                                             }}
-                                                            className="text-slate-400 hover:text-rose-600 text-[10px]"
+                                                            className="text-slate-400 hover:text-rose-600 dark:hover:text-rose-300 text-[10px]"
                                                             title="Remover nota"
                                                         >
                                                             ×
@@ -2919,7 +2919,7 @@ const ModuleMarketingSocial: React.FC = () => {
                                                                 const updated = muralNotes.map(n => n.id === note.id ? { ...n, hearts: n.hearts + 1 } : n);
                                                                 setMuralNotes(updated);
                                                             }}
-                                                            className="flex items-center gap-1 hover:scale-115 transition-all text-rose-600 bg-white/60 px-2 py-1 rounded-lg border border-black/5"
+                                                            className="flex items-center gap-1 hover:scale-115 transition-all text-rose-600 dark:text-rose-400 bg-white/60 dark:bg-slate-900 px-2 py-1 rounded-lg border border-black/5"
                                                         >
                                                             ❤️ <span className="font-black">{note.hearts}</span>
                                                         </button>
@@ -2928,7 +2928,7 @@ const ModuleMarketingSocial: React.FC = () => {
                                                                 const updated = muralNotes.map(n => n.id === note.id ? { ...n, amens: n.amens + 1 } : n);
                                                                 setMuralNotes(updated);
                                                             }}
-                                                            className="flex items-center gap-1 hover:scale-115 transition-all text-amber-600 bg-white/60 px-2 py-1 rounded-lg border border-black/5"
+                                                            className="flex items-center gap-1 hover:scale-115 transition-all text-amber-600 dark:text-amber-400 bg-white/60 dark:bg-slate-900 px-2 py-1 rounded-lg border border-black/5"
                                                         >
                                                             🙏 <span className="font-black">{note.amens}</span>
                                                         </button>
@@ -2944,22 +2944,22 @@ const ModuleMarketingSocial: React.FC = () => {
                             <div className="lg:col-span-5 space-y-6 text-left">
                                 
                                 {/* CARD 1: IA CAMPAIGN GENERATOR */}
-                                <div className="bg-white border border-slate-200 p-6 sm:p-7 rounded-[2rem] shadow-sm space-y-5">
+                                <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-7 rounded-2xl shadow-sm space-y-5">
                                     <div className="flex items-center gap-2">
-                                        <Sparkles className="text-indigo-600" size={20} />
-                                        <h4 className="font-black text-slate-800 text-sm">IA Planejadora de Campanhas Internas</h4>
+                                        <Sparkles className="text-indigo-600 dark:text-indigo-400" size={20} />
+                                        <h4 className="font-black text-slate-800 dark:text-slate-100 text-sm">IA Planejadora de Campanhas Internas</h4>
                                     </div>
-                                    <p className="text-xs text-slate-500 font-bold leading-relaxed">
+                                    <p className="text-xs text-slate-500 dark:text-slate-400 font-bold leading-relaxed">
                                         Selecione o tema e gere ideias criativas de endomarketing alinhadas aos valores eclesiásticos.
                                     </p>
 
                                     <div className="space-y-3">
                                         <div>
-                                            <label className="text-[10px] font-black text-slate-500 uppercase block mb-1">Tema da Campanha:</label>
+                                            <label className="text-[10px] font-black text-slate-500 dark:text-slate-400 uppercase block mb-1">Tema da Campanha:</label>
                                             <select 
                                                 value={selectedCampaignTheme} 
                                                 onChange={(e) => setSelectedCampaignTheme(e.target.value)}
-                                                className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold focus:outline-none focus:bg-white"
+                                                className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs font-semibold focus:outline-none focus:bg-white"
                                             >
                                                 <option value="Café Teológico dos Professores">Café Teológico dos Professores (EBD)</option>
                                                 <option value="Comunhão e Retiro dos Obreiros">Comunhão e Retiro dos Obreiros</option>
@@ -2970,11 +2970,11 @@ const ModuleMarketingSocial: React.FC = () => {
                                         </div>
 
                                         <div>
-                                            <label className="text-[10px] font-black text-slate-500 uppercase block mb-1">Objetivo Principal:</label>
+                                            <label className="text-[10px] font-black text-slate-500 dark:text-slate-400 uppercase block mb-1">Objetivo Principal:</label>
                                             <select 
                                                 value={selectedCampaignGoal} 
                                                 onChange={(e) => setSelectedCampaignGoal(e.target.value)}
-                                                className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold focus:outline-none focus:bg-white"
+                                                className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs font-semibold focus:outline-none focus:bg-white"
                                             >
                                                 <option value="Fomentar a unidade e oração">Fomentar a unidade e oração</option>
                                                 <option value="Atrair novos obreiros e voluntários">Atrair novos obreiros e voluntários</option>
@@ -3000,7 +3000,7 @@ const ModuleMarketingSocial: React.FC = () => {
                                                     setLoadingEndoCampaign(false);
                                                 }
                                             }}
-                                            className="w-full bg-slate-900 hover:bg-slate-800 text-white font-black text-xs py-2.5 rounded-xl transition-all shadow-md flex items-center justify-center gap-2 disabled:opacity-50 animate-pulse"
+                                            className="w-full bg-slate-900 hover:bg-slate-800 text-white font-black text-xs py-2.5 rounded-xl transition-all shadow-md flex items-center justify-center gap-2 disabled:opacity-50"
                                         >
                                             {loadingEndoCampaign ? <RefreshCw size={14} className="animate-spin" /> : <Sparkles size={14} />}
                                             {loadingEndoCampaign ? 'Planejando com a IA...' : '✨ Gerar Campanha Estratégica via IA'}
@@ -3008,52 +3008,52 @@ const ModuleMarketingSocial: React.FC = () => {
                                     </div>
 
                                     {endomarketingCampaignResult && (
-                                        <div className="mt-4 p-4 bg-indigo-50/50 border border-indigo-100 rounded-2xl text-xs text-slate-700 whitespace-pre-wrap leading-relaxed font-medium max-h-[220px] overflow-y-auto custom-scrollbar">
+                                        <div className="mt-4 p-4 bg-indigo-50/50 dark:bg-indigo-950/40 border border-indigo-100 dark:border-indigo-800/70 rounded-2xl text-xs text-slate-700 dark:text-slate-200 whitespace-pre-wrap leading-relaxed font-medium max-h-[220px] overflow-y-auto custom-scrollbar">
                                             {endomarketingCampaignResult}
                                         </div>
                                     )}
                                 </div>
 
                                 {/* CARD 2: BIRTHDAY CARD GENERATOR */}
-                                <div className="bg-white border border-slate-200 p-6 sm:p-7 rounded-[2rem] shadow-sm space-y-4">
+                                <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-7 rounded-2xl shadow-sm space-y-4">
                                     <div className="flex items-center gap-2">
                                         <Gift className="text-pink-500" size={20} />
-                                        <h4 className="font-black text-slate-800 text-sm">Cartão de Aniversariante do Mês</h4>
+                                        <h4 className="font-black text-slate-800 dark:text-slate-100 text-sm">Cartão de Aniversariante do Mês</h4>
                                     </div>
-                                    <p className="text-xs text-slate-500 font-bold leading-relaxed">
+                                    <p className="text-xs text-slate-500 dark:text-slate-400 font-bold leading-relaxed">
                                         Monte um belo cartão com uma exortação devocional bíblica personalizada e compartilhe no grupo da equipe.
                                     </p>
 
                                     <div className="space-y-3">
                                         <div className="grid grid-cols-2 gap-2">
                                             <div>
-                                                <label className="text-[10px] font-black text-slate-500 uppercase block mb-1">Nome:</label>
+                                                <label className="text-[10px] font-black text-slate-500 dark:text-slate-400 uppercase block mb-1">Nome:</label>
                                                 <input 
                                                     type="text" 
                                                     placeholder="Ex: Pb. Silas" 
                                                     value={celebrantName}
                                                     onChange={(e) => setCelebrantName(e.target.value)}
-                                                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold focus:outline-none focus:bg-white"
+                                                    className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs font-semibold focus:outline-none focus:bg-white"
                                                 />
                                             </div>
                                             <div>
-                                                <label className="text-[10px] font-black text-slate-500 uppercase block mb-1">Ministério / Cargo:</label>
+                                                <label className="text-[10px] font-black text-slate-500 dark:text-slate-400 uppercase block mb-1">Ministério / Cargo:</label>
                                                 <input 
                                                     type="text" 
                                                     placeholder="Ex: Baixista / Diácono" 
                                                     value={celebrantRole}
                                                     onChange={(e) => setCelebrantRole(e.target.value)}
-                                                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold focus:outline-none focus:bg-white"
+                                                    className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs font-semibold focus:outline-none focus:bg-white"
                                                 />
                                             </div>
                                         </div>
 
                                         <div>
-                                            <label className="text-[10px] font-black text-slate-500 uppercase block mb-1">Tema Escriturístico:</label>
+                                            <label className="text-[10px] font-black text-slate-500 dark:text-slate-400 uppercase block mb-1">Tema Escriturístico:</label>
                                             <select 
                                                 value={celebrantTheme} 
                                                 onChange={(e) => setCelebrantTheme(e.target.value)}
-                                                className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold focus:outline-none focus:bg-white"
+                                                className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs font-semibold focus:outline-none focus:bg-white"
                                             >
                                                 <option value="Chama Avivada (2 Timóteo 1:6)">Chama Avivada (2 Timóteo 1:6)</option>
                                                 <option value="Ovelha Guardada (Salmo 23)">Ovelha Guardada (Salmo 23)</option>
@@ -3099,7 +3099,7 @@ const ModuleMarketingSocial: React.FC = () => {
                                                 </div>
                                                 <div className="relative z-10 space-y-2">
                                                     <div className="flex justify-between items-center">
-                                                        <span className="text-[9px] font-black tracking-widest uppercase bg-white/20 px-2.5 py-0.5 rounded-full">PARABÉNS! 🎉</span>
+                                                        <span className="text-[9px] font-black tracking-widest uppercase bg-white/20 dark:bg-slate-900 px-2.5 py-0.5 rounded-full">PARABÉNS! 🎉</span>
                                                         <span className="text-[10px] font-mono opacity-80">{celebrantTheme.split(' ')[0]}</span>
                                                     </div>
                                                     <h5 className="font-extrabold text-base leading-tight">{celebrantName}</h5>
@@ -3116,7 +3116,7 @@ const ModuleMarketingSocial: React.FC = () => {
                                                     navigator.clipboard.writeText(`🎉 *FELIZ ANIVERSÁRIO!* 🎂\n\nQuerido(a) *${celebrantName}* (${celebrantRole}),\n\n${compiledCardText}\n\nDe toda a liderança e equipe da igreja! ❤️🙏`);
                                                     addToast("Mensagem copiada para a área de transferência!", "success");
                                                 }}
-                                                className="w-full bg-slate-100 hover:bg-slate-205 text-slate-700 font-bold text-xs py-2 rounded-xl border border-slate-200 transition-all flex items-center justify-center gap-1.5"
+                                                className="w-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs py-2 rounded-xl border border-slate-200 dark:border-slate-800 transition-all flex items-center justify-center gap-1.5"
                                             >
                                                 <Copy size={13} /> Copiar Texto Prontinho
                                             </button>
@@ -3132,7 +3132,7 @@ const ModuleMarketingSocial: React.FC = () => {
                 {/* === MODAL DE PRÉ-VISUALIZAÇÃO DE REDE SOCIAL (ANTES DE DISPARAR) === */}
                 {showPreviewModal && previewPostData && (
                     <div className="fixed inset-0 bg-slate-900/80 backdrop-blur-md z-50 flex items-center justify-center p-4 overflow-y-auto animate-fade-in">
-                        <div className="bg-white rounded-[2.5rem] w-full max-w-4xl shadow-2xl overflow-hidden flex flex-col lg:flex-row border border-slate-100 max-h-[90vh]">
+                        <div className="bg-white dark:bg-slate-900 rounded-2xl w-full max-w-4xl shadow-2xl overflow-hidden flex flex-col lg:flex-row border border-slate-100 dark:border-slate-800 max-h-[90vh]">
                             
                             {/* Lateral Esquerda: Mockup do Smartphone com a Rede Social correspondente */}
                             <div className="lg:w-1/2 bg-slate-950 p-6 sm:p-8 flex flex-col items-center justify-center border-b lg:border-b-0 lg:border-r border-slate-900 relative min-h-[420px] lg:min-h-[550px] overflow-hidden">
@@ -3146,13 +3146,13 @@ const ModuleMarketingSocial: React.FC = () => {
                                     </div>
 
                                     {/* MOCKUP DO APARELHO CELULAR */}
-                                    <div className="bg-slate-900 rounded-[2.5rem] border-4 border-slate-800 shadow-2xl p-3 w-full overflow-hidden relative">
+                                    <div className="bg-slate-900 rounded-2xl border-4 border-slate-800 shadow-2xl p-3 w-full overflow-hidden relative">
                                         
                                         {/* Camera notch */}
                                         <div className="absolute top-2.5 left-1/2 -translate-x-1/2 w-20 h-4 bg-slate-800 rounded-full z-30"></div>
 
                                         {/* TELA INTERNA */}
-                                        <div className="bg-white rounded-[1.8rem] overflow-hidden border border-slate-950 min-h-[380px] text-slate-800 relative font-sans text-xs flex flex-col justify-between">
+                                        <div className="bg-white dark:bg-slate-900 rounded-[1.8rem] overflow-hidden border border-slate-950 min-h-[380px] text-slate-800 dark:text-slate-100 relative font-sans text-xs flex flex-col justify-between">
                                             
                                             {/* RENDER INSTAGRAM */}
                                             {previewPostData.platform === 'instagram' && (
@@ -3419,53 +3419,53 @@ const ModuleMarketingSocial: React.FC = () => {
                             <div className="lg:w-1/2 p-6 sm:p-8 flex flex-col justify-between space-y-6">
                                 <div className="space-y-4">
                                     <div>
-                                        <h3 className="text-xl font-black text-slate-800 font-[Outfit]">Verificação de Publicação</h3>
-                                        <p className="text-xs text-slate-500 font-bold">Esta postagem será transmitida de forma real para os canais selecionados na esteira do GIPP SaaS.</p>
+                                        <h3 className="text-xl font-black text-slate-800 dark:text-slate-100 font-[Outfit]">Verificação de Publicação</h3>
+                                        <p className="text-xs text-slate-500 dark:text-slate-400 font-bold">Esta postagem será transmitida de forma real para os canais selecionados na esteira do GIPP SaaS.</p>
                                     </div>
 
                                     {/* Informações Consolidadas do Post */}
-                                    <div className="bg-slate-50 rounded-2xl p-4 border border-slate-200/60 space-y-3">
-                                        <div className="grid grid-cols-2 gap-2 text-xs font-bold text-slate-700">
+                                    <div className="bg-slate-50 dark:bg-slate-800/50 rounded-2xl p-4 border border-slate-200/60 dark:border-slate-800 space-y-3">
+                                        <div className="grid grid-cols-2 gap-2 text-xs font-bold text-slate-700 dark:text-slate-200">
                                             <div>
                                                 <p className="text-[8px] text-slate-400 uppercase tracking-widest leading-none font-black">Módulo Alvo</p>
-                                                <p className="text-slate-800 font-black truncate mt-1">{previewPostData.moduleName}</p>
+                                                <p className="text-slate-800 dark:text-slate-100 font-black truncate mt-1">{previewPostData.moduleName}</p>
                                             </div>
                                             <div>
                                                 <p className="text-[8px] text-slate-400 uppercase tracking-widest leading-none font-black">Rede Social</p>
-                                                <p className="text-indigo-600 font-black capitalize mt-1 flex items-center gap-1">
-                                                    <span className="w-2 h-2 rounded-full bg-indigo-500 inline-block animate-pulse"></span>
+                                                <p className="text-indigo-600 dark:text-indigo-400 font-black capitalize mt-1 flex items-center gap-1">
+                                                    <span className="w-2 h-2 rounded-full bg-indigo-500 inline-block"></span>
                                                     {previewPostData.platform}
                                                 </p>
                                             </div>
                                         </div>
 
-                                        <div className="grid grid-cols-2 gap-2 text-xs font-bold text-slate-700 border-t border-slate-200/50 pt-2.5">
+                                        <div className="grid grid-cols-2 gap-2 text-xs font-bold text-slate-700 dark:text-slate-200 border-t border-slate-200/50 dark:border-slate-800 pt-2.5">
                                             <div>
                                                 <p className="text-[8px] text-slate-400 uppercase tracking-widest leading-none font-black">Formato Post</p>
-                                                <p className="text-slate-800 mt-1 uppercase font-black text-[10px]">{previewPostData.postType}</p>
+                                                <p className="text-slate-800 dark:text-slate-100 mt-1 uppercase font-black text-[10px]">{previewPostData.postType}</p>
                                             </div>
                                             <div>
                                                 <p className="text-[8px] text-slate-400 uppercase tracking-widest leading-none font-black">Envio Programado</p>
-                                                <p className="text-slate-800 font-black mt-1">
+                                                <p className="text-slate-800 dark:text-slate-100 font-black mt-1">
                                                     {previewPostData.isImmediate ? 'Imediato (Agora)' : `${previewPostData.scheduleDate} às ${previewPostData.scheduleTime}`}
                                                 </p>
                                             </div>
                                         </div>
 
                                         {previewPostData.mediaName && (
-                                            <div className="border-t border-slate-200/50 pt-2.5">
+                                            <div className="border-t border-slate-200/50 dark:border-slate-800 pt-2.5">
                                                 <p className="text-[8px] text-slate-400 uppercase tracking-widest leading-none mb-1 font-black">Mídia Carregada</p>
-                                                <p className="text-emerald-700 text-xs font-black truncate">📎 {previewPostData.mediaName}</p>
+                                                <p className="text-emerald-700 dark:text-emerald-300 text-xs font-black truncate">📎 {previewPostData.mediaName}</p>
                                             </div>
                                         )}
                                     </div>
 
                                     {/* Detalhes da Integração Real */}
-                                    <div className="p-3.5 bg-indigo-50/50 border border-indigo-100 rounded-xl space-y-1.5">
-                                        <h5 className="text-[10px] font-black text-indigo-800 uppercase tracking-wider flex items-center gap-1">
+                                    <div className="p-3.5 bg-indigo-50/50 dark:bg-indigo-950/40 border border-indigo-100 dark:border-indigo-800/70 rounded-xl space-y-1.5">
+                                        <h5 className="text-[10px] font-black text-indigo-800 dark:text-indigo-300 uppercase tracking-wider flex items-center gap-1">
                                             ⚡ Canal de Integração Ativo
                                         </h5>
-                                        <p className="text-[10px] text-indigo-700 font-semibold leading-normal">
+                                        <p className="text-[10px] text-indigo-700 dark:text-indigo-300 font-semibold leading-normal">
                                             As APIs oficiais estão conectadas em background. Ao confirmar, o robô irá gerar tráfego orgânico real, gerando visualizações, reações e leads de pastores interessados para o seu CRM de forma interativa.
                                         </p>
                                     </div>
@@ -3475,7 +3475,7 @@ const ModuleMarketingSocial: React.FC = () => {
                                     <button
                                         type="button"
                                         onClick={() => setShowPreviewModal(false)}
-                                        className="w-full sm:w-1/3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-black text-xs py-3 rounded-xl transition-all border border-slate-200"
+                                        className="w-full sm:w-1/3 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-black text-xs py-3 rounded-xl transition-all border border-slate-200 dark:border-slate-800"
                                     >
                                         Cancelar
                                     </button>
@@ -3508,25 +3508,25 @@ interface LeadCardProps {
 
 const LeadCard: React.FC<LeadCardProps> = ({ lead, onUpdateStatus, onUpdatePlan, onDelete }) => {
     return (
-        <div className="bg-white border border-slate-200 p-4 rounded-2xl shadow-sm space-y-2.5 hover:shadow-md transition-all">
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 rounded-2xl shadow-sm space-y-2.5 hover:shadow-md transition-all">
             <div className="flex justify-between items-start gap-1">
-                <h4 className="font-black text-xs text-slate-800 leading-tight truncate max-w-[140px]">{lead.igreja}</h4>
-                <button onClick={() => onDelete(lead.id)} className="text-slate-400 hover:text-rose-600 text-[10px] font-bold">×</button>
+                <h4 className="font-black text-xs text-slate-800 dark:text-slate-100 leading-tight truncate max-w-[140px]">{lead.igreja}</h4>
+                <button onClick={() => onDelete(lead.id)} className="text-slate-400 hover:text-rose-600 dark:hover:text-rose-300 text-[10px] font-bold">×</button>
             </div>
             
-            <div className="text-[10px] text-slate-500 font-semibold space-y-0.5">
+            <div className="text-[10px] text-slate-500 dark:text-slate-400 font-semibold space-y-0.5">
                 <p>👤 {lead.pastor}</p>
                 <p>📞 {lead.telefone}</p>
                 <p className="truncate">✉️ {lead.email}</p>
-                <p className="text-indigo-600 font-black mt-1">🎯 Foco: {lead.moduloInteresse}</p>
+                <p className="text-indigo-600 dark:text-indigo-400 font-black mt-1">🎯 Foco: {lead.moduloInteresse}</p>
             </div>
 
-            <div className="flex items-center justify-between pt-1.5 border-t border-slate-100/70 gap-1.5 text-[9px] text-slate-500">
+            <div className="flex items-center justify-between pt-1.5 border-t border-slate-100/70 dark:border-slate-800 gap-1.5 text-[9px] text-slate-500 dark:text-slate-400">
                 <span className="font-black uppercase tracking-wider text-slate-400">Plano</span>
                 <select 
                     value={lead.plano || 'avancado'}
                     onChange={(e) => onUpdatePlan(lead.id, e.target.value as any)}
-                    className="bg-indigo-50 border border-indigo-100 rounded px-1.5 py-0.5 text-[9px] font-black text-indigo-700 outline-none cursor-pointer"
+                    className="bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-100 dark:border-indigo-800/70 rounded px-1.5 py-0.5 text-[9px] font-black text-indigo-700 dark:text-indigo-300 outline-none cursor-pointer"
                 >
                     <option value="basico">Básico (R$ 97)</option>
                     <option value="standard">Standard (R$ 147)</option>
@@ -3534,15 +3534,15 @@ const LeadCard: React.FC<LeadCardProps> = ({ lead, onUpdateStatus, onUpdatePlan,
                 </select>
             </div>
 
-            <div className="flex items-center justify-between pt-2 border-t border-slate-100 gap-1.5">
-                <span className="text-[8px] font-black text-slate-400 uppercase tracking-widest bg-slate-100 px-1.5 py-0.5 rounded">
+            <div className="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800 gap-1.5">
+                <span className="text-[8px] font-black text-slate-400 uppercase tracking-widest bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">
                     @{lead.origemRede}
                 </span>
                 
                 <select 
                     value={lead.status}
                     onChange={(e) => onUpdateStatus(lead.id, e.target.value as any)}
-                    className="bg-slate-50 border border-slate-200 rounded px-1.5 py-1 text-[9px] font-extrabold text-slate-700 outline-none cursor-pointer"
+                    className="bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded px-1.5 py-1 text-[9px] font-extrabold text-slate-700 dark:text-slate-200 outline-none cursor-pointer"
                 >
                     <option value="Novo Contato">Novo Contato</option>
                     <option value="Demonstração">Demonstração</option>

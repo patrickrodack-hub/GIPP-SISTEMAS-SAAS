@@ -27,7 +27,7 @@ export const GlobalFooter: React.FC<GlobalFooterProps> = ({
         return 'bg-slate-50 border-t border-slate-200 text-slate-800';
       case 'glass':
       default:
-        return 'bg-white/10 dark:bg-slate-900/40 backdrop-blur-md border border-slate-200/60 dark:border-slate-800 text-slate-800 dark:text-slate-100 rounded-[2rem] shadow-lg';
+        return 'bg-white/10 dark:bg-slate-900/40 backdrop-blur-md border border-slate-200/60 dark:border-slate-800 text-slate-800 dark:text-slate-100 rounded-2xl shadow-lg';
     }
   };
 

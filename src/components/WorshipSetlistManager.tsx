@@ -409,13 +409,13 @@ export const WorshipSetlistManager: React.FC<WorshipSetlistManagerProps> = ({
       {/* ACTION BAR & HEADER */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h4 className="font-black text-xl text-slate-900 tracking-tight flex items-center gap-2">
+          <h4 className="font-black text-xl text-slate-900 dark:text-slate-100 tracking-tight flex items-center gap-2">
             <span>🎼 Setlists & Agenda dos Cultos</span>
-            <span className="text-xs px-2 py-0.5 rounded-full font-bold bg-indigo-50 text-indigo-700 border border-indigo-100">
+            <span className="text-xs px-2 py-0.5 rounded-full font-bold bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 border border-indigo-100 dark:border-indigo-800/70">
               {setlists.length}
             </span>
           </h4>
-          <p className="text-xs text-slate-500 mt-0.5">
+          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
             Organize o repertório dos cultos com ordem, tons específicos, momentos litúrgicos e confirmação de presença dos músicos.
           </p>
         </div>
@@ -430,7 +430,7 @@ export const WorshipSetlistManager: React.FC<WorshipSetlistManagerProps> = ({
       </div>
 
       {/* SEARCH AND FILTER BAR */}
-      <div className="flex flex-col sm:flex-row gap-3 items-center justify-between bg-white p-3.5 rounded-2xl border border-slate-150 shadow-2xs">
+      <div className="flex flex-col sm:flex-row gap-3 items-center justify-between bg-white dark:bg-slate-900 p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xs">
         <div className="relative flex-1 w-full">
           <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
           <input
@@ -438,7 +438,7 @@ export const WorshipSetlistManager: React.FC<WorshipSetlistManagerProps> = ({
             placeholder="Buscar por culto, hino da setlist ou tema bíblico..."
             value={searchTerm}
             onChange={e => setSearchTerm(e.target.value)}
-            className="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-800 outline-none focus:ring-1 focus:ring-indigo-500"
+            className="w-full pl-10 pr-4 py-2 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-semibold text-slate-800 dark:text-slate-100 outline-none focus:ring-1 focus:ring-indigo-500"
           />
         </div>
 
@@ -446,7 +446,7 @@ export const WorshipSetlistManager: React.FC<WorshipSetlistManagerProps> = ({
           <select
             value={filterTipo}
             onChange={e => setFilterTipo(e.target.value)}
-            className="text-xs font-bold border border-slate-200 rounded-xl px-3 py-2 bg-slate-50 text-slate-700 outline-none"
+            className="text-xs font-bold border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 bg-slate-50 dark:bg-slate-800/50 text-slate-700 dark:text-slate-200 outline-none"
           >
             <option value="todos">Todos os Tipos de Culto</option>
             {TIPOS_CULTO_PADRAO.map(t => (
@@ -459,12 +459,12 @@ export const WorshipSetlistManager: React.FC<WorshipSetlistManagerProps> = ({
       {/* SETLISTS CARDS LIST */}
       <div className="space-y-4">
         {filteredSetlists.length === 0 ? (
-          <div className="bg-white rounded-3xl p-12 text-center border border-slate-150 space-y-3">
-            <div className="w-14 h-14 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mx-auto">
+          <div className="bg-white dark:bg-slate-900 rounded-3xl p-12 text-center border border-slate-200 dark:border-slate-800 space-y-3">
+            <div className="w-14 h-14 rounded-2xl bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mx-auto">
               <Music size={28} />
             </div>
-            <h5 className="font-extrabold text-slate-800 text-base">Nenhuma Setlist encontrada</h5>
-            <p className="text-xs text-slate-500 max-w-md mx-auto">
+            <h5 className="font-extrabold text-slate-800 dark:text-slate-100 text-base">Nenhuma Setlist encontrada</h5>
+            <p className="text-xs text-slate-500 dark:text-slate-400 max-w-md mx-auto">
               Crie a escala do próximo culto com as canções ordenadas, tons ajustados para cada ministro e escala de levitas.
             </p>
             <button
@@ -483,27 +483,27 @@ export const WorshipSetlistManager: React.FC<WorshipSetlistManagerProps> = ({
             return (
               <div
                 key={sl.id}
-                className="bg-white rounded-3xl p-6 border border-slate-150 shadow-sm hover:shadow-md transition space-y-4"
+                className="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition space-y-4"
               >
                 {/* Top Row: Service Title, Badges & Quick Action Buttons */}
-                <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-3 border-b border-slate-100 pb-4">
+                <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-3 border-b border-slate-100 dark:border-slate-800 pb-4">
                   <div className="space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="text-xs font-black bg-indigo-50 text-indigo-700 px-2.5 py-1 rounded-lg border border-indigo-100 flex items-center gap-1">
+                      <span className="text-xs font-black bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 px-2.5 py-1 rounded-lg border border-indigo-100 dark:border-indigo-800/70 flex items-center gap-1">
                         <Calendar size={13} /> {dateFormatted} às {sl.horario}h
                       </span>
-                      <span className="text-xs font-bold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-lg">
+                      <span className="text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 px-2.5 py-1 rounded-lg">
                         {sl.tipo_culto}
                       </span>
                       {sl.tempo_total_estimado ? (
-                        <span className="text-[11px] font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-lg border border-amber-200">
+                        <span className="text-[11px] font-bold text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/40 px-2 py-0.5 rounded-lg border border-amber-200 dark:border-amber-800/70">
                           ⏱ ~{sl.tempo_total_estimado} min
                         </span>
                       ) : null}
                     </div>
-                    <h3 className="text-lg font-black text-slate-900 tracking-tight">{sl.titulo}</h3>
+                    <h3 className="text-lg font-black text-slate-900 dark:text-slate-100 tracking-tight">{sl.titulo}</h3>
                     {sl.tema_devocional && (
-                      <p className="text-xs text-slate-500 font-semibold italic">
+                      <p className="text-xs text-slate-500 dark:text-slate-400 font-semibold italic">
                         📖 {sl.tema_devocional}
                       </p>
                     )}
@@ -523,7 +523,7 @@ export const WorshipSetlistManager: React.FC<WorshipSetlistManagerProps> = ({
                     <button
                       type="button"
                       onClick={() => handleShareWhatsApp(sl)}
-                      className="flex items-center gap-1 px-3 py-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-extrabold text-xs rounded-xl transition"
+                      className="flex items-center gap-1 px-3 py-2 bg-emerald-50 dark:bg-emerald-950/40 hover:bg-emerald-100 dark:hover:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/70 font-extrabold text-xs rounded-xl transition"
                       title="Compartilhar no WhatsApp"
                     >
                       <Share2 size={14} /> WhatsApp
@@ -532,7 +532,7 @@ export const WorshipSetlistManager: React.FC<WorshipSetlistManagerProps> = ({
                     <button
                       type="button"
                       onClick={() => handlePrintCuesheet(sl)}
-                      className="p-2 text-slate-500 hover:text-indigo-600 hover:bg-slate-100 rounded-xl transition"
+                      className="p-2 text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition"
                       title="Imprimir Roteiro de Palco / Áudio"
                     >
                       <Printer size={16} />
@@ -541,7 +541,7 @@ export const WorshipSetlistManager: React.FC<WorshipSetlistManagerProps> = ({
                     <button
                       type="button"
                       onClick={() => handleOpenEdit(sl)}
-                      className="p-2 text-slate-500 hover:text-indigo-600 hover:bg-slate-100 rounded-xl transition"
+                      className="p-2 text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition"
                       title="Editar Setlist"
                     >
                       <Edit size={16} />
@@ -550,7 +550,7 @@ export const WorshipSetlistManager: React.FC<WorshipSetlistManagerProps> = ({
                     <button
                       type="button"
                       onClick={() => setShowDeleteConfirmId(sl.id)}
-                      className="p-2 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-xl transition"
+                      className="p-2 text-slate-400 hover:text-rose-600 dark:hover:text-rose-300 hover:bg-rose-50 dark:hover:bg-rose-950/60 rounded-xl transition"
                       title="Excluir Setlist"
                     >
                       <Trash2 size={16} />
@@ -565,7 +565,7 @@ export const WorshipSetlistManager: React.FC<WorshipSetlistManagerProps> = ({
                     <div className="flex justify-between items-center text-xs font-black uppercase text-slate-400 tracking-wider">
                       <span>Ordem das Canções ({sl.itens.length})</span>
                       {sl.lider_nome && (
-                        <span className="text-indigo-700 font-bold normal-case">
+                        <span className="text-indigo-700 dark:text-indigo-300 font-bold normal-case">
                           Ministro: {sl.lider_nome}
                         </span>
                       )}
@@ -575,7 +575,7 @@ export const WorshipSetlistManager: React.FC<WorshipSetlistManagerProps> = ({
                       {sl.itens.map((it, idx) => (
                         <div
                           key={it.id || idx}
-                          className="bg-slate-50 hover:bg-slate-100/80 p-3 rounded-2xl border border-slate-150 transition flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2"
+                          className="bg-slate-50 dark:bg-slate-800/50 hover:bg-slate-100/80 dark:hover:bg-slate-800 p-3 rounded-2xl border border-slate-200 dark:border-slate-800 transition flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2"
                         >
                           <div className="flex items-center gap-3">
                             <span className="w-6 h-6 rounded-full bg-indigo-600 text-white font-black text-xs flex items-center justify-center shrink-0">
@@ -583,16 +583,16 @@ export const WorshipSetlistManager: React.FC<WorshipSetlistManagerProps> = ({
                             </span>
                             <div>
                               <div className="flex items-center gap-2 flex-wrap">
-                                <span className="font-extrabold text-sm text-slate-900">{it.titulo}</span>
-                                <span className="text-xs text-slate-500">({it.artista})</span>
+                                <span className="font-extrabold text-sm text-slate-900 dark:text-slate-100">{it.titulo}</span>
+                                <span className="text-xs text-slate-500 dark:text-slate-400">({it.artista})</span>
                                 {it.momento_liturgico && (
-                                  <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded bg-violet-100 text-violet-800">
+                                  <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded bg-violet-100 dark:bg-violet-950/60 text-violet-800 dark:text-violet-300">
                                     {it.momento_liturgico}
                                   </span>
                                 )}
                               </div>
                               {it.notas_arranjo && (
-                                <p className="text-[11px] text-amber-800 font-semibold mt-0.5">
+                                <p className="text-[11px] text-amber-800 dark:text-amber-300 font-semibold mt-0.5">
                                   💡 {it.notas_arranjo}
                                 </p>
                               )}
@@ -600,16 +600,16 @@ export const WorshipSetlistManager: React.FC<WorshipSetlistManagerProps> = ({
                           </div>
 
                           <div className="flex items-center gap-2 shrink-0 self-end sm:self-auto">
-                            <span className="text-xs font-black font-mono bg-amber-100 text-amber-900 px-2 py-0.5 rounded-md border border-amber-200">
+                            <span className="text-xs font-black font-mono bg-amber-100 dark:bg-amber-950/60 text-amber-900 dark:text-amber-200 px-2 py-0.5 rounded-md border border-amber-200 dark:border-amber-800/70">
                               Tom: {it.tom_culto}
                               {it.tom_culto !== it.tom_original && (
-                                <span className="text-[10px] text-amber-700 font-normal ml-1">
+                                <span className="text-[10px] text-amber-700 dark:text-amber-300 font-normal ml-1">
                                   (orig: {it.tom_original})
                                 </span>
                               )}
                             </span>
                             {it.bpm && (
-                              <span className="text-[11px] font-mono text-slate-500 bg-white px-2 py-0.5 rounded border border-slate-200 font-bold">
+                              <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400 bg-white dark:bg-slate-900 px-2 py-0.5 rounded border border-slate-200 dark:border-slate-800 font-bold">
                                 {it.bpm} BPM
                               </span>
                             )}
@@ -620,13 +620,13 @@ export const WorshipSetlistManager: React.FC<WorshipSetlistManagerProps> = ({
                   </div>
 
                   {/* Musician Schedule & Attendance (4 cols) */}
-                  <div className="lg:col-span-4 bg-slate-50/70 p-4 rounded-2xl border border-slate-150 space-y-3">
+                  <div className="lg:col-span-4 bg-slate-50/70 dark:bg-slate-800/50 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-3">
                     <div className="flex justify-between items-center">
-                      <h5 className="text-xs font-black uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
-                        <Users size={14} className="text-indigo-600" />
+                      <h5 className="text-xs font-black uppercase tracking-wider text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
+                        <Users size={14} className="text-indigo-600 dark:text-indigo-400" />
                         Agenda dos Músicos
                       </h5>
-                      <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
+                      <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300">
                         {confirmedCount}/{totalEscalados} Confirmados
                       </span>
                     </div>
@@ -636,26 +636,26 @@ export const WorshipSetlistManager: React.FC<WorshipSetlistManagerProps> = ({
                         sl.equipe_escalada.map((musico, mIdx) => (
                           <div
                             key={mIdx}
-                            className="bg-white px-2.5 py-1.5 rounded-xl border border-slate-200/80 flex items-center justify-between text-xs"
+                            className="bg-white dark:bg-slate-900 px-2.5 py-1.5 rounded-xl border border-slate-200/80 dark:border-slate-800 flex items-center justify-between text-xs"
                           >
                             <div className="truncate pr-2">
-                              <span className="font-bold text-slate-800 block truncate">{musico.nome}</span>
-                              <span className="text-[10px] text-slate-500 font-medium">{musico.funcao}</span>
+                              <span className="font-bold text-slate-800 dark:text-slate-100 block truncate">{musico.nome}</span>
+                              <span className="text-[10px] text-slate-500 dark:text-slate-400 font-medium">{musico.funcao}</span>
                             </div>
 
                             <div className="shrink-0 flex items-center gap-1">
                               {musico.status === 'confirmado' && (
-                                <span className="inline-flex items-center gap-1 text-[10px] font-black text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">
+                                <span className="inline-flex items-center gap-1 text-[10px] font-black text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/40 px-2 py-0.5 rounded-full">
                                   <CheckCircle2 size={11} /> Confirmado
                                 </span>
                               )}
                               {musico.status === 'pendente' && (
-                                <span className="inline-flex items-center gap-1 text-[10px] font-black text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full">
+                                <span className="inline-flex items-center gap-1 text-[10px] font-black text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/40 px-2 py-0.5 rounded-full">
                                   <Clock3 size={11} /> Pendente
                                 </span>
                               )}
                               {musico.status === 'indisponivel' && (
-                                <span className="inline-flex items-center gap-1 text-[10px] font-black text-rose-700 bg-rose-50 px-2 py-0.5 rounded-full">
+                                <span className="inline-flex items-center gap-1 text-[10px] font-black text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/40 px-2 py-0.5 rounded-full">
                                   <AlertCircle size={11} /> Ausente
                                 </span>
                               )}
@@ -689,9 +689,9 @@ export const WorshipSetlistManager: React.FC<WorshipSetlistManagerProps> = ({
           defaultHeight={760}
           footer={
             <div className="flex items-center justify-between w-full">
-              <div className="text-xs text-slate-500 font-bold hidden sm:flex items-center gap-2">
+              <div className="text-xs text-slate-500 dark:text-slate-400 font-bold hidden sm:flex items-center gap-2">
                 <span>Total Estimado:</span>
-                <span className="text-amber-700 bg-amber-50 px-2.5 py-0.5 rounded-lg border border-amber-200">
+                <span className="text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/40 px-2.5 py-0.5 rounded-lg border border-amber-200 dark:border-amber-800/70">
                   ⏱ ~{calculateTotalMinutes(formData.itens || [])} min
                 </span>
                 <span>•</span>
@@ -701,7 +701,7 @@ export const WorshipSetlistManager: React.FC<WorshipSetlistManagerProps> = ({
                 <Button
                   variant="ghost"
                   onClick={() => setShowEditorModal(false)}
-                  className="border border-slate-200 bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer"
+                  className="border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 cursor-pointer"
                 >
                   Cancelar
                 </Button>
@@ -718,14 +718,14 @@ export const WorshipSetlistManager: React.FC<WorshipSetlistManagerProps> = ({
         >
           <div className="space-y-6 text-left p-1 pb-4">
             {/* Navegação de Abas do Formulário (Padrão Cadastro de Membro) */}
-            <div className="flex bg-slate-100 p-1.5 rounded-2xl border border-slate-200/60 shadow-inner">
+            <div className="flex bg-slate-100 dark:bg-slate-800 p-1.5 rounded-2xl border border-slate-200/60 dark:border-slate-800 shadow-inner">
               <button
                 type="button"
                 onClick={() => setFormTab('geral')}
                 className={`flex-1 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
                   formTab === 'geral'
-                    ? 'bg-white text-indigo-600 shadow-sm border border-slate-200/40'
-                    : 'text-slate-500 hover:text-slate-700 hover:bg-white/40'
+                    ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm border border-slate-200/40 dark:border-slate-800'
+                    : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 hover:bg-white/40 dark:hover:bg-slate-800'
                 }`}
               >
                 <Calendar size={14} /> 1. Culto & Informações
@@ -735,8 +735,8 @@ export const WorshipSetlistManager: React.FC<WorshipSetlistManagerProps> = ({
                 onClick={() => setFormTab('equipe')}
                 className={`flex-1 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
                   formTab === 'equipe'
-                    ? 'bg-white text-indigo-600 shadow-sm border border-slate-200/40'
-                    : 'text-slate-500 hover:text-slate-700 hover:bg-white/40'
+                    ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm border border-slate-200/40 dark:border-slate-800'
+                    : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 hover:bg-white/40 dark:hover:bg-slate-800'
                 }`}
               >
                 <Users size={14} /> 2. Agenda & Escala ({formData.equipe_escalada?.length || 0})
@@ -746,8 +746,8 @@ export const WorshipSetlistManager: React.FC<WorshipSetlistManagerProps> = ({
                 onClick={() => setFormTab('setlist')}
                 className={`flex-1 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
                   formTab === 'setlist'
-                    ? 'bg-white text-indigo-600 shadow-sm border border-slate-200/40'
-                    : 'text-slate-500 hover:text-slate-700 hover:bg-white/40'
+                    ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm border border-slate-200/40 dark:border-slate-800'
+                    : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 hover:bg-white/40 dark:hover:bg-slate-800'
                 }`}
               >
                 <Music size={14} /> 3. Músicas da Setlist ({formData.itens?.length || 0})
@@ -757,8 +757,8 @@ export const WorshipSetlistManager: React.FC<WorshipSetlistManagerProps> = ({
                 onClick={() => setFormTab('todas')}
                 className={`px-3 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
                   formTab === 'todas'
-                    ? 'bg-white text-indigo-600 shadow-sm border border-slate-200/40'
-                    : 'text-slate-500 hover:text-slate-700 hover:bg-white/40'
+                    ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm border border-slate-200/40 dark:border-slate-800'
+                    : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 hover:bg-white/40 dark:hover:bg-slate-800'
                 }`}
                 title="Visualizar todas as seções corridas"
               >
@@ -768,9 +768,9 @@ export const WorshipSetlistManager: React.FC<WorshipSetlistManagerProps> = ({
 
             {/* SEÇÃO 1: INFORMAÇÕES DO CULTO */}
             {(formTab === 'geral' || formTab === 'todas') && (
-              <div className="bg-slate-50/70 p-5 rounded-2xl border border-slate-200 shadow-2xs space-y-4">
-                <h4 className="text-sm font-black text-slate-700 uppercase tracking-widest flex items-center gap-2">
-                  <Calendar size={16} className="text-indigo-600" /> 1. Informações do Culto
+              <div className="bg-slate-50/70 dark:bg-slate-800/50 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xs space-y-4">
+                <h4 className="text-sm font-black text-slate-700 dark:text-slate-200 uppercase tracking-widest flex items-center gap-2">
+                  <Calendar size={16} className="text-indigo-600 dark:text-indigo-400" /> 1. Informações do Culto
                 </h4>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -845,18 +845,18 @@ export const WorshipSetlistManager: React.FC<WorshipSetlistManagerProps> = ({
 
             {/* SEÇÃO 2: AGENDA DOS MÚSICOS & EQUIPE */}
             {(formTab === 'equipe' || formTab === 'todas') && (
-              <div className="bg-indigo-50/50 p-5 rounded-2xl border border-indigo-100 shadow-2xs space-y-4">
+              <div className="bg-indigo-50/50 dark:bg-indigo-950/40 p-5 rounded-2xl border border-indigo-100 dark:border-indigo-800/70 shadow-2xs space-y-4">
                 <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
-                  <h4 className="text-sm font-black text-indigo-700 uppercase tracking-widest flex items-center gap-2">
-                    <Users size={16} className="text-indigo-600" /> 2. Agenda dos Músicos & Equipe ({formData.equipe_escalada?.length || 0})
+                  <h4 className="text-sm font-black text-indigo-700 dark:text-indigo-300 uppercase tracking-widest flex items-center gap-2">
+                    <Users size={16} className="text-indigo-600 dark:text-indigo-400" /> 2. Agenda dos Músicos & Equipe ({formData.equipe_escalada?.length || 0})
                   </h4>
                   {formData.equipe_escalada && formData.equipe_escalada.length > 0 && (
                     <div className="flex items-center gap-2">
-                      <span className="text-[10px] font-black uppercase px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 border border-emerald-200">
+                      <span className="text-[10px] font-black uppercase px-2.5 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/70">
                         {formData.equipe_escalada.filter(e => e.status === 'confirmado').length} Confirmados
                       </span>
                       {formData.equipe_escalada.some(e => e.status === 'pendente') && (
-                        <span className="text-[10px] font-black uppercase px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 border border-amber-200">
+                        <span className="text-[10px] font-black uppercase px-2.5 py-1 rounded-lg bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800/70">
                           {formData.equipe_escalada.filter(e => e.status === 'pendente').length} Pendentes
                         </span>
                       )}
@@ -865,12 +865,12 @@ export const WorshipSetlistManager: React.FC<WorshipSetlistManagerProps> = ({
                 </div>
 
                 {/* Seletor para Escalar Músico */}
-                <div className="grid grid-cols-1 md:grid-cols-12 gap-2 bg-white p-3 rounded-2xl border border-slate-200 shadow-2xs">
+                <div className="grid grid-cols-1 md:grid-cols-12 gap-2 bg-white dark:bg-slate-900 p-3 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xs">
                   <div className="md:col-span-6">
                     <select
                       value={selectedMembroId}
                       onChange={e => setSelectedMembroId(e.target.value)}
-                      className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-800 outline-none focus:ring-2 focus:ring-indigo-500/20"
+                      className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-800 dark:text-slate-100 outline-none focus:ring-2 focus:ring-indigo-500/20"
                     >
                       <option value="">-- Selecione o Levita / Membro --</option>
                       {membrosIgreja.map(m => (
@@ -885,7 +885,7 @@ export const WorshipSetlistManager: React.FC<WorshipSetlistManagerProps> = ({
                     <select
                       value={selectedFuncao}
                       onChange={e => setSelectedFuncao(e.target.value)}
-                      className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-800 outline-none focus:ring-2 focus:ring-indigo-500/20"
+                      className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-800 dark:text-slate-100 outline-none focus:ring-2 focus:ring-indigo-500/20"
                     >
                       {FUNCOES_LOUVOR.map(f => (
                         <option key={f} value={f}>{f}</option>
@@ -907,7 +907,7 @@ export const WorshipSetlistManager: React.FC<WorshipSetlistManagerProps> = ({
 
                 {/* Grade de Músicos Escalados */}
                 {(!formData.equipe_escalada || formData.equipe_escalada.length === 0) ? (
-                  <div className="bg-white/60 rounded-xl p-6 text-center border border-dashed border-indigo-200">
+                  <div className="bg-white/60 dark:bg-slate-900 rounded-xl p-6 text-center border border-dashed border-indigo-200 dark:border-indigo-800/70">
                     <p className="text-xs text-indigo-900/60 font-medium">Nenhum levita ou músico escalado para este culto ainda. Use o seletor acima para adicionar a equipe.</p>
                   </div>
                 ) : (
@@ -915,15 +915,15 @@ export const WorshipSetlistManager: React.FC<WorshipSetlistManagerProps> = ({
                     {formData.equipe_escalada.map((musico, idx) => (
                       <div
                         key={idx}
-                        className="bg-white p-3.5 rounded-xl border border-slate-200 flex items-center justify-between text-xs gap-3 shadow-2xs hover:border-indigo-200 transition-all"
+                        className="bg-white dark:bg-slate-900 p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs gap-3 shadow-2xs hover:border-indigo-200 dark:hover:border-indigo-700 transition-all"
                       >
                         <div className="flex items-center gap-2.5 min-w-0">
-                          <div className="w-8 h-8 rounded-full bg-indigo-100 text-indigo-700 font-black flex items-center justify-center text-xs shrink-0">
+                          <div className="w-8 h-8 rounded-full bg-indigo-100 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 font-black flex items-center justify-center text-xs shrink-0">
                             {musico.nome?.charAt(0) || 'L'}
                           </div>
                           <div className="truncate">
-                            <strong className="text-slate-800 block truncate text-xs font-bold">{musico.nome}</strong>
-                            <span className="text-[11px] text-indigo-600 font-semibold truncate block">{musico.funcao}</span>
+                            <strong className="text-slate-800 dark:text-slate-100 block truncate text-xs font-bold">{musico.nome}</strong>
+                            <span className="text-[11px] text-indigo-600 dark:text-indigo-400 font-semibold truncate block">{musico.funcao}</span>
                           </div>
                         </div>
 
@@ -933,10 +933,10 @@ export const WorshipSetlistManager: React.FC<WorshipSetlistManagerProps> = ({
                             onChange={e => handleMusicianStatusChange(idx, e.target.value as any)}
                             className={`text-[11px] font-black rounded-lg px-2.5 py-1 border transition-all cursor-pointer outline-none ${
                               musico.status === 'confirmado'
-                                ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                                ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/70'
                                 : musico.status === 'indisponivel'
-                                ? 'bg-rose-50 text-rose-800 border-rose-200'
-                                : 'bg-amber-50 text-amber-800 border-amber-200'
+                                ? 'bg-rose-50 dark:bg-rose-950/40 text-rose-800 dark:text-rose-300 border-rose-200 dark:border-rose-800/70'
+                                : 'bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 border-amber-200 dark:border-amber-800/70'
                             }`}
                           >
                             <option value="confirmado">✓ Confirmado</option>
@@ -947,7 +947,7 @@ export const WorshipSetlistManager: React.FC<WorshipSetlistManagerProps> = ({
                           <button
                             type="button"
                             onClick={() => handleRemoveMusician(idx)}
-                            className="text-slate-400 hover:text-rose-600 p-1.5 rounded-lg hover:bg-rose-50 transition-colors cursor-pointer"
+                            className="text-slate-400 hover:text-rose-600 dark:hover:text-rose-300 p-1.5 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-950/60 transition-colors cursor-pointer"
                             title="Remover da escala"
                           >
                             <Trash2 size={15} />
@@ -962,22 +962,22 @@ export const WorshipSetlistManager: React.FC<WorshipSetlistManagerProps> = ({
 
             {/* SEÇÃO 3: MÚSICAS DA SETLIST */}
             {(formTab === 'setlist' || formTab === 'todas') && (
-              <div className="bg-amber-50/40 p-5 rounded-2xl border border-amber-200/70 shadow-2xs space-y-4">
+              <div className="bg-amber-50/40 dark:bg-amber-950/40 p-5 rounded-2xl border border-amber-200/70 dark:border-amber-800/70 shadow-2xs space-y-4">
                 <div className="flex justify-between items-center">
-                  <h4 className="text-sm font-black text-amber-900 uppercase tracking-widest flex items-center gap-2">
-                    <Music size={16} className="text-amber-700" /> 3. Músicas da Setlist ({formData.itens?.length || 0})
+                  <h4 className="text-sm font-black text-amber-900 dark:text-amber-200 uppercase tracking-widest flex items-center gap-2">
+                    <Music size={16} className="text-amber-700 dark:text-amber-300" /> 3. Músicas da Setlist ({formData.itens?.length || 0})
                   </h4>
-                  <span className="text-xs font-black text-amber-900 bg-amber-100 border border-amber-300/80 px-2.5 py-1 rounded-lg">
+                  <span className="text-xs font-black text-amber-900 dark:text-amber-200 bg-amber-100 dark:bg-amber-950/60 border border-amber-300/80 dark:border-amber-800/70 px-2.5 py-1 rounded-lg">
                     Total: ~{calculateTotalMinutes(formData.itens || [])} min
                   </span>
                 </div>
 
                 {/* Seletor para Adicionar Música */}
-                <div className="flex flex-col sm:flex-row gap-2 bg-white p-3 rounded-2xl border border-slate-200 shadow-2xs">
+                <div className="flex flex-col sm:flex-row gap-2 bg-white dark:bg-slate-900 p-3 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xs">
                   <select
                     value={selectedCatalogSongId}
                     onChange={e => setSelectedCatalogSongId(e.target.value)}
-                    className="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-800 outline-none focus:ring-2 focus:ring-indigo-500/20"
+                    className="flex-1 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-800 dark:text-slate-100 outline-none focus:ring-2 focus:ring-indigo-500/20"
                   >
                     <option value="">-- Escolha uma música do repertório cadastrado --</option>
                     {musicas.map(m => (
@@ -999,7 +999,7 @@ export const WorshipSetlistManager: React.FC<WorshipSetlistManagerProps> = ({
 
                 {/* Lista Ordenada de Músicas */}
                 {(!formData.itens || formData.itens.length === 0) ? (
-                  <div className="bg-white/60 rounded-xl p-6 text-center border border-dashed border-amber-200">
+                  <div className="bg-white/60 dark:bg-slate-900 rounded-xl p-6 text-center border border-dashed border-amber-200 dark:border-amber-800/70">
                     <p className="text-xs text-amber-900/60 font-medium">Nenhuma música adicionada à setlist deste culto ainda. Escolha no catálogo acima.</p>
                   </div>
                 ) : (
@@ -1007,7 +1007,7 @@ export const WorshipSetlistManager: React.FC<WorshipSetlistManagerProps> = ({
                     {formData.itens.map((it, idx) => (
                       <div
                         key={it.id || idx}
-                        className="bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs space-y-3 hover:border-indigo-200 transition-all"
+                        className="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xs space-y-3 hover:border-indigo-200 dark:hover:border-indigo-700 transition-all"
                       >
                         <div className="flex justify-between items-start gap-2">
                           <div className="flex items-center gap-3">
@@ -1015,8 +1015,8 @@ export const WorshipSetlistManager: React.FC<WorshipSetlistManagerProps> = ({
                               {idx + 1}
                             </span>
                             <div>
-                              <h6 className="font-extrabold text-sm text-slate-900 leading-tight">{it.titulo}</h6>
-                              <p className="text-xs text-slate-500 font-semibold">{it.artista}</p>
+                              <h6 className="font-extrabold text-sm text-slate-900 dark:text-slate-100 leading-tight">{it.titulo}</h6>
+                              <p className="text-xs text-slate-500 dark:text-slate-400 font-semibold">{it.artista}</p>
                             </div>
                           </div>
 
@@ -1025,7 +1025,7 @@ export const WorshipSetlistManager: React.FC<WorshipSetlistManagerProps> = ({
                               type="button"
                               disabled={idx === 0}
                               onClick={() => handleMoveSong(idx, 'up')}
-                              className="p-1.5 rounded-lg text-slate-400 hover:text-slate-800 hover:bg-slate-100 disabled:opacity-20 transition-colors cursor-pointer"
+                              className="p-1.5 rounded-lg text-slate-400 hover:text-slate-800 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-20 transition-colors cursor-pointer"
                               title="Subir ordem"
                             >
                               <ArrowUp size={16} />
@@ -1034,7 +1034,7 @@ export const WorshipSetlistManager: React.FC<WorshipSetlistManagerProps> = ({
                               type="button"
                               disabled={idx === (formData.itens?.length || 0) - 1}
                               onClick={() => handleMoveSong(idx, 'down')}
-                              className="p-1.5 rounded-lg text-slate-400 hover:text-slate-800 hover:bg-slate-100 disabled:opacity-20 transition-colors cursor-pointer"
+                              className="p-1.5 rounded-lg text-slate-400 hover:text-slate-800 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-20 transition-colors cursor-pointer"
                               title="Descer ordem"
                             >
                               <ArrowDown size={16} />
@@ -1042,7 +1042,7 @@ export const WorshipSetlistManager: React.FC<WorshipSetlistManagerProps> = ({
                             <button
                               type="button"
                               onClick={() => handleRemoveSong(it.id)}
-                              className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 ml-1 transition-colors cursor-pointer"
+                              className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 dark:hover:text-rose-300 hover:bg-rose-50 dark:hover:bg-rose-950/60 ml-1 transition-colors cursor-pointer"
                               title="Remover música da setlist"
                             >
                               <Trash2 size={16} />
@@ -1051,27 +1051,27 @@ export const WorshipSetlistManager: React.FC<WorshipSetlistManagerProps> = ({
                         </div>
 
                         {/* Parâmetros Musicais da Faixa */}
-                        <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5 pt-2 border-t border-slate-100">
+                        <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5 pt-2 border-t border-slate-100 dark:border-slate-800">
                           <div>
-                            <label className="block text-[10px] font-bold text-slate-600 uppercase tracking-wider mb-1">
+                            <label className="block text-[10px] font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-1">
                               Tom do Culto
                             </label>
                             <input
                               type="text"
                               value={it.tom_culto}
                               onChange={e => handleUpdateSongItem(it.id, 'tom_culto', e.target.value.toUpperCase())}
-                              className="w-full text-xs font-black text-amber-950 bg-amber-50 border border-amber-300 rounded-xl px-2.5 py-2 uppercase text-center focus:ring-2 focus:ring-amber-400 outline-none"
+                              className="w-full text-xs font-black text-amber-950 bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-800/70 rounded-xl px-2.5 py-2 uppercase text-center focus:ring-2 focus:ring-amber-400 outline-none"
                             />
                           </div>
 
                           <div>
-                            <label className="block text-[10px] font-bold text-slate-600 uppercase tracking-wider mb-1">
+                            <label className="block text-[10px] font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-1">
                               Momento Litúrgico
                             </label>
                             <select
                               value={it.momento_liturgico || MOMENTOS_LITURGICOS[0]}
                               onChange={e => handleUpdateSongItem(it.id, 'momento_liturgico', e.target.value)}
-                              className="w-full text-xs font-semibold text-slate-700 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 outline-none focus:ring-2 focus:ring-indigo-500/20"
+                              className="w-full text-xs font-semibold text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-xl px-2.5 py-2 outline-none focus:ring-2 focus:ring-indigo-500/20"
                             >
                               {MOMENTOS_LITURGICOS.map(m => (
                                 <option key={m} value={m}>{m}</option>
@@ -1080,7 +1080,7 @@ export const WorshipSetlistManager: React.FC<WorshipSetlistManagerProps> = ({
                           </div>
 
                           <div>
-                            <label className="block text-[10px] font-bold text-slate-600 uppercase tracking-wider mb-1">
+                            <label className="block text-[10px] font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-1">
                               Ministro / Vocal
                             </label>
                             <input
@@ -1088,37 +1088,37 @@ export const WorshipSetlistManager: React.FC<WorshipSetlistManagerProps> = ({
                               value={it.ministro_vocal || ''}
                               onChange={e => handleUpdateSongItem(it.id, 'ministro_vocal', e.target.value)}
                               placeholder="Quem sola/puxa"
-                              className="w-full text-xs font-semibold text-slate-800 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 outline-none focus:ring-2 focus:ring-indigo-500/20"
+                              className="w-full text-xs font-semibold text-slate-800 dark:text-slate-100 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-xl px-2.5 py-2 outline-none focus:ring-2 focus:ring-indigo-500/20"
                             />
                           </div>
 
                           <div>
-                            <label className="block text-[10px] font-bold text-slate-600 uppercase tracking-wider mb-1">
+                            <label className="block text-[10px] font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-1">
                               BPM
                             </label>
                             <input
                               type="number"
                               value={it.bpm || ''}
                               onChange={e => handleUpdateSongItem(it.id, 'bpm', e.target.value)}
-                              className="w-full text-xs font-mono font-black text-slate-800 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-center outline-none focus:ring-2 focus:ring-indigo-500/20"
+                              className="w-full text-xs font-mono font-black text-slate-800 dark:text-slate-100 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-xl px-2.5 py-2 text-center outline-none focus:ring-2 focus:ring-indigo-500/20"
                             />
                           </div>
 
                           <div>
-                            <label className="block text-[10px] font-bold text-slate-600 uppercase tracking-wider mb-1">
+                            <label className="block text-[10px] font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-1">
                               Duração (min)
                             </label>
                             <input
                               type="number"
                               value={it.duracao_minutos || 5}
                               onChange={e => handleUpdateSongItem(it.id, 'duracao_minutos', Number(e.target.value))}
-                              className="w-full text-xs font-bold text-slate-800 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-center outline-none focus:ring-2 focus:ring-indigo-500/20"
+                              className="w-full text-xs font-bold text-slate-800 dark:text-slate-100 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-xl px-2.5 py-2 text-center outline-none focus:ring-2 focus:ring-indigo-500/20"
                             />
                           </div>
                         </div>
 
                         <div>
-                          <label className="block text-[10px] font-bold text-slate-600 uppercase tracking-wider mb-1">
+                          <label className="block text-[10px] font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-1">
                             Diretrizes de Arranjo & Transição
                           </label>
                           <input
@@ -1126,7 +1126,7 @@ export const WorshipSetlistManager: React.FC<WorshipSetlistManagerProps> = ({
                             value={it.notas_arranjo || ''}
                             onChange={e => handleUpdateSongItem(it.id, 'notas_arranjo', e.target.value)}
                             placeholder="Ex: Começa no teclado e voz; emenda na próxima em D"
-                            className="w-full text-xs text-slate-800 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 font-medium outline-none focus:ring-2 focus:ring-indigo-500/20"
+                            className="w-full text-xs text-slate-800 dark:text-slate-100 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2 font-medium outline-none focus:ring-2 focus:ring-indigo-500/20"
                           />
                         </div>
                       </div>
@@ -1138,15 +1138,15 @@ export const WorshipSetlistManager: React.FC<WorshipSetlistManagerProps> = ({
 
             {/* SEÇÃO 4: OBSERVAÇÕES GERAIS, TRAJE & PASSAGEM DE SOM */}
             {(formTab === 'geral' || formTab === 'todas') && (
-              <div className="bg-slate-50/70 p-5 rounded-2xl border border-slate-200 shadow-2xs space-y-2">
-                <h4 className="text-sm font-black text-slate-700 uppercase tracking-widest flex items-center gap-2 mb-2">
-                  <FileText size={16} className="text-slate-500" /> 4. Observações Gerais, Traje & Passagem de Som
+              <div className="bg-slate-50/70 dark:bg-slate-800/50 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xs space-y-2">
+                <h4 className="text-sm font-black text-slate-700 dark:text-slate-200 uppercase tracking-widest flex items-center gap-2 mb-2">
+                  <FileText size={16} className="text-slate-500 dark:text-slate-400" /> 4. Observações Gerais, Traje & Passagem de Som
                 </h4>
                 <textarea
                   value={formData.observacoes_gerais || ''}
                   onChange={e => setFormData({ ...formData, observacoes_gerais: e.target.value })}
                   placeholder="Instruções para a equipe de som, projeção, horário de chegada dos músicos, ensaio prévio, etc."
-                  className="w-full h-24 text-xs text-slate-800 bg-white border border-slate-200 rounded-xl p-3.5 outline-none resize-none font-medium focus:ring-2 focus:ring-indigo-500/20"
+                  className="w-full h-24 text-xs text-slate-800 dark:text-slate-100 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-3.5 outline-none resize-none font-medium focus:ring-2 focus:ring-indigo-500/20"
                 />
               </div>
             )}
@@ -1158,15 +1158,15 @@ export const WorshipSetlistManager: React.FC<WorshipSetlistManagerProps> = ({
       {/* MODAL: DELETE CONFIRMATION */}
       {showDeleteConfirmId && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
-          <div className="bg-white rounded-3xl p-6 max-w-sm w-full shadow-2xl border border-rose-100 space-y-4">
-            <h4 className="text-base font-black text-slate-900">Excluir Setlist?</h4>
-            <p className="text-xs text-slate-500">
+          <div className="bg-white dark:bg-slate-900 rounded-3xl p-6 max-w-sm w-full shadow-2xl border border-rose-100 dark:border-rose-800/70 space-y-4">
+            <h4 className="text-base font-black text-slate-900 dark:text-slate-100">Excluir Setlist?</h4>
+            <p className="text-xs text-slate-500 dark:text-slate-400">
               Tem certeza que deseja excluir esta programação de louvor e agenda de culto? Esta ação não poderá ser desfeita.
             </p>
             <div className="flex justify-end gap-2 pt-2">
               <button
                 onClick={() => setShowDeleteConfirmId(null)}
-                className="px-4 py-2 text-xs font-bold text-slate-600 bg-slate-100 rounded-xl"
+                className="px-4 py-2 text-xs font-bold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 rounded-xl"
               >
                 Cancelar
               </button>

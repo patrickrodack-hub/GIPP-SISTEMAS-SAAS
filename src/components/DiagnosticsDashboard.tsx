@@ -247,7 +247,7 @@ export const DiagnosticsDashboard = ({ isCompact = false, onProgressChange = nul
       <div className="w-full space-y-3 p-4 bg-slate-950/60 backdrop-blur-md rounded-2xl border border-white/10 text-white/90 font-mono text-xs shadow-xl">
         <div className="flex items-center justify-between border-b border-white/5 pb-2">
           <div className="flex items-center gap-1.5 font-bold text-slate-300">
-            <Activity size={14} className="text-indigo-400 animate-pulse" />
+            <Activity size={14} className="text-indigo-400" />
             <span>PAINEL DE TELEMETRIA GIPP</span>
           </div>
           <span className="text-[10px] bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 px-1.5 py-0.5 rounded uppercase">Real-Time</span>
@@ -283,10 +283,10 @@ export const DiagnosticsDashboard = ({ isCompact = false, onProgressChange = nul
           <span className="text-[9px] text-slate-400 uppercase font-black tracking-wider block">Integridade de Sub-Módulos</span>
           <div className="grid grid-cols-1 gap-1">
             {modules.map((m, idx) => (
-              <div key={idx} className="flex justify-between items-center text-[10px] bg-white/2 py-1 px-2 rounded hover:bg-white/5 transition-colors">
+              <div key={idx} className="flex justify-between items-center text-[10px] bg-white/2 dark:bg-slate-900 py-1 px-2 rounded hover:bg-white/5 transition-colors">
                 <span className="text-white/70 truncate max-w-[170px]">{m.name}</span>
                 <div className="flex items-center gap-2">
-                  {m.items > 0 && <span className="text-[9px] text-slate-500">[{m.items} reg]</span>}
+                  {m.items > 0 && <span className="text-[9px] text-slate-500 dark:text-slate-400">[{m.items} reg]</span>}
                   <span className="text-emerald-400 font-bold uppercase text-[9px] flex items-center gap-1">
                     <Check size={10} /> 100%
                   </span>
@@ -305,9 +305,9 @@ export const DiagnosticsDashboard = ({ isCompact = false, onProgressChange = nul
       <AdminAuthGate compact onAuthenticated={fetchApiStatsAndLogs} />
       
       {/* Upper Status / Action Bar */}
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center p-4 bg-slate-50 dark:bg-slate-850/50 rounded-2xl border border-slate-100 dark:border-white/10 gap-4">
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-center p-4 bg-slate-50 dark:bg-slate-800/50 rounded-2xl border border-slate-100 dark:border-white/10 gap-4">
         <div>
-          <h3 className="text-sm font-black uppercase tracking-wider flex items-center gap-2 text-indigo-650 dark:text-indigo-400">
+          <h3 className="text-sm font-black uppercase tracking-wider flex items-center gap-2 text-indigo-600 dark:text-indigo-400">
             <Sliders size={18} />
             Consola de Diagnóstico Centralizado e Consumo de APIs
           </h3>
@@ -343,7 +343,7 @@ export const DiagnosticsDashboard = ({ isCompact = false, onProgressChange = nul
               fetchApiStatsAndLogs();
             }}
             disabled={isRefreshing}
-            className="p-2.5 bg-indigo-50 text-indigo-700 dark:bg-indigo-500/10 dark:text-indigo-300 rounded-xl hover:bg-indigo-100 transition-all"
+            className="p-2.5 bg-indigo-50 text-indigo-700 dark:bg-indigo-500/10 dark:text-indigo-300 rounded-xl hover:bg-indigo-100 dark:hover:bg-indigo-950/60 transition-all"
             title="Recarregar Métricas"
           >
             <RefreshCw size={15} className={isRefreshing ? 'animate-spin' : ''} />
@@ -451,7 +451,7 @@ export const DiagnosticsDashboard = ({ isCompact = false, onProgressChange = nul
 
           {/* Sub-modules Checklist */}
           <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 p-6 rounded-3xl shadow-xs">
-            <h3 className="text-sm font-black uppercase tracking-wider text-slate-400 dark:text-slate-550 mb-6 flex items-center gap-2">
+            <h3 className="text-sm font-black uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-6 flex items-center gap-2">
               <Layers size={18} />
               Integridade de Hidratação das Coleções Locais
             </h3>
@@ -460,10 +460,10 @@ export const DiagnosticsDashboard = ({ isCompact = false, onProgressChange = nul
               {modules.map((m, idx) => (
                 <div key={idx} className="flex flex-col sm:flex-row sm:items-center justify-between py-4 first:pt-0 last:pb-0 gap-2">
                   <div className="flex items-center gap-3">
-                    <div className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse shadow-[0_0_8px_#10b981]"></div>
+                    <div className="w-2.5 h-2.5 rounded-full bg-emerald-500 shadow-[0_0_8px_#10b981]"></div>
                     <div>
                       <h4 className="text-xs font-black text-slate-800 dark:text-white uppercase leading-relaxed">{m.name}</h4>
-                      <p className="text-[10px] text-slate-450 dark:text-slate-400">Coleção reativa indexada: <span className="font-bold text-slate-700 dark:text-slate-300">{m.items} registros carregados</span></p>
+                      <p className="text-[10px] text-slate-400 dark:text-slate-400">Coleção reativa indexada: <span className="font-bold text-slate-700 dark:text-slate-300">{m.items} registros carregados</span></p>
                     </div>
                   </div>
 
@@ -491,12 +491,12 @@ export const DiagnosticsDashboard = ({ isCompact = false, onProgressChange = nul
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             
             {/* Cards 1: Total volume */}
-            <div className="bg-white dark:bg-slate-900 border border-slate-205 dark:border-white/10 p-6 rounded-3xl shadow-2xs flex items-center gap-4 hover:shadow-xs transition-shadow">
+            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 p-6 rounded-3xl shadow-2xs flex items-center gap-4 hover:shadow-xs transition-shadow">
               <div className="p-4 bg-indigo-50 text-indigo-600 dark:bg-indigo-500/15 dark:text-indigo-400 rounded-2xl">
                 <Activity size={26} />
               </div>
               <div>
-                <span className="text-[10px] font-black uppercase text-slate-450 dark:text-slate-400 tracking-wider block mb-0.5">Requisições às APIs</span>
+                <span className="text-[10px] font-black uppercase text-slate-400 dark:text-slate-400 tracking-wider block mb-0.5">Requisições às APIs</span>
                 <div className="flex items-baseline gap-1.5">
                   <span className="text-2xl font-extrabold">{loadingStats ? "..." : (apiStats?.totalRequests || 0)}</span>
                   <span className="text-[10px] font-semibold text-slate-400">hoje</span>
@@ -508,12 +508,12 @@ export const DiagnosticsDashboard = ({ isCompact = false, onProgressChange = nul
             </div>
 
             {/* Cards 2: Cost display */}
-            <div className="bg-white dark:bg-slate-900 border border-slate-205 dark:border-white/10 p-6 rounded-3xl shadow-2xs flex items-center gap-4 hover:shadow-xs transition-shadow">
+            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 p-6 rounded-3xl shadow-2xs flex items-center gap-4 hover:shadow-xs transition-shadow">
               <div className="p-4 bg-rose-50 text-rose-600 dark:bg-rose-500/15 dark:text-rose-400 rounded-2xl">
                 <DollarSign size={26} />
               </div>
               <div>
-                <span className="text-[10px] font-black uppercase text-slate-450 dark:text-slate-400 tracking-wider block mb-0.5">Fatura Diária Acumulada</span>
+                <span className="text-[10px] font-black uppercase text-slate-400 dark:text-slate-400 tracking-wider block mb-0.5">Fatura Diária Acumulada</span>
                 <div className="flex items-baseline gap-1">
                   <span className="text-2xl font-black text-rose-600 dark:text-rose-400">
                     USD {loadingStats ? "..." : (apiStats?.totalCost || 0).toFixed(4)}
@@ -524,14 +524,14 @@ export const DiagnosticsDashboard = ({ isCompact = false, onProgressChange = nul
             </div>
 
             {/* Cards 3: Saved cost / Optimization level */}
-            <div className="bg-white dark:bg-slate-900 border border-slate-205 dark:border-white/10 p-6 rounded-3xl shadow-2xs flex items-center gap-4 hover:shadow-xs transition-shadow">
+            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 p-6 rounded-3xl shadow-2xs flex items-center gap-4 hover:shadow-xs transition-shadow">
               <div className="p-4 bg-emerald-50 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400 rounded-2xl">
-                <Sparkles size={26} className="animate-bounce" />
+                <Sparkles size={26} className="" />
               </div>
               <div>
-                <span className="text-[10px] font-black uppercase text-slate-450 dark:text-slate-400 tracking-wider block mb-0.5">Custos Evitados (Economia)</span>
+                <span className="text-[10px] font-black uppercase text-slate-400 dark:text-slate-400 tracking-wider block mb-0.5">Custos Evitados (Economia)</span>
                 <div className="flex items-baseline gap-1">
-                  <span className="text-2xl font-black text-emerald-650 dark:text-emerald-400">
+                  <span className="text-2xl font-black text-emerald-600 dark:text-emerald-400">
                     USD {loadingStats ? "..." : (apiStats?.savedCost || 0).toFixed(4)}
                   </span>
                   <span className="text-[10px] font-bold text-emerald-600 bg-emerald-500/10 px-1 py-0.2 rounded">
@@ -557,7 +557,7 @@ export const DiagnosticsDashboard = ({ isCompact = false, onProgressChange = nul
             <div className="space-y-6">
               
               {/* API 1: Gemini AI */}
-              <div className="bg-slate-50/50 dark:bg-slate-850/30 p-4 rounded-2xl border border-slate-100 dark:border-white/5">
+              <div className="bg-slate-50/50 dark:bg-slate-800/30 p-4 rounded-2xl border border-slate-100 dark:border-white/5">
                 <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-3 gap-2">
                   <div className="flex items-center gap-2.5">
                     <div className="w-9 h-9 rounded-xl bg-purple-100 text-purple-700 dark:bg-purple-500/10 dark:text-purple-400 flex items-center justify-center font-bold text-sm">
@@ -570,7 +570,7 @@ export const DiagnosticsDashboard = ({ isCompact = false, onProgressChange = nul
                   </div>
                   <div className="flex items-center gap-4 text-xs font-mono">
                     <div className="text-right">
-                      <span className="text-slate-450 block text-[9px] uppercase font-bold">Requisições / Custo</span>
+                      <span className="text-slate-400 block text-[9px] uppercase font-bold">Requisições / Custo</span>
                       <span className="font-bold text-slate-800 dark:text-slate-200">
                         {loadingStats ? "..." : (apiStats?.breakdown?.gemini?.requests || 0)} chamadas / USD {(apiStats?.breakdown?.gemini?.cost || 0).toFixed(4)}
                       </span>
@@ -596,7 +596,7 @@ export const DiagnosticsDashboard = ({ isCompact = false, onProgressChange = nul
               </div>
 
               {/* API 2: WhatsApp Cloud API */}
-              <div className="bg-slate-50/50 dark:bg-slate-850/30 p-4 rounded-2xl border border-slate-100 dark:border-white/5">
+              <div className="bg-slate-50/50 dark:bg-slate-800/30 p-4 rounded-2xl border border-slate-100 dark:border-white/5">
                 <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-3 gap-2">
                   <div className="flex items-center gap-2.5">
                     <div className="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400 flex items-center justify-center font-bold text-sm">
@@ -609,7 +609,7 @@ export const DiagnosticsDashboard = ({ isCompact = false, onProgressChange = nul
                   </div>
                   <div className="flex items-center gap-4 text-xs font-mono">
                     <div className="text-right">
-                      <span className="text-slate-450 block text-[9px] uppercase font-bold">Conversas / Custo</span>
+                      <span className="text-slate-400 block text-[9px] uppercase font-bold">Conversas / Custo</span>
                       <span className="font-bold text-slate-800 dark:text-slate-200">
                         {loadingStats ? "..." : (apiStats?.breakdown?.whatsapp?.requests || 0)} envios / USD {(apiStats?.breakdown?.whatsapp?.cost || 0).toFixed(4)}
                       </span>
@@ -635,7 +635,7 @@ export const DiagnosticsDashboard = ({ isCompact = false, onProgressChange = nul
               </div>
 
               {/* API 3: Google Maps Platform */}
-              <div className="bg-slate-50/50 dark:bg-slate-850/30 p-4 rounded-2xl border border-slate-100 dark:border-white/5">
+              <div className="bg-slate-50/50 dark:bg-slate-800/30 p-4 rounded-2xl border border-slate-100 dark:border-white/5">
                 <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-3 gap-2">
                   <div className="flex items-center gap-2.5">
                     <div className="w-9 h-9 rounded-xl bg-blue-100 text-blue-700 dark:bg-blue-500/10 dark:text-blue-400 flex items-center justify-center font-bold text-sm">
@@ -648,12 +648,12 @@ export const DiagnosticsDashboard = ({ isCompact = false, onProgressChange = nul
                   </div>
                   <div className="flex items-center gap-4 text-xs font-mono">
                     <div className="text-right">
-                      <span className="text-slate-450 block text-[9px] uppercase font-bold">Consultas / Custo</span>
+                      <span className="text-slate-400 block text-[9px] uppercase font-bold">Consultas / Custo</span>
                       <span className="font-bold text-slate-800 dark:text-slate-200">
                         {loadingStats ? "..." : (apiStats?.breakdown?.maps?.requests || 0)} chamadas / USD {(apiStats?.breakdown?.maps?.cost || 0).toFixed(4)}
                       </span>
                     </div>
-                    <span className="px-2 py-0.5 bg-emerald-500/15 text-emerald-650 dark:text-emerald-400 rounded text-[9px] uppercase font-bold">
+                    <span className="px-2 py-0.5 bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 rounded text-[9px] uppercase font-bold">
                       Baixo Custo
                     </span>
                   </div>
@@ -674,7 +674,7 @@ export const DiagnosticsDashboard = ({ isCompact = false, onProgressChange = nul
               </div>
 
               {/* API 4: Asaas Gateway */}
-              <div className="bg-slate-50/50 dark:bg-slate-850/30 p-4 rounded-2xl border border-slate-100 dark:border-white/5">
+              <div className="bg-slate-50/50 dark:bg-slate-800/30 p-4 rounded-2xl border border-slate-100 dark:border-white/5">
                 <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-3 gap-2">
                   <div className="flex items-center gap-2.5">
                     <div className="w-9 h-9 rounded-xl bg-orange-100 text-orange-700 dark:bg-orange-500/10 dark:text-orange-400 flex items-center justify-center font-bold text-sm">
@@ -687,12 +687,12 @@ export const DiagnosticsDashboard = ({ isCompact = false, onProgressChange = nul
                   </div>
                   <div className="flex items-center gap-4 text-xs font-mono">
                     <div className="text-right">
-                      <span className="text-slate-450 block text-[9px] uppercase font-bold">Consultas / Custo</span>
+                      <span className="text-slate-400 block text-[9px] uppercase font-bold">Consultas / Custo</span>
                       <span className="font-bold text-slate-800 dark:text-slate-200">
                         {loadingStats ? "..." : (apiStats?.breakdown?.asaas?.requests || 0)} consultas / USD {(apiStats?.breakdown?.asaas?.cost || 0).toFixed(4)}
                       </span>
                     </div>
-                    <span className="px-2 py-0.5 bg-emerald-500/15 text-emerald-650 dark:text-emerald-400 rounded text-[9px] uppercase font-bold">
+                    <span className="px-2 py-0.5 bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 rounded text-[9px] uppercase font-bold">
                       Baixo Custo
                     </span>
                   </div>
@@ -713,7 +713,7 @@ export const DiagnosticsDashboard = ({ isCompact = false, onProgressChange = nul
               </div>
 
               {/* API 5: Push Notifications VAPID/FCM */}
-              <div className="bg-slate-50/50 dark:bg-slate-850/30 p-4 rounded-2xl border border-slate-100 dark:border-white/5">
+              <div className="bg-slate-50/50 dark:bg-slate-800/30 p-4 rounded-2xl border border-slate-100 dark:border-white/5">
                 <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-3 gap-2">
                   <div className="flex items-center gap-2.5">
                     <div className="w-9 h-9 rounded-xl bg-cyan-100 text-cyan-700 dark:bg-cyan-500/10 dark:text-cyan-400 flex items-center justify-center font-bold text-sm">
@@ -726,12 +726,12 @@ export const DiagnosticsDashboard = ({ isCompact = false, onProgressChange = nul
                   </div>
                   <div className="flex items-center gap-4 text-xs font-mono">
                     <div className="text-right">
-                      <span className="text-slate-450 block text-[9px] uppercase font-bold">Envios / Custo</span>
+                      <span className="text-slate-400 block text-[9px] uppercase font-bold">Envios / Custo</span>
                       <span className="font-bold text-slate-800 dark:text-slate-200">
                         {loadingStats ? "..." : (apiStats?.breakdown?.push?.requests || 0)} disparos / USD 0.0000
                       </span>
                     </div>
-                    <span className="px-2 py-0.5 bg-emerald-550/15 text-emerald-600 dark:text-emerald-400 rounded text-[9px] uppercase font-bold">
+                    <span className="px-2 py-0.5 bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 rounded text-[9px] uppercase font-bold">
                       Gratuito (100% Free)
                     </span>
                   </div>
@@ -781,7 +781,7 @@ export const DiagnosticsDashboard = ({ isCompact = false, onProgressChange = nul
                     </tr>
                   ) : (
                     apiLogs.map((log) => (
-                      <tr key={log.id} className="hover:bg-slate-50 dark:hover:bg-white/1 font-mono text-[11px] text-slate-650 dark:text-slate-355 transition-colors">
+                      <tr key={log.id} className="hover:bg-slate-50 dark:hover:bg-white/1 font-mono text-[11px] text-slate-600 dark:text-slate-355 transition-colors">
                         <td className="py-3.5 px-2 text-slate-400">
                           {new Date(log.timestamp).toLocaleTimeString()}
                         </td>
@@ -799,10 +799,10 @@ export const DiagnosticsDashboard = ({ isCompact = false, onProgressChange = nul
                         <td className="py-3.5 px-2 text-slate-700 dark:text-slate-300 font-sans font-bold">{log.service}</td>
                         <td className="py-3.5 px-2">
                           {log.status === 'success' && <span className="text-emerald-500 font-bold uppercase flex items-center gap-1"><span className="w-1.5 h-1.5 bg-emerald-500 rounded-full"></span>OK</span>}
-                          {log.status === 'cached' && <span className="text-indigo-500 font-bold uppercase flex items-center gap-1"><Sparkles size={11} className="text-indigo-400 animate-pulse"/>CACHE</span>}
+                          {log.status === 'cached' && <span className="text-indigo-500 font-bold uppercase flex items-center gap-1"><Sparkles size={11} className="text-indigo-400"/>CACHE</span>}
                           {log.status === 'error' && <span className="text-rose-500 font-bold uppercase flex items-center gap-1"><AlertTriangle size={11}/>ERRO</span>}
                         </td>
-                        <td className="py-3.5 px-2 text-slate-450 dark:text-slate-400">{log.latency}ms</td>
+                        <td className="py-3.5 px-2 text-slate-400 dark:text-slate-400">{log.latency}ms</td>
                         <td className="py-3.5 px-2 font-bold text-slate-800 dark:text-slate-200">${log.cost.toFixed(4)}</td>
                         <td className="py-3.5 px-2 text-slate-400 dark:text-slate-500 hidden lg:table-cell truncate max-w-xs font-sans" title={log.details}>
                           {log.details}
@@ -833,7 +833,7 @@ export const DiagnosticsDashboard = ({ isCompact = false, onProgressChange = nul
                 Relatório de Auditoria e Otimização de Custos (GIPP Central)
               </div>
               <h2 className="text-2xl font-black">Identificação de Gargalos de API e Soluções Propostas</h2>
-              <p className="text-sm text-indigo-150 max-w-2xl">
+              <p className="text-sm text-indigo-200 max-w-2xl">
                 O GIPP opera em modelo híbrido. Para economizar dezenas de dólares mensais, implementamos uma camada de cache ativo no Express e recomendamos alternativas de endpoints gratuitos de contingência.
               </p>
             </div>
@@ -853,7 +853,7 @@ export const DiagnosticsDashboard = ({ isCompact = false, onProgressChange = nul
                 
                 <div className="space-y-4 text-xs">
                   <div className="flex gap-3">
-                    <div className="p-2 bg-rose-50 text-rose-650 dark:bg-rose-500/10 dark:text-rose-400 rounded-xl h-fit">
+                    <div className="p-2 bg-rose-50 text-rose-600 dark:bg-rose-500/10 dark:text-rose-400 rounded-xl h-fit">
                       <FileText size={18} />
                     </div>
                     <div>
@@ -861,7 +861,7 @@ export const DiagnosticsDashboard = ({ isCompact = false, onProgressChange = nul
                       <p className="text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
                         <strong>Causa do Custo:</strong> Arquivos PDF inteiros ou revistas completas da CPAD são transferidas para o modelo Gemini, gerando de 100.000 a 300.000 tokens de entrada a cada submissão. 
                       </p>
-                      <p className="text-indigo-650 dark:text-indigo-400 font-bold mt-1.5">
+                      <p className="text-indigo-600 dark:text-indigo-400 font-bold mt-1.5">
                         💡 Solução Integrada: Sistema de Caching Ativo do Servidor + Slicer de PDF inteligente para reduzir o tamanho de arquivos em 90%.
                       </p>
                     </div>
@@ -870,7 +870,7 @@ export const DiagnosticsDashboard = ({ isCompact = false, onProgressChange = nul
                   <hr className="border-slate-100 dark:border-white/5" />
 
                   <div className="flex gap-3">
-                    <div className="p-2 bg-rose-50 text-rose-650 dark:bg-rose-500/10 dark:text-rose-400 rounded-xl h-fit">
+                    <div className="p-2 bg-rose-50 text-rose-600 dark:bg-rose-500/10 dark:text-rose-400 rounded-xl h-fit">
                       <MessageSquare size={18} />
                     </div>
                     <div>
@@ -878,7 +878,7 @@ export const DiagnosticsDashboard = ({ isCompact = false, onProgressChange = nul
                       <p className="text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
                         <strong>Causa do Custo:</strong> A API oficial de nuvem da Meta cobra tarifas por sessão de conversa iniciada pelo negócio para envio de templates (custo médio de $0.05 a $0.08 por voluntário escalado).
                       </p>
-                      <p className="text-indigo-650 dark:text-indigo-400 font-bold mt-1.5">
+                      <p className="text-indigo-600 dark:text-indigo-400 font-bold mt-1.5">
                         💡 Solução Integrada: Botão de WhatsApp Web Gratuito (via wa.me link direto), sem passar por gateway de cobrança corporativo!
                       </p>
                     </div>
@@ -895,7 +895,7 @@ export const DiagnosticsDashboard = ({ isCompact = false, onProgressChange = nul
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
                   
-                  <div className="p-4 bg-slate-50 dark:bg-slate-850/40 rounded-2xl border border-slate-100 dark:border-white/2 space-y-2">
+                  <div className="p-4 bg-slate-50 dark:bg-slate-800/40 rounded-2xl border border-slate-100 dark:border-white/2 space-y-2">
                     <div className="flex items-center gap-2">
                       <Globe size={16} className="text-indigo-600 dark:text-indigo-400" />
                       <h4 className="font-black uppercase text-slate-800 dark:text-white">Geolocalização Gratuita</h4>
@@ -905,7 +905,7 @@ export const DiagnosticsDashboard = ({ isCompact = false, onProgressChange = nul
                     </p>
                   </div>
 
-                  <div className="p-4 bg-slate-50 dark:bg-slate-850/40 rounded-2xl border border-slate-100 dark:border-white/2 space-y-2">
+                  <div className="p-4 bg-slate-50 dark:bg-slate-800/40 rounded-2xl border border-slate-100 dark:border-white/2 space-y-2">
                     <div className="flex items-center gap-2">
                       <MessageSquare size={16} className="text-indigo-600 dark:text-indigo-400" />
                       <h4 className="font-black uppercase text-slate-800 dark:text-white">Link Direto WhatsApp</h4>
@@ -915,7 +915,7 @@ export const DiagnosticsDashboard = ({ isCompact = false, onProgressChange = nul
                     </p>
                   </div>
 
-                  <div className="p-4 bg-slate-50 dark:bg-slate-850/40 rounded-2xl border border-slate-100 dark:border-white/2 space-y-2">
+                  <div className="p-4 bg-slate-50 dark:bg-slate-800/40 rounded-2xl border border-slate-100 dark:border-white/2 space-y-2">
                     <div className="flex items-center gap-2">
                       <Database size={16} className="text-indigo-600 dark:text-indigo-400" />
                       <h4 className="font-black uppercase text-slate-800 dark:text-white">Doutrina Local CGADB</h4>
@@ -925,7 +925,7 @@ export const DiagnosticsDashboard = ({ isCompact = false, onProgressChange = nul
                     </p>
                   </div>
 
-                  <div className="p-4 bg-slate-50 dark:bg-slate-850/40 rounded-2xl border border-slate-100 dark:border-white/2 space-y-2">
+                  <div className="p-4 bg-slate-50 dark:bg-slate-800/40 rounded-2xl border border-slate-100 dark:border-white/2 space-y-2">
                     <div className="flex items-center gap-2">
                       <FileText size={16} className="text-indigo-600 dark:text-indigo-400" />
                       <h4 className="font-black uppercase text-slate-800 dark:text-white">Otimização de Prompt</h4>
@@ -944,10 +944,10 @@ export const DiagnosticsDashboard = ({ isCompact = false, onProgressChange = nul
             <div className="space-y-6">
               
               {/* Cache status card */}
-              <div className="bg-white dark:bg-slate-900 border border-slate-205 dark:border-white/10 p-6 rounded-3xl space-y-4 shadow-2xs">
+              <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 p-6 rounded-3xl space-y-4 shadow-2xs">
                 <div className="flex justify-between items-center pb-2 border-b border-slate-100 dark:border-white/5">
                   <h4 className="text-xs font-black uppercase text-slate-400">Camada de Cache Express</h4>
-                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse shadow-[0_0_8px_#10b981]"></span>
+                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 shadow-[0_0_8px_#10b981]"></span>
                 </div>
 
                 <div className="space-y-4 text-xs font-medium">
@@ -958,7 +958,7 @@ export const DiagnosticsDashboard = ({ isCompact = false, onProgressChange = nul
 
                   <div className="flex justify-between items-center">
                     <span className="text-slate-500 dark:text-slate-400">Status do Cache:</span>
-                    <span className="font-bold text-emerald-600 uppercase">Ativo</span>
+                    <span className="font-bold text-emerald-600 dark:text-emerald-400 uppercase">Ativo</span>
                   </div>
 
                   <div className="flex justify-between items-center">
@@ -975,7 +975,7 @@ export const DiagnosticsDashboard = ({ isCompact = false, onProgressChange = nul
 
                   <div className="flex justify-between items-center">
                     <span className="text-slate-500 dark:text-slate-400">Economia no Servidor:</span>
-                    <span className="font-extrabold text-emerald-600 font-mono text-sm">
+                    <span className="font-extrabold text-emerald-600 dark:text-emerald-400 font-mono text-sm">
                       USD {loadingStats ? "0.0000" : (apiStats?.savedCost || 0).toFixed(4)}
                     </span>
                   </div>

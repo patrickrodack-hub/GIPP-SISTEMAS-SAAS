@@ -338,7 +338,7 @@ export default function LojaDocumentoFiscalModal({
           <div className="flex items-center gap-2 flex-wrap">
             {/* Seletor de Tipo de Documento */}
             {(!isMemberPortal || pedido.status_pagamento === 'pago') ? (
-              <div className="inline-flex rounded-xl bg-slate-150 dark:bg-slate-800 p-1 border border-slate-200 dark:border-slate-700">
+              <div className="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 border border-slate-200 dark:border-slate-700">
                 <button
                   type="button"
                   onClick={() => setDocType('nota_fiscal')}

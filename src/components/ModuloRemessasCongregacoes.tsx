@@ -277,23 +277,23 @@ export const ModuloRemessasCongregacoes: React.FC = () => {
   };
 
   return (
-    <div id="modulo_remessas_congregacoes" className="space-y-6 animate-entrance">
+    <div id="modulo_remessas_congregacoes" className="space-y-5 animate-entrance">
       {/* Top Banner */}
-      <div className="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-6">
-        <div className="flex items-center gap-4">
-          <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-700 text-white flex items-center justify-center shadow-lg shadow-emerald-600/20 shrink-0">
-            <Landmark size={28} />
+      <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="flex items-center gap-3.5">
+          <div className="w-12 h-12 rounded-xl bg-emerald-50 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-100 dark:border-emerald-500/20 flex items-center justify-center shrink-0">
+            <Landmark size={24} />
           </div>
           <div>
-            <div className="flex items-center gap-2">
-              <h2 className="text-xl font-black text-slate-800 tracking-tight">
-                Remessas de Congregações & Cotas Estatutárias
+            <div className="flex items-center gap-2 flex-wrap">
+              <h2 className="text-xl md:text-2xl font-bold text-slate-900 dark:text-slate-100 tracking-tight">
+                Remessas de Congregações &amp; Cotas Estatutárias
               </h2>
-              <span className="bg-emerald-100 text-emerald-800 text-[10px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider">
+              <span className="bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-500/25 text-[11px] font-semibold px-2 py-0.5 rounded-md">
                 Hierarquia Eclesiástica
               </span>
             </div>
-            <p className="text-xs text-slate-500 font-medium mt-0.5">
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
               Controle de fechamento financeiro de filiais, retenção local de custeio, cota de missões e remessa líquida à Sede.
             </p>
           </div>
@@ -301,71 +301,71 @@ export const ModuloRemessasCongregacoes: React.FC = () => {
 
         <button
           onClick={() => setActiveModal(true)}
-          className="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs flex items-center gap-2 shadow-md shadow-emerald-600/20 transition-all cursor-pointer shrink-0"
+          className="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs flex items-center justify-center gap-2 shadow-xs transition-colors cursor-pointer shrink-0"
         >
-          <Plus size={16} />
+          <Plus size={15} />
           <span>Lançar Prestação de Contas da Filial</span>
         </button>
       </div>
 
       {/* Métricas Consolidadas do Mês */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs">
-          <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Arrecadação Bruta das Filiais</p>
-          <h3 className="text-2xl font-black text-slate-800 mt-1">
+        <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs">
+          <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Arrecadação Bruta das Filiais</p>
+          <h3 className="text-2xl font-bold text-slate-900 dark:text-slate-100 mt-1 tabular-nums">
             R$ {consolidadosMes.arrecadadoBruto.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
           </h3>
-          <p className="text-[10px] text-slate-400 mt-0.5">Dízimos e ofertas arrecadados nos templos</p>
+          <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Dízimos e ofertas arrecadados nos templos</p>
         </div>
 
-        <div className="bg-white p-5 rounded-2xl border border-amber-200/80 shadow-xs">
-          <p className="text-[10px] font-black text-amber-600 uppercase tracking-widest">Retenção Local Autorizada</p>
-          <h3 className="text-2xl font-black text-amber-700 mt-1">
+        <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs">
+          <p className="text-[11px] font-semibold text-amber-600 dark:text-amber-400 uppercase tracking-wider">Retenção Local Autorizada</p>
+          <h3 className="text-2xl font-bold text-amber-700 dark:text-amber-300 mt-1 tabular-nums">
             R$ {consolidadosMes.retencaoFiliais.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
           </h3>
-          <p className="text-[10px] text-amber-600 mt-0.5">Permanece no caixa filial para custeio imediato</p>
+          <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Permanece no caixa filial para custeio imediato</p>
         </div>
 
-        <div className="bg-white p-5 rounded-2xl border border-blue-200/80 shadow-xs">
-          <p className="text-[10px] font-black text-blue-600 uppercase tracking-widest flex items-center gap-1">
+        <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs">
+          <p className="text-[11px] font-semibold text-sky-600 dark:text-sky-400 uppercase tracking-wider flex items-center gap-1.5">
             <Globe size={12} /> Cota Estatutária Missões (10%)
           </p>
-          <h3 className="text-2xl font-black text-blue-700 mt-1">
+          <h3 className="text-2xl font-bold text-sky-700 dark:text-sky-300 mt-1 tabular-nums">
             R$ {consolidadosMes.fundoMissoes.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
           </h3>
-          <p className="text-[10px] text-blue-600 mt-0.5">Destinado à Secretaria de Missões (SEMAD/SENAMI)</p>
+          <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Destinado à Secretaria de Missões (SEMAD/SENAMI)</p>
         </div>
 
-        <div className="bg-gradient-to-br from-emerald-600 to-teal-800 p-5 rounded-2xl text-white shadow-md shadow-emerald-600/20">
-          <p className="text-[10px] font-black text-emerald-200 uppercase tracking-widest">Remessas Homologadas (Sede)</p>
-          <h3 className="text-2xl font-black text-white mt-1">
+        <div className="bg-emerald-600 dark:bg-emerald-700 p-5 rounded-2xl text-white border border-emerald-500/40 shadow-xs">
+          <p className="text-[11px] font-semibold text-emerald-100 uppercase tracking-wider">Remessas Homologadas (Sede)</p>
+          <h3 className="text-2xl font-bold text-white mt-1 tabular-nums">
             R$ {consolidadosMes.remessasHomologadas.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
           </h3>
-          <p className="text-[10px] text-emerald-200 mt-0.5">
+          <p className="text-[11px] text-emerald-100/90 mt-1 tabular-nums">
             Pendentes: R$ {consolidadosMes.remessasPendentes.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
           </p>
         </div>
       </div>
 
       {/* Filtros da Tabela */}
-      <div className="bg-white rounded-2xl p-4 border border-slate-200/80 flex flex-wrap items-center justify-between gap-4">
+      <div className="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-wrap items-end justify-between gap-4">
         <div className="flex flex-wrap items-center gap-3">
           <div>
-            <label className="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Mês de Referência</label>
+            <label className="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">Mês de Referência</label>
             <input
               type="month"
               value={selectedMes}
               onChange={(e) => setSelectedMes(e.target.value)}
-              className="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-700 outline-none focus:border-emerald-500"
+              className="bg-slate-50/80 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs font-semibold text-slate-800 dark:text-slate-100 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 tabular-nums"
             />
           </div>
 
           <div>
-            <label className="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Congregação</label>
+            <label className="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">Congregação</label>
             <select
               value={filterCongregacao}
               onChange={(e) => setFilterCongregacao(e.target.value)}
-              className="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-700 outline-none focus:border-emerald-500"
+              className="bg-slate-50/80 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs font-semibold text-slate-800 dark:text-slate-100 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
             >
               <option value="todas">Todas as Congregações</option>
               {congregacoes.map((c: any) => (
@@ -375,11 +375,11 @@ export const ModuloRemessasCongregacoes: React.FC = () => {
           </div>
 
           <div>
-            <label className="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Status</label>
+            <label className="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">Status</label>
             <select
               value={filterStatus}
               onChange={(e) => setFilterStatus(e.target.value)}
-              className="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-700 outline-none focus:border-emerald-500"
+              className="bg-slate-50/80 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs font-semibold text-slate-800 dark:text-slate-100 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
             >
               <option value="todos">Todos os Status</option>
               <option value="enviada">Enviada (Aguardando)</option>
@@ -390,74 +390,76 @@ export const ModuloRemessasCongregacoes: React.FC = () => {
         </div>
 
         <div className="text-right">
-          <span className="text-xs font-bold text-slate-500">
+          <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 tabular-nums">
             Mostrando {remessasFiltradas.length} remessa(s) de filial
           </span>
         </div>
       </div>
 
       {/* Tabela de Remessas */}
-      <div className="bg-white rounded-3xl border border-slate-200/80 overflow-hidden shadow-xs">
+      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 overflow-hidden shadow-xs">
         {remessasFiltradas.length === 0 ? (
           <div className="p-12 text-center">
-            <Building2 size={40} className="mx-auto text-slate-300 mb-3" />
-            <h4 className="text-base font-bold text-slate-700">Nenhuma prestação de contas no filtro</h4>
-            <p className="text-xs text-slate-400 mt-1 max-w-sm mx-auto">
-              Clique em "Lançar Prestação de Contas da Filial" para registrar o fechamento mensal da congregação.
+            <Building2 size={36} className="mx-auto text-slate-300 dark:text-slate-600 mb-3" />
+            <h4 className="text-sm font-bold text-slate-800 dark:text-slate-200">Nenhuma prestação de contas no filtro</h4>
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-sm mx-auto">
+              Clique em &ldquo;Lançar Prestação de Contas da Filial&rdquo; para registrar o fechamento mensal da congregação.
             </p>
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
-                <tr className="bg-slate-50 border-b border-slate-200/80 text-[10px] font-black text-slate-400 uppercase tracking-wider">
+                <tr className="bg-slate-50/80 dark:bg-slate-800/60 border-b border-slate-200/80 dark:border-slate-800 text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
                   <th className="py-3.5 px-4">Congregação</th>
                   <th className="py-3.5 px-4">Mês Ref.</th>
                   <th className="py-3.5 px-4 text-right">Arrecadado Bruto</th>
                   <th className="py-3.5 px-4 text-right">Retenção Local</th>
                   <th className="py-3.5 px-4 text-right">Cota Missões (10%)</th>
-                  <th className="py-3.5 px-4 text-right font-black text-slate-700">Remessa Sede</th>
+                  <th className="py-3.5 px-4 text-right text-slate-800 dark:text-slate-200">Remessa Sede</th>
                   <th className="py-3.5 px-4 text-center">Status</th>
                   <th className="py-3.5 px-4 text-center">Ações da Sede</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-slate-100 dark:divide-slate-800/80">
                 {remessasFiltradas.map((remessa) => (
-                  <tr key={remessa.id} className="hover:bg-slate-50/80 transition-all">
-                    <td className="py-3.5 px-4 font-bold text-slate-800 flex items-center gap-2">
-                      <Building2 size={15} className="text-slate-400 shrink-0" />
-                      <div>
-                        <span>{remessa.congregacao_nome}</span>
-                        <p className="text-[10px] text-slate-400 font-normal">Fechado em {remessa.data_fechamento}</p>
+                  <tr key={remessa.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition-colors">
+                    <td className="py-3.5 px-4 font-semibold text-slate-900 dark:text-slate-100">
+                      <div className="flex items-center gap-2.5">
+                        <Building2 size={15} className="text-slate-400 dark:text-slate-500 shrink-0" />
+                        <div>
+                          <span>{remessa.congregacao_nome}</span>
+                          <p className="text-[11px] text-slate-500 dark:text-slate-400 font-normal tabular-nums">Fechado em {remessa.data_fechamento}</p>
+                        </div>
                       </div>
                     </td>
-                    <td className="py-3.5 px-4 font-semibold text-slate-600">
+                    <td className="py-3.5 px-4 font-semibold text-slate-700 dark:text-slate-300 tabular-nums">
                       {remessa.mes_referencia}
                     </td>
-                    <td className="py-3.5 px-4 text-right font-medium text-slate-600">
+                    <td className="py-3.5 px-4 text-right font-medium text-slate-700 dark:text-slate-300 tabular-nums">
                       R$ {remessa.total_bruto.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
                     </td>
-                    <td className="py-3.5 px-4 text-right font-medium text-amber-600">
+                    <td className="py-3.5 px-4 text-right font-medium text-amber-600 dark:text-amber-400 tabular-nums">
                       R$ {remessa.valor_retencao_local.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
-                      <span className="text-[9px] text-slate-400 ml-1">({remessa.percentual_retencao_local}%)</span>
+                      <span className="text-[10px] text-slate-400 dark:text-slate-500 ml-1">({remessa.percentual_retencao_local}%)</span>
                     </td>
-                    <td className="py-3.5 px-4 text-right font-medium text-blue-600">
+                    <td className="py-3.5 px-4 text-right font-medium text-sky-600 dark:text-sky-400 tabular-nums">
                       R$ {remessa.valor_cota_missoes.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
                     </td>
-                    <td className="py-3.5 px-4 text-right font-black text-emerald-700 text-sm">
+                    <td className="py-3.5 px-4 text-right font-bold text-emerald-700 dark:text-emerald-400 text-sm tabular-nums">
                       R$ {remessa.remessa_liquida_sede.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
                     </td>
                     <td className="py-3.5 px-4 text-center">
                       {remessa.status === 'homologada' ? (
-                        <span className="bg-emerald-100 text-emerald-800 text-[10px] font-black px-2.5 py-1 rounded-full uppercase inline-flex items-center gap-1">
+                        <span className="bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-500/25 text-[11px] font-semibold px-2.5 py-0.5 rounded-md inline-flex items-center gap-1">
                           <CheckCircle2 size={12} /> Homologada
                         </span>
                       ) : remessa.status === 'divergencia' ? (
-                        <span className="bg-rose-100 text-rose-800 text-[10px] font-black px-2.5 py-1 rounded-full uppercase inline-flex items-center gap-1">
+                        <span className="bg-rose-50 dark:bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-200/80 dark:border-rose-500/25 text-[11px] font-semibold px-2.5 py-0.5 rounded-md inline-flex items-center gap-1">
                           <AlertTriangle size={12} /> Divergência
                         </span>
                       ) : (
-                        <span className="bg-amber-100 text-amber-800 text-[10px] font-black px-2.5 py-1 rounded-full uppercase inline-flex items-center gap-1">
+                        <span className="bg-amber-50 dark:bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-200/80 dark:border-amber-500/25 text-[11px] font-semibold px-2.5 py-0.5 rounded-md inline-flex items-center gap-1">
                           <Clock size={12} /> Aguardando Sede
                         </span>
                       )}
@@ -468,7 +470,7 @@ export const ModuloRemessasCongregacoes: React.FC = () => {
                           <button
                             onClick={() => handleHomologarRemessa(remessa)}
                             title="Homologar e Lançar no Caixa Central"
-                            className="p-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 rounded-lg transition-all font-bold text-[11px] flex items-center gap-1 border border-emerald-200 cursor-pointer"
+                            className="px-2.5 py-1.5 bg-emerald-50 dark:bg-emerald-500/15 hover:bg-emerald-100 dark:hover:bg-emerald-500/25 text-emerald-700 dark:text-emerald-300 rounded-lg transition-colors font-semibold text-[11px] flex items-center gap-1 border border-emerald-200/80 dark:border-emerald-500/30 cursor-pointer"
                           >
                             <Check size={13} />
                             <span>Homologar</span>
@@ -478,7 +480,7 @@ export const ModuloRemessasCongregacoes: React.FC = () => {
                         <button
                           onClick={() => handlePrintRecibo(remessa)}
                           title="Gerar Recibo de Quitação em PDF"
-                          className="p-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg transition-all border border-slate-200 cursor-pointer"
+                          className="p-1.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-lg transition-colors border border-slate-200 dark:border-slate-700 cursor-pointer"
                         >
                           <Printer size={13} />
                         </button>
@@ -494,36 +496,36 @@ export const ModuloRemessasCongregacoes: React.FC = () => {
 
       {/* MODAL: LANÇAR PRESTAÇÃO DE CONTAS / REMESSA */}
       {activeModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4 animate-fade-in">
-          <div className="bg-white w-full max-w-xl rounded-3xl p-6 md:p-8 shadow-2xl border border-slate-100 max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-4 mb-6">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/75 backdrop-blur-xs p-4 animate-entrance">
+          <div className="bg-white dark:bg-slate-900 w-full max-w-xl rounded-2xl p-6 sm:p-7 shadow-2xl border border-slate-200 dark:border-slate-800 max-h-[90vh] overflow-y-auto custom-scrollbar">
+            <div className="flex items-start justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-4 mb-5">
               <div>
-                <h3 className="text-lg font-black text-slate-800 tracking-tight">
-                  Fechamento & Remessa de Congregação Filial
+                <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100 tracking-tight">
+                  Fechamento &amp; Remessa de Congregação Filial
                 </h3>
-                <p className="text-xs text-slate-400 font-medium mt-0.5">
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                   Preencha a arrecadação da congregação. O sistema calcula as cotas e a remessa líquida.
                 </p>
               </div>
               <button
                 onClick={() => setActiveModal(false)}
-                className="w-8 h-8 rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200 flex items-center justify-center cursor-pointer"
+                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center cursor-pointer transition-colors"
               >
-                <X size={16} />
+                <X size={18} />
               </button>
             </div>
 
             <form onSubmit={handleCriarRemessa} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1.5">
+                  <label className="block text-[11px] font-semibold text-slate-600 dark:text-slate-400 uppercase tracking-wider mb-1.5">
                     Congregação Filial *
                   </label>
                   <select
                     value={form.congregacao_id}
                     onChange={(e) => setForm({ ...form, congregacao_id: e.target.value })}
                     required
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs font-bold text-slate-700 outline-none focus:border-emerald-500"
+                    className="w-full bg-slate-50/80 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2.5 text-xs font-semibold text-slate-900 dark:text-slate-100 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
                   >
                     {congregacoes.map((c: any) => (
                       <option key={c.id} value={c.id}>{c.nome}</option>
@@ -532,7 +534,7 @@ export const ModuloRemessasCongregacoes: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1.5">
+                  <label className="block text-[11px] font-semibold text-slate-600 dark:text-slate-400 uppercase tracking-wider mb-1.5">
                     Mês de Competência *
                   </label>
                   <input
@@ -540,21 +542,21 @@ export const ModuloRemessasCongregacoes: React.FC = () => {
                     required
                     value={form.mes_referencia}
                     onChange={(e) => setForm({ ...form, mes_referencia: e.target.value })}
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-700 outline-none focus:border-emerald-500"
+                    className="w-full bg-slate-50/80 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs font-semibold text-slate-900 dark:text-slate-100 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 tabular-nums"
                   />
                 </div>
               </div>
 
               {/* Valores Arrecadados */}
-              <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-3">
-                <p className="text-[11px] font-black text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
-                  <DollarSign size={14} className="text-emerald-600" />
+              <div className="p-4 rounded-xl bg-slate-50/80 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/80 space-y-3">
+                <p className="text-xs font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wider flex items-center gap-1.5">
+                  <DollarSign size={14} className="text-emerald-600 dark:text-emerald-400" />
                   Arrecadação Local Realizada
                 </p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <div>
-                    <label className="block text-[9px] font-bold text-slate-400 uppercase mb-1">
+                    <label className="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">
                       Dízimos do Mês (R$)
                     </label>
                     <input
@@ -565,12 +567,12 @@ export const ModuloRemessasCongregacoes: React.FC = () => {
                       placeholder="0,00"
                       value={form.dizimos_arrecadados}
                       onChange={(e) => setForm({ ...form, dizimos_arrecadados: e.target.value })}
-                      className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs font-bold text-slate-800 outline-none focus:border-emerald-500"
+                      className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-xs font-semibold text-slate-900 dark:text-slate-100 outline-none focus:border-emerald-500 tabular-nums"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-[9px] font-bold text-slate-400 uppercase mb-1">
+                    <label className="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">
                       Ofertas de Cultos (R$)
                     </label>
                     <input
@@ -580,12 +582,12 @@ export const ModuloRemessasCongregacoes: React.FC = () => {
                       placeholder="0,00"
                       value={form.ofertas_arrecadadas}
                       onChange={(e) => setForm({ ...form, ofertas_arrecadadas: e.target.value })}
-                      className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs font-bold text-slate-800 outline-none focus:border-emerald-500"
+                      className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-xs font-semibold text-slate-900 dark:text-slate-100 outline-none focus:border-emerald-500 tabular-nums"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-[9px] font-bold text-slate-400 uppercase mb-1">
+                    <label className="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">
                       Outras Receitas (R$)
                     </label>
                     <input
@@ -595,28 +597,28 @@ export const ModuloRemessasCongregacoes: React.FC = () => {
                       placeholder="0,00"
                       value={form.outras_receitas}
                       onChange={(e) => setForm({ ...form, outras_receitas: e.target.value })}
-                      className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs font-bold text-slate-800 outline-none focus:border-emerald-500"
+                      className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-xs font-semibold text-slate-900 dark:text-slate-100 outline-none focus:border-emerald-500 tabular-nums"
                     />
                   </div>
                 </div>
 
-                <div className="flex justify-between items-center pt-2 border-t border-slate-200 text-xs font-bold">
-                  <span className="text-slate-500">Total Bruto Arrecadado:</span>
-                  <span className="text-slate-900 font-black text-sm">
+                <div className="flex justify-between items-center pt-2.5 border-t border-slate-200/80 dark:border-slate-700 text-xs font-semibold">
+                  <span className="text-slate-600 dark:text-slate-400">Total Bruto Arrecadado:</span>
+                  <span className="text-slate-900 dark:text-slate-100 font-bold text-sm tabular-nums">
                     R$ {formCalculos.totalBruto.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
                   </span>
                 </div>
               </div>
 
               {/* Cotas Estatutárias e Repasse */}
-              <div className="p-4 rounded-2xl bg-emerald-50/50 border border-emerald-100 space-y-3">
-                <p className="text-[11px] font-black text-emerald-950 uppercase tracking-wider">
-                  Cálculo Oficial de Cotas & Remessa à Sede
+              <div className="p-4 rounded-xl bg-emerald-50/50 dark:bg-emerald-500/10 border border-emerald-200/70 dark:border-emerald-500/25 space-y-3">
+                <p className="text-xs font-bold text-emerald-900 dark:text-emerald-200 uppercase tracking-wider">
+                  Cálculo Oficial de Cotas &amp; Remessa à Sede
                 </p>
 
-                <div className="grid grid-cols-2 gap-3 text-xs">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                   <div>
-                    <label className="block text-[9px] font-bold text-slate-500 uppercase mb-1">
+                    <label className="block text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-1">
                       Retenção Local de Custeio
                     </label>
                     <div className="flex items-center gap-1.5">
@@ -626,17 +628,17 @@ export const ModuloRemessasCongregacoes: React.FC = () => {
                         max="100"
                         value={form.percentual_retencao_local}
                         onChange={(e) => setForm({ ...form, percentual_retencao_local: Number(e.target.value) })}
-                        className="w-16 bg-white border border-slate-200 rounded-lg px-2 py-1 text-xs font-bold text-slate-800 text-center"
+                        className="w-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-2 py-1.5 text-xs font-semibold text-slate-900 dark:text-slate-100 text-center tabular-nums"
                       />
-                      <span className="font-bold text-slate-500">%</span>
-                      <span className="text-[11px] font-black text-amber-700 ml-auto">
+                      <span className="font-semibold text-slate-500 dark:text-slate-400">%</span>
+                      <span className="text-xs font-bold text-amber-700 dark:text-amber-300 ml-auto tabular-nums">
                         R$ {formCalculos.valorRetencaoLocal.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
                       </span>
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-[9px] font-bold text-slate-500 uppercase mb-1">
+                    <label className="block text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-1">
                       Cota de Missões (SEMAD)
                     </label>
                     <div className="flex items-center gap-1.5">
@@ -646,25 +648,25 @@ export const ModuloRemessasCongregacoes: React.FC = () => {
                         max="100"
                         value={form.percentual_missoes}
                         onChange={(e) => setForm({ ...form, percentual_missoes: Number(e.target.value) })}
-                        className="w-16 bg-white border border-slate-200 rounded-lg px-2 py-1 text-xs font-bold text-slate-800 text-center"
+                        className="w-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-2 py-1.5 text-xs font-semibold text-slate-900 dark:text-slate-100 text-center tabular-nums"
                       />
-                      <span className="font-bold text-slate-500">%</span>
-                      <span className="text-[11px] font-black text-blue-700 ml-auto">
+                      <span className="font-semibold text-slate-500 dark:text-slate-400">%</span>
+                      <span className="text-xs font-bold text-sky-700 dark:text-sky-300 ml-auto tabular-nums">
                         R$ {formCalculos.valorCotaMissoes.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
                       </span>
                     </div>
                   </div>
                 </div>
 
-                <div className="bg-emerald-600 text-white p-3.5 rounded-xl flex items-center justify-between shadow-xs">
+                <div className="bg-emerald-600 dark:bg-emerald-700 text-white p-3.5 rounded-xl flex items-center justify-between">
                   <div>
-                    <p className="text-[10px] uppercase font-bold text-emerald-100">
+                    <p className="text-[11px] uppercase font-semibold text-emerald-100">
                       Remessa Líquida Obrigatória para a Sede
                     </p>
-                    <p className="text-[11px] text-emerald-200">(Total Bruto $-$ Retenção Local)</p>
+                    <p className="text-[11px] text-emerald-100/80">(Total Bruto - Retenção Local)</p>
                   </div>
                   <div className="text-right">
-                    <span className="text-xl font-black text-white">
+                    <span className="text-xl font-bold text-white tabular-nums">
                       R$ {formCalculos.remessaLiquida.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
                     </span>
                   </div>
@@ -673,7 +675,7 @@ export const ModuloRemessasCongregacoes: React.FC = () => {
 
               {/* Observações */}
               <div>
-                <label className="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1.5">
+                <label className="block text-[11px] font-semibold text-slate-600 dark:text-slate-400 uppercase tracking-wider mb-1.5">
                   Observações / Justificativas do Dirigente
                 </label>
                 <textarea
@@ -681,22 +683,22 @@ export const ModuloRemessasCongregacoes: React.FC = () => {
                   value={form.observacoes}
                   onChange={(e) => setForm({ ...form, observacoes: e.target.value })}
                   placeholder="Ex: Despesa extra autorizada com conserto do telhado no templo da filial..."
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs font-medium text-slate-700 outline-none focus:border-emerald-500 resize-none"
+                  className="w-full bg-slate-50/80 dark:bg-slate-800/80 focus:bg-white dark:focus:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-xs text-slate-900 dark:text-slate-100 placeholder:text-slate-400 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 resize-none"
                 ></textarea>
               </div>
 
-              <div className="pt-2 flex justify-end gap-3 border-t border-slate-100">
+              <div className="pt-3 flex justify-end gap-2.5 border-t border-slate-100 dark:border-slate-800">
                 <button
                   type="button"
                   onClick={() => setActiveModal(false)}
-                  className="px-5 py-2.5 rounded-xl border border-slate-200 text-slate-600 font-bold text-xs hover:bg-slate-50 cursor-pointer"
+                  className="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-xs hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer transition-colors"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs flex items-center gap-2 shadow-md shadow-emerald-600/20 cursor-pointer disabled:opacity-50"
+                  className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs flex items-center gap-2 shadow-xs cursor-pointer disabled:opacity-50 transition-colors"
                 >
                   {isSubmitting ? <RefreshCw size={14} className="animate-spin" /> : <Check size={14} />}
                   <span>Enviar Remessa p/ Sede</span>

@@ -840,7 +840,7 @@ ${bibleText}
                     // Título Principal (# ...)
                     if (line.startsWith('# ')) {
                         return (
-                            <h1 key={idx} className="font-serif text-2xl md:text-3xl font-black text-slate-900 border-b-2 border-amber-500/30 pb-3 mb-4">
+                            <h1 key={idx} className="font-serif text-2xl md:text-3xl font-black text-slate-900 dark:text-slate-100 border-b-2 border-amber-500/30 pb-3 mb-4">
                                 {line.replace(/^#\s+/, '')}
                             </h1>
                         );
@@ -849,7 +849,7 @@ ${bibleText}
                     // Subtítulo (## ...)
                     if (line.startsWith('## ')) {
                         return (
-                            <h2 key={idx} className="font-serif text-xl md:text-2xl font-black text-amber-800 mt-4 mb-2 flex items-center gap-2">
+                            <h2 key={idx} className="font-serif text-xl md:text-2xl font-black text-amber-800 dark:text-amber-300 mt-4 mb-2 flex items-center gap-2">
                                 {line.replace(/^##\s+/, '')}
                             </h2>
                         );
@@ -870,19 +870,19 @@ ${bibleText}
                                 id={`bible-verse-${vNum}`}
                                 className={`group relative rounded-xl p-2.5 -mx-2.5 transition-all border ${
                                     isAudioActive
-                                        ? 'bg-amber-100/95 border-amber-500 shadow-md ring-2 ring-amber-400/60 scale-[1.01]'
+                                        ? 'bg-amber-100/95 dark:bg-amber-950/60 border-amber-500 shadow-md ring-2 ring-amber-400/60 scale-[1.01]'
                                         : isHighlighted
-                                        ? 'bg-amber-100/90 border-amber-400 shadow-sm'
+                                        ? 'bg-amber-100/90 dark:bg-amber-950/60 border-amber-400 shadow-sm'
                                         : isJustProjected
-                                        ? 'bg-emerald-50 border-emerald-300'
-                                        : 'border-transparent hover:bg-amber-50/70 hover:border-amber-200/70'
+                                        ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-300 dark:border-emerald-800/70'
+                                        : 'border-transparent hover:bg-amber-50/70 dark:hover:bg-amber-950/60 hover:border-amber-200/70 dark:hover:border-amber-700'
                                 }`}
                             >
                                 <div className="flex items-start justify-between gap-3">
                                     <p className="leading-relaxed flex-1">
                                         <span className={`inline-flex items-center justify-center min-w-[26px] h-6 px-1.5 mr-2 rounded-md font-sans font-black text-xs select-none border transition-all ${
                                             isAudioActive
-                                                ? 'bg-amber-500 text-slate-950 border-amber-600 shadow-sm animate-pulse'
+                                                ? 'bg-amber-500 text-slate-950 border-amber-600 shadow-sm'
                                                 : 'bg-amber-500/15 text-amber-800 border-amber-500/30'
                                         }`}>
                                             {vNum}
@@ -904,7 +904,7 @@ ${bibleText}
                                                 }`}
                                                 title="Ouvir este versículo narrado em áudio"
                                             >
-                                                <Volume2 size={11} className={isAudioActive && audioNarration.isPlaying ? 'animate-bounce' : ''} />
+                                                <Volume2 size={11} className={isAudioActive && audioNarration.isPlaying ? '' : ''} />
                                                 <span>{isAudioActive && audioNarration.isPlaying ? 'Ouvindo...' : 'Ouvir'}</span>
                                             </button>
                                             <button
@@ -922,7 +922,7 @@ ${bibleText}
                                                     copyToClipboard(`${vText} (${selectedBook?.name} ${selectedChapter}:${vNum})`);
                                                     addToast(`Versículo ${selectedBook?.name} ${selectedChapter}:${vNum} copiado!`, "success");
                                                 }}
-                                                className="p-1.5 rounded-lg bg-white hover:bg-slate-100 text-slate-600 border border-slate-200 text-[10px] font-bold shadow-xs cursor-pointer"
+                                                className="p-1.5 rounded-lg bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 text-[10px] font-bold shadow-xs cursor-pointer"
                                                 title="Copiar versículo"
                                             >
                                                 <Copy size={11} />
@@ -937,7 +937,7 @@ ${bibleText}
                     // Item de lista (- ...)
                     if (line.startsWith('- ')) {
                         return (
-                            <div key={idx} className="flex items-start gap-2.5 pl-2 text-slate-700 leading-relaxed">
+                            <div key={idx} className="flex items-start gap-2.5 pl-2 text-slate-700 dark:text-slate-200 leading-relaxed">
                                 <span className="w-1.5 h-1.5 rounded-full bg-amber-600 mt-2.5 shrink-0" />
                                 <p className="flex-1">{formatInlineBold(line.slice(2))}</p>
                             </div>
@@ -946,7 +946,7 @@ ${bibleText}
 
                     // Parágrafo normal ou tópico em negrito
                     return (
-                        <p key={idx} className="leading-relaxed text-slate-800">
+                        <p key={idx} className="leading-relaxed text-slate-800 dark:text-slate-100">
                             {formatInlineBold(line)}
                         </p>
                     );
@@ -956,10 +956,10 @@ ${bibleText}
     };
 
     return (
-        <div className="h-full flex flex-col md:flex-row gap-6 animate-entrance bg-[#f4f1ea] rounded-[2rem] shadow-2xl border border-slate-200 overflow-hidden relative">
+        <div className="h-full flex flex-col md:flex-row gap-6 animate-entrance bg-[#f4f1ea] rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden relative">
             
             {/* SIDEBAR DE NAVEGAÇÃO (ÍNDICE E BANCO DA BÍBLIA OFFLINE) */}
-            <div className="w-full md:w-88 bg-white border-r border-[#e5e0d8] flex flex-col shrink-0 z-10 h-1/3 md:h-full shadow-md">
+            <div className="w-full md:w-88 bg-white dark:bg-slate-900 border-r border-[#e5e0d8] flex flex-col shrink-0 z-10 h-1/3 md:h-full shadow-md">
                 <div className="p-5 bg-slate-900 text-[#f4f1ea] border-b-4 border-amber-600 flex flex-col items-center text-center shrink-0 relative">
                     <div className="flex items-center gap-2 mb-1">
                         <BookOpen size={28} className="text-amber-500"/>
@@ -1006,7 +1006,7 @@ ${bibleText}
                             id="bible-translation-select"
                             value={selectedTranslation}
                             onChange={(e) => handleSetTranslation(e.target.value)}
-                            className="w-full bg-slate-800 text-[#f4f1ea] text-xs font-bold border border-slate-700 rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-1 focus:ring-amber-500 cursor-pointer hover:bg-slate-750 transition-colors"
+                            className="w-full bg-slate-800 text-[#f4f1ea] text-xs font-bold border border-slate-700 rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-1 focus:ring-amber-500 cursor-pointer hover:bg-slate-700 transition-colors"
                         >
                             <option value="arc">ARC — Banco da Bíblia Offline (CPAD)</option>
                             <option value="acf">ACF (Almeida Corrigida Fiel)</option>
@@ -1017,31 +1017,31 @@ ${bibleText}
                     </div>
                     
                     <div className="mt-2 flex items-center justify-center gap-1.5 text-[9px] font-bold uppercase tracking-widest text-emerald-400">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
                         <span>{dbSummary.totalBooks} Livros • {dbSummary.totalChapters} Caps • 31.102 Versículos Offline</span>
                     </div>
                 </div>
 
                 {/* TAB SELECTOR DA BARRA LATERAL (LIVROS / BUSCA OFFLINE / CONQUISTAS) */}
-                <div className="flex bg-slate-100 border-b border-[#e5e0d8] p-1.5 gap-1 select-none text-[10px] font-black tracking-wider uppercase">
+                <div className="flex bg-slate-100 dark:bg-slate-800 border-b border-[#e5e0d8] p-1.5 gap-1 select-none text-[10px] font-black tracking-wider uppercase">
                     <button 
                         type="button"
                         onClick={() => setSidebarTab('books')}
-                        className={`flex-1 py-2 rounded-lg text-center transition-all cursor-pointer ${sidebarTab === 'books' ? 'bg-white shadow text-slate-900' : 'text-slate-500 hover:bg-slate-200/50'}`}
+                        className={`flex-1 py-2 rounded-lg text-center transition-all cursor-pointer ${sidebarTab === 'books' ? 'bg-white dark:bg-slate-900 shadow text-slate-900 dark:text-slate-100' : 'text-slate-500 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-700'}`}
                     >
                         📖 Livros
                     </button>
                     <button 
                         type="button"
                         onClick={() => setSidebarTab('search')}
-                        className={`flex-1 py-2 rounded-lg text-center transition-all flex items-center justify-center gap-1 cursor-pointer ${sidebarTab === 'search' ? 'bg-emerald-600 text-white shadow' : 'text-slate-500 hover:bg-slate-200/50'}`}
+                        className={`flex-1 py-2 rounded-lg text-center transition-all flex items-center justify-center gap-1 cursor-pointer ${sidebarTab === 'search' ? 'bg-emerald-600 text-white shadow' : 'text-slate-500 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-700'}`}
                     >
                         <Search size={12} /> Busca Offline
                     </button>
                     <button 
                         type="button"
                         onClick={() => setSidebarTab('achievements')}
-                        className={`flex-1 py-2 rounded-lg text-center transition-all flex items-center justify-center gap-1 cursor-pointer ${sidebarTab === 'achievements' ? 'bg-amber-500 text-white shadow' : 'text-slate-500 hover:bg-slate-200/50'}`}
+                        className={`flex-1 py-2 rounded-lg text-center transition-all flex items-center justify-center gap-1 cursor-pointer ${sidebarTab === 'achievements' ? 'bg-amber-500 text-white shadow' : 'text-slate-500 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-700'}`}
                     >
                         🏆 Ranking
                     </button>
@@ -1053,15 +1053,15 @@ ${bibleText}
                             {/* PAINEL DO BANCO DA BÍBLIA 100% OFFLINE DO SISTEMA */}
                             <div className="mb-4 p-3 rounded-2xl bg-gradient-to-br from-emerald-500/10 via-amber-500/10 to-slate-500/10 border border-emerald-500/30 text-xs">
                               <div className="flex items-center justify-between mb-1.5">
-                                <div className="flex items-center gap-1.5 font-black text-slate-800">
-                                  <Database size={14} className="text-emerald-600" />
+                                <div className="flex items-center gap-1.5 font-black text-slate-800 dark:text-slate-100">
+                                  <Database size={14} className="text-emerald-600 dark:text-emerald-400" />
                                   <span>Nosso Banco da Bíblia Offline</span>
                                 </div>
                                 <span className="px-2 py-0.5 rounded-full text-[9px] font-black uppercase bg-emerald-500/20 text-emerald-700 border border-emerald-500/40 flex items-center gap-1">
                                   <Check size={10} /> {useOfflineBibleDb ? 'Ativo' : 'Pronto'}
                                 </span>
                               </div>
-                              <p className="text-[11px] text-slate-600 mb-2 leading-tight">
+                              <p className="text-[11px] text-slate-600 dark:text-slate-300 mb-2 leading-tight">
                                 Base local completa com os <strong>66 livros, 1.189 capítulos e 31.102 versículos</strong> + Esboços do Pregador (CPAD/CGADB) sem depender de internet.
                               </p>
 
@@ -1078,13 +1078,13 @@ ${bibleText}
 
                               {isDownloadingAllBible ? (
                                 <div className="space-y-1">
-                                  <div className="flex items-center justify-between text-[10px] font-bold text-slate-600">
+                                  <div className="flex items-center justify-between text-[10px] font-bold text-slate-600 dark:text-slate-300">
                                     <span className="flex items-center gap-1">
                                       <Loader2 size={10} className="animate-spin text-amber-500" /> Indexando {allBibleProgress.bookName}...
                                     </span>
-                                    <span className="font-mono text-amber-600">{allBibleProgress.current} / {allBibleProgress.total} ({allBibleProgress.percent}%)</span>
+                                    <span className="font-mono text-amber-600 dark:text-amber-400">{allBibleProgress.current} / {allBibleProgress.total} ({allBibleProgress.percent}%)</span>
                                   </div>
-                                  <div className="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
+                                  <div className="w-full h-1.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
                                     <div className="h-full bg-amber-500 transition-all duration-200" style={{ width: `${allBibleProgress.percent}%` }} />
                                   </div>
                                 </div>
@@ -1115,7 +1115,7 @@ ${bibleText}
                                             value={bookFilter}
                                             onChange={(e) => setBookFilter(e.target.value)}
                                             placeholder="Filtrar livro (ex: Salmos, João, Romanos)..."
-                                            className="w-full pl-8 pr-7 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-700 focus:outline-none focus:border-amber-500"
+                                            className="w-full pl-8 pr-7 py-2 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 focus:outline-none focus:border-amber-500"
                                         />
                                         {bookFilter && (
                                             <button
@@ -1130,9 +1130,9 @@ ${bibleText}
 
                                     {vtBooks.length > 0 && (
                                         <div>
-                                            <h3 className="font-bold text-xs uppercase tracking-widest text-slate-400 mb-3 border-b border-slate-200 pb-2 flex items-center justify-between">
+                                            <h3 className="font-bold text-xs uppercase tracking-widest text-slate-400 mb-3 border-b border-slate-200 dark:border-slate-800 pb-2 flex items-center justify-between">
                                                 <span>Antigo Testamento</span>
-                                                <span className="text-[10px] text-emerald-600 font-black">39 Livros Offline</span>
+                                                <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-black">39 Livros Offline</span>
                                             </h3>
                                             <div className="grid grid-cols-2 gap-1.5">
                                                 {vtBooks.map(b => (
@@ -1140,7 +1140,7 @@ ${bibleText}
                                                         type="button"
                                                         key={b.name}
                                                         onClick={() => setSelectedBook(b)}
-                                                        className="text-left p-2 rounded-lg text-xs font-bold text-slate-700 hover:bg-amber-50 hover:text-amber-700 transition-colors border border-slate-100 hover:border-amber-200 flex items-center justify-between cursor-pointer"
+                                                        className="text-left p-2 rounded-lg text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-amber-50 dark:hover:bg-amber-950/60 hover:text-amber-700 dark:hover:text-amber-300 transition-colors border border-slate-100 dark:border-slate-800 hover:border-amber-200 dark:hover:border-amber-700 flex items-center justify-between cursor-pointer"
                                                     >
                                                         <span className="truncate">{b.name}</span>
                                                         <span className="text-[10px] text-slate-400 font-mono ml-1">{b.chapters}</span>
@@ -1152,9 +1152,9 @@ ${bibleText}
 
                                     {ntBooks.length > 0 && (
                                         <div>
-                                            <h3 className="font-bold text-xs uppercase tracking-widest text-slate-400 mb-3 border-b border-slate-200 pb-2 flex items-center justify-between">
+                                            <h3 className="font-bold text-xs uppercase tracking-widest text-slate-400 mb-3 border-b border-slate-200 dark:border-slate-800 pb-2 flex items-center justify-between">
                                                 <span>Novo Testamento</span>
-                                                <span className="text-[10px] text-emerald-600 font-black">27 Livros Offline</span>
+                                                <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-black">27 Livros Offline</span>
                                             </h3>
                                             <div className="grid grid-cols-2 gap-1.5">
                                                 {ntBooks.map(b => (
@@ -1162,7 +1162,7 @@ ${bibleText}
                                                         type="button"
                                                         key={b.name}
                                                         onClick={() => setSelectedBook(b)}
-                                                        className="text-left p-2 rounded-lg text-xs font-bold text-slate-700 hover:bg-amber-50 hover:text-amber-700 transition-colors border border-slate-100 hover:border-amber-200 flex items-center justify-between cursor-pointer"
+                                                        className="text-left p-2 rounded-lg text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-amber-50 dark:hover:bg-amber-950/60 hover:text-amber-700 dark:hover:text-amber-300 transition-colors border border-slate-100 dark:border-slate-800 hover:border-amber-200 dark:hover:border-amber-700 flex items-center justify-between cursor-pointer"
                                                     >
                                                         <span className="truncate">{b.name}</span>
                                                         <span className="text-[10px] text-slate-400 font-mono ml-1">{b.chapters}</span>
@@ -1177,20 +1177,20 @@ ${bibleText}
                                     <button
                                         type="button"
                                         onClick={() => { setSelectedBook(null); setSelectedChapter(null); setReadingData(null); setReadingPages([]); }}
-                                        className="flex items-center gap-2 text-xs font-bold text-slate-600 hover:text-amber-600 mb-4 px-3 py-2 bg-slate-50 rounded-xl w-full border border-slate-200 cursor-pointer"
+                                        className="flex items-center gap-2 text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-amber-600 dark:hover:text-amber-300 mb-4 px-3 py-2 bg-slate-50 dark:bg-slate-800/50 rounded-xl w-full border border-slate-200 dark:border-slate-800 cursor-pointer"
                                     >
                                         <ChevronLeft size={16}/> Voltar aos 66 Livros
                                     </button>
                                     
                                     <div className="flex items-center justify-between mb-4 px-1">
                                         <div>
-                                            <h3 className="font-serif text-2xl font-black text-slate-800 leading-none">{selectedBook.name}</h3>
-                                            <span className="text-[10px] font-bold text-emerald-600 uppercase tracking-wider">
+                                            <h3 className="font-serif text-2xl font-black text-slate-800 dark:text-slate-100 leading-none">{selectedBook.name}</h3>
+                                            <span className="text-[10px] font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider">
                                                 ⚡ {selectedBook.chapters} Capítulos no Banco Offline
                                             </span>
                                         </div>
                                         {downloadingBook === selectedBook.name ? (
-                                            <div className="text-[10px] bg-amber-50 border border-amber-200 text-amber-700 font-bold px-2 py-1 rounded-lg flex items-center gap-1 animate-pulse">
+                                            <div className="text-[10px] bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/70 text-amber-700 dark:text-amber-300 font-bold px-2 py-1 rounded-lg flex items-center gap-1">
                                                 <Loader2 size={10} className="animate-spin" />
                                                 <span>{downloadProgress.current}/{downloadProgress.total}</span>
                                             </div>
@@ -1198,7 +1198,7 @@ ${bibleText}
                                             <button 
                                                 type="button"
                                                 onClick={() => handleDownloadBookOffline(selectedBook)} 
-                                                className="text-xs flex items-center gap-1 font-bold text-amber-600 hover:text-amber-750 hover:bg-amber-50 px-2.5 py-1.5 rounded-lg border border-amber-200 transition-colors shadow-xs cursor-pointer"
+                                                className="text-xs flex items-center gap-1 font-bold text-amber-600 dark:text-amber-400 hover:text-amber-700 dark:hover:text-amber-300 hover:bg-amber-50 dark:hover:bg-amber-950/60 px-2.5 py-1.5 rounded-lg border border-amber-200 dark:border-amber-800/70 transition-colors shadow-xs cursor-pointer"
                                                 title="Salvar cópia dedicada de todos os capítulos deste livro no IndexedDB"
                                             >
                                                 <DownloadCloud size={14} /> <span className="hidden sm:inline">Salvar Livro</span>
@@ -1225,7 +1225,7 @@ ${bibleText}
                                                     className={`relative aspect-square rounded-xl font-bold flex flex-col items-center justify-center transition-all border shadow-sm cursor-pointer ${
                                                         selectedChapter === cap
                                                             ? 'bg-slate-900 text-white border-slate-900 scale-105'
-                                                            : 'bg-white text-slate-700 hover:bg-amber-100 hover:border-amber-300 border-slate-200'
+                                                            : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-amber-100 dark:hover:bg-amber-950/60 hover:border-amber-300 dark:hover:border-amber-700 border-slate-200 dark:border-slate-800'
                                                     }`}
                                                 >
                                                     <span className={`${isStudied ? "text-amber-500 line-through decoration-amber-500 mr-1" : ""}`}>{cap}</span>
@@ -1245,22 +1245,22 @@ ${bibleText}
                     ) : sidebarTab === 'search' ? (
                         /* ABA DE BUSCA INSTANTÂNEA NO BANCO DA BÍBLIA OFFLINE (31.102 VERSÍCULOS) */
                         <div className="space-y-4 pb-6 animate-entrance">
-                            <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-2xl">
-                                <div className="flex items-center gap-1.5 text-emerald-800 font-black text-xs mb-1">
+                            <div className="p-3 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70 rounded-2xl">
+                                <div className="flex items-center gap-1.5 text-emerald-800 dark:text-emerald-300 font-black text-xs mb-1">
                                     <Database size={14} />
                                     <span>Pesquisa no Banco da Bíblia Offline</span>
                                 </div>
-                                <p className="text-[11px] text-emerald-700 leading-tight">
+                                <p className="text-[11px] text-emerald-700 dark:text-emerald-300 leading-tight">
                                     Digite uma referência (ex: <strong>Jo 3:16</strong>, <strong>Sl 23</strong>, <strong>Rm 8:28</strong>) ou palavra-chave (ex: <strong>Espírito Santo</strong>, <strong>graça</strong>, <strong>fé</strong>).
                                 </p>
                                 <div className="relative mt-2.5">
-                                    <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-emerald-600" />
+                                    <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-emerald-600 dark:text-emerald-400" />
                                     <input
                                         type="text"
                                         value={offlineSearchQuery}
                                         onChange={(e) => setOfflineSearchQuery(e.target.value)}
                                         placeholder="Ex: João 3:16, Salmos 91, salvação..."
-                                        className="w-full pl-8 pr-8 py-2 bg-white border border-emerald-300 rounded-xl text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                                        className="w-full pl-8 pr-8 py-2 bg-white dark:bg-slate-900 border border-emerald-300 dark:border-emerald-800/70 rounded-xl text-xs font-bold text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500"
                                     />
                                     {offlineSearchQuery && (
                                         <button
@@ -1277,16 +1277,16 @@ ${bibleText}
                             <div className="space-y-2">
                                 <div className="flex items-center justify-between text-[10px] font-black uppercase tracking-wider text-slate-400 px-1">
                                     <span>{offlineSearchQuery.trim() ? `Resultados (${searchResults.length})` : 'Versículos Chave Sugeridos'}</span>
-                                    <span className="text-emerald-600">100% Offline</span>
+                                    <span className="text-emerald-600 dark:text-emerald-400">100% Offline</span>
                                 </div>
 
                                 {searchResults.map((item, idx) => (
                                     <div
                                         key={`${item.reference}_${idx}`}
-                                        className="p-3 rounded-xl bg-white border border-slate-200 hover:border-amber-400 transition-all shadow-xs space-y-2"
+                                        className="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-amber-400 transition-all shadow-xs space-y-2"
                                     >
                                         <div className="flex items-center justify-between gap-2">
-                                            <span className="text-xs font-black text-amber-700 bg-amber-50 px-2 py-0.5 rounded-md border border-amber-200">
+                                            <span className="text-xs font-black text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/40 px-2 py-0.5 rounded-md border border-amber-200 dark:border-amber-800/70">
                                                 {item.reference}
                                             </span>
                                             <div className="flex items-center gap-1">
@@ -1312,7 +1312,7 @@ ${bibleText}
                                                 </button>
                                             </div>
                                         </div>
-                                        <p className="text-xs font-serif text-slate-700 leading-relaxed">
+                                        <p className="text-xs font-serif text-slate-700 dark:text-slate-200 leading-relaxed">
                                             “{item.text}”
                                         </p>
                                     </div>
@@ -1339,7 +1339,7 @@ ${bibleText}
                                         <span>Nível: {faithLevel.title}</span>
                                         <span>{progressToNextLevel}%</span>
                                     </div>
-                                    <div className="w-full h-2 bg-slate-850 rounded-full overflow-hidden">
+                                    <div className="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
                                         <div className="h-full bg-amber-500 transition-all duration-700" style={{ width: `${progressToNextLevel}%` }}></div>
                                     </div>
                                 </div>
@@ -1347,29 +1347,29 @@ ${bibleText}
 
                             {/* PLACAR DE LIDERANÇA DA IGREJA */}
                             <div>
-                                <h4 className="text-xs font-black uppercase tracking-widest text-slate-500 mb-3 flex items-center gap-1.5 border-b pb-2">
+                                <h4 className="text-xs font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-3 flex items-center gap-1.5 border-b pb-2">
                                     <TrendingUp size={14} className="text-[#c2410c]" /> Placar de Estudiosos
                                 </h4>
                                 {leaderboard.length === 0 ? (
-                                    <p className="text-[10px] font-medium text-slate-400 text-center py-4 bg-slate-50 rounded-xl border border-slate-200">Comece a fazer desafios e inaugure este ranking!</p>
+                                    <p className="text-[10px] font-medium text-slate-400 text-center py-4 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-slate-800">Comece a fazer desafios e inaugure este ranking!</p>
                                 ) : (
                                     <div className="space-y-2">
                                         {leaderboard.map((m: any, index: number) => (
-                                            <div key={m.id} className="flex items-center justify-between p-2 rounded-xl bg-white border border-slate-100 hover:border-amber-200 transition-all shadow-xs">
+                                            <div key={m.id} className="flex items-center justify-between p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 hover:border-amber-200 dark:hover:border-amber-700 transition-all shadow-xs">
                                                 <div className="flex items-center gap-2 font-serif">
-                                                    <div className="text-xs font-black w-5 text-center text-slate-500">
+                                                    <div className="text-xs font-black w-5 text-center text-slate-500 dark:text-slate-400">
                                                         {index === 0 ? '🥇' : index === 1 ? '🥈' : index === 2 ? '🥉' : `#${index + 1}`}
                                                     </div>
-                                                    <div className="w-8 h-8 rounded-full overflow-hidden bg-slate-100 flex items-center justify-center border border-slate-200">
+                                                    <div className="w-8 h-8 rounded-full overflow-hidden bg-slate-100 dark:bg-slate-800 flex items-center justify-center border border-slate-200 dark:border-slate-800">
                                                         {m.foto ? <CachedImage src={m.foto} cacheKey={`user_${m.id}_foto`} className="w-full h-full object-cover"/> : <User size={14} className="text-slate-400"/>}
                                                     </div>
                                                     <div className="max-w-[120px] truncate">
-                                                        <p className="text-xs font-black text-slate-800 leading-tight truncate font-sans">{m.nome}</p>
+                                                        <p className="text-xs font-black text-slate-800 dark:text-slate-100 leading-tight truncate font-sans">{m.nome}</p>
                                                         <p className="text-[9px] font-medium text-slate-400 font-sans">{m.caps} Capítulos</p>
                                                     </div>
                                                 </div>
                                                 <div className="text-right shrink-0">
-                                                    <span className="text-xs font-serif font-black text-amber-600">{m.pontos} XP</span>
+                                                    <span className="text-xs font-serif font-black text-amber-600 dark:text-amber-400">{m.pontos} XP</span>
                                                 </div>
                                             </div>
                                         ))}
@@ -1384,13 +1384,13 @@ ${bibleText}
             {/* ÁREA DE LEITURA (PÁGINA DO LIVRO / COMPONENT DE QUIZ) */}
             <div className="flex-1 flex flex-col h-2/3 md:h-full relative overflow-hidden bg-[url('https://www.transparenttextures.com/patterns/cream-paper.png')]">
                 {isLoading ? (
-                    <div className="h-full flex flex-col items-center justify-center text-amber-700 p-10 text-center animate-entrance">
-                        <div className="w-20 h-20 bg-white rounded-full flex items-center justify-center shadow-xl border-4 border-amber-100 mb-6 relative">
+                    <div className="h-full flex flex-col items-center justify-center text-amber-700 dark:text-amber-300 p-10 text-center animate-entrance">
+                        <div className="w-20 h-20 bg-white dark:bg-slate-900 rounded-full flex items-center justify-center shadow-xl border-4 border-amber-100 dark:border-amber-800/70 mb-6 relative">
                             <div className="absolute inset-0 border-4 border-transparent border-t-amber-500 rounded-full animate-spin"></div>
-                            <BookOpen size={32} className="animate-pulse"/>
+                            <BookOpen size={32} className=""/>
                         </div>
-                        <h3 className="text-2xl font-black text-slate-800 mb-2 font-serif">Buscando as Escrituras...</h3>
-                        <p className="text-slate-600 font-medium max-w-md mb-4">Preparando notas do pregador, comentários hermenêuticos e o desafio bíblico.</p>
+                        <h3 className="text-2xl font-black text-slate-800 dark:text-slate-100 mb-2 font-serif">Buscando as Escrituras...</h3>
+                        <p className="text-slate-600 dark:text-slate-300 font-medium max-w-md mb-4">Preparando notas do pregador, comentários hermenêuticos e o desafio bíblico.</p>
                         <button
                             type="button"
                             onClick={() => selectedBook && selectedChapter && handleSelectChapter(selectedBook, selectedChapter, selectedTranslation, true)}
@@ -1402,12 +1402,12 @@ ${bibleText}
                 ) : activeQuizMode && currentQuizQuestions ? (
                     /* INTERFACE DO DESAFIO DO CAPÍTULO (BÍBLIA DE ESTUDOS) */
                     <div className="flex-1 flex flex-col overflow-y-auto custom-scrollbar p-6 md:p-12 items-center justify-center">
-                        <div className="max-w-2xl w-full bg-white rounded-[2rem] border border-slate-200 shadow-xl overflow-hidden animate-entrance">
+                        <div className="max-w-2xl w-full bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xl overflow-hidden animate-entrance">
                             
                             {/* Header de progresso do Desafio */}
                             <div className="p-6 bg-slate-900 text-white flex items-center justify-between border-b border-slate-800">
                                 <div className="flex items-center gap-2 font-serif">
-                                    <Award size={20} className="text-amber-500 animate-bounce" />
+                                    <Award size={20} className="text-amber-500" />
                                     <span className="text-xs font-black uppercase tracking-wider font-sans">Desafio Bíblico • {selectedBook?.name} {selectedChapter}</span>
                                 </div>
                                 <span className="text-xs font-black text-slate-400 bg-slate-800 px-3 py-1 rounded">Questão {currentQuestionIndex + 1}/3</span>
@@ -1416,7 +1416,7 @@ ${bibleText}
                             <div className="p-8">
                                 {!quizComplete && !quizFailed ? (
                                     <>
-                                        <h3 className="font-serif text-lg md:text-xl font-bold text-slate-800 mb-6 leading-relaxed">
+                                        <h3 className="font-serif text-lg md:text-xl font-bold text-slate-800 dark:text-slate-100 mb-6 leading-relaxed">
                                             {currentQuizQuestions[currentQuestionIndex]?.q}
                                         </h3>
 
@@ -1426,9 +1426,9 @@ ${bibleText}
                                                     type="button"
                                                     key={idx}
                                                     onClick={() => handleAnswerQuestion(idx)}
-                                                    className={`w-full text-left p-4 rounded-2xl border transition-all text-xs font-bold leading-normal flex items-start gap-3 cursor-pointer ${selectedOption === idx ? 'bg-indigo-50 border-indigo-500 text-indigo-750 shadow-xs' : 'bg-white border-slate-200 hover:bg-slate-50 text-slate-600'}`}
+                                                    className={`w-full text-left p-4 rounded-2xl border transition-all text-xs font-bold leading-normal flex items-start gap-3 cursor-pointer ${selectedOption === idx ? 'bg-indigo-50 dark:bg-indigo-950/40 border-indigo-500 text-indigo-700 dark:text-indigo-300 shadow-xs' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300'}`}
                                                 >
-                                                    <span className={`w-5 h-5 rounded-full shrink-0 flex items-center justify-center border text-[10px] font-bold ${selectedOption === idx ? 'bg-indigo-600 border-indigo-600 text-white' : 'bg-slate-100 border-slate-300 text-slate-500'}`}>
+                                                    <span className={`w-5 h-5 rounded-full shrink-0 flex items-center justify-center border text-[10px] font-bold ${selectedOption === idx ? 'bg-indigo-600 border-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700 text-slate-500 dark:text-slate-400'}`}>
                                                         {String.fromCharCode(65 + idx)}
                                                     </span>
                                                     <span>{opt}</span>
@@ -1436,23 +1436,23 @@ ${bibleText}
                                             ))}
                                         </div>
 
-                                        <div className="flex gap-4 mt-8 pt-4 border-t border-slate-100">
-                                            <Button variant="ghost" onClick={() => setActiveQuizMode(false)} className="flex-1 border text-xs text-slate-500 hover:bg-slate-50">Sair do Desafio</Button>
+                                        <div className="flex gap-4 mt-8 pt-4 border-t border-slate-100 dark:border-slate-800">
+                                            <Button variant="ghost" onClick={() => setActiveQuizMode(false)} className="flex-1 border text-xs text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800">Sair do Desafio</Button>
                                             <Button variant="primary" onClick={handleNextQuestion} className="flex-1 bg-amber-500 hover:bg-amber-600 text-white font-black text-xs uppercase tracking-wider">Responder</Button>
                                         </div>
                                     </>
                                 ) : quizComplete ? (
                                     /* SUCESSO DO DESAFIO BÍBLICO */
                                     <div className="text-center py-6 animate-entrance">
-                                        <div className="w-20 h-20 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-4 border border-emerald-300 shadow-lg">
-                                            <CheckCheck size={40} className="animate-bounce" />
+                                        <div className="w-20 h-20 bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 rounded-full flex items-center justify-center mx-auto mb-4 border border-emerald-300 dark:border-emerald-800/70 shadow-lg">
+                                            <CheckCheck size={40} className="" />
                                         </div>
-                                        <h3 className="font-serif text-3xl font-black text-slate-800 leading-none">Desafio Vencido!</h3>
-                                        <p className="text-slate-500 text-sm mt-2 max-w-sm mx-auto font-medium">Você concluiu com maestria o estudo bíblico deste capítulo com pontuação de {quizScore} de 3!</p>
+                                        <h3 className="font-serif text-3xl font-black text-slate-800 dark:text-slate-100 leading-none">Desafio Vencido!</h3>
+                                        <p className="text-slate-500 dark:text-slate-400 text-sm mt-2 max-w-sm mx-auto font-medium">Você concluiu com maestria o estudo bíblico deste capítulo com pontuação de {quizScore} de 3!</p>
                                         
-                                        <div className="mt-6 inline-block bg-amber-50 px-5 py-3 rounded-2xl border border-amber-200 text-center font-bold">
-                                            <span className="text-[10px] block font-black uppercase text-amber-700 tracking-widest">Recompensa Obtida</span>
-                                            <span className="text-2xl font-serif font-black text-amber-800">+100 PONTOS XP</span>
+                                        <div className="mt-6 inline-block bg-amber-50 dark:bg-amber-950/40 px-5 py-3 rounded-2xl border border-amber-200 dark:border-amber-800/70 text-center font-bold">
+                                            <span className="text-[10px] block font-black uppercase text-amber-700 dark:text-amber-300 tracking-widest">Recompensa Obtida</span>
+                                            <span className="text-2xl font-serif font-black text-amber-800 dark:text-amber-300">+100 PONTOS XP</span>
                                         </div>
 
                                         <div className="flex gap-4 mt-8 max-w-sm mx-auto">
@@ -1462,14 +1462,14 @@ ${bibleText}
                                 ) : (
                                     /* FALHA DO DESAFIO BÍBLICO */
                                     <div className="text-center py-6 animate-entrance">
-                                        <div className="w-20 h-20 bg-rose-100 text-rose-600 rounded-full flex items-center justify-center mx-auto mb-4 border border-rose-300 shadow-lg">
+                                        <div className="w-20 h-20 bg-rose-100 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 rounded-full flex items-center justify-center mx-auto mb-4 border border-rose-300 dark:border-rose-800/70 shadow-lg">
                                             <AlertTriangle size={40} />
                                         </div>
-                                        <h3 className="font-serif text-3xl font-black text-slate-800 leading-none font-sans">Estude um Pouco Mais</h3>
-                                        <p className="text-slate-500 text-sm mt-2 max-w-md mx-auto font-medium">Você alcançou {quizScore} de 3 acertos nesta tentativa. Releia atentamente os esboços e comentários e tente o teste novamente.</p>
+                                        <h3 className="font-serif text-3xl font-black text-slate-800 dark:text-slate-100 leading-none font-sans">Estude um Pouco Mais</h3>
+                                        <p className="text-slate-500 dark:text-slate-400 text-sm mt-2 max-w-md mx-auto font-medium">Você alcançou {quizScore} de 3 acertos nesta tentativa. Releia atentamente os esboços e comentários e tente o teste novamente.</p>
 
                                         <div className="flex gap-4 mt-8 max-w-sm mx-auto">
-                                            <Button variant="ghost" onClick={() => setActiveQuizMode(false)} className="flex-1 border border-slate-200 text-xs">Voltar para Leitura</Button>
+                                            <Button variant="ghost" onClick={() => setActiveQuizMode(false)} className="flex-1 border border-slate-200 dark:border-slate-800 text-xs">Voltar para Leitura</Button>
                                             <Button variant="primary" onClick={handleStartQuiz} className="flex-1 bg-amber-500 hover:bg-amber-600 font-extrabold text-xs text-white uppercase tracking-wider">Tentar Novamente</Button>
                                         </div>
                                     </div>
@@ -1480,25 +1480,25 @@ ${bibleText}
                 ) : readingPages.length > 0 ? (
                     <div className="flex-1 flex flex-col overflow-hidden animate-fadeIn relative">
                         {/* BARRA SUPERIOR DE AÇÕES DO CAPÍTULO E BANCO OFFLINE */}
-                        <div className="bg-white/90 backdrop-blur-md border-b border-[#e5e0d8] px-4 md:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2 shrink-0 z-20">
+                        <div className="bg-white/90 dark:bg-slate-900 backdrop-blur-md border-b border-[#e5e0d8] px-4 md:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2 shrink-0 z-20">
                             <div className="flex items-center gap-2">
                                 <button
                                     type="button"
                                     disabled={!selectedChapter || selectedChapter <= 1}
                                     onClick={() => selectedBook && selectedChapter && handleSelectChapter(selectedBook, selectedChapter - 1)}
-                                    className="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-amber-50 disabled:opacity-40 text-xs font-bold text-slate-700 flex items-center gap-1 cursor-pointer"
+                                    className="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 hover:bg-amber-50 dark:hover:bg-amber-950/60 disabled:opacity-40 text-xs font-bold text-slate-700 dark:text-slate-200 flex items-center gap-1 cursor-pointer"
                                     title="Capítulo Anterior"
                                 >
                                     <ChevronLeft size={14} /> <span className="hidden sm:inline">Cap. Anterior</span>
                                 </button>
-                                <span className="font-serif font-black text-sm md:text-base text-slate-900 px-2">
+                                <span className="font-serif font-black text-sm md:text-base text-slate-900 dark:text-slate-100 px-2">
                                     {selectedBook?.name} {selectedChapter}
                                 </span>
                                 <button
                                     type="button"
                                     disabled={!selectedBook || !selectedChapter || selectedChapter >= selectedBook.chapters}
                                     onClick={() => selectedBook && selectedChapter && handleSelectChapter(selectedBook, selectedChapter + 1)}
-                                    className="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-amber-50 disabled:opacity-40 text-xs font-bold text-slate-700 flex items-center gap-1 cursor-pointer"
+                                    className="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 hover:bg-amber-50 dark:hover:bg-amber-950/60 disabled:opacity-40 text-xs font-bold text-slate-700 dark:text-slate-200 flex items-center gap-1 cursor-pointer"
                                     title="Próximo Capítulo"
                                 >
                                     <span className="hidden sm:inline">Próximo Cap.</span> <ChevronRight size={14} />
@@ -1509,8 +1509,8 @@ ${bibleText}
                             <div className="flex items-center gap-1.5 flex-wrap">
                                 <span className={`px-2.5 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider flex items-center gap-1 border ${
                                     studySource === 'offline_db'
-                                        ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-                                        : 'bg-amber-50 text-amber-700 border-amber-200'
+                                        ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/70'
+                                        : 'bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-800/70'
                                 }`}>
                                     {studySource === 'offline_db' ? <Database size={11} /> : <Sparkles size={11} />}
                                     {studySource === 'offline_db' ? 'Banco da Bíblia Offline' : 'Estudo Enriquecido IA'}
@@ -1553,15 +1553,15 @@ ${bibleText}
                                         audioNarration.isPlaying
                                             ? 'bg-gradient-to-r from-amber-500 to-amber-600 text-slate-950 ring-2 ring-amber-400 font-black'
                                             : showAudioPlayer
-                                            ? 'bg-amber-100 text-amber-900 border border-amber-300'
+                                            ? 'bg-amber-100 dark:bg-amber-950/60 text-amber-900 dark:text-amber-200 border border-amber-300 dark:border-amber-800/70'
                                             : 'bg-amber-500/15 hover:bg-amber-500/25 text-amber-800 border border-amber-500/30'
                                     }`}
                                     title="Ouvir o capítulo em áudio narrado com voz natural e acompanhamento dos versículos"
                                 >
-                                    <Headphones size={12} className={audioNarration.isPlaying ? 'animate-bounce text-slate-950' : 'text-amber-700'} />
+                                    <Headphones size={12} className={audioNarration.isPlaying ? 'text-slate-950' : 'text-amber-700 dark:text-amber-300'} />
                                     <span>{audioNarration.isPlaying ? 'Ouvindo Áudio...' : 'Ouvir Áudio'}</span>
                                     {audioNarration.isPlaying && (
-                                        <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping inline-block ml-0.5" />
+                                        <span className="w-2 h-2 rounded-full bg-emerald-500 inline-block ml-0.5" />
                                     )}
                                 </button>
 
@@ -1578,7 +1578,7 @@ ${bibleText}
                                 <button
                                     type="button"
                                     onClick={() => setIsReadingMode(true)}
-                                    className="p-1.5 bg-white border border-slate-200 rounded-lg text-slate-600 hover:text-amber-600 hover:bg-amber-50 transition-colors cursor-pointer"
+                                    className="p-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg text-slate-600 dark:text-slate-300 hover:text-amber-600 dark:hover:text-amber-300 hover:bg-amber-50 dark:hover:bg-amber-950/60 transition-colors cursor-pointer"
                                     title="Modo Leitura de Tela Cheia"
                                 >
                                     <BookOpen size={15}/>
@@ -1586,7 +1586,7 @@ ${bibleText}
                                 <button
                                     type="button"
                                     onClick={() => { copyToClipboard(readingData); addToast("Estudo completo copiado!", "success"); }}
-                                    className="p-1.5 bg-white border border-slate-200 rounded-lg text-slate-600 hover:text-amber-600 hover:bg-amber-50 transition-colors cursor-pointer"
+                                    className="p-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg text-slate-600 dark:text-slate-300 hover:text-amber-600 dark:hover:text-amber-300 hover:bg-amber-50 dark:hover:bg-amber-950/60 transition-colors cursor-pointer"
                                     title="Copiar Estudo Completo"
                                 >
                                     <Copy size={15}/>
@@ -1601,7 +1601,7 @@ ${bibleText}
                                     {/* Informações do Versículo Atual */}
                                     <div className="flex items-center gap-3 w-full md:w-auto">
                                         <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-amber-600 flex items-center justify-center text-slate-950 font-black shrink-0 shadow-md">
-                                            <Headphones size={20} className={audioNarration.isPlaying ? 'animate-pulse' : ''} />
+                                            <Headphones size={20} className={audioNarration.isPlaying ? '' : ''} />
                                         </div>
                                         <div className="min-w-0 flex-1">
                                              <div className="flex items-center gap-2 flex-wrap">
@@ -1613,7 +1613,7 @@ ${bibleText}
                                                  </span>
                                                  {audioNarration.isPlaying && (
                                                      <span className="flex items-center gap-1 text-[10px] text-emerald-400 font-bold">
-                                                         <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
+                                                         <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
                                                          Voz Ativa
                                                      </span>
                                                  )}
@@ -1762,7 +1762,7 @@ ${bibleText}
                             <div className="max-w-3xl mx-auto bg-[#faf8f5] shadow-[0_10px_40px_rgba(0,0,0,0.05)] rounded-sm border border-[#e5e0d8] p-8 md:p-14 relative font-serif">
                                 
                                 <div className="flex flex-wrap justify-between items-center gap-2 mb-6 pb-4 border-b-2 border-slate-800/10">
-                                    <span className="text-xs font-bold text-slate-500 uppercase tracking-widest">
+                                    <span className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest">
                                         {selectedBook?.name || ''} • Capítulo {selectedChapter}
                                     </span>
                                     <div className="flex items-center gap-2">
@@ -1791,7 +1791,7 @@ ${bibleText}
                                                 className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer border ${
                                                     currentReadingPage === idx
                                                         ? 'bg-slate-900 text-amber-400 border-slate-900 shadow-xs'
-                                                        : 'bg-white text-slate-600 border-slate-200 hover:bg-amber-50'
+                                                        : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:bg-amber-50 dark:hover:bg-amber-950/60'
                                                 }`}
                                             >
                                                 {label}
@@ -1807,10 +1807,10 @@ ${bibleText}
                                 {/* CARD DO DESAFIO NO FIM DA LEITURA */}
                                 {currentReadingPage === readingPages.length - 1 && (
                                     <div className="mt-12 border-t-2 border-dashed border-amber-600/20 pt-8 animate-entrance">
-                                        <div className="bg-amber-50/50 border border-amber-200/60 rounded-3xl p-6 md:p-8 text-center max-w-lg mx-auto shadow-sm">
-                                            <Award size={36} className="text-amber-500 mx-auto mb-3 animate-bounce" />
-                                            <h4 className="font-serif text-xl font-black text-slate-800 leading-tight">Estudo de Compreensão Bíblica</h4>
-                                            <p className="text-slate-500 text-xs mt-2 font-medium max-w-sm mx-auto font-sans">Você completou todos os esboços e tópicos explicativos de {selectedBook?.name || ''} {selectedChapter}. Coloque à prova seus conhecimentos para ganhar +100 XP!</p>
+                                        <div className="bg-amber-50/50 dark:bg-amber-950/40 border border-amber-200/60 dark:border-amber-800/70 rounded-3xl p-6 md:p-8 text-center max-w-lg mx-auto shadow-sm">
+                                            <Award size={36} className="text-amber-500 mx-auto mb-3" />
+                                            <h4 className="font-serif text-xl font-black text-slate-800 dark:text-slate-100 leading-tight">Estudo de Compreensão Bíblica</h4>
+                                            <p className="text-slate-500 dark:text-slate-400 text-xs mt-2 font-medium max-w-sm mx-auto font-sans">Você completou todos os esboços e tópicos explicativos de {selectedBook?.name || ''} {selectedChapter}. Coloque à prova seus conhecimentos para ganhar +100 XP!</p>
                                             
                                             <button
                                                 type="button"
@@ -1832,13 +1832,13 @@ ${bibleText}
                                 onClick={() => setCurrentReadingPage(p => Math.max(0, p - 1))} 
                                 disabled={currentReadingPage === 0}
                                 variant="ghost"
-                                className="border border-slate-300 bg-white hover:bg-amber-50 text-slate-600"
+                                className="border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-amber-50 dark:hover:bg-amber-950/60 text-slate-600 dark:text-slate-300"
                             >
                                 <ChevronLeft size={18}/> <span className="hidden sm:inline font-sans font-bold">Página Anterior</span>
                             </Button>
                             
                             <div className="flex flex-col items-center">
-                                <span className="text-sm font-black text-slate-700 font-serif">
+                                <span className="text-sm font-black text-slate-700 dark:text-slate-200 font-serif">
                                     {currentReadingPage + 1} <span className="text-slate-400 font-medium font-sans">de</span> {readingPages.length}
                                 </span>
                                 <div className="flex gap-1 mt-1">
@@ -2020,7 +2020,7 @@ ${bibleText}
                         </div>
 
                         <div className="mt-6 px-4 py-2 bg-emerald-50 border border-emerald-200 rounded-full text-[11px] font-bold text-emerald-800 flex items-center gap-2 shadow-xs">
-                            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                            <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
                             <span>
                                 Banco da Bíblia Offline Ativo: 66 Livros • 1.189 Capítulos • 31.102 Versículos prontos para leitura e projeção
                             </span>

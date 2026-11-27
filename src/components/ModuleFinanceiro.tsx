@@ -1236,16 +1236,42 @@ const ModuleFinanceiro = ({ initialTab = 1 }) => {
     const TabButton: any = ({ item }) => (
         <button 
             onClick={() => setTab(item.id)} 
-            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl transition-all font-bold text-sm whitespace-nowrap cursor-pointer border ${
+            className={`flex items-center gap-2 px-3.5 py-2 rounded-xl transition-all font-semibold text-xs whitespace-nowrap shrink-0 cursor-pointer border ${
                 tab === item.id 
-                    ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm' 
-                    : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700'
+                    ? 'bg-white dark:bg-slate-900 text-indigo-700 dark:text-indigo-300 shadow-xs border-slate-200/80 dark:border-slate-700' 
+                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 border-transparent'
             }`}
         >
-            <item.icon size={16}/> {item.label}
+            <item.icon size={15}/> {item.label}
         </button>
     );
-    const StatCard = ({ title, value, sub = undefined, icon: Icon, color, active = undefined }: { title: any; value: any; sub?: any; icon: any; color: any; active?: any }) => (<div className={`glass-card p-6 rounded-3xl relative overflow-hidden group ${active ? 'ring-2 ring-indigo-500 transform scale-[1.02]' : ''}`}><div className={`absolute -right-4 -top-4 text-${color}-100 opacity-20 transform scale-150`}><Icon size={100}/></div><div className="relative z-10"><div className={`w-12 h-12 rounded-2xl bg-${color}-100 text-${color}-600 flex items-center justify-center mb-4`}><Icon size={24}/></div><h3 className="text-3xl font-black text-slate-800 mb-1">{value}</h3><p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">{title}</p>{sub && <p className={`text-xs font-bold text-${color}-600`}>{sub}</p>}</div></div>);
+
+    const statColorMap: Record<string, { iconBg: string; sub: string }> = {
+        emerald: { iconBg: 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 border-emerald-200/70 dark:border-emerald-800/50', sub: 'text-emerald-600 dark:text-emerald-400' },
+        rose: { iconBg: 'bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 border-rose-200/70 dark:border-rose-800/50', sub: 'text-rose-600 dark:text-rose-400' },
+        indigo: { iconBg: 'bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400 border-indigo-200/70 dark:border-indigo-800/50', sub: 'text-indigo-600 dark:text-indigo-400' },
+        amber: { iconBg: 'bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 border-amber-200/70 dark:border-amber-800/50', sub: 'text-amber-600 dark:text-amber-400' },
+        orange: { iconBg: 'bg-orange-50 dark:bg-orange-950/40 text-orange-600 dark:text-orange-400 border-orange-200/70 dark:border-orange-800/50', sub: 'text-orange-600 dark:text-orange-400' },
+        blue: { iconBg: 'bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 border-blue-200/70 dark:border-blue-800/50', sub: 'text-blue-600 dark:text-blue-400' },
+        slate: { iconBg: 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200/70 dark:border-slate-700', sub: 'text-slate-600 dark:text-slate-400' }
+    };
+
+    const StatCard = ({ title, value, sub = undefined, icon: Icon, color, active = undefined }: { title: any; value: any; sub?: any; icon: any; color: any; active?: any }) => {
+        const tone = statColorMap[color] || statColorMap.indigo;
+        return (
+            <div className={`bg-white dark:bg-slate-900 p-5 rounded-2xl border shadow-xs transition-all ${active ? 'border-amber-400 dark:border-amber-500 ring-2 ring-amber-500/20' : 'border-slate-200/80 dark:border-slate-800'}`}>
+                <div className="flex items-start justify-between gap-3 mb-3">
+                    <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">{title}</p>
+                    <div className={`w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 ${tone.iconBg}`}>
+                        <Icon size={18}/>
+                    </div>
+                </div>
+                <h3 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-slate-100 tracking-tight tabular-nums">{value}</h3>
+                {sub && <p className={`text-xs font-semibold mt-1.5 tabular-nums ${tone.sub}`}>{sub}</p>}
+            </div>
+        );
+    };
+
     const handleBaixarDespesa = (item) => { 
         setConfirmDialog({
             isOpen: true,
@@ -1284,58 +1310,62 @@ const ModuleFinanceiro = ({ initialTab = 1 }) => {
     };
 
     return (
-        <div className="h-full flex flex-col space-y-6 animate-entrance">
-            <div className="flex flex-wrap gap-4 justify-between items-center bg-white/40 p-4 rounded-2xl border border-white/50 shadow-sm">
-                <div className="flex items-center gap-4">
-                    <div className="p-3 bg-emerald-50 text-emerald-600 rounded-2xl shadow-sm border border-emerald-100"><DollarSign size={28}/></div>
+        <div className="h-full flex flex-col space-y-5 animate-entrance">
+            {/* Header Card */}
+            <div className="flex flex-wrap gap-4 justify-between items-center bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs shrink-0">
+                <div className="flex items-center gap-3.5">
+                    <div className="w-12 h-12 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 rounded-xl border border-emerald-200/70 dark:border-emerald-800/60 flex items-center justify-center shrink-0">
+                        <DollarSign size={24}/>
+                    </div>
                     <div>
-                        <div className="flex items-center gap-3">
-                            <h2 className="text-3xl font-black text-slate-800 tracking-tight">Gestão Financeira</h2>
+                        <div className="flex items-center gap-3 flex-wrap">
+                            <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-slate-100 tracking-tight">Gestão Financeira</h2>
                             <SyncStatusIndicator isOnline={isOnline} />
                         </div>
-                        <p className="text-xs text-slate-500 font-bold mt-1 uppercase tracking-wider">Entradas, Saídas e DRE</p>
+                        <p className="text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5">Entradas, Saídas, DRE e Conciliação de Tesouraria</p>
                     </div>
                 </div>
-                <div className="flex items-center gap-3">
+                <div className="flex flex-wrap items-center gap-2.5">
                     <button
                         type="button"
                         onClick={() => setPixInputModal(true)}
-                        className="flex items-center gap-2 px-4 py-2.5 bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-700 hover:to-emerald-700 text-white font-extrabold text-xs rounded-xl shadow-md shadow-teal-500/20 transition-all cursor-pointer whitespace-nowrap active:scale-95"
+                        className="flex items-center gap-2 px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs rounded-xl shadow-xs transition-colors cursor-pointer whitespace-nowrap"
                         title="Gerar Cobrança e Receber via PIX Instantâneo"
                     >
-                        <QrCode size={16} /> Receber via PIX
+                        <QrCode size={15} /> Receber via PIX
                     </button>
-                    <select value={congregacaoFilter} onChange={e => setCongregacaoFilter(e.target.value)} className="bg-white p-2.5 rounded-xl border border-slate-200 text-sm font-bold text-slate-700 outline-none shadow-sm flex-1 md:flex-none">
+                    <select value={congregacaoFilter} onChange={e => setCongregacaoFilter(e.target.value)} className="bg-slate-50/80 dark:bg-slate-800/80 focus:bg-white dark:focus:bg-slate-800 px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-800 dark:text-slate-100 outline-none flex-1 md:flex-none">
                          <option value="todas">Matriz e Filiais</option>
                          <option value="sede">Sede Principal</option>
                          {(db.congregacoes||[]).map(c=><option key={c.id} value={c.id}>{c.nome}</option>)}
                      </select>
                     {tab !== 5 && (
-                        <div className="flex items-center gap-3 bg-white p-2.5 rounded-xl border border-slate-200 flex-1 md:flex-none shadow-sm">
-                            <Calendar size={18} className="text-indigo-600"/>
-                            <input type="month" value={filterDate} onChange={e => setFilterDate(((e.target.value || "").toUpperCase() || "").toUpperCase())} className="bg-transparent border-none outline-none text-sm font-bold text-slate-700 w-full uppercase"/>
+                        <div className="flex items-center gap-2 bg-slate-50/80 dark:bg-slate-800/80 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 flex-1 md:flex-none">
+                            <Calendar size={15} className="text-indigo-600 dark:text-indigo-400 shrink-0"/>
+                            <input type="month" value={filterDate} onChange={e => setFilterDate(((e.target.value || "").toUpperCase() || "").toUpperCase())} className="bg-transparent border-none outline-none text-xs font-semibold text-slate-800 dark:text-slate-100 w-full uppercase tabular-nums"/>
                         </div>
                     )}
                  </div>
             </div>
             
-            <div className="bg-slate-50 dark:bg-slate-900/50 p-1.5 rounded-2xl flex overflow-x-auto custom-scrollbar gap-2 border border-slate-200/80 dark:border-slate-800 shrink-0">
+            {/* Segmented Tab Bar */}
+            <div className="bg-slate-100/90 dark:bg-slate-800/80 p-1.5 rounded-2xl flex overflow-x-auto custom-scrollbar gap-1.5 border border-slate-200/80 dark:border-slate-700/80 shrink-0">
                 {menuItems.map(item => <TabButton key={item.id} item={item} />)}
             </div>
 
             {/* MONITOR GRÁFICO DDA E AVISOS DE EVENTOS BANCÁRIOS EM TEMPO REAL */}
             {newBoletoAlert && (
-                <div className="bg-gradient-to-r from-amber-500 to-amber-600 text-white rounded-3xl p-5 shadow-lg border border-amber-400 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 animate-bounce shrink-0">
+                <div className="bg-amber-600 text-white rounded-2xl p-4 sm:p-5 shadow-sm border border-amber-500 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 shrink-0">
                     <div className="flex items-center gap-3">
-                        <div className="p-3 bg-white/20 text-white rounded-2xl">
-                            <Landmark size={24} />
+                        <div className="p-2.5 bg-white/15 text-white rounded-xl shrink-0">
+                            <Landmark size={20} />
                         </div>
                         <div>
-                            <h4 className="font-extrabold text-sm md:text-base uppercase tracking-wider flex items-center gap-2">
-                                <Sparkles size={16} className="text-white animate-pulse" />
+                            <h4 className="font-bold text-sm uppercase tracking-wider flex items-center gap-2">
+                                <Sparkles size={15} className="text-white" />
                                 Novo Boleto DDA Encontrado (Detecção CNPJ)
                             </h4>
-                            <p className="text-xs text-amber-50/90 font-medium">
+                            <p className="text-xs text-amber-50 mt-0.5 tabular-nums">
                                 O fornecedor <strong className="text-white underline">{newBoletoAlert.beneficiario}</strong> registrou um faturamento de <strong className="text-white">R$ {newBoletoAlert.valor.toFixed(2)}</strong> (Venc: {formatDateLocal(newBoletoAlert.data_vencimento)}) vinculado ao CNPJ da igreja.
                             </p>
                         </div>
@@ -1343,19 +1373,19 @@ const ModuleFinanceiro = ({ initialTab = 1 }) => {
                     <div className="flex items-center gap-2 w-full md:w-auto shrink-0">
                         <button 
                             onClick={async () => { await handleCriarEConciliarSaida(newBoletoAlert, false); setNewBoletoAlert(null); }} 
-                            className="flex-1 md:flex-none py-2.5 px-4 bg-white hover:bg-slate-900 hover:text-white text-amber-700 font-extrabold text-xs rounded-xl shadow-md transition-all uppercase tracking-wider scale-100 hover:scale-105"
+                            className="flex-1 md:flex-none py-2 px-3.5 bg-white hover:bg-slate-900 hover:text-white text-amber-800 font-bold text-xs rounded-xl shadow-xs transition-colors uppercase tracking-wider cursor-pointer"
                         >
-                            🚀 Conciliação Direta
+                            Conciliação Direta
                         </button>
                         <button 
                             onClick={() => { setDdaSubTab('reconciliacao'); setTab(8); setNewBoletoAlert(null); }} 
-                            className="flex-1 md:flex-none py-2.5 px-4 bg-amber-700 hover:bg-amber-800 text-white font-extrabold text-xs rounded-xl transition-all border border-amber-600 uppercase tracking-wider"
+                            className="flex-1 md:flex-none py-2 px-3.5 bg-amber-700 hover:bg-amber-800 text-white font-bold text-xs rounded-xl transition-colors border border-amber-500 uppercase tracking-wider cursor-pointer"
                         >
                             Ver Detalhes
                         </button>
                         <button 
                             onClick={() => setNewBoletoAlert(null)} 
-                            className="p-2.5 hover:bg-white/15 text-white rounded-xl transition-all"
+                            className="p-2 hover:bg-white/15 text-white rounded-xl transition-colors cursor-pointer"
                             title="Ignorar Aviso"
                         >
                             <X size={16} />
@@ -1365,34 +1395,34 @@ const ModuleFinanceiro = ({ initialTab = 1 }) => {
             )}
 
             {!newBoletoAlert && filteredDdaBoletos.filter(b => b.status === 'pendente').length > 0 && (
-                <div className="bg-indigo-50 border border-indigo-100/60 rounded-3xl p-5 shrink-0 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 animate-entrance">
+                <div className="bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200/80 dark:border-indigo-800/60 rounded-2xl p-4 sm:p-5 shrink-0 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 animate-entrance">
                     <div className="flex items-center gap-3">
-                        <div className="p-3 bg-indigo-100 text-indigo-700 rounded-2xl">
-                            <Landmark size={22} className="animate-pulse" />
+                        <div className="w-10 h-10 bg-indigo-100 dark:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300 rounded-xl flex items-center justify-center shrink-0">
+                            <Landmark size={20} />
                         </div>
                         <div>
-                            <h4 className="font-extrabold text-slate-800 text-sm uppercase tracking-tight">Monitor DDA Integrado: {filteredDdaBoletos.filter(b => b.status === 'pendente').length} Boletos Aguardando Conciliação</h4>
-                            <p className="text-xs text-slate-500 font-semibold mt-0.5">
-                                Foram capturadas cobranças eletrônicas em nome deste CNPJ totalizando <strong className="text-indigo-600 font-extrabold">R$ {filteredDdaBoletos.filter(b => b.status === 'pendente').reduce((acc, b) => acc + b.valor, 0).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</strong>. Utilize as ferramentas de conciliação automática para liquidá-los.
+                            <h4 className="font-bold text-slate-900 dark:text-slate-100 text-sm tracking-tight tabular-nums">Monitor DDA Integrado: {filteredDdaBoletos.filter(b => b.status === 'pendente').length} Boletos Aguardando Conciliação</h4>
+                            <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5 tabular-nums">
+                                Foram capturadas cobranças eletrônicas em nome deste CNPJ totalizando <strong className="text-indigo-700 dark:text-indigo-300 font-bold">R$ {filteredDdaBoletos.filter(b => b.status === 'pendente').reduce((acc, b) => acc + b.valor, 0).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</strong>. Utilize as ferramentas de conciliação automática para liquidá-los.
                             </p>
                         </div>
                     </div>
                     <button 
                         onClick={() => { setDdaSubTab('reconciliacao'); setTab(8); }} 
-                        className="w-full md:w-auto py-2.5 px-5 bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs rounded-xl shadow-lg shadow-indigo-500/20 transition-all uppercase tracking-wider flex items-center justify-center gap-2 hover:-translate-y-0.5"
+                        className="w-full md:w-auto py-2.5 px-4 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs rounded-xl shadow-xs transition-colors uppercase tracking-wider flex items-center justify-center gap-2 shrink-0 cursor-pointer"
                     >
                         <Sparkles size={14}/> Resolver Pendências DDA
                     </button>
                 </div>
             )}
 
-            {/* NOVO: Barra de Filtros Rápidos por Mês e Ano */}
-            <div className="bg-white/75 backdrop-blur-md border border-slate-200/80 p-4 rounded-3xl shadow-xs flex flex-col lg:flex-row justify-between items-center gap-4 shrink-0">
+            {/* Barra de Filtros Rápidos por Mês e Ano */}
+            <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 px-4 py-3 rounded-2xl shadow-xs flex flex-col lg:flex-row justify-between items-center gap-3 shrink-0">
                 <div className="flex items-center gap-2.5 shrink-0 self-start lg:self-center">
-                    <span className="text-[10px] font-black text-slate-500 uppercase tracking-widest flex items-center gap-1">
-                        <Filter size={12} className="text-indigo-600" /> Ano:
+                    <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider flex items-center gap-1">
+                        <Filter size={12} className="text-indigo-600 dark:text-indigo-400" /> Ano:
                     </span>
-                    <div className="flex gap-1 bg-slate-100/80 p-1 rounded-xl border border-slate-200/50">
+                    <div className="flex gap-1 bg-slate-100/90 dark:bg-slate-800/80 p-1 rounded-xl border border-slate-200/60 dark:border-slate-700">
                         {(() => {
                             const currentYearNum = new Date().getFullYear();
                             const years = [currentYearNum - 2, currentYearNum - 1, currentYearNum, currentYearNum + 1];
@@ -1406,10 +1436,10 @@ const ModuleFinanceiro = ({ initialTab = 1 }) => {
                                             const currentMonth = filterDate.split('-')[1] || "01";
                                             setFilterDate(`${y}-${currentMonth}`);
                                         }}
-                                        className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                                        className={`px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer tabular-nums ${
                                             isSelected 
-                                            ? 'bg-indigo-600 text-white shadow-sm scale-102 font-black' 
-                                            : 'text-slate-500 hover:bg-white hover:text-slate-800'
+                                            ? 'bg-indigo-600 text-white shadow-xs' 
+                                            : 'text-slate-600 dark:text-slate-400 hover:bg-white dark:hover:bg-slate-700 hover:text-slate-900 dark:hover:text-slate-100'
                                         }`}
                                     >
                                         {y}
@@ -1421,8 +1451,8 @@ const ModuleFinanceiro = ({ initialTab = 1 }) => {
                 </div>
 
                 <div className="flex items-center gap-2.5 w-full lg:w-auto overflow-x-auto custom-scrollbar whitespace-nowrap py-0.5">
-                    <span className="text-[10px] font-black text-slate-500 uppercase tracking-widest shrink-0">Mês:</span>
-                    <div className="flex gap-1 bg-slate-100/80 p-1 rounded-xl border border-slate-200/50 w-full lg:w-auto justify-between lg:justify-start">
+                    <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider shrink-0">Mês:</span>
+                    <div className="flex gap-1 bg-slate-100/90 dark:bg-slate-800/80 p-1 rounded-xl border border-slate-200/60 dark:border-slate-700 w-full lg:w-auto justify-between lg:justify-start">
                         {[
                             { value: '01', label: 'Jan' },
                             { value: '02', label: 'Fev' },
@@ -1446,10 +1476,10 @@ const ModuleFinanceiro = ({ initialTab = 1 }) => {
                                         const currentYear = filterDate.split('-')[0] || String(new Date().getFullYear());
                                         setFilterDate(`${currentYear}-${m.value}`);
                                     }}
-                                    className={`px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer flex-1 lg:flex-none text-center ${
+                                    className={`px-2.5 sm:px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer flex-1 lg:flex-none text-center ${
                                         isSelected 
-                                        ? 'bg-indigo-600 text-white shadow-sm scale-102 font-black' 
-                                        : 'text-slate-500 hover:bg-white hover:text-slate-800'
+                                        ? 'bg-indigo-600 text-white shadow-xs' 
+                                        : 'text-slate-600 dark:text-slate-400 hover:bg-white dark:hover:bg-slate-700 hover:text-slate-900 dark:hover:text-slate-100'
                                     }`}
                                 >
                                     {m.label}
@@ -1462,11 +1492,11 @@ const ModuleFinanceiro = ({ initialTab = 1 }) => {
 
             <div className="flex-1 overflow-hidden">
                 {tab === 1 && (
-                    <div className="space-y-6 h-full overflow-y-auto custom-scrollbar p-2">
-                        <div className="flex justify-between items-center mb-2">
-                            <h3 className="text-2xl font-black text-blue-600">DRE & Balanço Financeiro</h3>
+                    <div className="space-y-5 h-full overflow-y-auto custom-scrollbar pr-1">
+                        <div className="flex justify-between items-center">
+                            <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100 tracking-tight">DRE & Balanço Financeiro</h3>
                         </div>
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
                             <StatCard title="Receitas (Mês)" value={`R$ ${entradas.toFixed(2)}`} icon={TrendingUp} color="emerald" />
                             <StatCard title="Despesas (Mês)" value={`R$ ${saidas.toFixed(2)}`} icon={TrendingDown} color="rose" />
                             <StatCard title="Saldo do Período" value={`R$ ${saldoAtual.toFixed(2)}`} sub={saldoAtual >= 0 ? "Positivo" : "Negativo"} icon={Wallet} color={saldoAtual >= 0 ? "indigo" : "amber"} />
@@ -1474,20 +1504,20 @@ const ModuleFinanceiro = ({ initialTab = 1 }) => {
                         </div>
 
                         {/* Evolução Financeira Mensal */}
-                        <div className="glass-modern p-6 rounded-[2.5rem]">
-                            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 mb-6">
+                        <div className="bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs">
+                            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-5">
                                 <div>
-                                    <h3 className="font-bold text-lg text-slate-800 flex items-center gap-2">
-                                        <Activity size={20} className="text-indigo-500" /> Fluxo de Caixa Mensal ({currentYear})
+                                    <h3 className="font-bold text-base text-slate-900 dark:text-slate-100 flex items-center gap-2 tabular-nums">
+                                        <Activity size={18} className="text-indigo-600 dark:text-indigo-400" /> Fluxo de Caixa Mensal ({currentYear})
                                     </h3>
-                                    <p className="text-xs text-slate-500 font-medium">Comparativo mensal de Entradas vs Saídas do ano corrente</p>
+                                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Comparativo mensal de Entradas vs Saídas do ano corrente</p>
                                 </div>
-                                <div className="flex gap-3 text-xs font-bold">
-                                    <span className="flex items-center gap-1.5 bg-emerald-50 text-emerald-700 px-3 py-1.5 rounded-xl border border-emerald-100 shadow-sm">
+                                <div className="flex gap-2.5 text-xs font-semibold">
+                                    <span className="flex items-center gap-1.5 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 px-3 py-1 rounded-lg border border-emerald-200/70 dark:border-emerald-800/50">
                                         <span className="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span>
                                         Entradas
                                     </span>
-                                    <span className="flex items-center gap-1.5 bg-rose-50 text-rose-700 px-3 py-1.5 rounded-xl border border-rose-100 shadow-sm">
+                                    <span className="flex items-center gap-1.5 bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 px-3 py-1 rounded-lg border border-rose-200/70 dark:border-rose-800/50">
                                         <span className="w-2 h-2 rounded-full bg-rose-500 inline-block"></span>
                                         Saídas
                                     </span>
@@ -1506,26 +1536,26 @@ const ModuleFinanceiro = ({ initialTab = 1 }) => {
                                                 <stop offset="95%" stopColor="#ef4444" stopOpacity={0.0}/>
                                             </linearGradient>
                                         </defs>
-                                        <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f5f9" />
+                                        <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" strokeOpacity={0.4} />
                                         <XAxis dataKey="mes" tickLine={false} tick={{ fontSize: 11, fontWeight: 'bold', fill: '#64748b' }} axisLine={false} />
                                         <YAxis tickLine={false} tickFormatter={(val) => `R$ ${val}`} tick={{ fontSize: 10, fontWeight: 'medium', fill: '#64748b' }} axisLine={false} />
                                         <RechartsTooltip 
                                             formatter={(value: any) => [`R$ ${parseFloat(value).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`]}
-                                            contentStyle={{ backgroundColor: 'white', borderRadius: '16px', border: '1px solid #e2e8f0', boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.05)' }} 
+                                            contentStyle={{ backgroundColor: '#ffffff', borderRadius: '12px', border: '1px solid #e2e8f0', boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.08)' }} 
                                         />
-                                        <Area type="monotone" dataKey="Entradas" stroke="#10b981" strokeWidth={3} fillOpacity={1} fill="url(#colorEntradas)" animationDuration={1000} />
-                                        <Area type="monotone" dataKey="Saídas" stroke="#ef4444" strokeWidth={3} fillOpacity={1} fill="url(#colorSaidas)" animationDuration={1000} />
+                                        <Area type="monotone" dataKey="Entradas" stroke="#10b981" strokeWidth={2.5} fillOpacity={1} fill="url(#colorEntradas)" animationDuration={800} />
+                                        <Area type="monotone" dataKey="Saídas" stroke="#ef4444" strokeWidth={2.5} fillOpacity={1} fill="url(#colorSaidas)" animationDuration={800} />
                                     </AreaChart>
                                 </ResponsiveContainer>
                             </div>
                         </div>
 
                         {/* Distribuição por Categoria */}
-                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
                             {/* Entradas */}
-                            <div className="glass-modern p-6 rounded-[2.5rem]">
-                                <h3 className="font-bold text-lg text-slate-800 mb-6 flex items-center gap-2">
-                                    <ArrowUpCircle size={20} className="text-emerald-500"/> Entradas por Categoria ({filterDate})
+                            <div className="bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs">
+                                <h3 className="font-bold text-base text-slate-900 dark:text-slate-100 mb-5 flex items-center gap-2 tabular-nums">
+                                    <ArrowUpCircle size={18} className="text-emerald-600 dark:text-emerald-400"/> Entradas por Categoria ({filterDate})
                                 </h3>
                                 <div className="h-64 w-full relative">
                                     {categoriaEntradasData.length > 0 ? (
@@ -1553,13 +1583,13 @@ const ModuleFinanceiro = ({ initialTab = 1 }) => {
                                             </ResponsiveContainer>
                                             <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
                                                 <div className="text-center">
-                                                    <span className="text-xs font-semibold text-slate-400 block tracking-wider uppercase">Receitas</span>
-                                                    <span className="text-lg font-black text-emerald-600">R$ {entradas.toLocaleString('pt-BR', { maximumFractionDigits: 0 })}</span>
+                                                    <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400 block tracking-wider uppercase">Receitas</span>
+                                                    <span className="text-base font-bold text-emerald-600 dark:text-emerald-400 tabular-nums">R$ {entradas.toLocaleString('pt-BR', { maximumFractionDigits: 0 })}</span>
                                                 </div>
                                             </div>
                                         </>
                                     ) : (
-                                        <div className="h-full flex items-center justify-center text-slate-405 dark:text-slate-400 font-medium text-xs italic">
+                                        <div className="h-full flex items-center justify-center text-slate-400 dark:text-slate-500 font-medium text-xs italic">
                                             Nenhuma receita registrada neste mês.
                                         </div>
                                     )}
@@ -1567,9 +1597,9 @@ const ModuleFinanceiro = ({ initialTab = 1 }) => {
                             </div>
 
                             {/* Saídas */}
-                            <div className="glass-modern p-6 rounded-[2.5rem]">
-                                <h3 className="font-bold text-lg text-slate-800 mb-6 flex items-center gap-2">
-                                    <ArrowDownCircle size={20} className="text-rose-500"/> Saídas por Categoria ({filterDate})
+                            <div className="bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs">
+                                <h3 className="font-bold text-base text-slate-900 dark:text-slate-100 mb-5 flex items-center gap-2 tabular-nums">
+                                    <ArrowDownCircle size={18} className="text-rose-600 dark:text-rose-400"/> Saídas por Categoria ({filterDate})
                                 </h3>
                                 <div className="h-64 w-full relative">
                                     {categoriaSaidasData.length > 0 ? (
@@ -1597,13 +1627,13 @@ const ModuleFinanceiro = ({ initialTab = 1 }) => {
                                             </ResponsiveContainer>
                                             <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
                                                 <div className="text-center">
-                                                    <span className="text-xs font-semibold text-slate-400 block tracking-wider uppercase">Despesas</span>
-                                                    <span className="text-lg font-black text-rose-600">R$ {saidas.toLocaleString('pt-BR', { maximumFractionDigits: 0 })}</span>
+                                                    <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400 block tracking-wider uppercase">Despesas</span>
+                                                    <span className="text-base font-bold text-rose-600 dark:text-rose-400 tabular-nums">R$ {saidas.toLocaleString('pt-BR', { maximumFractionDigits: 0 })}</span>
                                                 </div>
                                             </div>
                                         </>
                                     ) : (
-                                        <div className="h-full flex items-center justify-center text-slate-405 dark:text-slate-400 font-medium text-xs italic">
+                                        <div className="h-full flex items-center justify-center text-slate-400 dark:text-slate-500 font-medium text-xs italic">
                                             Nenhuma despesa registrada neste mês.
                                         </div>
                                     )}
@@ -1611,11 +1641,11 @@ const ModuleFinanceiro = ({ initialTab = 1 }) => {
                             </div>
                         </div>
                         
-                        <div className="glass-card p-6 rounded-[2rem] border border-indigo-100 bg-gradient-to-br from-indigo-50/50 to-purple-50/50">
-                            <div className="flex justify-between items-start mb-4">
+                        <div className="bg-indigo-50/50 dark:bg-indigo-950/25 p-5 sm:p-6 rounded-2xl border border-indigo-200/80 dark:border-indigo-800/60 shadow-xs">
+                            <div className="flex flex-wrap justify-between items-start gap-3 mb-3">
                                 <div>
-                                    <h3 className="font-bold text-indigo-800 flex items-center gap-2"><Sparkles size={18}/> Consultoria Financeira IA</h3>
-                                    <p className="text-xs text-indigo-600/70">Análise inteligente da saúde financeira da igreja baseada no mês atual.</p>
+                                    <h3 className="font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2 text-base"><Sparkles size={17} className="text-indigo-600 dark:text-indigo-400"/> Consultoria Financeira IA</h3>
+                                    <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">Análise inteligente da saúde financeira da igreja baseada no mês atual.</p>
                                 </div>
                                 <Button 
                                     onClick={async () => {
@@ -1627,14 +1657,14 @@ const ModuleFinanceiro = ({ initialTab = 1 }) => {
                                     }} 
                                     disabled={loadingAi} 
                                     variant="ghost" 
-                                    className="bg-white/60 hover:bg-white text-indigo-600 border border-indigo-200 shadow-sm text-xs py-2"
+                                    className="bg-white dark:bg-slate-900 hover:bg-indigo-50 dark:hover:bg-slate-800 text-indigo-700 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 shadow-xs text-xs py-2 px-4 rounded-xl"
                                 >
-                                    {loadingAi ? <Loader2 size={16} className="animate-spin"/> : <Activity size={16}/>} 
-                                    {loadingAi ? 'A analisar...' : '✨ Analisar Agora'}
+                                    {loadingAi ? <Loader2 size={15} className="animate-spin"/> : <Activity size={15}/>} 
+                                    {loadingAi ? 'A analisar...' : 'Analisar Agora'}
                                 </Button>
                             </div>
                             {aiAnalysis && (
-                                <div className="mt-4 p-4 bg-white/80 backdrop-blur-sm rounded-xl border border-indigo-100 text-sm text-slate-700 whitespace-pre-wrap leading-relaxed">
+                                <div className="mt-4 p-4 bg-white dark:bg-slate-900 rounded-xl border border-indigo-200/70 dark:border-indigo-800/50 text-sm text-slate-700 dark:text-slate-300 whitespace-pre-wrap leading-relaxed">
                                     {aiAnalysis}
                                 </div>
                             )}
@@ -1643,122 +1673,122 @@ const ModuleFinanceiro = ({ initialTab = 1 }) => {
                 )}
                 {tab === 2 && (
                     <div className="h-full flex flex-col">
-                        <div className="bg-white/80 backdrop-blur-md border-t-4 border-emerald-500 p-5 rounded-2xl shadow-sm shrink-0 mb-4 flex flex-col gap-4">
-                            <div className="flex justify-between items-center">
-                                <h3 className="text-xl sm:text-2xl font-black text-emerald-600">Registro de Entradas</h3>
-                                <div className="flex gap-2">
-                                    <Button onClick={() => exportarExcelFinanceiro('entrada')} variant="secondary" className="bg-white text-slate-700 hover:bg-slate-50 border border-slate-200 shadow-sm text-xs font-bold py-2.5 px-4 rounded-xl flex items-center gap-1.5 transition-all">
-                                        <FileSpreadsheet size={16} className="text-emerald-500" />
+                        <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-5 rounded-2xl shadow-xs shrink-0 mb-4 flex flex-col gap-4">
+                            <div className="flex flex-wrap justify-between items-center gap-3">
+                                <h3 className="text-lg sm:text-xl font-bold text-emerald-700 dark:text-emerald-400 flex items-center gap-2"><ArrowUpCircle size={20}/> Registro de Entradas</h3>
+                                <div className="flex gap-2 flex-wrap">
+                                    <Button onClick={() => exportarExcelFinanceiro('entrada')} variant="secondary" className="bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 shadow-xs text-xs font-semibold py-2 px-3.5 rounded-xl flex items-center gap-1.5 transition-colors">
+                                        <FileSpreadsheet size={15} className="text-emerald-600 dark:text-emerald-400" />
                                         Exportar CSV
                                     </Button>
-                                    <Button onClick={() => openModal('fin_entrada_novo')} variant="success" className="shadow-lg shadow-emerald-500/30 bg-gradient-to-r from-emerald-500 to-teal-600"><Plus size={18}/> Nova Entrada</Button>
+                                    <Button onClick={() => openModal('fin_entrada_novo')} variant="success" className="bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs text-xs font-semibold py-2 px-4 rounded-xl"><Plus size={16}/> Nova Entrada</Button>
                                 </div>
                             </div>
                             
-                            <div className="flex flex-wrap gap-3 items-center bg-slate-50 p-3 rounded-xl border border-slate-100">
-                                <div className="flex items-center gap-2 text-xs font-black text-slate-500 uppercase tracking-widest px-2">
-                                    <Filter size={16} className="text-emerald-500"/> Busca Avançada
+                            <div className="flex flex-wrap gap-3 items-center bg-slate-50/80 dark:bg-slate-800/50 p-3 rounded-xl border border-slate-200/70 dark:border-slate-700/70">
+                                <div className="flex items-center gap-1.5 text-xs font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider px-1">
+                                    <Filter size={14} className="text-emerald-600 dark:text-emerald-400"/> Busca Avançada
                                 </div>
                                 <div className="relative flex-1 min-w-[200px]">
-                                    <Search className="absolute left-3 top-2.5 text-slate-400" size={16}/>
-                                    <input type="text" placeholder="Buscar por descrição ou membro..." value={localSearchTerm} onChange={e => setLocalSearchTerm((e.target.value || "").toUpperCase())} className="pl-9 pr-3 py-2 border border-slate-200 rounded-lg w-full text-sm outline-none focus:border-emerald-500 shadow-sm bg-white uppercase"/>
+                                    <Search className="absolute left-3 top-2.5 text-slate-400" size={15}/>
+                                    <input type="text" placeholder="Buscar por descrição ou membro..." value={localSearchTerm} onChange={e => setLocalSearchTerm((e.target.value || "").toUpperCase())} className="pl-9 pr-3 py-2 border border-slate-200 dark:border-slate-700 rounded-xl w-full text-xs font-medium text-slate-900 dark:text-slate-100 outline-none focus:border-emerald-500 bg-white dark:bg-slate-900 uppercase"/>
                                 </div>
-                                <div className="flex items-center bg-white border border-slate-200 rounded-lg overflow-hidden shadow-sm focus-within:border-emerald-500 transition-colors">
-                                    <span className="px-3 text-[10px] font-bold text-slate-400 uppercase bg-slate-100 border-r border-slate-200 h-full flex items-center">Data Exata</span>
-                                    <input type="date" value={searchFiltroData} onChange={e => setSearchFiltroData(e.target.value)} className="bg-transparent border-none py-2 px-3 text-xs font-bold text-slate-700 outline-none cursor-pointer" />
+                                <div className="flex items-center bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl overflow-hidden focus-within:border-emerald-500 transition-colors">
+                                    <span className="px-3 text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase bg-slate-100 dark:bg-slate-800 border-r border-slate-200 dark:border-slate-700 h-full flex items-center py-2">Data Exata</span>
+                                    <input type="date" value={searchFiltroData} onChange={e => setSearchFiltroData(e.target.value)} className="bg-transparent border-none py-2 px-3 text-xs font-semibold text-slate-800 dark:text-slate-100 outline-none cursor-pointer tabular-nums" />
                                 </div>
                                 {(localSearchTerm || searchFiltroData) && (
-                                    <button onClick={() => { setLocalSearchTerm(''); setSearchFiltroNome(''); setSearchFiltroData(''); }} className="p-2 text-rose-500 bg-rose-50 hover:bg-rose-100 rounded-lg transition-colors border border-rose-100 shadow-sm" title="Limpar Filtros">
-                                        <X size={16}/>
+                                    <button onClick={() => { setLocalSearchTerm(''); setSearchFiltroNome(''); setSearchFiltroData(''); }} className="p-2 text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/40 hover:bg-rose-100 dark:hover:bg-rose-900/50 rounded-xl transition-colors border border-rose-200/80 dark:border-rose-800/60 cursor-pointer" title="Limpar Filtros">
+                                        <X size={15}/>
                                     </button>
                                 )}
                             </div>
                         </div>
-                        <GenericTable title="" type="entrada" data={tabelaFinanceiroFiltrada.filter(f => f.tipo === 'entrada')} columns={[{header:'Data', key:'data_competencia', render: d=>formatDateLocal(d.data_competencia)}, {header:'Descrição', key:'descricao', render: f => <div className="flex flex-col"><div className="flex items-center gap-2"><span className="font-bold">{f.descricao}</span>{f.comprovante && <button onClick={(e) => { e.stopPropagation(); handleDownloadAnexo(f.comprovante, 'entrada'); }} className="text-indigo-500 hover:text-indigo-700 bg-indigo-50 hover:bg-indigo-100 p-1 rounded-lg border border-indigo-100 shadow-sm transition-colors" title="Transferir Comprovativo"><Paperclip size={12}/></button>}</div><span className="text-[10px] text-slate-400 uppercase font-black tracking-wider">{!f.congregacao_id || f.congregacao_id === 'sede' ? 'Sede Principal' : db.congregacoes.find(c=>c.id===f.congregacao_id)?.nome}</span></div>}, {header:'Membro', key:'membro_id', render: f => f.membro_nome || f.membro_id ? (db.membros.find(m=>m.id===f.membro_id)?.nome || f.membro_nome) : <span className="text-slate-400 italic">-</span>}, {header:'Categoria', key:'categoria', render: c => <span className="text-xs font-bold bg-emerald-100 text-emerald-700 px-2 py-1 rounded">{c.categoria}</span>}, {header:'Valor', key:'valor', render: v => <span className="font-bold text-emerald-600">R$ {parseFloat(v.valor).toFixed(2)}</span>}]} customActions={(item) => (
-                            <div className="flex gap-2">
-                                <button onClick={() => { setPrintData({ item, igreja: db.igreja }); setPrintMode('recibo'); setPreviewOpen(true); }} className="p-2.5 text-blue-500 hover:bg-blue-50 hover:text-blue-700 rounded-xl transition-colors shadow-sm bg-white border border-blue-100" title="Imprimir Recibo"><Receipt size={18}/></button>
-                                <button onClick={() => setSelectedHistoryItem(item)} className="p-2.5 text-slate-500 hover:bg-slate-50 hover:text-slate-700 rounded-xl transition-colors shadow-sm bg-white border border-slate-100" title="Histórico de Alterações"><History size={18}/></button>
+                        <GenericTable title="" type="entrada" data={tabelaFinanceiroFiltrada.filter(f => f.tipo === 'entrada')} columns={[{header:'Data', key:'data_competencia', render: d=><span className="tabular-nums font-medium">{formatDateLocal(d.data_competencia)}</span>}, {header:'Descrição', key:'descricao', render: f => <div className="flex flex-col"><div className="flex items-center gap-2"><span className="font-semibold text-slate-900 dark:text-slate-100">{f.descricao}</span>{f.comprovante && <button onClick={(e) => { e.stopPropagation(); handleDownloadAnexo(f.comprovante, 'entrada'); }} className="text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 bg-indigo-50 dark:bg-indigo-950/40 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 p-1 rounded-lg border border-indigo-200/70 dark:border-indigo-800/50 transition-colors cursor-pointer" title="Transferir Comprovativo"><Paperclip size={12}/></button>}</div><span className="text-[10px] text-slate-500 dark:text-slate-400 uppercase font-semibold tracking-wider">{!f.congregacao_id || f.congregacao_id === 'sede' ? 'Sede Principal' : db.congregacoes.find(c=>c.id===f.congregacao_id)?.nome}</span></div>}, {header:'Membro', key:'membro_id', render: f => f.membro_nome || f.membro_id ? (db.membros.find(m=>m.id===f.membro_id)?.nome || f.membro_nome) : <span className="text-slate-400 italic">-</span>}, {header:'Categoria', key:'categoria', render: c => <span className="text-[11px] font-semibold bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/50 px-2 py-0.5 rounded-md">{c.categoria}</span>}, {header:'Valor', key:'valor', render: v => <span className="font-bold text-emerald-600 dark:text-emerald-400 tabular-nums whitespace-nowrap">R$ {parseFloat(v.valor).toFixed(2)}</span>}]} customActions={(item) => (
+                            <div className="flex gap-1.5">
+                                <button onClick={() => { setPrintData({ item, igreja: db.igreja }); setPrintMode('recibo'); setPreviewOpen(true); }} className="p-2 text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/40 rounded-xl transition-colors bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 cursor-pointer" title="Imprimir Recibo"><Receipt size={16}/></button>
+                                <button onClick={() => setSelectedHistoryItem(item)} className="p-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-xl transition-colors bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 cursor-pointer" title="Histórico de Alterações"><History size={16}/></button>
                             </div>
                         )} />
                     </div>
                 )}
                 {tab === 3 && (
                     <div className="h-full flex flex-col">
-                         <div className="bg-white/80 backdrop-blur-md border-t-4 border-rose-500 p-5 rounded-2xl shadow-sm shrink-0 mb-4 flex flex-col gap-4">
-                            <div className="flex justify-between items-center">
-                                <h3 className="text-xl sm:text-2xl font-black text-rose-600">Registro de Saídas</h3>
-                                <div className="flex gap-2">
-                                    <Button onClick={() => exportarExcelFinanceiro('saida')} variant="secondary" className="bg-white text-slate-700 hover:bg-slate-50 border border-slate-200 shadow-sm text-xs font-bold py-2.5 px-4 rounded-xl flex items-center gap-1.5 transition-all">
-                                        <FileSpreadsheet size={16} className="text-emerald-500" />
+                         <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-5 rounded-2xl shadow-xs shrink-0 mb-4 flex flex-col gap-4">
+                            <div className="flex flex-wrap justify-between items-center gap-3">
+                                <h3 className="text-lg sm:text-xl font-bold text-rose-700 dark:text-rose-400 flex items-center gap-2"><ArrowDownCircle size={20}/> Registro de Saídas</h3>
+                                <div className="flex gap-2 flex-wrap">
+                                    <Button onClick={() => exportarExcelFinanceiro('saida')} variant="secondary" className="bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 shadow-xs text-xs font-semibold py-2 px-3.5 rounded-xl flex items-center gap-1.5 transition-colors">
+                                        <FileSpreadsheet size={15} className="text-emerald-600 dark:text-emerald-400" />
                                         Exportar CSV
                                     </Button>
-                                    <Button onClick={() => openModal('fin_saida_novo')} variant="danger" className="shadow-lg shadow-rose-500/30"><Plus size={18}/> Nova Despesa</Button>
+                                    <Button onClick={() => openModal('fin_saida_novo')} variant="danger" className="bg-rose-600 hover:bg-rose-700 text-white shadow-xs text-xs font-semibold py-2 px-4 rounded-xl"><Plus size={16}/> Nova Despesa</Button>
                                 </div>
                             </div>
                             
-                            <div className="flex flex-wrap gap-3 items-center bg-slate-50 p-3 rounded-xl border border-slate-100">
-                                <div className="flex items-center gap-2 text-xs font-black text-slate-500 uppercase tracking-widest px-2">
-                                    <Filter size={16} className="text-rose-500"/> Busca Avançada
+                            <div className="flex flex-wrap gap-3 items-center bg-slate-50/80 dark:bg-slate-800/50 p-3 rounded-xl border border-slate-200/70 dark:border-slate-700/70">
+                                <div className="flex items-center gap-1.5 text-xs font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider px-1">
+                                    <Filter size={14} className="text-rose-600 dark:text-rose-400"/> Busca Avançada
                                 </div>
                                 <div className="relative flex-1 min-w-[200px]">
-                                    <Search className="absolute left-3 top-2.5 text-slate-400" size={16}/>
-                                    <input type="text" placeholder="Buscar por descrição ou fornecedor..." value={localSearchTerm} onChange={e => setLocalSearchTerm((e.target.value || "").toUpperCase())} className="pl-9 pr-3 py-2 border border-slate-200 rounded-lg w-full text-sm outline-none focus:border-rose-500 shadow-sm bg-white uppercase"/>
+                                    <Search className="absolute left-3 top-2.5 text-slate-400" size={15}/>
+                                    <input type="text" placeholder="Buscar por descrição ou fornecedor..." value={localSearchTerm} onChange={e => setLocalSearchTerm((e.target.value || "").toUpperCase())} className="pl-9 pr-3 py-2 border border-slate-200 dark:border-slate-700 rounded-xl w-full text-xs font-medium text-slate-900 dark:text-slate-100 outline-none focus:border-rose-500 bg-white dark:bg-slate-900 uppercase"/>
                                 </div>
-                                <div className="flex items-center bg-white border border-slate-200 rounded-lg overflow-hidden shadow-sm focus-within:border-rose-500 transition-colors">
-                                    <span className="px-3 text-[10px] font-bold text-slate-400 uppercase bg-slate-100 border-r border-slate-200 h-full flex items-center">Data Exata</span>
-                                    <input type="date" value={searchFiltroData} onChange={e => setSearchFiltroData(e.target.value)} className="bg-transparent border-none py-2 px-3 text-xs font-bold text-slate-700 outline-none cursor-pointer" />
+                                <div className="flex items-center bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl overflow-hidden focus-within:border-rose-500 transition-colors">
+                                    <span className="px-3 text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase bg-slate-100 dark:bg-slate-800 border-r border-slate-200 dark:border-slate-700 h-full flex items-center py-2">Data Exata</span>
+                                    <input type="date" value={searchFiltroData} onChange={e => setSearchFiltroData(e.target.value)} className="bg-transparent border-none py-2 px-3 text-xs font-semibold text-slate-800 dark:text-slate-100 outline-none cursor-pointer tabular-nums" />
                                 </div>
                                 {(localSearchTerm || searchFiltroData) && (
-                                    <button onClick={() => { setLocalSearchTerm(''); setSearchFiltroNome(''); setSearchFiltroData(''); }} className="p-2 text-rose-500 bg-rose-50 hover:bg-rose-100 rounded-lg transition-colors border border-rose-100 shadow-sm" title="Limpar Filtros">
-                                        <X size={16}/>
+                                    <button onClick={() => { setLocalSearchTerm(''); setSearchFiltroNome(''); setSearchFiltroData(''); }} className="p-2 text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/40 hover:bg-rose-100 dark:hover:bg-rose-900/50 rounded-xl transition-colors border border-rose-200/80 dark:border-rose-800/60 cursor-pointer" title="Limpar Filtros">
+                                        <X size={15}/>
                                     </button>
                                 )}
                             </div>
                         </div>
-                        <GenericTable title="" type="saida" data={tabelaFinanceiroFiltrada.filter(f => f.tipo === 'saida')} columns={[{header:'Vencimento', key:'data_vencimento', render: d=>formatDateLocal(d.data_vencimento)}, {header:'Descrição', key:'descricao', render: f => <div className="flex flex-col"><div className="flex items-center gap-2"><span className="font-bold">{f.descricao}</span>{f.comprovante && <button onClick={(e) => { e.stopPropagation(); handleDownloadAnexo(f.comprovante, 'saida'); }} className="text-indigo-500 hover:text-indigo-700 bg-indigo-50 hover:bg-indigo-100 p-1 rounded-lg border border-indigo-100 shadow-sm transition-colors" title="Transferir Comprovativo"><Paperclip size={12}/></button>}</div><span className="text-[10px] text-slate-400 uppercase font-black tracking-wider">{!f.congregacao_id || f.congregacao_id === 'sede' ? 'Sede Principal' : db.congregacoes.find(c=>c.id===f.congregacao_id)?.nome}</span></div>}, {header:'Fornecedor', key:'fornecedor_id', render: f => f.fornecedor_id ? (db.fornecedores.find(forn=>forn.id===f.fornecedor_id)?.nome || f.fornecedor_id) : <span className="text-slate-400 italic">-</span>}, {header:'Valor', key:'valor', render: v => <span className="font-bold text-rose-600">R$ {parseFloat(v.valor).toFixed(2)}</span>}, {header:'Status', key:'status', render: s => s.status === 'pago' ? <span className="text-[10px] font-bold bg-emerald-100 text-emerald-700 px-2 py-1 rounded uppercase">Pago</span> : <span className="text-[10px] font-bold bg-rose-100 text-rose-700 px-2 py-1 rounded uppercase">Pendente</span>}]} customActions={(item) => (
-                            <div className="flex gap-2">
-                                <button onClick={() => { setPrintData({ item, igreja: db.igreja, fornecedores: db.fornecedores }); setPrintMode('recibo'); setPreviewOpen(true); }} className="p-2.5 text-blue-500 hover:bg-blue-50 hover:text-blue-700 rounded-xl transition-colors shadow-sm bg-white border border-blue-100" title="Imprimir Recibo"><Receipt size={18}/></button>
-                                <button onClick={() => setSelectedHistoryItem(item)} className="p-2.5 text-slate-500 hover:bg-slate-50 hover:text-slate-700 rounded-xl transition-colors shadow-sm bg-white border border-slate-100" title="Histórico de Alterações"><History size={18}/></button>
+                        <GenericTable title="" type="saida" data={tabelaFinanceiroFiltrada.filter(f => f.tipo === 'saida')} columns={[{header:'Vencimento', key:'data_vencimento', render: d=><span className="tabular-nums font-medium">{formatDateLocal(d.data_vencimento)}</span>}, {header:'Descrição', key:'descricao', render: f => <div className="flex flex-col"><div className="flex items-center gap-2"><span className="font-semibold text-slate-900 dark:text-slate-100">{f.descricao}</span>{f.comprovante && <button onClick={(e) => { e.stopPropagation(); handleDownloadAnexo(f.comprovante, 'saida'); }} className="text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 bg-indigo-50 dark:bg-indigo-950/40 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 p-1 rounded-lg border border-indigo-200/70 dark:border-indigo-800/50 transition-colors cursor-pointer" title="Transferir Comprovativo"><Paperclip size={12}/></button>}</div><span className="text-[10px] text-slate-500 dark:text-slate-400 uppercase font-semibold tracking-wider">{!f.congregacao_id || f.congregacao_id === 'sede' ? 'Sede Principal' : db.congregacoes.find(c=>c.id===f.congregacao_id)?.nome}</span></div>}, {header:'Fornecedor', key:'fornecedor_id', render: f => f.fornecedor_id ? (db.fornecedores.find(forn=>forn.id===f.fornecedor_id)?.nome || f.fornecedor_id) : <span className="text-slate-400 italic">-</span>}, {header:'Valor', key:'valor', render: v => <span className="font-bold text-rose-600 dark:text-rose-400 tabular-nums whitespace-nowrap">R$ {parseFloat(v.valor).toFixed(2)}</span>}, {header:'Status', key:'status', render: s => s.status === 'pago' ? <span className="text-[10px] font-bold bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/50 px-2 py-0.5 rounded-md uppercase">Pago</span> : <span className="text-[10px] font-bold bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 border border-rose-200/70 dark:border-rose-800/50 px-2 py-0.5 rounded-md uppercase">Pendente</span>}]} customActions={(item) => (
+                            <div className="flex gap-1.5">
+                                <button onClick={() => { setPrintData({ item, igreja: db.igreja, fornecedores: db.fornecedores }); setPrintMode('recibo'); setPreviewOpen(true); }} className="p-2 text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/40 rounded-xl transition-colors bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 cursor-pointer" title="Imprimir Recibo"><Receipt size={16}/></button>
+                                <button onClick={() => setSelectedHistoryItem(item)} className="p-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-xl transition-colors bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 cursor-pointer" title="Histórico de Alterações"><History size={16}/></button>
                             </div>
                         )} />
                     </div>
                 )}
                 {tab === 4 && (
                     <div className="h-full flex flex-col">
-                        <div className="bg-white/80 backdrop-blur-md border-t-4 border-slate-500 p-5 rounded-2xl shadow-sm shrink-0 mb-4 flex flex-col gap-4">
-                            <div className="flex flex-wrap gap-4 items-center justify-between">
-                                <h3 className="text-xl sm:text-2xl font-black text-slate-700 flex items-center gap-2"><CreditCard size={24}/> Gestão de Pagamentos</h3>
-                                <div className="flex gap-2">
-                                    <button onClick={() => setStatusFilter('todos')} className={`px-5 py-2.5 rounded-xl text-xs font-bold transition-all shadow-sm border ${statusFilter === 'todos' ? 'bg-slate-700 text-white border-slate-700' : 'bg-white text-slate-500 border-slate-200 hover:bg-slate-50'}`}>Todos</button>
-                                    <button onClick={() => setStatusFilter('pendente')} className={`px-5 py-2.5 rounded-xl text-xs font-bold transition-all shadow-sm border ${statusFilter === 'pendente' ? 'bg-rose-500 text-white border-rose-500' : 'bg-white text-slate-500 border-slate-200 hover:bg-rose-50 hover:text-rose-600'}`}>Pendentes</button>
+                        <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-5 rounded-2xl shadow-xs shrink-0 mb-4 flex flex-col gap-4">
+                            <div className="flex flex-wrap gap-3 items-center justify-between">
+                                <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2"><CreditCard size={20} className="text-indigo-600 dark:text-indigo-400"/> Gestão de Pagamentos</h3>
+                                <div className="flex bg-slate-100/90 dark:bg-slate-800/80 p-1 rounded-xl border border-slate-200/70 dark:border-slate-700 gap-1">
+                                    <button onClick={() => setStatusFilter('todos')} className={`px-4 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${statusFilter === 'todos' ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-xs' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'}`}>Todos</button>
+                                    <button onClick={() => setStatusFilter('pendente')} className={`px-4 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${statusFilter === 'pendente' ? 'bg-rose-600 text-white shadow-xs' : 'text-slate-600 dark:text-slate-400 hover:text-rose-600 dark:hover:text-rose-400'}`}>Pendentes</button>
                                 </div>
                             </div>
 
-                            <div className="flex flex-wrap gap-3 items-center bg-slate-50 p-3 rounded-xl border border-slate-100">
-                                <div className="flex items-center gap-2 text-xs font-black text-slate-500 uppercase tracking-widest px-2">
-                                    <Filter size={16} className="text-slate-500"/> Busca Avançada
+                            <div className="flex flex-wrap gap-3 items-center bg-slate-50/80 dark:bg-slate-800/50 p-3 rounded-xl border border-slate-200/70 dark:border-slate-700/70">
+                                <div className="flex items-center gap-1.5 text-xs font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider px-1">
+                                    <Filter size={14} className="text-slate-500"/> Busca Avançada
                                 </div>
                                 <div className="relative flex-1 min-w-[200px]">
-                                    <Search className="absolute left-3 top-2.5 text-slate-400" size={16}/>
-                                    <input type="text" placeholder="Buscar por descrição ou fornecedor..." value={localSearchTerm} onChange={e => setLocalSearchTerm((e.target.value || "").toUpperCase())} className="pl-9 pr-3 py-2 border border-slate-200 rounded-lg w-full text-sm outline-none focus:border-slate-500 shadow-sm bg-white uppercase"/>
+                                    <Search className="absolute left-3 top-2.5 text-slate-400" size={15}/>
+                                    <input type="text" placeholder="Buscar por descrição ou fornecedor..." value={localSearchTerm} onChange={e => setLocalSearchTerm((e.target.value || "").toUpperCase())} className="pl-9 pr-3 py-2 border border-slate-200 dark:border-slate-700 rounded-xl w-full text-xs font-medium text-slate-900 dark:text-slate-100 outline-none focus:border-indigo-500 bg-white dark:bg-slate-900 uppercase"/>
                                 </div>
-                                <div className="flex items-center bg-white border border-slate-200 rounded-lg overflow-hidden shadow-sm focus-within:border-slate-500 transition-colors">
-                                    <span className="px-3 text-[10px] font-bold text-slate-400 uppercase bg-slate-100 border-r border-slate-200 h-full flex items-center">Data Exata</span>
-                                    <input type="date" value={searchFiltroData} onChange={e => setSearchFiltroData(e.target.value)} className="bg-transparent border-none py-2 px-3 text-xs font-bold text-slate-700 outline-none cursor-pointer" />
+                                <div className="flex items-center bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl overflow-hidden focus-within:border-indigo-500 transition-colors">
+                                    <span className="px-3 text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase bg-slate-100 dark:bg-slate-800 border-r border-slate-200 dark:border-slate-700 h-full flex items-center py-2">Data Exata</span>
+                                    <input type="date" value={searchFiltroData} onChange={e => setSearchFiltroData(e.target.value)} className="bg-transparent border-none py-2 px-3 text-xs font-semibold text-slate-800 dark:text-slate-100 outline-none cursor-pointer tabular-nums" />
                                 </div>
                                 {(localSearchTerm || searchFiltroData) && (
-                                    <button onClick={() => { setLocalSearchTerm(''); setSearchFiltroNome(''); setSearchFiltroData(''); }} className="p-2 text-rose-500 bg-rose-50 hover:bg-rose-100 rounded-lg transition-colors border border-rose-100 shadow-sm" title="Limpar Filtros">
-                                        <X size={16}/>
+                                    <button onClick={() => { setLocalSearchTerm(''); setSearchFiltroNome(''); setSearchFiltroData(''); }} className="p-2 text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/40 hover:bg-rose-100 dark:hover:bg-rose-900/50 rounded-xl transition-colors border border-rose-200/80 dark:border-rose-800/60 cursor-pointer" title="Limpar Filtros">
+                                        <X size={15}/>
                                     </button>
                                 )}
                             </div>
                         </div>
                         <div className="flex-1 overflow-y-auto custom-scrollbar">
-                             <GenericTable title="" type="gestao_despesa" data={tabelaFinanceiroFiltrada.filter(f => f.tipo === 'saida' && (statusFilter === 'todos' || f.status === statusFilter))} columns={[{header:'Vencimento', key:'data_vencimento', render: d=> d.data_vencimento ? <span className={d.status==='pendente' && new Date(d.data_vencimento) < new Date() ? 'text-rose-600 font-bold' : ''}>{formatDateLocal(d.data_vencimento)}</span> : '-'}, {header:'Descrição', key:'descricao', render: f => <div className="flex flex-col"><div className="flex items-center gap-2"><span className="font-bold">{f.descricao}</span>{f.comprovante && <button onClick={(e) => { e.stopPropagation(); handleDownloadAnexo(f.comprovante, 'despesa'); }} className="text-indigo-500 hover:text-indigo-700 bg-indigo-50 hover:bg-indigo-100 p-1.5 rounded-lg border border-indigo-100 shadow-sm transition-colors" title="Transferir Comprovativo"><Paperclip size={14}/></button>}</div><span className="text-[10px] text-slate-400 uppercase font-black tracking-wider">{!f.congregacao_id || f.congregacao_id === 'sede' ? 'Sede Principal' : db.congregacoes.find(c=>c.id===f.congregacao_id)?.nome}</span></div>}, {header:'Fornecedor', key:'fornecedor_id', render: f => f.fornecedor_id ? (db.fornecedores.find(forn=>forn.id===f.fornecedor_id)?.nome || f.fornecedor_id) : <span className="text-slate-400 italic">-</span>}, {header:'Valor', key:'valor', render: v => `R$ ${parseFloat(v.valor).toFixed(2)}`}, {header:'Status', key:'status'}]} customActions={(item) => (
-                                 <div className="flex gap-2">
-                                     <button onClick={() => { setPrintData({ item, igreja: db.igreja, fornecedores: db.fornecedores }); setPrintMode('recibo'); setPreviewOpen(true); }} className="p-2.5 text-blue-500 hover:bg-blue-50 hover:text-blue-700 rounded-xl transition-colors shadow-sm bg-white border border-blue-100" title="Imprimir Recibo"><Receipt size={18}/></button>
-                                     {item.status !== 'pago' && (<button onClick={() => handleBaixarDespesa(item)} className="p-2.5 bg-emerald-50 text-emerald-600 hover:bg-emerald-500 hover:text-white rounded-xl transition-all shadow-sm border border-emerald-200" title="Baixar (Pagar)"><CheckCheck size={18}/></button>)}
-                                      <button onClick={() => setSelectedHistoryItem(item)} className="p-2.5 text-slate-500 hover:bg-slate-50 hover:text-slate-700 rounded-xl transition-colors shadow-sm bg-white border border-slate-100" title="Histórico de Alterações"><History size={18}/></button>
+                             <GenericTable title="" type="gestao_despesa" data={tabelaFinanceiroFiltrada.filter(f => f.tipo === 'saida' && (statusFilter === 'todos' || f.status === statusFilter))} columns={[{header:'Vencimento', key:'data_vencimento', render: d=> d.data_vencimento ? <span className={`tabular-nums ${d.status==='pendente' && new Date(d.data_vencimento) < new Date() ? 'text-rose-600 dark:text-rose-400 font-bold' : ''}`}>{formatDateLocal(d.data_vencimento)}</span> : '-'}, {header:'Descrição', key:'descricao', render: f => <div className="flex flex-col"><div className="flex items-center gap-2"><span className="font-semibold text-slate-900 dark:text-slate-100">{f.descricao}</span>{f.comprovante && <button onClick={(e) => { e.stopPropagation(); handleDownloadAnexo(f.comprovante, 'despesa'); }} className="text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 bg-indigo-50 dark:bg-indigo-950/40 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 p-1 rounded-lg border border-indigo-200/70 dark:border-indigo-800/50 transition-colors cursor-pointer" title="Transferir Comprovativo"><Paperclip size={13}/></button>}</div><span className="text-[10px] text-slate-500 dark:text-slate-400 uppercase font-semibold tracking-wider">{!f.congregacao_id || f.congregacao_id === 'sede' ? 'Sede Principal' : db.congregacoes.find(c=>c.id===f.congregacao_id)?.nome}</span></div>}, {header:'Fornecedor', key:'fornecedor_id', render: f => f.fornecedor_id ? (db.fornecedores.find(forn=>forn.id===f.fornecedor_id)?.nome || f.fornecedor_id) : <span className="text-slate-400 italic">-</span>}, {header:'Valor', key:'valor', render: v => <span className="tabular-nums font-semibold">R$ {parseFloat(v.valor).toFixed(2)}</span>}, {header:'Status', key:'status'}]} customActions={(item) => (
+                                 <div className="flex gap-1.5">
+                                     <button onClick={() => { setPrintData({ item, igreja: db.igreja, fornecedores: db.fornecedores }); setPrintMode('recibo'); setPreviewOpen(true); }} className="p-2 text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/40 rounded-xl transition-colors bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 cursor-pointer" title="Imprimir Recibo"><Receipt size={16}/></button>
+                                     {item.status !== 'pago' && (<button onClick={() => handleBaixarDespesa(item)} className="p-2 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-600 hover:text-white rounded-xl transition-colors border border-emerald-200/80 dark:border-emerald-800/60 cursor-pointer" title="Baixar (Pagar)"><CheckCheck size={16}/></button>)}
+                                      <button onClick={() => setSelectedHistoryItem(item)} className="p-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-xl transition-colors bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 cursor-pointer" title="Histórico de Alterações"><History size={16}/></button>
                                  </div>
                              )} />
                         </div>
@@ -1766,31 +1796,31 @@ const ModuleFinanceiro = ({ initialTab = 1 }) => {
                 )}
                 {/* --- NOVO PAINEL DE ANÁLISE DE DIZIMISTAS --- */}
                 {tab === 5 && (
-                    <div className="h-full flex flex-col space-y-6">
+                    <div className="h-full flex flex-col space-y-5">
                         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                            <div className="glass-card p-5 rounded-3xl border-b-4 border-emerald-500 shadow-sm flex flex-col justify-center text-center">
-                                <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-1">Dizimistas Regulares</p>
-                                <h3 className="text-3xl font-black text-emerald-600">{dizimistasData.filter(d=>d.status_dizimo==='Regular').length}</h3>
+                            <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-emerald-200/80 dark:border-emerald-800/60 shadow-xs flex flex-col justify-center text-center">
+                                <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">Dizimistas Regulares</p>
+                                <h3 className="text-2xl sm:text-3xl font-bold text-emerald-600 dark:text-emerald-400 tabular-nums">{dizimistasData.filter(d=>d.status_dizimo==='Regular').length}</h3>
                             </div>
-                            <div className="glass-card p-5 rounded-3xl border-b-4 border-amber-500 shadow-sm flex flex-col justify-center text-center">
-                                <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-1">Irregulares</p>
-                                <h3 className="text-3xl font-black text-amber-600">{dizimistasData.filter(d=>d.status_dizimo==='Irregular').length}</h3>
+                            <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-amber-200/80 dark:border-amber-800/60 shadow-xs flex flex-col justify-center text-center">
+                                <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">Irregulares</p>
+                                <h3 className="text-2xl sm:text-3xl font-bold text-amber-600 dark:text-amber-400 tabular-nums">{dizimistasData.filter(d=>d.status_dizimo==='Irregular').length}</h3>
                             </div>
-                            <div className="glass-card p-5 rounded-3xl border-b-4 border-rose-500 shadow-sm flex flex-col justify-center text-center">
-                                <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-1">Inativos (Alerta)</p>
-                                <h3 className="text-3xl font-black text-rose-600">{dizimistasData.filter(d=>d.status_dizimo.includes('Inativo')).length}</h3>
+                            <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-rose-200/80 dark:border-rose-800/60 shadow-xs flex flex-col justify-center text-center">
+                                <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">Inativos (Alerta)</p>
+                                <h3 className="text-2xl sm:text-3xl font-bold text-rose-600 dark:text-rose-400 tabular-nums">{dizimistasData.filter(d=>d.status_dizimo.includes('Inativo')).length}</h3>
                             </div>
-                            <div className="glass-card p-5 rounded-3xl border-b-4 border-slate-400 shadow-sm flex flex-col justify-center text-center">
-                                <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-1">Sem Registo</p>
-                                <h3 className="text-3xl font-black text-slate-600">{dizimistasData.filter(d=>d.status_dizimo==='Sem Registo').length}</h3>
+                            <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col justify-center text-center">
+                                <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">Sem Registo</p>
+                                <h3 className="text-2xl sm:text-3xl font-bold text-slate-600 dark:text-slate-300 tabular-nums">{dizimistasData.filter(d=>d.status_dizimo==='Sem Registo').length}</h3>
                             </div>
                         </div>
 
-                        <div className="glass-modern p-6 rounded-[2rem] border border-indigo-100 bg-gradient-to-br from-indigo-50/50 to-white flex-shrink-0">
-                            <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-4">
+                        <div className="bg-indigo-50/50 dark:bg-indigo-950/25 p-5 rounded-2xl border border-indigo-200/80 dark:border-indigo-800/60 shadow-xs flex-shrink-0">
+                            <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-3">
                                 <div>
-                                    <h3 className="font-bold text-indigo-800 flex items-center gap-2"><Target size={18}/> Análise Pastoral & Retenção</h3>
-                                    <p className="text-xs text-indigo-600/80 mt-1">Acompanhamento estratégico para aconselhamento e visitas pastorais.</p>
+                                    <h3 className="font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2 text-base"><Target size={18} className="text-indigo-600 dark:text-indigo-400"/> Análise Pastoral & Retenção</h3>
+                                    <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">Acompanhamento estratégico para aconselhamento e visitas pastorais.</p>
                                 </div>
                                 <Button onClick={async () => {
                                         setLoadingAiRetention(true);
@@ -1799,12 +1829,12 @@ const ModuleFinanceiro = ({ initialTab = 1 }) => {
                                         setAiRetention(result);
                                         setLoadingAiRetention(false);
                                     }} 
-                                    disabled={loadingAiRetention} variant="primary" className="py-2 px-4 text-xs shadow-md">
-                                    {loadingAiRetention ? <Loader2 size={16} className="animate-spin"/> : <Sparkles size={16}/>} Gerar Plano de Ação
+                                    disabled={loadingAiRetention} variant="primary" className="bg-indigo-600 hover:bg-indigo-700 py-2 px-4 text-xs shadow-xs rounded-xl">
+                                    {loadingAiRetention ? <Loader2 size={15} className="animate-spin"/> : <Sparkles size={15}/>} Gerar Plano de Ação
                                 </Button>
                             </div>
                             {aiRetention && (
-                                <div className="p-4 bg-white/80 backdrop-blur-sm rounded-xl border border-indigo-100 text-sm text-slate-700 whitespace-pre-wrap leading-relaxed animate-entrance">
+                                <div className="p-4 bg-white dark:bg-slate-900 rounded-xl border border-indigo-200/70 dark:border-indigo-800/50 text-sm text-slate-700 dark:text-slate-300 whitespace-pre-wrap leading-relaxed animate-entrance">
                                     {aiRetention}
                                 </div>
                             )}
@@ -1816,10 +1846,10 @@ const ModuleFinanceiro = ({ initialTab = 1 }) => {
                                 type="membro" 
                                 data={dizimistasData} 
                                 columns={[
-                                    {header:'Membro', key:'nome', render: m => <span className="font-bold text-slate-800">{m.nome}</span>},
-                                    {header:'Status Atual', key:'status_dizimo', render: m => <span className={`text-[10px] font-black uppercase px-2.5 py-1 rounded-lg border shadow-sm ${m.status_color === 'emerald' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : m.status_color === 'amber' ? 'bg-amber-50 text-amber-700 border-amber-200' : m.status_color === 'rose' ? 'bg-rose-50 text-rose-700 border-rose-200' : 'bg-slate-50 text-slate-600 border-slate-200'}`}>{m.status_dizimo}</span>},
-                                    {header:'Último Registo', key:'ultimo_dizimo', render: m => m.ultimo_dizimo ? formatDateLocal(m.ultimo_dizimo) : <span className="text-slate-400 italic">-</span>},
-                                    {header:'Total Global', key:'total_dizimado', render: m => <span className="font-mono font-bold text-indigo-600">R$ {m.total_dizimado.toFixed(2)}</span>}
+                                    {header:'Membro', key:'nome', render: m => <span className="font-semibold text-slate-900 dark:text-slate-100">{m.nome}</span>},
+                                    {header:'Status Atual', key:'status_dizimo', render: m => <span className={`text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-md border ${m.status_color === 'emerald' ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border-emerald-200/80 dark:border-emerald-800/60' : m.status_color === 'amber' ? 'bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border-amber-200/80 dark:border-amber-800/60' : m.status_color === 'rose' ? 'bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 border-rose-200/80 dark:border-rose-800/60' : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-700'}`}>{m.status_dizimo}</span>},
+                                    {header:'Último Registo', key:'ultimo_dizimo', render: m => m.ultimo_dizimo ? <span className="tabular-nums">{formatDateLocal(m.ultimo_dizimo)}</span> : <span className="text-slate-400 italic">-</span>},
+                                    {header:'Total Global', key:'total_dizimado', render: m => <span className="font-mono font-bold text-indigo-600 dark:text-indigo-400 tabular-nums">R$ {m.total_dizimado.toFixed(2)}</span>}
                                 ]} 
                                 customActions={(item) => (
                                     <button onClick={() => {
@@ -1830,8 +1860,8 @@ const ModuleFinanceiro = ({ initialTab = 1 }) => {
                                             msg += `Passando para agradecer pela sua fidelidade e dedicação à obra do Senhor. Deus abençoe grandemente!`;
                                         }
                                         window.open(`https://wa.me/55${(item.telefone||'').replace(/\D/g,'')}?text=${encodeURIComponent(msg)}`, '_blank');
-                                    }} className="p-2.5 bg-emerald-50 text-emerald-600 hover:bg-emerald-500 hover:text-white rounded-xl transition-all shadow-sm border border-emerald-200" title="Contactar no WhatsApp">
-                                        <MessageCircle size={18}/>
+                                    }} className="p-2 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-600 hover:text-white rounded-xl transition-colors border border-emerald-200/80 dark:border-emerald-800/60 cursor-pointer" title="Contactar no WhatsApp">
+                                        <MessageCircle size={16}/>
                                     </button>
                                 )}
                                 onDeleteOverride={() => {}}
@@ -1842,37 +1872,37 @@ const ModuleFinanceiro = ({ initialTab = 1 }) => {
 
                 {/* --- Lembretes de Pagamento / Cobrança --- */}
                 {tab === 6 && (
-                    <div className="h-full flex flex-col space-y-6 animate-entrance">
-                        <div className="glass-modern p-6 rounded-[2rem] border border-amber-100 bg-gradient-to-br from-amber-50/50 to-white flex-shrink-0">
+                    <div className="h-full flex flex-col space-y-5 animate-entrance">
+                        <div className="bg-amber-50/70 dark:bg-amber-950/25 p-5 rounded-2xl border border-amber-200/80 dark:border-amber-800/60 shadow-xs flex-shrink-0">
                             <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
                                 <div>
-                                    <h3 className="font-bold text-amber-800 flex items-center gap-2"><Bell size={18}/> Gestão de Inadimplência e Lembretes Automáticos</h3>
-                                    <p className="text-xs text-amber-600/80 mt-1">Configure o envio de mensagens de aviso via WhatsApp para membros com pagamentos pendentes.</p>
+                                    <h3 className="font-bold text-amber-900 dark:text-amber-300 flex items-center gap-2 text-base"><Bell size={18} className="text-amber-600 dark:text-amber-400"/> Gestão de Inadimplência e Lembretes Automáticos</h3>
+                                    <p className="text-xs text-amber-800/90 dark:text-amber-200/80 mt-0.5">Configure o envio de mensagens de aviso via WhatsApp para membros com pagamentos pendentes.</p>
                                 </div>
                                 
-                                <div className="flex flex-wrap items-center gap-4">
+                                <div className="flex flex-wrap items-center gap-3">
                                     <button 
                                         onClick={() => {
                                             setPrintData({ pending: lembretesAtrasados, igreja: db.igreja });
                                             setPrintMode('rel_inadimplentes');
                                             setPreviewOpen(true);
                                         }}
-                                        className="py-2.5 px-4 bg-amber-600 hover:bg-amber-700 text-white text-xs font-black rounded-xl transition-all shadow-md flex items-center gap-2 uppercase tracking-wider"
+                                        className="py-2.5 px-4 bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold rounded-xl transition-colors shadow-xs flex items-center gap-2 uppercase tracking-wider cursor-pointer"
                                     >
                                         <Printer size={14}/> Gerar Relatório de Inadimplentes
                                     </button>
 
-                                    <div className="flex items-center gap-3 bg-amber-50/50 px-3 py-1.5 rounded-2xl border border-amber-200">
-                                        <span className="text-xs font-bold text-amber-700 uppercase tracking-wider">Envio Automático (Sábados)</span>
+                                    <div className="flex items-center gap-3 bg-white dark:bg-slate-900 px-3.5 py-1.5 rounded-xl border border-amber-200/80 dark:border-amber-800/60">
+                                        <span className="text-xs font-semibold text-amber-900 dark:text-amber-300 uppercase tracking-wider">Envio Automático (Sábados)</span>
                                         <button 
                                             onClick={() => {
                                                 setIsAgendamentoAutomAtivo(!isAgendamentoAutomAtivo);
                                                 if(!isAgendamentoAutomAtivo) addToast("Os lembretes agora serão enviados automaticamente aos inadimplentes.", "success");
                                                 else addToast("Agendamento automático desativado.", "info");
                                             }}
-                                            className={`w-14 h-8 flex items-center rounded-full p-1 shadow-inner transition-colors duration-300 ease-in-out ${isAgendamentoAutomAtivo ? 'bg-amber-500' : 'bg-slate-300'}`}
+                                            className={`w-12 h-6 flex items-center rounded-full p-0.5 transition-colors duration-200 cursor-pointer ${isAgendamentoAutomAtivo ? 'bg-amber-500' : 'bg-slate-300 dark:bg-slate-700'}`}
                                         >
-                                            <div className={`bg-white w-6 h-6 rounded-full shadow-md transform transition-transform duration-300 ease-in-out ${isAgendamentoAutomAtivo ? 'translate-x-6' : 'translate-x-0'}`}></div>
+                                            <div className={`bg-white w-5 h-5 rounded-full shadow-xs transform transition-transform duration-200 ${isAgendamentoAutomAtivo ? 'translate-x-6' : 'translate-x-0'}`}></div>
                                         </button>
                                     </div>
                                 </div>
@@ -1885,17 +1915,17 @@ const ModuleFinanceiro = ({ initialTab = 1 }) => {
                                 type="lembrete" 
                                 data={lembretesAtrasados} 
                                 columns={[
-                                    {header:'Membro', key:'nome', render: m => <span className="font-bold text-slate-800">{m.nome}</span>},
-                                    {header:'Motivo(s) do Atraso', key:'descricoes', render: m => <span className="text-xs text-slate-500 truncate max-w-[200px] whitespace-pre-wrap block">{m.descricoes}</span>},
-                                    {header:'Qtd. Lançamentos', key:'qtd_atrasos', render: m => <span className="text-amber-600 font-bold">{m.qtd_atrasos} registros</span>},
-                                    {header:'Valor P/ Acerto', key:'valor_total', render: m => <span className="font-mono font-bold text-rose-600">R$ {m.valor_total.toFixed(2)}</span>}
+                                    {header:'Membro', key:'nome', render: m => <span className="font-semibold text-slate-900 dark:text-slate-100">{m.nome}</span>},
+                                    {header:'Motivo(s) do Atraso', key:'descricoes', render: m => <span className="text-xs text-slate-600 dark:text-slate-400 truncate max-w-[200px] whitespace-pre-wrap block">{m.descricoes}</span>},
+                                    {header:'Qtd. Lançamentos', key:'qtd_atrasos', render: m => <span className="text-amber-600 dark:text-amber-400 font-semibold tabular-nums">{m.qtd_atrasos} registros</span>},
+                                    {header:'Valor P/ Acerto', key:'valor_total', render: m => <span className="font-mono font-bold text-rose-600 dark:text-rose-400 tabular-nums">R$ {m.valor_total.toFixed(2)}</span>}
                                 ]} 
                                 customActions={(item) => (
                                     <button onClick={() => {
                                         const msg = `A Paz do Senhor, ${item.nome.split(' ')[0]}! Aqui é da secretaria da ${db.igreja.nome}. Consta em nosso sistema um lembrete em aberto referente a: ${item.descricoes} no valor total de R$ ${item.valor_total.toFixed(2)}. Precisando de apoio ou de um novo prazo, estamos à inteira disposição. Deus abençoe!`;
                                         window.open(`https://wa.me/55${(item.telefone||'').replace(/\D/g,'')}?text=${encodeURIComponent(msg)}`, '_blank');
-                                    }} className="p-2.5 bg-amber-50 text-amber-600 hover:bg-amber-500 hover:text-white rounded-xl transition-all shadow-sm border border-amber-200 flex items-center gap-2" title="Contactar e Enviar Lembrete via WhatsApp">
-                                        <Bell size={16}/> <span className="text-xs font-bold uppercase hidden md:inline">Enviar Aviso</span>
+                                    }} className="px-3 py-2 bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 hover:bg-amber-600 hover:text-white rounded-xl transition-colors border border-amber-200/80 dark:border-amber-800/60 flex items-center gap-1.5 cursor-pointer" title="Contactar e Enviar Lembrete via WhatsApp">
+                                        <Bell size={15}/> <span className="text-xs font-semibold uppercase hidden md:inline">Enviar Aviso</span>
                                     </button>
                                 )}
                                 onDeleteOverride={() => {}}
@@ -2122,110 +2152,107 @@ const ModuleFinanceiro = ({ initialTab = 1 }) => {
                     return (
                         <div className="space-y-6 h-full overflow-y-auto custom-scrollbar p-1 animate-entrance">
                             {/* Dashboard Superior */}
-                            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                                <div className="glass-card p-6 rounded-3xl relative overflow-hidden group border border-emerald-110 shadow-sm bg-gradient-to-tr from-emerald-50/20 to-white">
-                                    <div className="absolute -right-4 -top-4 text-emerald-100 opacity-20 transform scale-150"><ArrowUpCircle size={100}/></div>
-                                    <div className="relative z-10">
-                                        <div className="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center mb-4"><ArrowUpCircle size={24}/></div>
-                                        <h3 className="text-3xl font-black text-slate-800 mb-1">R$ {totalEntradas.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</h3>
-                                        <p className="text-xs font-bold text-slate-400 uppercase tracking-widest block mb-1">Total de Receitas</p>
+                            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs transition-colors">
+                                    <div className="flex items-center justify-between mb-3">
+                                        <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Total de Receitas</span>
+                                        <div className="w-9 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center"><ArrowUpCircle size={18}/></div>
                                     </div>
-                                </div>
-                                
-                                <div className="glass-card p-6 rounded-3xl relative overflow-hidden group border border-rose-110 shadow-sm bg-gradient-to-tr from-rose-50/20 to-white">
-                                    <div className="absolute -right-4 -top-4 text-rose-100 opacity-20 transform scale-150"><ArrowDownCircle size={100}/></div>
-                                    <div className="relative z-10">
-                                        <div className="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center mb-4"><ArrowDownCircle size={24}/></div>
-                                        <h3 className="text-3xl font-black text-slate-800 mb-1">R$ {totalSaidas.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</h3>
-                                        <p className="text-xs font-bold text-slate-400 uppercase tracking-widest block mb-1">Total de Despesas</p>
-                                    </div>
+                                    <h3 className="text-2xl font-bold text-slate-900 dark:text-slate-100 tabular-nums">R$ {totalEntradas.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</h3>
                                 </div>
 
-                                <div className={`glass-card p-6 rounded-3xl relative overflow-hidden group border shadow-sm bg-gradient-to-tr from-indigo-50/20 to-white ${saldoFin >= 0 ? 'border-indigo-100' : 'border-amber-100'}`}>
-                                    <div className="absolute -right-4 -top-4 text-indigo-100 opacity-20 transform scale-150"><Wallet size={100}/></div>
-                                    <div className="relative z-10">
-                                        <div className={`w-12 h-12 rounded-2xl flex items-center justify-center mb-4 ${saldoFin >= 0 ? 'bg-indigo-100 text-indigo-600' : 'bg-amber-100 text-amber-600'}`}><Wallet size={24}/></div>
-                                        <h3 className="text-3xl font-black text-slate-800 mb-1">R$ {saldoFin.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</h3>
-                                        <p className="text-xs font-bold text-slate-400 uppercase tracking-widest block mb-1">Resultado do Exercício ({saldoFin >= 0 ? "Superavit" : "Deficit"})</p>
+                                <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs transition-colors">
+                                    <div className="flex items-center justify-between mb-3">
+                                        <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Total de Despesas</span>
+                                        <div className="w-9 h-9 rounded-xl bg-rose-50 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 flex items-center justify-center"><ArrowDownCircle size={18}/></div>
                                     </div>
+                                    <h3 className="text-2xl font-bold text-slate-900 dark:text-slate-100 tabular-nums">R$ {totalSaidas.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</h3>
+                                </div>
+
+                                <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs transition-colors">
+                                    <div className="flex items-center justify-between mb-3">
+                                        <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Resultado do Exercício ({saldoFin >= 0 ? "Superávit" : "Déficit"})</span>
+                                        <div className={`w-9 h-9 rounded-xl flex items-center justify-center ${saldoFin >= 0 ? 'bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400' : 'bg-amber-50 dark:bg-amber-500/10 text-amber-600 dark:text-amber-400'}`}><Wallet size={18}/></div>
+                                    </div>
+                                    <h3 className={`text-2xl font-bold tabular-nums ${saldoFin >= 0 ? 'text-slate-900 dark:text-slate-100' : 'text-amber-600 dark:text-amber-400'}`}>R$ {saldoFin.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</h3>
                                 </div>
                             </div>
 
                             {/* Painel Central com Tabelas do Balancete e Botões */}
                             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                                <div className="lg:col-span-8 glass-modern p-6 sm:p-8 rounded-[2.5rem] border border-white/50 space-y-6">
-                                    <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                                <div className="lg:col-span-8 bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-6">
+                                    <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-4 border-b border-slate-100 dark:border-slate-800">
                                         <div>
-                                            <h3 className="text-xl font-black text-slate-800 tracking-tight flex items-center gap-2">Balancete Mensal Unificado</h3>
-                                            <p className="text-xs text-slate-400 font-bold uppercase tracking-wider mt-1">{formatarMesAno(filterDate)}</p>
+                                            <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100 tracking-tight flex items-center gap-2">Balancete Mensal Unificado</h3>
+                                            <p className="text-xs text-slate-500 dark:text-slate-400 font-semibold uppercase tracking-wider mt-0.5">{formatarMesAno(filterDate)}</p>
                                         </div>
                                         <Button 
                                             onClick={exportarPDFBalancete} 
                                             variant="success" 
-                                            className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs py-2.5 px-5 rounded-xl flex items-center gap-2 shadow-lg shadow-indigo-500/20 hover:shadow-xl hover:shadow-indigo-500/30 hover:-translate-y-0.5"
+                                            className="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs py-2.5 px-4 rounded-xl flex items-center gap-2 shadow-xs transition-colors"
                                         >
                                             <Download size={15}/>
                                             Exportar PDF
                                         </Button>
                                     </div>
 
-                                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-4">
+                                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-2">
                                         {/* Coluna 1: Entradas */}
                                         <div className="space-y-4">
-                                            <h4 className="text-sm font-black text-emerald-600 uppercase tracking-widest border-b border-emerald-100 pb-2 flex items-center gap-2"><ArrowUpCircle size={16}/> Receitas / Entradas</h4>
-                                            <div className="space-y-4">
+                                            <h4 className="text-xs font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider border-b border-emerald-100 dark:border-emerald-900/50 pb-2 flex items-center gap-2"><ArrowUpCircle size={15}/> Receitas / Entradas</h4>
+                                            <div className="space-y-3.5">
                                                 {Object.keys(entradasAgrupadas).length === 0 ? (
-                                                    <p className="text-xs text-slate-400 italic">Sem registros no período.</p>
+                                                    <p className="text-xs text-slate-400 dark:text-slate-500 italic py-2">Sem registros no período.</p>
                                                 ) : (
                                                     Object.entries(entradasAgrupadas).map(([cat, val]: any) => {
                                                         const p = totalEntradas > 0 ? ((val / totalEntradas) * 100) : 0;
                                                         return (
-                                                            <div key={cat} className="space-y-1">
-                                                                <div className="flex justify-between items-center text-xs font-bold text-slate-705">
-                                                                    <span>{cat}</span>
-                                                                    <span>R$ {val.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+                                                            <div key={cat} className="space-y-1.5">
+                                                                <div className="flex justify-between items-center text-xs font-semibold text-slate-700 dark:text-slate-200">
+                                                                    <span className="truncate pr-2">{cat}</span>
+                                                                    <span className="tabular-nums shrink-0">R$ {val.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
                                                                 </div>
-                                                                <div className="w-full bg-slate-100 rounded-full h-2">
-                                                                    <div className="bg-emerald-500 h-2 rounded-full" style={{ width: `${p}%` }} />
+                                                                <div className="w-full bg-slate-100 dark:bg-slate-800 rounded-full h-2 overflow-hidden">
+                                                                    <div className="bg-emerald-500 h-2 rounded-full transition-all" style={{ width: `${p}%` }} />
                                                                 </div>
-                                                                <p className="text-[10px] text-right text-slate-400 font-extrabold">{p.toFixed(1)}%</p>
+                                                                <p className="text-[10px] text-right text-slate-400 dark:text-slate-500 font-semibold tabular-nums">{p.toFixed(1)}%</p>
                                                             </div>
                                                         );
                                                     })
                                                 )}
-                                                <div className="pt-2 border-t border-slate-100 flex justify-between items-center text-slate-800 font-black text-sm">
+                                                <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex justify-between items-center text-slate-900 dark:text-slate-100 font-bold text-sm">
                                                     <span>Total Recebido</span>
-                                                    <span className="text-emerald-600 font-bold">R$ {totalEntradas.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+                                                    <span className="text-emerald-600 dark:text-emerald-400 tabular-nums">R$ {totalEntradas.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
                                                 </div>
                                             </div>
                                         </div>
 
                                         {/* Coluna 2: Saídas */}
                                         <div className="space-y-4">
-                                            <h4 className="text-sm font-black text-rose-600 uppercase tracking-widest border-b border-rose-100 pb-2 flex items-center gap-2"><ArrowDownCircle size={16}/> Despesas / Saídas</h4>
-                                            <div className="space-y-4">
+                                            <h4 className="text-xs font-bold text-rose-600 dark:text-rose-400 uppercase tracking-wider border-b border-rose-100 dark:border-rose-900/50 pb-2 flex items-center gap-2"><ArrowDownCircle size={15}/> Despesas / Saídas</h4>
+                                            <div className="space-y-3.5">
                                                 {Object.keys(saidasAgrupadas).length === 0 ? (
-                                                    <p className="text-xs text-slate-400 italic">Sem registros no período.</p>
+                                                    <p className="text-xs text-slate-400 dark:text-slate-500 italic py-2">Sem registros no período.</p>
                                                 ) : (
                                                     Object.entries(saidasAgrupadas).map(([cat, val]: any) => {
                                                         const p = totalSaidas > 0 ? ((val / totalSaidas) * 100) : 0;
                                                         return (
-                                                            <div key={cat} className="space-y-1">
-                                                                <div className="flex justify-between items-center text-xs font-bold text-slate-705">
-                                                                    <span>{cat}</span>
-                                                                    <span>R$ {val.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+                                                            <div key={cat} className="space-y-1.5">
+                                                                <div className="flex justify-between items-center text-xs font-semibold text-slate-700 dark:text-slate-200">
+                                                                    <span className="truncate pr-2">{cat}</span>
+                                                                    <span className="tabular-nums shrink-0">R$ {val.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
                                                                 </div>
-                                                                <div className="w-full bg-slate-100 rounded-full h-2">
-                                                                    <div className="bg-rose-500 h-2 rounded-full" style={{ width: `${p}%` }} />
+                                                                <div className="w-full bg-slate-100 dark:bg-slate-800 rounded-full h-2 overflow-hidden">
+                                                                    <div className="bg-rose-500 h-2 rounded-full transition-all" style={{ width: `${p}%` }} />
                                                                 </div>
-                                                                <p className="text-[10px] text-right text-slate-400 font-extrabold">{p.toFixed(1)}%</p>
+                                                                <p className="text-[10px] text-right text-slate-400 dark:text-slate-500 font-semibold tabular-nums">{p.toFixed(1)}%</p>
                                                             </div>
                                                         );
                                                     })
                                                 )}
-                                                <div className="pt-2 border-t border-slate-100 flex justify-between items-center text-slate-800 font-black text-sm">
+                                                <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex justify-between items-center text-slate-900 dark:text-slate-100 font-bold text-sm">
                                                     <span>Total Pago</span>
-                                                    <span className="text-rose-600 font-bold">R$ {totalSaidas.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+                                                    <span className="text-rose-600 dark:text-rose-400 tabular-nums">R$ {totalSaidas.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
                                                 </div>
                                             </div>
                                         </div>
@@ -2281,36 +2308,36 @@ const ModuleFinanceiro = ({ initialTab = 1 }) => {
                                         };
 
                                         return (
-                                            <div className={`glass-modern p-6 rounded-[2rem] border transition-all ${
+                                            <div className={`p-5 rounded-2xl border shadow-xs transition-colors ${
                                                 isFechado 
-                                                    ? 'bg-emerald-50/50 border-emerald-200 dark:bg-emerald-950/20 dark:border-emerald-800' 
-                                                    : 'bg-amber-50/40 border-amber-200 dark:bg-amber-950/20 dark:border-amber-800'
+                                                    ? 'bg-emerald-50/60 border-emerald-200 dark:bg-emerald-950/20 dark:border-emerald-800/60' 
+                                                    : 'bg-amber-50/50 border-amber-200 dark:bg-amber-950/20 dark:border-amber-800/60'
                                             }`}>
-                                                <div className="flex items-center justify-between mb-3">
-                                                    <h3 className="font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2 text-sm">
-                                                        <Lock size={16} className={isFechado ? "text-emerald-600" : "text-amber-600"} />
+                                                <div className="flex items-center justify-between gap-2 mb-3">
+                                                    <h3 className="font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2 text-sm">
+                                                        <Lock size={15} className={isFechado ? "text-emerald-600 dark:text-emerald-400" : "text-amber-600 dark:text-amber-400"} />
                                                         Trava Contábil & Fechamento
                                                     </h3>
-                                                    <span className={`text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full ${
-                                                        isFechado ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'
+                                                    <span className={`text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full shrink-0 ${
+                                                        isFechado ? 'bg-emerald-100 dark:bg-emerald-500/20 text-emerald-800 dark:text-emerald-300' : 'bg-amber-100 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300'
                                                     }`}>
                                                         {isFechado ? 'Mês Fechado' : 'Período Aberto'}
                                                     </span>
                                                 </div>
 
                                                 {isFechado ? (
-                                                    <div className="space-y-2.5 text-xs text-slate-600 dark:text-slate-300">
-                                                        <p className="font-semibold text-[11px] text-emerald-800 dark:text-emerald-300">
+                                                    <div className="space-y-3 text-xs text-slate-600 dark:text-slate-300">
+                                                        <p className="font-medium text-xs text-emerald-800 dark:text-emerald-300 leading-relaxed">
                                                             Este período está auditado e protegido contra alterações retroativas.
                                                         </p>
-                                                        <div className="p-2.5 bg-white/80 dark:bg-slate-900/80 rounded-xl border border-emerald-100 dark:border-emerald-900/50 text-[11px] space-y-1 font-mono">
-                                                            <div><span className="text-slate-400">Protocolo:</span> <strong className="text-slate-800 dark:text-slate-200">{fechamentoAtual.protocolo}</strong></div>
-                                                            <div><span className="text-slate-400">Assinado por:</span> {fechamentoAtual.responsavel}</div>
-                                                            <div><span className="text-slate-400">Saldo Fechado:</span> R$ {Number(fechamentoAtual.saldo_final || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</div>
+                                                        <div className="p-3 bg-white dark:bg-slate-900/90 rounded-xl border border-emerald-200/70 dark:border-emerald-900/50 text-[11px] space-y-1.5 font-mono tabular-nums">
+                                                            <div><span className="text-slate-400">Protocolo:</span> <strong className="text-slate-900 dark:text-slate-100">{fechamentoAtual.protocolo}</strong></div>
+                                                            <div><span className="text-slate-400">Assinado por:</span> <span className="text-slate-700 dark:text-slate-200">{fechamentoAtual.responsavel}</span></div>
+                                                            <div><span className="text-slate-400">Saldo Fechado:</span> <span className="text-slate-900 dark:text-slate-100 font-semibold">R$ {Number(fechamentoAtual.saldo_final || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</span></div>
                                                         </div>
                                                         <button
                                                             onClick={handleReabrirMes}
-                                                            className="w-full py-2 bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer"
+                                                            className="w-full py-2.5 bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                                                         >
                                                             <Unlock size={14} />
                                                             Reabrir Mês Contábil
@@ -2318,12 +2345,12 @@ const ModuleFinanceiro = ({ initialTab = 1 }) => {
                                                     </div>
                                                 ) : (
                                                     <div className="space-y-3 text-xs text-slate-600 dark:text-slate-300">
-                                                        <p className="text-[11px] leading-relaxed">
+                                                        <p className="leading-relaxed">
                                                             Ao encerrar o mês, um protocolo de auditoria é gerado e o balancete é consolidado para prestação de contas.
                                                         </p>
                                                         <button
                                                             onClick={handleFecharMes}
-                                                            className="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 transition-all shadow-md cursor-pointer active:scale-98"
+                                                            className="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors shadow-xs cursor-pointer active:scale-[0.98]"
                                                         >
                                                             <ShieldCheck size={14} />
                                                             Travar e Encerrar Mês Contábil
@@ -2334,14 +2361,14 @@ const ModuleFinanceiro = ({ initialTab = 1 }) => {
                                         );
                                     })()}
 
-                                    <div className="glass-modern p-6 rounded-[2rem] border border-white/50 space-y-4 bg-gradient-to-tr from-slate-50/50 to-white text-slate-800">
-                                        <h3 className="font-bold text-slate-800 flex items-center gap-2"><FileBarChart size={18} className="text-indigo-500" /> Prestação de Contas</h3>
-                                        <p className="text-xs text-slate-500 leading-relaxed font-semibold">Os demonstrativos mensais facilitam a transparência com os membros do ministério, reunindo todas as arrecadações e pagamentos quitados. Certifique-se de que todas as notas fiscais estejam correspondidas antes de publicar a prestação de contas no painel geral.</p>
-                                        <div className="p-3 bg-white border border-slate-100 rounded-xl flex items-center gap-3">
-                                            <div className="p-2 bg-indigo-50 text-indigo-600 rounded-lg"><CheckCircle size={16}/></div>
+                                    <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-4">
+                                        <h3 className="font-bold text-sm text-slate-900 dark:text-slate-100 flex items-center gap-2"><FileBarChart size={17} className="text-indigo-500" /> Prestação de Contas</h3>
+                                        <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Os demonstrativos mensais facilitam a transparência com os membros do ministério, reunindo todas as arrecadações e pagamentos quitados. Certifique-se de que todas as notas fiscais estejam correspondidas antes de publicar a prestação de contas no painel geral.</p>
+                                        <div className="p-3 bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60 rounded-xl flex items-center gap-3">
+                                            <div className="p-2 bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 rounded-lg shrink-0"><CheckCircle size={16}/></div>
                                             <div>
-                                                <h4 className="text-xs font-extrabold text-slate-705">Auditoria Completa</h4>
-                                                <p className="text-[10px] text-slate-450 font-medium tracking-tight">Balanços e lançamentos protegidos</p>
+                                                <h4 className="text-xs font-bold text-slate-800 dark:text-slate-100">Auditoria Completa</h4>
+                                                <p className="text-[11px] text-slate-500 dark:text-slate-400">Balanços e lançamentos protegidos</p>
                                             </div>
                                         </div>
                                     </div>
@@ -2352,9 +2379,9 @@ const ModuleFinanceiro = ({ initialTab = 1 }) => {
                 })()}
 
                 {tab === 8 && (
-                    <div className="space-y-6 h-full overflow-y-auto custom-scrollbar p-1 animate-entrance text-slate-800">
+                    <div className="space-y-6 h-full overflow-y-auto custom-scrollbar p-1 animate-entrance text-slate-800 dark:text-slate-100">
                         {/* Status Overview Header */}
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                             <StatCard 
                                 title="Boletos Pendentes no DDA" 
                                 value={`R$ ${filteredDdaBoletos.filter(b => b.status === 'pendente').reduce((sum, b) => sum + b.valor, 0).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`} 
@@ -2369,39 +2396,41 @@ const ModuleFinanceiro = ({ initialTab = 1 }) => {
                                 icon={FileCheck} 
                                 color="emerald" 
                             />
-                            <div className="glass-card p-6 rounded-3xl relative overflow-hidden group border border-indigo-100 shadow-sm bg-gradient-to-tr from-indigo-50/20 to-white">
-                                <div className="absolute -right-4 -top-4 text-indigo-100 opacity-20 transform scale-150"><Building2 size={100}/></div>
-                                <div className="relative z-10 flex flex-col h-full justify-between">
+                            <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col justify-between gap-3">
+                                <div className="flex items-start justify-between gap-3">
                                     <div>
-                                        <p className="text-[10px] font-black text-indigo-600 uppercase tracking-widest block mb-1">CNPJ do Beneficiário Principal (Igreja)</p>
-                                        <h3 className="text-xl font-bold text-slate-800 mt-1">{db.igreja?.cnpj || "12.345.678/0001-90"}</h3>
-                                        <p className="text-xs text-slate-400 mt-1 font-semibold">Toda emissão neste CNPJ é capturada automaticamente</p>
+                                        <p className="text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 uppercase tracking-wider">CNPJ do Beneficiário Principal</p>
+                                        <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100 mt-1 tabular-nums">{db.igreja?.cnpj || "12.345.678/0001-90"}</h3>
+                                        <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Toda emissão neste CNPJ é capturada automaticamente</p>
                                     </div>
-                                    <div className="pt-4 flex items-center gap-2">
-                                        {db.igreja?.dda_automatic_check !== false ? (
-                                            <>
-                                                <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                                                <span className="text-[11px] font-bold text-emerald-600 uppercase tracking-wider">Monitoramento Sincronizado Ativo</span>
-                                            </>
-                                        ) : (
-                                            <>
-                                                <span className="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
-                                                <span className="text-[11px] font-bold text-rose-600 uppercase tracking-wider">Monitoramento Automático Desativado</span>
-                                            </>
-                                        )}
+                                    <div className="w-9 h-9 rounded-xl bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+                                        <Building2 size={18}/>
                                     </div>
+                                </div>
+                                <div className="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center gap-2">
+                                    {db.igreja?.dda_automatic_check !== false ? (
+                                        <>
+                                            <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
+                                            <span className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">Monitoramento Sincronizado Ativo</span>
+                                        </>
+                                    ) : (
+                                        <>
+                                            <span className="w-2 h-2 rounded-full bg-rose-500 shrink-0"></span>
+                                            <span className="text-[11px] font-semibold text-rose-600 dark:text-rose-400">Monitoramento Automático Desativado</span>
+                                        </>
+                                    )}
                                 </div>
                             </div>
                         </div>
 
                         {/* SUB-TABS SELECTOR FOR DDA AREA */}
-                        <div className="flex border-b border-slate-200 gap-1 overflow-x-auto pb-px">
+                        <div className="bg-slate-100/90 dark:bg-slate-900/90 p-1 rounded-xl border border-slate-200/70 dark:border-slate-800 flex items-center gap-1 overflow-x-auto">
                             <button
                                 onClick={() => setDdaSubTab('lista')}
-                                className={`py-3 px-6 text-xs font-black uppercase tracking-wider border-b-2 transition-all flex items-center gap-2 ${
+                                className={`py-2 px-4 rounded-lg text-xs font-semibold transition-all flex items-center gap-2 whitespace-nowrap cursor-pointer ${
                                     ddaSubTab === 'lista'
-                                        ? 'border-indigo-600 text-indigo-600 font-extrabold'
-                                        : 'border-transparent text-slate-400 hover:text-slate-600 font-bold'
+                                        ? 'bg-white dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 shadow-xs'
+                                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
                                 }`}
                             >
                                 <Landmark size={14} />
@@ -2409,10 +2438,10 @@ const ModuleFinanceiro = ({ initialTab = 1 }) => {
                             </button>
                             <button
                                 onClick={() => setDdaSubTab('reconciliacao')}
-                                className={`py-3 px-6 text-xs font-black uppercase tracking-wider border-b-2 transition-all flex items-center gap-2 ${
+                                className={`py-2 px-4 rounded-lg text-xs font-semibold transition-all flex items-center gap-2 whitespace-nowrap cursor-pointer ${
                                     ddaSubTab === 'reconciliacao'
-                                        ? 'border-indigo-600 text-indigo-600 font-extrabold'
-                                        : 'border-transparent text-slate-400 hover:text-slate-600 font-bold'
+                                        ? 'bg-white dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 shadow-xs'
+                                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
                                 }`}
                             >
                                 <FileBarChart size={14} />
@@ -2420,10 +2449,10 @@ const ModuleFinanceiro = ({ initialTab = 1 }) => {
                             </button>
                             <button
                                 onClick={() => setDdaSubTab('xml')}
-                                className={`py-3 px-6 text-xs font-black uppercase tracking-wider border-b-2 transition-all flex items-center gap-2 ${
+                                className={`py-2 px-4 rounded-lg text-xs font-semibold transition-all flex items-center gap-2 whitespace-nowrap cursor-pointer ${
                                     ddaSubTab === 'xml'
-                                        ? 'border-indigo-600 text-indigo-600 font-extrabold'
-                                        : 'border-transparent text-slate-400 hover:text-slate-600 font-bold'
+                                        ? 'bg-white dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 shadow-xs'
+                                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
                                 }`}
                             >
                                 <FileCode size={14} />
@@ -2431,10 +2460,10 @@ const ModuleFinanceiro = ({ initialTab = 1 }) => {
                             </button>
                             <button
                                 onClick={() => setDdaSubTab('config')}
-                                className={`py-3 px-6 text-xs font-black uppercase tracking-wider border-b-2 transition-all flex items-center gap-2 ${
+                                className={`py-2 px-4 rounded-lg text-xs font-semibold transition-all flex items-center gap-2 whitespace-nowrap cursor-pointer ${
                                     ddaSubTab === 'config'
-                                        ? 'border-indigo-600 text-indigo-600 font-extrabold'
-                                        : 'border-transparent text-slate-400 hover:text-slate-600 font-bold'
+                                        ? 'bg-white dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 shadow-xs'
+                                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
                                 }`}
                             >
                                 <Settings size={14} />
@@ -2449,13 +2478,13 @@ const ModuleFinanceiro = ({ initialTab = 1 }) => {
                             <div className="lg:col-span-8 space-y-6">
                                 
                                 {ddaSubTab === 'lista' && (
-                                    <div className="glass-modern p-6 sm:p-8 rounded-[2.5rem] border border-white/50 space-y-6">
-                                        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                                    <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-5">
+                                        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-4 border-b border-slate-100 dark:border-slate-800">
                                             <div>
-                                                <h3 className="text-xl font-black text-slate-800 tracking-tight flex items-center gap-2">Débito Direto Autorizado (DDA)</h3>
-                                                <p className="text-xs text-slate-400 font-bold uppercase tracking-wider mt-1">Sincronização Integrada Febraban / Bancos Parceiros</p>
+                                                <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100 tracking-tight flex items-center gap-2">Débito Direto Autorizado (DDA)</h3>
+                                                <p className="text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5">Sincronização Integrada Febraban / Bancos Parceiros</p>
                                             </div>
-                                            <div className="flex items-center gap-2">
+                                            <div className="flex items-center gap-2 flex-wrap">
                                                 <button 
                                                     onClick={() => {
                                                         const linha = window.prompt("Cole ou bipe a Linha Digitável do Boleto (47 ou 48 dígitos):");
@@ -2505,7 +2534,7 @@ const ModuleFinanceiro = ({ initialTab = 1 }) => {
                                                         setDdaBoletos((prev: any[]) => [novoBoleto, ...prev]);
                                                         addToast(`Boleto ${bancoNome} R$ ${valorCalculado.toFixed(2)} registrado com sucesso!`, 'success');
                                                     }}
-                                                    className="bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs py-3 px-4 rounded-xl flex items-center gap-1.5 shadow-sm transition-all cursor-pointer"
+                                                    className="bg-slate-800 hover:bg-slate-900 dark:bg-slate-800 dark:hover:bg-slate-700 text-white font-semibold text-xs py-2.5 px-3.5 rounded-xl flex items-center gap-1.5 shadow-xs transition-colors cursor-pointer"
                                                     title="Bipar ou Colar Linha Digitável"
                                                 >
                                                     <QrCode size={14} />
@@ -2514,7 +2543,7 @@ const ModuleFinanceiro = ({ initialTab = 1 }) => {
                                                 <button 
                                                     onClick={handleSondarDda} 
                                                     disabled={ddaChecking}
-                                                    className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs py-3 px-5 rounded-xl flex items-center gap-2 shadow-lg shadow-indigo-500/20 transition-all disabled:opacity-50"
+                                                    className="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs py-2.5 px-4 rounded-xl flex items-center gap-2 shadow-xs transition-colors disabled:opacity-50 cursor-pointer"
                                                 >
                                                     <RefreshCw size={14} className={ddaChecking ? "animate-spin" : ""} />
                                                     {ddaChecking ? "Pesquisando CNPJ..." : "Sondar Débitos no CNPJ"}
@@ -2522,11 +2551,11 @@ const ModuleFinanceiro = ({ initialTab = 1 }) => {
                                             </div>
                                         </div>
 
-                                        <div className="p-3 bg-indigo-50 border border-indigo-100/50 rounded-2xl flex items-start gap-3">
-                                            <div className="p-2 bg-indigo-100 text-indigo-700 rounded-lg mt-0.5"><Info size={16}/></div>
+                                        <div className="p-3.5 bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200/70 dark:border-indigo-900/50 rounded-xl flex items-start gap-3">
+                                            <div className="p-2 bg-indigo-100 dark:bg-indigo-500/20 text-indigo-700 dark:text-indigo-300 rounded-lg shrink-0 mt-0.5"><Info size={15}/></div>
                                             <div className="space-y-0.5">
-                                                <h4 className="text-xs font-bold text-indigo-800">O que é o Banco DDA Integrado?</h4>
-                                                <p className="text-[11px] text-indigo-700 leading-relaxed font-semibold">
+                                                <h4 className="text-xs font-bold text-indigo-900 dark:text-indigo-200">O que é o Banco DDA Integrado?</h4>
+                                                <p className="text-xs text-indigo-800/80 dark:text-indigo-300/80 leading-relaxed">
                                                     O DDA funciona diretamente ligado aos servidores do Banco Central e Febraban. Sempre que qualquer fornecedor registrar um boleto indicando o CNPJ da igreja, este boleto aparece aqui em tempo real. A partir daqui, você pode revisar e importá-lo no Contas a Pagar com apenas um clique!
                                                 </p>
                                             </div>
@@ -2535,76 +2564,76 @@ const ModuleFinanceiro = ({ initialTab = 1 }) => {
                                         {/* Active Boletos Feed */}
                                         <div className="space-y-4">
                                             {filteredDdaBoletos.length === 0 ? (
-                                                <div className="text-center py-10 bg-slate-50 rounded-2xl border border-slate-100">
-                                                    <Landmark size={40} className="mx-auto text-slate-300 mb-2" />
-                                                    <p className="text-sm font-bold text-slate-500">Nenhum boleto encontrado no registro DDA.</p>
-                                                    <p className="text-xs text-slate-400">Clique em "Sondar Débitos no CNPJ" para consultar os registros bancários mais recentes.</p>
+                                                <div className="text-center py-10 bg-slate-50 dark:bg-slate-800/40 rounded-2xl border border-dashed border-slate-200 dark:border-slate-700">
+                                                    <Landmark size={36} className="mx-auto text-slate-300 dark:text-slate-600 mb-2" />
+                                                    <p className="text-sm font-semibold text-slate-600 dark:text-slate-300">Nenhum boleto encontrado no registro DDA.</p>
+                                                    <p className="text-xs text-slate-400 dark:text-slate-500 mt-1">Clique em "Sondar Débitos no CNPJ" para consultar os registros bancários mais recentes.</p>
                                                 </div>
                                             ) : (
-                                                <div className="space-y-4">
+                                                <div className="space-y-3.5">
                                                     {filteredDdaBoletos.map((boleto) => (
                                                         <div 
                                                             key={boleto.id} 
-                                                            className={`p-5 rounded-3xl border transition-all flex flex-col md:flex-row justify-between items-start md:items-center gap-4 ${
+                                                            className={`p-5 rounded-2xl border transition-colors flex flex-col md:flex-row justify-between items-start md:items-center gap-4 ${
                                                                 boleto.status === 'importado' 
-                                                                    ? 'bg-emerald-50/20 md:bg-emerald-50/5 border-emerald-100 opacity-80' 
+                                                                    ? 'bg-emerald-50/30 dark:bg-emerald-950/10 border-emerald-200/70 dark:border-emerald-900/50 opacity-85' 
                                                                     : boleto.status === 'descartado'
-                                                                    ? 'bg-slate-50/10 border-slate-100 opacity-60 line-through'
-                                                                    : 'bg-white border-slate-200/80 shadow-sm hover:border-slate-300'
+                                                                    ? 'bg-slate-50/60 dark:bg-slate-800/30 border-slate-200/70 dark:border-slate-800 opacity-65 line-through'
+                                                                    : 'bg-white dark:bg-slate-900/80 border-slate-200/80 dark:border-slate-800 shadow-xs hover:border-slate-300 dark:hover:border-slate-700'
                                                             }`}
                                                         >
-                                                            <div className="space-y-3 flex-1">
-                                                                <div className="flex flex-wrap items-center gap-2.5">
-                                                                    <span className={`text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full ${
+                                                            <div className="space-y-3 flex-1 min-w-0 w-full">
+                                                                <div className="flex flex-wrap items-center gap-2">
+                                                                    <span className={`text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full ${
                                                                         boleto.status === 'importado'
-                                                                            ? 'bg-emerald-100 text-emerald-800'
+                                                                            ? 'bg-emerald-100 dark:bg-emerald-500/20 text-emerald-800 dark:text-emerald-300'
                                                                             : boleto.status === 'descartado'
-                                                                            ? 'bg-slate-100 text-slate-500'
-                                                                            : 'bg-amber-100 text-amber-800 animate-pulse'
+                                                                            ? 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400'
+                                                                            : 'bg-amber-100 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300'
                                                                     }`}>
                                                                         {boleto.status === 'importado' ? 'Importado / Lançado' : boleto.status === 'descartado' ? 'Ignorado' : 'Aguardando Aprovação'}
                                                                     </span>
-                                                                    <span className="text-[10px] font-extrabold bg-slate-100 text-slate-600 px-2.5 py-1 rounded-full uppercase tracking-wider">
+                                                                    <span className="text-[10px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 px-2.5 py-0.5 rounded-full uppercase tracking-wider">
                                                                         {boleto.tipo}
                                                                     </span>
-                                                                    <span className="text-[10px] font-extrabold bg-indigo-50 text-indigo-700 px-2.5 py-1 rounded-full uppercase tracking-wider">
+                                                                    <span className="text-[10px] font-semibold bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 px-2.5 py-0.5 rounded-full uppercase tracking-wider">
                                                                         {boleto.origem || 'DDA Integrado'}
                                                                     </span>
                                                                 </div>
 
                                                                 <div>
-                                                                    <h4 className="font-extrabold text-slate-800 text-sm md:text-base tracking-tight uppercase leading-snug">{boleto.beneficiario}</h4>
-                                                                    <p className="text-[11px] text-slate-400 font-bold mt-1 uppercase tracking-wider">CNPJ Cedente: {boleto.cnpj_beneficiario}</p>
+                                                                    <h4 className="font-bold text-slate-900 dark:text-slate-100 text-sm md:text-base tracking-tight uppercase leading-snug">{boleto.beneficiario}</h4>
+                                                                    <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium mt-0.5 uppercase tracking-wider tabular-nums">CNPJ Cedente: {boleto.cnpj_beneficiario}</p>
                                                                 </div>
 
                                                                 {/* Ticket Info Row */}
                                                                 <div className="grid grid-cols-2 md:grid-cols-3 gap-4 pt-1 text-xs">
                                                                     <div>
-                                                                        <p className="text-[10px] text-slate-400 font-extrabold uppercase tracking-wide">Vencimento</p>
-                                                                        <p className={`font-black mt-0.5 ${boleto.status === 'pendente' && new Date(boleto.data_vencimento) < new Date() ? 'text-rose-600 font-black' : 'text-slate-700'}`}>
+                                                                        <p className="text-[10px] text-slate-400 dark:text-slate-500 font-semibold uppercase tracking-wide">Vencimento</p>
+                                                                        <p className={`font-bold mt-0.5 tabular-nums ${boleto.status === 'pendente' && new Date(boleto.data_vencimento) < new Date() ? 'text-rose-600 dark:text-rose-400' : 'text-slate-700 dark:text-slate-200'}`}>
                                                                             {formatDateLocal(boleto.data_vencimento)}
                                                                         </p>
                                                                     </div>
                                                                     <div>
-                                                                        <p className="text-[10px] text-slate-400 font-extrabold uppercase tracking-wide">Valor do Débito</p>
-                                                                        <p className="font-black text-slate-700 mt-0.5 text-sm">
+                                                                        <p className="text-[10px] text-slate-400 dark:text-slate-500 font-semibold uppercase tracking-wide">Valor do Débito</p>
+                                                                        <p className="font-bold text-slate-900 dark:text-slate-100 mt-0.5 text-sm tabular-nums">
                                                                             R$ {boleto.valor.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
                                                                         </p>
                                                                     </div>
                                                                     <div className="col-span-2 md:col-span-1">
-                                                                        <p className="text-[10px] text-slate-400 font-extrabold uppercase tracking-wide">Emissão</p>
-                                                                        <p className="font-semibold text-slate-500 mt-0.5">
+                                                                        <p className="text-[10px] text-slate-400 dark:text-slate-500 font-semibold uppercase tracking-wide">Emissão</p>
+                                                                        <p className="font-medium text-slate-600 dark:text-slate-400 mt-0.5 tabular-nums">
                                                                             {formatDateLocal(boleto.data_emissao)}
                                                                         </p>
                                                                     </div>
                                                                 </div>
 
                                                                 {/* Digital Line / Code Bar */}
-                                                                <div className="p-2.5 bg-slate-50 border border-slate-100 rounded-xl flex items-center justify-between text-xs font-mono text-slate-600 mt-2 gap-3 group">
-                                                                    <span className="truncate tracking-tighter" title="Copiar código de barras">{boleto.linha_digitavel}</span>
+                                                                <div className="p-2.5 bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70 rounded-xl flex items-center justify-between text-xs font-mono text-slate-600 dark:text-slate-300 mt-2 gap-3 tabular-nums">
+                                                                    <span className="truncate tracking-tight" title="Copiar código de barras">{boleto.linha_digitavel}</span>
                                                                     <button 
                                                                         onClick={() => { copyToClipboard(boleto.linha_digitavel); addToast("Linha digitável copiada para a área de transferência!", "success"); }}
-                                                                        className="text-indigo-600 hover:text-indigo-800 font-bold hover:bg-indigo-50 p-1.5 rounded-lg border border-transparent hover:border-indigo-100 shrink-0 transition-colors" 
+                                                                        className="text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-300 font-semibold hover:bg-indigo-50 dark:hover:bg-indigo-500/15 p-1.5 rounded-lg shrink-0 transition-colors cursor-pointer" 
                                                                         title="Copiar Código"
                                                                     >
                                                                         <Copy size={13} />
@@ -2613,28 +2642,28 @@ const ModuleFinanceiro = ({ initialTab = 1 }) => {
                                                             </div>
 
                                                             {/* Direct Actions */}
-                                                            <div className="flex md:flex-col gap-2 w-full md:w-auto shrink-0 border-t md:border-t-0 pt-4 md:pt-0 border-slate-100">
+                                                            <div className="flex md:flex-col gap-2 w-full md:w-auto shrink-0 border-t md:border-t-0 pt-3.5 md:pt-0 border-slate-100 dark:border-slate-800">
                                                                 {boleto.status === 'pendente' ? (
                                                                     <>
                                                                         <button 
                                                                             onClick={() => handleLancarDdaParaFinanceiro(boleto)}
-                                                                            className="flex-1 md:flex-initial py-2.5 px-4 bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold rounded-xl transition-all shadow-md shadow-emerald-500/10 flex items-center justify-center gap-1.5 hover:-translate-y-0.5"
+                                                                            className="flex-1 md:flex-initial py-2.5 px-4 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-xl transition-colors shadow-xs flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap"
                                                                         >
                                                                             <Check size={14}/> Lançar no Contas a Pagar
                                                                         </button>
                                                                         <button 
                                                                             onClick={() => handleDescartarDda(boleto.id)}
-                                                                            className="flex-1 md:flex-initial py-2.5 px-4 bg-white hover:bg-rose-50 text-slate-500 hover:text-rose-600 border border-slate-200 hover:border-rose-200 text-xs font-bold rounded-xl transition-all flex items-center justify-center gap-1.5"
+                                                                            className="flex-1 md:flex-initial py-2.5 px-4 bg-white dark:bg-slate-800 hover:bg-rose-50 dark:hover:bg-rose-500/10 text-slate-600 dark:text-slate-300 hover:text-rose-600 dark:hover:text-rose-400 border border-slate-200 dark:border-slate-700 hover:border-rose-200 dark:hover:border-rose-800 text-xs font-semibold rounded-xl transition-colors flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap"
                                                                         >
                                                                             <X size={14}/> Ignorar Boleto
                                                                         </button>
                                                                     </>
                                                                 ) : boleto.status === 'importado' ? (
-                                                                    <div className="flex items-center gap-1.5 text-xs text-emerald-600 font-bold bg-emerald-50 border border-emerald-100 p-2.5 rounded-xl justify-center w-full">
+                                                                    <div className="flex items-center gap-1.5 text-xs text-emerald-700 dark:text-emerald-300 font-semibold bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200/70 dark:border-emerald-800/60 p-2.5 rounded-xl justify-center w-full whitespace-nowrap">
                                                                         <CheckCircle size={15}/> Lançado no Financeiro
                                                                     </div>
                                                                 ) : (
-                                                                    <div className="flex items-center gap-1.5 text-xs text-slate-500 font-bold bg-slate-50 border border-slate-100 p-2.5 rounded-xl justify-center w-full">
+                                                                    <div className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 font-semibold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 p-2.5 rounded-xl justify-center w-full whitespace-nowrap">
                                                                         <X size={15}/> Boleto Ignorado
                                                                     </div>
                                                                 )}
@@ -2649,32 +2678,32 @@ const ModuleFinanceiro = ({ initialTab = 1 }) => {
 
                                 {/* RECONCILIATION MATRICIAL CROSSING REPORT TAB */}
                                 {ddaSubTab === 'reconciliacao' && (
-                                    <div className="glass-modern p-6 sm:p-8 rounded-[2.5rem] border border-white/50 space-y-6 animate-entrance">
-                                        <div>
-                                            <h3 className="text-xl font-black text-slate-800 tracking-tight flex items-center gap-2">
-                                                <FileBarChart size={20} className="text-indigo-600" />
+                                    <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-6 animate-entrance">
+                                        <div className="pb-4 border-b border-slate-100 dark:border-slate-800">
+                                            <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100 tracking-tight flex items-center gap-2">
+                                                <FileBarChart size={18} className="text-indigo-600 dark:text-indigo-400" />
                                                 Relatório de Conciliação Cruzada e Inadimplência
                                             </h3>
-                                            <p className="text-xs text-slate-400 font-bold uppercase tracking-wider mt-1">
+                                            <p className="text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5">
                                                 Cruzamento do faturamento DDA ativo com o diário ledger para auditar omissões e duplicidades
                                             </p>
                                         </div>
 
                                         {/* PAINEL DE ALERTA DE LIQUIDEZ INTELIGENTE */}
-                                        <div className={`p-4 border rounded-3xl ${
+                                        <div className={`p-4 border rounded-2xl ${
                                             liquidityRatio < 1.0 
-                                                ? 'bg-rose-50/80 border-rose-200/50 text-rose-800' 
-                                                : 'bg-emerald-50/80 border-emerald-200/50 text-emerald-800'
-                                        } flex flex-col md:flex-row items-start md:items-center justify-between gap-4 shadow-sm`}>
+                                                ? 'bg-rose-50/70 dark:bg-rose-950/25 border-rose-200 dark:border-rose-800/60 text-rose-900 dark:text-rose-200' 
+                                                : 'bg-emerald-50/70 dark:bg-emerald-950/25 border-emerald-200 dark:border-emerald-800/60 text-emerald-900 dark:text-emerald-200'
+                                        } flex flex-col md:flex-row items-start md:items-center justify-between gap-4`}>
                                             <div className="flex items-start gap-3">
-                                                <div className={`p-2 rounded-xl mt-0.5 ${liquidityRatio < 1.0 ? 'bg-rose-100' : 'bg-emerald-100'}`}>
-                                                    {liquidityRatio < 1.0 ? <AlertTriangle className="text-rose-600" size={20} /> : <CheckCircle className="text-emerald-600" size={20} />}
+                                                <div className={`p-2 rounded-xl mt-0.5 shrink-0 ${liquidityRatio < 1.0 ? 'bg-rose-100 dark:bg-rose-500/20' : 'bg-emerald-100 dark:bg-emerald-500/20'}`}>
+                                                    {liquidityRatio < 1.0 ? <AlertTriangle className="text-rose-600 dark:text-rose-400" size={18} /> : <CheckCircle className="text-emerald-600 dark:text-emerald-400" size={18} />}
                                                 </div>
                                                 <div>
-                                                    <h4 className="font-extrabold text-sm uppercase tracking-wide">
+                                                    <h4 className="font-bold text-xs uppercase tracking-wider">
                                                         {liquidityRatio < 1.0 ? 'ALERTA DE LIQUIDEZ CRÍTICA' : 'LIQUIDEZ OPERACIONAL SAUDÁVEL'}
                                                     </h4>
-                                                    <p className="text-xs opacity-90 mt-0.5">
+                                                    <p className="text-xs opacity-90 mt-1 leading-relaxed">
                                                         {liquidityRatio < 1.0 
                                                             ? 'Atenção! As cobranças DDA mapeadas no CNPJ para os próximos dias excedem o histórico médio de entradas dízimos/ofertas. Priorize alongamentos ou use o fundo de reserva da igreja.' 
                                                             : 'Excelente paridade de fluxo. O volume previsto de dízimos e ofertas ordinárias cobre as obrigações no banco.'
@@ -2682,19 +2711,19 @@ const ModuleFinanceiro = ({ initialTab = 1 }) => {
                                                     </p>
                                                 </div>
                                             </div>
-                                            <div className="text-right whitespace-nowrap bg-white/80 px-4 py-2 rounded-2xl border border-inherit">
-                                                <span className="text-[10px] font-bold uppercase block text-slate-400">Relação de Caixa</span>
-                                                <span className={`text-base font-black ${liquidityRatio < 1.0 ? 'text-rose-600' : 'text-emerald-600'}`}>
+                                            <div className="text-right whitespace-nowrap bg-white dark:bg-slate-900 px-4 py-2 rounded-xl border border-slate-200/80 dark:border-slate-700 shrink-0">
+                                                <span className="text-[10px] font-semibold uppercase block text-slate-400 dark:text-slate-500">Relação de Caixa</span>
+                                                <span className={`text-base font-bold tabular-nums ${liquidityRatio < 1.0 ? 'text-rose-600 dark:text-rose-400' : 'text-emerald-600 dark:text-emerald-400'}`}>
                                                     {liquidityRatio.toFixed(2)}x Cobertura
                                                 </span>
                                             </div>
                                         </div>
 
                                         {/* COMPARATIVO DE FLUXO DIÁRIO DDA VS ENTRADAS LANÇADAS */}
-                                        <div className="p-5 bg-white border border-slate-200/60 rounded-[2rem] shadow-sm">
+                                        <div className="p-5 bg-slate-50/50 dark:bg-slate-800/40 border border-slate-200/70 dark:border-slate-800 rounded-2xl">
                                             <div className="mb-4">
-                                                <h4 className="font-extrabold text-slate-700 text-xs uppercase tracking-wider">Fluxo Comparativo DDA vs Entradas da Semana</h4>
-                                                <p className="text-[10px] text-slate-400 font-bold uppercase tracking-wide">Estimativa de liquidez por dia útil contra as obrigações ativas do sacado eletrônico</p>
+                                                <h4 className="font-bold text-slate-800 dark:text-slate-100 text-xs uppercase tracking-wider">Fluxo Comparativo DDA vs Entradas da Semana</h4>
+                                                <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Estimativa de liquidez por dia útil contra as obrigações ativas do sacado eletrônico</p>
                                             </div>
                                             <div className="h-64 w-full">
                                                 <ResponsiveContainer width="100%" height="100%">
@@ -2721,51 +2750,51 @@ const ModuleFinanceiro = ({ initialTab = 1 }) => {
                                             </div>
                                         </div>
 
-                                        <div className="p-4 bg-slate-55 border border-slate-200 rounded-3xl grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
-                                            <div className="p-3 bg-white rounded-2xl shadow-xs">
-                                                <p className="text-[10px] font-black text-emerald-600 uppercase">Totalmente Conciliados</p>
-                                                <h4 className="text-xl font-black text-slate-850 mt-1">
+                                        <div className="p-3.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-800 rounded-2xl grid grid-cols-1 md:grid-cols-3 gap-3 text-center">
+                                            <div className="p-3 bg-white dark:bg-slate-900 rounded-xl border border-slate-200/60 dark:border-slate-800">
+                                                <p className="text-[10px] font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider">Totalmente Conciliados</p>
+                                                <h4 className="text-xl font-bold text-slate-900 dark:text-slate-100 mt-1 tabular-nums">
                                                     {cruzarDdaComFinanceiro().filter(r => r.statusReconciled === 'conciliado').length}
                                                 </h4>
                                             </div>
-                                            <div className="p-3 bg-white rounded-2xl shadow-xs">
-                                                <p className="text-[10px] font-black text-amber-600 uppercase">Lançados / Ag. Liquidação</p>
-                                                <h4 className="text-xl font-black text-slate-850 mt-1">
+                                            <div className="p-3 bg-white dark:bg-slate-900 rounded-xl border border-slate-200/60 dark:border-slate-800">
+                                                <p className="text-[10px] font-bold text-amber-600 dark:text-amber-400 uppercase tracking-wider">Lançados / Ag. Liquidação</p>
+                                                <h4 className="text-xl font-bold text-slate-900 dark:text-slate-100 mt-1 tabular-nums">
                                                     {cruzarDdaComFinanceiro().filter(r => r.statusReconciled === 'pendente_lancado').length}
                                                 </h4>
                                             </div>
-                                            <div className="p-3 bg-white rounded-2xl shadow-xs">
-                                                <p className="text-[10px] font-black text-rose-600 uppercase">Não Lançados (Divergências)</p>
-                                                <h4 className="text-xl font-black text-slate-850 mt-1">
+                                            <div className="p-3 bg-white dark:bg-slate-900 rounded-xl border border-slate-200/60 dark:border-slate-800">
+                                                <p className="text-[10px] font-bold text-rose-600 dark:text-rose-400 uppercase tracking-wider">Não Lançados (Divergências)</p>
+                                                <h4 className="text-xl font-bold text-slate-900 dark:text-slate-100 mt-1 tabular-nums">
                                                     {cruzarDdaComFinanceiro().filter(r => r.statusReconciled === 'desconciliado').length}
                                                 </h4>
                                             </div>
                                         </div>
 
-                                        <div className="space-y-4">
+                                        <div className="space-y-3.5">
                                             {cruzarDdaComFinanceiro().length === 0 ? (
-                                                <p className="text-sm text-slate-400 italic text-center py-8">Nenhum faturamento DDA disponível para cruzamento auditorial no momento.</p>
+                                                <p className="text-sm text-slate-400 dark:text-slate-500 italic text-center py-8">Nenhum faturamento DDA disponível para cruzamento auditorial no momento.</p>
                                             ) : (
                                                 cruzarDdaComFinanceiro().map(({ boleto, statusReconciled, matchedRecord }) => (
-                                                    <div key={boleto.id} className="p-5 bg-white border border-slate-200 rounded-3xl shadow-xs hover:border-slate-300 transition-colors space-y-4">
-                                                        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-3 border-b border-slate-100 pb-3">
+                                                    <div key={boleto.id} className="p-5 bg-white dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-xs hover:border-slate-300 dark:hover:border-slate-700 transition-colors space-y-4">
+                                                        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-3 border-b border-slate-100 dark:border-slate-800 pb-3">
                                                             <div>
-                                                                <h4 className="font-extrabold text-slate-800 text-sm uppercase">{boleto.beneficiario}</h4>
-                                                                <p className="text-[10px] text-slate-400 font-extrabold uppercase mt-1">Fatura no CNPJ: R$ {boleto.valor.toLocaleString('pt-BR', { minimumFractionDigits: 2 })} • Venc: {formatDateLocal(boleto.data_vencimento)}</p>
+                                                                <h4 className="font-bold text-slate-900 dark:text-slate-100 text-sm uppercase">{boleto.beneficiario}</h4>
+                                                                <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium mt-0.5 tabular-nums">Fatura no CNPJ: R$ {boleto.valor.toLocaleString('pt-BR', { minimumFractionDigits: 2 })} • Venc: {formatDateLocal(boleto.data_vencimento)}</p>
                                                             </div>
                                                             <div>
                                                                 {statusReconciled === 'conciliado' && (
-                                                                    <span className="text-[10px] font-black bg-emerald-100 text-emerald-800 px-3 py-1.5 rounded-full flex items-center gap-1 uppercase tracking-wider">
+                                                                    <span className="text-[10px] font-bold bg-emerald-100 dark:bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 px-3 py-1 rounded-full flex items-center gap-1 uppercase tracking-wider">
                                                                         <CheckCircle size={12}/> Totalmente Conciliado
                                                                     </span>
                                                                 )}
                                                                 {statusReconciled === 'pendente_lancado' && (
-                                                                    <span className="text-[10px] font-black bg-amber-100 text-amber-800 px-3 py-1.5 rounded-full flex items-center gap-1 uppercase tracking-wider">
+                                                                    <span className="text-[10px] font-bold bg-amber-100 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300 px-3 py-1 rounded-full flex items-center gap-1 uppercase tracking-wider">
                                                                         <AlertCircle size={12}/> Lançado mas Pendente
                                                                     </span>
                                                                 )}
                                                                 {statusReconciled === 'desconciliado' && (
-                                                                    <span className="text-[10px] font-black bg-rose-100 text-rose-800 px-3 py-1.5 rounded-full flex items-center gap-1 uppercase tracking-wider animate-pulse">
+                                                                    <span className="text-[10px] font-bold bg-rose-100 dark:bg-rose-500/20 text-rose-800 dark:text-rose-300 px-3 py-1 rounded-full flex items-center gap-1 uppercase tracking-wider">
                                                                         <AlertTriangle size={12}/> Não Conciliado (Ausente)
                                                                     </span>
                                                                 )}
@@ -2773,48 +2802,48 @@ const ModuleFinanceiro = ({ initialTab = 1 }) => {
                                                         </div>
 
                                                         {/* Status Detailed Comparison row */}
-                                                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-semibold">
-                                                            <div className="p-3 bg-slate-50 rounded-2xl border border-slate-200/50">
-                                                                <p className="text-[9px] font-black text-slate-400 uppercase tracking-widest">Cobrança Bancária (DDA)</p>
-                                                                <ul className="space-y-1 mt-2 text-slate-700">
-                                                                    <li>CNPJ Cedente: <code className="text-slate-900 font-bold">{boleto.cnpj_beneficiario}</code></li>
-                                                                    <li>Data Emissão: <strong className="text-slate-800">{formatDateLocal(boleto.data_emissao)}</strong></li>
-                                                                    <li>Ação Origem: <span className="font-bold text-indigo-600 bg-indigo-50 px-1.5 py-0.5 rounded">{boleto.origem || 'DDA Sincronismo'}</span></li>
+                                                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                                                            <div className="p-3.5 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-slate-200/60 dark:border-slate-700/60">
+                                                                <p className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">Cobrança Bancária (DDA)</p>
+                                                                <ul className="space-y-1.5 mt-2 text-slate-600 dark:text-slate-300">
+                                                                    <li>CNPJ Cedente: <code className="text-slate-900 dark:text-slate-100 font-semibold tabular-nums">{boleto.cnpj_beneficiario}</code></li>
+                                                                    <li>Data Emissão: <strong className="text-slate-800 dark:text-slate-100 tabular-nums">{formatDateLocal(boleto.data_emissao)}</strong></li>
+                                                                    <li>Ação Origem: <span className="font-semibold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-500/15 px-1.5 py-0.5 rounded">{boleto.origem || 'DDA Sincronismo'}</span></li>
                                                                 </ul>
                                                             </div>
 
-                                                            <div className={`p-3 rounded-2xl border ${matchedRecord ? 'bg-slate-50 border-slate-200/50' : 'bg-rose-50/20 border-rose-100'}`}>
-                                                                <p className="text-[9px] font-black text-slate-400 uppercase tracking-widest">Lancamento Razão Interno</p>
+                                                            <div className={`p-3.5 rounded-xl border ${matchedRecord ? 'bg-slate-50 dark:bg-slate-800/60 border-slate-200/60 dark:border-slate-700/60' : 'bg-rose-50/40 dark:bg-rose-950/20 border-rose-200/70 dark:border-rose-900/50'}`}>
+                                                                <p className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">Lançamento Razão Interno</p>
                                                                 {matchedRecord ? (
-                                                                    <ul className="space-y-1 mt-2 text-slate-700">
-                                                                        <li className="truncate">Descrição: <strong className="text-slate-800 underline">{matchedRecord.descricao}</strong></li>
-                                                                        <li>Valor Balanço: <strong className="text-indigo-600">R$ {parseFloat(matchedRecord.valor || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</strong></li>
-                                                                        <li>Data Registro: <strong className="text-slate-800">{formatDateLocal(matchedRecord.data_competencia)}</strong></li>
+                                                                    <ul className="space-y-1.5 mt-2 text-slate-600 dark:text-slate-300">
+                                                                        <li className="truncate">Descrição: <strong className="text-slate-800 dark:text-slate-100">{matchedRecord.descricao}</strong></li>
+                                                                        <li>Valor Balanço: <strong className="text-indigo-600 dark:text-indigo-400 tabular-nums">R$ {parseFloat(matchedRecord.valor || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</strong></li>
+                                                                        <li>Data Registro: <strong className="text-slate-800 dark:text-slate-100 tabular-nums">{formatDateLocal(matchedRecord.data_competencia)}</strong></li>
                                                                     </ul>
                                                                 ) : (
                                                                     <div className="h-full flex flex-col justify-center py-2">
-                                                                        <p className="text-xs text-rose-600 font-bold flex items-center gap-1">
+                                                                        <p className="text-xs text-rose-600 dark:text-rose-400 font-semibold flex items-center gap-1">
                                                                             <X size={14}/> Nenhum lançamento coincidente
                                                                         </p>
-                                                                        <p className="text-[10px] text-slate-400 mt-1 font-semibold leading-tight">Este boleto não está lançado em contas a pagar. Risco de interrupção de serviço.</p>
+                                                                        <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 leading-tight">Este boleto não está lançado em contas a pagar. Risco de interrupção de serviço.</p>
                                                                     </div>
                                                                 )}
                                                             </div>
                                                         </div>
 
                                                         {/* Interactive Reconciliation Actions */}
-                                                        <div className="flex gap-2 justify-end pt-2 border-t border-slate-50">
+                                                        <div className="flex flex-wrap gap-2 justify-end pt-2 border-t border-slate-100 dark:border-slate-800">
                                                             {statusReconciled === 'desconciliado' && (
                                                                 <>
                                                                     <button 
                                                                         onClick={() => handleCriarEConciliarSaida(boleto, false)}
-                                                                        className="py-2 px-4 bg-amber-500 hover:bg-amber-600 text-white text-xs font-black rounded-xl transition-all shadow-md shadow-amber-500/10 flex items-center gap-1.5"
+                                                                        className="py-2 px-3.5 bg-amber-500 hover:bg-amber-600 text-white text-xs font-semibold rounded-xl transition-colors shadow-xs flex items-center gap-1.5 cursor-pointer"
                                                                     >
                                                                         <Check size={14}/> Agendar Lançamento
                                                                     </button>
                                                                     <button 
                                                                         onClick={() => handleCriarEConciliarSaida(boleto, true)}
-                                                                        className="py-2 px-4 bg-indigo-600 hover:bg-slate-900 text-white text-xs font-black rounded-xl transition-all shadow-md shadow-indigo-500/10 flex items-center gap-1.5"
+                                                                        className="py-2 px-3.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded-xl transition-colors shadow-xs flex items-center gap-1.5 cursor-pointer"
                                                                     >
                                                                         <CheckCircle size={14}/> Criar Pronta-Conciliação (Já Pago)
                                                                     </button>
@@ -2823,13 +2852,13 @@ const ModuleFinanceiro = ({ initialTab = 1 }) => {
                                                             {statusReconciled === 'pendente_lancado' && matchedRecord && (
                                                                 <button 
                                                                     onClick={() => handleLiquidarMatchExistente(matchedRecord)}
-                                                                    className="py-2 px-4 bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-black rounded-xl transition-all shadow-md flex items-center gap-1.5"
+                                                                    className="py-2 px-3.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-xl transition-colors shadow-xs flex items-center gap-1.5 cursor-pointer"
                                                                 >
                                                                     <CheckCircle size={14}/> Liquidar Pagamento Pendente
                                                                 </button>
                                                             )}
                                                             {statusReconciled === 'conciliado' && (
-                                                                <span className="text-xs font-bold text-emerald-600 bg-emerald-50 px-3 py-1.5 rounded-xl border border-emerald-100 flex items-center gap-1">
+                                                                <span className="text-xs font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-500/15 px-3 py-1.5 rounded-xl border border-emerald-200/70 dark:border-emerald-800/60 flex items-center gap-1.5">
                                                                     <CheckCircle size={14}/> Auditoria OK — Sem Ações Necessárias
                                                                 </span>
                                                             )}
@@ -2843,38 +2872,38 @@ const ModuleFinanceiro = ({ initialTab = 1 }) => {
 
                                 {/* XML INVOICE PARSING AND REMITTANCE IMPORT UTILITIES */}
                                 {ddaSubTab === 'xml' && (
-                                    <div className="glass-modern p-6 sm:p-8 rounded-[2.5rem] border border-white/50 space-y-6 animate-entrance">
-                                        <div>
-                                            <h3 className="text-xl font-black text-slate-800 tracking-tight flex items-center gap-2">
-                                                <FileCode size={20} className="text-indigo-600" />
+                                    <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-6 animate-entrance">
+                                        <div className="pb-4 border-b border-slate-100 dark:border-slate-800">
+                                            <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100 tracking-tight flex items-center gap-2">
+                                                <FileCode size={18} className="text-indigo-600 dark:text-indigo-400" />
                                                 Processador de Arquivos XML / NF-e
                                             </h3>
-                                            <p className="text-xs text-slate-400 font-bold uppercase tracking-wider mt-1">
-                                                Extraia e crie lançamentos automotivos colando ordens de faturamento ou remessas XML oficiais
+                                            <p className="text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5">
+                                                Extraia e crie lançamentos automáticos colando ordens de faturamento ou remessas XML oficiais
                                             </p>
                                         </div>
 
-                                        <div className="p-3 bg-indigo-50 border border-indigo-100/50 rounded-2xl flex items-start gap-3 text-xs text-indigo-800 font-semibold">
-                                            <div className="p-2 bg-indigo-100 text-indigo-700 rounded-lg"><Upload size={16}/></div>
+                                        <div className="p-3.5 bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200/70 dark:border-indigo-900/50 rounded-xl flex items-start gap-3 text-xs text-indigo-900 dark:text-indigo-200 leading-relaxed">
+                                            <div className="p-2 bg-indigo-100 dark:bg-indigo-500/20 text-indigo-700 dark:text-indigo-300 rounded-lg shrink-0"><Upload size={15}/></div>
                                             <div>
                                                 <p>O sistema suporta formato de nota fiscal eletrônica XML (NF-e, CT-e, NFS-e) e faturamentos de concessionárias nacionais. Envie o arquivo XML ou mude para entrada livre copiando e colando os metadados textuais.</p>
                                             </div>
                                         </div>
 
                                         <div className="space-y-4">
-                                            <label className="block text-xs font-black text-slate-700 uppercase tracking-wider">Colar Código XML Literal</label>
+                                            <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">Colar Código XML Literal</label>
                                             <textarea 
                                                 value={xmlPasteText}
                                                 onChange={(e) => setXmlPasteText(e.target.value)}
                                                 placeholder={`Ex: <nfeProc xmlns="http://www.portalfiscal.inf.br/nfe" versao="4.00">\n  <emit><xNome>CENTRAL DISTRIBUIDORA LTDA</xNome><CNPJ>01234567000101</CNPJ></emit>\n  <dest><CNPJ>${db.igreja?.cnpj || '12345678000190'}</CNPJ></dest>\n  <vNF>1542.90</vNF>\n  <dVenc>2026-07-15</dVenc>\n</nfeProc>`}
-                                                className="w-full bg-slate-50 border border-slate-200/80 rounded-2xl p-4 text-xs font-mono outline-none focus:ring-2 focus:ring-indigo-500 min-h-[160px] text-slate-800 shadow-inner"
+                                                className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl p-4 text-xs font-mono outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500 min-h-[160px] text-slate-800 dark:text-slate-100 placeholder:text-slate-400 transition-colors"
                                             />
 
                                             <div className="flex flex-col sm:flex-row gap-3">
                                                 {/* File Picking Dropzone Simulation for XML */}
-                                                <div className="flex-1 border border-dashed border-slate-200 hover:border-indigo-400 bg-white hover:bg-indigo-50/20 p-4 rounded-2xl flex flex-col items-center justify-center text-center cursor-pointer relative transition-colors group">
-                                                    <FileCode size={24} className="text-slate-400 group-hover:text-indigo-600 mb-1 shrink-0" />
-                                                    <span className="text-[10px] font-black text-slate-600 group-hover:text-indigo-900 uppercase">Selecionar XML Local (.xml)</span>
+                                                <div className="flex-1 border border-dashed border-slate-300 dark:border-slate-700 hover:border-indigo-400 dark:hover:border-indigo-500 bg-slate-50/50 dark:bg-slate-800/40 hover:bg-indigo-50/30 dark:hover:bg-indigo-950/20 p-4 rounded-xl flex flex-col items-center justify-center text-center cursor-pointer relative transition-colors group">
+                                                    <FileCode size={22} className="text-slate-400 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 mb-1 shrink-0 transition-colors" />
+                                                    <span className="text-[11px] font-semibold text-slate-600 dark:text-slate-300 group-hover:text-indigo-700 dark:group-hover:text-indigo-300 uppercase tracking-wide">Selecionar XML Local (.xml)</span>
                                                     <input 
                                                         type="file" 
                                                         accept=".xml" 
@@ -2917,7 +2946,7 @@ const ModuleFinanceiro = ({ initialTab = 1 }) => {
                                                                 addToast("Estrutura XML inválida ou dados vitais não encontrados.", "error");
                                                             }
                                                         }}
-                                                        className="py-3 px-5 bg-indigo-600 hover:bg-slate-900 text-white font-extrabold text-xs rounded-xl shadow-md transition-all uppercase tracking-wider flex items-center justify-center gap-1.5"
+                                                        className="py-2.5 px-5 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs rounded-xl shadow-xs transition-colors uppercase tracking-wider flex items-center justify-center gap-1.5 cursor-pointer"
                                                     >
                                                         <Sparkles size={14} /> Extrair do XML
                                                     </button>
@@ -2925,7 +2954,7 @@ const ModuleFinanceiro = ({ initialTab = 1 }) => {
                                                     {xmlParsedBoleto && (
                                                         <button 
                                                             onClick={() => { setXmlPasteText(''); setXmlParsedBoleto(null); }}
-                                                            className="py-2 px-5 bg-white border border-slate-200 hover:bg-slate-50 text-slate-500 font-extrabold text-xs rounded-xl"
+                                                            className="py-2 px-5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 font-semibold text-xs rounded-xl transition-colors cursor-pointer"
                                                         >
                                                             Limpar Resultados
                                                         </button>
@@ -2936,63 +2965,63 @@ const ModuleFinanceiro = ({ initialTab = 1 }) => {
 
                                         {/* XML Parsed Feedback Preview Block */}
                                         {xmlParsedBoleto && (
-                                            <div className="p-5 bg-indigo-50/40 border border-indigo-100 rounded-3xl space-y-4 animate-entrance">
-                                                <div className="flex justify-between items-start">
-                                                    <div className="flex items-center gap-2">
-                                                        <div className="p-2 bg-indigo-100 text-indigo-700 rounded-lg"><CheckCircle size={16}/></div>
+                                            <div className="p-5 bg-indigo-50/50 dark:bg-indigo-950/20 border border-indigo-200/70 dark:border-indigo-900/50 rounded-2xl space-y-4 animate-entrance">
+                                                <div className="flex justify-between items-start gap-3">
+                                                    <div className="flex items-center gap-2.5">
+                                                        <div className="p-2 bg-indigo-100 dark:bg-indigo-500/20 text-indigo-700 dark:text-indigo-300 rounded-lg"><CheckCircle size={16}/></div>
                                                         <div>
-                                                            <h4 className="font-extrabold text-slate-850 text-sm">Estrutura XML Validada</h4>
-                                                            <p className="text-[10px] text-slate-400 font-bold uppercase">Documento fiscal traduzido com sucesso</p>
+                                                            <h4 className="font-bold text-slate-900 dark:text-slate-100 text-sm">Estrutura XML Validada</h4>
+                                                            <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Documento fiscal traduzido com sucesso</p>
                                                         </div>
                                                     </div>
-                                                    <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
+                                                    <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 shrink-0">
                                                         Pronto p/ Lançamento
                                                     </span>
                                                 </div>
 
-                                                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-semibold">
+                                                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
                                                     <div className="space-y-1">
-                                                        <p className="text-[10px] text-slate-400 font-extrabold uppercase">Emitente / Credor</p>
-                                                        <p className="font-extrabold text-slate-800 uppercase">{xmlParsedBoleto.beneficiario}</p>
-                                                        <p className="text-[10px] text-slate-500 font-bold">CNPJ: {xmlParsedBoleto.cnpj_beneficiario}</p>
+                                                        <p className="text-[10px] text-slate-400 dark:text-slate-500 font-bold uppercase tracking-wider">Emitente / Credor</p>
+                                                        <p className="font-bold text-slate-900 dark:text-slate-100 uppercase">{xmlParsedBoleto.beneficiario}</p>
+                                                        <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium tabular-nums">CNPJ: {xmlParsedBoleto.cnpj_beneficiario}</p>
                                                     </div>
 
                                                     <div className="space-y-1">
-                                                        <p className="text-[10px] text-slate-400 font-extrabold uppercase">Destinatário / Pagador</p>
-                                                        <p className="font-bold text-slate-700">{xmlParsedBoleto.pagador || 'Igreja / Congregação'}</p>
-                                                        <div className="flex items-center gap-1.5 mt-0.5">
-                                                            <span className="text-[10px] font-bold text-slate-500">CNPJ Pagador: {xmlParsedBoleto.cnpj_pagador || 'Não Extraído'}</span>
+                                                        <p className="text-[10px] text-slate-400 dark:text-slate-500 font-bold uppercase tracking-wider">Destinatário / Pagador</p>
+                                                        <p className="font-semibold text-slate-800 dark:text-slate-200">{xmlParsedBoleto.pagador || 'Igreja / Congregação'}</p>
+                                                        <div className="flex flex-wrap items-center gap-1.5 mt-0.5">
+                                                            <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 tabular-nums">CNPJ Pagador: {xmlParsedBoleto.cnpj_pagador || 'Não Extraído'}</span>
                                                             {xmlParsedBoleto.cnpj_pagador?.includes(db.igreja?.cnpj?.substring(0, 10)) && (
-                                                                <span className="text-[8px] bg-emerald-100 text-emerald-800 font-black px-1.5 rounded uppercase">Bate com a Igreja</span>
+                                                                <span className="text-[9px] bg-emerald-100 dark:bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 font-bold px-1.5 py-0.5 rounded uppercase">Bate com a Igreja</span>
                                                             )}
                                                         </div>
                                                     </div>
 
-                                                    <div className="pt-2 border-t border-indigo-100">
-                                                        <p className="text-[10px] text-slate-400 font-extrabold uppercase">Importe do Título</p>
-                                                        <p className="text-base font-black text-slate-850 mt-0.5">R$ {xmlParsedBoleto.valor.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</p>
+                                                    <div className="pt-3 border-t border-indigo-200/60 dark:border-indigo-900/50">
+                                                        <p className="text-[10px] text-slate-400 dark:text-slate-500 font-bold uppercase tracking-wider">Importe do Título</p>
+                                                        <p className="text-base font-bold text-slate-900 dark:text-slate-100 mt-0.5 tabular-nums">R$ {xmlParsedBoleto.valor.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</p>
                                                     </div>
 
-                                                    <div className="pt-2 border-t border-indigo-100">
-                                                        <p className="text-[10px] text-slate-400 font-extrabold uppercase">Ficha Temporal</p>
-                                                        <p className="text-xs font-bold text-slate-750 mt-1">Emissão: <strong className="text-slate-800">{formatDateLocal(xmlParsedBoleto.data_emissao)}</strong></p>
-                                                        <p className="text-xs font-bold text-slate-755">Vencimento: <strong className="text-rose-600 font-extrabold">{formatDateLocal(xmlParsedBoleto.data_vencimento)}</strong></p>
+                                                    <div className="pt-3 border-t border-indigo-200/60 dark:border-indigo-900/50 space-y-0.5">
+                                                        <p className="text-[10px] text-slate-400 dark:text-slate-500 font-bold uppercase tracking-wider">Ficha Temporal</p>
+                                                        <p className="text-xs font-medium text-slate-600 dark:text-slate-300 mt-1 tabular-nums">Emissão: <strong className="text-slate-900 dark:text-slate-100">{formatDateLocal(xmlParsedBoleto.data_emissao)}</strong></p>
+                                                        <p className="text-xs font-medium text-slate-600 dark:text-slate-300 tabular-nums">Vencimento: <strong className="text-rose-600 dark:text-rose-400">{formatDateLocal(xmlParsedBoleto.data_vencimento)}</strong></p>
                                                     </div>
                                                 </div>
 
                                                 {xmlParsedBoleto.linha_digitavel && (
-                                                    <div className="p-2.5 bg-white border border-slate-200/50 rounded-xl text-xs font-mono flex items-center justify-between text-slate-600">
+                                                    <div className="p-2.5 bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-700 rounded-xl text-xs font-mono flex items-center justify-between text-slate-600 dark:text-slate-300 tabular-nums">
                                                         <span className="truncate">{xmlParsedBoleto.linha_digitavel}</span>
                                                         <button 
                                                             onClick={() => { copyToClipboard(xmlParsedBoleto.linha_digitavel); addToast("Código copiado!", "success"); }}
-                                                            className="text-indigo-600 hover:text-indigo-800 font-bold ml-2 shrink-0"
+                                                            className="text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-300 font-semibold ml-2 shrink-0 cursor-pointer"
                                                         >
                                                             Copiar
                                                         </button>
                                                     </div>
                                                 )}
 
-                                                <div className="flex flex-col sm:flex-row gap-2 pt-2 justify-end border-t border-indigo-100">
+                                                <div className="flex flex-col sm:flex-row gap-2 pt-3 justify-end border-t border-indigo-200/60 dark:border-indigo-900/50">
                                                     <button 
                                                         onClick={async () => {
                                                             try {
@@ -3024,7 +3053,7 @@ const ModuleFinanceiro = ({ initialTab = 1 }) => {
                                                                 addToast("Erro ao importar faturamento XML.", "error");
                                                             }
                                                         }}
-                                                        className="py-2.5 px-4 bg-white hover:bg-slate-50 border border-slate-200 text-slate-705 text-xs font-bold rounded-xl flex items-center justify-center gap-1.5"
+                                                        className="py-2.5 px-4 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold rounded-xl flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                                                     >
                                                         <ArrowUpCircle size={14} className="text-emerald-500" /> Registrar Credor/Recebível
                                                     </button>
@@ -3059,7 +3088,7 @@ const ModuleFinanceiro = ({ initialTab = 1 }) => {
                                                                 addToast("Erro ao importar despesa XML.", "error");
                                                             }
                                                         }}
-                                                        className="py-2.5 px-4 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-black rounded-xl flex items-center justify-center gap-1.5 shadow-md shadow-indigo-500/10"
+                                                        className="py-2.5 px-4 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded-xl flex items-center justify-center gap-1.5 shadow-xs transition-colors cursor-pointer"
                                                     >
                                                         <ArrowDownCircle size={14} className="text-white" /> Registrar no Contas a Pagar
                                                     </button>
@@ -3070,24 +3099,24 @@ const ModuleFinanceiro = ({ initialTab = 1 }) => {
                                 )}
 
                                 {ddaSubTab === 'config' && (
-                                    <div className="glass-modern p-6 sm:p-8 rounded-[2.5rem] border border-white/50 space-y-6 animate-entrance">
-                                        <div>
-                                            <h3 className="text-xl font-black text-slate-800 tracking-tight flex items-center gap-2">
-                                                <Settings size={20} className="text-indigo-600" />
+                                    <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-6 animate-entrance">
+                                        <div className="pb-4 border-b border-slate-100 dark:border-slate-800">
+                                            <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100 tracking-tight flex items-center gap-2">
+                                                <Settings size={18} className="text-indigo-600 dark:text-indigo-400" />
                                                 Definições Financeiras DDA
                                             </h3>
-                                            <p className="text-xs text-slate-400 font-bold uppercase tracking-wider mt-1">
+                                            <p className="text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5">
                                                 Configure os parâmetros de monitoramento e verificação automática Febraban
                                             </p>
                                         </div>
 
-                                        <div className="p-4 bg-indigo-50 border border-indigo-100 rounded-2xl flex items-start gap-3 text-xs text-indigo-900 font-semibold leading-relaxed">
-                                            <div className="p-2 bg-indigo-100 text-indigo-700 rounded-lg shrink-0">
-                                                <Landmark size={18}/>
+                                        <div className="p-4 bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200/70 dark:border-indigo-900/50 rounded-xl flex items-start gap-3 text-xs text-indigo-900 dark:text-indigo-200 leading-relaxed">
+                                            <div className="p-2 bg-indigo-100 dark:bg-indigo-500/20 text-indigo-700 dark:text-indigo-300 rounded-lg shrink-0">
+                                                <Landmark size={16}/>
                                             </div>
                                             <div>
-                                                <p className="font-extrabold uppercase mb-1">Regras de Validação Central DDA</p>
-                                                <p className="text-indigo-850">O Débito Direto Autorizado se comunica diretamente com o barramento do Sistema Financeiro Nacional. Certifique-se de preencher o CNPJ oficial do Ministério Sede. Caso o CNPJ seja alterado, novas faturas serão rastreadas sob o novo identificador fiscal.</p>
+                                                <p className="font-bold uppercase text-[11px] tracking-wider mb-1">Regras de Validação Central DDA</p>
+                                                <p className="text-indigo-800/90 dark:text-indigo-200/80">O Débito Direto Autorizado se comunica diretamente com o barramento do Sistema Financeiro Nacional. Certifique-se de preencher o CNPJ oficial do Ministério Sede. Caso o CNPJ seja alterado, novas faturas serão rastreadas sob o novo identificador fiscal.</p>
                                             </div>
                                         </div>
 
@@ -3145,10 +3174,10 @@ const ModuleFinanceiro = ({ initialTab = 1 }) => {
                                             } finally {
                                                 setDdaSavingConfig(false);
                                             }
-                                        }} className="space-y-6">
+                                        }} className="space-y-5">
                                             <div className="space-y-4">
-                                                <div className="space-y-2">
-                                                    <label className="block text-xs font-black text-slate-700 uppercase tracking-wider">
+                                                <div className="space-y-1.5">
+                                                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
                                                         CNPJ do Ministério / Igreja Principal
                                                     </label>
                                                     <input 
@@ -3156,55 +3185,55 @@ const ModuleFinanceiro = ({ initialTab = 1 }) => {
                                                         value={localCnpj}
                                                         onChange={(e) => setLocalCnpj(e.target.value)}
                                                         placeholder="00.000.000/0000-00"
-                                                        className="w-full bg-slate-50 border border-slate-200/85 rounded-2xl p-4 text-sm font-bold outline-none focus:ring-2 focus:ring-indigo-500 text-slate-800 shadow-inner"
+                                                        className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 text-sm font-semibold tabular-nums outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500 text-slate-900 dark:text-slate-100 transition-colors"
                                                     />
-                                                    <p className="text-[10px] text-slate-450 font-bold leading-normal">
+                                                    <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-normal">
                                                         Todos os boletos emitidos em qualquer banco nacional tendo este CNPJ como sacado serão varridos automaticamente.
                                                     </p>
                                                 </div>
 
-                                                <div className="flex items-center justify-between p-4 bg-slate-50/50 border border-slate-100 rounded-3xl hover:border-slate-200 transition-colors">
-                                                    <div className="space-y-0.5 max-w-[80%]">
-                                                        <p className="text-xs font-black text-slate-750 uppercase tracking-wider flex items-center gap-2">
+                                                <div className="flex items-center justify-between gap-4 p-4 bg-slate-50/70 dark:bg-slate-800/40 border border-slate-200/70 dark:border-slate-700/70 rounded-xl hover:border-slate-300 dark:hover:border-slate-600 transition-colors">
+                                                    <div className="space-y-1 max-w-[80%]">
+                                                        <p className="text-xs font-bold text-slate-800 dark:text-slate-100 uppercase tracking-wider flex flex-wrap items-center gap-2">
                                                             <span>Verificação Automática via DDA</span>
-                                                            <span className="bg-indigo-100 text-indigo-700 text-[8px] font-black px-1.5 py-0.5 rounded-full uppercase">Recomendado</span>
+                                                            <span className="bg-indigo-100 dark:bg-indigo-500/20 text-indigo-700 dark:text-indigo-300 text-[9px] font-bold px-2 py-0.5 rounded-full uppercase">Recomendado</span>
                                                         </p>
-                                                        <p className="text-[11px] text-slate-400 leading-normal font-bold">
+                                                        <p className="text-xs text-slate-500 dark:text-slate-400 leading-normal">
                                                             Permite que o servidor consulte periodicamente a CIP em busca de novos boletos registrados, disparando alertas oportunos em tempo real para reconciliação no diário.
                                                         </p>
                                                     </div>
-                                                    <label className="relative inline-flex items-center cursor-pointer">
+                                                    <label className="relative inline-flex items-center cursor-pointer shrink-0">
                                                         <input 
                                                             type="checkbox" 
                                                             checked={localDdaAuto}
                                                             onChange={(e) => setLocalDdaAuto(e.target.checked)}
                                                             className="sr-only peer"
                                                         />
-                                                        <div className="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-600"></div>
+                                                        <div className="w-11 h-6 bg-slate-200 dark:bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-600"></div>
                                                     </label>
                                                 </div>
 
                                                 {/* NOVA INTEGRAÇÃO BANCÁRIA REAL DDA */}
-                                                <div className="p-6 bg-slate-50 border border-slate-200/60 rounded-[2rem] space-y-4">
+                                                <div className="p-5 bg-slate-50/80 dark:bg-slate-800/40 border border-slate-200/80 dark:border-slate-700/70 rounded-2xl space-y-4">
                                                     <div>
-                                                        <h4 className="text-xs font-black text-slate-800 uppercase tracking-widest flex items-center gap-1.5">
+                                                        <h4 className="text-xs font-bold text-slate-900 dark:text-slate-100 uppercase tracking-wider flex items-center gap-1.5">
                                                             <Key size={14} className="text-amber-500" />
                                                             Integração Gateway de DDA Real
                                                         </h4>
-                                                        <p className="text-[10px] text-slate-400 font-bold uppercase mt-0.5">
+                                                        <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
                                                             Autenticação direta com o Barramento Bancário Credenciado
                                                         </p>
                                                     </div>
 
                                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                                         <div className="space-y-1.5">
-                                                            <label className="block text-[10px] font-black text-slate-600 uppercase tracking-wider">
+                                                            <label className="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 uppercase tracking-wider">
                                                                 Provedor / Gateway Bancário
                                                             </label>
                                                             <select
                                                                 value={localBankGateway}
                                                                 onChange={(e) => setLocalBankGateway(e.target.value)}
-                                                                className="w-full bg-white border border-slate-200 rounded-xl p-3 text-xs font-bold outline-none focus:ring-2 focus:ring-indigo-500 text-slate-800"
+                                                                className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2.5 text-xs font-semibold outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500 text-slate-800 dark:text-slate-100"
                                                             >
                                                                 <option value="inter">Banco Inter (Parceiros Corporativo)</option>
                                                                 <option value="asaas">Asaas (BaaS Integrado)</option>
@@ -3213,13 +3242,13 @@ const ModuleFinanceiro = ({ initialTab = 1 }) => {
                                                         </div>
 
                                                         <div className="space-y-1.5">
-                                                            <label className="block text-[10px] font-black text-slate-600 uppercase tracking-wider">
+                                                            <label className="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 uppercase tracking-wider">
                                                                 Ambiente de Conexão
                                                             </label>
                                                             <select
                                                                 value={localBankSandbox ? "sandbox" : "production"}
                                                                 onChange={(e) => setLocalBankSandbox(e.target.value === "sandbox")}
-                                                                className="w-full bg-white border border-slate-200 rounded-xl p-3 text-xs font-bold outline-none focus:ring-2 focus:ring-indigo-500 text-slate-800"
+                                                                className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2.5 text-xs font-semibold outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500 text-slate-800 dark:text-slate-100"
                                                             >
                                                                 <option value="sandbox">Sandbox / Homologação (Dados de Teste Reais)</option>
                                                                 <option value="production">Produção Real (Chaves Autênticas do Banco)</option>
@@ -3230,7 +3259,7 @@ const ModuleFinanceiro = ({ initialTab = 1 }) => {
                                                     {localBankGateway === 'inter' && (
                                                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 animate-entrance">
                                                             <div className="space-y-1.5">
-                                                                <label className="block text-[10px] font-black text-slate-600 uppercase tracking-wider">
+                                                                <label className="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 uppercase tracking-wider">
                                                                     Banco Inter Client ID
                                                                 </label>
                                                                 <input
@@ -3238,11 +3267,11 @@ const ModuleFinanceiro = ({ initialTab = 1 }) => {
                                                                     value={localBankClientId}
                                                                     onChange={(e) => setLocalBankClientId(e.target.value)}
                                                                     placeholder="Ex: 5beab829-f831-4191-884c-..."
-                                                                    className="w-full bg-white border border-slate-200 rounded-xl p-3 text-xs font-bold outline-none focus:ring-2 focus:ring-indigo-500 text-slate-800"
+                                                                    className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2.5 text-xs font-semibold outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500 text-slate-800 dark:text-slate-100"
                                                                 />
                                                             </div>
                                                             <div className="space-y-1.5">
-                                                                <label className="block text-[10px] font-black text-slate-600 uppercase tracking-wider">
+                                                                <label className="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 uppercase tracking-wider">
                                                                     Banco Inter Client Secret
                                                                 </label>
                                                                 <input
@@ -3250,7 +3279,7 @@ const ModuleFinanceiro = ({ initialTab = 1 }) => {
                                                                     value={localBankClientSecret}
                                                                     onChange={(e) => setLocalBankClientSecret(e.target.value)}
                                                                     placeholder="••••••••••••••••"
-                                                                    className="w-full bg-white border border-slate-200 rounded-xl p-3 text-xs font-bold outline-none focus:ring-2 focus:ring-indigo-500 text-slate-800"
+                                                                    className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2.5 text-xs font-semibold outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500 text-slate-800 dark:text-slate-100"
                                                                 />
                                                             </div>
                                                         </div>
@@ -3258,8 +3287,8 @@ const ModuleFinanceiro = ({ initialTab = 1 }) => {
 
                                                     {(localBankGateway === 'asaas' || localBankGateway === 'pluggy') && (
                                                         <div className="space-y-1.5 animate-entrance">
-                                                            <label className="block text-[10px] font-black text-slate-600 uppercase tracking-wider">
-                                                                {localBankGateway === 'asaas' ? (isAsaasEnvLoaded ? '✓ Chave de API Asaas Ativa via Configuração Cental (ENV)' : 'Chave de API / Access Token Asaas') : 'Chave de API Pluggy (X-API-KEY)'}
+                                                            <label className="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 uppercase tracking-wider">
+                                                                {localBankGateway === 'asaas' ? (isAsaasEnvLoaded ? '✓ Chave de API Asaas Ativa via Configuração Central (ENV)' : 'Chave de API / Access Token Asaas') : 'Chave de API Pluggy (X-API-KEY)'}
                                                             </label>
                                                             <input
                                                                 type="password"
@@ -3267,34 +3296,34 @@ const ModuleFinanceiro = ({ initialTab = 1 }) => {
                                                                 onChange={(e) => setLocalBankApiKey(e.target.value)}
                                                                 disabled={localBankGateway === 'asaas' && isAsaasEnvLoaded}
                                                                 placeholder={localBankGateway === 'asaas' && isAsaasEnvLoaded ? "Configurado com segurança na variável de ambiente global!" : "Insira a chave obtida no painel de desenvolvedor do seu provedor"}
-                                                                className="w-full bg-white border border-slate-200 rounded-xl p-3 text-xs font-bold outline-none focus:ring-2 focus:ring-indigo-500 text-slate-800"
+                                                                className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2.5 text-xs font-semibold outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500 text-slate-800 dark:text-slate-100 disabled:opacity-60"
                                                             />
                                                         </div>
                                                     )}
 
                                                     {localBankGateway === 'asaas' && (
-                                                        <div className="p-4 bg-indigo-50/50 border border-indigo-100 rounded-2xl text-[11px] text-slate-700 space-y-3 font-medium leading-relaxed mt-2 animate-entrance">
-                                                            <h5 className="font-extrabold uppercase text-[10px] text-indigo-700 flex items-center gap-1">
+                                                        <div className="p-4 bg-indigo-50/60 dark:bg-indigo-950/30 border border-indigo-200/70 dark:border-indigo-900/50 rounded-xl text-xs text-slate-700 dark:text-slate-300 space-y-2.5 leading-relaxed mt-2 animate-entrance">
+                                                            <h5 className="font-bold uppercase text-[10px] tracking-wider text-indigo-700 dark:text-indigo-300 flex items-center gap-1.5">
                                                                 <Sliders size={12} /> Guia de Integração Oficial Asaas API
                                                             </h5>
-                                                            <ul className="space-y-2 list-decimal list-inside text-slate-600 font-semibold">
+                                                            <ul className="space-y-1.5 list-decimal list-inside text-slate-600 dark:text-slate-300">
                                                                 <li>
-                                                                    <strong className="text-slate-800 font-extrabold">Pesquisa do CNPJ:</strong> O sistema buscará faturas associadas ao CNPJ oficial da igreja de forma eletrônica.
+                                                                    <strong className="text-slate-900 dark:text-slate-100 font-semibold">Pesquisa do CNPJ:</strong> O sistema buscará faturas associadas ao CNPJ oficial da igreja de forma eletrônica.
                                                                 </li>
                                                                 <li>
-                                                                    <strong className="text-slate-800 font-extrabold">Obtenção da Chave:</strong> No painel Asaas, aceda a <span className="text-slate-800 underline font-extrabold">Minha Conta &gt; Integrações</span> para gerar o Token de Produção ou Homologação (Sandbox).
+                                                                    <strong className="text-slate-900 dark:text-slate-100 font-semibold">Obtenção da Chave:</strong> No painel Asaas, aceda a <span className="text-slate-900 dark:text-slate-100 underline font-semibold">Minha Conta &gt; Integrações</span> para gerar o Token de Produção ou Homologação (Sandbox).
                                                                 </li>
                                                                 <li>
-                                                                    <strong className="text-slate-800 font-extrabold">Armazenamento Criptografado:</strong> Sua chave é protegida per-tenant em nosso banco Firestore. Toda chamada à API ocorre server-to-server sem expor dados ao navegador.
+                                                                    <strong className="text-slate-900 dark:text-slate-100 font-semibold">Armazenamento Criptografado:</strong> Sua chave é protegida per-tenant em nosso banco Firestore. Toda chamada à API ocorre server-to-server sem expor dados ao navegador.
                                                                 </li>
                                                             </ul>
                                                         </div>
                                                     )}
 
-                                                    <div className="p-3 bg-amber-50 border border-amber-100 rounded-xl flex items-start gap-2 text-[10px] text-amber-900 font-semibold leading-normal">
-                                                        <ShieldCheck size={14} className="text-amber-600 shrink-0 mt-0.5" />
+                                                    <div className="p-3 bg-amber-50/80 dark:bg-amber-950/25 border border-amber-200/70 dark:border-amber-800/50 rounded-xl flex items-start gap-2.5 text-[11px] text-amber-900 dark:text-amber-200 leading-normal">
+                                                        <ShieldCheck size={15} className="text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
                                                         <div>
-                                                            <span className="font-extrabold block">Garantia de Segurança mTLS & AES-256</span>
+                                                            <span className="font-bold block">Garantia de Segurança mTLS & AES-256</span>
                                                             Suas credenciais bancárias são transmitidas sob criptografia de ponta a ponta e salvas diretamente no seu tenant privado do banco de dados, prontas para realizar chamadas seguras em servidor.
                                                         </div>
                                                     </div>
@@ -3305,7 +3334,7 @@ const ModuleFinanceiro = ({ initialTab = 1 }) => {
                                                 <button 
                                                     type="submit"
                                                     disabled={ddaSavingConfig}
-                                                    className="py-3 px-6 bg-indigo-600 hover:bg-slate-900 border border-transparent text-white font-black text-xs rounded-xl shadow-md transition-all uppercase tracking-wider flex items-center justify-center gap-2 disabled:opacity-50"
+                                                    className="py-2.5 px-5 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs rounded-xl shadow-xs transition-colors uppercase tracking-wider flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
                                                 >
                                                     {ddaSavingConfig ? (
                                                         <>
@@ -3321,50 +3350,50 @@ const ModuleFinanceiro = ({ initialTab = 1 }) => {
                                         </form>
 
                                         {/* AUDIT LOG TABLE OF SUCCESSFUL VS FAILED FETCHES */}
-                                        <div className="pt-6 border-t border-slate-100 space-y-3">
-                                            <div className="flex items-center justify-between">
+                                        <div className="pt-6 border-t border-slate-100 dark:border-slate-800 space-y-3">
+                                            <div className="flex items-center justify-between gap-2">
                                                 <div>
-                                                    <h4 className="text-xs font-black text-slate-800 uppercase tracking-widest flex items-center gap-1.5">
-                                                        <History size={14} className="text-indigo-600" />
+                                                    <h4 className="text-xs font-bold text-slate-900 dark:text-slate-100 uppercase tracking-wider flex items-center gap-1.5">
+                                                        <History size={14} className="text-indigo-600 dark:text-indigo-400" />
                                                         Logs de Auditoria do Sincronizador DDA ({ddaLogs.length})
                                                     </h4>
-                                                    <p className="text-[10px] text-slate-400 font-semibold mt-0.5 uppercase tracking-wider">
+                                                    <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
                                                         Histórico de rastreio de varreduras sucessos/falhas
                                                     </p>
                                                 </div>
-                                                <span className="bg-slate-100 text-slate-600 text-[9px] font-black px-2 py-0.5 rounded-full">
+                                                <span className="bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[10px] font-semibold px-2.5 py-0.5 rounded-full shrink-0">
                                                     DDA Monitor
                                                 </span>
                                             </div>
 
                                             {ddaLogs.length === 0 ? (
-                                                <div className="p-6 border border-dashed border-slate-200 rounded-2xl text-center text-slate-400 font-bold text-xs">
+                                                <div className="p-6 border border-dashed border-slate-200 dark:border-slate-700 rounded-xl text-center text-slate-400 dark:text-slate-500 font-medium text-xs">
                                                     Nenhum log de varredura ou auditoria financeira registrado para esta igreja.
                                                 </div>
                                             ) : (
-                                                <div className="max-h-60 overflow-y-auto border border-slate-150/60 rounded-3xl divide-y divide-slate-100 custom-scrollbar bg-slate-50/20 shadow-xs">
+                                                <div className="max-h-60 overflow-y-auto border border-slate-200/80 dark:border-slate-800 rounded-2xl divide-y divide-slate-100 dark:divide-slate-800 custom-scrollbar bg-slate-50/40 dark:bg-slate-800/30">
                                                     {ddaLogs.slice(0, 15).map((log) => {
                                                         const isSuccess = log.acao === 'DDA_FETCH_SUCCESS';
                                                         const isFailure = log.acao === 'DDA_FETCH_FAILURE';
                                                         return (
-                                                            <div key={log.id} className="p-3 text-[11px] space-y-1 hover:bg-white transition-colors">
-                                                                <div className="flex items-center justify-between">
-                                                                    <div className="flex items-center gap-1.5">
+                                                            <div key={log.id} className="p-3.5 text-xs space-y-1 hover:bg-white dark:hover:bg-slate-800/70 transition-colors">
+                                                                <div className="flex items-center justify-between gap-2">
+                                                                    <div className="flex items-center gap-2">
                                                                         <span className={`w-2 h-2 rounded-full shrink-0 ${
-                                                                            isSuccess ? 'bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.4)]' : isFailure ? 'bg-rose-500 animate-pulse' : 'bg-blue-500'
+                                                                            isSuccess ? 'bg-emerald-500' : isFailure ? 'bg-rose-500' : 'bg-blue-500'
                                                                         }`} />
-                                                                        <span className="font-extrabold text-slate-800 uppercase tracking-tight text-[10px]">
+                                                                        <span className="font-bold text-slate-900 dark:text-slate-100 uppercase tracking-tight text-[11px]">
                                                                             {isSuccess ? 'Varredura Bem-Sucedida' : isFailure ? 'Sondagem Rejeitada' : log.acao}
                                                                         </span>
                                                                     </div>
-                                                                    <span className="font-mono text-slate-400 text-[9px]">
+                                                                    <span className="font-mono text-slate-400 dark:text-slate-500 text-[10px] tabular-nums">
                                                                         {log.data_hora ? log.data_hora.slice(11, 19) || log.data_hora : 'Data Indefinida'}
                                                                     </span>
                                                                 </div>
-                                                                <p className="text-slate-600 leading-normal font-semibold text-[11px] pr-2">
+                                                                <p className="text-slate-600 dark:text-slate-300 leading-normal text-[11px] pr-2">
                                                                     {log.detalhes || log.mensagem || "Transação DDA validada com o barramento bancário."}
                                                                 </p>
-                                                                <div className="flex items-center gap-2 text-[9px] text-slate-400 font-bold">
+                                                                <div className="flex items-center gap-2 text-[10px] text-slate-400 dark:text-slate-500 font-medium">
                                                                     <span>Gestor: {log.usuario_nome || 'Sistema (Scheduler)'}</span>
                                                                     <span>•</span>
                                                                     <span>Canal: DDA-Sync</span>
@@ -3382,32 +3411,32 @@ const ModuleFinanceiro = ({ initialTab = 1 }) => {
                             {/* RIGHT SIDEBAR: STATUSES AND SPECIAL SCANNER BOX */}
                             <div className="lg:col-span-4 space-y-6 animate-entrance">
                                 {/* Sync Status Information Box */}
-                                <div className="glass-modern p-6 rounded-[2rem] border border-white/50 space-y-4 bg-gradient-to-tr from-slate-50/50 to-white text-slate-800">
-                                    <h3 className="font-bold text-slate-800 flex items-center gap-2"><Landmark size={18} className="text-indigo-500" /> Sincronizador Bancário</h3>
-                                    <div className="space-y-3 pt-1">
-                                        <div className="flex justify-between items-center text-xs font-semibold py-1.5 border-b border-slate-100">
-                                            <span className="text-slate-400">Última Varredura</span>
-                                            <span className="font-extrabold text-slate-700">{ddaLastSync}</span>
+                                <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-4">
+                                    <h3 className="font-bold text-sm text-slate-900 dark:text-slate-100 flex items-center gap-2"><Landmark size={17} className="text-indigo-500" /> Sincronizador Bancário</h3>
+                                    <div className="space-y-2.5 pt-1">
+                                        <div className="flex justify-between items-center text-xs py-1.5 border-b border-slate-100 dark:border-slate-800">
+                                            <span className="text-slate-500 dark:text-slate-400">Última Varredura</span>
+                                            <span className="font-semibold text-slate-800 dark:text-slate-200 tabular-nums">{ddaLastSync}</span>
                                         </div>
-                                        <div className="flex justify-between items-center text-xs font-semibold py-1.5 border-b border-slate-100">
-                                            <span className="text-slate-400">Serviço de Varredura</span>
-                                            <span className="text-emerald-600 font-bold flex items-center gap-1">Conectado <span className="w-1.5 h-1.5 bg-emerald-500 rounded-full inline-block"></span></span>
+                                        <div className="flex justify-between items-center text-xs py-1.5 border-b border-slate-100 dark:border-slate-800">
+                                            <span className="text-slate-500 dark:text-slate-400">Serviço de Varredura</span>
+                                            <span className="text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1.5">Conectado <span className="w-1.5 h-1.5 bg-emerald-500 rounded-full inline-block"></span></span>
                                         </div>
-                                        <div className="flex justify-between items-center text-xs font-semibold py-1.5">
-                                            <span className="text-slate-400">Banco Liquidante</span>
-                                            <span className="font-extrabold text-indigo-600">CIP / Banco do Brasil S.A.</span>
+                                        <div className="flex justify-between items-center text-xs py-1.5">
+                                            <span className="text-slate-500 dark:text-slate-400">Banco Liquidante</span>
+                                            <span className="font-semibold text-indigo-600 dark:text-indigo-400">CIP / Banco do Brasil S.A.</span>
                                         </div>
                                     </div>
                                 </div>
 
                                 {/* Gemini AI Document Upload / Scanner Box */}
-                                <div className="glass-modern p-6 rounded-[2rem] border border-indigo-100/50 bg-gradient-to-tr from-indigo-50/10 to-indigo-50/30 text-slate-800 space-y-4">
-                                    <h3 className="font-bold text-indigo-950 flex items-center gap-2">
-                                        <Sparkles size={18} className="text-indigo-600" /> 
+                                <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-indigo-200/70 dark:border-indigo-900/50 shadow-xs space-y-4">
+                                    <h3 className="font-bold text-sm text-slate-900 dark:text-slate-100 flex items-center gap-2">
+                                        <Sparkles size={17} className="text-indigo-600 dark:text-indigo-400" /> 
                                         Scanner Inteligente (Gemini IA)
                                     </h3>
                                     
-                                    <p className="text-xs text-indigo-950/80 leading-relaxed font-semibold">
+                                    <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
                                         Recebeu o boleto/faturamento em PDF, imagem, ou texto do WhatsApp? Copie e cole todo o conteúdo abaixo para que nossa inteligência artificial decifre instantaneamente todos os dados importantes:
                                     </p>
 
@@ -3417,19 +3446,19 @@ const ModuleFinanceiro = ({ initialTab = 1 }) => {
                                         const formInput = formEl?.value || '';
                                         if (formInput) handleParseBoletoWithAi(formInput); 
                                         if (formEl) formEl.value = '';
-                                    }} className="space-y-4">
+                                    }} className="space-y-3.5">
                                         <textarea 
                                             name="boletoRawText"
                                             required
                                             placeholder="Cole aqui o texto do boleto, dados da fatura, e-mail recebido, ou copie e cole a linha digitável..."
-                                            className="w-full bg-white border border-slate-200/80 rounded-2xl p-4 text-xs font-bold outline-none focus:ring-2 focus:ring-indigo-500 min-h-[140px] uppercase shadow-inner text-slate-850"
+                                            className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl p-3.5 text-xs font-medium outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500 min-h-[130px] uppercase text-slate-800 dark:text-slate-100 placeholder:text-slate-400 transition-colors"
                                         />
 
                                         {/* Dropzone Simulation for PDF/Image Upload */}
-                                        <div className="border border-dashed border-indigo-200 bg-indigo-50/50 p-4 rounded-2xl flex flex-col items-center justify-center text-center cursor-pointer hover:bg-indigo-50/80 transition-colors group relative">
-                                            <UploadCloud size={24} className="text-indigo-400 group-hover:text-indigo-600 transition-colors mb-1.5" />
-                                            <p className="text-[10px] font-black text-indigo-950/80 uppercase tracking-wider">Arraste um PDF ou Imagem do Boleto</p>
-                                            <p className="text-[9px] text-indigo-400 mt-0.5">Nossa IA efetuará a leitura OCR automatizada</p>
+                                        <div className="border border-dashed border-indigo-300 dark:border-indigo-800 bg-indigo-50/40 dark:bg-indigo-950/20 p-4 rounded-xl flex flex-col items-center justify-center text-center cursor-pointer hover:bg-indigo-50/70 dark:hover:bg-indigo-950/40 transition-colors group relative">
+                                            <UploadCloud size={22} className="text-indigo-500 dark:text-indigo-400 group-hover:text-indigo-600 transition-colors mb-1.5" />
+                                            <p className="text-[11px] font-bold text-indigo-950 dark:text-indigo-200 uppercase tracking-wide">Arraste um PDF ou Imagem do Boleto</p>
+                                            <p className="text-[10px] text-indigo-600/80 dark:text-indigo-400 mt-0.5">Nossa IA efetuará a leitura OCR automatizada</p>
                                             <input 
                                                 type="file" 
                                                 accept=".pdf,.png,.jpg,.jpeg" 
@@ -3458,14 +3487,14 @@ const ModuleFinanceiro = ({ initialTab = 1 }) => {
                                                     const input = parent?.querySelector('input[type="file"]');
                                                     if (input instanceof HTMLInputElement) input.click();
                                                 }}
-                                                className="absolute inset-0 w-full h-full opacity-0"
+                                                className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
                                             />
                                         </div>
 
                                         <button 
                                             type="submit" 
                                             disabled={ddaScanningWithAi}
-                                            className="w-full py-3 bg-indigo-600 hover:bg-slate-900 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-colors shadow-lg shadow-indigo-500/10 disabled:opacity-50"
+                                            className="w-full py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors shadow-xs disabled:opacity-50 cursor-pointer"
                                         >
                                             {ddaScanningWithAi ? (
                                                 <>
@@ -3491,7 +3520,7 @@ const ModuleFinanceiro = ({ initialTab = 1 }) => {
                 )}
 
                 {tab === 10 && (
-                    <div className="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-xs">
                         <InformeRendimentosIRPF />
                     </div>
                 )}
@@ -3499,62 +3528,64 @@ const ModuleFinanceiro = ({ initialTab = 1 }) => {
 
             {/* Modal do Histórico de Alterações */}
             {selectedHistoryItem && createPortal(
-                <div className="fixed inset-0 bg-slate-900/60 z-[11000] flex items-center justify-center p-4 backdrop-blur-sm overflow-y-auto">
-                    <div className="bg-white rounded-[2rem] shadow-2xl w-full max-w-lg overflow-hidden border border-white/20 p-8 space-y-6 my-8 animate-entrance font-sans text-slate-800">
-                        <div className="flex justify-between items-center">
-                            <div className="flex items-center gap-2">
-                                <div className="p-2 bg-indigo-50 text-indigo-600 rounded-xl">
-                                    <History size={20}/>
+                <div className="fixed inset-0 bg-slate-950/60 z-[11000] flex items-center justify-center p-4 backdrop-blur-xs overflow-y-auto">
+                    <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl w-full max-w-lg overflow-hidden border border-slate-200/80 dark:border-slate-800 my-8 animate-entrance font-sans text-slate-800 dark:text-slate-100">
+                        <div className="flex justify-between items-center px-6 py-4 border-b border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900">
+                            <div className="flex items-center gap-2.5">
+                                <div className="p-2 bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 rounded-xl">
+                                    <History size={18}/>
                                 </div>
                                 <div>
-                                    <h3 className="text-lg font-black text-slate-800">Histórico de Alterações</h3>
-                                    <p className="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Auditoria do Lançamento Financeiro</p>
+                                    <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">Histórico de Alterações</h3>
+                                    <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Auditoria do Lançamento Financeiro</p>
                                 </div>
                             </div>
-                            <button onClick={() => setSelectedHistoryItem(null)} className="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-400 hover:text-slate-600 transition-colors"><X size={18}/></button>
+                            <button onClick={() => setSelectedHistoryItem(null)} className="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition-colors cursor-pointer"><X size={18}/></button>
                         </div>
 
-                        <div className="p-4 bg-slate-50 rounded-2xl border border-slate-100 space-y-1 text-xs">
-                            <p className="text-slate-500 font-bold uppercase tracking-wider">Lançamento Ref.:</p>
-                            <p className="font-extrabold text-slate-800 text-sm">{selectedHistoryItem.descricao}</p>
-                            <div className="flex justify-between mt-2 pt-2 border-t border-slate-200 text-[11px] text-slate-500 font-semibold gap-4">
-                                <span>
-                                    Valor: <strong className="text-slate-700 font-bold">R$ {parseFloat(selectedHistoryItem.valor || 0).toFixed(2)}</strong>
-                                </span>
-                                <span>
-                                    Status: <strong className={selectedHistoryItem.status === 'pago' ? "text-emerald-600 uppercase font-black" : "text-rose-600 uppercase font-black"}>{selectedHistoryItem.status || 'pendente'}</strong>
-                                </span>
+                        <div className="p-6 space-y-5">
+                            <div className="p-4 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-slate-200/70 dark:border-slate-700/70 space-y-1 text-xs">
+                                <p className="text-[10px] text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wider">Lançamento Ref.:</p>
+                                <p className="font-bold text-slate-900 dark:text-slate-100 text-sm">{selectedHistoryItem.descricao}</p>
+                                <div className="flex justify-between mt-2 pt-2 border-t border-slate-200 dark:border-slate-700 text-xs text-slate-500 dark:text-slate-400 font-medium gap-4">
+                                    <span className="tabular-nums">
+                                        Valor: <strong className="text-slate-900 dark:text-slate-100 font-bold">R$ {parseFloat(selectedHistoryItem.valor || 0).toFixed(2)}</strong>
+                                    </span>
+                                    <span>
+                                        Status: <strong className={selectedHistoryItem.status === 'pago' ? "text-emerald-600 dark:text-emerald-400 uppercase font-bold" : "text-rose-600 dark:text-rose-400 uppercase font-bold"}>{selectedHistoryItem.status || 'pendente'}</strong>
+                                    </span>
+                                </div>
                             </div>
-                        </div>
 
-                        <div className="max-h-72 overflow-y-auto pr-2 custom-scrollbar space-y-4">
-                            {selectedHistoryItem.historico && Array.isArray(selectedHistoryItem.historico) && selectedHistoryItem.historico.length > 0 ? (
-                                <div className="relative pl-6 border-l border-slate-200 space-y-4">
-                                    {selectedHistoryItem.historico.map((log: any, idx: number) => (
-                                        <div key={idx} className="relative">
-                                            {/* Timeline Bullet/Dot */}
-                                            <div className="absolute -left-[29px] top-1 w-3.5 h-3.5 rounded-full bg-white border-2 border-indigo-600 shadow-sm flex items-center justify-center">
-                                                <div className="w-1.5 h-1.5 bg-indigo-600 rounded-full"></div>
-                                            </div>
-                                            <div className="space-y-1">
-                                                <div className="flex justify-between items-center text-[10px] text-slate-400 font-extrabold tracking-wider bg-slate-50 p-1 px-2 rounded-md">
-                                                    <span className="uppercase">{log.usuario_nome || 'Operador'}</span>
-                                                    <span>{log.data ? new Date(log.data).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : ''}</span>
+                            <div className="max-h-72 overflow-y-auto pr-2 custom-scrollbar space-y-4">
+                                {selectedHistoryItem.historico && Array.isArray(selectedHistoryItem.historico) && selectedHistoryItem.historico.length > 0 ? (
+                                    <div className="relative pl-6 border-l border-slate-200 dark:border-slate-700 space-y-4">
+                                        {selectedHistoryItem.historico.map((log: any, idx: number) => (
+                                            <div key={idx} className="relative">
+                                                {/* Timeline Bullet/Dot */}
+                                                <div className="absolute -left-[29px] top-1 w-3.5 h-3.5 rounded-full bg-white dark:bg-slate-900 border-2 border-indigo-600 dark:border-indigo-400 flex items-center justify-center">
+                                                    <div className="w-1.5 h-1.5 bg-indigo-600 dark:bg-indigo-400 rounded-full"></div>
                                                 </div>
-                                                <p className="text-xs text-slate-600 font-bold pl-2 leading-relaxed whitespace-pre-line">{log.descricao}</p>
+                                                <div className="space-y-1">
+                                                    <div className="flex justify-between items-center text-[10px] text-slate-500 dark:text-slate-400 font-bold tracking-wider bg-slate-50 dark:bg-slate-800/80 py-1 px-2 rounded-lg">
+                                                        <span className="uppercase">{log.usuario_nome || 'Operador'}</span>
+                                                        <span className="tabular-nums">{log.data ? new Date(log.data).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : ''}</span>
+                                                    </div>
+                                                    <p className="text-xs text-slate-700 dark:text-slate-300 font-medium pl-2 leading-relaxed whitespace-pre-line">{log.descricao}</p>
+                                                </div>
                                             </div>
-                                        </div>
-                                    ))}
-                                </div>
-                            ) : (
-                                <div className="text-center py-6 text-slate-400 italic text-xs">
-                                    Nenhum histórico detalhado registrado para este lançamento.<br/>
-                                    <span className="text-[10px] text-slate-300 font-normal mt-1 block">Auditorias serão geradas automaticamente após novas edições de valores ou status.</span>
-                                </div>
-                            )}
-                        </div>
+                                        ))}
+                                    </div>
+                                ) : (
+                                    <div className="text-center py-6 text-slate-400 dark:text-slate-500 italic text-xs">
+                                        Nenhum histórico detalhado registrado para este lançamento.<br/>
+                                        <span className="text-[11px] text-slate-400 dark:text-slate-500 font-normal mt-1 block not-italic">Auditorias serão geradas automaticamente após novas edições de valores ou status.</span>
+                                    </div>
+                                )}
+                            </div>
 
-                        <button onClick={() => setSelectedHistoryItem(null)} className="w-full py-3 bg-slate-100 hover:bg-slate-200 text-slate-600 font-semibold text-xs rounded-xl transition-all">Fechar Histórico</button>
+                            <button onClick={() => setSelectedHistoryItem(null)} className="w-full py-2.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-xs rounded-xl transition-colors cursor-pointer">Fechar Histórico</button>
+                        </div>
                     </div>
                 </div>,
                 document.body
@@ -3563,24 +3594,24 @@ const ModuleFinanceiro = ({ initialTab = 1 }) => {
             {/* MODAL CONFIGURAÇÃO DO PIX DINÂMICO */}
             {pixInputModal && createPortal(
                 <div 
-                    className="fixed inset-0 z-[999998] bg-slate-950/80 backdrop-blur-sm overflow-y-auto p-4 flex justify-center items-center"
+                    className="fixed inset-0 z-[999998] bg-slate-950/75 backdrop-blur-xs overflow-y-auto p-4 flex justify-center items-center"
                     onClick={(e) => { if (e.target === e.currentTarget) setPixInputModal(false); }}
                 >
-                    <div className="relative w-full max-w-md bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col my-auto animate-in zoom-in-95 duration-200">
-                        <div className="flex justify-between items-center px-6 py-4 border-b border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60">
+                    <div className="relative w-full max-w-md bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200/80 dark:border-slate-800 overflow-hidden flex flex-col my-auto animate-in zoom-in-95 duration-200">
+                        <div className="flex justify-between items-center px-6 py-4 border-b border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900">
                             <div className="flex items-center gap-2.5">
-                                <div className="p-2 bg-teal-500/10 text-teal-600 dark:text-teal-400 rounded-xl">
-                                    <QrCode size={20} />
+                                <div className="p-2 bg-teal-50 dark:bg-teal-500/15 text-teal-600 dark:text-teal-400 rounded-xl">
+                                    <QrCode size={18} />
                                 </div>
                                 <div>
-                                    <h3 className="text-base font-black text-slate-800 dark:text-white">Gerar Cobrança PIX</h3>
-                                    <p className="text-xs text-slate-400">QR Code Oficial com Liquidação Instantânea</p>
+                                    <h3 className="text-base font-bold text-slate-900 dark:text-white">Gerar Cobrança PIX</h3>
+                                    <p className="text-xs text-slate-500 dark:text-slate-400">QR Code Oficial com Liquidação Instantânea</p>
                                 </div>
                             </div>
                             <button 
                                 type="button" 
                                 onClick={() => setPixInputModal(false)}
-                                className="p-2 text-slate-400 hover:text-slate-600 dark:hover:text-white rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-all cursor-pointer"
+                                className="p-1.5 text-slate-400 hover:text-slate-600 dark:hover:text-white rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
                             >
                                 <X size={18} />
                             </button>
@@ -3588,11 +3619,11 @@ const ModuleFinanceiro = ({ initialTab = 1 }) => {
 
                         <div className="p-6 space-y-4">
                             <div>
-                                <label className="block text-xs font-black uppercase text-slate-500 dark:text-slate-400 mb-1.5">
+                                <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
                                     Valor a Receber (R$) *
                                 </label>
                                 <div className="relative">
-                                    <span className="absolute left-3.5 top-1/2 -translate-y-1/2 font-black text-sm text-teal-600">R$</span>
+                                    <span className="absolute left-3.5 top-1/2 -translate-y-1/2 font-bold text-sm text-teal-600 dark:text-teal-400">R$</span>
                                     <input 
                                         type="number"
                                         step="0.01"
@@ -3600,20 +3631,20 @@ const ModuleFinanceiro = ({ initialTab = 1 }) => {
                                         value={pixValor || ''}
                                         onChange={(e) => setPixValor(parseFloat(e.target.value) || 0)}
                                         placeholder="0,00"
-                                        className="w-full pl-10 pr-4 py-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl text-lg font-black text-slate-800 dark:text-white outline-none focus:ring-2 focus:ring-teal-500 transition-all"
+                                        className="w-full pl-10 pr-4 py-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-lg font-bold tabular-nums text-slate-900 dark:text-white outline-none focus:ring-2 focus:ring-teal-500/40 focus:border-teal-500 transition-colors"
                                     />
                                 </div>
                             </div>
 
                             <div className="grid grid-cols-2 gap-3">
                                 <div>
-                                    <label className="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">
+                                    <label className="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">
                                         Finalidade
                                     </label>
                                     <select 
                                         value={pixCategoria}
                                         onChange={(e: any) => setPixCategoria(e.target.value)}
-                                        className="w-full p-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 outline-none"
+                                        className="w-full p-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-semibold text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-teal-500/40 focus:border-teal-500 transition-colors"
                                     >
                                         <option value="dizimo">Dízimo</option>
                                         <option value="oferta">Oferta</option>
@@ -3622,7 +3653,7 @@ const ModuleFinanceiro = ({ initialTab = 1 }) => {
                                 </div>
 
                                 <div>
-                                    <label className="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">
+                                    <label className="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">
                                         Vincular a Membro (Opcional)
                                     </label>
                                     <select 
@@ -3632,7 +3663,7 @@ const ModuleFinanceiro = ({ initialTab = 1 }) => {
                                             const m = (db.membros || []).find((mem: any) => mem.id === e.target.value);
                                             if (m) setPixDescricao(`${pixCategoria === 'dizimo' ? 'Dízimo' : 'Oferta'} - ${m.nome}`);
                                         }}
-                                        className="w-full p-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 outline-none"
+                                        className="w-full p-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-semibold text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-teal-500/40 focus:border-teal-500 transition-colors"
                                     >
                                         <option value="">Anônimo / Visitante</option>
                                         {(db.membros || []).map((m: any) => (
@@ -3643,7 +3674,7 @@ const ModuleFinanceiro = ({ initialTab = 1 }) => {
                             </div>
 
                             <div>
-                                <label className="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">
+                                <label className="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">
                                     Descrição da Operação
                                 </label>
                                 <input 
@@ -3651,7 +3682,7 @@ const ModuleFinanceiro = ({ initialTab = 1 }) => {
                                     value={pixDescricao}
                                     onChange={(e) => setPixDescricao(e.target.value)}
                                     placeholder="Ex: Dízimo Mensal, Oferta Especial, etc."
-                                    className="w-full p-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-200 outline-none"
+                                    className="w-full p-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-medium text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-teal-500/40 focus:border-teal-500 transition-colors"
                                 />
                             </div>
 
@@ -3663,9 +3694,9 @@ const ModuleFinanceiro = ({ initialTab = 1 }) => {
                                         setPixInputModal(false);
                                         setPixCobrarOpen(true);
                                     }}
-                                    className="w-full py-3.5 bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-700 hover:to-emerald-700 disabled:opacity-50 text-white font-black text-sm rounded-2xl shadow-lg shadow-teal-600/25 transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-98"
+                                    className="w-full py-3 bg-teal-600 hover:bg-teal-700 disabled:opacity-50 text-white font-semibold text-sm rounded-xl shadow-xs transition-colors flex items-center justify-center gap-2 cursor-pointer active:scale-[0.98]"
                                 >
-                                    <QrCode size={18} />
+                                    <QrCode size={17} />
                                     Gerar QR Code PIX Instantâneo
                                 </button>
                             </div>

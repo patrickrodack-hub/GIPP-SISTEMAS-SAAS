@@ -140,8 +140,15 @@ const ModuleIgreja = () => {
     ];
 
     const TabButton: any = ({ item }) => (
-        <button onClick={() => setTab(item.id)} className={`flex items-center gap-2 px-5 py-3 rounded-2xl transition-all font-bold text-sm whitespace-nowrap ${tab === item.id ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-500/30' : 'bg-white text-slate-500 hover:bg-indigo-50 hover:text-indigo-600'}`}>
-            <item.icon size={18}/> {item.label}
+        <button
+            onClick={() => setTab(item.id)}
+            className={`flex items-center gap-2 px-4 py-2 rounded-xl transition-colors font-semibold text-xs whitespace-nowrap shrink-0 cursor-pointer ${
+                tab === item.id
+                    ? 'bg-white dark:bg-slate-900 text-indigo-700 dark:text-indigo-300 shadow-xs border border-slate-200/80 dark:border-slate-700'
+                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 border border-transparent'
+            }`}
+        >
+            <item.icon size={15}/> {item.label}
         </button>
     );
 
@@ -482,32 +489,34 @@ const ModuleIgreja = () => {
     ];
 
     return (
-        <div className="h-full flex flex-col space-y-6 animate-entrance max-w-6xl mx-auto w-full">
-            <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-                <div className="flex items-center gap-4">
-                    <div className="p-3 bg-indigo-50 rounded-2xl text-indigo-600 shadow-sm"><Building2 size={32}/></div>
+        <div className="h-full flex flex-col space-y-5 animate-entrance max-w-6xl mx-auto w-full">
+            <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs">
+                <div className="flex items-center gap-3.5">
+                    <div className="w-12 h-12 bg-indigo-50 dark:bg-indigo-950/60 rounded-xl text-indigo-600 dark:text-indigo-400 border border-indigo-200/60 dark:border-indigo-800/60 flex items-center justify-center shrink-0">
+                        <Building2 size={24}/>
+                    </div>
                     <div>
-                        <h2 className="text-2xl font-black text-slate-800">Igreja & Congregações</h2>
-                        <p className="text-slate-500 text-sm">Informações institucionais, diretoria e filiais.</p>
+                        <h2 className="text-2xl font-bold text-slate-900 dark:text-slate-100 tracking-tight">Igreja & Congregações</h2>
+                        <p className="text-slate-500 dark:text-slate-400 text-xs mt-0.5">Informações institucionais, diretoria e filiais.</p>
                     </div>
                 </div>
-                <div className="glass-modern p-2 rounded-[2rem] flex overflow-x-auto custom-scrollbar gap-2 border border-white/50 w-full md:w-auto shrink-0">
+                <div className="bg-slate-100/90 dark:bg-slate-800/80 p-1.5 rounded-2xl flex overflow-x-auto custom-scrollbar gap-1.5 border border-slate-200/80 dark:border-slate-700/80 w-full md:w-auto shrink-0">
                     {menuItems.map(item => <TabButton key={item.id} item={item} />)}
                 </div>
             </div>
 
             <div className="flex-1 overflow-hidden">
                 {tab === 1 && (
-                    <div className="glass-modern p-8 rounded-[2.5rem] overflow-y-auto custom-scrollbar h-full">
-                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
-                            <div className="space-y-8">
-                                <div className="space-y-6">
-                                    <h3 className="font-bold text-lg text-indigo-700 uppercase tracking-widest border-b border-indigo-100 pb-2 mb-4">1. Cadastro Institucional</h3>
-                                    <div className="flex justify-center mb-6">
-                                         <label className="w-32 h-32 rounded-2xl border-2 border-dashed border-slate-300 flex flex-col items-center justify-center bg-slate-50 hover:bg-white transition-colors cursor-pointer relative overflow-hidden group">
-                                             {data.logo ? <img src={data.logo} className="w-full h-full object-contain p-2" /> : <div className="text-center text-slate-400"><ImageIcon size={32} className="mx-auto mb-1"/><span className="text-xs">Logo</span></div>}
+                    <div className="bg-white dark:bg-slate-900 p-6 md:p-8 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs overflow-y-auto custom-scrollbar h-full">
+                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                            <div className="space-y-7">
+                                <div className="space-y-5">
+                                    <h3 className="font-bold text-sm text-indigo-700 dark:text-indigo-400 border-b border-slate-200 dark:border-slate-800 pb-2.5">1. Cadastro Institucional</h3>
+                                    <div className="flex justify-center mb-4">
+                                         <label className="w-32 h-32 rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 flex flex-col items-center justify-center bg-slate-50 dark:bg-slate-800/60 hover:bg-white dark:hover:bg-slate-800 transition-colors cursor-pointer relative overflow-hidden group">
+                                             {data.logo ? <img src={data.logo} referrerPolicy="no-referrer" className="w-full h-full object-contain p-2" alt="Logo da Igreja" /> : <div className="text-center text-slate-400"><ImageIcon size={30} className="mx-auto mb-1"/><span className="text-xs font-medium">Logo</span></div>}
                                              <input type="file" className="hidden" accept="image/*" onChange={handleLogoUpload}/>
-                                             <div className="absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity text-white text-xs font-bold">Alterar</div>
+                                             <div className="absolute inset-0 bg-slate-950/60 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity text-white text-xs font-semibold">Alterar</div>
                                          </label>
                                     </div>
                                     <FormInput label="Nome Oficial da Igreja" value={data.nome} onChange={v=>setData({...data, nome:v})} required placeholder="Ex: Catedral da Assembleia de Deus..."/>
@@ -523,10 +532,10 @@ const ModuleIgreja = () => {
                                     </div>
                                 </div>
 
-                                <div className="bg-amber-50/50 p-6 rounded-3xl border border-amber-100 space-y-4">
-                                    <div className="flex items-center gap-2 border-b border-amber-200/60 pb-2 mb-2">
-                                        <ScrollText size={18} className="text-amber-700"/>
-                                        <h3 className="font-bold text-sm text-amber-800 uppercase tracking-wider">2. Dados Canônicos da Denominação</h3>
+                                <div className="bg-slate-50/70 dark:bg-slate-800/50 p-5 rounded-xl border border-slate-200/80 dark:border-slate-700/80 space-y-4">
+                                    <div className="flex items-center gap-2 border-b border-slate-200/80 dark:border-slate-700 pb-2.5">
+                                        <ScrollText size={16} className="text-amber-600 dark:text-amber-400"/>
+                                        <h3 className="font-bold text-sm text-slate-900 dark:text-slate-100">2. Dados Canônicos da Denominação</h3>
                                     </div>
                                     <FormInput label="Organização Eclesiástica" value={data.canon_denom} onChange={v=>setData({...data, canon_denom:v})} placeholder="Ex: Assembleia de Deus" />
                                     <FormInput label="Convenção Geral / Nacional" value={data.canon_convencao_nacional} onChange={v=>setData({...data, canon_convencao_nacional:v})} placeholder="Ex: Convenção Geral" />
@@ -539,54 +548,54 @@ const ModuleIgreja = () => {
                                     <FormInput label="Registro Eclesiástico Consocial" value={data.canon_registro_geral} onChange={v=>setData({...data, canon_registro_geral:v})} placeholder="Inscrição Oficial da Sede" />
                                 </div>
 
-                                <div className="bg-blue-50/50 p-6 rounded-3xl border border-blue-100 space-y-4">
-                                    <div className="flex items-center gap-2 border-b border-blue-200/60 pb-2 mb-2">
-                                        <FileText size={18} className="text-blue-700"/>
-                                        <h3 className="font-bold text-sm text-blue-800 uppercase tracking-wider">3. Estatuto Social & Regimento Interno</h3>
+                                <div className="bg-slate-50/70 dark:bg-slate-800/50 p-5 rounded-xl border border-slate-200/80 dark:border-slate-700/80 space-y-4">
+                                    <div className="flex items-center gap-2 border-b border-slate-200/80 dark:border-slate-700 pb-2.5">
+                                        <FileText size={16} className="text-blue-600 dark:text-blue-400"/>
+                                        <h3 className="font-bold text-sm text-slate-900 dark:text-slate-100">3. Estatuto Social & Regimento Interno</h3>
                                     </div>
-                                    <div className="space-y-4">
-                                        <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Resumo do Estatuto ou Regimento</label>
+                                    <div className="space-y-2">
+                                        <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300">Resumo do Estatuto ou Regimento</label>
                                         <textarea 
                                             value={data.estatuto_resumo || ''} 
                                             onChange={e=>setData({...data, estatuto_resumo: e.target.value.toUpperCase()})}
-                                            className="input-futuristic w-full rounded-2xl p-4 text-sm shadow-sm text-slate-700 placeholder:text-slate-400 bg-white/70 border border-slate-200 outline-none h-32 uppercase animate-entrance"
+                                            className="w-full rounded-xl p-3.5 text-sm text-slate-800 dark:text-slate-100 placeholder:text-slate-400 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:border-indigo-500 outline-none h-32 uppercase transition-colors"
                                             placeholder="REGISTRE AQUI O RESUMO DO ESTATUTO OU DO REGIMENTO INTERNO..."
                                         />
                                     </div>
-                                    <div className="bg-white/80 p-4 rounded-2xl border border-blue-200 space-y-3">
-                                        <span className="text-xs font-bold text-slate-500 block uppercase">Anexar Cópia do Estatuto Oficial (PDF/DOC)</span>
+                                    <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200/80 dark:border-slate-700 space-y-3">
+                                        <span className="text-xs font-semibold text-slate-600 dark:text-slate-300 block">Anexar Cópia do Estatuto Oficial (PDF/DOC)</span>
                                         <div className="flex items-center gap-3">
                                             <input type="file" id="estatuto-upload" className="hidden" accept=".pdf,.doc,.docx" onChange={handleEstatutoUpload} />
-                                            <label htmlFor="estatuto-upload" className="px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold transition-all shadow-sm cursor-pointer flex items-center gap-2 shrink-0">
-                                                <UploadCloud size={16}/> Escolher Arquivo
+                                            <label htmlFor="estatuto-upload" className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-semibold transition-colors cursor-pointer flex items-center gap-2 shrink-0 whitespace-nowrap">
+                                                <UploadCloud size={15}/> Escolher Arquivo
                                             </label>
-                                            <div className="text-xs text-slate-500 truncate flex-1 font-medium">
+                                            <div className="text-xs text-slate-600 dark:text-slate-400 truncate flex-1 font-medium">
                                                 {data.estatuto_nome ? data.estatuto_nome : "Nenhum arquivo anexado"}
                                             </div>
                                             {data.estatuto_base64 && (
-                                                <button type="button" onClick={handleDownloadEstatuto} className="p-2.5 bg-indigo-50 border border-indigo-100 hover:bg-indigo-100 text-indigo-600 rounded-xl transition-all" title="Baixar Estatuto Social">
-                                                    <Download size={16}/>
+                                                <button type="button" onClick={handleDownloadEstatuto} className="p-2 bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200/70 dark:border-indigo-800/60 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 text-indigo-600 dark:text-indigo-400 rounded-lg transition-colors cursor-pointer" title="Baixar Estatuto Social">
+                                                    <Download size={15}/>
                                                 </button>
                                             )}
                                         </div>
-                                        <p className="text-[10px] text-slate-400 font-medium">Arquivos salvos de forma privada no banco de dados (máx 2MB).</p>
+                                        <p className="text-[11px] text-slate-500 dark:text-slate-400">Arquivos salvos de forma privada no banco de dados (máx 2MB).</p>
                                     </div>
                                 </div>
                             </div>
 
-                            <div className="space-y-8">
+                            <div className="space-y-7">
                                 <div className="space-y-4">
-                                    <h3 className="font-bold text-lg text-purple-700 uppercase tracking-widest border-b border-purple-100 pb-2 mb-4">4. Diretoria Executiva</h3>
-                                    <div className="bg-purple-50/50 p-6 rounded-3xl border border-purple-100 space-y-4 max-h-[700px] overflow-y-auto custom-scrollbar">
-                                        <p className="text-xs text-purple-600 font-medium mb-2">Configure o nome completo, o CPF e o cargo eclesiástico oficial dos responsáveis.</p>
+                                    <h3 className="font-bold text-sm text-purple-700 dark:text-purple-400 border-b border-slate-200 dark:border-slate-800 pb-2.5">4. Diretoria Executiva</h3>
+                                    <div className="bg-slate-50/70 dark:bg-slate-800/50 p-5 rounded-xl border border-slate-200/80 dark:border-slate-700/80 space-y-4 max-h-[700px] overflow-y-auto custom-scrollbar">
+                                        <p className="text-xs text-slate-600 dark:text-slate-400">Configure o nome completo, o CPF e o cargo eclesiástico oficial dos responsáveis.</p>
                                         <div className="space-y-4">
                                             {lideresList.map(l => {
                                                 const nameKey = l.key;
                                                 const cpfKey = `${l.key}_cpf`;
                                                 const cargoKey = `${l.key}_cargo`;
                                                 return (
-                                                    <div key={l.key} className="bg-white p-4 rounded-2xl border border-purple-100 space-y-3 shadow-sm hover:shadow transition-shadow animate-entrance">
-                                                        <span className="text-xs font-black text-purple-700 tracking-wider uppercase block">{l.label}</span>
+                                                    <div key={l.key} className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200/80 dark:border-slate-700/80 space-y-3">
+                                                        <span className="text-xs font-bold text-purple-700 dark:text-purple-400 block">{l.label}</span>
                                                         <FormInput 
                                                             label="Nome Computado" 
                                                             value={data[nameKey] || ''} 
@@ -618,20 +627,20 @@ const ModuleIgreja = () => {
                                 </div>
 
                                 <div className="space-y-4">
-                                    <h3 className="font-bold text-lg text-emerald-700 uppercase tracking-widest border-b border-emerald-100 pb-2 mb-4">5. Dados Bancários & PIX</h3>
-                                    <div className="bg-emerald-50/80 p-6 rounded-3xl border border-emerald-200 shadow-sm">
-                                        <div className="flex items-center gap-6 mb-6">
+                                    <h3 className="font-bold text-sm text-emerald-700 dark:text-emerald-400 border-b border-slate-200 dark:border-slate-800 pb-2.5">5. Dados Bancários & PIX</h3>
+                                    <div className="bg-slate-50/70 dark:bg-slate-800/50 p-5 rounded-xl border border-slate-200/80 dark:border-slate-700/80">
+                                        <div className="flex items-center gap-5 mb-5">
                                             <div className="flex-1">
                                                 <FormSelect label="Instituição Bancária" value={data.banco} onChange={handleBancoSelect} options={bancosList} className="!mb-0" />
                                             </div>
-                                            <label className="w-24 h-24 bg-white rounded-2xl shadow-sm border-2 border-dashed border-emerald-300 flex flex-col items-center justify-center p-2 shrink-0 relative overflow-hidden group cursor-pointer hover:bg-emerald-50 transition-colors" title="Clique para alterar a logo do banco manualmente">
+                                            <label className="w-24 h-24 bg-white dark:bg-slate-900 rounded-xl border-2 border-dashed border-emerald-300 dark:border-emerald-700 flex flex-col items-center justify-center p-2 shrink-0 relative overflow-hidden group cursor-pointer hover:bg-emerald-50 dark:hover:bg-slate-800 transition-colors" title="Clique para alterar a logo do banco manualmente">
                                                 {(data.banco_logo_base64 || data.banco_logo || getBancoLogo(data.banco)) ? (
-                                                    <img src={data.banco_logo_base64 || data.banco_logo || getBancoLogo(data.banco)} alt={data.banco} className="w-full h-full object-contain rounded-lg p-1" onError={(e: any) => { e.target.style.display = 'none'; e.target.nextSibling.style.display = 'block'; }} />
+                                                    <img src={data.banco_logo_base64 || data.banco_logo || getBancoLogo(data.banco)} referrerPolicy="no-referrer" alt={data.banco} className="w-full h-full object-contain rounded-lg p-1" onError={(e: any) => { e.target.style.display = 'none'; e.target.nextSibling.style.display = 'block'; }} />
                                                 ) : null}
-                                                <Landmark size={32} className="text-emerald-400 absolute" style={{ display: (data.banco_logo_base64 || data.banco_logo || getBancoLogo(data.banco)) ? 'none' : 'block' }}/>
+                                                <Landmark size={30} className="text-emerald-500 absolute" style={{ display: (data.banco_logo_base64 || data.banco_logo || getBancoLogo(data.banco)) ? 'none' : 'block' }}/>
                                                 <input type="file" className="hidden" accept="image/*" onChange={handleBancoLogoUpload}/>
-                                                <div className="absolute inset-0 bg-black/60 flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity text-white text-[10px] font-bold text-center p-1">
-                                                    <UploadCloud size={16} className="mb-1"/>
+                                                <div className="absolute inset-0 bg-slate-950/65 flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity text-white text-[10px] font-semibold text-center p-1">
+                                                    <UploadCloud size={15} className="mb-1"/>
                                                     Alterar Logo
                                                 </div>
                                             </label>
@@ -642,16 +651,16 @@ const ModuleIgreja = () => {
                                         </div>
                                         <FormSelect label="Tipo de Conta" value={data.tipo_conta} onChange={v=>setData({...data, tipo_conta:v})} options={['Corrente', 'Poupança']} className="!mb-0"/>
                                         
-                                        <div className="mt-6 pt-5 border-t border-emerald-200/80">
-                                            <h4 className="text-xs font-black text-emerald-800 uppercase tracking-widest mb-3 flex items-center gap-2"><Zap size={16}/> Chave PIX Oficial</h4>
-                                            <div className="flex flex-col sm:flex-row gap-6 items-center">
+                                        <div className="mt-5 pt-5 border-t border-slate-200 dark:border-slate-700">
+                                            <h4 className="text-xs font-bold text-emerald-700 dark:text-emerald-400 mb-3 flex items-center gap-2"><Zap size={15}/> Chave PIX Oficial</h4>
+                                            <div className="flex flex-col sm:flex-row gap-5 items-center">
                                                 <div className="flex-1 w-full">
                                                     <FormInput label="Chave PIX (CNPJ, Celular, E-mail)" preserveCase value={data.chave_pix} onChange={v=>setData({...data, chave_pix:v})} placeholder="CNPJ, E-mail, Celular ou Chave Aleatória" className="!mb-0" />
                                                 </div>
                                                 {data.chave_pix && (
-                                                    <div className="bg-white p-2 rounded-2xl shadow-sm border border-emerald-200 flex flex-col items-center shrink-0 animate-scale-in">
-                                                        <img src={`https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(generatePixPayload(data.chave_pix, data.nome, data.cidade))}&color=047857`} alt="QR Code PIX" className="w-24 h-24 object-contain rounded-xl" />
-                                                        <span className="text-[9px] font-black text-emerald-600 mt-2 uppercase tracking-widest">QR Code Gerado</span>
+                                                    <div className="bg-white p-2.5 rounded-xl border border-emerald-200 dark:border-emerald-800 flex flex-col items-center shrink-0">
+                                                        <img src={`https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(generatePixPayload(data.chave_pix, data.nome, data.cidade))}&color=047857`} referrerPolicy="no-referrer" alt="QR Code PIX" className="w-24 h-24 object-contain rounded-lg" />
+                                                        <span className="text-[10px] font-semibold text-emerald-700 mt-1.5">QR Code Gerado</span>
                                                     </div>
                                                 )}
                                             </div>
@@ -660,81 +669,81 @@ const ModuleIgreja = () => {
                                 </div>
                             </div>
                         </div>
-                        <div className="mt-12 flex justify-end pt-6 border-t border-slate-200 pb-10">
-                            <Button onClick={handleSave} variant="primary" className="shadow-lg px-8 py-4 text-lg"><Save size={24}/> Salvar Alterações</Button>
+                        <div className="mt-8 flex justify-end pt-5 border-t border-slate-200 dark:border-slate-800 pb-6">
+                            <Button onClick={handleSave} variant="primary" className="px-6 py-3 text-sm font-semibold whitespace-nowrap shrink-0"><Save size={18}/> Salvar Alterações</Button>
                         </div>
                     </div>
                 )}
                 
                 {tab === 2 && (
                     <div className="h-full flex flex-col animate-entrance">
-                        <div className="flex justify-between items-center mb-6">
-                            <h3 className="text-xl font-bold text-slate-700">Sub-Sedes e Congregações</h3>
-                            <Button onClick={() => openModal('congregacao')} variant="primary" className="shadow-indigo-500/20"><Plus size={18}/> Nova Congregação</Button>
+                        <div className="flex justify-between items-center mb-4">
+                            <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">Sub-Sedes e Congregações</h3>
+                            <Button onClick={() => openModal('congregacao')} variant="primary" className="whitespace-nowrap shrink-0"><Plus size={16}/> Nova Congregação</Button>
                         </div>
                         <GenericTable 
                             title="" 
                             type="congregacao" 
                             data={db.congregacoes || []} 
                             columns={[
-                                {header: 'Congregação', key: 'nome', render: c => <span className="font-bold text-slate-800 uppercase">{c.nome}</span>},
-                                {header: 'Dirigente', key: 'dirigente_id', render: c => db.membros.find(m=>m.id===c.dirigente_id)?.nome || <span className="text-slate-400 italic">Sem Dirigente</span>},
+                                {header: 'Congregação', key: 'nome', render: c => <span className="font-semibold text-slate-900 dark:text-slate-100">{c.nome}</span>},
+                                {header: 'Dirigente', key: 'dirigente_id', render: c => db.membros.find(m=>m.id===c.dirigente_id)?.nome || <span className="text-slate-400 dark:text-slate-500 italic">Sem Dirigente</span>},
                                 {header: 'Telefone', key: 'telefone'},
                                 {header: 'Endereço', key: 'endereco'},
-                                {header: 'Abertura', key: 'data_abertura', render: c => formatDateLocal(c.data_abertura)}
+                                {header: 'Abertura', key: 'data_abertura', render: c => <span className="tabular-nums">{formatDateLocal(c.data_abertura)}</span>}
                             ]} 
                         />
                     </div>
                 )}
 
                 {tab === 3 && (
-                    <div className="h-full flex flex-col animate-entrance max-w-3xl mx-auto mt-6">
-                        <div className="bg-slate-900 rounded-[2.5rem] p-10 text-white shadow-2xl relative overflow-hidden border border-slate-700">
-                            <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-500/20 rounded-full blur-[80px] -mr-20 -mt-20 pointer-events-none"></div>
-                            
-                            <div className="text-center mb-10 relative z-10">
-                                <div className="w-20 h-20 bg-emerald-500 text-white rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg shadow-emerald-500/30 transform -rotate-3">
-                                    <ShieldCheck size={40}/>
+                    <div className="h-full overflow-y-auto custom-scrollbar pb-6 animate-entrance max-w-3xl mx-auto">
+                        <div className="bg-slate-900 dark:bg-slate-950 rounded-2xl p-6 md:p-8 text-white shadow-sm relative overflow-hidden border border-slate-800">
+                            <div className="text-center mb-8">
+                                <div className="w-16 h-16 bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                                    <ShieldCheck size={32}/>
                                 </div>
-                                <h3 className="text-3xl font-black mb-2 tracking-tight">Licença do Sistema</h3>
-                                <p className="text-slate-400 font-medium">Situação atual da sua assinatura GIPP (SaaS).</p>
+                                <h3 className="text-2xl font-bold mb-1 tracking-tight">Licença do Sistema</h3>
+                                <p className="text-slate-400 text-sm">Situação atual da sua assinatura GIPP.</p>
                             </div>
 
-                            <div className="bg-slate-800 p-6 rounded-3xl border border-slate-700 flex justify-between items-center mb-10 relative z-10">
+                            <div className="bg-slate-800/70 p-5 rounded-xl border border-slate-700/80 flex justify-between items-center mb-8 gap-4 flex-wrap">
                                 <div>
-                                    <p className="text-[10px] text-slate-400 font-bold uppercase tracking-widest mb-1">Status da Assinatura</p>
-                                    <p className={`font-black text-xl flex items-center gap-2 ${db.igreja?.licenca_status === 'bloqueado' ? 'text-rose-500' : 'text-emerald-400'}`}>
-                                        {db.igreja?.licenca_status === 'bloqueado' ? <><Ban size={20}/> Bloqueada</> : <><CheckCircle size={20}/> Ativa</>}
+                                    <p className="text-xs text-slate-400 font-medium mb-1">Status da Assinatura</p>
+                                    <p className={`font-bold text-lg flex items-center gap-2 ${db.igreja?.licenca_status === 'bloqueado' ? 'text-rose-400' : 'text-emerald-400'}`}>
+                                        {db.igreja?.licenca_status === 'bloqueado' ? <><Ban size={18}/> Bloqueada</> : <><CheckCircle size={18}/> Ativa</>}
                                     </p>
                                 </div>
                                 <div className="text-right">
-                                    <p className="text-[10px] text-slate-400 font-bold uppercase tracking-widest mb-1">Válida até</p>
-                                    <p className="font-mono font-bold text-lg text-white">
+                                    <p className="text-xs text-slate-400 font-medium mb-1">Válida até</p>
+                                    <p className="font-mono font-semibold text-base text-white tabular-nums">
                                         {db.igreja?.licenca_vencimento ? formatDateLocal(db.igreja.licenca_vencimento) : 'Vitalícia / Indefinida'}
                                     </p>
                                 </div>
                             </div>
 
-                            <div className="bg-white text-slate-900 p-8 rounded-[2rem] shadow-xl relative z-10 text-center flex flex-col items-center">
-                                <h4 className="font-black text-xl mb-2 flex items-center gap-2 justify-center"><Zap size={24} className="text-emerald-500 fill-emerald-500"/> Renovar Assinatura (PIX)</h4>
-                                <p className="text-sm text-slate-500 font-medium mb-6 max-w-sm">Escaneie o QR Code abaixo pelo aplicativo do seu banco ou use a chave PIX celular.</p>
+                            <div className="bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 p-6 md:p-8 rounded-2xl border border-slate-200 dark:border-slate-800 text-center flex flex-col items-center">
+                                <h4 className="font-bold text-lg mb-1.5 flex items-center gap-2 justify-center">
+                                    <Zap size={20} className="text-emerald-600 dark:text-emerald-400"/> Renovar Assinatura (PIX)
+                                </h4>
+                                <p className="text-xs text-slate-500 dark:text-slate-400 mb-6 max-w-sm">Escaneie o QR Code abaixo pelo aplicativo do seu banco ou utilize a chave PIX oficial.</p>
                                 
-                                <div className="p-3 bg-slate-50 rounded-2xl border border-slate-200 mb-6 shadow-inner">
-                                    <img src={`https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(generatePixPayload(db.igreja?.saas_chave_pix || '4d9868d2-88f7-4fed-ad87-6dfc3c4ae698', db.igreja?.saas_nome_desenvolvedor || 'PATRICK PESSOA', 'RIO DE JANEIRO'))}&color=0f172a&bgcolor=ffffff`} alt={`QR Code PIX ${db.igreja?.saas_nome_desenvolvedor || 'PATRICK PESSOA'}`} className="w-40 h-40 object-contain rounded-xl"/>
+                                <div className="p-3 bg-white rounded-xl border border-slate-200 mb-6">
+                                    <img src={`https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(generatePixPayload(db.igreja?.saas_chave_pix || '4d9868d2-88f7-4fed-ad87-6dfc3c4ae698', db.igreja?.saas_nome_desenvolvedor || 'PATRICK PESSOA', 'RIO DE JANEIRO'))}&color=0f172a&bgcolor=ffffff`} referrerPolicy="no-referrer" alt={`QR Code PIX ${db.igreja?.saas_nome_desenvolvedor || 'PATRICK PESSOA'}`} className="w-40 h-40 object-contain rounded-lg"/>
                                 </div>
 
-                                <div className="bg-slate-100 p-4 rounded-xl border border-slate-200 w-full mb-8">
-                                    <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1">Chave PIX Oficial</p>
+                                <div className="bg-slate-50 dark:bg-slate-800/70 p-4 rounded-xl border border-slate-200 dark:border-slate-700 w-full mb-6 text-left">
+                                    <p className="text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Chave PIX Oficial</p>
                                     <div className="flex items-center justify-between gap-2">
-                                        <span className="font-mono font-black text-sm md:text-lg text-slate-800 truncate">{db.igreja?.saas_chave_pix || '4d9868d2-88f7-4fed-ad87-6dfc3c4ae698'}</span>
-                                        <button onClick={() => { copyToClipboard(db.igreja?.saas_chave_pix || '4d9868d2-88f7-4fed-ad87-6dfc3c4ae698'); addToast('Chave PIX Copiada!', 'success'); }} className="text-indigo-600 hover:text-indigo-800 bg-indigo-50 p-2 rounded-lg font-bold text-xs transition-colors shrink-0">Copiar</button>
+                                        <span className="font-mono font-semibold text-xs md:text-sm text-slate-900 dark:text-slate-100 truncate tabular-nums">{db.igreja?.saas_chave_pix || '4d9868d2-88f7-4fed-ad87-6dfc3c4ae698'}</span>
+                                        <button onClick={() => { copyToClipboard(db.igreja?.saas_chave_pix || '4d9868d2-88f7-4fed-ad87-6dfc3c4ae698'); addToast('Chave PIX Copiada!', 'success'); }} className="text-indigo-600 dark:text-indigo-400 hover:bg-indigo-100 dark:hover:bg-indigo-950/60 bg-indigo-50 dark:bg-indigo-950/40 px-3 py-1.5 rounded-lg font-semibold text-xs transition-colors shrink-0 cursor-pointer">Copiar</button>
                                     </div>
-                                    <p className="text-xs text-slate-500 mt-2 font-medium">Titular: {db.igreja?.saas_nome_desenvolvedor || 'PATRICK PESSOA'}</p>
+                                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-2">Titular: {db.igreja?.saas_nome_desenvolvedor || 'PATRICK PESSOA'}</p>
                                 </div>
 
-                                <Button onClick={handleVerificarPagamento} disabled={verificandoPix} variant="success" className="w-full py-4 text-base shadow-emerald-500/30">
-                                    {verificandoPix ? <Loader2 size={20} className="animate-spin"/> : <RefreshCw size={20}/>}
-                                    {verificandoPix ? 'A verificar pagamento no banco...' : 'Já Paguei (Verificar Automaticamente)'}
+                                <Button onClick={handleVerificarPagamento} disabled={verificandoPix} variant="success" className="w-full py-3 text-sm font-semibold">
+                                    {verificandoPix ? <Loader2 size={18} className="animate-spin"/> : <RefreshCw size={18}/>}
+                                    {verificandoPix ? 'Verificando pagamento no banco...' : 'Já Paguei (Verificar Automaticamente)'}
                                 </Button>
                             </div>
                         </div>
@@ -742,12 +751,12 @@ const ModuleIgreja = () => {
                 )}
 
                 {false && tab === 4 && (
-                    <div className="glass-modern p-8 rounded-[2.5rem] overflow-y-auto custom-scrollbar h-full space-y-8 animate-entrance">
-                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
+                    <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-6 md:p-8 rounded-2xl overflow-y-auto custom-scrollbar h-full space-y-6 animate-entrance shadow-xs">
+                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
                             {/* Card 1: Aparência e Identidade */}
-                            <div className="space-y-6 bg-slate-50/50 p-6 rounded-3xl border border-slate-100">
-                                <span className="text-xs font-black tracking-widest text-indigo-700 uppercase block mb-1">Aparência da Assistente Virtual</span>
-                                <p className="text-xs text-slate-500 font-medium pb-4 border-b">Customize a imagem facial, o nome e o modelo de atendimento do chatbot de suporte técnico para os operadores.</p>
+                            <div className="space-y-5 bg-slate-50/70 dark:bg-slate-800/50 p-6 rounded-xl border border-slate-200/80 dark:border-slate-700/80">
+                                <span className="text-xs font-bold tracking-wider text-indigo-700 dark:text-indigo-400 uppercase block mb-1">Aparência da Assistente Virtual</span>
+                                <p className="text-xs text-slate-500 dark:text-slate-400 font-medium pb-4 border-b border-slate-200 dark:border-slate-700">Customize a imagem facial, o nome e o modelo de atendimento do chatbot de suporte técnico para os operadores.</p>
                                 
                                 <FormInput 
                                     label="Nome da Assistente Virtual" 
@@ -757,7 +766,7 @@ const ModuleIgreja = () => {
                                 />
 
                                 <div className="space-y-3">
-                                    <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Selecionar Avatar da Assistente</label>
+                                    <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Selecionar Avatar da Assistente</label>
                                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                                         {[
                                             { name: "Mary", url: data.custom_mary_avatar || "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&q=80&w=200", tag: "PADRÃO", isMary: true },
@@ -765,7 +774,7 @@ const ModuleIgreja = () => {
                                             { name: "Gabriel", url: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=200" },
                                             { name: "Graça", url: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=200" }
                                         ].map((av) => (
-                                            <div key={av.name} className="relative group overflow-hidden rounded-2xl border-2 transition-all p-0">
+                                            <div key={av.name} className="relative group overflow-hidden rounded-xl border border-slate-200 dark:border-slate-700 transition-colors p-0">
                                                 <button 
                                                     type="button"
                                                     onClick={() => setData({
@@ -773,21 +782,21 @@ const ModuleIgreja = () => {
                                                         bot_avatar: av.url,
                                                         bot_name: av.name === "Mary" ? "Mary (Assistente Virtual)" : av.name + " (Assistente Virtual)"
                                                     })}
-                                                    className={`p-1.5 rounded-2xl w-full h-full transition-all flex flex-col items-center gap-1 bg-white border-0 relative ${data.bot_avatar === av.url ? 'scale-105 opacity-100 shadow-md shadow-indigo-600/10' : 'opacity-70 hover:opacity-100'}`}
+                                                    className={`p-2 rounded-xl w-full h-full transition-colors flex flex-col items-center gap-1.5 bg-white dark:bg-slate-900 border-0 relative cursor-pointer ${data.bot_avatar === av.url ? 'ring-2 ring-indigo-500 opacity-100' : 'opacity-75 hover:opacity-100'}`}
                                                 >
-                                                    <img src={av.url} alt={av.name} className="w-12 h-12 rounded-xl object-cover" />
-                                                    <span className="text-[10px] font-bold text-slate-700 flex items-center justify-center gap-0.5 whitespace-nowrap">
+                                                    <img src={av.url} referrerPolicy="no-referrer" alt={av.name} className="w-12 h-12 rounded-lg object-cover" />
+                                                    <span className="text-[11px] font-semibold text-slate-700 dark:text-slate-200 flex items-center justify-center gap-1 whitespace-nowrap">
                                                         {av.name}
-                                                        {av.tag && <span className="bg-emerald-500 text-white text-[7px] font-black px-1 rounded-sm leading-tight scale-90 shrink-0">{av.tag}</span>}
+                                                        {av.tag && <span className="text-emerald-600 dark:text-emerald-400 text-[9px] font-bold">· {av.tag}</span>}
                                                     </span>
                                                     {data.bot_avatar === av.url && (
-                                                        <span className="absolute top-1 right-1 w-3.5 h-3.5 bg-indigo-600 text-white rounded-full flex items-center justify-center text-[8px] font-black">✓</span>
+                                                        <span className="absolute top-1 right-1 w-4 h-4 bg-indigo-600 text-white rounded-full flex items-center justify-center text-[9px] font-bold">✓</span>
                                                     )}
                                                 </button>
 
                                                 {av.isMary && (
-                                                    <label className="absolute inset-x-0 bottom-0 bg-indigo-900/90 hover:bg-slate-900 text-white text-[8px] py-1 text-center font-black uppercase tracking-wider cursor-pointer opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-1">
-                                                        <UploadCloud size={8}/> Importar
+                                                    <label className="absolute inset-x-0 bottom-0 bg-indigo-900/90 hover:bg-slate-900 text-white text-[9px] py-1 text-center font-semibold uppercase tracking-wider cursor-pointer opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-1">
+                                                        <UploadCloud size={10}/> Importar
                                                         <input 
                                                             type="file" 
                                                             className="hidden" 
@@ -826,37 +835,37 @@ const ModuleIgreja = () => {
                                     </div>
                                 </div>
 
-                                <div className="space-y-4 pt-2">
-                                    <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Mensagem Inicial de Boas-vindas</label>
+                                <div className="space-y-2 pt-2">
+                                    <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300">Mensagem Inicial de Boas-vindas</label>
                                     <textarea 
                                         value={data.bot_welcome || ''} 
                                         onChange={e=>setData({...data, bot_welcome: e.target.value})}
-                                        className="w-full text-slate-700 bg-white border border-slate-200 rounded-2xl p-4 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500 shadow-sm h-20"
+                                        className="w-full text-slate-800 dark:text-slate-100 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl p-3.5 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500 h-20"
                                         placeholder="Ex: Olá! Sou o assistente virtual..."
                                     />
                                 </div>
 
-                                <div className="space-y-4 pt-2">
-                                    <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Instruções Customizadas para IA (Prompt de Sistema)</label>
+                                <div className="space-y-2 pt-2">
+                                    <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300">Instruções Customizadas para IA (Prompt de Sistema)</label>
                                     <textarea 
                                         value={data.bot_instructions || ''} 
                                         onChange={e=>setData({...data, bot_instructions: e.target.value})}
-                                        className="w-full text-slate-700 bg-white border border-slate-200 rounded-2xl p-4 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500 shadow-sm h-28"
+                                        className="w-full text-slate-800 dark:text-slate-100 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl p-3.5 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500 h-28"
                                         placeholder="Diga à inteligência como se comportar ou regras internas adicionais da sua igreja (ex: horários dos cultos, regras de membresia)."
                                     />
-                                    <p className="text-[10px] text-slate-400 font-medium">Estes dados alimentarão o modelo Gemini AI quando o usuário solicitar suporte técnico.</p>
+                                    <p className="text-[11px] text-slate-500 dark:text-slate-400">Estes dados alimentarão o modelo Gemini AI quando o usuário solicitar suporte técnico.</p>
                                 </div>
                             </div>
 
                             {/* Card 2: Base de Conhecimento e FAQ */}
-                            <div className="space-y-6 bg-slate-50/50 p-6 rounded-3xl border border-slate-100 flex flex-col h-full">
+                            <div className="space-y-5 bg-slate-50/70 dark:bg-slate-800/50 p-6 rounded-xl border border-slate-200/80 dark:border-slate-700/80 flex flex-col h-full">
                                 <div>
-                                    <span className="text-xs font-black tracking-widest text-indigo-700 uppercase block mb-1">Base de Conhecimento (FAQ Automatizado)</span>
-                                    <p className="text-xs text-slate-500 font-medium pb-4 border-b">Configure respostas instantâneas automáticas mapeando palavras-chave específicas encontradas na dúvida do usuário.</p>
+                                    <span className="text-xs font-bold tracking-wider text-indigo-700 dark:text-indigo-400 uppercase block mb-1">Base de Conhecimento (FAQ Automatizado)</span>
+                                    <p className="text-xs text-slate-500 dark:text-slate-400 font-medium pb-4 border-b border-slate-200 dark:border-slate-700">Configure respostas instantâneas automáticas mapeando palavras-chave específicas encontradas na dúvida do usuário.</p>
                                 </div>
 
-                                <div className="space-y-4 bg-white p-5 rounded-2xl border shadow-sm">
-                                    <span className="text-xs font-bold text-slate-700 uppercase tracking-wider block">Adicionar Regra de FAQ</span>
+                                <div className="space-y-4 bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200/80 dark:border-slate-700">
+                                    <span className="text-xs font-bold text-slate-700 dark:text-slate-200 block">Adicionar Regra de FAQ</span>
                                     <FormInput 
                                         label="Palavras-chave (Separadas por vírgulas)" 
                                         value={newKeywords} 
@@ -864,46 +873,47 @@ const ModuleIgreja = () => {
                                         placeholder="ex: pix, pagar, conta, dízimos" 
                                         className="!mb-3 text-xs"
                                     />
-                                    <div className="space-y-1">
-                                        <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Resposta Automatizada Instantânea</label>
+                                    <div className="space-y-1.5">
+                                        <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300">Resposta Automatizada Instantânea</label>
                                         <textarea
                                             value={newResponse}
                                             onChange={e=>setNewResponse(e.target.value)}
                                             rows={3}
-                                            className="w-full text-slate-700 bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500 shadow-inner"
+                                            className="w-full text-slate-800 dark:text-slate-100 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500"
                                             placeholder="Digite a resposta que a IA retornará imediatamente..."
                                         />
                                     </div>
-                                    <Button onClick={handleAddFaq} variant="primary" className="w-full py-2.5 text-xs shadow-indigo-500/10">
+                                    <Button onClick={handleAddFaq} variant="primary" className="w-full py-2.5 text-xs">
                                         <Plus size={14}/> Adicionar Regra
                                     </Button>
                                 </div>
 
-                                <div className="flex-1 space-y-4 max-h-[300px] overflow-y-auto custom-scrollbar pr-1 pt-2">
-                                    <span className="text-xs font-black text-slate-400 tracking-wider block uppercase">Regras Cadastradas</span>
+                                <div className="flex-1 space-y-3 max-h-[300px] overflow-y-auto custom-scrollbar pr-1 pt-2">
+                                    <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 block">Regras Cadastradas</span>
                                     
                                     {(!data.bot_faq || data.bot_faq.length === 0) ? (
-                                        <div className="text-center py-6 text-slate-400 bg-white border border-dashed rounded-2xl flex flex-col items-center">
-                                            <Newspaper size={32} className="mb-2 opacity-30"/>
+                                        <div className="text-center py-6 text-slate-400 dark:text-slate-500 bg-white dark:bg-slate-900 border border-dashed border-slate-300 dark:border-slate-700 rounded-xl flex flex-col items-center px-4">
+                                            <Newspaper size={28} className="mb-2 opacity-40"/>
                                             <span className="text-xs font-medium">Nenhuma regra customizada. O chatbot usará as regras padrão do sistema e a Inteligência Artificial.</span>
                                         </div>
                                     ) : (
                                         data.bot_faq.map((rule: any) => (
-                                            <div key={rule.id} className="bg-white border rounded-2xl p-4 shadow-sm flex justify-between items-start gap-4 animate-entrance">
+                                            <div key={rule.id} className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 rounded-xl p-4 flex justify-between items-start gap-4 animate-entrance">
                                                 <div className="space-y-1 flex-1">
-                                                    <div className="flex flex-wrap gap-1">
-                                                        {(rule.keywords || '').split(',').map((kw: string, idx: number) => (
-                                                            <span key={idx} className="bg-indigo-50 text-indigo-700 text-[9px] font-bold px-2 py-0.5 rounded-md uppercase tracking-wider">
-                                                                {kw.trim()}
-                                                            </span>
+                                                    <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-semibold text-indigo-600 dark:text-indigo-400">
+                                                        {(rule.keywords || '').split(',').map((kw: string, idx: number, arr: string[]) => (
+                                                            <React.Fragment key={idx}>
+                                                                <span>{kw.trim()}</span>
+                                                                {idx < arr.length - 1 && <span aria-hidden="true" className="text-slate-400">·</span>}
+                                                            </React.Fragment>
                                                         ))}
                                                     </div>
-                                                    <p className="text-xs text-slate-600 font-medium leading-relaxed pt-1 whitespace-pre-wrap">{rule.response}</p>
+                                                    <p className="text-xs text-slate-600 dark:text-slate-300 font-medium leading-relaxed pt-1 whitespace-pre-wrap">{rule.response}</p>
                                                 </div>
                                                 <button 
                                                     type="button" 
                                                     onClick={() => handleRemoveFaq(rule.id)}
-                                                    className="p-1.5 text-rose-500 hover:text-white hover:bg-rose-500 hover:scale-105 rounded-lg border border-rose-200 hover:border-transparent transition-all shrink-0"
+                                                    className="p-1.5 text-rose-500 hover:text-white hover:bg-rose-500 rounded-lg border border-rose-200 dark:border-rose-800/60 hover:border-transparent transition-colors shrink-0 cursor-pointer"
                                                     title="Excluir Regra"
                                                 >
                                                     <Trash size={14}/>
@@ -916,9 +926,9 @@ const ModuleIgreja = () => {
                         </div>
 
                         {/* Save Trigger Card */}
-                        <div className="mt-8 flex justify-end pt-6 border-t pb-10">
-                            <Button onClick={handleSave} variant="primary" className="shadow-lg px-8 py-4 text-lg">
-                                <Save size={24}/> Salvar Alterações
+                        <div className="mt-6 flex justify-end pt-5 border-t border-slate-200 dark:border-slate-800 pb-6">
+                            <Button onClick={handleSave} variant="primary" className="px-6 py-3 text-sm font-semibold">
+                                <Save size={18}/> Salvar Alterações
                             </Button>
                         </div>
                     </div>

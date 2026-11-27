@@ -241,7 +241,7 @@ exit
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.95, y: 20 }}
         transition={{ duration: 0.25, ease: "easeOut" }}
-        className="bg-white rounded-[2rem] sm:rounded-[2.5rem] shadow-2xl w-full max-w-xl overflow-hidden relative border border-white/20 flex flex-col my-auto max-h-[92vh]"
+        className="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl w-full max-w-xl overflow-hidden relative border border-white/20 flex flex-col my-auto max-h-[92vh]"
       >
         {/* Header Elegante com Gradiente */}
         <div className="bg-gradient-to-r from-indigo-700 via-indigo-800 to-slate-900 text-white p-6 sm:p-8 relative overflow-hidden shrink-0">
@@ -260,7 +260,7 @@ exit
 
           <div className="flex items-center gap-2.5 mb-2">
             <span className="p-2 bg-white/10 rounded-xl">
-              <DownloadCloud size={22} className="text-white animate-pulse" />
+              <DownloadCloud size={22} className="text-white" />
             </span>
             <span className="text-[10px] sm:text-xs font-bold tracking-widest uppercase bg-indigo-500/50 px-2.5 py-1 rounded-full text-indigo-100">
               Instalador Oficial & Atalhos Desktop
@@ -287,7 +287,7 @@ exit
               onClick={() => setInstallStep(1)}
               className="flex flex-col items-center z-10 relative cursor-pointer group"
             >
-              <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold transition-all shadow-md ${installStep >= 1 ? 'bg-white text-indigo-700 font-extrabold ring-4 ring-indigo-500/30' : 'bg-indigo-500/50 text-indigo-200'}`}>
+              <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold transition-all shadow-md ${installStep >= 1 ? 'bg-white dark:bg-slate-900 text-indigo-700 dark:text-indigo-300 font-extrabold ring-4 ring-indigo-500/30' : 'bg-indigo-500/50 text-indigo-200'}`}>
                 1
               </div>
               <span className="text-[10px] font-bold mt-1 tracking-wider uppercase text-indigo-100">Dispositivo</span>
@@ -298,7 +298,7 @@ exit
               onClick={() => installDeviceType ? setInstallStep(2) : null}
               className="flex flex-col items-center z-10 relative cursor-pointer group"
             >
-              <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold transition-all shadow-md ${installStep >= 2 ? 'bg-white text-indigo-700 font-extrabold ring-4 ring-indigo-500/30' : 'bg-indigo-500/50 text-indigo-200'}`}>
+              <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold transition-all shadow-md ${installStep >= 2 ? 'bg-white dark:bg-slate-900 text-indigo-700 dark:text-indigo-300 font-extrabold ring-4 ring-indigo-500/30' : 'bg-indigo-500/50 text-indigo-200'}`}>
                 2
               </div>
               <span className="text-[10px] font-bold mt-1 tracking-wider uppercase text-indigo-100">Notificações</span>
@@ -309,7 +309,7 @@ exit
               onClick={() => (installDeviceType && isNotificationConfirmed) ? setInstallStep(3) : null}
               className="flex flex-col items-center z-10 relative cursor-pointer group"
             >
-              <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold transition-all shadow-md ${installStep >= 3 ? 'bg-white text-indigo-700 font-extrabold ring-4 ring-indigo-500/30' : 'bg-indigo-500/50 text-indigo-200'}`}>
+              <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold transition-all shadow-md ${installStep >= 3 ? 'bg-white dark:bg-slate-900 text-indigo-700 dark:text-indigo-300 font-extrabold ring-4 ring-indigo-500/30' : 'bg-indigo-500/50 text-indigo-200'}`}>
                 3
               </div>
               <span className="text-[10px] font-bold mt-1 tracking-wider uppercase text-indigo-100">Instalação</span>
@@ -318,7 +318,7 @@ exit
         </div>
 
         {/* Corpo do Modal com Rolagem Suave */}
-        <div className="p-5 sm:p-7 overflow-y-auto flex-1 bg-slate-50/50 text-slate-800">
+        <div className="p-5 sm:p-7 overflow-y-auto flex-1 bg-slate-50/50 dark:bg-slate-800/50 text-slate-800 dark:text-slate-100">
           <AnimatePresence mode="wait">
             {/* ETAPA 1: ESCOLHA DE DISPOSITIVO */}
             {installStep === 1 && (
@@ -331,8 +331,8 @@ exit
                 className="space-y-5 text-left"
               >
                 <div>
-                  <h4 className="text-slate-800 font-black text-base sm:text-lg">Onde deseja instalar o GIPP?</h4>
-                  <p className="text-slate-500 text-xs font-medium mt-0.5">
+                  <h4 className="text-slate-800 dark:text-slate-100 font-black text-base sm:text-lg">Onde deseja instalar o GIPP?</h4>
+                  <p className="text-slate-500 dark:text-slate-400 text-xs font-medium mt-0.5">
                     Selecione o seu tipo de dispositivo para carregar os instaladores nativos e atalhos correspondentes.
                   </p>
                 </div>
@@ -347,17 +347,17 @@ exit
                       setInstallMobileOS(null);
                       setInstallStep(2);
                     }}
-                    className={`p-5 rounded-2xl sm:rounded-[1.75rem] text-left border-2 transition-all cursor-pointer flex flex-col gap-3 relative group hover:shadow-md ${installDeviceType === 'desktop' ? 'border-indigo-600 bg-indigo-50/40 shadow-sm ring-2 ring-indigo-500/20' : 'border-slate-200 bg-white hover:border-slate-300'}`}
+                    className={`p-5 rounded-2xl sm:rounded-[1.75rem] text-left border-2 transition-all cursor-pointer flex flex-col gap-3 relative group hover:shadow-md ${installDeviceType === 'desktop' ? 'border-indigo-600 bg-indigo-50/40 dark:bg-indigo-950/40 shadow-sm ring-2 ring-indigo-500/20' : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-slate-300 dark:hover:border-slate-600'}`}
                   >
-                    <div className={`p-3 rounded-xl w-fit ${installDeviceType === 'desktop' ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-600 group-hover:bg-slate-200'} transition-all`}>
+                    <div className={`p-3 rounded-xl w-fit ${installDeviceType === 'desktop' ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 group-hover:bg-slate-200'} transition-all`}>
                       <Cpu size={22} />
                     </div>
                     <div>
-                      <h5 className="font-extrabold text-slate-800 text-sm sm:text-base flex items-center gap-1.5">
+                      <h5 className="font-extrabold text-slate-800 dark:text-slate-100 text-sm sm:text-base flex items-center gap-1.5">
                         Computador / Portátil
-                        {detectedPlatform.isWindows && <span className="text-[9px] font-bold px-1.5 py-0.5 bg-blue-100 text-blue-800 rounded-md">Detectado</span>}
+                        {detectedPlatform.isWindows && <span className="text-[9px] font-bold px-1.5 py-0.5 bg-blue-100 dark:bg-blue-950/60 text-blue-800 dark:text-blue-300 rounded-md">Detectado</span>}
                       </h5>
-                      <p className="text-xs text-slate-500 font-medium leading-relaxed mt-0.5">
+                      <p className="text-xs text-slate-500 dark:text-slate-400 font-medium leading-relaxed mt-0.5">
                         Windows, macOS ou Linux. Cria atalhos diretos na Área de Trabalho e janela independente.
                       </p>
                     </div>
@@ -375,17 +375,17 @@ exit
                     onClick={() => {
                       setInstallDeviceType('smartphone');
                     }}
-                    className={`p-5 rounded-2xl sm:rounded-[1.75rem] text-left border-2 transition-all cursor-pointer flex flex-col gap-3 relative group hover:shadow-md ${installDeviceType === 'smartphone' ? 'border-emerald-600 bg-emerald-50/40 shadow-sm ring-2 ring-emerald-500/20' : 'border-slate-200 bg-white hover:border-slate-300'}`}
+                    className={`p-5 rounded-2xl sm:rounded-[1.75rem] text-left border-2 transition-all cursor-pointer flex flex-col gap-3 relative group hover:shadow-md ${installDeviceType === 'smartphone' ? 'border-emerald-600 bg-emerald-50/40 dark:bg-emerald-950/40 shadow-sm ring-2 ring-emerald-500/20' : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-slate-300 dark:hover:border-slate-600'}`}
                   >
-                    <div className={`p-3 rounded-xl w-fit ${installDeviceType === 'smartphone' ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-600 group-hover:bg-slate-200'} transition-all`}>
+                    <div className={`p-3 rounded-xl w-fit ${installDeviceType === 'smartphone' ? 'bg-emerald-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 group-hover:bg-slate-200'} transition-all`}>
                       <Smartphone size={22} />
                     </div>
                     <div>
-                      <h5 className="font-extrabold text-slate-800 text-sm sm:text-base flex items-center gap-1.5">
+                      <h5 className="font-extrabold text-slate-800 dark:text-slate-100 text-sm sm:text-base flex items-center gap-1.5">
                         Smartphone / Tablet
-                        {(detectedPlatform.isAndroid || detectedPlatform.isIOS) && <span className="text-[9px] font-bold px-1.5 py-0.5 bg-emerald-100 text-emerald-800 rounded-md">Detectado</span>}
+                        {(detectedPlatform.isAndroid || detectedPlatform.isIOS) && <span className="text-[9px] font-bold px-1.5 py-0.5 bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 rounded-md">Detectado</span>}
                       </h5>
-                      <p className="text-xs text-slate-500 font-medium leading-relaxed mt-0.5">
+                      <p className="text-xs text-slate-500 dark:text-slate-400 font-medium leading-relaxed mt-0.5">
                         Android ou iPhone/iPad. Aplicativo PWA com ícone no ecrã inicial e avisos push.
                       </p>
                     </div>
@@ -402,9 +402,9 @@ exit
                   <motion.div 
                     initial={{ opacity: 0, y: -8 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="space-y-2.5 p-4 bg-emerald-50/30 rounded-2xl border border-emerald-100"
+                    className="space-y-2.5 p-4 bg-emerald-50/30 dark:bg-emerald-950/40 rounded-2xl border border-emerald-100 dark:border-emerald-800/70"
                   >
-                    <label className="block text-xs font-black text-slate-700 uppercase tracking-wider">
+                    <label className="block text-xs font-black text-slate-700 dark:text-slate-200 uppercase tracking-wider">
                       Escolha o Sistema do Smartphone:
                     </label>
                     <div className="flex gap-2.5">
@@ -414,7 +414,7 @@ exit
                           setInstallMobileOS('android');
                           setInstallStep(2);
                         }}
-                        className={`flex-1 py-2.5 px-3 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 border-2 transition-all cursor-pointer ${installMobileOS === 'android' ? 'bg-emerald-600 border-emerald-600 text-white shadow-sm' : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'}`}
+                        className={`flex-1 py-2.5 px-3 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 border-2 transition-all cursor-pointer ${installMobileOS === 'android' ? 'bg-emerald-600 border-emerald-600 text-white shadow-sm' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800'}`}
                       >
                         <Smartphone size={15} /> Android
                       </button>
@@ -424,7 +424,7 @@ exit
                           setInstallMobileOS('ios');
                           setInstallStep(2);
                         }}
-                        className={`flex-1 py-2.5 px-3 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 border-2 transition-all cursor-pointer ${installMobileOS === 'ios' ? 'bg-slate-800 border-slate-800 text-white shadow-sm' : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'}`}
+                        className={`flex-1 py-2.5 px-3 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 border-2 transition-all cursor-pointer ${installMobileOS === 'ios' ? 'bg-slate-800 border-slate-800 text-white shadow-sm' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800'}`}
                       >
                         <Apple size={15} /> Apple iOS (iPhone)
                       </button>
@@ -433,10 +433,10 @@ exit
                 )}
 
                 {/* Link de Compartilhamento */}
-                <div className="bg-slate-100/90 rounded-2xl p-3.5 border border-slate-200/80 leading-relaxed">
+                <div className="bg-slate-100/90 dark:bg-slate-800 rounded-2xl p-3.5 border border-slate-200/80 dark:border-slate-800 leading-relaxed">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-slate-700 text-xs font-bold flex items-center gap-1.5">
-                      <Globe size={14} className="text-indigo-600" /> Link de Acesso do Sistema:
+                    <span className="text-slate-700 dark:text-slate-200 text-xs font-bold flex items-center gap-1.5">
+                      <Globe size={14} className="text-indigo-600 dark:text-indigo-400" /> Link de Acesso do Sistema:
                     </span>
                     <button 
                       type="button" 
@@ -444,12 +444,12 @@ exit
                         navigator.clipboard.writeText(window.location.href);
                         addToast("Link copiado para a área de transferência!", "success");
                       }}
-                      className="text-indigo-600 hover:text-indigo-700 font-bold text-[11px] flex items-center gap-1 cursor-pointer bg-white px-2 py-0.5 rounded-lg border border-slate-200"
+                      className="text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 font-bold text-[11px] flex items-center gap-1 cursor-pointer bg-white dark:bg-slate-900 px-2 py-0.5 rounded-lg border border-slate-200 dark:border-slate-800"
                     >
                       <Copy size={11} /> Copiar Link
                     </button>
                   </div>
-                  <code className="text-[11px] text-indigo-900 font-mono font-bold block select-all truncate mt-1 bg-white/80 p-1.5 rounded-lg border border-slate-200/50">
+                  <code className="text-[11px] text-indigo-900 dark:text-indigo-200 font-mono font-bold block select-all truncate mt-1 bg-white/80 dark:bg-slate-900 p-1.5 rounded-lg border border-slate-200/50 dark:border-slate-800">
                     {window.location.href}
                   </code>
                 </div>
@@ -467,19 +467,19 @@ exit
                 className="space-y-4 text-left"
               >
                 <div>
-                  <h4 className="text-slate-800 font-black text-base sm:text-lg">Ativação de Alertas e Notificações</h4>
-                  <p className="text-slate-500 text-xs font-medium mt-0.5">
+                  <h4 className="text-slate-800 dark:text-slate-100 font-black text-base sm:text-lg">Ativação de Alertas e Notificações</h4>
+                  <p className="text-slate-500 dark:text-slate-400 text-xs font-medium mt-0.5">
                     Receba lembretes de escalas de obreiros, comunicados da congregação e tarefas no seu computador ou celular.
                   </p>
                 </div>
 
-                <div className="bg-indigo-50/60 p-5 rounded-2xl border border-indigo-100 flex flex-col items-center text-center gap-3">
-                  <div className="w-11 h-11 bg-white rounded-xl flex items-center justify-center text-indigo-600 shadow-sm border border-indigo-100">
-                    <Bell size={22} className="animate-pulse" />
+                <div className="bg-indigo-50/60 dark:bg-indigo-950/40 p-5 rounded-2xl border border-indigo-100 dark:border-indigo-800/70 flex flex-col items-center text-center gap-3">
+                  <div className="w-11 h-11 bg-white dark:bg-slate-900 rounded-xl flex items-center justify-center text-indigo-600 dark:text-indigo-400 shadow-sm border border-indigo-100 dark:border-indigo-800/70">
+                    <Bell size={22} className="" />
                   </div>
                   <div>
-                    <h5 className="font-extrabold text-slate-800 text-sm">Permissão de Notificação do Sistema</h5>
-                    <p className="text-xs text-slate-500 leading-relaxed mt-0.5 max-w-sm">
+                    <h5 className="font-extrabold text-slate-800 dark:text-slate-100 text-sm">Permissão de Notificação do Sistema</h5>
+                    <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mt-0.5 max-w-sm">
                       Clique no botão para autorizar o navegador a enviar avisos da igreja diretamente na sua área de trabalho ou tela de bloqueio.
                     </p>
                   </div>
@@ -513,18 +513,18 @@ exit
                   </button>
                 </div>
 
-                <div className={`p-3.5 rounded-xl border transition-all text-left ${isNotificationConfirmed ? 'bg-emerald-50/40 border-emerald-200 text-emerald-900' : 'bg-amber-50/40 border-amber-200 text-amber-900'}`}>
+                <div className={`p-3.5 rounded-xl border transition-all text-left ${isNotificationConfirmed ? 'bg-emerald-50/40 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800/70 text-emerald-900 dark:text-emerald-200' : 'bg-amber-50/40 dark:bg-amber-950/40 border-amber-200 dark:border-amber-800/70 text-amber-900 dark:text-amber-200'}`}>
                   <label className="flex items-start gap-2.5 cursor-pointer select-none">
                     <input 
                       type="checkbox" 
                       id="checkbox-confirmacao-notificacao"
                       checked={isNotificationConfirmed} 
                       onChange={(e) => setIsNotificationConfirmed(e.target.checked)} 
-                      className="w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 mt-0.5 cursor-pointer"
+                      className="w-4 h-4 rounded border-slate-300 dark:border-slate-700 text-indigo-600 dark:text-indigo-400 focus:ring-indigo-500 mt-0.5 cursor-pointer"
                     />
                     <div className="text-left">
                       <strong className="text-xs font-black block">Desejo receber avisos da congregação</strong>
-                      <span className="text-[10px] font-medium leading-relaxed block text-slate-500 mt-0.5">
+                      <span className="text-[10px] font-medium leading-relaxed block text-slate-500 dark:text-slate-400 mt-0.5">
                         Confirmo que desejo acompanhar avisos de reuniões, escalas e mensagens pastorais neste dispositivo ({installDeviceType === 'desktop' ? 'Computador' : 'Celular'}).
                       </span>
                     </div>
@@ -536,7 +536,7 @@ exit
                   <button 
                     type="button" 
                     onClick={() => setInstallStep(1)} 
-                    className="flex-1 py-2.5 px-4 rounded-xl border border-slate-200 text-slate-600 font-bold text-xs hover:bg-slate-100 transition-colors cursor-pointer"
+                    className="flex-1 py-2.5 px-4 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 font-bold text-xs hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
                   >
                     Voltar
                   </button>
@@ -566,19 +566,19 @@ exit
                 className="space-y-4 text-left"
               >
                 {/* Cabeçalho do Passo 3 */}
-                <div className="flex items-center justify-between border-b border-slate-200 pb-2">
+                <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-2">
                   <div>
-                    <span className="text-[9px] font-extrabold bg-indigo-100 text-indigo-700 px-2 py-0.5 rounded-full tracking-wider uppercase">
+                    <span className="text-[9px] font-extrabold bg-indigo-100 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 px-2 py-0.5 rounded-full tracking-wider uppercase">
                       {installDeviceType === 'desktop' ? 'Instalador de Computador' : 'Instalador Móvel'}
                     </span>
-                    <h4 className="text-slate-800 font-black text-base sm:text-lg mt-0.5">
+                    <h4 className="text-slate-800 dark:text-slate-100 font-black text-base sm:text-lg mt-0.5">
                       {installDeviceType === 'desktop' ? 'Instalação e Atalhos na Área de Trabalho' : 'Adicionar ao Ecrã Inicial'}
                     </h4>
                   </div>
                   <button
                     type="button"
                     onClick={() => setInstallStep(1)}
-                    className="text-[11px] font-bold text-indigo-600 hover:underline cursor-pointer"
+                    className="text-[11px] font-bold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer"
                   >
                     Trocar Dispositivo
                   </button>
@@ -589,9 +589,9 @@ exit
                   <div className="space-y-3.5">
                     {/* Alerta de Iframe (quando rodando no preview do AI Studio) */}
                     {isIframe && (
-                      <div className="bg-amber-50 border border-amber-200 rounded-2xl p-3.5 text-amber-900 space-y-2">
+                      <div className="bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/70 rounded-2xl p-3.5 text-amber-900 dark:text-amber-200 space-y-2">
                         <div className="flex items-start gap-2">
-                          <HelpCircle size={17} className="text-amber-600 shrink-0 mt-0.5" />
+                          <HelpCircle size={17} className="text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
                           <div>
                             <strong className="text-xs font-bold block">Você está visualizando em Modo de Teste Incorporado (Iframe)</strong>
                             <p className="text-[11px] text-amber-800/90 leading-relaxed mt-0.5">
@@ -611,12 +611,12 @@ exit
                     )}
 
                     {/* BOTÕES DE AÇÃO IMEDIATA: 1. Instalar PWA | 2. Baixar Atalho .url | 3. Criar Atalho .bat */}
-                    <div className="bg-gradient-to-br from-indigo-50/70 via-white to-slate-50 p-4 rounded-2xl border border-indigo-100 shadow-sm space-y-3">
+                    <div className="bg-gradient-to-br from-indigo-50/70 dark:from-indigo-950/40 via-white dark:via-slate-900 to-slate-50 dark:to-slate-900 p-4 rounded-2xl border border-indigo-100 dark:border-indigo-800/70 shadow-sm space-y-3">
                       <div className="flex items-center justify-between">
-                        <span className="text-xs font-black text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
-                          <Sparkles size={14} className="text-indigo-600" /> Ações Rápidas de Instalação no Desktop
+                        <span className="text-xs font-black text-slate-800 dark:text-slate-100 uppercase tracking-wider flex items-center gap-1.5">
+                          <Sparkles size={14} className="text-indigo-600 dark:text-indigo-400" /> Ações Rápidas de Instalação no Desktop
                         </span>
-                        <span className="text-[10px] font-bold px-2 py-0.5 bg-indigo-100 text-indigo-700 rounded-full">
+                        <span className="text-[10px] font-bold px-2 py-0.5 bg-indigo-100 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 rounded-full">
                           Windows / Mac / Linux
                         </span>
                       </div>
@@ -662,21 +662,21 @@ exit
                       </div>
 
                       {/* Botão C: Instalador Automático de Atalho Windows (.bat) */}
-                      <div className="pt-1 border-t border-indigo-100/60">
+                      <div className="pt-1 border-t border-indigo-100/60 dark:border-indigo-800/70">
                         <button
                           type="button"
                           id="btn-baixar-script-desktop-bat"
                           onClick={handleDownloadWindowsInstallerBat}
-                          className="w-full py-2.5 px-3 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 rounded-xl font-bold text-xs flex items-center justify-between gap-2 transition-colors cursor-pointer"
+                          className="w-full py-2.5 px-3 bg-emerald-50 dark:bg-emerald-950/40 hover:bg-emerald-100 dark:hover:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/70 rounded-xl font-bold text-xs flex items-center justify-between gap-2 transition-colors cursor-pointer"
                           title="Gera um instalador leve que cria automaticamente o atalho .lnk na sua Área de Trabalho do Windows"
                         >
                           <div className="flex items-center gap-2">
-                            <Terminal size={15} className="text-emerald-700 shrink-0" />
+                            <Terminal size={15} className="text-emerald-700 dark:text-emerald-300 shrink-0" />
                             <span className="text-[11px] font-extrabold text-left">
                               Criar Atalho Nativo no Desktop (.bat com 1 clique)
                             </span>
                           </div>
-                          <span className="text-[10px] bg-emerald-200/60 text-emerald-900 px-2 py-0.5 rounded-md font-bold uppercase shrink-0">
+                          <span className="text-[10px] bg-emerald-200/60 text-emerald-900 dark:text-emerald-200 px-2 py-0.5 rounded-md font-bold uppercase shrink-0">
                             Recomendado
                           </span>
                         </button>
@@ -684,20 +684,20 @@ exit
                     </div>
 
                     {/* Guia Visual Passo a Passo de Instalação Manual no Chrome / Edge */}
-                    <div className="bg-slate-100/80 rounded-2xl p-4 border border-slate-200 space-y-3">
+                    <div className="bg-slate-100/80 dark:bg-slate-800 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 space-y-3">
                       <div className="flex items-center justify-between">
-                        <strong className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
-                          <Laptop size={14} className="text-indigo-600" />
+                        <strong className="text-xs font-bold text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
+                          <Laptop size={14} className="text-indigo-600 dark:text-indigo-400" />
                           Como fixar manualmente pelo Navegador:
                         </strong>
-                        <span className="text-[10px] font-bold text-slate-500">Chrome / Edge / Safari</span>
+                        <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400">Chrome / Edge / Safari</span>
                       </div>
 
-                      <ul className="space-y-2.5 text-xs text-slate-600 font-medium">
+                      <ul className="space-y-2.5 text-xs text-slate-600 dark:text-slate-300 font-medium">
                         <li className="flex gap-2.5 items-start">
                           <span className="w-5 h-5 rounded-full bg-indigo-600 text-white font-extrabold text-[10px] flex items-center justify-center shrink-0 mt-0.5 shadow-xs">1</span>
                           <p className="leading-snug">
-                            No <b>Google Chrome</b> ou <b>Edge</b>, olhe para a barra de endereços no topo à direita e clique no ícone de <b>Instalação <DownloadCloud size={12} className="inline text-indigo-600 mx-0.5" /></b> ou <b>[+]</b>.
+                            No <b>Google Chrome</b> ou <b>Edge</b>, olhe para a barra de endereços no topo à direita e clique no ícone de <b>Instalação <DownloadCloud size={12} className="inline text-indigo-600 dark:text-indigo-400 mx-0.5" /></b> ou <b>[+]</b>.
                           </p>
                         </li>
                         <li className="flex gap-2.5 items-start">
@@ -709,7 +709,7 @@ exit
                         <li className="flex gap-2.5 items-start">
                           <span className="w-5 h-5 rounded-full bg-indigo-600 text-white font-extrabold text-[10px] flex items-center justify-center shrink-0 mt-0.5 shadow-xs">3</span>
                           <p className="leading-snug">
-                            <b>Fundamental:</b> Marque a caixa de seleção <strong className="text-indigo-700 bg-indigo-50 px-1 py-0.5 rounded border border-indigo-200">"Abrir como janela"</strong> e clique em <b>Criar</b>. O atalho é criado instantaneamente na sua Área de Trabalho!
+                            <b>Fundamental:</b> Marque a caixa de seleção <strong className="text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/40 px-1 py-0.5 rounded border border-indigo-200 dark:border-indigo-800/70">"Abrir como janela"</strong> e clique em <b>Criar</b>. O atalho é criado instantaneamente na sua Área de Trabalho!
                           </p>
                         </li>
                       </ul>
@@ -718,17 +718,17 @@ exit
                 ) : installMobileOS === 'android' ? (
                   /* ===== SEÇÃO ANDROID ===== */
                   <div className="space-y-3.5">
-                    <div className="bg-emerald-50/70 p-4 rounded-2xl border border-emerald-100 text-left space-y-3">
-                      <div className="flex items-center justify-between pb-2 border-b border-emerald-200/60">
-                        <span className="p-1 px-2.5 bg-emerald-100 text-emerald-800 text-[10px] font-black rounded-lg">Android (Samsung, Xiaomi, Motorola...)</span>
-                        <span className="text-xs font-semibold text-slate-500">Navegador Chrome</span>
+                    <div className="bg-emerald-50/70 dark:bg-emerald-950/40 p-4 rounded-2xl border border-emerald-100 dark:border-emerald-800/70 text-left space-y-3">
+                      <div className="flex items-center justify-between pb-2 border-b border-emerald-200/60 dark:border-emerald-800/70">
+                        <span className="p-1 px-2.5 bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 text-[10px] font-black rounded-lg">Android (Samsung, Xiaomi, Motorola...)</span>
+                        <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">Navegador Chrome</span>
                       </div>
 
                       {installPrompt && (
-                        <div className="bg-white p-3 rounded-xl border border-emerald-200 flex items-center justify-between gap-3 shadow-xs">
+                        <div className="bg-white dark:bg-slate-900 p-3 rounded-xl border border-emerald-200 dark:border-emerald-800/70 flex items-center justify-between gap-3 shadow-xs">
                           <div>
-                            <strong className="text-xs font-black text-slate-800 block">Atalho Pronto para Instalar</strong>
-                            <span className="text-[10px] text-slate-500 block mt-0.5">Toque abaixo para instalar diretamente no celular.</span>
+                            <strong className="text-xs font-black text-slate-800 dark:text-slate-100 block">Atalho Pronto para Instalar</strong>
+                            <span className="text-[10px] text-slate-500 dark:text-slate-400 block mt-0.5">Toque abaixo para instalar diretamente no celular.</span>
                           </div>
                           <button 
                             type="button" 
@@ -740,7 +740,7 @@ exit
                         </div>
                       )}
 
-                      <ul className="space-y-2 text-xs text-slate-600 font-medium">
+                      <ul className="space-y-2 text-xs text-slate-600 dark:text-slate-300 font-medium">
                         <li className="flex gap-2 items-start">
                           <span className="w-5 h-5 rounded-full bg-emerald-600 text-white font-extrabold text-[10px] flex items-center justify-center shrink-0 mt-0.5">1</span>
                           <p>Abra o link da igreja no navegador <b>Google Chrome</b> do celular.</p>
@@ -759,20 +759,20 @@ exit
                 ) : (
                   /* ===== SEÇÃO APPLE IOS ===== */
                   <div className="space-y-3.5">
-                    <div className="bg-slate-100 p-4 rounded-2xl border border-slate-200 text-left space-y-3">
-                      <div className="flex items-center justify-between pb-2 border-b border-slate-200">
+                    <div className="bg-slate-100 dark:bg-slate-800 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 text-left space-y-3">
+                      <div className="flex items-center justify-between pb-2 border-b border-slate-200 dark:border-slate-800">
                         <span className="p-1 px-2.5 bg-slate-800 text-white text-[10px] font-black rounded-lg">Apple iOS (iPhone / iPad)</span>
-                        <span className="text-xs font-semibold text-slate-500">Navegador Safari</span>
+                        <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">Navegador Safari</span>
                       </div>
 
-                      <ul className="space-y-2 text-xs text-slate-600 font-medium">
+                      <ul className="space-y-2 text-xs text-slate-600 dark:text-slate-300 font-medium">
                         <li className="flex gap-2 items-start">
                           <span className="w-5 h-5 rounded-full bg-slate-800 text-white font-extrabold text-[10px] flex items-center justify-center shrink-0 mt-0.5">1</span>
                           <p>Abra este site utilizando o navegador oficial <b>Safari</b> no iPhone.</p>
                         </li>
                         <li className="flex gap-2 items-start">
                           <span className="w-5 h-5 rounded-full bg-slate-800 text-white font-extrabold text-[10px] flex items-center justify-center shrink-0 mt-0.5">2</span>
-                          <p>Toque no botão central de <b>Compartilhar <Share2 size={12} className="inline text-indigo-600 mx-0.5" /></b> (quadrado com seta para cima).</p>
+                          <p>Toque no botão central de <b>Compartilhar <Share2 size={12} className="inline text-indigo-600 dark:text-indigo-400 mx-0.5" /></b> (quadrado com seta para cima).</p>
                         </li>
                         <li className="flex gap-2 items-start">
                           <span className="w-5 h-5 rounded-full bg-slate-800 text-white font-extrabold text-[10px] flex items-center justify-center shrink-0 mt-0.5">3</span>
@@ -792,7 +792,7 @@ exit
                   <button 
                     type="button" 
                     onClick={() => setInstallStep(2)} 
-                    className="flex-1 py-2.5 px-4 rounded-xl border border-slate-200 text-slate-600 font-bold text-xs hover:bg-slate-100 transition-colors cursor-pointer"
+                    className="flex-1 py-2.5 px-4 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 font-bold text-xs hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
                   >
                     Voltar
                   </button>

@@ -206,7 +206,7 @@ export const PainelPulpitoCulto: React.FC<Props> = ({ initialLiturgiaId, onClose
 
   // Cor do Cronômetro baseada no tempo
   const timerColorClass = useMemo(() => {
-    if (isOvertime) return 'text-rose-500 animate-pulse';
+    if (isOvertime) return 'text-rose-500';
     if (tempoRestante <= 300) return 'text-amber-400'; // Menos de 5 minutos
     return stageTheme === 'dark' ? 'text-emerald-400' : 'text-emerald-600';
   }, [tempoRestante, isOvertime, stageTheme]);
@@ -226,16 +226,16 @@ export const PainelPulpitoCulto: React.FC<Props> = ({ initialLiturgiaId, onClose
       }`}>
         <div className="flex items-center gap-3">
           <div className="p-2.5 rounded-2xl bg-indigo-600 text-white shadow-lg shadow-indigo-600/30">
-            <Flame size={22} className="animate-pulse" />
+            <Flame size={22} className="" />
           </div>
           <div>
             <div className="flex items-center gap-2 flex-wrap">
               <h2 className="text-base font-black tracking-tight">{pulpito.cultoTitulo || 'Culto de Celebração e Doutrina'}</h2>
               <span className="px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-rose-500/20 text-rose-400 border border-rose-500/30 flex items-center gap-1">
-                <span className="w-1.5 h-1.5 rounded-full bg-rose-500 animate-ping"></span> AO VIVO
+                <span className="w-1.5 h-1.5 rounded-full bg-rose-500"></span> AO VIVO
               </span>
               <span className="px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-teal-500/20 text-teal-300 border border-teal-500/30 flex items-center gap-1" title="Sincronizado em tempo real com o Holyrics">
-                <Radio size={10} className="text-teal-400 animate-pulse" /> Holyrics Projeção
+                <Radio size={10} className="text-teal-400" /> Holyrics Projeção
               </span>
             </div>
             <p className="text-xs text-slate-400 font-medium mt-0.5">
@@ -311,7 +311,7 @@ export const PainelPulpitoCulto: React.FC<Props> = ({ initialLiturgiaId, onClose
 
       {/* BANNER DE AVISO URGENTE NO TOPO DO PÚLPITO (SE HOUVER) */}
       {avisoDestaque && (
-        <div className="bg-gradient-to-r from-amber-600 to-rose-600 text-white px-6 py-3 flex items-center justify-between gap-4 animate-bounce">
+        <div className="bg-gradient-to-r from-amber-600 to-rose-600 text-white px-6 py-3 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <Bell size={20} className="animate-wiggle shrink-0" />
             <div>
@@ -521,7 +521,7 @@ export const PainelPulpitoCulto: React.FC<Props> = ({ initialLiturgiaId, onClose
                         {bloco.concluido ? (
                           <CheckCircle2 size={16} className={isSelected ? 'text-white' : 'text-emerald-500'} />
                         ) : isSelected ? (
-                          <span className="w-2.5 h-2.5 rounded-full bg-white block animate-ping"></span>
+                          <span className="w-2.5 h-2.5 rounded-full bg-white block"></span>
                         ) : (
                           <div className="w-4 h-4 rounded-full border border-slate-600 flex items-center justify-center text-[9px] font-mono">
                             {idx + 1}

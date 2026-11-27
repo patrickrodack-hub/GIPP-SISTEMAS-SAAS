@@ -266,17 +266,17 @@ export const InteractiveWindow: React.FC<InteractiveWindowProps> = ({
 
   return (
     <div className="fixed inset-0 z-[9999] overflow-hidden no-print">
-      {/* Background/Backdrop sibling with click to close & blur effects (doesn't restrict fixed siblings) */}
+      {/* Background/Backdrop sibling with click to close & blur effects */}
       <div 
-        className="fixed inset-0 bg-slate-900/60 backdrop-blur-md z-0 interactive-window-backdrop" 
+        className="fixed inset-0 bg-slate-950/55 backdrop-blur-sm z-0 interactive-window-backdrop" 
         onClick={onClose}
       />
 
       {/* Main draggable resizable window container */}
       <div
         style={currentStyle}
-        className={`bg-white rounded-[2rem] shadow-2xl flex flex-col overflow-hidden ring-1 ring-white/40 border border-slate-250 z-10 transition-shadow interactive-window-main ${
-          isFullscreen ? 'rounded-none' : 'hover:shadow-indigo-500/10'
+        className={`bg-white dark:bg-slate-900 shadow-[0_24px_64px_-12px_rgba(15,23,42,0.38)] flex flex-col overflow-hidden border border-slate-200/80 dark:border-slate-700/80 z-10 transition-shadow duration-150 interactive-window-main ${
+          isFullscreen ? 'rounded-none border-0' : 'rounded-2xl'
         }`}
         onClick={(e) => e.stopPropagation()}
       >
@@ -284,56 +284,59 @@ export const InteractiveWindow: React.FC<InteractiveWindowProps> = ({
         <div
           onMouseDown={isMobile ? undefined : handleHeaderMouseDown}
           onTouchStart={isMobile ? undefined : handleHeaderMouseDown}
-          className={`px-6 py-4 flex justify-between items-center shrink-0 border-b border-white/20 select-none relative z-10 interactive-window-header ${isMobile ? '' : 'cursor-move hover:brightness-105 active:scale-[0.995] transition-all'}`}
+          className={`px-5 py-3.5 flex justify-between items-center shrink-0 border-b border-white/15 select-none relative z-10 interactive-window-header ${isMobile ? '' : 'cursor-move transition-colors'}`}
         >
-          {/* Header Gradients and Styling */}
-          <div className={`absolute inset-0 bg-gradient-to-br ${headerBg} bg-[length:200%_200%] animate-pulse-glow -z-10 interactive-window-header-bg`}></div>
-          <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-[0.12] mix-blend-overlay pointer-events-none interactive-window-header-pattern"></div>
+          {/* Header Background */}
+          <div className={`absolute inset-0 bg-gradient-to-r ${headerBg} -z-10 interactive-window-header-bg`} />
+          <div className="absolute inset-x-0 top-0 h-px bg-white/25 pointer-events-none" />
 
-          <div className="relative z-10 flex items-center gap-4 flex-1 min-w-0 pr-4">
+          <div className="relative z-10 flex items-center gap-3.5 flex-1 min-w-0 pr-4">
             {IconComponent && (
-              <div className="w-12 h-12 bg-white/10 backdrop-blur-xl rounded-xl border border-white/30 flex items-center justify-center text-white shrink-0 group relative shadow-inner interactive-window-icon-container">
-                <IconComponent size={24} className={`${iconColor} drop-shadow-[0_2px_4px_rgba(0,0,0,0.4)] interactive-window-icon`} />
+              <div className="w-10 h-10 bg-white/15 backdrop-blur-md rounded-xl border border-white/20 flex items-center justify-center text-white shrink-0 shadow-xs interactive-window-icon-container">
+                <IconComponent size={20} strokeWidth={2} className={`${iconColor} interactive-window-icon`} />
               </div>
             )}
             <div className="min-w-0 flex-1">
               {subtitle && (
-                <p className="text-[9px] font-black text-white/80 uppercase tracking-[0.3em] mb-1 truncate interactive-window-subtitle">
+                <p className="text-[10px] font-semibold text-white/75 uppercase tracking-[0.14em] mb-0.5 truncate interactive-window-subtitle">
                   {subtitle}
                 </p>
               )}
-              <h3 className="font-extrabold text-lg tracking-tight leading-none drop-shadow-2xl font-['Outfit'] truncate text-white interactive-window-title">
+              <h3 className="font-bold text-base sm:text-lg tracking-tight leading-tight font-['Outfit'] truncate text-white interactive-window-title">
                 {title}
               </h3>
             </div>
           </div>
 
-          <div className="relative z-10 flex items-center gap-1.5 shrink-0 interactive-window-controls">
+          <div className="relative z-10 flex items-center gap-1 shrink-0 interactive-window-controls">
             {/* Quick Helper to Reset Position */}
             {!isMobile && (
               <button
+                type="button"
                 onClick={resetWindow}
                 title="Centralizar Janela"
-                className="bg-white/10 hover:bg-white/20 backdrop-blur-md p-1.5 rounded-lg text-white/80 hover:text-white transition-all cursor-pointer interactive-window-btn interactive-window-btn-reset"
+                className="bg-white/10 hover:bg-white/20 p-2 rounded-lg text-white/80 hover:text-white transition-colors duration-150 cursor-pointer interactive-window-btn interactive-window-btn-reset"
               >
-                <Command size={14} className="animate-pulse" />
+                <Command size={14} />
               </button>
             )}
 
             {/* Minimize / Maximize */}
             <button
+              type="button"
               onClick={toggleFullscreen}
               title={isFullscreen ? 'Restaurar Janela' : 'Maximizar'}
-              className="bg-white/10 hover:bg-white/20 backdrop-blur-md p-1.5 rounded-lg text-white/80 hover:text-white transition-all cursor-pointer interactive-window-btn interactive-window-btn-resize"
+              className="bg-white/10 hover:bg-white/20 p-2 rounded-lg text-white/80 hover:text-white transition-colors duration-150 cursor-pointer interactive-window-btn interactive-window-btn-resize"
             >
               {isFullscreen ? <Minimize2 size={14} /> : <Maximize2 size={14} />}
             </button>
 
             {/* Close */}
             <button
+              type="button"
               onClick={onClose}
               title="Fechar"
-              className="bg-white/10 hover:bg-rose-600 backdrop-blur-md p-1.5 rounded-lg text-white/80 hover:text-white transition-all cursor-pointer interactive-window-btn interactive-window-btn-close"
+              className="bg-white/10 hover:bg-rose-600 p-2 rounded-lg text-white/80 hover:text-white transition-colors duration-150 cursor-pointer interactive-window-btn interactive-window-btn-close"
             >
               <X size={14} />
             </button>
@@ -341,22 +344,22 @@ export const InteractiveWindow: React.FC<InteractiveWindowProps> = ({
         </div>
 
         {/* Content Area */}
-        <div className="flex-1 overflow-y-auto custom-scrollbar p-6 bg-slate-50/70 sm:p-8 interactive-window-content">
+        <div className="flex-1 overflow-y-auto custom-scrollbar p-5 sm:p-6 bg-slate-50/70 dark:bg-slate-950/60 interactive-window-content">
           {children}
         </div>
 
         {/* Footer Area */}
         {footer ? (
-          <div className="p-4 sm:p-6 border-t border-slate-200 bg-white flex justify-end gap-3 shrink-0 interactive-window-footer">
+          <div className="px-5 py-4 border-t border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 flex justify-end gap-2.5 shrink-0 interactive-window-footer">
             {footer}
           </div>
         ) : onSave ? (
-          <div className="p-4 sm:p-6 border-t border-slate-200 bg-white flex justify-end gap-3 shrink-0 interactive-window-footer">
+          <div className="px-5 py-4 border-t border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 flex justify-end gap-2.5 shrink-0 interactive-window-footer">
             <button
               type="button"
               onClick={onClose}
               disabled={isSaving}
-              className="px-5 py-2.5 hover:bg-slate-100 border border-slate-250 rounded-xl text-slate-600 text-sm font-semibold transition-all cursor-pointer disabled:opacity-50 interactive-window-btn-cancel"
+              className="px-4 py-2.5 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 border border-slate-200/90 dark:border-slate-700 rounded-xl text-slate-700 dark:text-slate-200 text-sm font-semibold transition-all duration-150 cursor-pointer disabled:opacity-50 interactive-window-btn-cancel"
             >
               Cancelar
             </button>
@@ -364,9 +367,10 @@ export const InteractiveWindow: React.FC<InteractiveWindowProps> = ({
               type="button"
               onClick={onSave}
               disabled={isSaving}
-              className="px-6 py-2.5 bg-gradient-to-r from-indigo-600 to-indigo-700 hover:from-indigo-700 hover:to-indigo-800 text-white rounded-xl text-sm font-semibold shadow-lg shadow-indigo-100 flex items-center gap-2 hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer disabled:opacity-50 interactive-window-btn-save"
+              className="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-sm font-semibold shadow-[0_1px_2px_rgba(15,23,42,0.08),inset_0_1px_0_rgba(255,255,255,0.16)] flex items-center gap-2 active:scale-[0.985] transition-all duration-150 cursor-pointer disabled:opacity-50 interactive-window-btn-save"
             >
-              Salvar Dados
+              <Save size={15} />
+              {saveLabel}
             </button>
           </div>
         ) : null}
@@ -392,7 +396,7 @@ export const InteractiveWindow: React.FC<InteractiveWindowProps> = ({
               onTouchStart={(e) => handleResizeMouseDown(e, 'br')}
               className="absolute right-0 bottom-0 w-4 h-4 cursor-se-resize flex items-end justify-end p-0.5 pointer-events-auto z-35 group"
             >
-              <div className="w-2.5 h-2.5 border-r border-b border-indigo-400 group-hover:border-indigo-600 group-active:border-indigo-800 transition-colors mr-0.5 mb-0.5 rounded-br-xs" />
+              <div className="w-2.5 h-2.5 border-r-2 border-b-2 border-slate-300 dark:border-slate-600 group-hover:border-indigo-500 transition-colors mr-0.5 mb-0.5 rounded-br-xs" />
             </div>
           </>
         )}

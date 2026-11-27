@@ -67,29 +67,29 @@ const PortalMural = ({ user, db }) => {
 
     return (
         <div className="space-y-6 animate-entrance pb-10 max-w-full">
-            <div className="flex items-center gap-3 mb-6">
-                <div className="p-3 bg-rose-50 rounded-2xl text-rose-500 shadow-sm"><Heart size={28}/></div>
+            <div className="flex items-center gap-3.5 bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs">
+                <div className="p-2.5 bg-rose-50 dark:bg-rose-500/15 rounded-xl text-rose-600 dark:text-rose-400"><Heart size={24}/></div>
                 <div>
-                    <h2 className="text-2xl font-black text-slate-800 tracking-tight">Mural de Oração</h2>
-                    <p className="text-xs text-slate-500 font-bold uppercase tracking-wider mt-1">Compartilhe seus pedidos com a igreja</p>
+                    <h2 className="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">Mural de Oração</h2>
+                    <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium mt-0.5">Compartilhe seus pedidos com a igreja</p>
                 </div>
             </div>
 
-            <div className="bg-white p-5 md:p-6 rounded-3xl shadow-sm border border-slate-200">
+            <div className="bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-2xl shadow-xs border border-slate-200/80 dark:border-slate-800">
                 <div className="flex gap-4">
-                    <div className="w-10 h-10 bg-slate-100 rounded-full flex items-center justify-center font-bold text-slate-500 shrink-0 overflow-hidden border border-slate-200 shadow-inner">
-                        {user?.foto ? <img src={user.foto} className="w-full h-full object-cover" /> : (user?.nome ? user.nome.charAt(0) : '?')}
+                    <div className="w-10 h-10 bg-slate-100 dark:bg-slate-800 rounded-full flex items-center justify-center font-bold text-slate-600 dark:text-slate-300 shrink-0 overflow-hidden border border-slate-200 dark:border-slate-700">
+                        {user?.foto ? <img src={user.foto} className="w-full h-full object-cover" referrerPolicy="no-referrer" alt={user?.nome || 'Membro'} /> : (user?.nome ? user.nome.charAt(0) : '?')}
                     </div>
                     <div className="flex-1 min-w-0">
                         <textarea 
                             value={novoPost}
                             onChange={e => setNovoPost((e.target.value || "").toUpperCase())}
                             placeholder="Partilhe um pedido de oração com a igreja..."
-                            className="w-full bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs font-semibold focus:ring-2 focus:ring-rose-500 outline-none resize-none min-h-[100px] mb-3 text-slate-800"
+                            className="w-full bg-slate-50/70 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl p-4 text-sm font-medium focus:bg-white dark:focus:bg-slate-800 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20 outline-none resize-none min-h-[100px] mb-3 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 transition-all"
                         ></textarea>
-                        <div className="flex flex-col sm:flex-row justify-end items-start sm:items-center gap-4">
-                            <Button onClick={handlePost} disabled={isSaving || !novoPost.trim()} variant="danger" className="py-2.5 px-6 shadow-md text-xs w-full sm:w-auto cursor-pointer flex items-center justify-center gap-2">
-                                {isSaving ? <Loader2 size={16} className="animate-spin"/> : <SendIcon size={16}/>} Publicar Pedido
+                        <div className="flex flex-col sm:flex-row justify-end items-start sm:items-center gap-3">
+                            <Button onClick={handlePost} disabled={isSaving || !novoPost.trim()} variant="danger" className="py-2.5 px-5 text-xs w-full sm:w-auto cursor-pointer flex items-center justify-center gap-2">
+                                {isSaving ? <Loader2 size={15} className="animate-spin"/> : <SendIcon size={15}/>} Publicar Pedido
                             </Button>
                         </div>
                     </div>
@@ -97,7 +97,7 @@ const PortalMural = ({ user, db }) => {
             </div>
 
             {posts.length > 0 ? (
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                     {posts.map(post => {
                         const oradores = post.oradores || [];
                         const isPraying = user?.id ? oradores.includes(user.id) : false;
@@ -116,53 +116,53 @@ const PortalMural = ({ user, db }) => {
                         }
 
                         return (
-                            <div key={post.id} className="bg-white p-5 md:p-6 rounded-3xl shadow-sm border border-slate-200 transition-all hover:border-slate-300 flex flex-col justify-between overflow-hidden">
+                            <div key={post.id} className="bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-2xl shadow-xs border border-slate-200/80 dark:border-slate-800 transition-colors hover:border-slate-300 dark:hover:border-slate-700 flex flex-col justify-between overflow-hidden">
                                 <div>
                                     <div className="flex justify-between items-start mb-4 gap-2">
                                         <div className="flex items-center gap-3 min-w-0">
-                                            <div className="w-12 h-12 bg-slate-100 rounded-full flex items-center justify-center font-bold text-slate-500 shrink-0 overflow-hidden border border-slate-200 shadow-inner">
-                                                {post.autor_foto ? <img src={post.autor_foto} className="w-full h-full object-cover" referrerPolicy="no-referrer" /> : (post.autor_nome ? post.autor_nome.charAt(0) : '?')}
+                                            <div className="w-11 h-11 bg-slate-100 dark:bg-slate-800 rounded-full flex items-center justify-center font-bold text-slate-600 dark:text-slate-300 shrink-0 overflow-hidden border border-slate-200 dark:border-slate-700">
+                                                {post.autor_foto ? <img src={post.autor_foto} className="w-full h-full object-cover" referrerPolicy="no-referrer" alt={post.autor_nome || 'Membro'} /> : (post.autor_nome ? post.autor_nome.charAt(0) : '?')}
                                             </div>
                                             <div className="min-w-0">
-                                                <p className="text-sm font-black text-slate-800 leading-tight mb-0.5 truncate">{post.autor_nome || 'Membro do Portal'}</p>
-                                                <div className="flex flex-wrap items-center gap-y-1 gap-x-2">
-                                                    <p className="text-[10px] font-bold text-slate-500 whitespace-nowrap">{dataFormatada}</p>
-                                                    <span className="text-slate-300 hidden sm:inline">•</span>
-                                                    <span className="text-[9px] font-black uppercase tracking-widest px-2 py-0.5 rounded-md border shadow-2xs bg-rose-50 text-rose-600 border-rose-200 whitespace-nowrap">
+                                                <p className="text-sm font-bold text-slate-900 dark:text-white leading-tight mb-0.5 truncate">{post.autor_nome || 'Membro do Portal'}</p>
+                                                <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-slate-500 dark:text-slate-400">
+                                                    <span className="whitespace-nowrap tabular-nums">{dataFormatada}</span>
+                                                    <span aria-hidden="true">·</span>
+                                                    <span className="font-semibold text-rose-600 dark:text-rose-400 whitespace-nowrap">
                                                         Pedido de Oração
                                                     </span>
                                                 </div>
                                             </div>
                                         </div>
                                         {post.autor_id === user?.id && (
-                                            <button onClick={() => handleDeletePost(post.id)} className="p-2 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-xl transition-colors shrink-0 cursor-pointer">
+                                            <button onClick={() => handleDeletePost(post.id)} className="p-2 text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-500/15 rounded-xl transition-colors shrink-0 cursor-pointer" title="Apagar publicação">
                                                 <Trash2 size={16}/>
                                             </button>
                                         )}
                                     </div>
                                     
-                                    <p className="text-sm md:text-base text-slate-700 whitespace-pre-wrap leading-relaxed mb-6 font-medium break-words">
+                                    <p className="text-sm sm:text-[15px] text-slate-700 dark:text-slate-200 whitespace-pre-wrap leading-relaxed mb-5 font-medium break-words">
                                         {post.texto}
                                     </p>
                                 </div>
                                 
-                                <div className="pt-4 border-t border-slate-100 flex items-center justify-between mt-auto gap-4">
-                                    <div className="flex items-center gap-2 max-w-full overflow-hidden">
+                                <div className="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between mt-auto gap-4">
+                                    <div className="flex items-center gap-3 max-w-full overflow-hidden">
                                         <button 
                                             onClick={() => handleTogglePray(post)}
-                                            className={`flex items-center gap-2 px-3 py-2 rounded-xl text-[11px] font-bold transition-all border shadow-2xs cursor-pointer select-none shrink-0 ${isPraying ? 'bg-rose-50 text-rose-600 border-rose-200 hover:bg-rose-100' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}`}
+                                            className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors border cursor-pointer select-none shrink-0 ${isPraying ? 'bg-rose-50 dark:bg-rose-500/15 text-rose-600 dark:text-rose-400 border-rose-200 dark:border-rose-500/30 hover:bg-rose-100 dark:hover:bg-rose-500/20' : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700'}`}
                                         >
-                                            <Heart size={14} className={isPraying ? 'fill-rose-500 text-rose-500 animate-pulse' : 'text-slate-400'}/>
+                                            <Heart size={14} className={isPraying ? 'fill-rose-500 text-rose-500' : 'text-slate-400'}/>
                                             {isPraying ? 'Estou orando' : 'Orar por isto'}
                                         </button>
                                         {oradores.length > 0 && (
-                                            <span className="text-[11px] font-bold text-slate-500 bg-slate-50 px-2.5 py-2 rounded-xl border border-slate-100 shrink-0">
+                                            <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 tabular-nums shrink-0">
                                                 {oradores.length} {oradores.length === 1 ? 'oração' : 'orações'}
                                             </span>
                                         )}
                                     </div>
                                     {!isPraying && (
-                                        <span className="text-[10px] text-slate-400 hidden lg:block italic">Clique para apoiar.</span>
+                                        <span className="text-xs text-slate-400 dark:text-slate-500 hidden lg:block">Clique para apoiar</span>
                                     )}
                                 </div>
                             </div>
@@ -170,10 +170,10 @@ const PortalMural = ({ user, db }) => {
                     })}
                 </div>
             ) : (
-                <div className="text-center py-16 bg-white rounded-3xl border-2 border-dashed border-slate-200">
-                    <Heart size={48} className="mx-auto text-slate-200 mb-4"/>
-                    <h4 className="text-xl font-bold text-slate-600 mb-1">Mural Vazio</h4>
-                    <p className="text-sm text-slate-500">Seja o primeiro a partilhar um pedido de oração com os irmãos.</p>
+                <div className="text-center py-16 bg-white dark:bg-slate-900 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700">
+                    <Heart size={42} className="mx-auto text-slate-300 dark:text-slate-600 mb-3"/>
+                    <h4 className="text-lg font-bold text-slate-700 dark:text-slate-200 mb-1">Mural Vazio</h4>
+                    <p className="text-sm text-slate-500 dark:text-slate-400">Seja o primeiro a partilhar um pedido de oração com os irmãos.</p>
                 </div>
             )}
         </div>

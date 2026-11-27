@@ -455,15 +455,15 @@ export default function ModuleGoogleSheets() {
   if (!accessToken) {
     return (
       <div className="max-w-4xl mx-auto p-4 sm:p-8">
-        <div className="bg-white rounded-3xl border border-slate-200/80 p-8 sm:p-12 shadow-sm text-center">
-          <div className="w-20 h-20 bg-emerald-50 border border-emerald-100 rounded-3xl mx-auto flex items-center justify-center text-emerald-600 mb-6 shadow-inner">
+        <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-8 sm:p-12 shadow-sm text-center">
+          <div className="w-20 h-20 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-100 dark:border-emerald-800/70 rounded-3xl mx-auto flex items-center justify-center text-emerald-600 dark:text-emerald-400 mb-6 shadow-inner">
             <FileSpreadsheet size={40} />
           </div>
 
-          <h2 className="text-2xl sm:text-3xl font-black text-slate-900 mb-3 tracking-tight">
+          <h2 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-slate-100 mb-3 tracking-tight">
             Integração Oficial com Google Sheets
           </h2>
-          <p className="text-slate-600 max-w-xl mx-auto text-sm sm:text-base mb-8 leading-relaxed">
+          <p className="text-slate-600 dark:text-slate-300 max-w-xl mx-auto text-sm sm:text-base mb-8 leading-relaxed">
             Conecte sua conta Google Workspace para criar, gerenciar, visualizar e sincronizar relatórios,
             dízimos, listas de membros e inventários da igreja diretamente em planilhas na nuvem com permissão do usuário.
           </p>
@@ -472,7 +472,7 @@ export default function ModuleGoogleSheets() {
             <button
               onClick={handleSignIn}
               disabled={isAuthenticating}
-              className="gsi-material-button w-full sm:w-auto px-8 py-3.5 bg-white border border-slate-300 rounded-xl font-bold text-slate-700 hover:bg-slate-50 transition-all flex items-center justify-center gap-3 shadow-sm hover:shadow cursor-pointer disabled:opacity-60"
+              className="gsi-material-button w-full sm:w-auto px-8 py-3.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all flex items-center justify-center gap-3 shadow-sm hover:shadow cursor-pointer disabled:opacity-60"
             >
               <svg className="w-5 h-5" viewBox="0 0 48 48">
                 <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
@@ -484,27 +484,27 @@ export default function ModuleGoogleSheets() {
             </button>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-4 text-left pt-8 border-t border-slate-150">
-            <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200">
-              <div className="flex items-center gap-2 font-bold text-slate-800 text-sm mb-1">
-                <Database size={16} className="text-emerald-600"/>
+          <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-4 text-left pt-8 border-t border-slate-200 dark:border-slate-800">
+            <div className="p-4 bg-slate-50 dark:bg-slate-800/50 rounded-2xl border border-slate-200 dark:border-slate-800">
+              <div className="flex items-center gap-2 font-bold text-slate-800 dark:text-slate-100 text-sm mb-1">
+                <Database size={16} className="text-emerald-600 dark:text-emerald-400"/>
                 <span>Exportação Direta</span>
               </div>
-              <p className="text-xs text-slate-500">Exporte membros, dízimos e tesouraria para novas planilhas em 1 clique.</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400">Exporte membros, dízimos e tesouraria para novas planilhas em 1 clique.</p>
             </div>
-            <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200">
-              <div className="flex items-center gap-2 font-bold text-slate-800 text-sm mb-1">
-                <Table size={16} className="text-emerald-600"/>
+            <div className="p-4 bg-slate-50 dark:bg-slate-800/50 rounded-2xl border border-slate-200 dark:border-slate-800">
+              <div className="flex items-center gap-2 font-bold text-slate-800 dark:text-slate-100 text-sm mb-1">
+                <Table size={16} className="text-emerald-600 dark:text-emerald-400"/>
                 <span>Visualizador Integrado</span>
               </div>
-              <p className="text-xs text-slate-500">Visualize e edite células e abas diretamente no sistema sem sair da tela.</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400">Visualize e edite células e abas diretamente no sistema sem sair da tela.</p>
             </div>
-            <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200">
-              <div className="flex items-center gap-2 font-bold text-slate-800 text-sm mb-1">
-                <Sparkles size={16} className="text-emerald-600"/>
+            <div className="p-4 bg-slate-50 dark:bg-slate-800/50 rounded-2xl border border-slate-200 dark:border-slate-800">
+              <div className="flex items-center gap-2 font-bold text-slate-800 dark:text-slate-100 text-sm mb-1">
+                <Sparkles size={16} className="text-emerald-600 dark:text-emerald-400"/>
                 <span>Modelos Eclesiásticos</span>
               </div>
-              <p className="text-xs text-slate-500">Estruturas prontas para EBD, finanças de congregações e patrimônio.</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400">Estruturas prontas para EBD, finanças de congregações e patrimônio.</p>
             </div>
           </div>
         </div>
@@ -515,20 +515,20 @@ export default function ModuleGoogleSheets() {
   return (
     <div className="max-w-7xl mx-auto p-4 sm:p-6 space-y-6">
       {/* Top Header Bar */}
-      <div className="bg-white rounded-3xl border border-slate-200/80 p-6 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-6 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div className="flex items-center gap-4">
           <div className="w-14 h-14 bg-emerald-500/10 border border-emerald-500/20 rounded-2xl flex items-center justify-center text-emerald-600 shadow-inner">
             <FileSpreadsheet size={30} />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h1 className="text-2xl font-black text-slate-900 tracking-tight">Google Sheets</h1>
-              <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-black uppercase tracking-wider">
+              <h1 className="text-2xl font-black text-slate-900 dark:text-slate-100 tracking-tight">Google Sheets</h1>
+              <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/70 text-[10px] font-black uppercase tracking-wider">
                 Workspace API
               </span>
             </div>
-            <p className="text-xs text-slate-500 font-medium">
-              Conectado como <strong className="text-slate-700">{currentUser?.displayName || currentUser?.email || 'Usuário Google'}</strong>
+            <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">
+              Conectado como <strong className="text-slate-700 dark:text-slate-200">{currentUser?.displayName || currentUser?.email || 'Usuário Google'}</strong>
             </p>
           </div>
         </div>
@@ -537,7 +537,7 @@ export default function ModuleGoogleSheets() {
           {activeTab === 'viewer' && (
             <button
               onClick={() => setActiveTab('list')}
-              className="px-4 py-2.5 bg-slate-100 text-slate-700 rounded-xl text-xs font-bold hover:bg-slate-200 transition-colors flex items-center gap-2 cursor-pointer"
+              className="px-4 py-2.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 rounded-xl text-xs font-bold hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors flex items-center gap-2 cursor-pointer"
             >
               <ArrowLeft size={14} /> Voltar à Lista
             </button>
@@ -548,7 +548,7 @@ export default function ModuleGoogleSheets() {
             className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ${
               activeTab === 'templates' 
                 ? 'bg-emerald-600 text-white shadow-sm' 
-                : 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
+                : 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-950/60'
             }`}
           >
             <Sparkles size={14} /> Modelos & Exportação
@@ -564,7 +564,7 @@ export default function ModuleGoogleSheets() {
           <button
             onClick={handleSignOut}
             title="Desconectar conta Google"
-            className="p-2.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-xl transition-colors cursor-pointer"
+            className="p-2.5 text-slate-400 hover:text-rose-600 dark:hover:text-rose-300 hover:bg-rose-50 dark:hover:bg-rose-950/60 rounded-xl transition-colors cursor-pointer"
           >
             <LogOut size={16} />
           </button>
@@ -584,14 +584,14 @@ export default function ModuleGoogleSheets() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && loadSheets()}
-                className="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-200 rounded-2xl text-xs font-medium text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                className="w-full pl-10 pr-4 py-2.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl text-xs font-medium text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500"
               />
             </div>
 
             <button
               onClick={loadSheets}
               disabled={loading}
-              className="px-4 py-2.5 bg-white border border-slate-200 text-slate-700 rounded-2xl text-xs font-bold hover:bg-slate-50 transition-colors flex items-center gap-2 cursor-pointer shadow-sm disabled:opacity-50"
+              className="px-4 py-2.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 rounded-2xl text-xs font-bold hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors flex items-center gap-2 cursor-pointer shadow-sm disabled:opacity-50"
             >
               <RefreshCw size={14} className={loading ? 'animate-spin' : ''} />
               <span>Atualizar</span>
@@ -600,16 +600,16 @@ export default function ModuleGoogleSheets() {
 
           {/* Spreadsheets Grid */}
           {loading ? (
-            <div className="bg-white rounded-3xl border border-slate-200 p-12 text-center">
-              <RefreshCw className="animate-spin text-emerald-600 mx-auto mb-3" size={32} />
-              <p className="text-sm font-bold text-slate-700">Buscando planilhas no Google Drive...</p>
+            <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-12 text-center">
+              <RefreshCw className="animate-spin text-emerald-600 dark:text-emerald-400 mx-auto mb-3" size={32} />
+              <p className="text-sm font-bold text-slate-700 dark:text-slate-200">Buscando planilhas no Google Drive...</p>
             </div>
           ) : sheetsList.length === 0 ? (
-            <div className="bg-white rounded-3xl border border-slate-200 p-12 text-center space-y-4">
+            <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-12 text-center space-y-4">
               <FileSpreadsheet className="text-slate-300 mx-auto" size={48} />
               <div>
-                <h3 className="font-bold text-slate-800 text-base">Nenhuma planilha encontrada</h3>
-                <p className="text-xs text-slate-500 max-w-sm mx-auto mt-1">
+                <h3 className="font-bold text-slate-800 dark:text-slate-100 text-base">Nenhuma planilha encontrada</h3>
+                <p className="text-xs text-slate-500 dark:text-slate-400 max-w-sm mx-auto mt-1">
                   Crie uma nova planilha ou utilize nossos modelos para começar a organizar as finanças e departamentos.
                 </p>
               </div>
@@ -625,11 +625,11 @@ export default function ModuleGoogleSheets() {
               {sheetsList.map((file) => (
                 <div
                   key={file.id}
-                  className="bg-white rounded-2xl border border-slate-200/80 hover:border-emerald-300 p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between group"
+                  className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 hover:border-emerald-300 dark:hover:border-emerald-700 p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between group"
                 >
                   <div>
                     <div className="flex items-start justify-between gap-3 mb-3">
-                      <div className="w-10 h-10 bg-emerald-50 rounded-xl flex items-center justify-center text-emerald-600 shrink-0">
+                      <div className="w-10 h-10 bg-emerald-50 dark:bg-emerald-950/40 rounded-xl flex items-center justify-center text-emerald-600 dark:text-emerald-400 shrink-0">
                         <FileSpreadsheet size={20} />
                       </div>
                       <div className="flex items-center gap-1">
@@ -639,7 +639,7 @@ export default function ModuleGoogleSheets() {
                             target="_blank"
                             rel="noopener noreferrer"
                             title="Abrir no Google Sheets Oficial"
-                            className="p-2 text-slate-400 hover:text-emerald-600 hover:bg-emerald-50 rounded-lg transition-colors"
+                            className="p-2 text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-300 hover:bg-emerald-50 dark:hover:bg-emerald-950/60 rounded-lg transition-colors"
                           >
                             <ExternalLink size={14} />
                           </a>
@@ -655,14 +655,14 @@ export default function ModuleGoogleSheets() {
                             });
                           }}
                           title="Excluir planilha"
-                          className="p-2 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors cursor-pointer"
+                          className="p-2 text-slate-400 hover:text-rose-600 dark:hover:text-rose-300 hover:bg-rose-50 dark:hover:bg-rose-950/60 rounded-lg transition-colors cursor-pointer"
                         >
                           <Trash2 size={14} />
                         </button>
                       </div>
                     </div>
 
-                    <h3 className="font-bold text-slate-900 text-sm line-clamp-2 mb-1 group-hover:text-emerald-600 transition-colors">
+                    <h3 className="font-bold text-slate-900 dark:text-slate-100 text-sm line-clamp-2 mb-1 group-hover:text-emerald-600 transition-colors">
                       {file.name}
                     </h3>
                     <p className="text-[11px] text-slate-400 font-medium">
@@ -670,10 +670,10 @@ export default function ModuleGoogleSheets() {
                     </p>
                   </div>
 
-                  <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+                  <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
                     <button
                       onClick={() => handleOpenSheet(file)}
-                      className="px-3.5 py-1.5 bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 border border-slate-200 hover:border-emerald-200 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer"
+                      className="px-3.5 py-1.5 bg-slate-50 dark:bg-slate-800/50 hover:bg-emerald-50 dark:hover:bg-emerald-950/60 text-slate-700 dark:text-slate-200 hover:text-emerald-700 dark:hover:text-emerald-300 border border-slate-200 dark:border-slate-800 hover:border-emerald-200 dark:hover:border-emerald-700 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer"
                     >
                       <Eye size={12} /> Abrir & Editar
                     </button>
@@ -692,25 +692,25 @@ export default function ModuleGoogleSheets() {
       {activeTab === 'templates' && (
         <div className="space-y-6 animate-fade-in">
           {/* Eclesiastic Templates */}
-          <div className="bg-white rounded-3xl border border-slate-200/80 p-6 shadow-sm space-y-4">
+          <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-6 shadow-sm space-y-4">
             <div>
-              <h2 className="text-lg font-black text-slate-900 tracking-tight flex items-center gap-2">
-                <Sparkles className="text-emerald-600" size={20} />
+              <h2 className="text-lg font-black text-slate-900 dark:text-slate-100 tracking-tight flex items-center gap-2">
+                <Sparkles className="text-emerald-600 dark:text-emerald-400" size={20} />
                 Modelos de Planilhas Eclesiásticas
               </h2>
-              <p className="text-xs text-slate-500 mt-0.5">
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                 Gere instantaneamente planilhas estruturadas prontas para uso no seu Google Drive.
               </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 pt-2">
-              <div className="p-5 bg-gradient-to-br from-emerald-50/50 to-white rounded-2xl border border-emerald-200/80 flex flex-col justify-between">
+              <div className="p-5 bg-gradient-to-br from-emerald-50/50 dark:from-emerald-950/40 to-white dark:to-slate-900 rounded-2xl border border-emerald-200/80 dark:border-emerald-800/70 flex flex-col justify-between">
                 <div>
                   <div className="w-10 h-10 bg-emerald-500 text-white rounded-xl flex items-center justify-center font-black mb-3 shadow-sm">
                     R$
                   </div>
-                  <h3 className="font-bold text-slate-900 text-sm mb-1">Controle Financeiro</h3>
-                  <p className="text-xs text-slate-500 mb-4">Planilha de Dízimos, Ofertas, saídas por categoria e saldo mensal.</p>
+                  <h3 className="font-bold text-slate-900 dark:text-slate-100 text-sm mb-1">Controle Financeiro</h3>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mb-4">Planilha de Dízimos, Ofertas, saídas por categoria e saldo mensal.</p>
                 </div>
                 <button
                   onClick={() => handleCreateFromTemplate('financas')}
@@ -721,13 +721,13 @@ export default function ModuleGoogleSheets() {
                 </button>
               </div>
 
-              <div className="p-5 bg-gradient-to-br from-blue-50/50 to-white rounded-2xl border border-blue-200/80 flex flex-col justify-between">
+              <div className="p-5 bg-gradient-to-br from-blue-50/50 dark:from-blue-950/40 to-white dark:to-slate-900 rounded-2xl border border-blue-200/80 dark:border-blue-800/70 flex flex-col justify-between">
                 <div>
                   <div className="w-10 h-10 bg-blue-500 text-white rounded-xl flex items-center justify-center font-black mb-3 shadow-sm">
                     <Table size={20} />
                   </div>
-                  <h3 className="font-bold text-slate-900 text-sm mb-1">Rol de Membros</h3>
-                  <p className="text-xs text-slate-500 mb-4">Cadastro de membresia, cargos, batismo e contatos da igreja.</p>
+                  <h3 className="font-bold text-slate-900 dark:text-slate-100 text-sm mb-1">Rol de Membros</h3>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mb-4">Cadastro de membresia, cargos, batismo e contatos da igreja.</p>
                 </div>
                 <button
                   onClick={() => handleCreateFromTemplate('membros')}
@@ -738,13 +738,13 @@ export default function ModuleGoogleSheets() {
                 </button>
               </div>
 
-              <div className="p-5 bg-gradient-to-br from-purple-50/50 to-white rounded-2xl border border-purple-200/80 flex flex-col justify-between">
+              <div className="p-5 bg-gradient-to-br from-purple-50/50 dark:from-purple-950/40 to-white dark:to-slate-900 rounded-2xl border border-purple-200/80 dark:border-purple-800/70 flex flex-col justify-between">
                 <div>
                   <div className="w-10 h-10 bg-purple-500 text-white rounded-xl flex items-center justify-center font-black mb-3 shadow-sm">
                     EBD
                   </div>
-                  <h3 className="font-bold text-slate-900 text-sm mb-1">Escola Dominical</h3>
-                  <p className="text-xs text-slate-500 mb-4">Chamada de alunos, frequência semanal e controle de revistas.</p>
+                  <h3 className="font-bold text-slate-900 dark:text-slate-100 text-sm mb-1">Escola Dominical</h3>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mb-4">Chamada de alunos, frequência semanal e controle de revistas.</p>
                 </div>
                 <button
                   onClick={() => handleCreateFromTemplate('ebd')}
@@ -755,13 +755,13 @@ export default function ModuleGoogleSheets() {
                 </button>
               </div>
 
-              <div className="p-5 bg-gradient-to-br from-amber-50/50 to-white rounded-2xl border border-amber-200/80 flex flex-col justify-between">
+              <div className="p-5 bg-gradient-to-br from-amber-50/50 dark:from-amber-950/40 to-white dark:to-slate-900 rounded-2xl border border-amber-200/80 dark:border-amber-800/70 flex flex-col justify-between">
                 <div>
                   <div className="w-10 h-10 bg-amber-500 text-white rounded-xl flex items-center justify-center font-black mb-3 shadow-sm">
                     PAT
                   </div>
-                  <h3 className="font-bold text-slate-900 text-sm mb-1">Patrimônio & Bens</h3>
-                  <p className="text-xs text-slate-500 mb-4">Inventário de instrumentos, som, móveis e equipamentos.</p>
+                  <h3 className="font-bold text-slate-900 dark:text-slate-100 text-sm mb-1">Patrimônio & Bens</h3>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mb-4">Inventário de instrumentos, som, móveis e equipamentos.</p>
                 </div>
                 <button
                   onClick={() => handleCreateFromTemplate('patrimonio')}
@@ -775,65 +775,65 @@ export default function ModuleGoogleSheets() {
           </div>
 
           {/* Direct System Export */}
-          <div className="bg-white rounded-3xl border border-slate-200/80 p-6 shadow-sm space-y-4">
+          <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-6 shadow-sm space-y-4">
             <div>
-              <h2 className="text-lg font-black text-slate-900 tracking-tight flex items-center gap-2">
-                <Database className="text-emerald-600" size={20} />
+              <h2 className="text-lg font-black text-slate-900 dark:text-slate-100 tracking-tight flex items-center gap-2">
+                <Database className="text-emerald-600 dark:text-emerald-400" size={20} />
                 Exportar Dados Cadastrados para Google Sheets
               </h2>
-              <p className="text-xs text-slate-500 mt-0.5">
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                 Envie dados em tempo real da base de dados do sistema diretamente para planilhas no seu Drive.
               </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 pt-2">
-              <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 flex flex-col justify-between">
+              <div className="p-4 bg-slate-50 dark:bg-slate-800/50 rounded-2xl border border-slate-200 dark:border-slate-800 flex flex-col justify-between">
                 <div>
-                  <span className="font-black text-slate-800 text-sm block mb-1">Membros Ativos</span>
-                  <span className="text-xs text-slate-500">{(db?.membros || []).length} registros disponíveis</span>
+                  <span className="font-black text-slate-800 dark:text-slate-100 text-sm block mb-1">Membros Ativos</span>
+                  <span className="text-xs text-slate-500 dark:text-slate-400">{(db?.membros || []).length} registros disponíveis</span>
                 </div>
                 <button
                   onClick={() => handleExportSystemData('membros')}
-                  className="mt-4 py-2 bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 rounded-xl text-xs font-bold transition-colors cursor-pointer"
+                  className="mt-4 py-2 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 rounded-xl text-xs font-bold transition-colors cursor-pointer"
                 >
                   Exportar Membros
                 </button>
               </div>
 
-              <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 flex flex-col justify-between">
+              <div className="p-4 bg-slate-50 dark:bg-slate-800/50 rounded-2xl border border-slate-200 dark:border-slate-800 flex flex-col justify-between">
                 <div>
-                  <span className="font-black text-slate-800 text-sm block mb-1">Entradas & Dízimos</span>
-                  <span className="text-xs text-slate-500">{(db?.fin_entradas || []).length} lançamentos</span>
+                  <span className="font-black text-slate-800 dark:text-slate-100 text-sm block mb-1">Entradas & Dízimos</span>
+                  <span className="text-xs text-slate-500 dark:text-slate-400">{(db?.fin_entradas || []).length} lançamentos</span>
                 </div>
                 <button
                   onClick={() => handleExportSystemData('entradas')}
-                  className="mt-4 py-2 bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 rounded-xl text-xs font-bold transition-colors cursor-pointer"
+                  className="mt-4 py-2 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 rounded-xl text-xs font-bold transition-colors cursor-pointer"
                 >
                   Exportar Entradas
                 </button>
               </div>
 
-              <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 flex flex-col justify-between">
+              <div className="p-4 bg-slate-50 dark:bg-slate-800/50 rounded-2xl border border-slate-200 dark:border-slate-800 flex flex-col justify-between">
                 <div>
-                  <span className="font-black text-slate-800 text-sm block mb-1">Despesas & Saídas</span>
-                  <span className="text-xs text-slate-500">{(db?.fin_saidas || []).length} contas</span>
+                  <span className="font-black text-slate-800 dark:text-slate-100 text-sm block mb-1">Despesas & Saídas</span>
+                  <span className="text-xs text-slate-500 dark:text-slate-400">{(db?.fin_saidas || []).length} contas</span>
                 </div>
                 <button
                   onClick={() => handleExportSystemData('saidas')}
-                  className="mt-4 py-2 bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 rounded-xl text-xs font-bold transition-colors cursor-pointer"
+                  className="mt-4 py-2 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 rounded-xl text-xs font-bold transition-colors cursor-pointer"
                 >
                   Exportar Saídas
                 </button>
               </div>
 
-              <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 flex flex-col justify-between">
+              <div className="p-4 bg-slate-50 dark:bg-slate-800/50 rounded-2xl border border-slate-200 dark:border-slate-800 flex flex-col justify-between">
                 <div>
-                  <span className="font-black text-slate-800 text-sm block mb-1">Patrimônio da Igreja</span>
-                  <span className="text-xs text-slate-500">{(db?.patrimonio || []).length} itens inventariados</span>
+                  <span className="font-black text-slate-800 dark:text-slate-100 text-sm block mb-1">Patrimônio da Igreja</span>
+                  <span className="text-xs text-slate-500 dark:text-slate-400">{(db?.patrimonio || []).length} itens inventariados</span>
                 </div>
                 <button
                   onClick={() => handleExportSystemData('patrimonio')}
-                  className="mt-4 py-2 bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 rounded-xl text-xs font-bold transition-colors cursor-pointer"
+                  className="mt-4 py-2 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 rounded-xl text-xs font-bold transition-colors cursor-pointer"
                 >
                   Exportar Bens
                 </button>
@@ -845,23 +845,23 @@ export default function ModuleGoogleSheets() {
 
       {/* Spreadsheet Viewer & Cell Editor */}
       {activeTab === 'viewer' && selectedFile && (
-        <div className="bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden animate-scale-in">
+        <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden animate-scale-in">
           {/* Viewer Toolbar */}
-          <div className="p-4 sm:p-5 border-b border-slate-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-slate-50/50">
+          <div className="p-4 sm:p-5 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-slate-50/50 dark:bg-slate-800/50">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 bg-emerald-50 rounded-xl flex items-center justify-center text-emerald-600 shrink-0">
+              <div className="w-10 h-10 bg-emerald-50 dark:bg-emerald-950/40 rounded-xl flex items-center justify-center text-emerald-600 dark:text-emerald-400 shrink-0">
                 <FileSpreadsheet size={20} />
               </div>
               <div>
-                <h2 className="font-black text-slate-900 text-base leading-tight">
+                <h2 className="font-black text-slate-900 dark:text-slate-100 text-base leading-tight">
                   {selectedFile.name}
                 </h2>
                 <div className="flex items-center gap-2 mt-0.5">
-                  <span className="text-[11px] text-slate-500 font-medium">Aba:</span>
+                  <span className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Aba:</span>
                   <select
                     value={selectedSheetTab}
                     onChange={(e) => handleTabChange(e.target.value)}
-                    className="bg-white border border-slate-200 text-slate-800 text-xs font-bold rounded-lg px-2 py-0.5 focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+                    className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-100 text-xs font-bold rounded-lg px-2 py-0.5 focus:ring-2 focus:ring-emerald-500 focus:outline-none"
                   >
                     {spreadsheetMetadata?.sheets?.map(s => (
                       <option key={s.properties.sheetId} value={s.properties.title}>
@@ -896,7 +896,7 @@ export default function ModuleGoogleSheets() {
                   href={selectedFile.webViewLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-3.5 py-2 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 shadow-sm"
+                  className="px-3.5 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 shadow-sm"
                 >
                   <ExternalLink size={14} /> Abrir no Google Sheets
                 </a>
@@ -908,8 +908,8 @@ export default function ModuleGoogleSheets() {
           <div className="p-4 sm:p-6 overflow-x-auto max-h-[600px] custom-scrollbar">
             {loadingCells ? (
               <div className="py-20 text-center">
-                <RefreshCw className="animate-spin text-emerald-600 mx-auto mb-3" size={32} />
-                <p className="text-xs font-bold text-slate-500">Carregando células da planilha...</p>
+                <RefreshCw className="animate-spin text-emerald-600 dark:text-emerald-400 mx-auto mb-3" size={32} />
+                <p className="text-xs font-bold text-slate-500 dark:text-slate-400">Carregando células da planilha...</p>
               </div>
             ) : cellData.length === 0 ? (
               <div className="py-20 text-center text-slate-400">
@@ -917,14 +917,14 @@ export default function ModuleGoogleSheets() {
                 <p className="text-xs font-bold">Esta aba está vazia no momento.</p>
               </div>
             ) : (
-              <table className="w-full border-collapse border border-slate-200 text-left text-xs">
+              <table className="w-full border-collapse border border-slate-200 dark:border-slate-800 text-left text-xs">
                 <thead>
-                  <tr className="bg-slate-100 text-slate-700 font-bold border-b border-slate-200">
-                    <th className="p-2.5 border-r border-slate-200 w-12 text-center text-[10px] text-slate-400 bg-slate-150">
+                  <tr className="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold border-b border-slate-200 dark:border-slate-800">
+                    <th className="p-2.5 border-r border-slate-200 dark:border-slate-800 w-12 text-center text-[10px] text-slate-400 bg-slate-200 dark:bg-slate-700">
                       #
                     </th>
                     {cellData[0]?.map((_, colIdx) => (
-                      <th key={colIdx} className="p-2.5 border-r border-slate-200 tracking-wider">
+                      <th key={colIdx} className="p-2.5 border-r border-slate-200 dark:border-slate-800 tracking-wider">
                         {String.fromCharCode(65 + (colIdx % 26))}
                       </th>
                     ))}
@@ -932,8 +932,8 @@ export default function ModuleGoogleSheets() {
                 </thead>
                 <tbody>
                   {cellData.map((row, rowIdx) => (
-                    <tr key={rowIdx} className="border-b border-slate-100 hover:bg-emerald-50/30 transition-colors">
-                      <td className="p-2 border-r border-slate-200 text-center font-mono text-[10px] text-slate-400 bg-slate-50">
+                    <tr key={rowIdx} className="border-b border-slate-100 dark:border-slate-800 hover:bg-emerald-50/30 dark:hover:bg-emerald-950/60 transition-colors">
+                      <td className="p-2 border-r border-slate-200 dark:border-slate-800 text-center font-mono text-[10px] text-slate-400 bg-slate-50 dark:bg-slate-800/50">
                         {rowIdx + 1}
                       </td>
                       {row.map((cell, colIdx) => {
@@ -942,8 +942,8 @@ export default function ModuleGoogleSheets() {
                           <td
                             key={colIdx}
                             onClick={() => handleCellClick(rowIdx, colIdx, cell)}
-                            className={`p-2 border-r border-slate-100 transition-colors cursor-pointer min-w-[120px] ${
-                              isEditing ? 'bg-emerald-100/60 ring-2 ring-emerald-500' : 'hover:bg-slate-50'
+                            className={`p-2 border-r border-slate-100 dark:border-slate-800 transition-colors cursor-pointer min-w-[120px] ${
+                              isEditing ? 'bg-emerald-100/60 dark:bg-emerald-950/60 ring-2 ring-emerald-500' : 'hover:bg-slate-50 dark:hover:bg-slate-800'
                             }`}
                           >
                             {isEditing ? (
@@ -957,10 +957,10 @@ export default function ModuleGoogleSheets() {
                                   if (e.key === 'Enter') handleCellSave();
                                   if (e.key === 'Escape') setEditingCell(null);
                                 }}
-                                className="w-full bg-white px-1.5 py-0.5 rounded text-xs text-slate-900 border border-emerald-400 focus:outline-none"
+                                className="w-full bg-white dark:bg-slate-900 px-1.5 py-0.5 rounded text-xs text-slate-900 dark:text-slate-100 border border-emerald-400 focus:outline-none"
                               />
                             ) : (
-                              <span className="text-slate-800 select-none block truncate">
+                              <span className="text-slate-800 dark:text-slate-100 select-none block truncate">
                                 {cell !== undefined && cell !== null ? String(cell) : ''}
                               </span>
                             )}
@@ -974,7 +974,7 @@ export default function ModuleGoogleSheets() {
             )}
           </div>
           
-          <div className="p-3 bg-slate-50 border-t border-slate-200 text-[11px] text-slate-400 flex items-center justify-between">
+          <div className="p-3 bg-slate-50 dark:bg-slate-800/50 border-t border-slate-200 dark:border-slate-800 text-[11px] text-slate-400 flex items-center justify-between">
             <span>Dica: Clique em qualquer célula para editar seu conteúdo.</span>
             <span>{cellData.length} linhas carregadas</span>
           </div>
@@ -984,9 +984,9 @@ export default function ModuleGoogleSheets() {
       {/* Modal: Create New Spreadsheet */}
       {showCreateModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-fade-in">
-          <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-xl border border-slate-200 space-y-4">
+          <div className="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 shadow-xl border border-slate-200 dark:border-slate-800 space-y-4">
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2 text-emerald-600 font-bold">
+              <div className="flex items-center gap-2 text-emerald-600 dark:text-emerald-400 font-bold">
                 <FileSpreadsheet size={20} />
                 <span>Nova Planilha Google Sheets</span>
               </div>
@@ -999,7 +999,7 @@ export default function ModuleGoogleSheets() {
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
+              <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 uppercase tracking-wider mb-2">
                 Título da Planilha
               </label>
               <input
@@ -1009,14 +1009,14 @@ export default function ModuleGoogleSheets() {
                 value={newSheetTitle}
                 onChange={(e) => setNewSheetTitle(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && handleCreateNew()}
-                className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+                className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-xl text-sm text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-emerald-500 focus:outline-none"
               />
             </div>
 
             <div className="flex items-center justify-end gap-3 pt-2">
               <button
                 onClick={() => setShowCreateModal(false)}
-                className="px-4 py-2.5 text-xs font-bold text-slate-600 hover:bg-slate-100 rounded-xl transition-colors cursor-pointer"
+                className="px-4 py-2.5 text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-colors cursor-pointer"
               >
                 Cancelar
               </button>
@@ -1035,24 +1035,24 @@ export default function ModuleGoogleSheets() {
       {/* Confirmation Modal for Destructive Operations (Required by Skill) */}
       {confirmModal.isOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-fade-in">
-          <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
-            <div className="flex items-center gap-3 text-amber-600">
-              <div className="w-10 h-10 bg-amber-50 rounded-xl flex items-center justify-center">
+          <div className="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-800 space-y-4">
+            <div className="flex items-center gap-3 text-amber-600 dark:text-amber-400">
+              <div className="w-10 h-10 bg-amber-50 dark:bg-amber-950/40 rounded-xl flex items-center justify-center">
                 <ShieldAlert size={20} />
               </div>
-              <h3 className="font-black text-slate-900 text-base">
+              <h3 className="font-black text-slate-900 dark:text-slate-100 text-base">
                 {confirmModal.title}
               </h3>
             </div>
 
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
               {confirmModal.description}
             </p>
 
             <div className="flex items-center justify-end gap-3 pt-3">
               <button
                 onClick={() => setConfirmModal(prev => ({ ...prev, isOpen: false }))}
-                className="px-4 py-2.5 text-xs font-bold text-slate-600 hover:bg-slate-100 rounded-xl transition-colors cursor-pointer"
+                className="px-4 py-2.5 text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-colors cursor-pointer"
               >
                 Cancelar
               </button>

@@ -172,7 +172,7 @@ export const EventosAdminArea: React.FC<EventosAdminAreaProps> = ({
   return (
     <div className="space-y-6">
       {/* Top Filter and Actions */}
-      <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 bg-white p-4 rounded-2xl shadow-sm border border-slate-200">
+      <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-4 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800">
         <div className="flex-1 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
           <div className="relative flex-1">
             <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
@@ -181,14 +181,14 @@ export const EventosAdminArea: React.FC<EventosAdminAreaProps> = ({
               placeholder="Buscar eventos por nome, descrição, local..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500 transition-all"
+              className="w-full pl-10 pr-4 py-2 text-sm bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500 transition-all"
             />
           </div>
 
           <select
             value={tipoFilter}
             onChange={(e) => setTipoFilter(e.target.value)}
-            className="text-sm bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-700 focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500"
+            className="text-sm bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500"
           >
             <option value="todos">Todos os Tipos</option>
             <option value="curso">Cursos</option>
@@ -203,7 +203,7 @@ export const EventosAdminArea: React.FC<EventosAdminAreaProps> = ({
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="text-sm bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-700 focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500"
+            className="text-sm bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500"
           >
             <option value="todos">Todos os Status</option>
             <option value="aberto">Abertos</option>
@@ -224,12 +224,12 @@ export const EventosAdminArea: React.FC<EventosAdminAreaProps> = ({
 
       {/* Grid of Events */}
       {filteredEventos.length === 0 ? (
-        <div className="bg-white rounded-2xl border border-dashed border-slate-300 p-12 text-center">
-          <div className="w-16 h-16 bg-violet-50 text-violet-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 p-12 text-center">
+          <div className="w-16 h-16 bg-violet-50 dark:bg-violet-950/40 text-violet-600 dark:text-violet-400 rounded-2xl flex items-center justify-center mx-auto mb-4">
             <Calendar size={32} />
           </div>
-          <h3 className="text-lg font-bold text-slate-800">Nenhum evento encontrado</h3>
-          <p className="text-sm text-slate-500 mt-1 max-w-md mx-auto">
+          <h3 className="text-lg font-bold text-slate-800 dark:text-slate-100">Nenhum evento encontrado</h3>
+          <p className="text-sm text-slate-500 dark:text-slate-400 mt-1 max-w-md mx-auto">
             Não encontramos nenhum evento com os filtros selecionados. Crie um novo evento ou altere a busca.
           </p>
           <button
@@ -249,7 +249,7 @@ export const EventosAdminArea: React.FC<EventosAdminAreaProps> = ({
             return (
               <div
                 key={evt.id}
-                className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col group"
+                className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col group"
               >
                 {/* Banner Header */}
                 <div className="relative h-44 w-full bg-slate-900 overflow-hidden">
@@ -262,7 +262,7 @@ export const EventosAdminArea: React.FC<EventosAdminAreaProps> = ({
 
                   {/* Badges on Banner */}
                   <div className="absolute top-3 left-3 flex flex-wrap gap-2">
-                    <span className={`text-[11px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider backdrop-blur-md bg-white/90 ${tipoCfg.textColor}`}>
+                    <span className={`text-[11px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider backdrop-blur-md bg-white/90 dark:bg-slate-900 ${tipoCfg.textColor}`}>
                       {tipoCfg.label}
                     </span>
                     <span
@@ -301,15 +301,15 @@ export const EventosAdminArea: React.FC<EventosAdminAreaProps> = ({
                 {/* Content */}
                 <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
                   <div>
-                    <h3 className="font-bold text-base text-slate-800 line-clamp-1 group-hover:text-violet-600 transition-colors">
+                    <h3 className="font-bold text-base text-slate-800 dark:text-slate-100 line-clamp-1 group-hover:text-violet-600 transition-colors">
                       {evt.nome}
                     </h3>
-                    <p className="text-xs text-slate-500 mt-1 line-clamp-2 leading-relaxed">
+                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-2 leading-relaxed">
                       {evt.descricao}
                     </p>
                   </div>
 
-                  <div className="space-y-2.5 pt-2 border-t border-slate-100 text-xs text-slate-600">
+                  <div className="space-y-2.5 pt-2 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-300">
                     <div className="flex items-center gap-2">
                       <MapPin size={14} className="text-slate-400 shrink-0" />
                       <span className="truncate">{evt.local}</span>
@@ -318,7 +318,7 @@ export const EventosAdminArea: React.FC<EventosAdminAreaProps> = ({
                     {/* Progress Bar of Vacancies */}
                     <div className="space-y-1">
                       <div className="flex items-center justify-between text-[11px] font-semibold">
-                        <span className="text-slate-500 flex items-center gap-1">
+                        <span className="text-slate-500 dark:text-slate-400 flex items-center gap-1">
                           <Users size={12} />
                           {countInscritos} de {evt.capacidadeMaxima} inscritos
                         </span>
@@ -326,7 +326,7 @@ export const EventosAdminArea: React.FC<EventosAdminAreaProps> = ({
                           {pctOcupacao}% das vagas
                         </span>
                       </div>
-                      <div className="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                      <div className="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
                         <div
                           className={`h-full rounded-full transition-all duration-500 ${
                             pctOcupacao >= 90 ? 'bg-rose-500' : pctOcupacao >= 60 ? 'bg-amber-500' : 'bg-violet-600'
@@ -338,10 +338,10 @@ export const EventosAdminArea: React.FC<EventosAdminAreaProps> = ({
                   </div>
 
                   {/* Actions Bar */}
-                  <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                  <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
                     <button
                       onClick={() => onSelectEventoFilter(evt.id)}
-                      className="flex-1 flex items-center justify-center gap-1 text-xs font-semibold py-2 px-3 bg-violet-50 hover:bg-violet-100 text-violet-700 rounded-xl transition-colors"
+                      className="flex-1 flex items-center justify-center gap-1 text-xs font-semibold py-2 px-3 bg-violet-50 dark:bg-violet-950/40 hover:bg-violet-100 dark:hover:bg-violet-900/60 text-violet-700 dark:text-violet-300 rounded-xl transition-colors"
                       title="Ver lista de inscritos deste evento"
                     >
                       <span>Inscritos ({countInscritos})</span>
@@ -350,7 +350,7 @@ export const EventosAdminArea: React.FC<EventosAdminAreaProps> = ({
 
                     <button
                       onClick={() => onOpenCheckin(evt.id)}
-                      className="p-2 text-slate-600 hover:text-emerald-700 hover:bg-emerald-50 rounded-xl transition-colors"
+                      className="p-2 text-slate-600 dark:text-slate-300 hover:text-emerald-700 dark:hover:text-emerald-300 hover:bg-emerald-50 dark:hover:bg-emerald-950/60 rounded-xl transition-colors"
                       title="Abrir Terminal de Check-in deste evento"
                     >
                       <CheckCircle2 size={16} />
@@ -358,7 +358,7 @@ export const EventosAdminArea: React.FC<EventosAdminAreaProps> = ({
 
                     <button
                       onClick={() => openEditModal(evt)}
-                      className="p-2 text-slate-600 hover:text-blue-600 hover:bg-blue-50 rounded-xl transition-colors"
+                      className="p-2 text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-300 hover:bg-blue-50 dark:hover:bg-blue-950/60 rounded-xl transition-colors"
                       title="Editar evento"
                     >
                       <Edit3 size={16} />
@@ -366,7 +366,7 @@ export const EventosAdminArea: React.FC<EventosAdminAreaProps> = ({
 
                     <button
                       onClick={() => onDuplicateEvento(evt)}
-                      className="p-2 text-slate-600 hover:text-indigo-600 hover:bg-indigo-50 rounded-xl transition-colors"
+                      className="p-2 text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-300 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 rounded-xl transition-colors"
                       title="Duplicar evento"
                     >
                       <Copy size={16} />
@@ -374,7 +374,7 @@ export const EventosAdminArea: React.FC<EventosAdminAreaProps> = ({
 
                     <button
                       onClick={() => onDeleteEvento(evt.id)}
-                      className="p-2 text-slate-600 hover:text-rose-600 hover:bg-rose-50 rounded-xl transition-colors"
+                      className="p-2 text-slate-600 dark:text-slate-300 hover:text-rose-600 dark:hover:text-rose-300 hover:bg-rose-50 dark:hover:bg-rose-950/60 rounded-xl transition-colors"
                       title="Excluir evento"
                     >
                       <Trash2 size={16} />
@@ -390,24 +390,24 @@ export const EventosAdminArea: React.FC<EventosAdminAreaProps> = ({
       {/* Modal Cadastro / Edição */}
       {modalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm overflow-y-auto">
-          <div className="bg-white rounded-3xl max-w-3xl w-full p-6 shadow-2xl border border-slate-100 my-8">
-            <div className="flex items-center justify-between pb-4 border-b border-slate-100">
+          <div className="bg-white dark:bg-slate-900 rounded-3xl max-w-3xl w-full p-6 shadow-2xl border border-slate-100 dark:border-slate-800 my-8">
+            <div className="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-2xl bg-violet-100 text-violet-700 flex items-center justify-center font-bold">
+                <div className="w-10 h-10 rounded-2xl bg-violet-100 dark:bg-violet-900/40 text-violet-700 dark:text-violet-300 flex items-center justify-center font-bold">
                   <Calendar size={20} />
                 </div>
                 <div>
-                  <h3 className="text-lg font-bold text-slate-800">
+                  <h3 className="text-lg font-bold text-slate-800 dark:text-slate-100">
                     {editingEvento ? 'Editar Evento' : 'Cadastrar Novo Evento'}
                   </h3>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
                     Preencha os detalhes para publicação na área administrativa e no portal dos membros.
                   </p>
                 </div>
               </div>
               <button
                 onClick={() => setModalOpen(false)}
-                className="p-2 text-slate-400 hover:text-slate-600 rounded-full hover:bg-slate-100 transition-colors"
+                className="p-2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
               >
                 <X size={20} />
               </button>
@@ -417,7 +417,7 @@ export const EventosAdminArea: React.FC<EventosAdminAreaProps> = ({
               {/* Nome e Tipo */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div className="md:col-span-2">
-                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 uppercase tracking-wider mb-1.5">
                     Nome do Evento *
                   </label>
                   <input
@@ -426,17 +426,17 @@ export const EventosAdminArea: React.FC<EventosAdminAreaProps> = ({
                     value={nome}
                     onChange={(e) => setNome(e.target.value)}
                     placeholder="Ex: Conferência Geral de Avivamento 2026"
-                    className="w-full text-sm px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500"
+                    className="w-full text-sm px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 rounded-xl focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 uppercase tracking-wider mb-1.5">
                     Tipo do Evento *
                   </label>
                   <select
                     value={tipo}
                     onChange={(e) => setTipo(e.target.value as TipoEvento)}
-                    className="w-full text-sm px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500"
+                    className="w-full text-sm px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 rounded-xl focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500"
                   >
                     <option value="curso">Curso</option>
                     <option value="retiro">Retiro</option>
@@ -452,7 +452,7 @@ export const EventosAdminArea: React.FC<EventosAdminAreaProps> = ({
 
               {/* Descrição */}
               <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 uppercase tracking-wider mb-1.5">
                   Descrição Completa *
                 </label>
                 <textarea
@@ -461,14 +461,14 @@ export const EventosAdminArea: React.FC<EventosAdminAreaProps> = ({
                   value={descricao}
                   onChange={(e) => setDescricao(e.target.value)}
                   placeholder="Explique os objetivos, programação e importância do evento..."
-                  className="w-full text-sm px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500"
+                  className="w-full text-sm px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 rounded-xl focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500"
                 />
               </div>
 
               {/* Datas e Horário */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 uppercase tracking-wider mb-1.5">
                     Data de Início *
                   </label>
                   <input
@@ -476,22 +476,22 @@ export const EventosAdminArea: React.FC<EventosAdminAreaProps> = ({
                     required
                     value={dataInicio}
                     onChange={(e) => setDataInicio(e.target.value)}
-                    className="w-full text-sm px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500"
+                    className="w-full text-sm px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 rounded-xl focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 uppercase tracking-wider mb-1.5">
                     Data de Término
                   </label>
                   <input
                     type="date"
                     value={dataFim}
                     onChange={(e) => setDataFim(e.target.value)}
-                    className="w-full text-sm px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500"
+                    className="w-full text-sm px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 rounded-xl focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 uppercase tracking-wider mb-1.5">
                     Horário *
                   </label>
                   <input
@@ -500,7 +500,7 @@ export const EventosAdminArea: React.FC<EventosAdminAreaProps> = ({
                     value={horario}
                     onChange={(e) => setHorario(e.target.value)}
                     placeholder="Ex: 19:30 às 21:30"
-                    className="w-full text-sm px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500"
+                    className="w-full text-sm px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 rounded-xl focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500"
                   />
                 </div>
               </div>
@@ -508,7 +508,7 @@ export const EventosAdminArea: React.FC<EventosAdminAreaProps> = ({
               {/* Local e Endereço */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 uppercase tracking-wider mb-1.5">
                     Local Principal *
                   </label>
                   <input
@@ -517,11 +517,11 @@ export const EventosAdminArea: React.FC<EventosAdminAreaProps> = ({
                     value={local}
                     onChange={(e) => setLocal(e.target.value)}
                     placeholder="Ex: Templo Sede - Auditório Principal"
-                    className="w-full text-sm px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500"
+                    className="w-full text-sm px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 rounded-xl focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 uppercase tracking-wider mb-1.5">
                     Endereço / Observações de Chegada
                   </label>
                   <input
@@ -529,7 +529,7 @@ export const EventosAdminArea: React.FC<EventosAdminAreaProps> = ({
                     value={enderecoCompleto}
                     onChange={(e) => setEnderecoCompleto(e.target.value)}
                     placeholder="Ex: Av. Central, 500 - Bairro Novo"
-                    className="w-full text-sm px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500"
+                    className="w-full text-sm px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 rounded-xl focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500"
                   />
                 </div>
               </div>
@@ -537,7 +537,7 @@ export const EventosAdminArea: React.FC<EventosAdminAreaProps> = ({
               {/* Vagas, Valor, Chave PIX */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 uppercase tracking-wider mb-1.5">
                     Capacidade Máxima (Vagas) *
                   </label>
                   <input
@@ -547,11 +547,11 @@ export const EventosAdminArea: React.FC<EventosAdminAreaProps> = ({
                     required
                     value={capacidadeMaxima}
                     onChange={(e) => setCapacidadeMaxima(Number(e.target.value))}
-                    className="w-full text-sm px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500"
+                    className="w-full text-sm px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 rounded-xl focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 uppercase tracking-wider mb-1.5">
                     Valor da Inscrição (R$)
                   </label>
                   <input
@@ -561,12 +561,12 @@ export const EventosAdminArea: React.FC<EventosAdminAreaProps> = ({
                     value={valorInscricao}
                     onChange={(e) => setValorInscricao(Number(e.target.value))}
                     placeholder="0.00 para gratuito"
-                    className="w-full text-sm px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500"
+                    className="w-full text-sm px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 rounded-xl focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500"
                   />
                   <span className="text-[10px] text-slate-400 mt-1 block">Deixe 0 para inscrição gratuita</span>
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 uppercase tracking-wider mb-1.5">
                     Chave PIX para Pagamento
                   </label>
                   <input
@@ -574,7 +574,7 @@ export const EventosAdminArea: React.FC<EventosAdminAreaProps> = ({
                     value={chavePix}
                     onChange={(e) => setChavePix(e.target.value)}
                     placeholder="CNPJ, E-mail ou Telefone"
-                    className="w-full text-sm px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500"
+                    className="w-full text-sm px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 rounded-xl focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500"
                   />
                 </div>
               </div>
@@ -582,13 +582,13 @@ export const EventosAdminArea: React.FC<EventosAdminAreaProps> = ({
               {/* Status e Banner */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 uppercase tracking-wider mb-1.5">
                     Status do Evento
                   </label>
                   <select
                     value={status}
                     onChange={(e) => setStatus(e.target.value as StatusEvento)}
-                    className="w-full text-sm px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500"
+                    className="w-full text-sm px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 rounded-xl focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500"
                   >
                     <option value="aberto">Aberto (Aceita Inscrições)</option>
                     <option value="em_breve">Em Breve (Divulgação)</option>
@@ -597,14 +597,14 @@ export const EventosAdminArea: React.FC<EventosAdminAreaProps> = ({
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 uppercase tracking-wider mb-1.5">
                     Data Limite para Inscrição
                   </label>
                   <input
                     type="date"
                     value={dataLimiteInscricao}
                     onChange={(e) => setDataLimiteInscricao(e.target.value)}
-                    className="w-full text-sm px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500"
+                    className="w-full text-sm px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 rounded-xl focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500"
                   />
                 </div>
               </div>
@@ -612,7 +612,7 @@ export const EventosAdminArea: React.FC<EventosAdminAreaProps> = ({
               {/* Preset de Imagem Banner & Upload */}
               <div>
                 <div className="flex items-center justify-between mb-1.5">
-                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 uppercase tracking-wider">
                     Banner do Evento
                   </label>
                   <span className="text-[11px] text-slate-400 font-medium">Recomendado: proporção 16:9</span>
@@ -630,7 +630,7 @@ export const EventosAdminArea: React.FC<EventosAdminAreaProps> = ({
                           ? '✓ Imagem importada do computador (ou digite uma nova URL)'
                           : 'URL da imagem ou clique em Importar...'
                       }
-                      className="w-full text-sm px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500 pr-9"
+                      className="w-full text-sm px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 rounded-xl focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500 pr-9"
                     />
                     {imagem && (
                       <button
@@ -664,7 +664,7 @@ export const EventosAdminArea: React.FC<EventosAdminAreaProps> = ({
 
                 {/* Pré-visualização do Banner Selecionado */}
                 {imagem && (
-                  <div className="relative w-full h-32 rounded-xl overflow-hidden mb-3 border border-slate-200 shadow-sm bg-slate-900 group">
+                  <div className="relative w-full h-32 rounded-xl overflow-hidden mb-3 border border-slate-200 dark:border-slate-800 shadow-sm bg-slate-900 group">
                     <img
                       src={imagem}
                       alt="Banner Preview"
@@ -680,7 +680,7 @@ export const EventosAdminArea: React.FC<EventosAdminAreaProps> = ({
                       <button
                         type="button"
                         onClick={() => fileInputRef.current?.click()}
-                        className="text-[11px] font-bold text-white bg-white/20 hover:bg-white/30 backdrop-blur-md px-2.5 py-1 rounded-lg transition-colors flex items-center gap-1"
+                        className="text-[11px] font-bold text-white bg-white dark:bg-slate-900 hover:bg-white backdrop-blur-md px-2.5 py-1 rounded-lg transition-colors flex items-center gap-1"
                       >
                         <Upload size={12} />
                         Substituir
@@ -691,7 +691,7 @@ export const EventosAdminArea: React.FC<EventosAdminAreaProps> = ({
 
                 {/* Modelos Prontos */}
                 <div>
-                  <span className="text-[11px] font-semibold text-slate-500 block mb-1.5">
+                  <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 block mb-1.5">
                     Ou selecione um modelo pronto da galeria:
                   </span>
                   <div className="flex gap-2 overflow-x-auto pb-1.5 pt-0.5">
@@ -715,11 +715,11 @@ export const EventosAdminArea: React.FC<EventosAdminAreaProps> = ({
               </div>
 
               {/* Botões do Modal */}
-              <div className="pt-4 border-t border-slate-100 flex items-center justify-end gap-3">
+              <div className="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-end gap-3">
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="px-5 py-2.5 rounded-xl border border-slate-200 text-slate-600 text-sm font-semibold hover:bg-slate-50"
+                  className="px-5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-sm font-semibold hover:bg-slate-50 dark:hover:bg-slate-800/70"
                 >
                   Cancelar
                 </button>

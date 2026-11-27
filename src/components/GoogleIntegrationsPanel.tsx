@@ -402,7 +402,7 @@ export const GoogleIntegrationsPanel: React.FC<GoogleIntegrationsPanelProps> = (
   return (
     <div className="space-y-6 animate-entrance text-left">
       {/* Header Banner */}
-      <div className="p-6 md:p-8 rounded-[2rem] bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white border border-indigo-500/20 shadow-xl relative overflow-hidden">
+      <div className="p-6 md:p-8 rounded-2xl bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white border border-indigo-500/20 shadow-xl relative overflow-hidden">
         <div className="absolute right-0 top-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20"></div>
 
         <div className="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
@@ -503,7 +503,7 @@ export const GoogleIntegrationsPanel: React.FC<GoogleIntegrationsPanelProps> = (
       )}
 
       {/* Automated Sync Preferences */}
-      <div className="p-6 bg-white dark:bg-slate-900 rounded-[2rem] border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+      <div className="p-6 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
         <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
           <div>
             <h3 className="text-base font-extrabold text-slate-800 dark:text-slate-100">
@@ -597,7 +597,7 @@ export const GoogleIntegrationsPanel: React.FC<GoogleIntegrationsPanelProps> = (
       {/* Interactive Automations: Gmail & Calendar Tools */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Gmail Escala Notification Card */}
-        <div className="p-6 bg-white dark:bg-slate-900 rounded-[2rem] border border-slate-200 dark:border-slate-800 shadow-sm space-y-4 flex flex-col justify-between">
+        <div className="p-6 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4 flex flex-col justify-between">
           <div className="space-y-2">
             <div className="flex items-center gap-3">
               <div className="p-2.5 bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 rounded-xl">
@@ -741,7 +741,7 @@ export const GoogleIntegrationsPanel: React.FC<GoogleIntegrationsPanelProps> = (
         </div>
 
         {/* Calendar Quick Event Sync Card */}
-        <div className="p-6 bg-white dark:bg-slate-900 rounded-[2rem] border border-slate-200 dark:border-slate-800 shadow-sm space-y-4 flex flex-col justify-between">
+        <div className="p-6 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4 flex flex-col justify-between">
           <div className="space-y-2">
             <div className="flex items-center gap-3">
               <div className="p-2.5 bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 rounded-xl">

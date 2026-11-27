@@ -600,109 +600,123 @@ const ModuleSobre = () => {
     });
   }, [technologies, activeCategory, searchTerm]);
 
-  return (
-    <div className="glass-modern p-6 md:p-10 rounded-[2.5rem] animate-entrance max-w-6xl mx-auto space-y-8">
-      
-      {/* CABEÇALHO HERO COM IDENTIDADE DO SISTEMA (CLARO & ALTA LEGIBILIDADE) */}
-      <div className="relative overflow-hidden bg-gradient-to-br from-white via-indigo-50/40 to-slate-50 p-8 md:p-12 rounded-[2.5rem] text-slate-850 shadow-none border border-slate-200/90">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/5 rounded-full blur-3xl -mr-20 -mt-20 pointer-events-none"></div>
-        <div className="absolute bottom-0 left-0 w-80 h-80 bg-purple-500/5 rounded-full blur-3xl -ml-20 -mb-20 pointer-events-none"></div>
+  const getTechBadgeTone = (colorClass: string) => {
+    const map: Record<string, string> = {
+      'text-sky-600': 'bg-sky-50 dark:bg-sky-950/50 text-sky-600 dark:text-sky-400 border-sky-200/80 dark:border-sky-800/60',
+      'text-cyan-600': 'bg-cyan-50 dark:bg-cyan-950/50 text-cyan-600 dark:text-cyan-400 border-cyan-200/80 dark:border-cyan-800/60',
+      'text-amber-600': 'bg-amber-50 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400 border-amber-200/80 dark:border-amber-800/60',
+      'text-emerald-600': 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 border-emerald-200/80 dark:border-emerald-800/60',
+      'text-orange-600': 'bg-orange-50 dark:bg-orange-950/50 text-orange-600 dark:text-orange-400 border-orange-200/80 dark:border-orange-800/60',
+      'text-indigo-600': 'bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 border-indigo-200/80 dark:border-indigo-800/60',
+      'text-teal-600': 'bg-teal-50 dark:bg-teal-950/50 text-teal-600 dark:text-teal-400 border-teal-200/80 dark:border-teal-800/60',
+      'text-violet-600': 'bg-violet-50 dark:bg-violet-950/50 text-violet-600 dark:text-violet-400 border-violet-200/80 dark:border-violet-800/60',
+      'text-pink-600': 'bg-pink-50 dark:bg-pink-950/50 text-pink-600 dark:text-pink-400 border-pink-200/80 dark:border-pink-800/60',
+      'text-purple-600': 'bg-purple-50 dark:bg-purple-950/50 text-purple-600 dark:text-purple-400 border-purple-200/80 dark:border-purple-800/60',
+      'text-rose-600': 'bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400 border-rose-200/80 dark:border-rose-800/60',
+      'text-green-600': 'bg-green-50 dark:bg-green-950/50 text-green-600 dark:text-green-400 border-green-200/80 dark:border-green-800/60',
+      'text-blue-600': 'bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 border-blue-200/80 dark:border-blue-800/60'
+    };
+    return map[colorClass] || 'bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 border-indigo-200/80 dark:border-indigo-800/60';
+  };
 
-        <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-8">
-          <div className="flex flex-col md:flex-row items-center gap-6 text-center md:text-left">
-            <div className="w-24 h-24 md:w-28 md:h-28 bg-gradient-to-tr from-indigo-600 via-indigo-700 to-purple-600 rounded-[2rem] flex items-center justify-center shadow-md shadow-indigo-500/20 transform hover:scale-105 transition-transform duration-300 p-1 shrink-0">
-              <div className="w-full h-full bg-white/10 rounded-[1.8rem] flex items-center justify-center backdrop-blur-xs">
-                <Building2 size={48} className="text-white" />
-              </div>
+  return (
+    <div className="animate-entrance max-w-6xl mx-auto space-y-6 pb-10">
+
+      {/* CABEÇALHO HERO COM IDENTIDADE DO SISTEMA */}
+      <div className="bg-white dark:bg-slate-900 p-6 md:p-8 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="flex flex-col md:flex-row items-center gap-5 text-center md:text-left">
+            <div className="w-20 h-20 md:w-24 md:h-24 bg-indigo-600 rounded-2xl flex items-center justify-center shadow-sm shrink-0">
+              <Building2 size={42} className="text-white" />
             </div>
             <div>
-              <div className="flex flex-wrap items-center justify-center md:justify-start gap-2.5 mb-2.5">
-                <span className="bg-emerald-50 text-emerald-800 text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full border border-emerald-200 flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+              <div className="flex flex-wrap items-center justify-center md:justify-start gap-2 text-xs text-slate-500 dark:text-slate-400 font-medium mb-1.5">
+                <span className="text-emerald-600 dark:text-emerald-400 font-semibold">
                   100% Serverless & Operacional
                 </span>
-                <span className="bg-indigo-50 text-indigo-800 text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full border border-indigo-200 font-mono">
+                <span aria-hidden="true">·</span>
+                <span className="font-mono text-indigo-600 dark:text-indigo-400 font-semibold">
                   {db.igreja?.saas_versao_sistema || "v13.5.0 Ultimate Platinum"}
                 </span>
               </div>
-              <h1 className="text-3xl md:text-5xl font-black tracking-tight uppercase font-[Outfit] text-slate-900 leading-tight">
+              <h1 className="text-2xl md:text-4xl font-bold tracking-tight font-[Outfit] text-slate-900 dark:text-white leading-tight text-balance">
                 {db.igreja?.saas_nome_sistema || "GIPP® SISTEMA INTEGRADO DE GESTÃO"}
               </h1>
-              <p className="text-slate-600 text-sm md:text-base mt-2.5 max-w-2xl font-normal leading-relaxed">
+              <p className="text-slate-600 dark:text-slate-400 text-sm mt-2 max-w-2xl leading-relaxed">
                 Ecossistema tecnológico eclesiástico de classe mundial, construído com tecnologias modernas, tolerância a falhas offline, arquitetura modular e motores inteligentes de IA.
               </p>
             </div>
           </div>
 
-          <div className="flex flex-col sm:flex-row md:flex-col gap-3 shrink-0 w-full md:w-auto">
-            <div className="bg-white border border-slate-200/80 px-5 py-3.5 rounded-2xl text-center shadow-xs">
-              <span className="text-[10px] uppercase font-black text-slate-400 block tracking-wider">Módulos & Motores</span>
-              <span className="text-2xl font-black text-indigo-700">{technologies.length} Ativos</span>
+          <div className="grid grid-cols-2 md:grid-cols-1 gap-3 shrink-0 w-full md:w-44">
+            <div className="bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80 px-4 py-3 rounded-xl text-center">
+              <span className="text-xs text-slate-500 dark:text-slate-400 block font-medium">Módulos & Motores</span>
+              <span className="text-xl font-bold text-indigo-700 dark:text-indigo-400 tabular-nums">{technologies.length} Ativos</span>
             </div>
-            <div className="bg-white border border-slate-200/80 px-5 py-3.5 rounded-2xl text-center shadow-xs">
-              <span className="text-[10px] uppercase font-black text-slate-400 block tracking-wider">Disponibilidade</span>
-              <span className="text-2xl font-black text-emerald-600">99.98% Cloud</span>
+            <div className="bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80 px-4 py-3 rounded-xl text-center">
+              <span className="text-xs text-slate-500 dark:text-slate-400 block font-medium">Disponibilidade</span>
+              <span className="text-xl font-bold text-emerald-600 dark:text-emerald-400 tabular-nums">99.98% Cloud</span>
             </div>
           </div>
         </div>
       </div>
 
-      {/* SEÇÃO DESENVOLVEDOR & CRIADOR (PATRICK PESSOA) NO TOPO DO FORMULÁRIO */}
-      <div className="bg-white/90 backdrop-blur-md rounded-[2.5rem] border border-slate-200/90 shadow-sm p-8 md:p-10">
-        <div className="flex flex-col md:flex-row items-center gap-8 text-center md:text-left">
+      {/* SEÇÃO DESENVOLVEDOR & CRIADOR */}
+      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs p-6 md:p-8">
+        <div className="flex flex-col md:flex-row items-center gap-6 text-center md:text-left">
           <div className="relative shrink-0">
-            <div className="w-32 h-32 md:w-36 md:h-36 rounded-full border-4 border-indigo-100 shadow-md overflow-hidden bg-gradient-to-tr from-indigo-500 to-purple-600 flex items-center justify-center text-white font-black text-4xl p-1">
-              <img 
-                src={db.igreja?.saas_dev_imagem || db.igreja?.icone_sistema || "https://cdn-icons-png.flaticon.com/512/3004/3004613.png"} 
-                alt="Desenvolvedor" 
-                className="w-full h-full object-cover rounded-full bg-white" 
+            <div className="w-28 h-28 md:w-32 md:h-32 rounded-full border-2 border-indigo-200 dark:border-indigo-800 shadow-xs overflow-hidden bg-indigo-600 flex items-center justify-center text-white font-bold text-3xl p-0.5">
+              <img
+                src={db.igreja?.saas_dev_imagem || db.igreja?.icone_sistema || "https://cdn-icons-png.flaticon.com/512/3004/3004613.png"}
+                alt="Desenvolvedor"
+                referrerPolicy="no-referrer"
+                className="w-full h-full object-cover rounded-full bg-white"
               />
             </div>
-            <div 
-              className="absolute bottom-1 right-1 bg-emerald-500 w-9 h-9 rounded-full border-4 border-white flex items-center justify-center z-10 shadow-md text-white" 
+            <div
+              className="absolute bottom-0.5 right-0.5 bg-emerald-600 w-8 h-8 rounded-full border-2 border-white dark:border-slate-900 flex items-center justify-center z-10 shadow-xs text-white"
               title="Desenvolvedor & Engenheiro de Software Verificado"
             >
-              <Check size={16} strokeWidth={3} />
+              <Check size={14} strokeWidth={3} />
             </div>
           </div>
 
-          <div className="flex-1 space-y-3">
-            <div className="flex flex-wrap items-center justify-center md:justify-start gap-2">
-              <span className="text-[10px] font-black uppercase tracking-widest bg-indigo-50 text-indigo-700 px-3.5 py-1 rounded-full border border-indigo-200">
+          <div className="flex-1 space-y-2.5">
+            <div className="flex flex-wrap items-center justify-center md:justify-start gap-2 text-xs text-slate-500 dark:text-slate-400 font-medium">
+              <span className="text-indigo-600 dark:text-indigo-400 font-semibold">
                 Arquiteto de Software & Fundador
               </span>
-              <span className="text-[10px] font-black uppercase tracking-widest bg-emerald-50 text-emerald-700 px-3.5 py-1 rounded-full border border-emerald-200">
-                Engenharia de Sistemas Eclesiásticos
-              </span>
+              <span aria-hidden="true">·</span>
+              <span>Engenharia de Sistemas Eclesiásticos</span>
             </div>
 
-            <h3 className="text-3xl font-black text-slate-900 uppercase font-[Outfit] tracking-tight">
+            <h3 className="text-2xl md:text-3xl font-bold text-slate-900 dark:text-white font-[Outfit] tracking-tight">
               {db.igreja?.saas_nome_desenvolvedor || "PATRICK PESSOA"}
             </h3>
 
-            <p className="text-xs md:text-sm text-slate-600 leading-relaxed font-normal max-w-3xl">
-              {db.igreja?.saas_descricao_sistema || 
+            <p className="text-xs md:text-sm text-slate-600 dark:text-slate-400 leading-relaxed max-w-3xl">
+              {db.igreja?.saas_descricao_sistema ||
                 "Idealizador, arquiteto e engenheiro responsável pela concepção estrutural, modelos de dados, interface e algoritmos do ecossistema GIPP®. Sistema concebido para elevar a excelência administrativa pastoral, conectando rigor teológico, segurança jurídica e tecnologia de ponta."}
             </p>
 
             {/* Links e Botões Oficiais */}
-            <div className="flex flex-wrap gap-2.5 justify-center md:justify-start pt-2">
-              <a 
-                href={db.igreja?.saas_site || "https://gipp-site.vercel.app/"} 
-                target="_blank" 
+            <div className="flex flex-wrap gap-2 justify-center md:justify-start pt-2">
+              <a
+                href={db.igreja?.saas_site || "https://gipp-site.vercel.app/"}
+                target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs rounded-xl shadow-xs transition-all duration-200 cursor-pointer"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs rounded-xl shadow-xs transition-colors cursor-pointer whitespace-nowrap"
               >
                 <Globe size={14} />
                 Portal Oficial
               </a>
 
               {db.igreja?.saas_whatsapp && (
-                <a 
-                  href={`https://wa.me/${db.igreja.saas_whatsapp}`} 
-                  target="_blank" 
+                <a
+                  href={`https://wa.me/${db.igreja.saas_whatsapp}`}
+                  target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-xs transition-all duration-200 cursor-pointer"
+                  className="inline-flex items-center gap-2 px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs rounded-xl shadow-xs transition-colors cursor-pointer whitespace-nowrap"
                 >
                   <Phone size={14} />
                   WhatsApp Suporte
@@ -710,9 +724,9 @@ const ModuleSobre = () => {
               )}
 
               {db.igreja?.saas_email && (
-                <a 
-                  href={`mailto:${db.igreja.saas_email}`} 
-                  className="inline-flex items-center gap-2 px-5 py-2.5 bg-slate-700 hover:bg-slate-800 text-white font-bold text-xs rounded-xl shadow-xs transition-all duration-200"
+                <a
+                  href={`mailto:${db.igreja.saas_email}`}
+                  className="inline-flex items-center gap-2 px-4 py-2 bg-slate-800 dark:bg-slate-700 hover:bg-slate-900 dark:hover:bg-slate-600 text-white font-semibold text-xs rounded-xl shadow-xs transition-colors whitespace-nowrap"
                 >
                   <Mail size={14} />
                   Contato Direto
@@ -720,11 +734,11 @@ const ModuleSobre = () => {
               )}
 
               {db.igreja?.saas_instagram && (
-                <a 
-                  href={db.igreja.saas_instagram.startsWith('http') ? db.igreja.saas_instagram : `https://instagram.com/${db.igreja.saas_instagram}`} 
-                  target="_blank" 
+                <a
+                  href={db.igreja.saas_instagram.startsWith('http') ? db.igreja.saas_instagram : `https://instagram.com/${db.igreja.saas_instagram}`}
+                  target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-pink-600 to-purple-600 hover:from-pink-700 hover:to-purple-700 text-white font-bold text-xs rounded-xl shadow-xs transition-all duration-200 cursor-pointer"
+                  className="inline-flex items-center gap-2 px-4 py-2 bg-pink-600 hover:bg-pink-700 text-white font-semibold text-xs rounded-xl shadow-xs transition-colors cursor-pointer whitespace-nowrap"
                 >
                   <Instagram size={14} />
                   Instagram
@@ -732,11 +746,11 @@ const ModuleSobre = () => {
               )}
 
               {db.igreja?.saas_facebook && (
-                <a 
-                  href={db.igreja.saas_facebook.startsWith('http') ? db.igreja.saas_facebook : `https://facebook.com/${db.igreja.saas_facebook}`} 
-                  target="_blank" 
+                <a
+                  href={db.igreja.saas_facebook.startsWith('http') ? db.igreja.saas_facebook : `https://facebook.com/${db.igreja.saas_facebook}`}
+                  target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-xl shadow-xs transition-all duration-200 cursor-pointer"
+                  className="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs rounded-xl shadow-xs transition-colors cursor-pointer whitespace-nowrap"
                 >
                   <Facebook size={14} />
                   Facebook
@@ -748,33 +762,34 @@ const ModuleSobre = () => {
       </div>
 
       {/* PAINEL DE NAVEGAÇÃO DOS PILARES & BUSCA EM TEMPO REAL */}
-      <div className="bg-white/80 backdrop-blur-md rounded-3xl border border-slate-200/80 shadow-sm p-6 space-y-6">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4">
+      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs p-5 md:p-6 space-y-5">
+        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
           <div>
-            <h2 className="text-2xl font-extrabold text-slate-800 uppercase tracking-tight flex items-center gap-2.5 font-[Outfit]">
-              <Layers size={22} className="text-indigo-600" />
+            <h2 className="text-lg md:text-xl font-bold text-slate-900 dark:text-white tracking-tight flex items-center gap-2 font-[Outfit]">
+              <Layers size={20} className="text-indigo-600 dark:text-indigo-400 shrink-0" />
               Mapeamento Tecnológico & Pilares de Construção
             </h2>
-            <p className="text-xs text-slate-500 font-medium mt-0.5">
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
               Explore cada ferramenta, linguagem, banco de dados, motor e pilar utilizado no desenvolvimento do sistema.
             </p>
           </div>
 
           {/* Campo de Busca Rápida */}
           <div className="relative w-full md:w-72">
-            <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
-            <input 
-              type="text" 
+            <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500" />
+            <input
+              type="text"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Buscar tecnologia, motor..."
-              className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all"
+              className="w-full pl-9 pr-8 py-2 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-medium text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all"
             />
             {searchTerm && (
-              <button 
-                type="button" 
-                onClick={() => setSearchTerm('')} 
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs font-bold"
+              <button
+                type="button"
+                onClick={() => setSearchTerm('')}
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 text-xs font-bold cursor-pointer p-0.5"
+                title="Limpar busca"
               >
                 ✕
               </button>
@@ -783,10 +798,13 @@ const ModuleSobre = () => {
         </div>
 
         {/* Abas de Categorias */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-2 custom-scrollbar">
+        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 custom-scrollbar">
           {categories.map((cat) => {
             const Icon = cat.icon;
             const isActive = activeCategory === cat.id;
+            const countVal = cat.id === 'all'
+              ? technologies.length
+              : technologies.filter(t => t.category === cat.id).length;
             return (
               <button
                 key={cat.id}
@@ -795,20 +813,18 @@ const ModuleSobre = () => {
                   try { playMenuSound(); } catch (e) {}
                   setActiveCategory(cat.id);
                 }}
-                className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs whitespace-nowrap transition-all duration-200 cursor-pointer ${
-                  isActive 
-                    ? 'bg-indigo-600 text-white shadow-md shadow-indigo-500/25 ring-2 ring-indigo-600/30' 
-                    : 'bg-slate-100/80 text-slate-600 hover:bg-slate-200/70 hover:text-slate-900'
+                className={`flex items-center gap-2 px-3.5 py-2 rounded-xl font-semibold text-xs whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                  isActive
+                    ? 'bg-indigo-600 text-white shadow-xs'
+                    : 'bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 hover:bg-slate-200/80 dark:hover:bg-slate-700/80 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
                 <Icon size={14} />
                 <span>{cat.label}</span>
-                <span className={`text-[10px] px-2 py-0.5 rounded-full font-black ${
-                  isActive ? 'bg-indigo-700 text-white' : 'bg-slate-200 text-slate-700'
+                <span className={`text-[11px] font-mono tabular-nums ${
+                  isActive ? 'text-indigo-100' : 'text-slate-400 dark:text-slate-500'
                 }`}>
-                  {cat.id === 'all' 
-                    ? technologies.length 
-                    : technologies.filter(t => t.category === cat.id).length}
+                  ({countVal})
                 </span>
               </button>
             );
@@ -817,60 +833,58 @@ const ModuleSobre = () => {
       </div>
 
       {/* GRID DE CARTÕES TECNOLÓGICOS DETALHADOS */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
         {filteredTechnologies.map((tech) => {
           const Icon = tech.icon;
+          const badgeTone = getTechBadgeTone(tech.color);
           return (
-            <div 
+            <div
               key={tech.id}
               onClick={() => {
                 try { playMenuSound(); } catch (e) {}
                 setSelectedTech(tech);
               }}
-              className="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-xs hover:shadow-xl hover:border-indigo-300 transition-all duration-300 flex flex-col justify-between group cursor-pointer relative overflow-hidden"
+              className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-xs hover:shadow-md hover:border-indigo-400 dark:hover:border-indigo-500/70 transition-all duration-150 flex flex-col justify-between group cursor-pointer"
             >
-              <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-slate-100 to-transparent rounded-bl-full pointer-events-none -mr-4 -mt-4 transition-transform group-hover:scale-125"></div>
-
               <div>
-                <div className="flex items-center justify-between gap-3 mb-4">
-                  <div className={`p-3 rounded-2xl ${tech.bgColor} ${tech.color} border ${tech.borderColor} shrink-0 group-hover:scale-110 transition-transform duration-200`}>
-                    <Icon size={22} />
+                <div className="flex items-start justify-between gap-3 mb-3.5">
+                  <div className={`p-2.5 rounded-xl border shrink-0 ${badgeTone}`}>
+                    <Icon size={20} />
                   </div>
-                  <div className="flex flex-col items-end">
-                    <span className="text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200">
-                      {tech.tag}
-                    </span>
+                  <div className="flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400 font-medium text-right">
+                    <span>{tech.tag}</span>
                     {tech.version && (
-                      <span className="text-[10px] font-bold text-slate-400 mt-1 font-mono">
-                        {tech.version}
-                      </span>
+                      <>
+                        <span aria-hidden="true">·</span>
+                        <span className="font-mono">{tech.version}</span>
+                      </>
                     )}
                   </div>
                 </div>
 
-                <h3 className="font-black text-slate-850 text-base mb-1 group-hover:text-indigo-600 transition-colors">
+                <h3 className="font-bold text-slate-900 dark:text-white text-sm sm:text-base mb-0.5 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
                   {tech.name}
                 </h3>
-                <span className="text-[11px] font-bold text-indigo-600 block mb-3">
+                <span className="text-xs font-medium text-indigo-600 dark:text-indigo-400 block mb-2.5">
                   {tech.role}
                 </span>
 
-                <p className="text-xs text-slate-600 leading-relaxed font-normal mb-4">
+                <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
                   {tech.description}
                 </p>
               </div>
 
               <div>
-                <div className="border-t border-slate-100 pt-3 space-y-1.5 mb-4">
+                <div className="border-t border-slate-100 dark:border-slate-800 pt-3 space-y-1.5 mb-3.5">
                   {tech.highlights.slice(0, 2).map((h, i) => (
-                    <div key={i} className="flex items-start gap-2 text-[11px] text-slate-500 font-medium">
-                      <CheckCircle2 size={13} className="text-emerald-500 shrink-0 mt-0.5" />
+                    <div key={i} className="flex items-start gap-2 text-[11px] text-slate-500 dark:text-slate-400">
+                      <CheckCircle2 size={13} className="text-emerald-500 dark:text-emerald-400 shrink-0 mt-0.5" />
                       <span className="line-clamp-1">{h}</span>
                     </div>
                   ))}
                 </div>
 
-                <div className="flex items-center justify-between pt-2 border-t border-slate-100 text-xs font-bold text-indigo-600 group-hover:text-indigo-700">
+                <div className="flex items-center justify-between pt-2.5 border-t border-slate-100 dark:border-slate-800 text-xs font-semibold text-indigo-600 dark:text-indigo-400">
                   <span>Ver detalhes arquiteturais</span>
                   <ChevronRight size={14} className="transform group-hover:translate-x-1 transition-transform" />
                 </div>
@@ -881,77 +895,81 @@ const ModuleSobre = () => {
       </div>
 
       {filteredTechnologies.length === 0 && (
-        <div className="bg-white rounded-3xl p-12 text-center border border-slate-200">
-          <Info size={40} className="mx-auto text-slate-300 mb-3" />
-          <h3 className="text-lg font-bold text-slate-700">Nenhuma ferramenta encontrada</h3>
-          <p className="text-xs text-slate-400 mt-1">Tente buscar por outro termo ou selecione a categoria "Todos os Pilares".</p>
-          <button 
-            type="button" 
+        <div className="bg-white dark:bg-slate-900 rounded-2xl p-10 text-center border border-slate-200/80 dark:border-slate-800">
+          <Info size={36} className="mx-auto text-slate-300 dark:text-slate-600 mb-3" />
+          <h3 className="text-base font-bold text-slate-800 dark:text-slate-100">
+            Nenhuma ferramenta encontrada
+          </h3>
+          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+            Tente buscar por outro termo ou selecione a categoria "Todos os Pilares".
+          </p>
+          <button
+            type="button"
             onClick={() => { setSearchTerm(''); setActiveCategory('all'); }}
-            className="mt-4 px-4 py-2 bg-indigo-50 text-indigo-600 rounded-xl text-xs font-bold hover:bg-indigo-100 transition-colors"
+            className="mt-4 px-4 py-2 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800/60 rounded-xl text-xs font-semibold hover:bg-indigo-100 dark:hover:bg-indigo-900/50 transition-colors cursor-pointer"
           >
-            Limpar Filtros
+            Limpar filtros
           </button>
         </div>
       )}
 
       {/* MODAL DE DETALHES TÉCNICOS DA TECNOLOGIA SELECIONADA */}
       {selectedTech && (
-        <div 
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-fadeIn"
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs animate-fadeIn"
           onClick={() => setSelectedTech(null)}
         >
-          <div 
-            className="bg-white rounded-[2rem] p-6 md:p-8 max-w-lg w-full shadow-2xl border border-slate-100 relative animate-scaleUp overflow-hidden"
+          <div
+            className="bg-white dark:bg-slate-900 rounded-2xl p-6 max-w-lg w-full shadow-2xl border border-slate-200 dark:border-slate-800 relative animate-scaleUp overflow-hidden"
             onClick={e => e.stopPropagation()}
           >
-            <div className="flex items-start justify-between gap-4 mb-6">
+            <div className="flex items-start justify-between gap-4 mb-5">
               <div className="flex items-center gap-3">
-                <div className={`p-3.5 rounded-2xl ${selectedTech.bgColor} ${selectedTech.color} border ${selectedTech.borderColor}`}>
-                  {React.createElement(selectedTech.icon, { size: 26 })}
+                <div className={`p-3 rounded-xl border ${getTechBadgeTone(selectedTech.color)}`}>
+                  {React.createElement(selectedTech.icon, { size: 22 })}
                 </div>
                 <div>
-                  <h3 className="font-black text-xl text-slate-900 leading-tight">
+                  <h3 className="font-bold text-lg text-slate-900 dark:text-white leading-tight">
                     {selectedTech.name}
                   </h3>
-                  <span className="text-xs font-bold text-indigo-600">
+                  <span className="text-xs font-medium text-indigo-600 dark:text-indigo-400">
                     {selectedTech.role}
                   </span>
                 </div>
               </div>
-              <button 
-                type="button" 
+              <button
+                type="button"
                 onClick={() => setSelectedTech(null)}
-                className="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-800 flex items-center justify-center font-bold text-sm transition-colors"
+                className="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white flex items-center justify-center font-bold text-xs transition-colors cursor-pointer shrink-0"
               >
                 ✕
               </button>
             </div>
 
             <div className="space-y-4 text-xs">
-              <div className="p-4 bg-slate-50 rounded-2xl border border-slate-100 text-slate-700 leading-relaxed font-normal">
+              <div className="p-4 bg-slate-50 dark:bg-slate-950/60 rounded-xl border border-slate-200/80 dark:border-slate-800 text-slate-700 dark:text-slate-300 leading-relaxed">
                 {selectedTech.description}
               </div>
 
               <div>
-                <h4 className="font-extrabold text-slate-850 uppercase tracking-wider text-[11px] mb-2 flex items-center gap-1.5">
-                  <CheckSquare size={13} className="text-indigo-600" />
-                  Destaques de Engenharia & Impacto no Sistema:
+                <h4 className="font-semibold text-slate-800 dark:text-slate-200 text-xs mb-2 flex items-center gap-1.5">
+                  <CheckSquare size={14} className="text-indigo-600 dark:text-indigo-400" />
+                  Destaques de Engenharia & Impacto no Sistema
                 </h4>
                 <div className="space-y-2">
                   {selectedTech.highlights.map((h, i) => (
-                    <div key={i} className="flex items-start gap-2.5 p-2.5 bg-indigo-50/50 rounded-xl border border-indigo-100/60 text-slate-700">
-                      <CheckCircle2 size={15} className="text-indigo-600 shrink-0 mt-0.5" />
-                      <span className="font-medium">{h}</span>
+                    <div key={i} className="flex items-start gap-2.5 p-2.5 bg-indigo-50/60 dark:bg-indigo-950/30 rounded-xl border border-indigo-200/60 dark:border-indigo-900/50 text-slate-700 dark:text-slate-300">
+                      <CheckCircle2 size={15} className="text-indigo-600 dark:text-indigo-400 shrink-0 mt-0.5" />
+                      <span className="font-medium leading-relaxed">{h}</span>
                     </div>
                   ))}
                 </div>
               </div>
 
-              <div className="flex items-center justify-between pt-4 border-t border-slate-100 text-[11px] text-slate-400">
-                <span>Categoria: <strong>{selectedTech.categoryLabel}</strong></span>
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-3.5 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400">
+                <span>Categoria: <strong className="text-slate-700 dark:text-slate-200">{selectedTech.categoryLabel}</strong></span>
                 {selectedTech.version && (
-                  <span>Versão ativa: <strong className="font-mono text-slate-600">{selectedTech.version}</strong></span>
+                  <span>Versão ativa: <strong className="font-mono text-slate-700 dark:text-slate-200">{selectedTech.version}</strong></span>
                 )}
               </div>
             </div>
@@ -959,30 +977,27 @@ const ModuleSobre = () => {
             <button
               type="button"
               onClick={() => setSelectedTech(null)}
-              className="mt-6 w-full py-2.5 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-xl text-xs uppercase tracking-wider transition-colors shadow-md"
+              className="mt-5 w-full py-2.5 bg-slate-900 dark:bg-indigo-600 hover:bg-slate-800 dark:hover:bg-indigo-700 text-white font-semibold rounded-xl text-xs transition-colors cursor-pointer"
             >
-              Fechar Detalhes
+              Fechar detalhes
             </button>
           </div>
         </div>
       )}
 
       {/* AVISO LEGAL & DIREITOS AUTORAIS */}
-      <div className="bg-rose-50 border-2 border-rose-200 p-8 rounded-[2rem] flex flex-col md:flex-row items-center md:items-start gap-6 shadow-sm relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-32 h-32 bg-rose-500/10 rounded-full blur-2xl -mr-10 -mt-10 pointer-events-none"></div>
-        <div className="p-4 bg-rose-500 text-white rounded-2xl shrink-0 shadow-lg shadow-rose-500/30 relative z-10">
-          <AlertTriangle size={36} />
+      <div className="bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900/60 p-6 md:p-7 rounded-2xl flex flex-col md:flex-row items-center md:items-start gap-5">
+        <div className="p-3.5 bg-rose-600 text-white rounded-xl shrink-0 shadow-xs">
+          <AlertTriangle size={28} />
         </div>
-        <div className="relative z-10 text-center md:text-left">
-          <div className="flex flex-wrap items-center justify-center md:justify-start gap-2 mb-1">
-            <span className="text-[10px] font-black uppercase tracking-wider bg-rose-200 text-rose-800 px-2.5 py-0.5 rounded-md">
-              Propriedade Intelectual & Lei 9.609/98
-            </span>
-          </div>
-          <h4 className="font-black text-rose-800 text-xl uppercase tracking-wider mb-2">
+        <div className="text-center md:text-left">
+          <p className="text-xs font-semibold text-rose-700 dark:text-rose-400 mb-1">
+            Propriedade Intelectual · Lei nº 9.609/98
+          </p>
+          <h4 className="font-bold text-rose-900 dark:text-rose-200 text-base md:text-lg mb-2">
             Aviso Legal de Direitos Autorais & Proteção de Código
           </h4>
-          <p className="text-xs font-semibold text-rose-900 leading-relaxed text-justify">
+          <p className="text-xs text-rose-900/90 dark:text-rose-200/85 leading-relaxed text-justify">
             É estritamente <strong>PROIBIDA</strong> a cópia, clonagem, engenharia reversa, descompilação, redistribuição, revenda ou comercialização deste software, total ou parcialmente, sob qualquer pretexto, sem a prévia, expressa e documentada autorização do seu criador e desenvolvedor exclusivo, <strong>{db.igreja?.saas_nome_desenvolvedor || "PATRICK PESSOA"}</strong>. O uso e distribuição não autorizados constituem crime de violação de direito autoral (Art. 184 do Código Penal e Art. 12 da Lei do Software nº 9.609/1998), sujeitando os infratores a sanções cíveis e criminais cabíveis.
           </p>
         </div>

@@ -78,21 +78,21 @@ const SyncStatusIndicator = ({ isOnline }: { isOnline: boolean }) => {
     }, [lastSync]);
 
     return (
-        <div className={`px-2.5 py-1 rounded-full border text-[10px] font-bold uppercase tracking-wider flex items-center gap-1.5 shadow-xs transition-all duration-300 select-none ${
+        <div className={`px-2.5 py-1 rounded-lg border text-[10px] font-bold uppercase tracking-wider flex items-center gap-1.5 transition-colors select-none ${
             isOnline 
-                ? 'bg-emerald-50/80 text-emerald-700 border-emerald-100/60' 
-                : 'bg-amber-50/80 text-amber-700 border-amber-200/60 animate-pulse'
+                ? 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border-emerald-200/80 dark:border-emerald-800/60' 
+                : 'bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border-amber-200/80 dark:border-amber-800/60'
         }`}>
             {isOnline ? (
                 <>
-                    <Cloud className={`w-3.5 h-3.5 text-emerald-500 ${isSyncing ? 'animate-bounce' : ''}`} />
-                    <span>
+                    <Cloud className="w-3.5 h-3.5 text-emerald-500 dark:text-emerald-400" />
+                    <span className="tabular-nums">
                         {isSyncing ? 'Sincronizando...' : minutesSinceSync === 0 ? 'Sincronizado' : `Sincronizado há ${minutesSinceSync} min`}
                     </span>
                 </>
             ) : (
                 <>
-                    <CloudOff className="w-3.5 h-3.5 text-amber-600 animate-pulse" />
+                    <CloudOff className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
                     <span>Offline (Salvo Local)</span>
                 </>
             )}
@@ -1064,8 +1064,8 @@ Favor toda a equipe de levitas atualizar seu status de confirmação presencial 
     ];
 
     const TabButton: any = ({ item }) => (
-        <button onClick={() => setTab(item.id)} className={`flex items-center gap-2 px-5 py-3 rounded-2xl transition-all font-bold text-sm whitespace-nowrap ${tab === item.id ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-500/30' : 'bg-white text-slate-500 hover:bg-indigo-50 hover:text-indigo-600'}`}>
-            <item.icon size={18}/> {item.label}
+        <button onClick={() => setTab(item.id)} className={`flex items-center gap-2 px-4 py-2.5 rounded-xl transition-all font-bold text-xs uppercase tracking-wider whitespace-nowrap cursor-pointer ${tab === item.id ? 'bg-indigo-600 text-white shadow-xs' : 'text-slate-600 dark:text-slate-400 hover:bg-white/80 dark:hover:bg-slate-900/60 hover:text-indigo-600 dark:hover:text-indigo-400'}`}>
+            <item.icon size={16}/> {item.label}
         </button>
     );
 
@@ -1534,81 +1534,80 @@ Favor toda a equipe de levitas atualizar seu status de confirmação presencial 
     };
 
     return (
-        <div className="h-full flex flex-col space-y-6 animate-entrance text-slate-700">
-            <div className="flex flex-wrap gap-4 justify-between items-center bg-white/40 p-4 rounded-2xl border border-white/50 shadow-sm">
+        <div className="h-full flex flex-col space-y-6 animate-entrance text-slate-700 dark:text-slate-200">
+            <div className="flex flex-wrap gap-4 justify-between items-center bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs">
                 <div className="flex items-center gap-4">
-                    <div className="p-3 bg-indigo-50 text-indigo-500 rounded-2xl shadow-sm border border-indigo-100"><Briefcase size={28}/></div>
+                    <div className="p-3 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 rounded-xl border border-indigo-100 dark:border-indigo-900/50"><Briefcase size={26}/></div>
                     <div>
-                        <div className="flex items-center gap-3">
-                            <h2 className="text-3xl font-black text-slate-800 tracking-tight">Ministérios e Departamentos</h2>
+                        <div className="flex flex-wrap items-center gap-3">
+                            <h2 className="text-2xl font-black text-slate-900 dark:text-white tracking-tight">Ministérios e Departamentos</h2>
                             <SyncStatusIndicator isOnline={isOnline} />
                         </div>
-                        <p className="text-xs text-slate-500 font-bold mt-1 uppercase tracking-wider">Gestão de líderes, componentes e agendas</p>
+                        <p className="text-xs text-slate-500 dark:text-slate-400 font-semibold mt-0.5 uppercase tracking-wider">Gestão de líderes, componentes e agendas</p>
                     </div>
                 </div>
             </div>
-            <div className="glass-modern p-4 rounded-[2rem] flex overflow-x-auto custom-scrollbar gap-3 border border-white/50">{menuItems.map(item => <TabButton key={item.id} item={item} />)}</div>
+            <div className="bg-slate-100/90 dark:bg-slate-800/70 p-1.5 rounded-2xl flex overflow-x-auto custom-scrollbar gap-1.5 border border-slate-200/80 dark:border-slate-700/80">{menuItems.map(item => <TabButton key={item.id} item={item} />)}</div>
             <div className="flex-1 overflow-hidden">
                 {tab === 1 && (
-                    <div className="space-y-6 h-full overflow-y-auto custom-scrollbar p-2">
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                            <div className="glass-card p-6 rounded-[2rem] bg-gradient-to-br from-indigo-50 to-white border-indigo-100 flex items-center gap-5 shadow-sm hover:shadow-md transition-shadow">
-                                <div className="p-4 bg-indigo-100 text-indigo-600 rounded-2xl"><Briefcase size={32}/></div>
-                                <div><h3 className="text-4xl font-black text-slate-800 tracking-tight">{totalMinisterios}</h3><p className="text-xs font-bold text-slate-500 uppercase tracking-widest mt-1">Ministérios</p></div>
+                    <div className="space-y-6 h-full overflow-y-auto custom-scrollbar p-0.5">
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+                            <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 flex items-center gap-4 shadow-xs hover:shadow-sm transition-shadow">
+                                <div className="p-3.5 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 rounded-xl"><Briefcase size={26}/></div>
+                                <div><h3 className="text-3xl font-black text-slate-900 dark:text-white tracking-tight tabular-nums">{totalMinisterios}</h3><p className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mt-0.5">Ministérios</p></div>
                             </div>
-                            <div className="glass-card p-6 rounded-[2rem] bg-gradient-to-br from-blue-50 to-white border-blue-100 flex items-center gap-5 shadow-sm hover:shadow-md transition-shadow">
-                                <div className="p-4 bg-blue-100 text-blue-600 rounded-2xl"><Users size={32}/></div>
-                                <div><h3 className="text-4xl font-black text-slate-800 tracking-tight">{totalComponentes}</h3><p className="text-xs font-bold text-slate-500 uppercase tracking-widest mt-1">Componentes Totais</p></div>
+                            <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 flex items-center gap-4 shadow-xs hover:shadow-sm transition-shadow">
+                                <div className="p-3.5 bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 rounded-xl"><Users size={26}/></div>
+                                <div><h3 className="text-3xl font-black text-slate-900 dark:text-white tracking-tight tabular-nums">{totalComponentes}</h3><p className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mt-0.5">Componentes Totais</p></div>
                             </div>
-                            <div className="glass-card p-6 rounded-[2rem] bg-gradient-to-br from-amber-50 to-white border-amber-100 flex items-center gap-5 shadow-sm hover:shadow-md transition-shadow">
-                                <div className="p-4 bg-amber-100 text-amber-600 rounded-2xl"><Calendar size={32}/></div>
-                                <div><h3 className="text-4xl font-black text-slate-800 tracking-tight">{totalAgenda}</h3><p className="text-xs font-bold text-slate-500 uppercase tracking-widest mt-1">Programações</p></div>
+                            <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 flex items-center gap-4 shadow-xs hover:shadow-sm transition-shadow">
+                                <div className="p-3.5 bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 rounded-xl"><Calendar size={26}/></div>
+                                <div><h3 className="text-3xl font-black text-slate-900 dark:text-white tracking-tight tabular-nums">{totalAgenda}</h3><p className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mt-0.5">Programações</p></div>
                             </div>
                         </div>
-                        <div className="glass-modern p-8 rounded-[2.5rem]">
-                            <h3 className="font-bold text-xl mb-6 text-slate-800 flex items-center gap-2"><Star size={20} className="text-amber-500"/> Visão Detalhada por Ministério</h3>
+                        <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs">
+                            <h3 className="font-bold text-lg mb-5 text-slate-900 dark:text-white flex items-center gap-2"><Star size={18} className="text-amber-500"/> Visão Detalhada por Ministério</h3>
                             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
                                 {ministerios.map(min => (
-                                    <div key={min.id} className="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden">
-                                        <div className="absolute top-0 right-0 w-20 h-20 bg-indigo-50 rounded-bl-[100px] -z-0"></div>
-                                        <h4 className="font-black text-lg text-indigo-700 uppercase mb-1 relative z-10">{min.nome}</h4>
-                                        <p className="text-xs text-slate-500 mb-5 relative z-10">Líder: <span className="font-bold text-slate-700">{db.membros.find(m=>m.id===min.lider1_id)?.nome || 'Não definido'}</span></p>
-                                        <div className="flex justify-between items-center pt-3 border-t border-slate-100 relative z-10">
-                                            <div className="bg-blue-50 px-3 py-1.5 rounded-lg flex items-center gap-2 text-xs font-bold text-blue-700"><Users size={14}/> {(min.membros?.length || 0)}</div>
-                                            <div className="bg-amber-50 px-3 py-1.5 rounded-lg flex items-center gap-2 text-xs font-bold text-amber-700"><Calendar size={14}/> {(min.agenda?.length || 0)}</div>
+                                    <div key={min.id} className="bg-slate-50/80 dark:bg-slate-800/40 p-5 rounded-xl border border-slate-200/80 dark:border-slate-700/80 hover:border-indigo-300 dark:hover:border-indigo-700 transition-colors">
+                                        <h4 className="font-black text-base text-indigo-700 dark:text-indigo-400 uppercase mb-1">{min.nome}</h4>
+                                        <p className="text-xs text-slate-500 dark:text-slate-400 mb-4">Líder: <span className="font-bold text-slate-800 dark:text-slate-200">{db.membros.find(m=>m.id===min.lider1_id)?.nome || 'Não definido'}</span></p>
+                                        <div className="flex justify-between items-center pt-3 border-t border-slate-200/70 dark:border-slate-700/70 tabular-nums">
+                                            <div className="bg-blue-50 dark:bg-blue-950/50 px-2.5 py-1 rounded-lg flex items-center gap-1.5 text-xs font-bold text-blue-700 dark:text-blue-300"><Users size={13}/> {(min.membros?.length || 0)}</div>
+                                            <div className="bg-amber-50 dark:bg-amber-950/50 px-2.5 py-1 rounded-lg flex items-center gap-1.5 text-xs font-bold text-amber-700 dark:text-amber-300"><Calendar size={13}/> {(min.agenda?.length || 0)}</div>
                                         </div>
                                     </div>
                                 ))}
-                                {ministerios.length === 0 && <p className="text-slate-400 italic text-sm">Nenhum ministério cadastrado no sistema.</p>}
+                                {ministerios.length === 0 && <p className="text-slate-400 dark:text-slate-500 italic text-sm">Nenhum ministério cadastrado no sistema.</p>}
                             </div>
                         </div>
                     </div>
                 )}
                 {tab === 2 && (<GenericTable title="Gestão de Ministérios" type="ministerio" data={ministerios} columns={[{header:'Ministério', key:'nome'}, {header:'Líder Principal', key:'lider1_id', render: m => db.membros.find(mem=>mem.id===m.lider1_id)?.nome || '-'}]} />)}
-                {tab === 3 && (<div className="h-full flex flex-col"><div className="flex justify-between items-center mb-4"><h3 className="text-xl font-bold text-slate-700">Membros</h3><Button onClick={() => openModal('ministerio_membro')} variant="primary"><Plus size={18}/> Adicionar</Button></div><div className="flex-1 overflow-y-auto custom-scrollbar space-y-4">{ministerios.map(min => (<div key={min.id} className="glass-panel p-6 rounded-3xl"><h4 className="font-bold text-lg text-indigo-700 mb-4">{min.nome}</h4><div className="overflow-x-auto"><table className="w-full text-sm text-left"><thead className="bg-slate-50 text-xs uppercase font-bold text-slate-500"><tr><th className="p-3">Nome</th><th className="p-3">Função</th><th className="p-3 text-right">Ação</th></tr></thead><tbody>{(min.membros || []).map((mm, idx) => { const membroRef = db.membros.find(m => m.id === mm.membro_id); return (<tr key={idx} className="border-b border-slate-100"><td className="p-3 font-bold">{membroRef?.nome || 'Membro'}</td><td className="p-3 text-indigo-600 font-medium">{mm.funcao}</td><td className="p-3 text-right"><button onClick={() => handleDeleteMember(min.id, idx)} className="text-rose-400 hover:text-rose-600"><Trash2 size={16}/></button></td></tr>); })}</tbody></table></div></div>))}</div></div>)}
-                {tab === 4 && (<div className="h-full flex flex-col"><div className="flex justify-between items-center mb-4"><h3 className="text-xl font-bold text-slate-700">Agenda</h3><Button onClick={() => openModal('ministerio_evento')} variant="primary"><Plus size={18}/> Novo</Button></div><div className="flex-1 overflow-y-auto custom-scrollbar grid md:grid-cols-2 lg:grid-cols-3 gap-4">{ministerios.flatMap(min => (min.agenda || []).map(evt => ({...evt, min_nome: min.nome}))).map((evt, idx) => (<div key={idx} className="glass-card p-5 rounded-3xl border-l-4 border-l-indigo-500"><div className="flex justify-between items-start mb-2"><span className="text-[10px] font-bold uppercase bg-indigo-100 text-indigo-600 px-2 py-1 rounded">{evt.min_nome}</span><span className="text-xs font-bold text-slate-400">{formatDateLocal(evt.data)}</span></div><h4 className="font-bold text-slate-800 leading-tight mb-1">{evt.titulo}</h4><p className="text-sm text-slate-500 mb-4">{evt.hora}h</p></div>))}</div></div>)}
+                {tab === 3 && (<div className="h-full flex flex-col"><div className="flex justify-between items-center mb-4"><h3 className="text-lg font-bold text-slate-900 dark:text-white">Membros</h3><Button onClick={() => openModal('ministerio_membro')} variant="primary"><Plus size={18}/> Adicionar</Button></div><div className="flex-1 overflow-y-auto custom-scrollbar space-y-4">{ministerios.map(min => (<div key={min.id} className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs"><h4 className="font-bold text-base text-indigo-700 dark:text-indigo-400 mb-3">{min.nome}</h4><div className="overflow-x-auto"><table className="w-full text-sm text-left"><thead className="bg-slate-50 dark:bg-slate-800/70 text-xs uppercase font-bold text-slate-500 dark:text-slate-400"><tr><th className="p-3 rounded-l-lg">Nome</th><th className="p-3">Função</th><th className="p-3 text-right rounded-r-lg">Ação</th></tr></thead><tbody className="divide-y divide-slate-100 dark:divide-slate-800">{(min.membros || []).map((mm, idx) => { const membroRef = db.membros.find(m => m.id === mm.membro_id); return (<tr key={idx} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition-colors"><td className="p-3 font-bold text-slate-800 dark:text-slate-100">{membroRef?.nome || 'Membro'}</td><td className="p-3 text-indigo-600 dark:text-indigo-400 font-medium">{mm.funcao}</td><td className="p-3 text-right"><button onClick={() => handleDeleteMember(min.id, idx)} className="text-rose-500 hover:text-rose-600 dark:hover:text-rose-400 p-1 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors cursor-pointer"><Trash2 size={16}/></button></td></tr>); })}</tbody></table></div></div>))}</div></div>)}
+                {tab === 4 && (<div className="h-full flex flex-col"><div className="flex justify-between items-center mb-4"><h3 className="text-lg font-bold text-slate-900 dark:text-white">Agenda</h3><Button onClick={() => openModal('ministerio_evento')} variant="primary"><Plus size={18}/> Novo</Button></div><div className="flex-1 overflow-y-auto custom-scrollbar grid md:grid-cols-2 lg:grid-cols-3 gap-4">{ministerios.flatMap(min => (min.agenda || []).map(evt => ({...evt, min_nome: min.nome}))).map((evt, idx) => (<div key={idx} className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs hover:border-indigo-300 dark:hover:border-indigo-700 transition-colors"><div className="flex justify-between items-start gap-2 mb-2.5"><span className="text-[10px] font-bold uppercase bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 px-2.5 py-0.5 rounded-md border border-indigo-100 dark:border-indigo-900/50">{evt.min_nome}</span><span className="text-xs font-bold text-slate-500 dark:text-slate-400 tabular-nums">{formatDateLocal(evt.data)}</span></div><h4 className="font-bold text-slate-900 dark:text-white leading-tight mb-1">{evt.titulo}</h4><p className="text-sm text-slate-500 dark:text-slate-400 tabular-nums">{evt.hora}h</p></div>))}</div></div>)}
                 
                 {/* WORSHIP MINISTRY TAB */}
                 {tab === 5 && (
-                    <div className="h-full flex flex-col space-y-4 overflow-y-auto custom-scrollbar pr-2">
+                    <div className="h-full flex flex-col space-y-4 overflow-y-auto custom-scrollbar pr-1">
                         {/* Header Panel */}
-                        <div className="bg-gradient-to-r from-indigo-700 to-indigo-900 text-white p-6 rounded-[2rem] shadow-md border border-indigo-700/50 flex flex-wrap gap-4 items-center justify-between">
+                        <div className="bg-gradient-to-r from-indigo-700 to-indigo-900 text-white p-5 rounded-2xl shadow-sm border border-indigo-700/50 flex flex-wrap gap-4 items-center justify-between">
                             <div className="flex items-center gap-4">
-                                <div className="p-4 bg-white/10 rounded-2xl backdrop-blur-md"><Music size={32}/></div>
+                                <div className="p-3 bg-white/15 rounded-xl"><Music size={26}/></div>
                                 <div>
-                                    <h3 className="font-extrabold text-2xl tracking-tight">Ministério de Louvor</h3>
-                                    <p className="text-xs text-indigo-100/85 font-medium mt-1 uppercase tracking-widest">Escalas, Cifras com IA, Repertório e Logística</p>
+                                    <h3 className="font-black text-xl tracking-tight">Ministério de Louvor</h3>
+                                    <p className="text-xs text-indigo-100/90 font-medium mt-0.5 uppercase tracking-widest">Escalas, Cifras com IA, Repertório e Logística</p>
                                 </div>
                             </div>
                         </div>
 
                         {/* Worship Sub tabs switcher */}
-                        <div className="flex gap-2 border-b border-slate-200 pb-1 overflow-x-auto">
+                        <div className="flex gap-1.5 bg-slate-100/90 dark:bg-slate-800/70 p-1 rounded-xl border border-slate-200/80 dark:border-slate-700/80 overflow-x-auto custom-scrollbar">
                             {['setlists', 'escalas', 'musicas', 'musicos', 'reunioes'].map((st) => (
                                 <button
                                     key={st}
                                     onClick={() => setSubTab(st)}
-                                    className={`px-4 sm:px-5 py-2 font-black text-xs uppercase tracking-wider rounded-xl transition-all shrink-0 ${subTab === st ? 'bg-indigo-50 text-indigo-700 font-black border-b-2 border-indigo-600' : 'text-slate-500 hover:text-indigo-600'}`}
+                                    className={`px-4 py-2 font-bold text-xs uppercase tracking-wider rounded-lg transition-all shrink-0 cursor-pointer ${subTab === st ? 'bg-white dark:bg-slate-900 text-indigo-700 dark:text-indigo-400 shadow-xs border border-slate-200/60 dark:border-slate-700' : 'text-slate-600 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-300'}`}
                                 >
                                     {st === 'setlists' && '🎼 Setlists & Agenda'}
                                     {st === 'escalas' && '📅 Escalas & Histórico'}
@@ -1637,15 +1636,15 @@ Favor toda a equipe de levitas atualizar seu status de confirmação presencial 
                         {/* 1. ESCALAS */}
                         {subTab === 'escalas' && (
                             <div className="space-y-4">
-                                <div className="flex justify-between items-center">
+                                <div className="flex flex-wrap gap-3 justify-between items-center">
                                     <div>
-                                        <h4 className="font-black text-lg text-slate-800">Escalas e Histórico por Data</h4>
-                                        <p className="text-xs text-slate-500">Histórico de escalas e revezamento musical arquivados</p>
+                                        <h4 className="font-bold text-lg text-slate-900 dark:text-white">Escalas e Histórico por Data</h4>
+                                        <p className="text-xs text-slate-500 dark:text-slate-400">Histórico de escalas e revezamento musical arquivados</p>
                                     </div>
-                                    <div className="flex gap-2">
+                                    <div className="flex flex-wrap gap-2">
                                         <button 
                                             onClick={exportarEscalasPDF} 
-                                            className="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-indigo-700 bg-indigo-50 border border-indigo-200 hover:bg-indigo-100 rounded-xl px-4 py-2 shadow-sm transition-all"
+                                            className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800/60 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 rounded-xl px-4 py-2 transition-colors cursor-pointer"
                                         >
                                             <Printer size={14}/> Imprimir Escalas
                                         </button>
@@ -1657,8 +1656,8 @@ Favor toda a equipe de levitas atualizar seu status de confirmação presencial 
 
                                 {/* Form Overlay Card for Scale */}
                                 {showAddScale && (
-                                    <div className="glass-panel p-6 rounded-3xl border border-indigo-100 bg-white/95 mt-2 space-y-4">
-                                        <h5 className="font-black text-indigo-700 uppercase tracking-wider text-sm">{editingScaleId ? 'Editar Escala' : 'Nova Escala'}</h5>
+                                    <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-indigo-200/80 dark:border-indigo-900/60 shadow-sm mt-2 space-y-4">
+                                        <h5 className="font-bold text-indigo-700 dark:text-indigo-400 uppercase tracking-wider text-sm">{editingScaleId ? 'Editar Escala' : 'Nova Escala'}</h5>
                                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                             <FormInput label="Data da Escala" type="date" value={scaleData} onChange={setScaleData} />
                                             <FormSelect
@@ -1672,14 +1671,14 @@ Favor toda a equipe de levitas atualizar seu status de confirmação presencial 
                                             />
                                         </div>
 
-                                        <div className="border-t border-slate-100 pt-4">
-                                            <h6 className="font-bold text-xs text-slate-500 uppercase mb-3">Escalar Músicos por Instrumento / Função:</h6>
+                                        <div className="border-t border-slate-100 dark:border-slate-800 pt-4">
+                                            <h6 className="font-bold text-xs text-slate-500 dark:text-slate-400 uppercase mb-3">Escalar Músicos por Instrumento / Função:</h6>
                                             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                                                 {['Violão', 'Teclado', 'Baixo', 'Bateria', 'Guitarra', 'Ministração Vocais', 'Backing Vocal 1', 'Backing Vocal 2'].map(inst => (
                                                     <div key={inst} className="flex flex-col space-y-1">
-                                                        <label className="text-xs font-bold text-slate-600">{inst}</label>
+                                                        <label className="text-xs font-bold text-slate-600 dark:text-slate-300">{inst}</label>
                                                         <select
-                                                            className="text-xs bg-slate-50 border border-slate-200 rounded-lg p-2 font-medium"
+                                                            className="text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 rounded-xl p-2.5 font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500"
                                                             value={scaleMusicos[inst] || ''}
                                                             onChange={(e) => setScaleMusicos({...scaleMusicos, [inst]: e.target.value})}
                                                         >
@@ -1693,12 +1692,12 @@ Favor toda a equipe de levitas atualizar seu status de confirmação presencial 
                                             </div>
                                         </div>
 
-                                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 border-t border-slate-100 pt-4">
+                                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 border-t border-slate-100 dark:border-slate-800 pt-4">
                                             <div>
-                                                <label className="text-xs font-bold text-slate-600 block mb-2">Músicas do Repertório para o Dia</label>
-                                                <div className="max-h-[160px] overflow-y-auto border border-slate-200 rounded-lg p-3 bg-slate-50 space-y-2">
+                                                <label className="text-xs font-bold text-slate-600 dark:text-slate-300 block mb-2">Músicas do Repertório para o Dia</label>
+                                                <div className="max-h-[160px] overflow-y-auto border border-slate-200 dark:border-slate-700 rounded-xl p-3 bg-slate-50 dark:bg-slate-800/60 space-y-2 custom-scrollbar">
                                                     {musicas.map(s => (
-                                                        <label key={s.id} className="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+                                                        <label key={s.id} className="flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-200 cursor-pointer">
                                                             <input
                                                                 type="checkbox"
                                                                 checked={scaleMusicasIds.includes(s.id)}
@@ -1709,12 +1708,12 @@ Favor toda a equipe de levitas atualizar seu status de confirmação presencial 
                                                                         setScaleMusicasIds(scaleMusicasIds.filter(id => id !== s.id));
                                                                     }
                                                                 }}
-                                                                className="rounded text-indigo-600 focus:ring-indigo-500"
+                                                                className="rounded accent-indigo-600"
                                                             />
                                                             {s.titulo} ({s.tom}) - {s.artista}
                                                         </label>
                                                     ))}
-                                                    {musicas.length === 0 && <p className="text-xs text-slate-400 italic">Configure primeiro o Repertório de Cifras.</p>}
+                                                    {musicas.length === 0 && <p className="text-xs text-slate-400 dark:text-slate-500 italic">Configure primeiro o Repertório de Cifras.</p>}
                                                 </div>
                                             </div>
 
@@ -1723,13 +1722,13 @@ Favor toda a equipe de levitas atualizar seu status de confirmação presencial 
                                                 
                                                 {/* File Attachment list inside scale */}
                                                 <div className="mt-4">
-                                                    <label className="text-xs font-bold text-slate-600 block mb-1">Arquivos / links (Partituras, YouTube, etc.)</label>
+                                                    <label className="text-xs font-bold text-slate-600 dark:text-slate-300 block mb-1">Arquivos / links (Partituras, YouTube, etc.)</label>
                                                     <div className="flex gap-2">
-                                                        <input className="text-xs border rounded p-2 flex-1 outline-none" placeholder="Nome do arquivo" value={newScaleArgNome} onChange={e=>setNewScaleArgNome(e.target.value)} />
-                                                        <input className="text-xs border rounded p-2 flex-1 outline-none" placeholder="Link do arquivo" value={newScaleArgUrl} onChange={e=>setNewScaleArgUrl(e.target.value)} />
+                                                        <input className="text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 rounded-xl p-2 flex-1 outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" placeholder="Nome do arquivo" value={newScaleArgNome} onChange={e=>setNewScaleArgNome(e.target.value)} />
+                                                        <input className="text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 rounded-xl p-2 flex-1 outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" placeholder="Link do arquivo" value={newScaleArgUrl} onChange={e=>setNewScaleArgUrl(e.target.value)} />
                                                         <button 
                                                             type="button" 
-                                                            className="text-xs bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 rounded px-3 py-1 font-bold"
+                                                            className="text-xs bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800/60 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 rounded-xl px-3 py-1.5 font-bold cursor-pointer transition-colors"
                                                             onClick={() => {
                                                                 if (!newScaleArgNome || !newScaleArgUrl) return addToast("Preencha nome e link", "warning");
                                                                 setScaleArquivos([...scaleArquivos, { nome: newScaleArgNome, url: newScaleArgUrl }]);
@@ -1741,9 +1740,9 @@ Favor toda a equipe de levitas atualizar seu status de confirmação presencial 
                                                     </div>
                                                     <div className="space-y-1 mt-2">
                                                         {scaleArquivos.map((a, i) => (
-                                                            <div key={i} className="flex justify-between items-center text-[11px] bg-slate-100 px-3 py-1 rounded">
-                                                                <span className="font-semibold text-slate-700">{a.nome}</span>
-                                                                <button type="button" onClick={() => setDeleteConfirmInfo({ type: 'anexo_escala', id: 'anexo', anexoI: i })} className="text-rose-600 font-bold">Excluir</button>
+                                                            <div key={i} className="flex justify-between items-center text-[11px] bg-slate-100 dark:bg-slate-800 px-3 py-1.5 rounded-lg">
+                                                                <span className="font-semibold text-slate-700 dark:text-slate-200">{a.nome}</span>
+                                                                <button type="button" onClick={() => setDeleteConfirmInfo({ type: 'anexo_escala', id: 'anexo', anexoI: i })} className="text-rose-600 dark:text-rose-400 font-bold hover:underline cursor-pointer">Excluir</button>
                                                             </div>
                                                         ))}
                                                     </div>
@@ -1751,9 +1750,9 @@ Favor toda a equipe de levitas atualizar seu status de confirmação presencial 
                                             </div>
                                         </div>
 
-                                        <div className="flex gap-2 justify-end border-t border-slate-100 pt-4">
-                                            <button onClick={() => setShowAddScale(false)} className="text-xs font-bold text-slate-500 bg-slate-100 px-4 py-2 rounded-xl">Cancelar</button>
-                                            <button onClick={handleSaveScale} className="text-xs font-bold text-white bg-indigo-600 px-5 py-2 rounded-xl shadow hover:bg-indigo-700 transition">Salvar Escala por Data</button>
+                                        <div className="flex gap-2 justify-end border-t border-slate-100 dark:border-slate-800 pt-4">
+                                            <button onClick={() => setShowAddScale(false)} className="text-xs font-bold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 px-4 py-2 rounded-xl transition-colors cursor-pointer">Cancelar</button>
+                                            <button onClick={handleSaveScale} className="text-xs font-bold text-white bg-indigo-600 px-5 py-2 rounded-xl shadow-xs hover:bg-indigo-700 transition-colors cursor-pointer">Salvar Escala por Data</button>
                                         </div>
                                     </div>
                                 )}
@@ -1761,22 +1760,21 @@ Favor toda a equipe de levitas atualizar seu status de confirmação presencial 
                                 {/* Historical Scale Timeline Grid */}
                                 <div className="space-y-3">
                                     {loadingEscalas ? (
-                                        <p className="text-sm text-slate-500 italic">Processando histórico de escalas...</p>
+                                        <p className="text-sm text-slate-500 dark:text-slate-400 italic">Processando histórico de escalas...</p>
                                     ) : escalas.map(sch => {
                                         const parsedDate = sch.data ? sch.data.split('-').reverse().join('/') : '-';
                                         return (
-                                            <div key={sch.id} className="bg-white p-5 rounded-3xl border border-slate-150 shadow-sm relative overflow-hidden transition hover:shadow-md">
-                                                <div className="absolute top-0 right-0 w-2 h-full bg-indigo-500"></div>
+                                            <div key={sch.id} className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs transition-colors hover:border-indigo-300 dark:hover:border-indigo-700">
                                                 <div className="flex justify-between items-start flex-wrap gap-2">
                                                     <div>
-                                                        <div className="flex items-center gap-2">
-                                                            <span className="bg-indigo-50 text-indigo-700 text-xs font-black uppercase px-2.5 py-1 rounded-lg">CADASTRADO: {parsedDate}</span>
-                                                            <span className="text-[11px] font-bold text-slate-500">Líder: {getLiderName(sch.lider_id)}</span>
+                                                        <div className="flex flex-wrap items-center gap-2">
+                                                            <span className="bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 text-xs font-bold uppercase px-2.5 py-1 rounded-lg border border-indigo-100 dark:border-indigo-900/50 tabular-nums">CADASTRADO: {parsedDate}</span>
+                                                            <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">Líder: <strong className="text-slate-800 dark:text-slate-200">{getLiderName(sch.lider_id)}</strong></span>
                                                         </div>
-                                                        <p className="text-xs text-slate-600 font-bold mt-3">MÚSICOS ESCALADOS:</p>
-                                                        <div className="flex flex-wrap gap-2 mt-1">
+                                                        <p className="text-[11px] text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wider mt-3">Músicos Escalados</p>
+                                                        <div className="flex flex-wrap gap-2 mt-1.5">
                                                             {sch.musicos && Object.keys(sch.musicos).map(role => (
-                                                                <span key={role} className="text-[10px] uppercase font-bold bg-slate-50 border border-slate-150 text-slate-800 px-2 py-1 rounded">
+                                                                <span key={role} className="text-[11px] font-semibold bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 text-slate-800 dark:text-slate-200 px-2.5 py-1 rounded-lg">
                                                                     🎸 {role}: {db.membros.find((m: any)=>m.id===sch.musicos[role])?.nome || 'Vago'}
                                                                 </span>
                                                             ))}
@@ -1784,13 +1782,13 @@ Favor toda a equipe de levitas atualizar seu status de confirmação presencial 
                                                         
                                                         {sch.musicasIds && sch.musicasIds.length > 0 && (
                                                             <div className="mt-3">
-                                                                <p className="text-xs text-indigo-600 font-extrabold">REPERTÓRIO SELECIONADO:</p>
+                                                                <p className="text-[11px] text-indigo-600 dark:text-indigo-400 font-bold uppercase tracking-wider">Repertório Selecionado</p>
                                                                 <div className="flex flex-wrap gap-1.5 mt-1">
                                                                     {sch.musicasIds.map((mid: string) => {
                                                                         const song = musicas.find(s => s.id === mid);
                                                                         if (!song) return null;
                                                                         return (
-                                                                            <span key={mid} className="text-[10px] font-bold bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded cursor-pointer hover:underline" onClick={() => { setViewChordsSongId(viewChordsSongId === mid ? null : mid); setSubTab('musicas'); }}>
+                                                                            <span key={mid} className="text-[11px] font-semibold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 px-2.5 py-0.5 rounded-md cursor-pointer hover:underline border border-indigo-100 dark:border-indigo-900/50" onClick={() => { setViewChordsSongId(viewChordsSongId === mid ? null : mid); setSubTab('musicas'); }}>
                                                                                 🎵 {song.titulo} ({song.tom})
                                                                             </span>
                                                                         );
@@ -1800,30 +1798,30 @@ Favor toda a equipe de levitas atualizar seu status de confirmação presencial 
                                                         )}
 
                                                         {sch.arquivos && sch.arquivos.length > 0 && (
-                                                            <div className="mt-3 flex flex-wrap gap-2 text-[10px]">
-                                                                <span className="font-bold text-slate-500">Arquivos da Escala:</span>
+                                                            <div className="mt-3 flex flex-wrap gap-2 text-xs">
+                                                                <span className="font-bold text-slate-500 dark:text-slate-400">Arquivos da Escala:</span>
                                                                 {sch.arquivos.map((a: any, i: number) => (
-                                                                    <a key={i} href={a.url} target="_blank" rel="noreferrer" className="text-blue-600 font-extrabold underline hover:text-blue-800 flex items-center gap-1">
-                                                                        <Paperclip size={10}/> {a.nome}
+                                                                    <a key={i} href={a.url} target="_blank" rel="noreferrer" className="text-blue-600 dark:text-blue-400 font-bold underline hover:text-blue-800 dark:hover:text-blue-300 flex items-center gap-1">
+                                                                        <Paperclip size={11}/> {a.nome}
                                                                     </a>
                                                                 ))}
                                                             </div>
                                                         )}
 
                                                         {sch.observacoes && (
-                                                            <p className="text-xs italic text-slate-500 mt-2 block border-l-2 border-slate-200 pl-2">Nota: {sch.observacoes}</p>
+                                                            <p className="text-xs italic text-slate-500 dark:text-slate-400 mt-2 block border-l-2 border-slate-200 dark:border-slate-700 pl-2">Nota: {sch.observacoes}</p>
                                                         )}
                                                     </div>
 
-                                                    <div className="flex gap-2">
-                                                        <button onClick={() => handleEditScale(sch)} className="text-slate-400 hover:text-indigo-600 p-1"><Edit size={16}/></button>
-                                                        <button onClick={() => handleDeleteScale(sch.id)} className="text-slate-400 hover:text-rose-600 p-1"><Trash2 size={16}/></button>
+                                                    <div className="flex gap-1">
+                                                        <button onClick={() => handleEditScale(sch)} className="text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 p-1.5 rounded-lg hover:bg-indigo-50 dark:hover:bg-indigo-950/40 transition-colors cursor-pointer"><Edit size={16}/></button>
+                                                        <button onClick={() => handleDeleteScale(sch.id)} className="text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 p-1.5 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors cursor-pointer"><Trash2 size={16}/></button>
                                                     </div>
                                                 </div>
                                             </div>
                                         );
                                     })}
-                                    {escalas.length === 0 && <p className="text-slate-400 font-medium italic text-sm text-center py-4">Nenhuma escala cadastrada por data.</p>}
+                                    {escalas.length === 0 && <p className="text-slate-400 dark:text-slate-500 font-medium italic text-sm text-center py-6">Nenhuma escala cadastrada por data.</p>}
                                 </div>
                             </div>
                         )}
@@ -1831,25 +1829,25 @@ Favor toda a equipe de levitas atualizar seu status de confirmação presencial 
                         {/* 2. REPERTÓRIO */}
                         {subTab === 'musicas' && (
                             <div className="space-y-4">
-                                <div className="flex flex-wrap gap-4 justify-between items-center">
+                                <div className="flex flex-wrap gap-3 justify-between items-center">
                                     <div>
-                                        <h4 className="font-black text-lg text-slate-800">Cifras & Repertório do Grupo</h4>
-                                        <p className="text-xs text-slate-500">Adicione e busque letras com acordes estruturados por inteligência artificial</p>
+                                        <h4 className="font-bold text-lg text-slate-900 dark:text-white">Cifras & Repertório do Grupo</h4>
+                                        <p className="text-xs text-slate-500 dark:text-slate-400">Adicione e busque letras com acordes estruturados por inteligência artificial</p>
                                     </div>
-                                    <div className="flex gap-2">
+                                    <div className="flex flex-wrap gap-2">
                                         <div className="relative">
                                             <input
                                                 type="text"
                                                 placeholder="Palavra-chave hino..."
                                                 value={searchSong}
                                                 onChange={(e) => setSearchSong(e.target.value)}
-                                                className="text-xs border rounded-xl px-3 py-2 pl-8 focus:ring-1 focus:ring-indigo-500 bg-white"
+                                                className="text-xs border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 pl-8 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500"
                                             />
-                                            <Search className="absolute left-2.5 top-2.5 text-slate-400" size={12}/>
+                                            <Search className="absolute left-2.5 top-2.5 text-slate-400" size={13}/>
                                         </div>
                                         <button 
                                             onClick={exportarMusicasPDF} 
-                                            className="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-indigo-700 bg-indigo-50 border border-indigo-200 hover:bg-indigo-100 rounded-xl px-4 py-2 shadow-sm transition-all font-bold"
+                                            className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800/60 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 rounded-xl px-4 py-2 transition-colors cursor-pointer"
                                         >
                                             <Printer size={14}/> Catálogo Repertório
                                         </button>
@@ -1860,18 +1858,18 @@ Favor toda a equipe de levitas atualizar seu status de confirmação presencial 
                                 </div>
 
                                 {/* Pastas de Repertório Bar (ex: Domingo, Casamento, Vigília) */}
-                                <div className="bg-slate-50/90 border border-slate-200/90 p-3 rounded-2xl flex flex-wrap items-center justify-between gap-3 shadow-2xs">
+                                <div className="bg-slate-50/90 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/80 p-3 rounded-2xl flex flex-wrap items-center justify-between gap-3">
                                     <div className="flex items-center gap-1.5 flex-wrap">
-                                        <span className="text-[11px] font-black uppercase tracking-wider text-slate-500 mr-1 flex items-center gap-1">
-                                            <Folder size={14} className="text-indigo-600" /> Pastas de Repertório:
+                                        <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mr-1 flex items-center gap-1">
+                                            <Folder size={14} className="text-indigo-600 dark:text-indigo-400" /> Pastas de Repertório:
                                         </span>
                                         <button
                                             type="button"
                                             onClick={() => setSelectedPasta('todas')}
-                                            className={`px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer ${selectedPasta === 'todas' ? 'bg-indigo-600 text-white shadow-sm' : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200'}`}
+                                            className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-colors flex items-center gap-1.5 cursor-pointer ${selectedPasta === 'todas' ? 'bg-indigo-600 text-white shadow-xs' : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700'}`}
                                         >
                                             Todas
-                                            <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-black ${selectedPasta === 'todas' ? 'bg-indigo-700 text-white' : 'bg-slate-100 text-slate-600'}`}>
+                                            <span className={`text-[10px] px-1.5 py-0.5 rounded-md font-black tabular-nums ${selectedPasta === 'todas' ? 'bg-indigo-700 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}`}>
                                                 {musicas.length}
                                             </span>
                                         </button>
@@ -1884,10 +1882,10 @@ Favor toda a equipe de levitas atualizar seu status de confirmação presencial 
                                                     <button
                                                         type="button"
                                                         onClick={() => setSelectedPasta(pasta)}
-                                                        className={`px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer ${isSelected ? 'bg-indigo-600 text-white shadow-sm' : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200'}`}
+                                                        className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-colors flex items-center gap-1.5 cursor-pointer ${isSelected ? 'bg-indigo-600 text-white shadow-xs' : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700'}`}
                                                     >
                                                         📁 {pasta}
-                                                        <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-black ${isSelected ? 'bg-indigo-700 text-white' : 'bg-slate-100 text-slate-600'}`}>
+                                                        <span className={`text-[10px] px-1.5 py-0.5 rounded-md font-black tabular-nums ${isSelected ? 'bg-indigo-700 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}`}>
                                                             {count}
                                                         </span>
                                                     </button>
@@ -1895,7 +1893,7 @@ Favor toda a equipe de levitas atualizar seu status de confirmação presencial 
                                                         <button
                                                             type="button"
                                                             onClick={(e) => { e.stopPropagation(); handleDeleteFolder(pasta); }}
-                                                            className="hidden group-hover:flex items-center justify-center absolute -top-1.5 -right-1.5 w-4 h-4 bg-rose-500 text-white rounded-full text-[9px] hover:bg-rose-700"
+                                                            className="hidden group-hover:flex items-center justify-center absolute -top-1.5 -right-1.5 w-4 h-4 bg-rose-500 text-white rounded-full text-[9px] hover:bg-rose-700 cursor-pointer"
                                                             title="Remover pasta do repertório"
                                                         >
                                                             ×
@@ -1908,10 +1906,10 @@ Favor toda a equipe de levitas atualizar seu status de confirmação presencial 
                                         <button
                                             type="button"
                                             onClick={() => setSelectedPasta('sem_pasta')}
-                                            className={`px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer ${selectedPasta === 'sem_pasta' ? 'bg-indigo-600 text-white shadow-sm' : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200'}`}
+                                            className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-colors flex items-center gap-1.5 cursor-pointer ${selectedPasta === 'sem_pasta' ? 'bg-indigo-600 text-white shadow-xs' : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700'}`}
                                         >
                                             Sem pasta
-                                            <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-black ${selectedPasta === 'sem_pasta' ? 'bg-indigo-700 text-white' : 'bg-slate-100 text-slate-600'}`}>
+                                            <span className={`text-[10px] px-1.5 py-0.5 rounded-md font-black tabular-nums ${selectedPasta === 'sem_pasta' ? 'bg-indigo-700 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}`}>
                                                 {musicas.filter(m => !m.pasta || m.pasta === 'Sem pasta').length}
                                             </span>
                                         </button>
@@ -1920,7 +1918,7 @@ Favor toda a equipe de levitas atualizar seu status de confirmação presencial 
                                     <button
                                         type="button"
                                         onClick={() => setShowNewFolderModal(true)}
-                                        className="flex items-center gap-1.5 text-xs font-extrabold text-indigo-700 bg-white hover:bg-indigo-50 border border-indigo-200 px-3 py-1.5 rounded-xl transition shadow-2xs cursor-pointer"
+                                        className="flex items-center gap-1.5 text-xs font-bold text-indigo-700 dark:text-indigo-300 bg-white dark:bg-slate-900 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800/60 px-3 py-1.5 rounded-xl transition-colors cursor-pointer"
                                     >
                                         <FolderPlus size={14} /> Nova Pasta
                                     </button>
@@ -1928,8 +1926,8 @@ Favor toda a equipe de levitas atualizar seu status de confirmação presencial 
 
                                 {/* Form Overlay for Song definition / Chords search with AI */}
                                 {showAddSong && (
-                                    <div className="glass-panel p-6 rounded-3xl border border-indigo-100 bg-white mt-2 space-y-4">
-                                        <h5 className="font-black text-indigo-700 uppercase tracking-wider text-sm">{editingSongId ? 'Editar Música' : 'Nova Música'}</h5>
+                                    <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-indigo-200/80 dark:border-indigo-900/60 shadow-sm mt-2 space-y-4">
+                                        <h5 className="font-bold text-indigo-700 dark:text-indigo-400 uppercase tracking-wider text-sm">{editingSongId ? 'Editar Música' : 'Nova Música'}</h5>
                                         <div className="grid grid-cols-1 md:grid-cols-6 gap-3">
                                             <FormInput label="Título da Música" value={songTitulo} onChange={setSongTitulo} placeholder="E.g., Quão Grande é o Meu Deus" />
                                             <FormInput label="Artista / Cantor" value={songArtista} onChange={setSongArtista} placeholder="E.g., Soraya Moraes" />
@@ -1937,11 +1935,11 @@ Favor toda a equipe de levitas atualizar seu status de confirmação presencial 
                                             <FormInput label="BPM" type="number" value={songBpm} onChange={setSongBpm} />
                                             <FormInput label="Estilo" value={songRitmo} onChange={setSongRitmo} placeholder="E.g., Worship" />
                                             <div className="flex flex-col">
-                                                <label className="text-[11px] font-bold text-slate-600 mb-1">Pasta de Repertório</label>
+                                                <label className="text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">Pasta de Repertório</label>
                                                 <select 
                                                     value={songPasta} 
                                                     onChange={e => setSongPasta(e.target.value)} 
-                                                    className="text-xs border border-slate-200 rounded-xl px-3 py-2 bg-white outline-none focus:ring-1 focus:ring-indigo-500 font-bold text-indigo-950"
+                                                    className="text-xs border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2.5 bg-slate-50 dark:bg-slate-800 outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 font-bold text-slate-900 dark:text-white"
                                                 >
                                                     {pastasRepertorio.map(p => (
                                                         <option key={p} value={p}>📁 {p}</option>
@@ -1954,8 +1952,8 @@ Favor toda a equipe de levitas atualizar seu status de confirmação presencial 
                                         <div className="flex flex-col space-y-2">
                                             <div className="flex justify-between items-center flex-wrap gap-2">
                                                 <div className="flex items-center gap-2">
-                                                    <label className="text-xs font-black text-slate-700">Letra & Cifragem Oficial da Canção</label>
-                                                    <span className="text-[10px] bg-emerald-100 text-emerald-800 font-bold px-2 py-0.5 rounded-full">
+                                                    <label className="text-xs font-bold text-slate-800 dark:text-slate-200">Letra & Cifragem Oficial da Canção</label>
+                                                    <span className="text-[10px] bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 font-bold px-2 py-0.5 rounded-md">
                                                         Autêntica & Original
                                                     </span>
                                                 </div>
@@ -1964,7 +1962,7 @@ Favor toda a equipe de levitas atualizar seu status de confirmação presencial 
                                                         type="button"
                                                         disabled={aiGenerating}
                                                         onClick={(e) => handleGenerateChordsWithAI(e)}
-                                                        className="flex items-center gap-1.5 bg-gradient-to-r from-violet-600 via-indigo-600 to-blue-600 text-white font-extrabold text-[11px] rounded-xl px-4 py-2 shadow-sm uppercase tracking-wider hover:brightness-105 disabled:opacity-50 transition cursor-pointer"
+                                                        className="flex items-center gap-1.5 bg-gradient-to-r from-violet-600 via-indigo-600 to-blue-600 text-white font-bold text-[11px] rounded-xl px-4 py-2 shadow-xs uppercase tracking-wider hover:brightness-105 disabled:opacity-50 transition cursor-pointer"
                                                         title="Importa automaticamente a letra e os acordes posicionados buscando pelo Nome da Canção e Cantor"
                                                     >
                                                         {aiGenerating ? <Loader2 className="animate-spin" size={13}/> : <Search size={13}/>}
@@ -1974,7 +1972,7 @@ Favor toda a equipe de levitas atualizar seu status de confirmação presencial 
                                                         type="button"
                                                         disabled={searchingSuggestions || aiGenerating}
                                                         onClick={handleSearchCifraSuggestions}
-                                                        className="flex items-center gap-1 text-[11px] font-bold bg-amber-50 text-amber-900 border border-amber-300 hover:bg-amber-100 rounded-xl px-3 py-2 transition cursor-pointer disabled:opacity-50"
+                                                        className="flex items-center gap-1 text-[11px] font-bold bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800/60 hover:bg-amber-100 dark:hover:bg-amber-900/50 rounded-xl px-3 py-2 transition-colors cursor-pointer disabled:opacity-50"
                                                         title="Ver lista de versões e cantores no catálogo do Cifra Club"
                                                     >
                                                         {searchingSuggestions ? <Loader2 className="animate-spin" size={12}/> : <Globe size={12}/>}
@@ -1985,16 +1983,16 @@ Favor toda a equipe de levitas atualizar seu status de confirmação presencial 
 
                                             {/* Lista de Sugestões Encontradas Online */}
                                             {cifraSuggestions.length > 0 && (
-                                                <div className="bg-amber-50/90 border border-amber-200 rounded-2xl p-3 space-y-2">
+                                                <div className="bg-amber-50/90 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 rounded-xl p-3 space-y-2">
                                                     <div className="flex items-center justify-between">
-                                                        <span className="text-[11px] font-black uppercase tracking-wider text-amber-900 flex items-center gap-1.5">
-                                                            <Globe size={13} className="text-amber-600" />
+                                                        <span className="text-[11px] font-bold uppercase tracking-wider text-amber-900 dark:text-amber-200 flex items-center gap-1.5">
+                                                            <Globe size={13} className="text-amber-600 dark:text-amber-400" />
                                                             Versões encontradas online — clique para carregar a letra e cifra:
                                                         </span>
                                                         <button
                                                             type="button"
                                                             onClick={() => setCifraSuggestions([])}
-                                                            className="text-[10px] font-bold text-amber-700 hover:text-amber-950"
+                                                            className="text-[10px] font-bold text-amber-700 dark:text-amber-300 hover:underline cursor-pointer"
                                                         >
                                                             Fechar lista
                                                         </button>
@@ -2009,17 +2007,17 @@ Favor toda a equipe de levitas atualizar seu status de confirmação presencial 
                                                                     setSongArtista(sug.artista);
                                                                     handleGenerateChordsWithAI(undefined, sug.titulo, sug.artista);
                                                                 }}
-                                                                className="text-left bg-white hover:bg-indigo-50 border border-amber-200 hover:border-indigo-300 rounded-xl p-2.5 transition flex items-center justify-between gap-2 group cursor-pointer shadow-2xs"
+                                                                className="text-left bg-white dark:bg-slate-900 hover:bg-indigo-50 dark:hover:bg-indigo-950/40 border border-amber-200 dark:border-slate-700 hover:border-indigo-300 dark:hover:border-indigo-700 rounded-xl p-2.5 transition-colors flex items-center justify-between gap-2 group cursor-pointer"
                                                             >
                                                                 <div className="min-w-0">
-                                                                    <div className="font-black text-xs text-slate-800 group-hover:text-indigo-700 truncate">
+                                                                    <div className="font-bold text-xs text-slate-900 dark:text-white group-hover:text-indigo-700 dark:group-hover:text-indigo-400 truncate">
                                                                         {sug.titulo}
                                                                     </div>
-                                                                    <div className="text-[10px] font-semibold text-slate-500 truncate">
+                                                                    <div className="text-[10px] font-semibold text-slate-500 dark:text-slate-400 truncate">
                                                                         🎤 {sug.artista}
                                                                     </div>
                                                                 </div>
-                                                                <span className="text-[10px] font-black text-indigo-600 bg-indigo-50 px-2 py-1 rounded-lg shrink-0">
+                                                                <span className="text-[10px] font-bold text-indigo-600 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/60 px-2 py-1 rounded-lg shrink-0">
                                                                     Importar
                                                                 </span>
                                                             </button>
@@ -2029,11 +2027,11 @@ Favor toda a equipe de levitas atualizar seu status de confirmação presencial 
                                             )}
 
                                             {/* Barra de Ferramentas de Transposição em Tempo Real */}
-                                            <div className="flex items-center justify-between flex-wrap gap-2 bg-slate-100/90 border border-slate-200/80 rounded-xl px-3 py-1.5 text-xs">
-                                                <div className="flex items-center gap-2 text-slate-600 font-bold">
-                                                    <Music size={13} className="text-indigo-600"/>
+                                            <div className="flex items-center justify-between flex-wrap gap-2 bg-slate-100/90 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 rounded-xl px-3 py-2 text-xs">
+                                                <div className="flex items-center gap-2 text-slate-700 dark:text-slate-200 font-bold">
+                                                    <Music size={13} className="text-indigo-600 dark:text-indigo-400"/>
                                                     <span>Transpor Tom da Cifra:</span>
-                                                    <span className="bg-indigo-600 text-white px-2 py-0.5 rounded font-black text-[11px]">
+                                                    <span className="bg-indigo-600 text-white px-2 py-0.5 rounded-md font-black text-[11px]">
                                                         {songTom || 'G'}
                                                     </span>
                                                 </div>
@@ -2041,7 +2039,7 @@ Favor toda a equipe de levitas atualizar seu status de confirmação presencial 
                                                     <button
                                                         type="button"
                                                         onClick={() => handleTransposeSemitones(-1)}
-                                                        className="px-2.5 py-1 bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 font-extrabold text-[11px] rounded-lg shadow-2xs transition active:scale-95"
+                                                        className="px-2.5 py-1 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-bold text-[11px] rounded-lg transition active:scale-95 cursor-pointer"
                                                         title="Abaixar meio tom (-1 semitom)"
                                                     >
                                                         - 1/2 Tom
@@ -2049,7 +2047,7 @@ Favor toda a equipe de levitas atualizar seu status de confirmação presencial 
                                                     <button
                                                         type="button"
                                                         onClick={() => handleTransposeSemitones(1)}
-                                                        className="px-2.5 py-1 bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 font-extrabold text-[11px] rounded-lg shadow-2xs transition active:scale-95"
+                                                        className="px-2.5 py-1 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-bold text-[11px] rounded-lg transition active:scale-95 cursor-pointer"
                                                         title="Aumentar meio tom (+1 semitom)"
                                                     >
                                                         + 1/2 Tom
@@ -2065,7 +2063,7 @@ Favor toda a equipe de levitas atualizar seu status de confirmação presencial 
                                                             }
                                                             setSongTom(newKey);
                                                         }}
-                                                        className="text-[11px] font-extrabold bg-white border border-slate-300 rounded-lg px-2 py-1 outline-none text-indigo-900"
+                                                        className="text-[11px] font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-2 py-1 outline-none text-indigo-900 dark:text-indigo-300"
                                                     >
                                                         {ALL_MUSICAL_KEYS.map(k => (
                                                             <option key={k} value={k}>Mudar tom para {k}</option>
@@ -2075,45 +2073,45 @@ Favor toda a equipe de levitas atualizar seu status de confirmação presencial 
                                             </div>
 
                                             <textarea
-                                                className="w-full h-84 text-xs bg-slate-50 border border-slate-200 font-mono rounded-xl p-4 resize-y leading-relaxed outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
+                                                className="w-full h-84 text-xs bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 font-mono rounded-xl p-4 resize-y leading-relaxed outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 placeholder:text-slate-400 dark:placeholder:text-slate-500"
                                                 value={songLetraCifra}
                                                 onChange={(e) => setSongLetraCifra(e.target.value)}
                                                 placeholder={`[Intro]\nG   D/F#   Em7   C9\n\nInsira ou cole a cifra real da canção aqui, ou clique em "Localizar Cifra Real" para buscar a letra e os acordes originais da música...`}
                                             />
                                         </div>
 
-                                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 border-t border-slate-100 pt-3">
+                                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 border-t border-slate-100 dark:border-slate-800 pt-3">
                                             <div>
-                                                <label className="text-xs font-bold text-slate-600 block mb-1">Mídias e Anexos Digitais</label>
+                                                <label className="text-xs font-bold text-slate-600 dark:text-slate-300 block mb-1">Mídias e Anexos Digitais</label>
                                                 <div className="flex gap-2">
-                                                    <input className="text-xs border rounded p-2 flex-1" placeholder="Ex: Cifra PDF, Video YouTube" value={newArgNome} onChange={e=>setNewArgNome(e.target.value)} />
-                                                    <input className="text-xs border rounded p-2 flex-1" placeholder="Ex: URL do link" value={newArgUrl} onChange={e=>setNewArgUrl(e.target.value)} />
+                                                    <input className="text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 rounded-xl p-2 flex-1 outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" placeholder="Ex: Cifra PDF, Video YouTube" value={newArgNome} onChange={e=>setNewArgNome(e.target.value)} />
+                                                    <input className="text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 rounded-xl p-2 flex-1 outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" placeholder="Ex: URL do link" value={newArgUrl} onChange={e=>setNewArgUrl(e.target.value)} />
                                                     <button 
                                                         type="button" 
-                                                        className="text-xs bg-indigo-50 text-indigo-700 border border-indigo-200 px-3 py-1 font-bold rounded"
+                                                        className="text-xs bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800/60 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 px-3 py-1.5 font-bold rounded-xl cursor-pointer transition-colors"
                                                         onClick={() => {
                                                             if (!newArgNome || !newArgUrl) return addToast("Preencha nome e link", "warning");
                                                             setSongArquivos([...songArquivos, { nome: newArgNome, url: newArgUrl }]);
                                                             setNewArgNome(''); setNewArgUrl('');
                                                         }}
                                                     >
-                                                        Anexcar
+                                                        Anexar
                                                     </button>
                                                 </div>
                                                 <div className="space-y-1 mt-2">
                                                     {songArquivos.map((a, i) => (
-                                                        <div key={i} className="flex justify-between items-center text-[10px] bg-slate-100 px-3 py-1 rounded">
-                                                            <span className="font-semibold">{a.nome}</span>
-                                                            <button type="button" onClick={() => setDeleteConfirmInfo({ type: 'anexo_musica', id: 'anexo', anexoI: i })} className="text-rose-600 font-bold">Remover</button>
+                                                        <div key={i} className="flex justify-between items-center text-[11px] bg-slate-100 dark:bg-slate-800 px-3 py-1.5 rounded-lg">
+                                                            <span className="font-semibold text-slate-700 dark:text-slate-200">{a.nome}</span>
+                                                            <button type="button" onClick={() => setDeleteConfirmInfo({ type: 'anexo_musica', id: 'anexo', anexoI: i })} className="text-rose-600 dark:text-rose-400 font-bold hover:underline cursor-pointer">Remover</button>
                                                         </div>
                                                     ))}
                                                 </div>
                                             </div>
                                         </div>
 
-                                        <div className="flex gap-2 justify-end pt-3">
-                                            <button onClick={() => setShowAddSong(false)} className="text-xs font-bold text-slate-500 bg-slate-100 px-4 py-2 rounded-xl">Cancelar</button>
-                                            <button onClick={handleSaveSong} className="text-xs font-bold text-white bg-indigo-600 px-5 py-2 rounded-xl shadow">Salvar Música</button>
+                                        <div className="flex gap-2 justify-end border-t border-slate-100 dark:border-slate-800 pt-3">
+                                            <button onClick={() => setShowAddSong(false)} className="text-xs font-bold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 px-4 py-2 rounded-xl transition-colors cursor-pointer">Cancelar</button>
+                                            <button onClick={handleSaveSong} className="text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 px-5 py-2 rounded-xl shadow-xs transition-colors cursor-pointer">Salvar Música</button>
                                         </div>
                                     </div>
                                 )}
@@ -2121,56 +2119,56 @@ Favor toda a equipe de levitas atualizar seu status de confirmação presencial 
                                 {/* Songs Catalogue */}
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                     {filteredSongs.map(s => (
-                                        <div key={s.id} className="bg-white p-5 rounded-3xl border border-slate-150 shadow-sm hover:shadow-md transition">
+                                        <div key={s.id} className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs hover:border-indigo-300 dark:hover:border-indigo-700 transition-colors">
                                             <div className="flex justify-between items-start gap-2">
                                                 <div>
-                                                    <h5 className="font-extrabold text-lg text-slate-800 leading-tight">{s.titulo}</h5>
-                                                    <p className="text-xs text-slate-500 font-bold mt-0.5">Artista: {s.artista || 'Consagrado'}</p>
-                                                    <div className="flex flex-wrap items-center gap-2 mt-3">
-                                                        <span className="text-[10px] font-black bg-indigo-50 text-indigo-700 uppercase px-2 py-1 rounded-md">Tom: {s.tom || 'G'}</span>
-                                                        {s.bpm && <span className="text-[10px] font-black bg-emerald-50 text-emerald-700 px-2 py-1 rounded-md">{s.bpm} BPM</span>}
-                                                        {s.ritmo && <span className="text-[10px] font-black bg-amber-50 text-amber-700 px-2 py-1 rounded-md">{s.ritmo}</span>}
+                                                    <h5 className="font-bold text-base text-slate-900 dark:text-white leading-tight">{s.titulo}</h5>
+                                                    <p className="text-xs text-slate-500 dark:text-slate-400 font-semibold mt-0.5">Artista: {s.artista || 'Consagrado'}</p>
+                                                    <div className="flex flex-wrap items-center gap-1.5 mt-3">
+                                                        <span className="text-[10px] font-bold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 uppercase px-2 py-0.5 rounded-md border border-indigo-100 dark:border-indigo-900/50">Tom: {s.tom || 'G'}</span>
+                                                        {s.bpm && <span className="text-[10px] font-bold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 px-2 py-0.5 rounded-md border border-emerald-100 dark:border-emerald-900/50 tabular-nums">{s.bpm} BPM</span>}
+                                                        {s.ritmo && <span className="text-[10px] font-bold bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 px-2 py-0.5 rounded-md border border-amber-100 dark:border-amber-900/50">{s.ritmo}</span>}
                                                         
                                                         {/* Seletor de Pasta direto na listagem */}
-                                                        <div className="flex items-center gap-1 bg-slate-100 hover:bg-slate-200 border border-slate-200 rounded-lg px-2 py-0.5 transition" title="Mudar pasta de repertório desta música">
-                                                            <Folder size={11} className="text-indigo-600" />
+                                                        <div className="flex items-center gap-1 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200/80 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 rounded-md px-2 py-0.5 transition-colors" title="Mudar pasta de repertório desta música">
+                                                            <Folder size={11} className="text-indigo-600 dark:text-indigo-400" />
                                                             <select
                                                                 value={s.pasta || 'Sem pasta'}
                                                                 onChange={(e) => handleChangeSongPasta(s.id, e.target.value)}
-                                                                className="text-[10px] font-bold text-indigo-950 bg-transparent border-none outline-none cursor-pointer"
+                                                                className="text-[10px] font-bold text-slate-800 dark:text-slate-200 bg-transparent border-none outline-none cursor-pointer"
                                                             >
                                                                 {pastasRepertorio.map(p => (
-                                                                    <option key={p} value={p}>{p}</option>
+                                                                    <option key={p} value={p} className="dark:bg-slate-900">{p}</option>
                                                                 ))}
-                                                                <option value="Sem pasta">Sem pasta</option>
+                                                                <option value="Sem pasta" className="dark:bg-slate-900">Sem pasta</option>
                                                             </select>
                                                         </div>
                                                     </div>
                                                 </div>
-                                                <div className="flex gap-1.5 items-center">
+                                                <div className="flex gap-1 items-center shrink-0">
                                                     <button 
                                                         type="button"
                                                         onClick={() => handleImprimirCifra(s)} 
-                                                        className="text-slate-600 hover:text-indigo-700 p-1.5 bg-slate-50 hover:bg-indigo-50 border border-slate-200 hover:border-indigo-200 rounded-lg text-xs font-bold flex items-center gap-1 transition shadow-2xs cursor-pointer"
+                                                        className="text-slate-700 dark:text-slate-200 hover:text-indigo-700 dark:hover:text-indigo-300 p-1.5 bg-slate-50 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 border border-slate-200 dark:border-slate-700 hover:border-indigo-200 dark:hover:border-indigo-800 rounded-lg text-xs font-bold flex items-center gap-1 transition-colors cursor-pointer"
                                                         title="Imprimir ou Gerar PDF da Cifra"
                                                     >
-                                                        <Printer size={13} className="text-indigo-600" />
-                                                        <span className="hidden sm:inline text-[10px] font-black uppercase text-indigo-950">Imprimir / PDF</span>
+                                                        <Printer size={13} className="text-indigo-600 dark:text-indigo-400" />
+                                                        <span className="hidden sm:inline text-[10px] font-bold uppercase">Imprimir / PDF</span>
                                                     </button>
-                                                    <button onClick={() => setViewChordsSongId(viewChordsSongId === s.id ? null : s.id)} className="text-indigo-600 hover:text-indigo-800 p-1.5 bg-indigo-50 hover:bg-indigo-100 rounded-lg text-xs font-black cursor-pointer">
+                                                    <button onClick={() => setViewChordsSongId(viewChordsSongId === s.id ? null : s.id)} className="text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 px-2.5 py-1.5 bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-100 dark:border-indigo-900/50 rounded-lg text-xs font-bold cursor-pointer transition-colors">
                                                         {viewChordsSongId === s.id ? 'Fechar Cifras' : 'Ver Cifras'}
                                                     </button>
-                                                    <button onClick={() => handleEditSong(s)} className="text-slate-400 hover:text-indigo-600 p-1 cursor-pointer" title="Editar Canção"><Edit size={14}/></button>
-                                                    <button onClick={() => handleDeleteSong(s.id)} className="text-slate-400 hover:text-rose-600 p-1 cursor-pointer" title="Excluir Canção"><Trash2 size={14}/></button>
+                                                    <button onClick={() => handleEditSong(s)} className="text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 p-1.5 rounded-lg hover:bg-indigo-50 dark:hover:bg-indigo-950/40 cursor-pointer transition-colors" title="Editar Canção"><Edit size={14}/></button>
+                                                    <button onClick={() => handleDeleteSong(s.id)} className="text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 p-1.5 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-950/40 cursor-pointer transition-colors" title="Excluir Canção"><Trash2 size={14}/></button>
                                                 </div>
                                             </div>
 
                                             {/* Files in catalogue */}
                                             {s.arquivos && s.arquivos.length > 0 && (
-                                                <div className="mt-3 pt-3 border-t border-slate-100 flex flex-wrap gap-3 text-[10px]">
-                                                    <span className="font-bold text-slate-500">Mídias:</span>
+                                                <div className="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-3 text-[11px]">
+                                                    <span className="font-bold text-slate-500 dark:text-slate-400">Mídias:</span>
                                                     {s.arquivos.map((a: any, i: number) => (
-                                                        <a key={i} href={a.url} target="_blank" rel="noreferrer" className="text-indigo-600 hover:underline font-extrabold flex items-center gap-1">
+                                                        <a key={i} href={a.url} target="_blank" rel="noreferrer" className="text-indigo-600 dark:text-indigo-400 hover:underline font-bold flex items-center gap-1">
                                                             🔗 {a.nome}
                                                         </a>
                                                     ))}
@@ -2186,12 +2184,12 @@ Favor toda a equipe de levitas atualizar seu status de confirmação presencial 
                                                 const transposedText = transposeChordSheet(s.letra_cifra || '', semitones, currentKey);
 
                                                 return (
-                                                    <div className="mt-4 pt-4 border-t border-indigo-100 space-y-3 bg-slate-50/90 p-4 rounded-2xl border border-slate-200">
+                                                    <div className="mt-4 pt-4 space-y-3 bg-slate-50/90 dark:bg-slate-800/50 p-4 rounded-xl border border-slate-200/80 dark:border-slate-700/80">
                                                         {/* Barra de Ajustes em Tempo Real da Cifra */}
-                                                        <div className="flex flex-wrap items-center justify-between gap-2 p-2.5 bg-white border border-slate-200 rounded-xl shadow-2xs">
+                                                        <div className="flex flex-wrap items-center justify-between gap-2 p-2.5 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700/80 rounded-xl">
                                                             {/* Transposição de Tom */}
                                                             <div className="flex items-center gap-1.5 flex-wrap">
-                                                                <span className="text-[10px] font-black uppercase text-indigo-700 flex items-center gap-1">
+                                                                <span className="text-[10px] font-bold uppercase text-indigo-700 dark:text-indigo-400 flex items-center gap-1">
                                                                     <Music size={12} /> Tom:
                                                                 </span>
                                                                 <button
@@ -2200,15 +2198,15 @@ Favor toda a equipe de levitas atualizar seu status de confirmação presencial 
                                                                         const nextKey = transposeKey(currentKey, -1);
                                                                         setSongKeyMap(prev => ({ ...prev, [s.id]: nextKey }));
                                                                     }}
-                                                                    className="bg-slate-100 hover:bg-slate-200 text-slate-800 font-black px-2 py-0.5 rounded text-xs transition active:scale-95 cursor-pointer"
+                                                                    className="bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-bold px-2 py-0.5 rounded-md text-xs transition active:scale-95 cursor-pointer"
                                                                     title="Baixar 1 semitom (-1)"
                                                                 >
                                                                     -1
                                                                 </button>
-                                                                <div className="flex items-center gap-1 bg-indigo-50 border border-indigo-200 text-indigo-950 px-2 py-0.5 rounded font-black text-xs">
+                                                                <div className="flex items-center gap-1 bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800/60 text-indigo-900 dark:text-indigo-200 px-2 py-0.5 rounded-md font-black text-xs">
                                                                     <span>{currentKey}</span>
                                                                     {semitones !== 0 && (
-                                                                        <span className="text-[9px] text-amber-700 bg-amber-100 px-1 rounded font-mono">
+                                                                        <span className="text-[9px] text-amber-800 dark:text-amber-300 bg-amber-100 dark:bg-amber-950/70 px-1 rounded font-mono tabular-nums">
                                                                             ({semitones > 0 ? `+${semitones}` : semitones}st)
                                                                         </span>
                                                                     )}
@@ -2219,7 +2217,7 @@ Favor toda a equipe de levitas atualizar seu status de confirmação presencial 
                                                                         const nextKey = transposeKey(currentKey, +1);
                                                                         setSongKeyMap(prev => ({ ...prev, [s.id]: nextKey }));
                                                                     }}
-                                                                    className="bg-slate-100 hover:bg-slate-200 text-slate-800 font-black px-2 py-0.5 rounded text-xs transition active:scale-95 cursor-pointer"
+                                                                    className="bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-bold px-2 py-0.5 rounded-md text-xs transition active:scale-95 cursor-pointer"
                                                                     title="Subir 1 semitom (+1)"
                                                                 >
                                                                     +1
@@ -2230,7 +2228,7 @@ Favor toda a equipe de levitas atualizar seu status de confirmação presencial 
                                                                         const targetKey = e.target.value;
                                                                         setSongKeyMap(prev => ({ ...prev, [s.id]: targetKey }));
                                                                     }}
-                                                                    className="text-[11px] font-bold bg-white border border-slate-300 rounded px-1.5 py-0.5 text-slate-800 outline-none cursor-pointer"
+                                                                    className="text-[11px] font-bold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-md px-1.5 py-0.5 text-slate-800 dark:text-slate-200 outline-none cursor-pointer"
                                                                     title="Mudar tom direto (Tons Maiores e Menores)"
                                                                 >
                                                                     {MUSICAL_KEY_GROUPS.map(group => (
@@ -2252,7 +2250,7 @@ Favor toda a equipe de levitas atualizar seu status de confirmação presencial 
                                                                             });
                                                                             setSongTransposeMap(prev => ({ ...prev, [s.id]: 0 }));
                                                                         }}
-                                                                        className="text-[9px] text-rose-600 font-bold hover:underline ml-1 cursor-pointer"
+                                                                        className="text-[10px] text-rose-600 dark:text-rose-400 font-bold hover:underline ml-1 cursor-pointer"
                                                                     >
                                                                         Resetar
                                                                     </button>
@@ -2261,24 +2259,24 @@ Favor toda a equipe de levitas atualizar seu status de confirmação presencial 
 
                                                             {/* Seletor de Tamanho da Fonte */}
                                                             <div className="flex items-center gap-1.5">
-                                                                <span className="text-[10px] font-black uppercase text-indigo-700 flex items-center gap-1">
+                                                                <span className="text-[10px] font-bold uppercase text-indigo-700 dark:text-indigo-400 flex items-center gap-1">
                                                                     <TypeIcon size={12} /> Fonte:
                                                                 </span>
                                                                 <button
                                                                     type="button"
                                                                     onClick={() => setSongFontSizeMap(prev => ({ ...prev, [s.id]: Math.max(9, fontSize - 1) }))}
-                                                                    className="bg-slate-100 hover:bg-slate-200 text-slate-800 font-black px-2 py-0.5 rounded text-xs transition active:scale-95 cursor-pointer"
+                                                                    className="bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-bold px-2 py-0.5 rounded-md text-xs transition active:scale-95 cursor-pointer"
                                                                     title="Diminuir fonte"
                                                                 >
                                                                     A-
                                                                 </button>
-                                                                <span className="font-mono font-bold text-xs text-slate-700 px-1">
+                                                                <span className="font-mono font-bold text-xs text-slate-700 dark:text-slate-300 px-1 tabular-nums">
                                                                     {fontSize}px
                                                                 </span>
                                                                 <button
                                                                     type="button"
                                                                     onClick={() => setSongFontSizeMap(prev => ({ ...prev, [s.id]: Math.min(20, fontSize + 1) }))}
-                                                                    className="bg-slate-100 hover:bg-slate-200 text-slate-800 font-black px-2 py-0.5 rounded text-xs transition active:scale-95 cursor-pointer"
+                                                                    className="bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-bold px-2 py-0.5 rounded-md text-xs transition active:scale-95 cursor-pointer"
                                                                     title="Aumentar fonte"
                                                                 >
                                                                     A+
@@ -2289,7 +2287,7 @@ Favor toda a equipe de levitas atualizar seu status de confirmação presencial 
                                                                             key={sz}
                                                                             type="button"
                                                                             onClick={() => setSongFontSizeMap(prev => ({ ...prev, [s.id]: sz }))}
-                                                                            className={`text-[9px] px-1.5 py-0.5 rounded font-bold transition cursor-pointer ${fontSize === sz ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}`}
+                                                                            className={`text-[10px] px-1.5 py-0.5 rounded-md font-bold transition-colors cursor-pointer tabular-nums ${fontSize === sz ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'}`}
                                                                         >
                                                                             {sz}
                                                                         </button>
@@ -2302,7 +2300,7 @@ Favor toda a equipe de levitas atualizar seu status de confirmação presencial 
                                                                 <button 
                                                                     type="button"
                                                                     onClick={() => handleImprimirCifra(s, semitones, fontSize)}
-                                                                    className="text-[10px] font-black text-white bg-indigo-600 hover:bg-indigo-700 px-3 py-1.5 rounded-lg flex items-center gap-1.5 shadow-sm transition active:scale-95 cursor-pointer"
+                                                                    className="text-[10px] font-bold text-white bg-indigo-600 hover:bg-indigo-700 px-3 py-1.5 rounded-lg flex items-center gap-1.5 shadow-2xs transition active:scale-95 cursor-pointer"
                                                                     title="Imprimir ou Gerar PDF com o tom e fonte selecionados"
                                                                 >
                                                                     <Printer size={12}/>
@@ -2314,7 +2312,7 @@ Favor toda a equipe de levitas atualizar seu status de confirmação presencial 
                                                                         await copyToClipboard(transposedText);
                                                                         addToast(`Cifras em Tom de ${currentKey} copiadas!`, "success");
                                                                     }} 
-                                                                    className="text-[10px] font-bold text-indigo-700 border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 px-2.5 py-1.5 rounded-lg flex items-center gap-1 transition cursor-pointer"
+                                                                    className="text-[10px] font-bold text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800/60 bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 px-2.5 py-1.5 rounded-lg flex items-center gap-1 transition-colors cursor-pointer"
                                                                     title="Copiar cifra transposta"
                                                                 >
                                                                     <Copy size={11}/>
@@ -2325,7 +2323,7 @@ Favor toda a equipe de levitas atualizar seu status de confirmação presencial 
 
                                                         {/* Pré-visualização da Cifra com Acordes Transpostos */}
                                                         <div 
-                                                            className="bg-white border border-slate-200 text-slate-900 font-mono p-4 rounded-xl max-h-[380px] overflow-y-auto whitespace-pre select-text shadow-inner custom-scrollbar"
+                                                            className="bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-slate-100 font-mono p-4 rounded-xl max-h-[380px] overflow-y-auto whitespace-pre select-text custom-scrollbar"
                                                         >
                                                             <CifraVisualizer 
                                                                 cifraText={transposedText} 
@@ -2338,7 +2336,7 @@ Favor toda a equipe de levitas atualizar seu status de confirmação presencial 
                                             })()}
                                         </div>
                                     ))}
-                                    {filteredSongs.length === 0 && <p className="text-slate-400 font-medium italic text-sm py-4">Nenhuma música cadastrada no repertório.</p>}
+                                    {filteredSongs.length === 0 && <p className="text-slate-400 dark:text-slate-500 font-medium italic text-sm py-4">Nenhuma música cadastrada no repertório.</p>}
                                 </div>
                             </div>
                         )}
@@ -2346,15 +2344,15 @@ Favor toda a equipe de levitas atualizar seu status de confirmação presencial 
                         {/* 3. LANÇAMENTO EQUIPE / MEDICOS */}
                         {subTab === 'musicos' && (
                             <div className="space-y-4">
-                                <div className="flex justify-between items-center">
+                                <div className="flex flex-wrap gap-3 justify-between items-center">
                                     <div>
-                                        <h4 className="font-black text-lg text-slate-800">Equipe de Levitas (Músicos e Cantores)</h4>
-                                        <p className="text-xs text-slate-500">Adicione equipe e vincule especialidades musicais aos perfis de membros</p>
+                                        <h4 className="font-bold text-lg text-slate-900 dark:text-white">Equipe de Levitas (Músicos e Cantores)</h4>
+                                        <p className="text-xs text-slate-500 dark:text-slate-400">Adicione equipe e vincule especialidades musicais aos perfis de membros</p>
                                     </div>
-                                    <div className="flex gap-2">
+                                    <div className="flex flex-wrap gap-2">
                                         <button 
                                             onClick={exportarEquipePDF} 
-                                            className="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-indigo-700 bg-indigo-50 border border-indigo-200 hover:bg-indigo-100 rounded-xl px-4 py-2 shadow-sm transition-all"
+                                            className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800/60 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 rounded-xl px-4 py-2 transition-colors cursor-pointer"
                                         >
                                             <Printer size={14}/> Imprimir Ficha da Equipe
                                         </button>
@@ -2366,8 +2364,8 @@ Favor toda a equipe de levitas atualizar seu status de confirmação presencial 
 
                                 {/* Form Overlay for Musician */}
                                 {showAddMusician && (
-                                    <div className="glass-panel p-6 rounded-3xl border border-indigo-100 bg-white mt-2 space-y-4">
-                                        <h5 className="font-black text-indigo-700 uppercase tracking-wider text-sm">{editingMusicianId ? 'Editar Integrante' : 'Novo Integrante'}</h5>
+                                    <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-indigo-200/80 dark:border-indigo-900/60 shadow-sm mt-2 space-y-4">
+                                        <h5 className="font-bold text-indigo-700 dark:text-indigo-400 uppercase tracking-wider text-sm">{editingMusicianId ? 'Editar Integrante' : 'Novo Integrante'}</h5>
                                         <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
                                             <FormSelect 
                                                 label="Selecione o Membro da Igreja" 
@@ -2383,9 +2381,9 @@ Favor toda a equipe de levitas atualizar seu status de confirmação presencial 
                                             <FormSelect label="Status na Equipe" value={musicianStatus} onChange={setMusicianStatus} options={['Ativo','Em treinamento','Auxiliar','Inativo'].map(s=>({label:s,value:s}))} />
                                         </div>
 
-                                        <div className="flex gap-2 justify-end border-t border-slate-100 pt-3">
-                                            <button onClick={() => setShowAddMusician(false)} className="text-xs font-bold text-slate-500 bg-slate-100 px-4 py-2 rounded-xl">Cancelar</button>
-                                            <button onClick={handleSaveMusician} className="text-xs font-bold text-white bg-indigo-600 px-5 py-2 rounded-xl">Gravar Cadastro</button>
+                                        <div className="flex gap-2 justify-end border-t border-slate-100 dark:border-slate-800 pt-3">
+                                            <button onClick={() => setShowAddMusician(false)} className="text-xs font-bold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 px-4 py-2 rounded-xl transition-colors cursor-pointer">Cancelar</button>
+                                            <button onClick={handleSaveMusician} className="text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 px-5 py-2 rounded-xl shadow-xs transition-colors cursor-pointer">Gravar Cadastro</button>
                                         </div>
                                     </div>
                                 )}
@@ -2393,31 +2391,31 @@ Favor toda a equipe de levitas atualizar seu status de confirmação presencial 
                                 {/* Musicians List Visualizer */}
                                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                                     {loadingMusicos ? (
-                                        <p className="text-sm text-slate-500 italic">Carregando levitas...</p>
+                                        <p className="text-sm text-slate-500 dark:text-slate-400 italic">Carregando levitas...</p>
                                     ) : musicos.map(m => {
                                         const originalMembro = db.membros.find((mem: any) => mem.id === m.membro_id);
                                         return (
-                                            <div key={m.id} className="bg-white p-5 rounded-3xl border border-slate-150 shadow-sm relative overflow-hidden flex items-start gap-4">
-                                                <div className="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-700 font-extrabold text-lg flex items-center justify-center border border-indigo-100">
+                                            <div key={m.id} className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs hover:border-indigo-300 dark:hover:border-indigo-700 transition-colors flex items-start gap-3.5">
+                                                <div className="w-11 h-11 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 font-black text-base flex items-center justify-center border border-indigo-100 dark:border-indigo-900/50 shrink-0">
                                                     {originalMembro?.nome ? originalMembro.nome.substring(0,2).toUpperCase() : 'LV'}
                                                 </div>
-                                                <div className="flex-1">
-                                                    <h5 className="font-extrabold text-slate-800 text-sm leading-tight">{originalMembro?.nome || 'Membro do Portal'}</h5>
-                                                    <p className="text-[11px] text-slate-400 mt-0.5">{originalMembro?.email || 'Nenhum e-mail cadastrado'}</p>
-                                                    <p className="text-xs text-indigo-700 font-extrabold mt-2 uppercase tracking-wide">🎤 {m.instrumentos || 'Sem instrumento'}</p>
+                                                <div className="flex-1 min-w-0">
+                                                    <h5 className="font-bold text-slate-900 dark:text-white text-sm leading-tight truncate">{originalMembro?.nome || 'Membro do Portal'}</h5>
+                                                    <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 truncate">{originalMembro?.email || 'Nenhum e-mail cadastrado'}</p>
+                                                    <p className="text-xs text-indigo-700 dark:text-indigo-400 font-bold mt-2 uppercase tracking-wide">🎤 {m.instrumentos || 'Sem instrumento'}</p>
                                                     
-                                                    <div className="flex justify-between items-center mt-3 pt-3 border-t border-slate-100">
-                                                        <span className={`text-[10px] font-black px-2 py-0.5 rounded-full ${m.status === 'Ativo' ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'}`}>{m.status}</span>
-                                                        <div className="flex gap-1.5">
-                                                            <button onClick={() => { setEditingMusicianId(m.id); setMusicianMembroId(m.membro_id || ''); setMusicianInstrumentos(m.instrumentos || ''); setMusicianDisponibilidade(m.disponibilidade || ''); setMusicianStatus(m.status || 'Ativo'); setShowAddMusician(true); }} className="text-slate-400 hover:text-indigo-600 p-1"><Edit size={12}/></button>
-                                                            <button onClick={() => handleDeleteMusician(m.id)} className="text-slate-400 hover:text-rose-600 p-1"><Trash2 size={12}/></button>
+                                                    <div className="flex justify-between items-center mt-3 pt-3 border-t border-slate-100 dark:border-slate-800">
+                                                        <span className={`text-[10px] font-bold px-2 py-0.5 rounded-md ${m.status === 'Ativo' ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300' : 'bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300'}`}>{m.status}</span>
+                                                        <div className="flex gap-1">
+                                                            <button onClick={() => { setEditingMusicianId(m.id); setMusicianMembroId(m.membro_id || ''); setMusicianInstrumentos(m.instrumentos || ''); setMusicianDisponibilidade(m.disponibilidade || ''); setMusicianStatus(m.status || 'Ativo'); setShowAddMusician(true); }} className="text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 p-1 rounded-lg hover:bg-indigo-50 dark:hover:bg-indigo-950/40 cursor-pointer transition-colors"><Edit size={13}/></button>
+                                                            <button onClick={() => handleDeleteMusician(m.id)} className="text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 p-1 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-950/40 cursor-pointer transition-colors"><Trash2 size={13}/></button>
                                                         </div>
                                                     </div>
                                                 </div>
                                             </div>
                                         );
                                     })}
-                                    {musicos.length === 0 && <p className="text-slate-400 font-medium italic text-sm text-center py-4">Nenhum integrante cadastrado na equipe de louvor.</p>}
+                                    {musicos.length === 0 && <p className="text-slate-400 dark:text-slate-500 font-medium italic text-sm text-center py-6">Nenhum integrante cadastrado na equipe de louvor.</p>}
                                 </div>
                             </div>
                         )}
@@ -2425,10 +2423,10 @@ Favor toda a equipe de levitas atualizar seu status de confirmação presencial 
                         {/* 4. REUNIÕES E ENSAIOS */}
                         {subTab === 'reunioes' && (
                             <div className="space-y-4">
-                                <div className="flex justify-between items-center">
+                                <div className="flex flex-wrap gap-3 justify-between items-center">
                                     <div>
-                                        <h4 className="font-black text-lg text-slate-800">Agendamento de Reuniões & Ensaios</h4>
-                                        <p className="text-xs text-slate-500">Agende ensaios rápidos e use os notificadores multicanais de envio direto</p>
+                                        <h4 className="font-bold text-lg text-slate-900 dark:text-white">Agendamento de Reuniões & Ensaios</h4>
+                                        <p className="text-xs text-slate-500 dark:text-slate-400">Agende ensaios rápidos e use os notificadores multicanais de envio direto</p>
                                     </div>
                                     <Button onClick={() => { setEditingRehearsalId(null); setRehearsalTitulo(''); setRehearsalData(getTodayDate()); setRehearsalHora('19:30'); setRehearsalLocal('Templo Sede'); setRehearsalPauta(''); setShowAddRehearsal(true); }} variant="primary">
                                         <Plus size={16}/> Marcar Ensaio/Reunião
@@ -2437,8 +2435,8 @@ Favor toda a equipe de levitas atualizar seu status de confirmação presencial 
 
                                 {/* Form Overlay for Rehearsal */}
                                 {showAddRehearsal && (
-                                    <div className="glass-panel p-6 rounded-3xl border border-indigo-100 bg-white mt-2 space-y-4">
-                                        <h5 className="font-black text-indigo-700 uppercase tracking-wider text-sm">{editingRehearsalId ? 'Editar Compromisso' : 'Agendar Compromisso'}</h5>
+                                    <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-indigo-200/80 dark:border-indigo-900/60 shadow-sm mt-2 space-y-4">
+                                        <h5 className="font-bold text-indigo-700 dark:text-indigo-400 uppercase tracking-wider text-sm">{editingRehearsalId ? 'Editar Compromisso' : 'Agendar Compromisso'}</h5>
                                         <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
                                             <FormInput label="Compromisso / Título" value={rehearsalTitulo} onChange={setRehearsalTitulo} placeholder="E.g., Ensaio Geral Culto de Santa Ceia" />
                                             <FormInput label="Data" type="date" value={rehearsalData} onChange={setRehearsalData} />
@@ -2447,9 +2445,9 @@ Favor toda a equipe de levitas atualizar seu status de confirmação presencial 
                                         </div>
                                         <FormInput label="Pauta de Estudo / Repertório para Ensaiar" value={rehearsalPauta} onChange={setRehearsalPauta} placeholder="Liste os hinos de ensaio e pautas pastorais aqui." />
 
-                                        <div className="flex gap-2 justify-end border-t border-slate-100 pt-3">
-                                            <button onClick={() => setShowAddRehearsal(false)} className="text-xs font-bold text-slate-500 bg-slate-100 px-4 py-2 rounded-xl">Cancelar</button>
-                                            <button onClick={handleSaveRehearsal} className="text-xs font-bold text-white bg-indigo-600 px-5 py-2 rounded-xl">Agendar</button>
+                                        <div className="flex gap-2 justify-end border-t border-slate-100 dark:border-slate-800 pt-3">
+                                            <button onClick={() => setShowAddRehearsal(false)} className="text-xs font-bold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 px-4 py-2 rounded-xl transition-colors cursor-pointer">Cancelar</button>
+                                            <button onClick={handleSaveRehearsal} className="text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 px-5 py-2 rounded-xl shadow-xs transition-colors cursor-pointer">Agendar</button>
                                         </div>
                                     </div>
                                 )}
@@ -2457,46 +2455,46 @@ Favor toda a equipe de levitas atualizar seu status de confirmação presencial 
                                 {/* Scheduled Rehearsals List with Action Triggers */}
                                 <div className="space-y-3">
                                     {loadingReunioes ? (
-                                        <p className="text-sm text-slate-500 italic">Carregando agendamentos...</p>
+                                        <p className="text-sm text-slate-500 dark:text-slate-400 italic">Carregando agendamentos...</p>
                                     ) : reunioes.map(r => {
                                         const parsedDate = r.data ? r.data.split('-').reverse().join('/') : '-';
                                         return (
-                                            <div key={r.id} className="bg-white p-6 rounded-3xl border border-slate-150 shadow-sm relative overflow-hidden flex flex-col md:flex-row justify-between items-start md:items-center gap-4 hover:shadow-md transition">
+                                            <div key={r.id} className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col md:flex-row justify-between items-start md:items-center gap-4 hover:border-indigo-300 dark:hover:border-indigo-700 transition-colors">
                                                 <div className="flex-1 space-y-2">
-                                                    <div className="flex items-center gap-2">
-                                                        <span className="bg-violet-50 text-violet-700 text-xs font-black px-2.5 py-1 rounded-lg uppercase tracking-wider">📅 {parsedDate} - {r.hora}h</span>
-                                                        <span className="text-xs text-slate-500 font-bold">Local: {r.local}</span>
+                                                    <div className="flex flex-wrap items-center gap-2">
+                                                        <span className="bg-violet-50 dark:bg-violet-950/60 text-violet-700 dark:text-violet-300 border border-violet-200/80 dark:border-violet-800/60 text-xs font-bold px-2.5 py-1 rounded-lg uppercase tracking-wider tabular-nums">📅 {parsedDate} - {r.hora}h</span>
+                                                        <span className="text-xs text-slate-500 dark:text-slate-400 font-semibold">Local: <strong className="text-slate-800 dark:text-slate-200">{r.local}</strong></span>
                                                     </div>
-                                                    <h5 className="font-extrabold text-lg text-slate-800 leading-tight">{r.titulo}</h5>
-                                                    <p className="text-xs text-slate-600 bg-slate-50 p-2.5 rounded-xl border border-slate-150 font-bold">📝 Canções / Pauta: {r.pauta || 'Não definida.'}</p>
+                                                    <h5 className="font-bold text-base text-slate-900 dark:text-white leading-tight">{r.titulo}</h5>
+                                                    <p className="text-xs text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-800/60 p-3 rounded-xl border border-slate-200/80 dark:border-slate-700/80 font-medium">📝 Canções / Pauta: {r.pauta || 'Não definida.'}</p>
                                                     {r.notificadoPortal && (
-                                                        <span className="inline-flex items-center gap-1 text-[10px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full">✓ NOTIFICADO NO PORTAL</span>
+                                                        <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200/80 dark:border-emerald-800/60 px-2.5 py-0.5 rounded-md">✓ NOTIFICADO NO PORTAL</span>
                                                     )}
                                                 </div>
 
                                                 {/* Action Buttons for multi-channel notification */}
                                                 <div className="flex flex-col gap-2 w-full md:w-auto">
                                                     <div className="flex gap-1 justify-end">
-                                                        <button onClick={() => { setEditingRehearsalId(r.id); setRehearsalTitulo(r.titulo || ''); setRehearsalData(r.data || getTodayDate()); setRehearsalHora(r.hora || '19:30'); setRehearsalLocal(r.local || 'Templo Sede'); setRehearsalPauta(r.pauta || ''); setShowAddRehearsal(true); }} className="text-slate-400 hover:text-indigo-600 p-2"><Edit size={16}/></button>
-                                                        <button onClick={() => handleDeleteRehearsal(r.id)} className="text-slate-400 hover:text-rose-600 p-2"><Trash2 size={16}/></button>
+                                                        <button onClick={() => { setEditingRehearsalId(r.id); setRehearsalTitulo(r.titulo || ''); setRehearsalData(r.data || getTodayDate()); setRehearsalHora(r.hora || '19:30'); setRehearsalLocal(r.local || 'Templo Sede'); setRehearsalPauta(r.pauta || ''); setShowAddRehearsal(true); }} className="text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 p-1.5 rounded-lg hover:bg-indigo-50 dark:hover:bg-indigo-950/40 cursor-pointer transition-colors"><Edit size={16}/></button>
+                                                        <button onClick={() => handleDeleteRehearsal(r.id)} className="text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 p-1.5 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-950/40 cursor-pointer transition-colors"><Trash2 size={16}/></button>
                                                     </div>
                                                     <div className="flex flex-wrap gap-1.5 justify-end">
                                                         <button 
                                                             onClick={() => handleShareRehearsalWhatsApp(r)} 
-                                                            className="text-[10px] uppercase font-black bg-emerald-100 hover:bg-emerald-200 border border-emerald-300 text-emerald-800 px-3 py-2 rounded-lg flex items-center gap-1"
+                                                            className="text-[10px] uppercase font-bold bg-emerald-50 dark:bg-emerald-950/60 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 border border-emerald-200 dark:border-emerald-800/60 text-emerald-800 dark:text-emerald-300 px-3 py-2 rounded-lg flex items-center gap-1 cursor-pointer transition-colors"
                                                         >
                                                             💬 WhatsApp
                                                         </button>
                                                         <button 
                                                             onClick={() => handleSendRehearsalEmail(r)} 
-                                                            className="text-[10px] uppercase font-black bg-blue-100 hover:bg-blue-200 border border-blue-300 text-blue-800 px-3 py-2 rounded-lg flex items-center gap-1"
+                                                            className="text-[10px] uppercase font-bold bg-blue-50 dark:bg-blue-950/60 hover:bg-blue-100 dark:hover:bg-blue-900/60 border border-blue-200 dark:border-blue-800/60 text-blue-800 dark:text-blue-300 px-3 py-2 rounded-lg flex items-center gap-1 cursor-pointer transition-colors"
                                                         >
                                                             ✉️ E-Mail Equipe
                                                         </button>
                                                         <button 
                                                             hidden={r.notificadoPortal}
                                                             onClick={() => handlePublishRehearsalToMural(r)} 
-                                                            className="text-[10px] uppercase font-black bg-indigo-650 text-white hover:bg-indigo-700 shadow-sm px-3 py-2 rounded-lg flex items-center gap-1"
+                                                            className="text-[10px] uppercase font-bold bg-indigo-600 text-white hover:bg-indigo-700 shadow-2xs px-3 py-2 rounded-lg flex items-center gap-1 cursor-pointer transition-colors"
                                                         >
                                                             🔔 Notificar Portal
                                                         </button>
@@ -2505,7 +2503,7 @@ Favor toda a equipe de levitas atualizar seu status de confirmação presencial 
                                             </div>
                                         );
                                     })}
-                                    {reunioes.length === 0 && <p className="text-slate-400 font-medium italic text-sm text-center py-4">Nenhum compromisso pendente ou ensaio programado.</p>}
+                                    {reunioes.length === 0 && <p className="text-slate-400 dark:text-slate-500 font-medium italic text-sm text-center py-6">Nenhum compromisso pendente ou ensaio programado.</p>}
                                 </div>
                             </div>
                         )}
@@ -2523,20 +2521,20 @@ Favor toda a equipe de levitas atualizar seu status de confirmação presencial 
                 )}
 
                 {showNewFolderModal && (
-                    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
-                        <div className="bg-white rounded-3xl p-6 w-full max-w-md shadow-2xl border border-indigo-100 animate-in fade-in zoom-in-95">
+                    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
+                        <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 w-full max-w-md shadow-2xl border border-slate-200/80 dark:border-slate-800 animate-entrance">
                             <div className="flex items-center gap-3 mb-4">
-                                <div className="w-10 h-10 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+                                <div className="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 border border-indigo-100 dark:border-indigo-900/50 flex items-center justify-center shrink-0">
                                     <FolderPlus size={20} />
                                 </div>
                                 <div>
-                                    <h3 className="text-base font-black text-slate-900">Nova Pasta de Repertório</h3>
-                                    <p className="text-xs text-slate-500">Organize cifras por ocasião ou culto (ex: Domingo, Casamento, Vigília)</p>
+                                    <h3 className="text-base font-bold text-slate-900 dark:text-white">Nova Pasta de Repertório</h3>
+                                    <p className="text-xs text-slate-500 dark:text-slate-400">Organize cifras por ocasião ou culto (ex: Domingo, Casamento, Vigília)</p>
                                 </div>
                             </div>
                             <div className="space-y-4">
                                 <div>
-                                    <label className="text-xs font-bold text-slate-700 block mb-1.5">Nome da Pasta</label>
+                                    <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-1.5">Nome da Pasta</label>
                                     <input
                                         type="text"
                                         autoFocus
@@ -2546,21 +2544,21 @@ Favor toda a equipe de levitas atualizar seu status de confirmação presencial 
                                         onKeyDown={(e) => {
                                             if (e.key === 'Enter') handleCreateFolder(newFolderName);
                                         }}
-                                        className="w-full text-sm border border-slate-300 rounded-xl px-4 py-2.5 outline-none focus:ring-2 focus:ring-indigo-500 font-bold text-slate-800"
+                                        className="w-full text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-2.5 outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 font-semibold text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500"
                                     />
                                 </div>
-                                <div className="flex justify-end gap-2 pt-2">
+                                <div className="flex justify-end gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
                                     <button
                                         type="button"
                                         onClick={() => { setShowNewFolderModal(false); setNewFolderName(''); }}
-                                        className="text-xs font-bold text-slate-500 bg-slate-100 hover:bg-slate-200 px-4 py-2 rounded-xl transition cursor-pointer"
+                                        className="text-xs font-bold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 px-4 py-2 rounded-xl transition-colors cursor-pointer"
                                     >
                                         Cancelar
                                     </button>
                                     <button
                                         type="button"
                                         onClick={() => handleCreateFolder(newFolderName)}
-                                        className="text-xs font-black text-white bg-indigo-600 hover:bg-indigo-700 px-5 py-2 rounded-xl shadow-md transition cursor-pointer"
+                                        className="text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 px-5 py-2 rounded-xl shadow-xs transition-colors cursor-pointer"
                                     >
                                         Criar Pasta
                                     </button>

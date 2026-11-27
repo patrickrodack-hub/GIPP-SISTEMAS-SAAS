@@ -144,31 +144,31 @@ export const ModuleMensagensLote: React.FC = () => {
   };
 
   return (
-    <div className="p-4 sm:p-6 max-w-7xl mx-auto space-y-6 animate-fadeIn text-slate-800 dark:text-slate-100">
+    <div className="p-1 sm:p-2 max-w-7xl mx-auto space-y-5 animate-entrance text-slate-900 dark:text-slate-100">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-gradient-to-r from-emerald-600 to-teal-700 p-6 rounded-3xl text-white shadow-xl">
-        <div className="flex items-center gap-4">
-          <div className="w-14 h-14 rounded-2xl bg-white/10 flex items-center justify-center backdrop-blur-md">
-            <MessageCircle size={30} className="text-emerald-300" />
+      <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="flex items-center gap-3.5">
+          <div className="w-12 h-12 rounded-xl bg-emerald-50 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-100 dark:border-emerald-500/20 flex items-center justify-center shrink-0">
+            <MessageCircle size={24} />
           </div>
           <div>
-            <h1 className="text-xl sm:text-2xl font-black tracking-wide">Central de Mensagens & Disparo WhatsApp</h1>
-            <p className="text-xs text-emerald-100 mt-1 font-medium">Envio em lote com personalização automática para membros, liderança e aniversariantes</p>
+            <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100 tracking-tight">Central de Mensagens &amp; Disparo WhatsApp</h1>
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Envio em lote com personalização automática para membros, liderança e aniversariantes.</p>
           </div>
         </div>
-        <div className="flex items-center gap-2">
-          <span className="px-3.5 py-1.5 rounded-full bg-white/20 text-xs font-bold uppercase tracking-wider backdrop-blur-xs">
-            {selectedMembrosIds.length} Selecionados
+        <div className="flex items-center gap-2 shrink-0">
+          <span className="px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-500/25 text-xs font-semibold tabular-nums">
+            {selectedMembrosIds.length} selecionados
           </span>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
         {/* Left Column: Templates & Editor */}
         <div className="lg:col-span-5 space-y-4">
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 shadow-sm space-y-4">
-            <h3 className="text-sm font-black uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-2">
-              <Sparkles size={16} className="text-amber-500" />
+          <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 shadow-xs space-y-4">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-2">
+              <Sparkles size={15} className="text-amber-500" />
               Modelos Prontos de Mensagem
             </h3>
 
@@ -180,33 +180,33 @@ export const ModuleMensagensLote: React.FC = () => {
                   <button
                     key={tpl.id}
                     onClick={() => handleSelectTemplate(tpl)}
-                    className={`flex items-center gap-3 p-3 rounded-2xl border text-left transition-all cursor-pointer ${
+                    className={`flex items-center gap-3 p-3 rounded-xl border text-left transition-colors cursor-pointer ${
                       isSel 
-                        ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-500 text-emerald-900 dark:text-emerald-300 font-bold shadow-xs'
-                        : 'bg-slate-50 dark:bg-slate-800/40 border-slate-200 dark:border-slate-700/60 hover:bg-slate-100 text-slate-700 dark:text-slate-300'
+                        ? 'bg-emerald-50/70 dark:bg-emerald-500/15 border-emerald-500 dark:border-emerald-500/60 text-emerald-900 dark:text-emerald-200 font-semibold shadow-xs'
+                        : 'bg-slate-50/80 dark:bg-slate-800/50 border-slate-200/80 dark:border-slate-700/70 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300'
                     }`}
                   >
-                    <div className={`p-2 rounded-xl ${isSel ? 'bg-emerald-500 text-white' : 'bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300'}`}>
-                      <Icon size={16} />
+                    <div className={`p-2 rounded-lg shrink-0 ${isSel ? 'bg-emerald-600 text-white' : 'bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'}`}>
+                      <Icon size={15} />
                     </div>
-                    <span className="text-xs">{tpl.title}</span>
+                    <span className="text-xs leading-snug">{tpl.title}</span>
                   </button>
                 );
               })}
             </div>
 
-            <div className="pt-2">
+            <div className="pt-2 border-t border-slate-100 dark:border-slate-800">
               <div className="flex items-center justify-between mb-2">
-                <label className="text-xs font-bold text-slate-600 dark:text-slate-300">
+                <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
                   Texto da Mensagem (com Variáveis)
                 </label>
-                <span className="text-[10px] text-slate-400">Use {`{NOME}`} e {`{IGREJA}`}</span>
+                <span className="text-[11px] text-slate-400 dark:text-slate-500 font-mono">Use {`{NOME}`} e {`{IGREJA}`}</span>
               </div>
               <textarea
                 value={customText}
                 onChange={(e) => setCustomText(e.target.value)}
                 rows={9}
-                className="w-full text-xs font-sans p-3 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 focus:border-emerald-500 focus:outline-none transition-all leading-relaxed custom-scrollbar"
+                className="w-full text-xs font-sans p-3.5 rounded-xl bg-slate-50/80 dark:bg-slate-800/80 focus:bg-white dark:focus:bg-slate-800 text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-slate-700 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none transition-all leading-relaxed custom-scrollbar"
               />
             </div>
           </div>
@@ -214,25 +214,25 @@ export const ModuleMensagensLote: React.FC = () => {
 
         {/* Right Column: Member List & Actions */}
         <div className="lg:col-span-7 space-y-4">
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 shadow-sm space-y-4">
+          <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 shadow-xs space-y-4">
             {/* Search and Filters */}
-            <div className="flex flex-col sm:flex-row gap-3">
+            <div className="flex flex-col sm:flex-row gap-2.5">
               <div className="relative flex-1">
-                <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+                <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
                 <input
                   type="text"
                   placeholder="Pesquisar por nome ou telefone..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="w-full pl-9 pr-3 py-2 text-xs rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 focus:border-emerald-500 focus:outline-none"
+                  className="w-full pl-9 pr-3.5 py-2.5 text-xs rounded-xl bg-slate-50/80 dark:bg-slate-800/80 focus:bg-white dark:focus:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 border border-slate-200 dark:border-slate-700 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none transition-all"
                 />
               </div>
               <button
                 onClick={() => setFilterAniversariantes(!filterAniversariantes)}
-                className={`px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer border ${
+                className={`px-3.5 py-2.5 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer border whitespace-nowrap ${
                   filterAniversariantes
                     ? 'bg-amber-500 text-white border-amber-600 shadow-xs'
-                    : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-200'
+                    : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700'
                 }`}
               >
                 <Calendar size={14} />
@@ -241,27 +241,27 @@ export const ModuleMensagensLote: React.FC = () => {
             </div>
 
             {/* Select All Bar */}
-            <div className="flex items-center justify-between px-1 text-xs text-slate-500">
+            <div className="flex items-center justify-between px-1 text-xs text-slate-500 dark:text-slate-400">
               <button
                 onClick={toggleSelectAll}
-                className="flex items-center gap-2 font-bold text-emerald-600 dark:text-emerald-400 hover:underline cursor-pointer"
+                className="flex items-center gap-2 font-semibold text-emerald-600 dark:text-emerald-400 hover:underline cursor-pointer"
               >
                 {selectedMembrosIds.length === filteredMembros.length && filteredMembros.length > 0 ? (
-                  <CheckSquare size={16} />
+                  <CheckSquare size={15} />
                 ) : (
-                  <Square size={16} />
+                  <Square size={15} />
                 )}
                 {selectedMembrosIds.length === filteredMembros.length && filteredMembros.length > 0
                   ? 'Desmarcar Todos'
                   : 'Selecionar Todos da Lista'}
               </button>
-              <span>{filteredMembros.length} membros encontrados</span>
+              <span className="tabular-nums font-medium">{filteredMembros.length} membros encontrados</span>
             </div>
 
             {/* Members List */}
-            <div className="space-y-2 max-h-[460px] overflow-y-auto pr-1 custom-scrollbar">
+            <div className="space-y-2 max-h-[480px] overflow-y-auto pr-1 custom-scrollbar">
               {filteredMembros.length === 0 ? (
-                <div className="p-8 text-center text-slate-400 text-xs font-semibold">
+                <div className="p-10 text-center bg-slate-50/70 dark:bg-slate-800/40 rounded-xl border border-dashed border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 text-xs font-medium">
                   Nenhum membro encontrado com os filtros atuais.
                 </div>
               ) : (
@@ -271,33 +271,33 @@ export const ModuleMensagensLote: React.FC = () => {
                   return (
                     <div
                       key={m.id}
-                      className={`flex items-center justify-between p-3 rounded-2xl border transition-all ${
+                      className={`flex items-center justify-between gap-3 p-3 rounded-xl border transition-colors ${
                         isChecked 
-                          ? 'bg-emerald-50/70 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-700/60' 
-                          : 'bg-slate-50 dark:bg-slate-950/40 border-slate-100 dark:border-slate-800/80 hover:border-slate-300'
+                          ? 'bg-emerald-50/60 dark:bg-emerald-500/10 border-emerald-400/80 dark:border-emerald-500/50' 
+                          : 'bg-slate-50/60 dark:bg-slate-800/40 border-slate-200/70 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700'
                       }`}
                     >
                       <div className="flex items-center gap-3 min-w-0 flex-1">
                         <button
                           onClick={() => toggleMembro(m.id)}
-                          className="cursor-pointer text-emerald-600 dark:text-emerald-400"
+                          className="cursor-pointer text-emerald-600 dark:text-emerald-400 shrink-0"
                         >
-                          {isChecked ? <CheckSquare size={18} /> : <Square size={18} className="text-slate-400" />}
+                          {isChecked ? <CheckSquare size={17} /> : <Square size={17} className="text-slate-400 dark:text-slate-500" />}
                         </button>
                         <div className="min-w-0">
-                          <div className="text-xs font-bold truncate text-slate-800 dark:text-white">{m.nome}</div>
-                          <div className="text-[10px] text-slate-400 flex items-center gap-2">
+                          <div className="text-xs font-semibold truncate text-slate-900 dark:text-slate-100">{m.nome}</div>
+                          <div className="text-[11px] text-slate-500 dark:text-slate-400 flex items-center gap-2 tabular-nums">
                             <span>{phone || 'Sem telefone'}</span>
-                            {m.departamento && <span>• {m.departamento}</span>}
+                            {m.departamento && <span className="truncate">• {m.departamento}</span>}
                           </div>
                         </div>
                       </div>
 
                       {/* Action buttons */}
-                      <div className="flex items-center gap-2 shrink-0">
+                      <div className="flex items-center gap-1.5 shrink-0">
                         <button
                           onClick={() => copyPersonalized(m)}
-                          className="p-2 rounded-xl bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition-all cursor-pointer"
+                          className="p-2 rounded-lg bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition-colors cursor-pointer"
                           title="Copiar texto personalizado"
                         >
                           {copiedId === m.id ? <CheckCircle2 size={14} className="text-emerald-500" /> : <Copy size={14} />}
@@ -305,7 +305,7 @@ export const ModuleMensagensLote: React.FC = () => {
                         <button
                           onClick={() => openWhatsAppDirect(m)}
                           disabled={!phone}
-                          className="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-40 text-white font-bold text-xs flex items-center gap-1.5 transition-all shadow-xs cursor-pointer active:scale-95"
+                          className="px-3 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 disabled:opacity-40 text-white font-semibold text-xs flex items-center gap-1.5 transition-colors cursor-pointer"
                           title="Abrir WhatsApp Web direto"
                         >
                           <Send size={12} />

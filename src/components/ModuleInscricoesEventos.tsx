@@ -197,24 +197,24 @@ export default function ModuleInscricoesEventos({
   // =========================================================================
   if (isPortalMode) {
     return (
-      <div className="min-h-full bg-slate-50/70 p-4 md:p-8 font-sans space-y-6">
+      <div className="min-h-full bg-slate-50/70 dark:bg-slate-950/60 p-4 md:p-6 font-sans space-y-5">
         {/* Portal de Membro Header */}
-        <div className="bg-white rounded-3xl p-5 md:p-6 shadow-sm border border-slate-200/80 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-5">
-          <div className="flex items-center gap-4">
-            <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-violet-600 to-indigo-600 text-white flex items-center justify-center font-black shadow-lg shadow-violet-500/25 shrink-0">
-              <CalendarDays size={28} />
+        <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 shadow-xs border border-slate-200/80 dark:border-slate-800 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+          <div className="flex items-center gap-3.5">
+            <div className="w-12 h-12 rounded-xl bg-violet-50 dark:bg-violet-500/15 text-violet-600 dark:text-violet-400 border border-violet-100 dark:border-violet-500/20 flex items-center justify-center shrink-0">
+              <CalendarDays size={24} />
             </div>
             <div>
-              <div className="flex items-center gap-2">
-                <span className="text-[11px] font-black uppercase tracking-wider text-violet-600 bg-violet-50 px-2.5 py-0.5 rounded-full border border-violet-100">
+              <div className="flex items-center gap-2 flex-wrap">
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-violet-700 dark:text-violet-300 bg-violet-50 dark:bg-violet-500/15 px-2.5 py-0.5 rounded-md border border-violet-200/80 dark:border-violet-500/25">
                   Portal do Membro
                 </span>
-                <span className="text-xs text-slate-400">• Cursos, Retiros & Conferências</span>
+                <span className="text-xs text-slate-500 dark:text-slate-400">Cursos, Retiros &amp; Conferências</span>
               </div>
-              <h1 className="text-xl md:text-2xl font-black text-slate-900 tracking-tight">
-                Inscrições Online & Eventos
+              <h1 className="text-xl md:text-2xl font-bold text-slate-900 dark:text-slate-100 tracking-tight mt-0.5">
+                Inscrições Online &amp; Eventos
               </h1>
-              <p className="text-xs text-slate-500 mt-0.5">
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                 Consulte os eventos disponíveis, confirme sua inscrição com 1 clique e acesse seu voucher com QR Code.
               </p>
             </div>
@@ -223,9 +223,9 @@ export default function ModuleInscricoesEventos({
           {onClose && (
             <button
               onClick={onClose}
-              className="px-4 py-2.5 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 transition-all flex items-center gap-2 self-start md:self-auto cursor-pointer"
+              className="px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition-colors flex items-center gap-2 self-start md:self-auto cursor-pointer"
             >
-              <ArrowLeft size={16} />
+              <ArrowLeft size={15} />
               <span>Voltar ao Início</span>
             </button>
           )}
@@ -255,32 +255,32 @@ export default function ModuleInscricoesEventos({
   const taxaPresenca = totalInscritos > 0 ? Math.round((totalPresentes / totalInscritos) * 100) : 0;
 
   return (
-    <div className="min-h-full bg-slate-50/70 p-4 md:p-8 font-sans space-y-6">
+    <div className="min-h-full bg-slate-50/70 dark:bg-slate-950/60 p-3 md:p-6 font-sans space-y-5">
       {/* Top Header - Secretaria Eclesiástica */}
-      <div className="bg-white rounded-3xl p-5 md:p-6 shadow-sm border border-slate-200/80 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-5">
-        <div className="flex items-center gap-4">
-          <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-violet-600 to-indigo-600 text-white flex items-center justify-center font-black shadow-lg shadow-violet-500/25 shrink-0">
-            <CalendarDays size={28} />
+      <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 shadow-xs border border-slate-200/80 dark:border-slate-800 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
+        <div className="flex items-center gap-3.5">
+          <div className="w-12 h-12 rounded-xl bg-violet-50 dark:bg-violet-500/15 text-violet-600 dark:text-violet-400 border border-violet-100 dark:border-violet-500/20 flex items-center justify-center shrink-0">
+            <CalendarDays size={24} />
           </div>
           <div>
-            <div className="flex items-center gap-2">
-              <span className="text-[11px] font-black uppercase tracking-wider text-amber-700 bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-200/60 flex items-center gap-1">
-                <ShieldCheck size={13} className="text-amber-600" />
+            <div className="flex items-center gap-2 flex-wrap">
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-500/15 px-2.5 py-0.5 rounded-md border border-amber-200/80 dark:border-amber-500/25 flex items-center gap-1">
+                <ShieldCheck size={12} />
                 Secretaria Eclesiástica
               </span>
-              <span className="text-xs text-slate-400 font-medium">• Área Administrativa (Gestão e Liderança)</span>
+              <span className="text-xs text-slate-500 dark:text-slate-400">Área Administrativa (Gestão e Liderança)</span>
             </div>
-            <h1 className="text-xl md:text-2xl font-black text-slate-900 tracking-tight">
-              Inscrições Online & Gestão de Eventos
+            <h1 className="text-xl md:text-2xl font-bold text-slate-900 dark:text-slate-100 tracking-tight mt-0.5">
+              Inscrições Online &amp; Gestão de Eventos
             </h1>
-            <p className="text-xs text-slate-500 mt-0.5">
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
               Criação de eventos, gerenciamento de inscritos, disparo de comunicados e controle de check-in digital com QR Code.
             </p>
           </div>
         </div>
 
         {/* Leadership Actions */}
-        <div className="flex items-center flex-wrap gap-2.5 self-start md:self-auto">
+        <div className="flex items-center flex-wrap gap-2 self-start lg:self-auto shrink-0">
           {/* Quick Scanner Action */}
           <button
             onClick={() => {
@@ -290,26 +290,26 @@ export default function ModuleInscricoesEventos({
                 addToast('Cadastre um evento primeiro para iniciar o check-in.', 'warning');
               }
             }}
-            className="px-4 py-2.5 rounded-xl text-xs font-bold bg-violet-600 hover:bg-violet-700 text-white transition-all shadow-md shadow-violet-500/20 flex items-center gap-2 cursor-pointer"
+            className="px-4 py-2.5 rounded-xl text-xs font-semibold bg-violet-600 hover:bg-violet-700 text-white transition-colors shadow-xs flex items-center gap-2 cursor-pointer"
           >
-            <Camera size={16} />
+            <Camera size={15} />
             <span>Scanner Check-in</span>
           </button>
 
           {/* Preview Member View Button */}
           <button
             onClick={() => setShowMemberPreviewModal(true)}
-            className="px-3.5 py-2.5 rounded-xl text-xs font-bold text-slate-700 hover:text-violet-700 bg-slate-100 hover:bg-violet-50 transition-all border border-slate-200 flex items-center gap-1.5 cursor-pointer"
+            className="px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 hover:text-violet-700 dark:hover:text-violet-300 bg-slate-50 dark:bg-slate-800 hover:bg-violet-50 dark:hover:bg-violet-500/15 transition-colors border border-slate-200 dark:border-slate-700 flex items-center gap-1.5 cursor-pointer"
             title="Visualizar exatamente como os membros visualizam o portal de inscrições"
           >
-            <Eye size={15} className="text-slate-500" />
+            <Eye size={15} />
             <span>Prévia do Membro</span>
           </button>
 
           {onClose && (
             <button
               onClick={onClose}
-              className="p-2.5 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-all cursor-pointer"
+              className="p-2.5 rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
               title="Fechar módulo"
             >
               <X size={18} />
@@ -319,53 +319,53 @@ export default function ModuleInscricoesEventos({
       </div>
 
       {/* Admin Navigation Sub-Tabs */}
-      <div className="flex border-b border-slate-200 gap-1 overflow-x-auto no-scrollbar">
+      <div className="bg-slate-100/90 dark:bg-slate-800/80 p-1.5 rounded-2xl flex overflow-x-auto custom-scrollbar gap-1.5 border border-slate-200/80 dark:border-slate-700/80">
         <button
           onClick={() => setAdminTab('eventos')}
-          className={`pb-3 px-4 text-xs font-bold transition-all border-b-2 flex items-center gap-2 whitespace-nowrap cursor-pointer ${
+          className={`px-4 py-2.5 rounded-xl text-xs font-semibold transition-all flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer tabular-nums ${
             adminTab === 'eventos'
-              ? 'border-violet-600 text-violet-700'
-              : 'border-transparent text-slate-500 hover:text-slate-800'
+              ? 'bg-white dark:bg-slate-900 text-violet-700 dark:text-violet-300 shadow-xs border border-slate-200/80 dark:border-slate-700'
+              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 border border-transparent'
           }`}
         >
-          <CalendarDays size={16} />
+          <CalendarDays size={15} />
           <span>Cadastro de Eventos ({eventos.length})</span>
         </button>
 
         <button
           onClick={() => setAdminTab('inscricoes')}
-          className={`pb-3 px-4 text-xs font-bold transition-all border-b-2 flex items-center gap-2 whitespace-nowrap cursor-pointer ${
+          className={`px-4 py-2.5 rounded-xl text-xs font-semibold transition-all flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer tabular-nums ${
             adminTab === 'inscricoes'
-              ? 'border-violet-600 text-violet-700'
-              : 'border-transparent text-slate-500 hover:text-slate-800'
+              ? 'bg-white dark:bg-slate-900 text-violet-700 dark:text-violet-300 shadow-xs border border-slate-200/80 dark:border-slate-700'
+              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 border border-transparent'
           }`}
         >
-          <Users size={16} />
+          <Users size={15} />
           <span>Gerenciamento de Inscrições ({inscricoes.length})</span>
         </button>
 
         <button
           onClick={() => setAdminTab('comunicacao')}
-          className={`pb-3 px-4 text-xs font-bold transition-all border-b-2 flex items-center gap-2 whitespace-nowrap cursor-pointer ${
+          className={`px-4 py-2.5 rounded-xl text-xs font-semibold transition-all flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer ${
             adminTab === 'comunicacao'
-              ? 'border-violet-600 text-violet-700'
-              : 'border-transparent text-slate-500 hover:text-slate-800'
+              ? 'bg-white dark:bg-slate-900 text-violet-700 dark:text-violet-300 shadow-xs border border-slate-200/80 dark:border-slate-700'
+              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 border border-transparent'
           }`}
         >
-          <MessageSquare size={16} />
-          <span>Comunicação & WhatsApp</span>
+          <MessageSquare size={15} />
+          <span>Comunicação &amp; WhatsApp</span>
         </button>
 
         <button
           onClick={() => setAdminTab('checkin')}
-          className={`pb-3 px-4 text-xs font-bold transition-all border-b-2 flex items-center gap-2 whitespace-nowrap cursor-pointer ${
+          className={`px-4 py-2.5 rounded-xl text-xs font-semibold transition-all flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer tabular-nums ${
             adminTab === 'checkin'
-              ? 'border-violet-600 text-violet-700'
-              : 'border-transparent text-slate-500 hover:text-slate-800'
+              ? 'bg-white dark:bg-slate-900 text-violet-700 dark:text-violet-300 shadow-xs border border-slate-200/80 dark:border-slate-700'
+              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 border border-transparent'
           }`}
         >
-          <QrCode size={16} />
-          <span>Controle de Check-in & Frequência ({totalPresentes}/{totalInscritos})</span>
+          <QrCode size={15} />
+          <span>Controle de Check-in &amp; Frequência ({totalPresentes}/{totalInscritos})</span>
         </button>
       </div>
 
@@ -418,31 +418,31 @@ export default function ModuleInscricoesEventos({
       )}
 
       {adminTab === 'checkin' && (
-        <div className="space-y-6">
+        <div className="space-y-5">
           {/* Quick Metrics Bar */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs">
-              <span className="text-xs text-slate-500 font-bold uppercase">Total de Inscritos</span>
-              <p className="text-2xl font-black text-slate-900 mt-1">{totalInscritos}</p>
-              <span className="text-[11px] text-slate-400">Todos os eventos cadastrados</span>
+            <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs">
+              <span className="text-[11px] text-slate-500 dark:text-slate-400 font-semibold uppercase tracking-wider">Total de Inscritos</span>
+              <p className="text-2xl font-bold text-slate-900 dark:text-slate-100 mt-1 tabular-nums">{totalInscritos}</p>
+              <span className="text-[11px] text-slate-500 dark:text-slate-400">Todos os eventos cadastrados</span>
             </div>
 
-            <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs">
-              <span className="text-xs text-emerald-600 font-bold uppercase">Presentes (Check-in)</span>
-              <p className="text-2xl font-black text-emerald-600 mt-1">{totalPresentes}</p>
-              <span className="text-[11px] text-emerald-500 font-medium">Validados na recepção</span>
+            <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs">
+              <span className="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold uppercase tracking-wider">Presentes (Check-in)</span>
+              <p className="text-2xl font-bold text-emerald-600 dark:text-emerald-400 mt-1 tabular-nums">{totalPresentes}</p>
+              <span className="text-[11px] text-slate-500 dark:text-slate-400">Validados na recepção</span>
             </div>
 
-            <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs">
-              <span className="text-xs text-amber-600 font-bold uppercase">Ausentes / Pendentes</span>
-              <p className="text-2xl font-black text-amber-600 mt-1">{totalInscritos - totalPresentes}</p>
-              <span className="text-[11px] text-slate-400">Aguardando confirmação</span>
+            <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs">
+              <span className="text-[11px] text-amber-600 dark:text-amber-400 font-semibold uppercase tracking-wider">Ausentes / Pendentes</span>
+              <p className="text-2xl font-bold text-amber-600 dark:text-amber-400 mt-1 tabular-nums">{totalInscritos - totalPresentes}</p>
+              <span className="text-[11px] text-slate-500 dark:text-slate-400">Aguardando confirmação</span>
             </div>
 
-            <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs">
-              <span className="text-xs text-violet-600 font-bold uppercase">Taxa de Presença</span>
-              <p className="text-2xl font-black text-violet-700 mt-1">{taxaPresenca}%</p>
-              <div className="w-full bg-slate-100 rounded-full h-1.5 mt-2 overflow-hidden">
+            <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs">
+              <span className="text-[11px] text-violet-600 dark:text-violet-400 font-semibold uppercase tracking-wider">Taxa de Presença</span>
+              <p className="text-2xl font-bold text-violet-700 dark:text-violet-300 mt-1 tabular-nums">{taxaPresenca}%</p>
+              <div className="w-full bg-slate-100 dark:bg-slate-800 rounded-full h-1.5 mt-2 overflow-hidden">
                 <div 
                   className="bg-violet-600 h-full rounded-full transition-all duration-500" 
                   style={{ width: `${taxaPresenca}%` }}
@@ -452,13 +452,13 @@ export default function ModuleInscricoesEventos({
           </div>
 
           {/* Events Check-in Cards */}
-          <div className="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-xs space-y-4">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-4">
             <div className="flex items-center justify-between flex-wrap gap-3">
               <div>
-                <h3 className="text-base font-black text-slate-800">
+                <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">
                   Controle de Presença por Evento
                 </h3>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                   Selecione o evento para abrir o scanner com leitura em tempo real e câmera de recepção.
                 </p>
               </div>
@@ -474,44 +474,44 @@ export default function ModuleInscricoesEventos({
                 return (
                   <div
                     key={evt.id}
-                    className="p-5 rounded-2xl border border-slate-200/80 hover:border-violet-300 hover:shadow-sm transition-all bg-slate-50/50 flex flex-col justify-between gap-4"
+                    className="p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 hover:border-violet-300 dark:hover:border-violet-500/50 transition-colors bg-slate-50/60 dark:bg-slate-800/40 flex flex-col justify-between gap-4"
                   >
                     <div>
-                      <div className="flex items-center justify-between gap-2 mb-2">
-                        <span className={`text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full ${config.badgeColor}`}>
+                      <div className="flex items-center justify-between gap-2 mb-2.5">
+                        <span className={`text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-md ${config.badgeColor}`}>
                           {config.label}
                         </span>
-                        <span className="text-xs text-slate-400 flex items-center gap-1">
+                        <span className="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1 tabular-nums font-medium">
                           <Users size={12} /> {insEvt.length}/{evt.capacidadeMaxima}
                         </span>
                       </div>
 
-                      <h4 className="text-sm font-black text-slate-900 leading-snug line-clamp-1">
+                      <h4 className="text-sm font-bold text-slate-900 dark:text-slate-100 leading-snug line-clamp-1">
                         {evt.nome}
                       </h4>
 
-                      <div className="mt-2 space-y-1 text-xs text-slate-500">
+                      <div className="mt-2.5 space-y-1 text-xs text-slate-600 dark:text-slate-400">
                         <p className="flex items-center gap-1.5 truncate">
-                          <Calendar size={13} className="text-slate-400 shrink-0" />
+                          <Calendar size={13} className="text-slate-400 dark:text-slate-500 shrink-0" />
                           {formatEventDates(evt.dataInicio, evt.dataFim)}
                         </p>
-                        <p className="flex items-center gap-1.5 truncate">
-                          <Clock size={13} className="text-slate-400 shrink-0" />
+                        <p className="flex items-center gap-1.5 truncate tabular-nums">
+                          <Clock size={13} className="text-slate-400 dark:text-slate-500 shrink-0" />
                           {evt.horario}
                         </p>
                         <p className="flex items-center gap-1.5 truncate">
-                          <MapPin size={13} className="text-slate-400 shrink-0" />
+                          <MapPin size={13} className="text-slate-400 dark:text-slate-500 shrink-0" />
                           {evt.local}
                         </p>
                       </div>
 
                       {/* Presence mini progress */}
-                      <div className="mt-4 pt-3 border-t border-slate-200/60">
-                        <div className="flex items-center justify-between text-xs mb-1">
-                          <span className="font-bold text-slate-600">Presença: {presEvt}/{insEvt.length}</span>
-                          <span className="font-black text-violet-700">{perc}%</span>
+                      <div className="mt-4 pt-3 border-t border-slate-200/70 dark:border-slate-700/70">
+                        <div className="flex items-center justify-between text-xs mb-1.5 tabular-nums">
+                          <span className="font-semibold text-slate-700 dark:text-slate-300">Presença: {presEvt}/{insEvt.length}</span>
+                          <span className="font-bold text-violet-700 dark:text-violet-300">{perc}%</span>
                         </div>
-                        <div className="w-full bg-slate-200 rounded-full h-2 overflow-hidden">
+                        <div className="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-1.5 overflow-hidden">
                           <div 
                             className="bg-emerald-500 h-full rounded-full transition-all" 
                             style={{ width: `${perc}%` }}
@@ -520,10 +520,10 @@ export default function ModuleInscricoesEventos({
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-2 pt-2">
+                    <div className="flex items-center gap-2 pt-1">
                       <button
                         onClick={() => setCheckinModalEvento(evt)}
-                        className="flex-1 py-2 px-3 rounded-xl bg-violet-600 hover:bg-violet-700 text-white font-bold text-xs transition-all shadow-xs flex items-center justify-center gap-1.5 cursor-pointer"
+                        className="flex-1 py-2 px-3 rounded-xl bg-violet-600 hover:bg-violet-700 text-white font-semibold text-xs transition-colors shadow-xs flex items-center justify-center gap-1.5 cursor-pointer"
                       >
                         <Camera size={14} />
                         <span>Abrir Scanner</span>
@@ -534,7 +534,7 @@ export default function ModuleInscricoesEventos({
                           setSelectedEventoFilter(evt.id);
                           setAdminTab('inscricoes');
                         }}
-                        className="py-2 px-3 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 font-bold text-xs transition-all flex items-center justify-center gap-1 cursor-pointer"
+                        className="py-2 px-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-xs transition-colors flex items-center justify-center gap-1 cursor-pointer"
                         title="Ver lista de participantes"
                       >
                         <Users size={14} />
@@ -561,22 +561,22 @@ export default function ModuleInscricoesEventos({
 
       {/* Leadership Preview Modal: Visualizar como Membro */}
       {showMemberPreviewModal && (
-        <div className="fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-xs flex flex-col p-4 md:p-8 overflow-hidden animate-fadeIn">
-          <div className="bg-white rounded-3xl shadow-2xl border border-slate-200 flex-1 flex flex-col overflow-hidden max-w-6xl mx-auto w-full">
+        <div className="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs flex flex-col p-4 md:p-8 overflow-hidden animate-entrance">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 flex-1 flex flex-col overflow-hidden max-w-6xl mx-auto w-full">
             {/* Preview Banner */}
-            <div className="bg-amber-50 border-b border-amber-200 px-6 py-3 flex items-center justify-between shrink-0">
-              <div className="flex items-center gap-2.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-amber-500 animate-pulse" />
-                <span className="text-xs font-black uppercase tracking-wider text-amber-800">
+            <div className="bg-amber-50 dark:bg-amber-500/15 border-b border-amber-200 dark:border-amber-500/30 px-5 py-3 flex items-center justify-between gap-3 shrink-0">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <span className="w-2 h-2 rounded-full bg-amber-500 shrink-0" />
+                <span className="text-xs font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300 shrink-0">
                   Modo de Pré-visualização da Secretaria
                 </span>
-                <span className="text-xs text-amber-700 hidden sm:inline">
+                <span className="text-xs text-amber-700 dark:text-amber-200/80 hidden sm:inline truncate">
                   — Esta é a visão exata que o membro terá no portal. Nenhuma ferramenta administrativa é exibida aqui.
                 </span>
               </div>
               <button
                 onClick={() => setShowMemberPreviewModal(false)}
-                className="px-3.5 py-1.5 rounded-xl bg-white hover:bg-amber-100 text-amber-900 border border-amber-300 text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer shadow-xs"
+                className="px-3.5 py-1.5 rounded-xl bg-white dark:bg-slate-800 hover:bg-amber-100 dark:hover:bg-slate-700 text-amber-900 dark:text-amber-200 border border-amber-300 dark:border-amber-500/40 text-xs font-semibold transition-colors flex items-center gap-1.5 cursor-pointer shrink-0"
               >
                 <X size={14} />
                 <span>Fechar Prévia</span>
@@ -584,7 +584,7 @@ export default function ModuleInscricoesEventos({
             </div>
 
             {/* Member Portal Embedded View */}
-            <div className="flex-1 overflow-y-auto p-4 md:p-6 custom-scrollbar bg-slate-50/70">
+            <div className="flex-1 overflow-y-auto p-4 md:p-6 custom-scrollbar bg-slate-50/70 dark:bg-slate-950/60">
               <PortalMembroInscricoes
                 user={user}
                 eventos={eventos}

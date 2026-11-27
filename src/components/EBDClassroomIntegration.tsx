@@ -308,7 +308,7 @@ export const EBDClassroomIntegration: React.FC<EBDClassroomIntegrationProps> = (
   return (
     <div className="space-y-6 animate-entrance text-left pb-8">
       {/* Top Banner */}
-      <div className="p-6 md:p-8 rounded-[2.5rem] bg-gradient-to-r from-emerald-900 via-slate-900 to-emerald-950 text-white border border-emerald-500/20 shadow-xl relative overflow-hidden">
+      <div className="p-6 md:p-8 rounded-2xl bg-gradient-to-r from-emerald-900 via-slate-900 to-emerald-950 text-white border border-emerald-500/20 shadow-xl relative overflow-hidden">
         <div className="absolute right-0 top-0 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20"></div>
 
         <div className="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
@@ -377,7 +377,7 @@ export const EBDClassroomIntegration: React.FC<EBDClassroomIntegrationProps> = (
 
       {/* Main Content */}
       {!accessToken ? (
-        <div className="p-12 text-center bg-white dark:bg-slate-900 rounded-[2rem] border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+        <div className="p-12 text-center bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
           <div className="w-16 h-16 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 rounded-3xl flex items-center justify-center mx-auto">
             <GraduationCap size={32} />
           </div>
@@ -400,7 +400,7 @@ export const EBDClassroomIntegration: React.FC<EBDClassroomIntegrationProps> = (
           {/* Left Column: Courses List & Export Tool */}
           <div className="lg:col-span-5 space-y-6">
             {/* Quick Export Panel */}
-            <div className="p-5 bg-white dark:bg-slate-900 rounded-[2rem] border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+            <div className="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
               <div className="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-slate-700 dark:text-slate-300">
                 <Upload size={14} className="text-emerald-600" />
                 <span>Exportar Turma da EBD para o Classroom</span>
@@ -433,7 +433,7 @@ export const EBDClassroomIntegration: React.FC<EBDClassroomIntegrationProps> = (
             </div>
 
             {/* Courses List */}
-            <div className="p-5 bg-white dark:bg-slate-900 rounded-[2rem] border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+            <div className="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <GraduationCap size={18} className="text-emerald-600" />
@@ -508,7 +508,7 @@ export const EBDClassroomIntegration: React.FC<EBDClassroomIntegrationProps> = (
           {/* Right Column: Selected Course Activities & Student Grades */}
           <div className="lg:col-span-7 space-y-6">
             {!selectedCourse ? (
-              <div className="p-12 text-center bg-white dark:bg-slate-900 rounded-[2rem] border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col items-center justify-center min-h-[350px] space-y-3">
+              <div className="p-12 text-center bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col items-center justify-center min-h-[350px] space-y-3">
                 <BookOpen size={40} className="text-slate-300 dark:text-slate-700" />
                 <h4 className="text-sm font-bold text-slate-600 dark:text-slate-400">
                   Selecione uma Turma para Visualizar Alunos e Atividades
@@ -520,7 +520,7 @@ export const EBDClassroomIntegration: React.FC<EBDClassroomIntegrationProps> = (
             ) : (
               <div className="space-y-6">
                 {/* Course Header */}
-                <div className="p-6 bg-white dark:bg-slate-900 rounded-[2rem] border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+                <div className="p-6 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
                   <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4">
                     <div>
                       <span className="text-[10px] font-black uppercase text-emerald-600">Turma Selecionada</span>
@@ -596,7 +596,7 @@ export const EBDClassroomIntegration: React.FC<EBDClassroomIntegrationProps> = (
 
                 {/* Submissions and Grading Panel */}
                 {selectedWork && (
-                  <div className="p-6 bg-white dark:bg-slate-900 rounded-[2rem] border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+                  <div className="p-6 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
                     <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
                       <div>
                         <span className="text-[10px] font-black uppercase text-indigo-600">

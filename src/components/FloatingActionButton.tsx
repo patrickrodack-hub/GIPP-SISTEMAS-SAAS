@@ -128,6 +128,10 @@ export function FloatingActionButton() {
       if (addDoc && dbFirestore && appId) {
         await addDoc(collection(dbFirestore, 'artifacts', appId, 'public', 'data', 'membros'), {
           ...membroForm,
+          nome: membroForm.nome.trim().toUpperCase(),
+          congregacao_id: user?.congregacao_id || 'sede',
+          funcao_administrativa: 'NENHUMA',
+          created_at: new Date().toISOString(),
           createdAt: new Date().toISOString(),
           cadastradoPor: user.nome || 'FAB Atalho'
         });
@@ -599,86 +603,88 @@ export function FloatingActionButton() {
         <AnimatePresence>
           {isOpen && (
             <motion.div
-              initial={{ opacity: 0, scale: 0.85, y: 15 }}
+              initial={{ opacity: 0, scale: 0.94, y: 10 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.85, y: 15 }}
-              transition={{ duration: 0.2, ease: 'easeOut' }}
-              className="absolute bottom-16 right-0 w-80 md:w-88 bg-slate-900/95 dark:bg-slate-950/95 text-white backdrop-blur-2xl rounded-3xl border border-slate-700/60 shadow-2xl overflow-hidden mb-2"
+              exit={{ opacity: 0, scale: 0.94, y: 10 }}
+              transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
+              className="absolute bottom-16 right-0 w-80 md:w-88 bg-slate-950/95 text-white backdrop-blur-xl rounded-2xl border border-slate-800 shadow-[0_24px_56px_-12px_rgba(15,23,42,0.55)] overflow-hidden mb-2"
             >
               {/* Header */}
-              <div className="p-4 border-b border-slate-800 bg-gradient-to-r from-emerald-950/50 via-slate-900 to-indigo-950/50 flex items-center justify-between">
-                <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-emerald-500 to-teal-500 flex items-center justify-center text-white shadow-lg shadow-emerald-500/20">
-                    <Zap size={16} className="animate-pulse" />
+              <div className="px-4 py-3.5 border-b border-slate-800/90 bg-slate-900/70 flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <div className="w-8 h-8 rounded-xl bg-indigo-500/20 border border-indigo-400/30 flex items-center justify-center text-indigo-300 shrink-0">
+                    <Zap size={15} strokeWidth={2.2} />
                   </div>
-                  <div>
-                    <h3 className="text-xs font-black tracking-tight text-white uppercase">Ações Rápidas Contextuais</h3>
-                    <p className="text-[10px] text-emerald-400 font-extrabold truncate">Módulo: {getModuleTitle()}</p>
+                  <div className="min-w-0">
+                    <h3 className="text-xs font-bold tracking-tight text-white">Ações Rápidas</h3>
+                    <p className="text-[11px] text-slate-400 font-medium truncate">{getModuleTitle()}</p>
                   </div>
                 </div>
-                <span className="text-[9px] font-mono font-bold bg-slate-800 text-slate-300 px-2 py-0.5 rounded-full border border-slate-700">
+                <kbd className="text-[10px] font-mono font-semibold bg-slate-800/90 text-slate-300 px-2 py-0.5 rounded-md border border-slate-700/80 shrink-0">
                   Ctrl+Space
-                </span>
+                </kbd>
               </div>
 
               {/* Contextual Action Items List */}
               <div className="p-2 space-y-1 max-h-[380px] overflow-y-auto custom-scrollbar">
-                <div className="text-[9px] font-black uppercase tracking-widest text-slate-400 px-3 py-1 flex items-center justify-between">
-                  <span>Atalhos Recomendados</span>
-                  <span className="text-[8px] font-semibold text-slate-500">Toque para executar</span>
+                <div className="text-[10px] font-semibold uppercase tracking-[0.08em] text-slate-500 px-2.5 py-1 flex items-center justify-between">
+                  <span>Atalhos do módulo</span>
                 </div>
                 {contextualShortcuts.map((shortcut) => {
                   const Icon = shortcut.icon;
                   return (
                     <button
                       key={shortcut.id}
+                      type="button"
                       onClick={shortcut.action}
                       title={`${shortcut.label}: ${shortcut.sublabel || 'Executar ação rápida'}`}
-                      className={`w-full p-3 rounded-2xl flex items-center justify-between transition-all duration-200 text-left group cursor-pointer border border-transparent hover:border-slate-700/60 ${shortcut.bg} relative`}
+                      className="w-full px-3 py-2.5 rounded-xl flex items-center justify-between transition-colors duration-150 text-left group cursor-pointer hover:bg-slate-800/80 border border-transparent hover:border-slate-700/70 relative"
                     >
                       <div className="flex items-center gap-3 min-w-0">
-                        <div className={`p-2.5 rounded-xl bg-slate-800/80 border border-slate-700/50 shrink-0 ${shortcut.color} group-hover:scale-110 transition-transform`}>
-                          <Icon size={18} />
+                        <div className={`w-9 h-9 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center shrink-0 ${shortcut.color} transition-colors`}>
+                          <Icon size={17} strokeWidth={2} />
                         </div>
                         <div className="min-w-0 flex-1">
-                          <div className="flex items-center gap-1.5">
-                            <span className="text-xs font-black text-slate-100 group-hover:text-white transition-colors truncate">
+                          <div className="flex items-center gap-2">
+                            <span className="text-xs font-semibold text-slate-100 group-hover:text-white transition-colors truncate">
                               {shortcut.label}
                             </span>
                             {shortcut.badge && (
-                              <span className="text-[9px] font-extrabold uppercase px-1.5 py-0.2 rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 shrink-0">
-                                {shortcut.badge}
+                              <span className="text-[10px] font-medium text-slate-400 shrink-0">
+                                · {shortcut.badge}
                               </span>
                             )}
                           </div>
                           {shortcut.sublabel && (
-                            <p className="text-[10px] font-medium text-slate-400 group-hover:text-slate-300 truncate">
+                            <p className="text-[11px] font-normal text-slate-400 group-hover:text-slate-300 truncate mt-0.5">
                               {shortcut.sublabel}
                             </p>
                           )}
                         </div>
                       </div>
-                      <ChevronRight size={16} className="text-slate-500 group-hover:text-white group-hover:translate-x-0.5 transition-all shrink-0 ml-2" />
+                      <ChevronRight size={15} className="text-slate-600 group-hover:text-slate-200 group-hover:translate-x-0.5 transition-all duration-150 shrink-0 ml-2" />
                     </button>
                   );
                 })}
               </div>
 
               {/* Global Quick Action Switcher */}
-              <div className="p-2 border-t border-slate-800/80 bg-slate-950/80 grid grid-cols-2 gap-1.5 text-center">
+              <div className="p-2 border-t border-slate-800/90 bg-slate-900/60 grid grid-cols-2 gap-1.5 text-center">
                 <button
+                  type="button"
                   onClick={() => { setQuickModal('membro'); setIsOpen(false); }}
                   title="Abrir modal para cadastro expresso de novo membro"
-                  className="py-2 px-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white text-[10px] font-bold border border-slate-800 transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+                  className="py-2 px-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white text-[11px] font-semibold border border-slate-800 transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
                 >
-                  <UserPlus size={12} className="text-emerald-400" /> + Membro
+                  <UserPlus size={13} className="text-emerald-400" /> + Membro
                 </button>
                 <button
+                  type="button"
                   onClick={() => { setQuickModal('financeiro'); setIsOpen(false); }}
                   title="Abrir modal para registro rápido de dízimo ou oferta"
-                  className="py-2 px-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white text-[10px] font-bold border border-slate-800 transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+                  className="py-2 px-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white text-[11px] font-semibold border border-slate-800 transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
                 >
-                  <DollarSign size={12} className="text-blue-400" /> + Dízimo/Oferta
+                  <DollarSign size={13} className="text-indigo-400" /> + Dízimo/Oferta
                 </button>
               </div>
             </motion.div>
@@ -687,24 +693,19 @@ export function FloatingActionButton() {
 
         {/* MAIN FAB BUTTON */}
         <button
+          type="button"
           onClick={() => setIsOpen(!isOpen)}
-          className={`relative group h-14 w-14 md:h-15 md:w-15 rounded-2xl md:rounded-3xl flex items-center justify-center shadow-2xl transition-all duration-300 cursor-pointer border border-white/20 active:scale-95 ${
+          className={`relative group h-13 w-13 md:h-14 md:w-14 rounded-2xl flex items-center justify-center shadow-[0_12px_30px_-6px_rgba(15,23,42,0.45)] transition-all duration-150 cursor-pointer border active:scale-95 ${
             isOpen
-              ? 'bg-rose-600 hover:bg-rose-700 text-white shadow-rose-600/40 rotate-90'
-              : 'bg-gradient-to-tr from-emerald-600 via-teal-600 to-indigo-600 hover:from-emerald-500 hover:to-indigo-500 text-white shadow-emerald-500/35 hover:scale-105'
+              ? 'bg-slate-900 hover:bg-slate-800 text-white border-slate-700'
+              : 'bg-indigo-600 hover:bg-indigo-700 text-white border-indigo-400/30 shadow-[0_10px_28px_-6px_rgba(79,70,229,0.55),inset_0_1px_0_rgba(255,255,255,0.2)]'
           }`}
           title="Atalhos Rápidos Contextuais (Ctrl+Espaço)"
         >
           {isOpen ? (
-            <X size={26} className="transition-transform duration-300" />
+            <X size={22} strokeWidth={2.2} />
           ) : (
-            <>
-              <Plus size={28} className="transition-transform duration-300 group-hover:rotate-90" />
-              <span className="absolute -top-1 -right-1 flex h-3.5 w-3.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-emerald-500 border-2 border-white dark:border-slate-900"></span>
-              </span>
-            </>
+            <Plus size={24} strokeWidth={2.3} className="transition-transform duration-150 group-hover:rotate-90" />
           )}
         </button>
       </div>
@@ -712,63 +713,66 @@ export function FloatingActionButton() {
       {/* QUICK FORM MODALS (LIGHTWEIGHT POPUPS) */}
       <AnimatePresence>
         {quickModal !== 'none' && (
-          <div className="fixed inset-0 z-[10000] flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fadeIn">
+          <div className="fixed inset-0 z-[10000] flex items-center justify-center p-4 bg-slate-950/65 backdrop-blur-sm">
             <motion.div
-              initial={{ opacity: 0, scale: 0.9, y: 20 }}
+              initial={{ opacity: 0, scale: 0.96, y: 8 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.9, y: 20 }}
-              className="bg-slate-900 text-white w-full max-w-md rounded-3xl border border-slate-700/80 shadow-2xl overflow-hidden relative p-6"
+              exit={{ opacity: 0, scale: 0.96, y: 8 }}
+              transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
+              className="bg-slate-900 text-white w-full max-w-md rounded-2xl border border-slate-800 shadow-[0_24px_64px_-12px_rgba(0,0,0,0.65)] overflow-hidden relative p-6"
             >
               {/* Modal Close Button */}
               <button
+                type="button"
                 onClick={() => setQuickModal('none')}
-                className="absolute top-4 right-4 p-2 text-slate-400 hover:text-white bg-slate-800 hover:bg-slate-700 rounded-xl transition-colors cursor-pointer"
+                className="absolute top-4 right-4 p-2 text-slate-400 hover:text-white bg-slate-800/80 hover:bg-slate-800 rounded-xl transition-colors cursor-pointer"
+                aria-label="Fechar"
               >
-                <X size={18} />
+                <X size={16} />
               </button>
 
               {/* MEMBRO RÁPIDO MODAL */}
               {quickModal === 'membro' && (
                 <form onSubmit={handleSaveQuickMembro} className="space-y-4">
-                  <div className="flex items-center gap-3 mb-2">
-                    <div className="p-3 bg-emerald-500/20 text-emerald-400 rounded-2xl border border-emerald-500/30">
-                      <UserPlus size={22} />
+                  <div className="flex items-center gap-3 pb-3 border-b border-slate-800">
+                    <div className="w-10 h-10 bg-emerald-500/15 text-emerald-400 rounded-xl border border-emerald-500/25 flex items-center justify-center shrink-0">
+                      <UserPlus size={20} />
                     </div>
-                    <div>
-                      <h3 className="text-lg font-black text-white">Cadastrar Membro Rápido</h3>
-                      <p className="text-xs text-slate-400 font-medium">Preenchimento expresso sem mudar de tela</p>
+                    <div className="pr-8">
+                      <h3 className="text-base font-bold text-white tracking-tight">Cadastrar Membro Rápido</h3>
+                      <p className="text-xs text-slate-400">Preenchimento expresso sem sair da tela</p>
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-slate-300 uppercase mb-1">Nome Completo *</label>
+                    <label className="block text-[11px] font-bold text-slate-300 uppercase tracking-[0.08em] mb-1.5">Nome Completo *</label>
                     <input
                       type="text"
                       required
                       value={membroForm.nome}
                       onChange={e => setMembroForm({ ...membroForm, nome: e.target.value })}
                       placeholder="Ex: Pr. João da Silva"
-                      className="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-xl text-white placeholder-slate-500 text-sm font-bold focus:border-emerald-500 outline-none"
+                      className="w-full px-3.5 py-2.5 bg-slate-950/70 border border-slate-700/90 rounded-xl text-white placeholder-slate-500 text-sm font-medium focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/15 outline-none transition-all"
                     />
                   </div>
 
                   <div className="grid grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-xs font-bold text-slate-300 uppercase mb-1">Telefone / WhatsApp</label>
+                      <label className="block text-[11px] font-bold text-slate-300 uppercase tracking-[0.08em] mb-1.5">Telefone / WhatsApp</label>
                       <input
                         type="text"
                         value={membroForm.telefone}
                         onChange={e => setMembroForm({ ...membroForm, telefone: e.target.value })}
                         placeholder="(00) 90000-0000"
-                        className="w-full px-4 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-white text-sm font-bold focus:border-emerald-500 outline-none"
+                        className="w-full px-3.5 py-2.5 bg-slate-950/70 border border-slate-700/90 rounded-xl text-white placeholder-slate-500 text-sm font-medium focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/15 outline-none transition-all"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-bold text-slate-300 uppercase mb-1">Função / Cargo</label>
+                      <label className="block text-[11px] font-bold text-slate-300 uppercase tracking-[0.08em] mb-1.5">Função / Cargo</label>
                       <select
                         value={membroForm.cargo}
                         onChange={e => setMembroForm({ ...membroForm, cargo: e.target.value })}
-                        className="w-full px-3 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-white text-sm font-bold focus:border-emerald-500 outline-none"
+                        className="w-full px-3 py-2.5 bg-slate-950/70 border border-slate-700/90 rounded-xl text-white text-sm font-medium focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/15 outline-none transition-all"
                       >
                         <option value="Membro">Membro</option>
                         <option value="Congregado">Congregado</option>
@@ -781,20 +785,20 @@ export function FloatingActionButton() {
                     </div>
                   </div>
 
-                  <div className="flex gap-2 pt-2">
+                  <div className="flex gap-2.5 pt-3 border-t border-slate-800">
                     <button
                       type="button"
                       onClick={() => { setQuickModal('none'); setView('cad_membro'); }}
-                      className="flex-1 py-3 px-4 bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs rounded-xl transition-colors"
+                      className="flex-1 py-2.5 px-4 bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs rounded-xl transition-colors cursor-pointer"
                     >
                       Formulário Completo
                     </button>
                     <button
                       type="submit"
                       disabled={saving}
-                      className="flex-1 py-3 px-4 bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs rounded-xl transition-all shadow-lg shadow-emerald-600/30 flex items-center justify-center gap-2"
+                      className="flex-1 py-2.5 px-4 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs rounded-xl transition-all flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
                     >
-                      {saving ? 'Gravando...' : <><Check size={16} /> Cadastrar Membro</>}
+                      {saving ? 'Gravando...' : <><Check size={15} /> Cadastrar Membro</>}
                     </button>
                   </div>
                 </form>
@@ -803,30 +807,30 @@ export function FloatingActionButton() {
               {/* FINANCEIRO RÁPIDO MODAL */}
               {quickModal === 'financeiro' && (
                 <form onSubmit={handleSaveQuickFinanceiro} className="space-y-4">
-                  <div className="flex items-center gap-3 mb-2">
-                    <div className="p-3 bg-blue-500/20 text-blue-400 rounded-2xl border border-blue-500/30">
-                      <DollarSign size={22} />
+                  <div className="flex items-center gap-3 pb-3 border-b border-slate-800">
+                    <div className="w-10 h-10 bg-indigo-500/15 text-indigo-400 rounded-xl border border-indigo-500/25 flex items-center justify-center shrink-0">
+                      <DollarSign size={20} />
                     </div>
-                    <div>
-                      <h3 className="text-lg font-black text-white">Lançamento Financeiro Rápido</h3>
-                      <p className="text-xs text-slate-400 font-medium">Registo de entradas, dízimos e despesas</p>
+                    <div className="pr-8">
+                      <h3 className="text-base font-bold text-white tracking-tight">Lançamento Financeiro</h3>
+                      <p className="text-xs text-slate-400">Registro rápido de entradas, dízimos e despesas</p>
                     </div>
                   </div>
 
                   <div className="grid grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-xs font-bold text-slate-300 uppercase mb-1">Tipo *</label>
+                      <label className="block text-[11px] font-bold text-slate-300 uppercase tracking-[0.08em] mb-1.5">Tipo *</label>
                       <select
                         value={finForm.tipo}
                         onChange={e => setFinForm({ ...finForm, tipo: e.target.value })}
-                        className="w-full px-3 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-white text-sm font-bold focus:border-blue-500 outline-none"
+                        className="w-full px-3 py-2.5 bg-slate-950/70 border border-slate-700/90 rounded-xl text-white text-sm font-medium focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/15 outline-none transition-all"
                       >
                         <option value="Entrada">Entrada (Receita)</option>
                         <option value="Saída">Saída (Despesa)</option>
                       </select>
                     </div>
                     <div>
-                      <label className="block text-xs font-bold text-slate-300 uppercase mb-1">Valor (R$) *</label>
+                      <label className="block text-[11px] font-bold text-slate-300 uppercase tracking-[0.08em] mb-1.5">Valor (R$) *</label>
                       <input
                         type="number"
                         step="0.01"
@@ -834,18 +838,18 @@ export function FloatingActionButton() {
                         value={finForm.valor}
                         onChange={e => setFinForm({ ...finForm, valor: e.target.value })}
                         placeholder="0,00"
-                        className="w-full px-4 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-white text-sm font-bold focus:border-blue-500 outline-none"
+                        className="w-full px-3.5 py-2.5 bg-slate-950/70 border border-slate-700/90 rounded-xl text-white text-sm font-medium tabular-nums focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/15 outline-none transition-all"
                       />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-xs font-bold text-slate-300 uppercase mb-1">Categoria</label>
+                      <label className="block text-[11px] font-bold text-slate-300 uppercase tracking-[0.08em] mb-1.5">Categoria</label>
                       <select
                         value={finForm.categoria}
                         onChange={e => setFinForm({ ...finForm, categoria: e.target.value })}
-                        className="w-full px-3 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-white text-sm font-bold focus:border-blue-500 outline-none"
+                        className="w-full px-3 py-2.5 bg-slate-950/70 border border-slate-700/90 rounded-xl text-white text-sm font-medium focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/15 outline-none transition-all"
                       >
                         <option value="Dízimo">Dízimo</option>
                         <option value="Oferta">Oferta de Culto</option>
@@ -857,41 +861,41 @@ export function FloatingActionButton() {
                       </select>
                     </div>
                     <div>
-                      <label className="block text-xs font-bold text-slate-300 uppercase mb-1">Data</label>
+                      <label className="block text-[11px] font-bold text-slate-300 uppercase tracking-[0.08em] mb-1.5">Data</label>
                       <input
                         type="date"
                         value={finForm.data}
                         onChange={e => setFinForm({ ...finForm, data: e.target.value })}
-                        className="w-full px-3 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-white text-sm font-bold focus:border-blue-500 outline-none"
+                        className="w-full px-3 py-2.5 bg-slate-950/70 border border-slate-700/90 rounded-xl text-white text-sm font-medium tabular-nums focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/15 outline-none transition-all"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-slate-300 uppercase mb-1">Descrição / Observação</label>
+                    <label className="block text-[11px] font-bold text-slate-300 uppercase tracking-[0.08em] mb-1.5">Descrição / Observação</label>
                     <input
                       type="text"
                       value={finForm.descricao}
                       onChange={e => setFinForm({ ...finForm, descricao: e.target.value })}
                       placeholder="Ex: Dízimo cultos domingo ou conta luz"
-                      className="w-full px-4 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-white text-sm font-bold focus:border-blue-500 outline-none"
+                      className="w-full px-3.5 py-2.5 bg-slate-950/70 border border-slate-700/90 rounded-xl text-white placeholder-slate-500 text-sm font-medium focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/15 outline-none transition-all"
                     />
                   </div>
 
-                  <div className="flex gap-2 pt-2">
+                  <div className="flex gap-2.5 pt-3 border-t border-slate-800">
                     <button
                       type="button"
                       onClick={() => { setQuickModal('none'); setView('fin_entrada'); }}
-                      className="flex-1 py-3 px-4 bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs rounded-xl transition-colors"
+                      className="flex-1 py-2.5 px-4 bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs rounded-xl transition-colors cursor-pointer"
                     >
                       Painel Completo
                     </button>
                     <button
                       type="submit"
                       disabled={saving}
-                      className="flex-1 py-3 px-4 bg-blue-600 hover:bg-blue-500 text-white font-black text-xs rounded-xl transition-all shadow-lg shadow-blue-600/30 flex items-center justify-center gap-2"
+                      className="flex-1 py-2.5 px-4 bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs rounded-xl transition-all flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
                     >
-                      {saving ? 'Gravando...' : <><Check size={16} /> Salvar Lançamento</>}
+                      {saving ? 'Gravando...' : <><Check size={15} /> Salvar Lançamento</>}
                     </button>
                   </div>
                 </form>
@@ -900,64 +904,64 @@ export function FloatingActionButton() {
               {/* VISITANTE RÁPIDO MODAL */}
               {quickModal === 'visitante' && (
                 <form onSubmit={handleSaveQuickVisitante} className="space-y-4">
-                  <div className="flex items-center gap-3 mb-2">
-                    <div className="p-3 bg-amber-500/20 text-amber-400 rounded-2xl border border-amber-500/30">
-                      <UserPlus size={22} />
+                  <div className="flex items-center gap-3 pb-3 border-b border-slate-800">
+                    <div className="w-10 h-10 bg-amber-500/15 text-amber-400 rounded-xl border border-amber-500/25 flex items-center justify-center shrink-0">
+                      <UserPlus size={20} />
                     </div>
-                    <div>
-                      <h3 className="text-lg font-black text-white">Cadastrar Visitante</h3>
-                      <p className="text-xs text-slate-400 font-medium">Recepção e boas-vindas do culto</p>
+                    <div className="pr-8">
+                      <h3 className="text-base font-bold text-white tracking-tight">Cadastrar Visitante</h3>
+                      <p className="text-xs text-slate-400">Recepção e boas-vindas do culto</p>
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-slate-300 uppercase mb-1">Nome do Visitante *</label>
+                    <label className="block text-[11px] font-bold text-slate-300 uppercase tracking-[0.08em] mb-1.5">Nome do Visitante *</label>
                     <input
                       type="text"
                       required
                       value={visForm.nome}
                       onChange={e => setVisForm({ ...visForm, nome: e.target.value })}
                       placeholder="Ex: Maria das Dores"
-                      className="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-xl text-white placeholder-slate-500 text-sm font-bold focus:border-amber-500 outline-none"
+                      className="w-full px-3.5 py-2.5 bg-slate-950/70 border border-slate-700/90 rounded-xl text-white placeholder-slate-500 text-sm font-medium focus:border-amber-500 focus:ring-4 focus:ring-amber-500/15 outline-none transition-all"
                     />
                   </div>
 
                   <div className="grid grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-xs font-bold text-slate-300 uppercase mb-1">Telefone / Whats</label>
+                      <label className="block text-[11px] font-bold text-slate-300 uppercase tracking-[0.08em] mb-1.5">Telefone / Whats</label>
                       <input
                         type="text"
                         value={visForm.telefone}
                         onChange={e => setVisForm({ ...visForm, telefone: e.target.value })}
                         placeholder="(00) 90000-0000"
-                        className="w-full px-4 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-white text-sm font-bold focus:border-amber-500 outline-none"
+                        className="w-full px-3.5 py-2.5 bg-slate-950/70 border border-slate-700/90 rounded-xl text-white placeholder-slate-500 text-sm font-medium focus:border-amber-500 focus:ring-4 focus:ring-amber-500/15 outline-none transition-all"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-bold text-slate-300 uppercase mb-1">Data da Visita</label>
+                      <label className="block text-[11px] font-bold text-slate-300 uppercase tracking-[0.08em] mb-1.5">Data da Visita</label>
                       <input
                         type="date"
                         value={visForm.data}
                         onChange={e => setVisForm({ ...visForm, data: e.target.value })}
-                        className="w-full px-3 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-white text-sm font-bold focus:border-amber-500 outline-none"
+                        className="w-full px-3 py-2.5 bg-slate-950/70 border border-slate-700/90 rounded-xl text-white text-sm font-medium tabular-nums focus:border-amber-500 focus:ring-4 focus:ring-amber-500/15 outline-none transition-all"
                       />
                     </div>
                   </div>
 
-                  <div className="flex gap-2 pt-2">
+                  <div className="flex gap-2.5 pt-3 border-t border-slate-800">
                     <button
                       type="button"
                       onClick={() => { setQuickModal('none'); setView('visitantes'); }}
-                      className="flex-1 py-3 px-4 bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs rounded-xl transition-colors"
+                      className="flex-1 py-2.5 px-4 bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs rounded-xl transition-colors cursor-pointer"
                     >
                       Módulo Visitantes
                     </button>
                     <button
                       type="submit"
                       disabled={saving}
-                      className="flex-1 py-3 px-4 bg-amber-600 hover:bg-amber-500 text-white font-black text-xs rounded-xl transition-all shadow-lg shadow-amber-600/30 flex items-center justify-center gap-2"
+                      className="flex-1 py-2.5 px-4 bg-amber-600 hover:bg-amber-500 text-white font-semibold text-xs rounded-xl transition-all flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
                     >
-                      {saving ? 'Gravando...' : <><Check size={16} /> Salvar Visitante</>}
+                      {saving ? 'Gravando...' : <><Check size={15} /> Salvar Visitante</>}
                     </button>
                   </div>
                 </form>
@@ -966,63 +970,63 @@ export function FloatingActionButton() {
               {/* EVENTO RÁPIDO MODAL */}
               {quickModal === 'evento' && (
                 <form onSubmit={handleSaveQuickEvento} className="space-y-4">
-                  <div className="flex items-center gap-3 mb-2">
-                    <div className="p-3 bg-indigo-500/20 text-indigo-400 rounded-2xl border border-indigo-500/30">
-                      <Calendar size={22} />
+                  <div className="flex items-center gap-3 pb-3 border-b border-slate-800">
+                    <div className="w-10 h-10 bg-indigo-500/15 text-indigo-400 rounded-xl border border-indigo-500/25 flex items-center justify-center shrink-0">
+                      <Calendar size={20} />
                     </div>
-                    <div>
-                      <h3 className="text-lg font-black text-white">Agendar Evento / Culto</h3>
-                      <p className="text-xs text-slate-400 font-medium">Inclusão direta na agenda da igreja</p>
+                    <div className="pr-8">
+                      <h3 className="text-base font-bold text-white tracking-tight">Agendar Evento / Culto</h3>
+                      <p className="text-xs text-slate-400">Inclusão direta na agenda da igreja</p>
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-slate-300 uppercase mb-1">Título do Culto / Evento *</label>
+                    <label className="block text-[11px] font-bold text-slate-300 uppercase tracking-[0.08em] mb-1.5">Título do Culto / Evento *</label>
                     <input
                       type="text"
                       required
                       value={evtForm.titulo}
                       onChange={e => setEvtForm({ ...evtForm, titulo: e.target.value })}
                       placeholder="Ex: Culto de Doutrina e Ensino"
-                      className="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-xl text-white placeholder-slate-500 text-sm font-bold focus:border-indigo-500 outline-none"
+                      className="w-full px-3.5 py-2.5 bg-slate-950/70 border border-slate-700/90 rounded-xl text-white placeholder-slate-500 text-sm font-medium focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/15 outline-none transition-all"
                     />
                   </div>
 
                   <div className="grid grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-xs font-bold text-slate-300 uppercase mb-1">Data</label>
+                      <label className="block text-[11px] font-bold text-slate-300 uppercase tracking-[0.08em] mb-1.5">Data</label>
                       <input
                         type="date"
                         value={evtForm.data}
                         onChange={e => setEvtForm({ ...evtForm, data: e.target.value })}
-                        className="w-full px-3 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-white text-sm font-bold focus:border-indigo-500 outline-none"
+                        className="w-full px-3 py-2.5 bg-slate-950/70 border border-slate-700/90 rounded-xl text-white text-sm font-medium tabular-nums focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/15 outline-none transition-all"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-bold text-slate-300 uppercase mb-1">Horário</label>
+                      <label className="block text-[11px] font-bold text-slate-300 uppercase tracking-[0.08em] mb-1.5">Horário</label>
                       <input
                         type="time"
                         value={evtForm.hora}
                         onChange={e => setEvtForm({ ...evtForm, hora: e.target.value })}
-                        className="w-full px-3 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-white text-sm font-bold focus:border-indigo-500 outline-none"
+                        className="w-full px-3 py-2.5 bg-slate-950/70 border border-slate-700/90 rounded-xl text-white text-sm font-medium tabular-nums focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/15 outline-none transition-all"
                       />
                     </div>
                   </div>
 
-                  <div className="flex gap-2 pt-2">
+                  <div className="flex gap-2.5 pt-3 border-t border-slate-800">
                     <button
                       type="button"
                       onClick={() => { setQuickModal('none'); setView('secretaria_integrada'); }}
-                      className="flex-1 py-3 px-4 bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs rounded-xl transition-colors"
+                      className="flex-1 py-2.5 px-4 bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs rounded-xl transition-colors cursor-pointer"
                     >
                       Agenda Completa
                     </button>
                     <button
                       type="submit"
                       disabled={saving}
-                      className="flex-1 py-3 px-4 bg-indigo-600 hover:bg-indigo-500 text-white font-black text-xs rounded-xl transition-all shadow-lg shadow-indigo-600/30 flex items-center justify-center gap-2"
+                      className="flex-1 py-2.5 px-4 bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs rounded-xl transition-all flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
                     >
-                      {saving ? 'Gravando...' : <><Check size={16} /> Gravar Evento</>}
+                      {saving ? 'Gravando...' : <><Check size={15} /> Gravar Evento</>}
                     </button>
                   </div>
                 </form>
@@ -1031,29 +1035,29 @@ export function FloatingActionButton() {
               {/* ORAÇÃO RÁPIDO MODAL */}
               {quickModal === 'oracao' && (
                 <form onSubmit={handleSaveQuickOracao} className="space-y-4">
-                  <div className="flex items-center gap-3 mb-2">
-                    <div className="p-3 bg-rose-500/20 text-rose-400 rounded-2xl border border-rose-500/30">
-                      <HeartHandshake size={22} />
+                  <div className="flex items-center gap-3 pb-3 border-b border-slate-800">
+                    <div className="w-10 h-10 bg-rose-500/15 text-rose-400 rounded-xl border border-rose-500/25 flex items-center justify-center shrink-0">
+                      <HeartHandshake size={20} />
                     </div>
-                    <div>
-                      <h3 className="text-lg font-black text-white">Pedido de Oração</h3>
-                      <p className="text-xs text-slate-400 font-medium">Envio direto para os intercessores</p>
+                    <div className="pr-8">
+                      <h3 className="text-base font-bold text-white tracking-tight">Pedido de Oração</h3>
+                      <p className="text-xs text-slate-400">Envio direto para os intercessores</p>
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-slate-300 uppercase mb-1">Escreva seu pedido *</label>
+                    <label className="block text-[11px] font-bold text-slate-300 uppercase tracking-[0.08em] mb-1.5">Escreva seu pedido *</label>
                     <textarea
                       required
                       rows={3}
                       value={oracaoForm.pedido}
                       onChange={e => setOracaoForm({ ...oracaoForm, pedido: e.target.value })}
                       placeholder="Descreva seu pedido de oração (família, saúde, libertação, causas impossíveis)..."
-                      className="w-full p-3 bg-slate-800 border border-slate-700 rounded-xl text-white placeholder-slate-500 text-xs font-bold focus:border-rose-500 outline-none resize-none"
+                      className="w-full p-3 bg-slate-950/70 border border-slate-700/90 rounded-xl text-white placeholder-slate-500 text-sm font-medium focus:border-rose-500 focus:ring-4 focus:ring-rose-500/15 outline-none resize-none transition-all"
                     />
                   </div>
 
-                  <div className="flex items-center gap-2 bg-slate-800/60 p-3 rounded-xl border border-slate-700">
+                  <div className="flex items-center gap-2.5 bg-slate-950/60 p-3 rounded-xl border border-slate-800">
                     <input
                       type="checkbox"
                       id="sigiloso"
@@ -1061,25 +1065,25 @@ export function FloatingActionButton() {
                       onChange={e => setOracaoForm({ ...oracaoForm, sigiloso: e.target.checked })}
                       className="w-4 h-4 rounded text-rose-600 focus:ring-rose-500"
                     />
-                    <label htmlFor="sigiloso" className="text-xs font-bold text-slate-300 cursor-pointer">
+                    <label htmlFor="sigiloso" className="text-xs font-medium text-slate-300 cursor-pointer">
                       Pedido Sigiloso (Apenas Pastores)
                     </label>
                   </div>
 
-                  <div className="flex gap-2 pt-2">
+                  <div className="flex gap-2.5 pt-3 border-t border-slate-800">
                     <button
                       type="button"
                       onClick={() => setQuickModal('none')}
-                      className="flex-1 py-3 px-4 bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs rounded-xl transition-colors"
+                      className="flex-1 py-2.5 px-4 bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs rounded-xl transition-colors cursor-pointer"
                     >
                       Cancelar
                     </button>
                     <button
                       type="submit"
                       disabled={saving}
-                      className="flex-1 py-3 px-4 bg-rose-600 hover:bg-rose-500 text-white font-black text-xs rounded-xl transition-all shadow-lg shadow-rose-600/30 flex items-center justify-center gap-2"
+                      className="flex-1 py-2.5 px-4 bg-rose-600 hover:bg-rose-500 text-white font-semibold text-xs rounded-xl transition-all flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
                     >
-                      {saving ? 'Enviando...' : <><Send size={15} /> Enviar Pedido</>}
+                      {saving ? 'Enviando...' : <><Send size={14} /> Enviar Pedido</>}
                     </button>
                   </div>
                 </form>

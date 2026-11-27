@@ -183,51 +183,58 @@ const PortalFinanceiro = ({ user, db, isTesoureiro }) => {
 
     return (
         <div id="portal_financas" className="space-y-6 animate-entrance pb-10">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-                <h2 className="text-2xl font-black text-slate-800 flex items-center gap-3 mb-0"><DollarSign size={28} className="text-emerald-500"/> Meus Dízimos e Ofertas</h2>
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs">
+                <div className="flex items-center gap-3.5">
+                    <div className="w-11 h-11 rounded-xl bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200/70 dark:border-emerald-500/30 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                        <DollarSign size={22}/>
+                    </div>
+                    <div>
+                        <h2 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">Meus Dízimos e Ofertas</h2>
+                        <p className="text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5">Contribua via PIX, acompanhe comprovantes e emita seu informe anual.</p>
+                    </div>
+                </div>
                 <div className="flex items-center gap-2 flex-wrap self-start sm:self-auto">
                     <button 
                         onClick={() => setShowInformeIRPF(true)}
-                        className="flex items-center justify-center gap-2 px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs uppercase tracking-wider rounded-xl transition-all shadow-md shadow-emerald-600/20 hover:-translate-y-0.5 cursor-pointer"
+                        className="flex items-center justify-center gap-2 px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs uppercase tracking-wider rounded-xl transition-colors shadow-xs cursor-pointer"
                     >
-                        <Receipt size={16}/> Comprovante Anual IRPF
+                        <Receipt size={15}/> Comprovante Anual IRPF
                     </button>
                     {isTesoureiro && (
                         <button 
                             onClick={handleGerarRelatorioAuditoria}
-                            className="flex items-center justify-center gap-2 px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs uppercase tracking-wider rounded-xl transition-all shadow-md shadow-indigo-600/10 hover:-translate-y-0.5 cursor-pointer"
+                            className="flex items-center justify-center gap-2 px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs uppercase tracking-wider rounded-xl transition-colors shadow-xs cursor-pointer"
                         >
-                            <ShieldCheck size={16}/> Relatório de Auditoria (Mês Atual)
+                            <ShieldCheck size={15}/> Relatório de Auditoria (Mês Atual)
                         </button>
                     )}
                 </div>
             </div>
             
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div className="p-8 rounded-[2rem] bg-gradient-to-br from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 transition-all duration-500 text-white shadow-[0_4px_6px_-1px_rgba(0,0,0,0.1),0_2px_4px_-2px_rgba(0,0,0,0.1)] hover:shadow-[0_10px_15px_-3px_rgba(0,0,0,0.2)] hover:-translate-y-1 flex items-center justify-between border border-emerald-400/50 md:col-span-1">
-                    <div>
-                        <p className="text-emerald-100 text-xs font-bold uppercase tracking-widest mb-1">Total Reconhecido</p>
-                        <h3 className="text-3xl font-black truncate">R$ {totalContribuido.toFixed(2)}</h3>
+                <div className="p-6 sm:p-7 rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-700 text-white shadow-xs flex items-center justify-between border border-emerald-500/40 md:col-span-1">
+                    <div className="min-w-0">
+                        <p className="text-emerald-100 text-[11px] font-bold uppercase tracking-wider mb-1.5">Total Reconhecido</p>
+                        <h3 className="text-3xl font-black truncate tabular-nums tracking-tight">R$ {totalContribuido.toFixed(2)}</h3>
+                        <p className="text-[11px] text-emerald-100/80 font-medium mt-1.5 tabular-nums">{minhasContribuicoes.filter(f => f.status === 'pago').length} contribuição(ões)</p>
                     </div>
-                    <div className="p-4 bg-white/20 rounded-full backdrop-blur-sm shrink-0"><Heart size={28}/></div>
+                    <div className="p-3.5 bg-white/15 rounded-xl border border-white/20 shrink-0"><Heart size={24}/></div>
                 </div>
 
                 {/* --- MÓDULO INOVADOR DE PIX COM VALOR EXATO --- */}
-                <div className="md:col-span-2 bg-white hover:bg-gradient-to-br hover:from-white hover:to-emerald-50/50 rounded-[2rem] shadow-[0_4px_6px_-1px_rgba(0,0,0,0.1),0_2px_4px_-2px_rgba(0,0,0,0.1)] hover:shadow-[0_10px_15px_-3px_rgba(0,0,0,0.2)] hover:-translate-y-0.5 transition-all duration-500 border border-emerald-100 overflow-hidden relative group">
-                    <div className="absolute top-0 right-0 w-32 h-32 bg-emerald-50 rounded-bl-full pointer-events-none"></div>
-                    
-                    <div className="p-8 relative z-10">
+                <div className="md:col-span-2 bg-white dark:bg-slate-900 rounded-2xl shadow-xs border border-slate-200/80 dark:border-slate-800 overflow-hidden relative">
+                    <div className="p-6 sm:p-7 relative z-10">
                         {novaOferta.etapa === 1 ? (
                             <>
-                                <h3 className="font-black text-xl text-slate-800 flex items-center gap-2 mb-2">
-                                    <Zap size={20} className="text-emerald-500 fill-emerald-500"/> Realizar Contribuição (PIX)
+                                <h3 className="font-extrabold text-lg text-slate-900 dark:text-white flex items-center gap-2 mb-1">
+                                    <Zap size={18} className="text-emerald-500 fill-emerald-500"/> Realizar Contribuição (PIX)
                                 </h3>
-                                <p className="text-xs text-slate-500 font-medium mb-6">Preencha o valor e escolha o destino. O sistema irá gerar um código PIX com a quantia exata para o seu banco.</p>
+                                <p className="text-xs text-slate-500 dark:text-slate-400 font-medium mb-5">Preencha o valor e escolha o destino. O sistema irá gerar um código PIX com a quantia exata para o seu banco.</p>
                                 
-                                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-                                    <div className="space-y-4">
-                                        <div className="space-y-2">
-                                            <label className="text-[10px] font-bold text-slate-500 uppercase tracking-widest ml-1">Valor a Transferir</label>
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
+                                    <div className="space-y-3.5">
+                                        <div className="space-y-1.5">
+                                            <label className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider block">Valor a Transferir</label>
                                             <input 
                                                 type="text" 
                                                 inputMode="numeric"
@@ -238,12 +245,12 @@ const PortalFinanceiro = ({ user, db, isTesoureiro }) => {
                                                     const formatted = formatBRL(raw);
                                                     setNovaOferta({...novaOferta, valor: formatted});
                                                 }}
-                                                className="w-full bg-slate-50 border border-slate-200 rounded-xl py-3 px-4 text-emerald-600 font-black text-lg focus:border-emerald-500 outline-none shadow-inner"
+                                                className="w-full bg-slate-50/70 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 focus:bg-white dark:focus:bg-slate-800 rounded-xl py-2.5 px-4 text-emerald-600 dark:text-emerald-400 font-black text-lg focus:border-emerald-500 outline-none tabular-nums transition-colors"
                                             />
                                         </div>
                                         
-                                        {/* Botoões de Valores Rápidos (Presets) */}
-                                        <div className="flex flex-wrap gap-2 pt-1">
+                                        {/* Botões de Valores Rápidos (Presets) */}
+                                        <div className="flex flex-wrap gap-1.5 pt-0.5">
                                             {[20, 50, 100, 200, 500].map((val) => (
                                                 <button 
                                                     key={val}
@@ -252,7 +259,7 @@ const PortalFinanceiro = ({ user, db, isTesoureiro }) => {
                                                         const brixValue = formatBRL((val * 100).toString());
                                                         setNovaOferta(prev => ({...prev, valor: brixValue}));
                                                     }}
-                                                    className="px-3.5 py-1.5 bg-slate-100 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-200 hover:text-emerald-600 rounded-lg text-[11px] font-black tracking-tight text-slate-600 transition-all cursor-pointer"
+                                                    className="px-3 py-1.5 bg-slate-100 dark:bg-slate-800 hover:bg-emerald-50 dark:hover:bg-emerald-500/15 border border-slate-200 dark:border-slate-700 hover:border-emerald-300 dark:hover:border-emerald-500/40 hover:text-emerald-700 dark:hover:text-emerald-400 rounded-lg text-[11px] font-bold tracking-tight text-slate-600 dark:text-slate-300 transition-colors cursor-pointer tabular-nums"
                                                 >
                                                     R$ {val}
                                                 </button>
@@ -260,20 +267,20 @@ const PortalFinanceiro = ({ user, db, isTesoureiro }) => {
                                             <button 
                                                 type="button"
                                                 onClick={() => setNovaOferta(prev => ({...prev, valor: ''}))}
-                                                className="px-3.5 py-1.5 bg-rose-50 hover:bg-rose-100 border border-rose-100 hover:border-rose-200 text-rose-600 rounded-lg text-[11px] font-black tracking-tight transition-all cursor-pointer"
+                                                className="px-3 py-1.5 bg-rose-50 dark:bg-rose-500/10 hover:bg-rose-100 dark:hover:bg-rose-500/20 border border-rose-200/70 dark:border-rose-500/30 text-rose-600 dark:text-rose-400 rounded-lg text-[11px] font-bold tracking-tight transition-colors cursor-pointer"
                                             >
                                                 Limpar
                                             </button>
                                         </div>
                                     </div>
                                     
-                                    <div className="space-y-4">
-                                        <div className="space-y-2">
-                                            <label className="text-[10px] font-bold text-slate-500 uppercase tracking-widest ml-1">Destino / Categoria</label>
+                                    <div className="space-y-3.5">
+                                        <div className="space-y-1.5">
+                                            <label className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider block">Destino / Categoria</label>
                                             <select 
                                                 value={novaOferta.categoria}
                                                 onChange={(e) => setNovaOferta({...novaOferta, categoria: e.target.value || ""})}
-                                                className="w-full bg-slate-50 border border-slate-200 rounded-xl py-3.5 px-4 text-slate-700 font-black focus:border-[#10b981] outline-none shadow-sm cursor-pointer"
+                                                className="w-full bg-slate-50/70 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 focus:bg-white dark:focus:bg-slate-800 rounded-xl py-3 px-4 text-slate-800 dark:text-slate-100 font-bold text-sm focus:border-emerald-500 outline-none cursor-pointer transition-colors"
                                             >
                                                 <option value="Dízimo">Dízimo Mensal</option>
                                                 <option value="Oferta">Oferta Alçada</option>
@@ -282,41 +289,43 @@ const PortalFinanceiro = ({ user, db, isTesoureiro }) => {
                                             </select>
                                         </div>
 
-                                        <div className="space-y-2">
-                                            <label className="text-[10px] font-bold text-slate-500 uppercase tracking-widest ml-1">Observação / Descrição (Opcional)</label>
+                                        <div className="space-y-1.5">
+                                            <label className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider block">Observação / Descrição (Opcional)</label>
                                             <input 
                                                 type="text" 
                                                 placeholder="Ex: Dízimo de Maio, Oferta de Missões..."
                                                 value={novaOferta.descricao}
                                                 onChange={e => setNovaOferta({...novaOferta, descricao: e.target.value})}
-                                                className="w-full bg-slate-50 border border-slate-200 rounded-xl py-3.5 px-4 text-slate-800 text-xs font-bold focus:border-[#10b981] outline-none shadow-inner"
+                                                className="w-full bg-slate-50/70 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 focus:bg-white dark:focus:bg-slate-800 rounded-xl py-3 px-4 text-slate-800 dark:text-slate-100 text-xs font-semibold focus:border-emerald-500 outline-none transition-colors"
                                             />
                                         </div>
                                     </div>
                                 </div>
-                                <Button onClick={handleGerarPix} variant="success" className="w-full shadow-emerald-500/20 py-3.5 cursor-pointer flex items-center justify-center gap-2">
+                                <Button onClick={handleGerarPix} variant="success" className="w-full py-3 cursor-pointer flex items-center justify-center gap-2">
                                     <Zap size={16} /> Gerar Código PIX
                                 </Button>
                             </>
                         ) : (
                             <div className="flex flex-col md:flex-row items-center gap-6 animate-scale-in">
-                                <div className="bg-emerald-50 p-2 rounded-2xl shrink-0 border border-emerald-100 relative">
+                                <div className="bg-white p-2.5 rounded-2xl shrink-0 border border-emerald-200 dark:border-emerald-500/30 shadow-xs">
                                     <img src={`https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(novaOferta.payload)}&color=047857`} alt="QR Code PIX" className="w-32 h-32 object-contain rounded-xl"/>
                                 </div>
                                 <div className="flex-1 text-center md:text-left w-full">
-                                    <h3 className="font-black text-emerald-600 text-lg mb-1">PIX Pronto a Pagar</h3>
-                                    <p className="text-xs text-slate-500 font-bold mb-4 uppercase tracking-wider">{novaOferta.categoria} • <span className="text-slate-800">{formatBRL(novaOferta.valor)}</span></p>
+                                    <h3 className="font-extrabold text-emerald-600 dark:text-emerald-400 text-lg mb-1">PIX Pronto a Pagar</h3>
+                                    <p className="text-xs text-slate-500 dark:text-slate-400 font-bold mb-4 uppercase tracking-wider tabular-nums">
+                                        {novaOferta.categoria} · <span className="text-slate-900 dark:text-white">{formatBRL(novaOferta.valor)}</span>
+                                    </p>
                                     
-                                    <Button onClick={copyPix} variant="secondary" className="w-full justify-center mb-3 bg-slate-100 hover:bg-slate-200 border-slate-200 text-slate-700">
+                                    <Button onClick={copyPix} variant="secondary" className="w-full justify-center mb-2.5">
                                         <Copy size={16}/> Copiar "PIX Copia e Cola"
                                     </Button>
                                     
-                                    <Button onClick={handleConfirmarPagamento} disabled={isSaving} variant="success" className="w-full justify-center shadow-emerald-500/30 bg-gradient-to-r from-emerald-500 to-teal-600">
+                                    <Button onClick={handleConfirmarPagamento} disabled={isSaving} variant="success" className="w-full justify-center">
                                         {isSaving ? <Loader2 size={18} className="animate-spin"/> : <CheckCircle size={18}/>} 
                                         {isSaving ? 'A Notificar...' : 'Já Paguei! (Notificar Tesouraria)'}
                                     </Button>
                                     
-                                    <button onClick={() => setNovaOferta({...novaOferta, etapa: 1})} className="w-full mt-3 text-[10px] font-bold text-slate-400 hover:text-rose-500 uppercase tracking-widest transition-colors">
+                                    <button onClick={() => setNovaOferta({...novaOferta, etapa: 1})} className="w-full mt-3 text-[11px] font-bold text-slate-400 hover:text-rose-500 uppercase tracking-wider transition-colors cursor-pointer">
                                         Cancelar / Voltar
                                     </button>
                                 </div>
@@ -326,53 +335,53 @@ const PortalFinanceiro = ({ user, db, isTesoureiro }) => {
                 </div>
             </div>
 
-            <div className="bg-white hover:bg-gradient-to-br hover:from-white hover:to-slate-50 transition-all duration-500 rounded-3xl shadow-[0_4px_6px_-1px_rgba(0,0,0,0.1),0_2px_4px_-2px_rgba(0,0,0,0.1)] hover:shadow-[0_10px_15px_-3px_rgba(0,0,0,0.2)] border border-slate-100 p-8 overflow-hidden">
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+            <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-xs border border-slate-200/80 dark:border-slate-800 p-5 sm:p-6 overflow-hidden">
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
                     <div>
-                        <h3 className="font-bold text-slate-700 text-lg">Meu Histórico Financeiro</h3>
-                        <p className="text-xs text-slate-400">Verifique os registos das suas contribuições</p>
+                        <h3 className="font-extrabold text-slate-900 dark:text-white text-base sm:text-lg">Meu Histórico Financeiro</h3>
+                        <p className="text-xs text-slate-500 dark:text-slate-400">Verifique os registos das suas contribuições</p>
                     </div>
-                    <div className="flex items-center gap-2">
-                        <div className="relative">
-                            <Search className="absolute left-3 top-2.5 text-slate-400" size={16}/>
+                    <div className="flex items-center gap-2 flex-wrap">
+                        <div className="relative flex-1 sm:flex-none">
+                            <Search className="absolute left-3 top-2.5 text-slate-400" size={15}/>
                             <input 
                                 type="text" 
                                 placeholder="Buscar dízimo, oferta ou valor..." 
                                 value={buscaTermo} 
                                 onChange={e => setBuscaTermo(e.target.value)} 
-                                className="pl-9 pr-8 py-2 border border-slate-200 rounded-xl w-64 text-sm outline-none focus:border-emerald-500 shadow-sm bg-white"
+                                className="pl-9 pr-8 py-2 border border-slate-200 dark:border-slate-700 rounded-xl w-full sm:w-64 text-sm outline-none focus:border-emerald-500 bg-slate-50/70 dark:bg-slate-800/80 focus:bg-white dark:focus:bg-slate-800 text-slate-900 dark:text-slate-100 transition-colors"
                             />
                             {buscaTermo && (
-                                <button onClick={() => setBuscaTermo('')} className="absolute right-2.5 top-2.5 text-slate-400 hover:text-rose-500">
+                                <button onClick={() => setBuscaTermo('')} className="absolute right-2.5 top-2.5 text-slate-400 hover:text-rose-500 cursor-pointer">
                                     <X size={14}/>
                                 </button>
                             )}
                         </div>
-                        <span className="bg-emerald-50 text-emerald-600 text-[10px] font-black px-2.5 py-1.5 rounded-lg uppercase tracking-widest border border-emerald-100">Transações</span>
+                        <span className="bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 text-[10px] font-bold px-2.5 py-1.5 rounded-lg uppercase tracking-wider border border-emerald-200/70 dark:border-emerald-500/30">Transações</span>
                     </div>
                 </div>
 
                 {/* CARD DE RESUMO DINÂMICO NO TOPO DA TABELA */}
-                <div className="bg-emerald-50 bg-opacity-40 border border-emerald-100 rounded-2xl p-4 mb-5 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm">
+                <div className="bg-emerald-50/60 dark:bg-emerald-500/10 border border-emerald-200/70 dark:border-emerald-500/20 rounded-xl p-4 mb-5 flex flex-col sm:flex-row items-center justify-between gap-4">
                     <div className="flex items-center gap-3">
-                        <span className="p-2.5 bg-emerald-500 text-white rounded-xl shadow-md shadow-emerald-500/10">
-                            <TrendingUp size={18}/>
+                        <span className="p-2.5 bg-emerald-600 text-white rounded-xl shrink-0">
+                            <TrendingUp size={17}/>
                         </span>
                         <div>
-                            <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest leading-none mb-1">Soma dos Valores Filtrados</p>
-                            <p className="text-xs text-slate-500">Valor total atualizado conforme o filtro ou pesquisa em tempo real</p>
+                            <p className="text-[10px] font-bold text-emerald-700 dark:text-emerald-400 uppercase tracking-wider leading-none mb-1">Soma dos Valores Filtrados</p>
+                            <p className="text-xs text-slate-600 dark:text-slate-400">Valor total atualizado conforme o filtro ou pesquisa em tempo real</p>
                         </div>
                     </div>
-                    <div className="text-right flex flex-col items-center sm:items-end">
-                        <span className="text-xl font-black text-emerald-600 leading-none">R$ {somaFiltrada.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
-                        <span className="text-[10px] text-slate-400 font-bold mt-1.5">{minhasContribuicoesFiltradas.length} lançado(s)</span>
+                    <div className="text-right flex flex-col items-center sm:items-end tabular-nums">
+                        <span className="text-xl font-black text-emerald-700 dark:text-emerald-400 leading-none">R$ {somaFiltrada.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+                        <span className="text-[11px] text-slate-500 dark:text-slate-400 font-semibold mt-1">{minhasContribuicoesFiltradas.length} lançado(s)</span>
                     </div>
                 </div>
 
                 {minhasContribuicoesFiltradas.length > 0 ? (
                     <div className="overflow-x-auto">
                         <table className="w-full text-left text-sm">
-                            <thead className="text-[10px] uppercase font-bold text-slate-400 border-b border-slate-100">
+                            <thead className="text-[11px] uppercase font-bold text-slate-400 dark:text-slate-500 border-b border-slate-200/80 dark:border-slate-800">
                                 <tr>
                                     <th className="pb-3 pr-4">Data</th>
                                     <th className="pb-3 pr-4">Tipo/Categoria</th>
@@ -381,48 +390,48 @@ const PortalFinanceiro = ({ user, db, isTesoureiro }) => {
                                     <th className="pb-3 text-center">Ação</th>
                                 </tr>
                             </thead>
-                            <tbody className="divide-y divide-slate-50">
+                            <tbody className="divide-y divide-slate-100 dark:divide-slate-800/80">
                                 {minhasContribuicoesFiltradas.map((f, i) => {
                                     const pendenteValidacao = f.conciliado === false;
                                     return (
-                                    <tr key={i} className="hover:bg-slate-50 transition-colors">
-                                        <td className="py-4 pr-4 font-medium text-slate-600 whitespace-nowrap">{formatDateLocal(f.data_competencia)}</td>
-                                        <td className="py-4 pr-4">
-                                            <span className="font-bold text-slate-800 block leading-tight">{f.categoria}</span>
-                                            <span className="text-[9px] text-slate-500 font-bold uppercase">{f.forma_pagamento || 'PIX'}</span>
+                                    <tr key={i} className="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
+                                        <td className="py-3.5 pr-4 font-medium text-slate-600 dark:text-slate-300 whitespace-nowrap tabular-nums">{formatDateLocal(f.data_competencia)}</td>
+                                        <td className="py-3.5 pr-4">
+                                            <span className="font-bold text-slate-900 dark:text-white block leading-tight">{f.categoria}</span>
+                                            <span className="text-[10px] text-slate-500 dark:text-slate-400 font-semibold uppercase">{f.forma_pagamento || 'PIX'}</span>
                                         </td>
-                                        <td className="py-4 pr-4 text-right font-black text-emerald-600 whitespace-nowrap">R$ {parseFloat(f.valor).toFixed(2)}</td>
-                                        <td className="py-4 text-center">
+                                        <td className="py-3.5 pr-4 text-right font-black text-emerald-600 dark:text-emerald-400 whitespace-nowrap tabular-nums">R$ {parseFloat(f.valor).toFixed(2)}</td>
+                                        <td className="py-3.5 text-center">
                                             {pendenteValidacao ? (
-                                                <span className="inline-flex items-center gap-1 text-[9px] font-black uppercase bg-slate-100 text-slate-500 px-2 py-1 rounded border border-slate-200">
+                                                <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase bg-amber-50 dark:bg-amber-500/15 text-amber-700 dark:text-amber-400 px-2 py-1 rounded-md border border-amber-200/70 dark:border-amber-500/30">
                                                     <Clock size={10}/> Em Análise
                                                 </span>
                                             ) : (
-                                                <span className="inline-flex items-center gap-1 text-[9px] font-black uppercase bg-emerald-50 text-emerald-600 px-2 py-1 rounded border border-emerald-200">
+                                                <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 px-2 py-1 rounded-md border border-emerald-200/70 dark:border-emerald-500/30">
                                                     <CheckCheck size={10}/> Confirmado
                                                 </span>
                                             )}
                                         </td>
-                                        <td className="py-4 text-center">
+                                        <td className="py-3.5 text-center">
                                             <div className="flex items-center justify-center gap-2">
                                                 {f.comprovante ? (
                                                     <button
                                                         onClick={() => downloadComprovante(f.comprovante, f.categoria)}
-                                                        className="inline-flex items-center gap-1 text-xs font-bold text-indigo-600 hover:text-indigo-800 bg-indigo-50 hover:bg-indigo-100 px-2.5 py-1.5 rounded-xl border border-indigo-100 transition-colors shadow-sm select-none"
+                                                        className="inline-flex items-center gap-1 text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-300 bg-indigo-50 dark:bg-indigo-500/15 hover:bg-indigo-100 dark:hover:bg-indigo-500/25 px-2.5 py-1.5 rounded-lg border border-indigo-200/70 dark:border-indigo-500/30 transition-colors select-none cursor-pointer"
                                                         title="Ver Comprovante"
                                                     >
                                                         <Eye size={13} />
                                                         <span>Ver</span>
                                                     </button>
                                                 ) : (
-                                                    <span className="text-[10px] text-slate-400 font-medium italic">Sem anexo</span>
+                                                    <span className="text-[11px] text-slate-400 dark:text-slate-500 font-medium italic">Sem anexo</span>
                                                 )}
 
                                                 {pendenteValidacao && (
                                                     <>
                                                         <label
                                                             htmlFor={`replace-file-${f.id || i}`}
-                                                            className="inline-flex items-center gap-1 text-xs font-bold text-emerald-600 hover:text-emerald-800 bg-emerald-50 hover:bg-emerald-100 px-2.5 py-1.5 rounded-xl border border-emerald-100 cursor-pointer transition-colors shadow-sm select-none"
+                                                            className="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 dark:text-emerald-400 hover:text-emerald-800 bg-emerald-50 dark:bg-emerald-500/15 hover:bg-emerald-100 dark:hover:bg-emerald-500/25 px-2.5 py-1.5 rounded-lg border border-emerald-200/70 dark:border-emerald-500/30 cursor-pointer transition-colors select-none"
                                                             title={f.comprovante ? "Substituir Comprovante" : "Anexar Comprovante"}
                                                         >
                                                             <Upload size={13} />
@@ -447,14 +456,14 @@ const PortalFinanceiro = ({ user, db, isTesoureiro }) => {
                     </div>
                 ) : (
                     <div className="text-center py-10 flex flex-col items-center">
-                        <Receipt size={40} className="text-[#444] mb-3"/>
-                        <p className="text-[#A0A0A0] text-sm font-bold">Nenhum registo de contribuição encontrado.</p>
+                        <Receipt size={38} className="text-slate-300 dark:text-slate-700 mb-3"/>
+                        <p className="text-slate-500 dark:text-slate-400 text-sm font-bold">Nenhum registo de contribuição encontrado.</p>
                     </div>
                 )}
             </div>
 
-            <div className="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 overflow-hidden mt-6">
-                <h3 className="font-bold text-slate-700 mb-6">Minhas Campanhas e Carnês</h3>
+            <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-xs border border-slate-200/80 dark:border-slate-800 p-5 sm:p-6 overflow-hidden">
+                <h3 className="font-extrabold text-slate-900 dark:text-white text-base mb-5">Minhas Campanhas e Carnês</h3>
                 {meusCarnes.length > 0 ? (
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         {meusCarnes.map(carne => {
@@ -463,18 +472,18 @@ const PortalFinanceiro = ({ user, db, isTesoureiro }) => {
                             const perc = totalEsperado > 0 ? Math.round((totalPago / totalEsperado) * 100) : 0;
                             
                             return (
-                                <div key={carne.id} className="p-4 border border-slate-200 rounded-2xl bg-slate-50">
-                                    <h4 className="font-black text-slate-800 uppercase tracking-widest text-xs mb-2">{carne.titulo}</h4>
-                                    <div className="flex justify-between items-end mb-2">
-                                        <span className="text-sm font-bold text-slate-700">R$ {totalPago.toFixed(2)} <span className="text-[10px] font-normal text-slate-500">de R$ {totalEsperado.toFixed(2)}</span></span>
-                                        <span className="text-xs font-black text-emerald-600">{perc}%</span>
+                                <div key={carne.id} className="p-4 border border-slate-200/80 dark:border-slate-800 rounded-xl bg-slate-50/70 dark:bg-slate-800/40">
+                                    <h4 className="font-extrabold text-slate-900 dark:text-white uppercase tracking-wider text-xs mb-2">{carne.titulo}</h4>
+                                    <div className="flex justify-between items-end mb-2 tabular-nums">
+                                        <span className="text-sm font-bold text-slate-800 dark:text-slate-200">R$ {totalPago.toFixed(2)} <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">de R$ {totalEsperado.toFixed(2)}</span></span>
+                                        <span className="text-xs font-black text-emerald-600 dark:text-emerald-400">{perc}%</span>
                                     </div>
-                                    <div className="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden mb-3">
-                                        <div className="h-full bg-emerald-500" style={{ width: `${perc}%` }}></div>
+                                    <div className="w-full h-1.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden mb-3">
+                                        <div className="h-full bg-emerald-500 rounded-full" style={{ width: `${perc}%` }}></div>
                                     </div>
-                                    <div className="flex flex-wrap gap-1">
+                                    <div className="flex flex-wrap gap-1.5">
                                         {(carne.parcelas || []).map((p, idx) => (
-                                            <div key={idx} className={`text-[8px] font-bold px-1.5 py-0.5 rounded border ${p.status === 'pago' ? 'bg-emerald-50 text-emerald-600 border-emerald-200' : 'bg-white text-slate-400 border-slate-200'}`} title={`Vencimento: ${formatDateLocal(p.vencimento)}`}>
+                                            <div key={idx} className={`text-[9px] font-bold px-2 py-0.5 rounded-md border tabular-nums ${p.status === 'pago' ? 'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border-emerald-200 dark:border-emerald-500/30' : 'bg-white dark:bg-slate-900 text-slate-400 dark:text-slate-500 border-slate-200 dark:border-slate-700'}`} title={`Vencimento: ${formatDateLocal(p.vencimento)}`}>
                                                 P{p.numero}
                                             </div>
                                         ))}
@@ -485,8 +494,8 @@ const PortalFinanceiro = ({ user, db, isTesoureiro }) => {
                     </div>
                 ) : (
                     <div className="text-center py-8 flex flex-col items-center">
-                        <CreditCard size={40} className="text-slate-300 mb-3"/>
-                        <p className="text-slate-500 text-sm font-bold">Nenhum carnê ou campanha ativa.</p>
+                        <CreditCard size={36} className="text-slate-300 dark:text-slate-700 mb-3"/>
+                        <p className="text-slate-500 dark:text-slate-400 text-sm font-bold">Nenhum carnê ou campanha ativa.</p>
                     </div>
                 )}
             </div>
@@ -494,7 +503,7 @@ const PortalFinanceiro = ({ user, db, isTesoureiro }) => {
             {/* MODAL INFORME ANUAL DE RENDIMENTOS / IRPF NO PORTAL DO MEMBRO */}
             {showInformeIRPF && (
                 <div className="fixed inset-0 bg-slate-950/70 z-[11000] overflow-y-auto p-4 md:p-8 backdrop-blur-xs flex justify-center items-start">
-                    <div className="w-full max-w-5xl bg-slate-100 dark:bg-slate-900 rounded-3xl shadow-2xl p-4 md:p-6 my-auto">
+                    <div className="w-full max-w-5xl bg-slate-100 dark:bg-slate-900 rounded-2xl shadow-2xl p-4 md:p-6 my-auto border border-slate-200/80 dark:border-slate-800">
                         <InformeRendimentosIRPF isPortalView={true} initialMembroId={user?.id} onClose={() => setShowInformeIRPF(false)} />
                     </div>
                 </div>

@@ -98,23 +98,23 @@ const ModuleAuditoria = memo(() => {
     };
 
     const columns = [
-        { header: 'Data/Hora', key: 'data_hora', render: l => { const d = new Date(l.data_hora); return <div className="text-xs"><b>{d.toLocaleDateString('pt-BR')}</b><br/><span className="text-slate-400">{d.toLocaleTimeString('pt-BR')}</span></div>; } },
-        { header: 'Usuário', key: 'usuario_nome', render: l => <span className="font-bold text-slate-700 uppercase">{l.usuario_nome}</span> },
+        { header: 'Data/Hora', key: 'data_hora', render: l => { const d = new Date(l.data_hora); return <div className="text-xs tabular-nums"><strong className="text-slate-900 dark:text-slate-100">{d.toLocaleDateString('pt-BR')}</strong><br/><span className="text-slate-500 dark:text-slate-400">{d.toLocaleTimeString('pt-BR')}</span></div>; } },
+        { header: 'Usuário', key: 'usuario_nome', render: l => <span className="font-semibold text-slate-800 dark:text-slate-200">{l.usuario_nome}</span> },
         { header: 'Ação', key: 'acao', render: l => {
             const colors = {
-                'CRIAÇÃO': 'bg-emerald-100 text-emerald-700 border-emerald-200',
-                'EDIÇÃO': 'bg-blue-100 text-blue-700 border-blue-200',
-                'EXCLUSÃO_LÓGICA': 'bg-amber-100 text-amber-700 border-amber-200',
-                'RESTAURAÇÃO': 'bg-indigo-100 text-indigo-700 border-indigo-200',
-                'EXCLUSÃO_PERMANENTE': 'bg-rose-100 text-rose-700 border-rose-200',
-                'BAIXA_FINANCEIRA': 'bg-teal-100 text-teal-700 border-teal-200',
-                'BAIXA_CARNE': 'bg-teal-100 text-teal-700 border-teal-200',
-                'LOGIN': 'bg-slate-100 text-slate-700 border-slate-200'
+                'CRIAÇÃO': 'text-emerald-700 dark:text-emerald-400',
+                'EDIÇÃO': 'text-blue-700 dark:text-blue-400',
+                'EXCLUSÃO_LÓGICA': 'text-amber-700 dark:text-amber-400',
+                'RESTAURAÇÃO': 'text-indigo-700 dark:text-indigo-400',
+                'EXCLUSÃO_PERMANENTE': 'text-rose-700 dark:text-rose-400',
+                'BAIXA_FINANCEIRA': 'text-teal-700 dark:text-teal-400',
+                'BAIXA_CARNE': 'text-teal-700 dark:text-teal-400',
+                'LOGIN': 'text-slate-700 dark:text-slate-300'
             };
-            return <span className={`text-[10px] font-black px-2 py-1 rounded-md border shadow-sm uppercase ${colors[l.acao] || 'bg-slate-100 text-slate-700'}`}>{l.acao.replace('_', ' ')}</span>;
+            return <span className={`text-xs font-semibold ${colors[l.acao] || 'text-slate-700 dark:text-slate-300'}`}>{l.acao.replace('_', ' ')}</span>;
         } },
-        { header: 'Módulo/Tabela', key: 'tipo_item', render: l => <span className="text-xs uppercase tracking-wider text-slate-500 font-bold">{l.tipo_item}</span> },
-        { header: 'Detalhes', key: 'detalhes', render: l => <span className="text-sm text-slate-600 font-medium">{l.detalhes}</span> }
+        { header: 'Módulo/Tabela', key: 'tipo_item', render: l => <span className="text-xs text-slate-500 dark:text-slate-400 font-medium capitalize">{l.tipo_item}</span> },
+        { header: 'Detalhes', key: 'detalhes', render: l => <span className="text-xs text-slate-700 dark:text-slate-300">{l.detalhes}</span> }
     ];
 
     // Compute diff data for the modal
@@ -149,12 +149,18 @@ const ModuleAuditoria = memo(() => {
     }, [selectedLog, db]);
 
     return (
-        <div className="h-full flex flex-col space-y-6 animate-entrance">
-            <div className="flex items-center gap-3">
-                <div className="p-3 bg-slate-800 rounded-2xl text-white shadow-sm"><ShieldCheck size={28}/></div>
-                <div>
-                    <h2 className="text-3xl font-black text-slate-800 tracking-tight">Auditoria & Logs</h2>
-                    <p className="text-sm text-slate-500 font-medium">Rastreamento de atividades e alterações de dados no sistema.</p>
+        <div className="h-full flex flex-col space-y-5 animate-entrance">
+            <div className="flex flex-wrap justify-between items-center gap-4 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs">
+                <div className="flex items-center gap-3.5">
+                    <div className="w-12 h-12 bg-slate-900 dark:bg-slate-800 rounded-xl text-white border border-slate-800 dark:border-slate-700 flex items-center justify-center shrink-0">
+                        <ShieldCheck size={24}/>
+                    </div>
+                    <div>
+                        <h2 className="text-2xl font-bold text-slate-900 dark:text-slate-100 tracking-tight">Auditoria & Logs</h2>
+                        <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 tabular-nums">
+                            Rastreamento de atividades e alterações de dados no sistema · {logsOrdenados.length} {logsOrdenados.length === 1 ? 'registro' : 'registros'}
+                        </p>
+                    </div>
                 </div>
             </div>
             
@@ -171,10 +177,10 @@ const ModuleAuditoria = memo(() => {
                             <Button 
                                 onClick={() => handleShowDiff(l)} 
                                 variant="secondary" 
-                                className="flex items-center gap-1 py-1.5 px-3 text-xs font-black shadow-sm"
+                                className="flex items-center gap-1.5 py-1.5 px-3 text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer"
                                 title="Ver Alterações Detalhadas"
                             >
-                                <GitBranch size={14} className="text-indigo-600"/> DIFF
+                                <GitBranch size={13} className="text-indigo-600 dark:text-indigo-400"/> DIFF
                             </Button>
                         );
                     }} 
@@ -184,72 +190,73 @@ const ModuleAuditoria = memo(() => {
 
             {/* Visual Diff Checker Modal */}
             {selectedLog && diffData && (
-                <div className="fixed inset-0 bg-slate-900/80 z-[10000] flex items-center justify-center p-4 backdrop-blur-sm animate-fade-in">
-                    <div className="bg-white rounded-3xl w-full max-w-3xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col animate-scale-up border border-slate-100">
+                <div className="fixed inset-0 bg-slate-950/75 z-[10000] flex items-center justify-center p-4 backdrop-blur-xs animate-fade-in">
+                    <div className="bg-white dark:bg-slate-900 rounded-2xl w-full max-w-3xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col border border-slate-200 dark:border-slate-800">
                         {/* Modal Header */}
-                        <div className="bg-slate-900 text-white px-6 py-5 flex justify-between items-center relative">
+                        <div className="bg-slate-900 dark:bg-slate-950 text-white px-6 py-4 flex justify-between items-center border-b border-slate-800">
                             <div className="flex items-center gap-3">
                                 <div className="p-2 bg-white/10 rounded-xl text-indigo-400">
-                                    <GitBranch size={22}/>
+                                    <GitBranch size={20}/>
                                 </div>
                                 <div>
-                                    <h3 className="text-lg font-black uppercase tracking-wide">Visualizador de Alterações</h3>
-                                    <p className="text-[10px] text-slate-400 font-mono">ID do Registro: {selectedLog.item_id || 'N/A'}</p>
+                                    <h3 className="text-base font-bold">Visualizador de Alterações</h3>
+                                    <p className="text-xs text-slate-400 font-mono tabular-nums">ID do Registro: {selectedLog.item_id || 'N/A'}</p>
                                 </div>
                             </div>
                             <button 
                                 onClick={() => setSelectedLog(null)} 
-                                className="p-2 hover:bg-white/10 rounded-xl transition-colors text-slate-400 hover:text-white"
+                                className="p-2 hover:bg-white/10 rounded-xl transition-colors text-slate-400 hover:text-white cursor-pointer"
+                                aria-label="Fechar modal"
                             >
-                                <X size={20}/>
+                                <X size={18}/>
                             </button>
                         </div>
 
                         {/* Log Metadata Header */}
-                        <div className="bg-slate-50 border-b border-slate-100 px-6 py-4 grid grid-cols-2 md:grid-cols-4 gap-4 text-xs">
+                        <div className="bg-slate-50/80 dark:bg-slate-800/60 border-b border-slate-200/80 dark:border-slate-800 px-6 py-4 grid grid-cols-2 md:grid-cols-4 gap-4 text-xs">
                             <div className="space-y-1">
-                                <span className="text-slate-400 font-bold uppercase tracking-wider block text-[9px]">Ação Executada</span>
-                                <span className="font-extrabold text-slate-800 text-sm uppercase">{selectedLog.acao.replace('_', ' ')}</span>
+                                <span className="text-slate-500 dark:text-slate-400 font-medium block text-[11px]">Ação Executada</span>
+                                <span className="font-bold text-slate-900 dark:text-slate-100 text-xs">{selectedLog.acao.replace('_', ' ')}</span>
                             </div>
                             <div className="space-y-1">
-                                <span className="text-slate-400 font-bold uppercase tracking-wider block text-[9px]">Operador</span>
-                                <span className="font-bold text-slate-700 flex items-center gap-1 text-sm">
-                                    <User size={14} className="text-slate-400" /> {selectedLog.usuario_nome}
+                                <span className="text-slate-500 dark:text-slate-400 font-medium block text-[11px]">Operador</span>
+                                <span className="font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-1.5 text-xs">
+                                    <User size={13} className="text-slate-400 shrink-0" /> {selectedLog.usuario_nome}
                                 </span>
                             </div>
                             <div className="space-y-1">
-                                <span className="text-slate-400 font-bold uppercase tracking-wider block text-[9px]">Data & Hora</span>
-                                <span className="font-bold text-slate-700 flex items-center gap-1 text-sm">
-                                    <Clock size={14} className="text-slate-400" /> {new Date(selectedLog.data_hora).toLocaleString('pt-BR')}
+                                <span className="text-slate-500 dark:text-slate-400 font-medium block text-[11px]">Data & Hora</span>
+                                <span className="font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-1.5 text-xs tabular-nums">
+                                    <Clock size={13} className="text-slate-400 shrink-0" /> {new Date(selectedLog.data_hora).toLocaleString('pt-BR')}
                                 </span>
                             </div>
                             <div className="space-y-1">
-                                <span className="text-slate-400 font-bold uppercase tracking-wider block text-[9px]">Tabela / Módulo</span>
-                                <span className="font-extrabold text-indigo-650 bg-indigo-50 border border-indigo-100/50 py-0.5 px-2 rounded-md text-[11px] uppercase tracking-wider inline-block">
+                                <span className="text-slate-500 dark:text-slate-400 font-medium block text-[11px]">Tabela / Módulo</span>
+                                <span className="font-semibold text-indigo-600 dark:text-indigo-400 text-xs capitalize inline-block">
                                     {selectedLog.tipo_item}
                                 </span>
                             </div>
                         </div>
 
                         {/* Content Scroll Area */}
-                        <div className="flex-1 overflow-y-auto p-6 space-y-6">
+                        <div className="flex-1 overflow-y-auto p-6 space-y-5 custom-scrollbar">
                             {/* Short Summary Description */}
-                            <div className="flex items-start gap-3 bg-indigo-50/40 border border-indigo-100/30 rounded-2xl p-4">
-                                <Info size={18} className="text-indigo-500 shrink-0 mt-0.5" />
+                            <div className="flex items-start gap-3 bg-indigo-50/60 dark:bg-indigo-950/40 border border-indigo-200/60 dark:border-indigo-800/60 rounded-xl p-4">
+                                <Info size={16} className="text-indigo-600 dark:text-indigo-400 shrink-0 mt-0.5" />
                                 <div className="space-y-1 text-xs">
-                                    <span className="font-black text-indigo-900 uppercase tracking-wide block">Descrição Sumária:</span>
-                                    <p className="text-slate-600 font-medium leading-relaxed">{selectedLog.detalhes}</p>
+                                    <span className="font-bold text-indigo-900 dark:text-indigo-200 block">Descrição Sumária</span>
+                                    <p className="text-slate-700 dark:text-slate-300 leading-relaxed">{selectedLog.detalhes}</p>
                                 </div>
                             </div>
 
                             {/* Diff Table */}
-                            <div className="border border-slate-200/60 rounded-2xl overflow-hidden bg-white shadow-sm">
-                                <div className="bg-slate-100/85 border-b border-slate-200/60 px-4 py-3 grid grid-cols-3 gap-4 text-[10px] font-black uppercase text-slate-500 tracking-wider">
+                            <div className="border border-slate-200/80 dark:border-slate-800 rounded-xl overflow-hidden bg-white dark:bg-slate-900">
+                                <div className="bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200/80 dark:border-slate-800 px-4 py-3 grid grid-cols-3 gap-4 text-xs font-bold text-slate-600 dark:text-slate-300">
                                     <div>Campo / Propriedade</div>
                                     <div>Estado Anterior</div>
                                     <div>Novo Estado</div>
                                 </div>
-                                <div className="divide-y divide-slate-100">
+                                <div className="divide-y divide-slate-100 dark:divide-slate-800">
                                     {diffData.fields.map((fieldObj, i) => {
                                         const { field, antesVal, depoisVal, changed } = fieldObj;
                                         
@@ -259,13 +266,13 @@ const ModuleAuditoria = memo(() => {
                                         // Format value based on field type
                                         const formatVal = (v: any) => {
                                             if (v === null || v === undefined || v === '') {
-                                                return <span className="text-slate-350 font-medium italic">Vazio</span>;
+                                                return <span className="text-slate-400 dark:text-slate-500 italic">Vazio</span>;
                                             }
                                             if (typeof v === 'boolean') {
                                                 return v ? 'SIM' : 'NÃO';
                                             }
                                             if (field === 'valor') {
-                                                return `R$ ${Number(v).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`;
+                                                return <span className="tabular-nums">R$ {Number(v).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</span>;
                                             }
                                             return String(v);
                                         };
@@ -274,34 +281,33 @@ const ModuleAuditoria = memo(() => {
                                             <div 
                                                 key={i} 
                                                 className={`px-4 py-3 grid grid-cols-1 md:grid-cols-3 gap-2 md:gap-4 items-center text-xs transition-colors ${
-                                                    changed ? 'bg-amber-50/20' : ''
+                                                    changed ? 'bg-amber-50/40 dark:bg-amber-950/20' : ''
                                                 }`}
                                             >
                                                 {/* Field Name */}
-                                                <div className="font-bold text-slate-500 flex items-center gap-1.5">
-                                                    <span className={`w-1.5 h-1.5 rounded-full ${changed ? 'bg-amber-500' : 'bg-slate-300'}`}></span>
+                                                <div className="font-semibold text-slate-700 dark:text-slate-300">
                                                     {displayField}
                                                 </div>
 
                                                 {/* Estado Anterior (Red highlight if changed) */}
                                                 <div className="font-medium">
                                                     {changed ? (
-                                                        <span className="inline-flex items-center gap-1 bg-rose-50 border border-rose-100 text-rose-700 px-2 py-1 rounded-lg font-bold line-through">
+                                                        <span className="inline-flex items-center gap-1.5 bg-rose-50 dark:bg-rose-950/50 border border-rose-200/80 dark:border-rose-800/60 text-rose-700 dark:text-rose-300 px-2 py-1 rounded-lg font-semibold line-through">
                                                             <ArrowDownCircle size={12} className="shrink-0" /> {formatVal(antesVal)}
                                                         </span>
                                                     ) : (
-                                                        <span className="text-slate-600">{formatVal(antesVal)}</span>
+                                                        <span className="text-slate-600 dark:text-slate-400">{formatVal(antesVal)}</span>
                                                     )}
                                                 </div>
 
                                                 {/* Estado Novo (Green highlight if changed) */}
                                                 <div className="font-medium">
                                                     {changed ? (
-                                                        <span className="inline-flex items-center gap-1 bg-emerald-50 border border-emerald-100 text-emerald-700 px-2 py-1 rounded-lg font-bold">
+                                                        <span className="inline-flex items-center gap-1.5 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200/80 dark:border-emerald-800/60 text-emerald-700 dark:text-emerald-300 px-2 py-1 rounded-lg font-semibold">
                                                             <ArrowUpCircle size={12} className="shrink-0" /> {formatVal(depoisVal)}
                                                         </span>
                                                     ) : (
-                                                        <span className="text-slate-600">{formatVal(depoisVal)}</span>
+                                                        <span className="text-slate-600 dark:text-slate-400">{formatVal(depoisVal)}</span>
                                                     )}
                                                 </div>
                                             </div>
@@ -309,7 +315,7 @@ const ModuleAuditoria = memo(() => {
                                     })}
 
                                     {diffData.fields.length === 0 && (
-                                        <div className="p-6 text-center text-xs text-slate-500 italic">
+                                        <div className="p-6 text-center text-xs text-slate-500 dark:text-slate-400 italic">
                                             Nenhum campo estrutural foi modificado neste evento.
                                         </div>
                                     )}
@@ -318,12 +324,8 @@ const ModuleAuditoria = memo(() => {
                         </div>
 
                         {/* Modal Footer */}
-                        <div className="bg-slate-50 border-t border-slate-100 px-6 py-4 flex justify-between items-center">
-                            <div className="flex items-center gap-1.5 text-[10px] text-slate-400 font-bold uppercase tracking-wider">
-                                <CheckCircle2 size={12} className="text-emerald-500" />
-                                Sistema de Integridade GIPP Ativo
-                            </div>
-                            <Button onClick={() => setSelectedLog(null)} variant="secondary" className="py-2 px-5 text-xs font-black uppercase rounded-xl">
+                        <div className="bg-slate-50 dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 px-6 py-4 flex justify-end items-center">
+                            <Button onClick={() => setSelectedLog(null)} variant="secondary" className="py-2 px-5 text-xs font-semibold rounded-xl cursor-pointer">
                                 Fechar Painel
                             </Button>
                         </div>

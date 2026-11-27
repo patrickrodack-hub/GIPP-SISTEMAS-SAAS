@@ -650,103 +650,103 @@ const ModulePortalPastor = () => {
     };
 
     return (
-        <div className="space-y-8 animate-entrance">
-            <div className="bg-gradient-to-br from-indigo-900 to-slate-800 p-8 rounded-[2.5rem] text-white shadow-xl shadow-indigo-900/10 flex flex-col md:flex-row justify-between items-start md:items-center gap-6 relative overflow-hidden border border-white/10">
-                <div className="absolute top-0 right-0 w-80 h-80 bg-white/5 rounded-full filter blur-2xl -mr-20 -mt-20 pointer-events-none" />
-                <div className="flex items-center gap-5 z-10">
-                    <div className="bg-amber-400 text-slate-900 p-4 rounded-3xl shadow-lg shadow-amber-400/20">
-                        <BookOpenText size={36} />
+        <div className="space-y-6 animate-entrance">
+            <div className="bg-slate-900 dark:bg-slate-950 p-6 sm:p-7 rounded-2xl text-white shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-5 relative overflow-hidden border border-slate-800">
+                <div className="absolute top-0 right-0 w-72 h-72 bg-indigo-500/15 rounded-full filter blur-3xl -mr-20 -mt-20 pointer-events-none" />
+                <div className="flex items-center gap-4 z-10">
+                    <div className="bg-amber-400 text-slate-950 p-3.5 rounded-2xl shadow-sm shrink-0">
+                        <BookOpenText size={28} />
                     </div>
                     <div>
-                        <h1 className="text-3xl font-black tracking-tight flex items-center gap-2">Portal do Pastor</h1>
-                        <p className="text-sm font-bold text-slate-300">Painel Executivo Pastoral & Atendimentos Ministeriais</p>
+                        <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight flex items-center gap-2">Portal do Pastor</h1>
+                        <p className="text-xs sm:text-sm font-medium text-slate-300 mt-0.5">Painel Executivo Pastoral & Atendimentos Ministeriais</p>
                     </div>
                 </div>
-                <div className="flex bg-slate-900/55 p-1 px-1.5 rounded-2xl z-10 border border-white/5 shrink-0 select-none">
-                    <span className="text-[10px] uppercase font-black tracking-widest px-3 py-1 bg-amber-400 text-slate-900 rounded-xl shadow">Acesso Pastor</span>
+                <div className="flex bg-slate-800/80 p-1 rounded-xl z-10 border border-slate-700/80 shrink-0 select-none">
+                    <span className="text-[11px] uppercase font-bold tracking-wider px-3 py-1 bg-amber-400 text-slate-950 rounded-lg">Acesso Pastor</span>
                 </div>
             </div>
 
-            <div className="flex gap-2 overflow-x-auto p-1 bg-slate-100 rounded-2xl border border-slate-200 shrink-0 select-none max-w-fit">
-                <button onClick={() => setActiveTab('agenda')} className={`px-5 py-3 rounded-xl text-xs font-black transition-all flex items-center gap-2 tracking-wide shrink-0 ${activeTab === 'agenda' ? 'bg-indigo-600 text-white shadow' : 'text-slate-500 hover:text-slate-800 hover:bg-white/50'}`}>
-                    <Calendar size={16}/> Minha Agenda
+            <div className="flex gap-1.5 overflow-x-auto no-scrollbar p-1 bg-slate-100 dark:bg-slate-800/80 rounded-xl border border-slate-200/80 dark:border-slate-700 shrink-0 select-none max-w-full">
+                <button onClick={() => setActiveTab('agenda')} className={`px-4 py-2.5 rounded-lg text-xs font-bold transition-all flex items-center gap-2 tracking-wide shrink-0 whitespace-nowrap cursor-pointer ${activeTab === 'agenda' ? 'bg-indigo-600 text-white shadow-xs' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/70 dark:hover:bg-slate-700/60'}`}>
+                    <Calendar size={15}/> Minha Agenda
                 </button>
-                <button onClick={() => setActiveTab('meet')} className={`px-5 py-3 rounded-xl text-xs font-black transition-all flex items-center gap-2 tracking-wide shrink-0 ${activeTab === 'meet' ? 'bg-emerald-600 text-white shadow' : 'text-slate-500 hover:text-slate-800 hover:bg-white/50'}`}>
-                    <Video size={16}/> Gabinete & Reuniões Meet
+                <button onClick={() => setActiveTab('meet')} className={`px-4 py-2.5 rounded-lg text-xs font-bold transition-all flex items-center gap-2 tracking-wide shrink-0 whitespace-nowrap cursor-pointer ${activeTab === 'meet' ? 'bg-emerald-600 text-white shadow-xs' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/70 dark:hover:bg-slate-700/60'}`}>
+                    <Video size={15}/> Gabinete & Reuniões Meet
                 </button>
                 {isPastorPresidente && (
-                    <button onClick={() => setActiveTab('financeiro_pastor')} className={`px-5 py-3 rounded-xl text-xs font-black transition-all flex items-center gap-2 tracking-wide shrink-0 ${activeTab === 'financeiro_pastor' ? 'bg-indigo-600 text-white shadow' : 'text-slate-500 hover:text-slate-800 hover:bg-white/50'}`}>
-                        <DollarSign size={16}/> Lançamento Rápido
+                    <button onClick={() => setActiveTab('financeiro_pastor')} className={`px-4 py-2.5 rounded-lg text-xs font-bold transition-all flex items-center gap-2 tracking-wide shrink-0 whitespace-nowrap cursor-pointer ${activeTab === 'financeiro_pastor' ? 'bg-indigo-600 text-white shadow-xs' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/70 dark:hover:bg-slate-700/60'}`}>
+                        <DollarSign size={15}/> Lançamento Rápido
                     </button>
                 )}
-                <button onClick={() => setActiveTab('mensagens')} className={`px-5 py-3 rounded-xl text-xs font-black transition-all flex items-center gap-2 tracking-wide shrink-0 ${activeTab === 'mensagens' ? 'bg-indigo-600 text-white shadow' : 'text-slate-500 hover:text-slate-800 hover:bg-white/50'}`}>
-                    <Send size={16}/> Enviar Mensagem
+                <button onClick={() => setActiveTab('mensagens')} className={`px-4 py-2.5 rounded-lg text-xs font-bold transition-all flex items-center gap-2 tracking-wide shrink-0 whitespace-nowrap cursor-pointer ${activeTab === 'mensagens' ? 'bg-indigo-600 text-white shadow-xs' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/70 dark:hover:bg-slate-700/60'}`}>
+                    <Send size={15}/> Enviar Mensagem
                 </button>
-                <button onClick={() => setActiveTab('orcamento')} className={`px-5 py-3 rounded-xl text-xs font-black transition-all flex items-center gap-2 tracking-wide shrink-0 ${activeTab === 'orcamento' ? 'bg-indigo-600 text-white shadow' : 'text-slate-500 hover:text-slate-800 hover:bg-white/50'}`}>
-                    <Target size={16}/> Planeamento Orçamentário
+                <button onClick={() => setActiveTab('orcamento')} className={`px-4 py-2.5 rounded-lg text-xs font-bold transition-all flex items-center gap-2 tracking-wide shrink-0 whitespace-nowrap cursor-pointer ${activeTab === 'orcamento' ? 'bg-indigo-600 text-white shadow-xs' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/70 dark:hover:bg-slate-700/60'}`}>
+                    <Target size={15}/> Planeamento Orçamentário
                 </button>
-                <button onClick={() => setActiveTab('visitas')} className={`px-5 py-3 rounded-xl text-xs font-black transition-all flex items-center gap-2 tracking-wide shrink-0 ${activeTab === 'visitas' ? 'bg-rose-600 text-white shadow' : 'text-slate-500 hover:text-slate-800 hover:bg-white/50'}`}>
-                    <HeartHandshake size={16}/> Visitas & Aconselhamentos
+                <button onClick={() => setActiveTab('visitas')} className={`px-4 py-2.5 rounded-lg text-xs font-bold transition-all flex items-center gap-2 tracking-wide shrink-0 whitespace-nowrap cursor-pointer ${activeTab === 'visitas' ? 'bg-rose-600 text-white shadow-xs' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/70 dark:hover:bg-slate-700/60'}`}>
+                    <HeartHandshake size={15}/> Visitas & Aconselhamentos
                 </button>
-                <button onClick={() => setActiveTab('pulpito')} className={`px-5 py-3 rounded-xl text-xs font-black transition-all flex items-center gap-2 tracking-wide shrink-0 ${activeTab === 'pulpito' ? 'bg-gradient-to-r from-amber-500 to-rose-600 text-white shadow' : 'text-slate-500 hover:text-slate-800 hover:bg-white/50'}`}>
-                    <Flame size={16}/> Painel de Púlpito (Ao Vivo)
+                <button onClick={() => setActiveTab('pulpito')} className={`px-4 py-2.5 rounded-lg text-xs font-bold transition-all flex items-center gap-2 tracking-wide shrink-0 whitespace-nowrap cursor-pointer ${activeTab === 'pulpito' ? 'bg-gradient-to-r from-amber-500 to-rose-600 text-white shadow-xs' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/70 dark:hover:bg-slate-700/60'}`}>
+                    <Flame size={15}/> Painel de Púlpito (Ao Vivo)
                 </button>
-                <button onClick={() => setActiveTab('cartas')} className={`px-5 py-3 rounded-xl text-xs font-black transition-all flex items-center gap-2 tracking-wide shrink-0 ${activeTab === 'cartas' ? 'bg-indigo-600 text-white shadow' : 'text-slate-500 hover:text-slate-800 hover:bg-white/50'}`}>
-                    <ArrowRightLeft size={16}/> Cartas de Transferência
+                <button onClick={() => setActiveTab('cartas')} className={`px-4 py-2.5 rounded-lg text-xs font-bold transition-all flex items-center gap-2 tracking-wide shrink-0 whitespace-nowrap cursor-pointer ${activeTab === 'cartas' ? 'bg-indigo-600 text-white shadow-xs' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/70 dark:hover:bg-slate-700/60'}`}>
+                    <ArrowRightLeft size={15}/> Cartas de Transferência
                 </button>
-                <button onClick={() => setActiveTab('cautela')} className={`px-5 py-3 rounded-xl text-xs font-black transition-all flex items-center gap-2 tracking-wide shrink-0 ${activeTab === 'cautela' ? 'bg-teal-600 text-white shadow' : 'text-slate-500 hover:text-slate-800 hover:bg-white/50'}`}>
-                    <ShieldAlert size={16}/> Termos de Cautela
+                <button onClick={() => setActiveTab('cautela')} className={`px-4 py-2.5 rounded-lg text-xs font-bold transition-all flex items-center gap-2 tracking-wide shrink-0 whitespace-nowrap cursor-pointer ${activeTab === 'cautela' ? 'bg-teal-600 text-white shadow-xs' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/70 dark:hover:bg-slate-700/60'}`}>
+                    <ShieldAlert size={15}/> Termos de Cautela
                 </button>
-                <button onClick={() => setActiveTab('cofre')} className={`px-5 py-3 rounded-xl text-xs font-black transition-all flex items-center gap-2 tracking-wide shrink-0 ${activeTab === 'cofre' ? 'bg-indigo-600 text-white shadow' : 'text-slate-500 hover:text-slate-800 hover:bg-white/50'}`}>
-                    <Lock size={16}/> Área Restrita
+                <button onClick={() => setActiveTab('cofre')} className={`px-4 py-2.5 rounded-lg text-xs font-bold transition-all flex items-center gap-2 tracking-wide shrink-0 whitespace-nowrap cursor-pointer ${activeTab === 'cofre' ? 'bg-indigo-600 text-white shadow-xs' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/70 dark:hover:bg-slate-700/60'}`}>
+                    <Lock size={15}/> Área Restrita
                 </button>
             </div>
 
             {activeTab === 'agenda' && (
-                <div className="space-y-6">
-                    <div className="flex justify-between items-center bg-white p-6 rounded-3xl border border-slate-100 shadow-sm">
+                <div className="space-y-5">
+                    <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs">
                         <div>
-                            <h3 className="font-black text-slate-800 text-lg">Próximos Compromissos</h3>
-                            <p className="text-xs text-slate-400 font-medium">Controlo total sobre gabinetes, sermões e outros horários.</p>
+                            <h3 className="font-extrabold text-slate-900 dark:text-white text-lg tracking-tight">Próximos Compromissos</h3>
+                            <p className="text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5">Controlo total sobre gabinetes, sermões e outros horários.</p>
                         </div>
-                        <button onClick={() => { setEditingAgendaId(null); setAgendaForm({ titulo: '', categoria: 'Compromisso', data: '', hora: '', local: '', descricao: '' }); setShowAgendaModal(true); }} className="px-5 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-black text-xs rounded-xl flex items-center gap-2 transition-all shadow-md shadow-indigo-500/10">
+                        <button onClick={() => { setEditingAgendaId(null); setAgendaForm({ titulo: '', categoria: 'Compromisso', data: '', hora: '', local: '', descricao: '' }); setShowAgendaModal(true); }} className="px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs rounded-xl flex items-center gap-2 transition-all shadow-xs cursor-pointer">
                             <Plus size={16}/> Agendar Horário
                         </button>
                     </div>
 
-                    <div className="grid gap-4">
+                    <div className="grid gap-3.5">
                         {myAgenda.length > 0 ? (
                             myAgenda.sort((a,b) => new Date(a.data + 'T' + (a.hora || '00:00')).getTime() - new Date(b.data + 'T' + (b.hora || '00:00')).getTime()).map((item, index) => {
                                 const isPast = new Date(item.data) < new Date(new Date().toISOString().split('T')[0]);
                                 return (
-                                    <div key={index} className="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-4 hover:border-indigo-400 transition-all group">
-                                        <div className="flex items-start md:items-center gap-5">
-                                            <div className={`p-4 rounded-2xl text-center min-w-[70px] ${isPast ? 'bg-slate-100 text-slate-400' : 'bg-amber-50 text-amber-600 font-black'}`}>
-                                                <div className="text-xl font-bold font-sans">{item.data ? item.data.split('-')[2] : '??'}</div>
-                                                <div className="text-[10px] uppercase font-bold">{item.data ? new Date(item.data + 'T00:00:00').toLocaleString('pt-BR', {month: 'short'}) : 'MÊS'}</div>
+                                    <div key={index} className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col md:flex-row justify-between items-start md:items-center gap-4 hover:border-indigo-300 dark:hover:border-indigo-700 transition-all group">
+                                        <div className="flex items-start md:items-center gap-4">
+                                            <div className={`p-3.5 rounded-xl text-center min-w-[68px] tabular-nums ${isPast ? 'bg-slate-100 dark:bg-slate-800 text-slate-400 dark:text-slate-500' : 'bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-400 border border-amber-200/60 dark:border-amber-800/50 font-bold'}`}>
+                                                <div className="text-xl font-extrabold leading-none">{item.data ? item.data.split('-')[2] : '??'}</div>
+                                                <div className="text-[10px] uppercase font-bold mt-1">{item.data ? new Date(item.data + 'T00:00:00').toLocaleString('pt-BR', {month: 'short'}) : 'MÊS'}</div>
                                             </div>
                                             <div className="space-y-1 max-w-xl">
                                                 <div className="flex flex-wrap items-center gap-2">
-                                                    <span className="text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">{item.categoria}</span>
-                                                    <span className="text-xs text-slate-400 font-bold flex items-center gap-1"><Clock size={12}/> {item.hora}</span>
-                                                    {item.local && <span className="text-xs text-slate-400 font-bold flex items-center gap-1"><MapPin size={12}/> {item.local}</span>}
+                                                    <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">{item.categoria}</span>
+                                                    <span className="text-xs text-slate-500 dark:text-slate-400 font-semibold flex items-center gap-1 tabular-nums"><Clock size={12}/> {item.hora}</span>
+                                                    {item.local && <span className="text-xs text-slate-500 dark:text-slate-400 font-semibold flex items-center gap-1"><MapPin size={12}/> {item.local}</span>}
                                                 </div>
-                                                <h4 className="font-extrabold text-slate-800 text-base">{item.titulo}</h4>
-                                                {item.descricao && <p className="text-xs text-slate-500 leading-relaxed font-semibold">{item.descricao}</p>}
+                                                <h4 className="font-bold text-slate-900 dark:text-white text-base">{item.titulo}</h4>
+                                                {item.descricao && <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed font-medium">{item.descricao}</p>}
                                             </div>
                                         </div>
                                         <div className="flex gap-2 self-end md:self-center">
-                                            <button onClick={() => handleEditAgenda(item)} className="p-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-600 transition-colors border border-slate-100"><Edit size={16}/></button>
-                                            <button onClick={() => handleDeleteAgenda(item.id, item.titulo)} className="p-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-500 transition-colors border border-rose-100"><Trash2 size={16}/></button>
+                                            <button onClick={() => handleEditAgenda(item)} className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors border border-slate-200/80 dark:border-slate-700 cursor-pointer"><Edit size={15}/></button>
+                                            <button onClick={() => handleDeleteAgenda(item.id, item.titulo)} className="p-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/40 hover:bg-rose-100 dark:hover:bg-rose-950/70 text-rose-600 dark:text-rose-400 transition-colors border border-rose-200/60 dark:border-rose-900/60 cursor-pointer"><Trash2 size={15}/></button>
                                         </div>
                                     </div>
                                 );
                             })
                         ) : (
-                            <div className="bg-white p-12 text-center rounded-[2rem] border border-dashed border-slate-200">
-                                <Calendar className="mx-auto text-slate-300 mb-4 animate-pulse" size={48}/>
-                                <h4 className="font-bold text-slate-600">Nenhum agendamento pastoral registado</h4>
-                                <p className="text-xs text-slate-400 mt-1 max-w-xs mx-auto">Registe os seus próximos cultos, atendimentos, compromissos pessoais e ensinos.</p>
+                            <div className="bg-white dark:bg-slate-900 p-12 text-center rounded-2xl border border-dashed border-slate-200 dark:border-slate-800">
+                                <Calendar className="mx-auto text-slate-300 dark:text-slate-600 mb-3" size={44}/>
+                                <h4 className="font-bold text-slate-700 dark:text-slate-200">Nenhum agendamento pastoral registado</h4>
+                                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-xs mx-auto">Registe os seus próximos cultos, atendimentos, compromissos pessoais e ensinos.</p>
                             </div>
                         )}
                     </div>
@@ -761,29 +761,29 @@ const ModulePortalPastor = () => {
 
             {activeTab === 'financeiro_pastor' && (
                 isPastorPresidente ? (
-                    <div className="max-w-2xl mx-auto bg-white p-6 sm:p-8 rounded-[2rem] border border-slate-150 shadow-md space-y-6 animate-scale-in">
+                    <div className="max-w-2xl mx-auto bg-white dark:bg-slate-900 p-6 sm:p-8 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-6 animate-scale-in">
                         <div>
-                            <h3 className="font-extrabold text-slate-905 text-lg flex items-center gap-2">
-                                <DollarSign size={20} className="text-emerald-500 bg-emerald-50 p-1 rounded-lg shrink-0" /> Novo Lançamento Rápido
+                            <h3 className="font-extrabold text-slate-900 dark:text-white text-lg flex items-center gap-2 tracking-tight">
+                                <DollarSign size={20} className="text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/50 p-1 rounded-lg shrink-0" /> Novo Lançamento Rápido
                             </h3>
-                            <p className="text-xs text-slate-450 font-medium leading-relaxed mt-1">Lançamento direto no financeiro da igreja com total integração ao extrato da secretaria e conciliação bancária.</p>
+                            <p className="text-xs text-slate-500 dark:text-slate-400 font-medium leading-relaxed mt-1">Lançamento direto no financeiro da igreja com total integração ao extrato da secretaria e conciliação bancária.</p>
                         </div>
 
                         <form onSubmit={handleSavePastorFinanceiro} className="space-y-4">
                             <div>
-                                <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Tipo de Transação</label>
-                                <div className="grid grid-cols-2 gap-2">
+                                <label className="block text-xs font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider mb-2">Tipo de Transação</label>
+                                <div className="grid grid-cols-2 gap-2.5">
                                     <button
                                         type="button"
                                         onClick={() => setPastorFinForm(prev => ({ ...prev, tipo: 'entrada', categoria: 'Dízimo' }))}
-                                        className={`py-2.5 rounded-xl text-xs font-black tracking-wide border transition-all ${pastorFinForm.tipo === 'entrada' ? 'bg-emerald-500 text-white border-emerald-500 shadow-sm shadow-emerald-500/10 float-none' : 'bg-slate-50 text-slate-600 hover:bg-slate-100 border-slate-200'}`}
+                                        className={`py-2.5 rounded-xl text-xs font-bold tracking-wide border transition-all cursor-pointer ${pastorFinForm.tipo === 'entrada' ? 'bg-emerald-600 text-white border-emerald-600 shadow-xs' : 'bg-slate-50/70 dark:bg-slate-800/60 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 border-slate-200 dark:border-slate-700'}`}
                                     >
                                         Receita (Entrada)
                                     </button>
                                     <button
                                         type="button"
                                         onClick={() => setPastorFinForm(prev => ({ ...prev, tipo: 'saida', categoria: 'Prebenda Pastoral' }))}
-                                        className={`py-2.5 rounded-xl text-xs font-black tracking-wide border transition-all ${pastorFinForm.tipo === 'saida' ? 'bg-rose-500 text-white border-rose-500 shadow-sm shadow-rose-500/10 float-none' : 'bg-slate-50 text-slate-600 hover:bg-slate-100 border-slate-200'}`}
+                                        className={`py-2.5 rounded-xl text-xs font-bold tracking-wide border transition-all cursor-pointer ${pastorFinForm.tipo === 'saida' ? 'bg-rose-600 text-white border-rose-600 shadow-xs' : 'bg-slate-50/70 dark:bg-slate-800/60 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 border-slate-200 dark:border-slate-700'}`}
                                     >
                                         Despesa (Saída)
                                     </button>
@@ -791,9 +791,9 @@ const ModulePortalPastor = () => {
                             </div>
 
                             <div>
-                                <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5">Valor do Documento</label>
+                                <label className="block text-xs font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider mb-1.5">Valor do Documento</label>
                                 <div className="relative">
-                                    <span className="absolute left-4 top-1/2 -translate-y-1/2 text-sm font-black text-slate-400">R$</span>
+                                    <span className="absolute left-4 top-1/2 -translate-y-1/2 text-sm font-bold text-slate-400 dark:text-slate-500">R$</span>
                                     <input
                                         type="number"
                                         step="0.01"
@@ -802,29 +802,29 @@ const ModulePortalPastor = () => {
                                         placeholder="0,00"
                                         value={pastorFinForm.valor}
                                         onChange={e => setPastorFinForm(prev => ({ ...prev, valor: (e.target.value || "").toUpperCase() }))}
-                                        className="w-full h-11 pl-11 pr-4 rounded-xl border border-slate-200 focus:border-indigo-500 outline-none text-sm font-black text-slate-700 transition-all bg-white"
+                                        className="w-full h-11 pl-11 pr-4 rounded-xl border border-slate-200 dark:border-slate-700 focus:border-indigo-500 dark:focus:border-indigo-400 outline-none text-sm font-bold text-slate-900 dark:text-slate-100 transition-all bg-slate-50/70 dark:bg-slate-800/80 focus:bg-white dark:focus:bg-slate-800 tabular-nums"
                                     />
                                 </div>
                             </div>
 
                             <div>
-                                <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5">Descrição / Finalidade</label>
+                                <label className="block text-xs font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider mb-1.5">Descrição / Finalidade</label>
                                 <input
                                     type="text"
                                     required
                                     placeholder="Ex: Oferta de domingo, prebenda..."
                                     value={pastorFinForm.descricao}
                                     onChange={e => setPastorFinForm(prev => ({ ...prev, descricao: (e.target.value || "").toUpperCase() }))}
-                                    className="w-full h-11 px-4 rounded-xl border border-slate-200 focus:border-indigo-500 outline-none text-sm font-bold text-slate-700 transition-all bg-white"
+                                    className="w-full h-11 px-4 rounded-xl border border-slate-200 dark:border-slate-700 focus:border-indigo-500 dark:focus:border-indigo-400 outline-none text-sm font-semibold text-slate-900 dark:text-slate-100 transition-all bg-slate-50/70 dark:bg-slate-800/80 focus:bg-white dark:focus:bg-slate-800"
                                 />
                             </div>
 
                             <div>
-                                <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5">Categoria</label>
+                                <label className="block text-xs font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider mb-1.5">Categoria</label>
                                 <select
                                     value={pastorFinForm.categoria}
                                     onChange={e => setPastorFinForm(prev => ({ ...prev, categoria: (e.target.value || "").toUpperCase() }))}
-                                    className="w-full h-11 px-4 rounded-xl border border-slate-200 focus:border-indigo-500 outline-none text-sm font-bold bg-white text-slate-700 transition-all"
+                                    className="w-full h-11 px-4 rounded-xl border border-slate-200 dark:border-slate-700 focus:border-indigo-500 dark:focus:border-indigo-400 outline-none text-sm font-semibold bg-slate-50/70 dark:bg-slate-800/80 focus:bg-white dark:focus:bg-slate-800 text-slate-900 dark:text-slate-100 transition-all"
                                 >
                                     {pastorFinForm.tipo === 'entrada' ? (
                                         <>
@@ -853,11 +853,11 @@ const ModulePortalPastor = () => {
 
                             {pastorFinForm.tipo === 'entrada' && (
                                 <div>
-                                    <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5">Membro Associado (Opcional)</label>
+                                    <label className="block text-xs font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider mb-1.5">Membro Associado (Opcional)</label>
                                     <select
                                         value={pastorFinForm.membro_id}
                                         onChange={e => setPastorFinForm(prev => ({ ...prev, membro_id: (e.target.value || "").toUpperCase() }))}
-                                        className="w-full h-11 px-4 rounded-xl border border-slate-200 focus:border-indigo-500 outline-none text-sm font-bold bg-white text-slate-700 transition-all"
+                                        className="w-full h-11 px-4 rounded-xl border border-slate-200 dark:border-slate-700 focus:border-indigo-500 dark:focus:border-indigo-400 outline-none text-sm font-semibold bg-slate-50/70 dark:bg-slate-800/80 focus:bg-white dark:focus:bg-slate-800 text-slate-900 dark:text-slate-100 transition-all"
                                     >
                                         <option value="">-- Contribuição Geral (Sem Membro) --</option>
                                         {(db.membros || []).slice().sort((a,b)=>(a.nome || '').localeCompare(b.nome || '')).map((m: any) => (
@@ -868,11 +868,11 @@ const ModulePortalPastor = () => {
                             )}
 
                             <div>
-                                <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5">Meio de Transação</label>
+                                <label className="block text-xs font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider mb-1.5">Meio de Transação</label>
                                 <select
                                     value={pastorFinForm.forma_pagamento}
                                     onChange={e => setPastorFinForm(prev => ({ ...prev, forma_pagamento: (e.target.value || "").toUpperCase() }))}
-                                    className="w-full h-11 px-4 rounded-xl border border-slate-200 focus:border-indigo-500 outline-none text-sm font-bold bg-white text-slate-700 transition-all"
+                                    className="w-full h-11 px-4 rounded-xl border border-slate-200 dark:border-slate-700 focus:border-indigo-500 dark:focus:border-indigo-400 outline-none text-sm font-semibold bg-slate-50/70 dark:bg-slate-800/80 focus:bg-white dark:focus:bg-slate-800 text-slate-900 dark:text-slate-100 transition-all"
                                 >
                                     <option value="PIX">PIX</option>
                                     <option value="Dinheiro">Dinheiro Físico</option>
@@ -884,7 +884,7 @@ const ModulePortalPastor = () => {
 
                             <div className="grid grid-cols-2 gap-3">
                                 <div>
-                                    <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5">Competência</label>
+                                    <label className="block text-xs font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider mb-1.5">Competência</label>
                                     <input
                                         type="date"
                                         required
@@ -893,16 +893,16 @@ const ModulePortalPastor = () => {
                                             const v = e.target.value;
                                             setPastorFinForm(prev => ({ ...prev, data_competencia: v }));
                                         }}
-                                        className="w-full h-11 px-3 rounded-xl border border-slate-200 focus:border-indigo-500 outline-none text-[11px] font-bold text-slate-700 transition-all bg-white"
+                                        className="w-full h-11 px-3 rounded-xl border border-slate-200 dark:border-slate-700 focus:border-indigo-500 dark:focus:border-indigo-400 outline-none text-xs font-semibold text-slate-900 dark:text-slate-100 transition-all bg-slate-50/70 dark:bg-slate-800/80 focus:bg-white dark:focus:bg-slate-800 tabular-nums"
                                     />
                                 </div>
 
                                 <div>
-                                    <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5">Status</label>
+                                    <label className="block text-xs font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider mb-1.5">Status</label>
                                     <select
                                         value={pastorFinForm.status}
                                         onChange={e => setPastorFinForm(prev => ({ ...prev, status: (e.target.value || "").toUpperCase() }))}
-                                        className="w-full h-11 px-3 rounded-xl border border-slate-200 focus:border-indigo-500 outline-none text-[11px] font-bold bg-white text-slate-700 transition-all"
+                                        className="w-full h-11 px-3 rounded-xl border border-slate-200 dark:border-slate-700 focus:border-indigo-500 dark:focus:border-indigo-400 outline-none text-xs font-semibold bg-slate-50/70 dark:bg-slate-800/80 focus:bg-white dark:focus:bg-slate-800 text-slate-900 dark:text-slate-100 transition-all"
                                     >
                                         <option value="pago">Liquidado (Efetuado)</option>
                                         <option value="pendente">Pendente / Agendado</option>
@@ -913,7 +913,7 @@ const ModulePortalPastor = () => {
                             <button
                                 type="submit"
                                 disabled={pastorFinSaving}
-                                className={`w-full py-3.5 rounded-xl font-black text-xs uppercase tracking-wider text-white transition-all shadow-md active:scale-95 flex items-center justify-center gap-2 ${pastorFinForm.tipo === 'entrada' ? 'bg-emerald-600 hover:bg-emerald-700 shadow-emerald-500/10' : 'bg-rose-600 hover:bg-rose-700 shadow-rose-500/10'}`}
+                                className={`w-full py-3.5 rounded-xl font-bold text-xs uppercase tracking-wider text-white transition-all shadow-xs active:scale-95 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 ${pastorFinForm.tipo === 'entrada' ? 'bg-emerald-600 hover:bg-emerald-700' : 'bg-rose-600 hover:bg-rose-700'}`}
                             >
                                 {pastorFinSaving ? (
                                     <>
@@ -928,25 +928,25 @@ const ModulePortalPastor = () => {
                         </form>
                     </div>
                 ) : (
-                    <div className="max-w-2xl mx-auto bg-white p-12 text-center rounded-[2rem] border border-slate-200 shadow-sm">
-                        <Lock className="mx-auto text-amber-500 mb-4" size={48}/>
-                        <h4 className="font-extrabold text-slate-800 text-lg">Acesso Restrito ao Pastor Presidente</h4>
-                        <p className="text-xs text-slate-400 mt-2 max-w-sm mx-auto">Esta área é restrita para dízimos, ofertas e conciliação bancária do Pastor Presidente.</p>
+                    <div className="max-w-2xl mx-auto bg-white dark:bg-slate-900 p-12 text-center rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs">
+                        <Lock className="mx-auto text-amber-500 mb-4" size={44}/>
+                        <h4 className="font-extrabold text-slate-900 dark:text-white text-lg">Acesso Restrito ao Pastor Presidente</h4>
+                        <p className="text-xs text-slate-500 dark:text-slate-400 mt-2 max-w-sm mx-auto">Esta área é restrita para dízimos, ofertas e conciliação bancária do Pastor Presidente.</p>
                     </div>
                 )
             )}
 
             {activeTab === 'mensagens' && (
-                <div className="grid md:grid-cols-5 gap-8">
-                    <div className="md:col-span-3 bg-white p-8 rounded-[2rem] border border-slate-100 shadow-sm space-y-6">
+                <div className="grid md:grid-cols-5 gap-6">
+                    <div className="md:col-span-3 bg-white dark:bg-slate-900 p-6 sm:p-7 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-5">
                         <div>
-                            <h3 className="font-black text-slate-800 text-lg">Escrever Mensagem ao Ministério</h3>
-                            <p className="text-xs text-slate-400 font-medium">Os líderes e supervisores do departamento receberão as suas diretrizes pastorais diretas.</p>
+                            <h3 className="font-extrabold text-slate-900 dark:text-white text-lg tracking-tight">Escrever Mensagem ao Ministério</h3>
+                            <p className="text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5">Os líderes e supervisores do departamento receberão as suas diretrizes pastorais diretas.</p>
                         </div>
                         <form onSubmit={handleSendMsg} className="space-y-4">
                             <div>
-                                <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider ml-1 mb-2">Selecione o Departamento / Ministério</label>
-                                <select value={selectedDeptoId} onChange={e=>setSelectedDeptoId(e.target.value)} required className="w-full h-12 px-4 rounded-xl border border-slate-200 focus:border-indigo-500 outline-none text-sm font-bold bg-white text-slate-700 transition-all shadow-sm">
+                                <label className="block text-xs font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider mb-1.5">Selecione o Departamento / Ministério</label>
+                                <select value={selectedDeptoId} onChange={e=>setSelectedDeptoId(e.target.value)} required className="w-full h-11 px-4 rounded-xl border border-slate-200 dark:border-slate-700 focus:border-indigo-500 dark:focus:border-indigo-400 outline-none text-sm font-semibold bg-slate-50/70 dark:bg-slate-800/80 focus:bg-white dark:focus:bg-slate-800 text-slate-900 dark:text-slate-100 transition-all">
                                     <option value="">Selecione...</option>
                                     {(db.departamentos || []).map(d => (
                                         <option key={d.id} value={d.id}>{d.nome} ({d.sigla || 'Depto'})</option>
@@ -954,32 +954,32 @@ const ModulePortalPastor = () => {
                                 </select>
                             </div>
                             <div>
-                                <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider ml-1 mb-2">Sua Mensagem / Diretiva Pastoral</label>
-                                <textarea value={mensagemTexto} onChange={e=>setMensagemTexto(((e.target.value || "").toUpperCase() || "").toUpperCase())} required placeholder="Pronto para enviar instruções, encorajamentos ou escalas diretamente ao ministério..." rows={6} className="w-full p-4 rounded-2xl border border-slate-200 focus:border-indigo-500 outline-none text-sm font-bold bg-white text-slate-700 transition-all shadow-sm resize-none uppercase" />
+                                <label className="block text-xs font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider mb-1.5">Sua Mensagem / Diretiva Pastoral</label>
+                                <textarea value={mensagemTexto} onChange={e=>setMensagemTexto(((e.target.value || "").toUpperCase() || "").toUpperCase())} required placeholder="Pronto para enviar instruções, encorajamentos ou escalas diretamente ao ministério..." rows={6} className="w-full p-4 rounded-xl border border-slate-200 dark:border-slate-700 focus:border-indigo-500 dark:focus:border-indigo-400 outline-none text-sm font-semibold bg-slate-50/70 dark:bg-slate-800/80 focus:bg-white dark:focus:bg-slate-800 text-slate-900 dark:text-slate-100 transition-all resize-none uppercase" />
                             </div>
-                            <button type="submit" disabled={loadingMsg} className="w-full py-4 bg-indigo-600 hover:bg-indigo-700 text-white font-black text-xs uppercase tracking-wider rounded-xl transition-all shadow-lg hover:shadow-indigo-500/20 flex items-center justify-center gap-2">
+                            <button type="submit" disabled={loadingMsg} className="w-full py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs uppercase tracking-wider rounded-xl transition-all shadow-xs flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60">
                                 {loadingMsg ? <Loader2 size={16} className="animate-spin"/> : <Send size={16}/>}
                                 {loadingMsg ? 'A Enviar...' : 'Enviar Mensagem ao Líder de Ministério'}
                             </button>
                         </form>
                     </div>
 
-                    <div className="md:col-span-2 space-y-4">
-                        <h4 className="font-black text-slate-800 text-sm uppercase tracking-widest pl-2">Mensagens Recentes</h4>
-                        <div className="space-y-4 max-h-[480px] overflow-y-auto custom-scrollbar">
+                    <div className="md:col-span-2 space-y-3.5">
+                        <h4 className="font-bold text-slate-800 dark:text-slate-200 text-xs uppercase tracking-wider pl-1">Mensagens Recentes</h4>
+                        <div className="space-y-3 max-h-[480px] overflow-y-auto custom-scrollbar">
                             {sentMessages.length > 0 ? (
                                 sentMessages.slice(0, 5).map((msg, idx) => (
-                                    <div key={idx} className="bg-slate-50 p-5 rounded-2xl border border-slate-200/60 relative animate-entrance">
-                                        <div className="flex justify-between items-start mb-2">
-                                            <span className="text-[9px] font-black uppercase tracking-wider bg-indigo-50 text-indigo-600 px-2 py-0.5 rounded-full">{msg.departamento_nome}</span>
-                                            <span className="text-[9px] font-bold text-slate-400">{msg.data_envio ? new Date(msg.data_envio).toLocaleDateString('pt-BR') : ''}</span>
+                                    <div key={idx} className="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs relative animate-entrance">
+                                        <div className="flex justify-between items-start mb-2 gap-2">
+                                            <span className="text-[10px] font-bold uppercase tracking-wider bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 px-2.5 py-0.5 rounded-md">{msg.departamento_nome}</span>
+                                            <span className="text-[10px] font-semibold text-slate-400 dark:text-slate-500 tabular-nums shrink-0">{msg.data_envio ? new Date(msg.data_envio).toLocaleDateString('pt-BR') : ''}</span>
                                         </div>
-                                        <p className="text-xs text-slate-600 font-semibold italic">"{msg.mensagem}"</p>
+                                        <p className="text-xs text-slate-600 dark:text-slate-300 font-medium italic leading-relaxed">"{msg.mensagem}"</p>
                                     </div>
                                 ))
                             ) : (
-                                <div className="p-8 text-center bg-white rounded-2xl border border-slate-100">
-                                    <p className="text-xs font-bold text-slate-400">Nenhuma mensagem recente enviada.</p>
+                                <div className="p-8 text-center bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800">
+                                    <p className="text-xs font-semibold text-slate-400 dark:text-slate-500">Nenhuma mensagem recente enviada.</p>
                                 </div>
                             )}
                         </div>
@@ -990,19 +990,19 @@ const ModulePortalPastor = () => {
             {activeTab === 'orcamento' && (
                 <div className="space-y-6 animate-entrance">
                     {/* Summary Header of Planning */}
-                    <div className="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                    <div className="bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                         <div>
-                            <h3 className="font-black text-slate-800 text-lg">Metas & Tetos Anuais</h3>
-                            <p className="text-xs text-slate-400 font-medium">Controle executivo e planejamento de receitas e tetos de despesas de cada centro de de custo.</p>
+                            <h3 className="font-extrabold text-slate-900 dark:text-white text-lg tracking-tight">Metas & Tetos Anuais</h3>
+                            <p className="text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5">Controle executivo e planejamento de receitas e tetos de despesas de cada centro de de custo.</p>
                         </div>
                         
                         {/* Year selector buttons */}
-                        <div className="flex items-center gap-2 bg-slate-100 p-1 rounded-xl border border-slate-200">
+                        <div className="flex items-center gap-1 bg-slate-100 dark:bg-slate-800/80 p-1 rounded-xl border border-slate-200/80 dark:border-slate-700">
                             {[new Date().getFullYear() - 1, new Date().getFullYear(), new Date().getFullYear() + 1, new Date().getFullYear() + 2].map(yr => (
                                 <button 
                                     key={yr} 
                                     onClick={() => setSelectedYear(yr)}
-                                    className={`px-3 py-1.5 rounded-lg text-xs font-black transition-all ${selectedYear === yr ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-500 hover:text-slate-800 hover:bg-white/50'}`}
+                                    className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all tabular-nums cursor-pointer ${selectedYear === yr ? 'bg-indigo-600 text-white shadow-xs' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/60 dark:hover:bg-slate-700'}`}
                                 >
                                     {yr}
                                 </button>
@@ -1011,42 +1011,42 @@ const ModulePortalPastor = () => {
                     </div>
 
                     {/* Grand Totals Section */}
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                         {/* Revenue Target Summary */}
-                        <div className="bg-gradient-to-br from-emerald-50 to-white p-6 rounded-3xl border border-emerald-100/80 shadow-sm space-y-4">
+                        <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-emerald-200/70 dark:border-emerald-900/50 shadow-xs space-y-4">
                             <div className="flex justify-between items-center">
                                 <div className="flex items-center gap-3">
-                                    <div className="p-3 bg-emerald-500 text-white rounded-2xl shadow-md shadow-emerald-500/20">
+                                    <div className="p-3 bg-emerald-600 text-white rounded-xl shadow-xs">
                                         <TrendingUp size={20} />
                                     </div>
                                     <div>
-                                        <h4 className="text-slate-400 text-xs font-bold uppercase tracking-wider">Meta de Receitas Geral</h4>
-                                        <span className="text-slate-400 text-[10px] font-semibold">Consolidado ({selectedYear})</span>
+                                        <h4 className="text-slate-500 dark:text-slate-400 text-xs font-bold uppercase tracking-wider">Meta de Receitas Geral</h4>
+                                        <span className="text-slate-400 dark:text-slate-500 text-[11px] font-medium tabular-nums">Consolidado ({selectedYear})</span>
                                     </div>
                                 </div>
-                                <span className="text-xs font-black text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full uppercase tracking-wider">
+                                <span className="text-xs font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200/60 dark:border-emerald-800/60 px-3 py-1 rounded-lg uppercase tracking-wider tabular-nums">
                                     {totalMetaReceita > 0 ? `${((totalEntradasRealizadas / totalMetaReceita) * 100).toFixed(1)}%` : '0%'}
                                 </span>
                             </div>
-                            <div className="grid grid-cols-2 gap-4 pt-2">
+                            <div className="grid grid-cols-2 gap-4 pt-1 tabular-nums">
                                 <div>
-                                    <span className="text-[10px] uppercase font-bold text-slate-400 block">Total Estipulado</span>
-                                    <span className="text-lg font-black text-slate-800">R$ {totalMetaReceita.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</span>
+                                    <span className="text-[10px] uppercase font-bold text-slate-400 dark:text-slate-500 block">Total Estipulado</span>
+                                    <span className="text-lg font-extrabold text-slate-900 dark:text-white">R$ {totalMetaReceita.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</span>
                                 </div>
                                 <div>
-                                    <span className="text-[10px] uppercase font-bold text-slate-400 block">Total Arrecadado</span>
-                                    <span className="text-lg font-black text-emerald-600">R$ {totalEntradasRealizadas.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</span>
+                                    <span className="text-[10px] uppercase font-bold text-slate-400 dark:text-slate-500 block">Total Arrecadado</span>
+                                    <span className="text-lg font-extrabold text-emerald-600 dark:text-emerald-400">R$ {totalEntradasRealizadas.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</span>
                                 </div>
                             </div>
                             {/* Progress Bar */}
-                            <div className="space-y-1">
-                                <div className="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                            <div className="space-y-1.5">
+                                <div className="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
                                     <div 
                                         className="bg-emerald-500 h-full rounded-full transition-all duration-500" 
                                         style={{ width: `${Math.min(100, totalMetaReceita > 0 ? (totalEntradasRealizadas / totalMetaReceita) * 100 : 0)}%` }}
                                     />
                                 </div>
-                                <div className="flex justify-between items-center text-[10px] text-slate-400 font-bold">
+                                <div className="flex justify-between items-center text-[11px] text-slate-500 dark:text-slate-400 font-semibold tabular-nums">
                                     <span>Início do Ano</span>
                                     <span>{totalMetaReceita > 0 && totalEntradasRealizadas >= totalMetaReceita ? 'Meta Atingida!' : `Faltam R$ ${Math.max(0, totalMetaReceita - totalEntradasRealizadas).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`}</span>
                                 </div>
@@ -1054,40 +1054,40 @@ const ModulePortalPastor = () => {
                         </div>
 
                         {/* Spends Ceiling Summary */}
-                        <div className="bg-gradient-to-br from-indigo-50 to-white p-6 rounded-3xl border border-indigo-100/80 shadow-sm space-y-4">
+                        <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-indigo-200/70 dark:border-indigo-900/50 shadow-xs space-y-4">
                             <div className="flex justify-between items-center">
                                 <div className="flex items-center gap-3">
-                                    <div className="p-3 bg-indigo-500 text-white rounded-2xl shadow-md shadow-indigo-500/20">
+                                    <div className="p-3 bg-indigo-600 text-white rounded-xl shadow-xs">
                                         <TrendingDown size={20} />
                                     </div>
                                     <div>
-                                        <h4 className="text-slate-400 text-xs font-bold uppercase tracking-wider">Teto de Gastos Geral</h4>
-                                        <span className="text-slate-400 text-[10px] font-semibold">Consolidado ({selectedYear})</span>
+                                        <h4 className="text-slate-500 dark:text-slate-400 text-xs font-bold uppercase tracking-wider">Teto de Gastos Geral</h4>
+                                        <span className="text-slate-400 dark:text-slate-500 text-[11px] font-medium tabular-nums">Consolidado ({selectedYear})</span>
                                     </div>
                                 </div>
-                                <span className={`text-xs font-black px-3 py-1 rounded-full uppercase tracking-wider ${totalTetoGastos > 0 && totalSaidasRealizadas > totalTetoGastos ? 'bg-rose-100 text-rose-700 font-bold' : totalTetoGastos > 0 && (totalSaidasRealizadas / totalTetoGastos) >= 0.8 ? 'bg-amber-100 text-amber-700' : 'bg-indigo-100 text-indigo-700'}`}>
+                                <span className={`text-xs font-bold px-3 py-1 rounded-lg uppercase tracking-wider tabular-nums ${totalTetoGastos > 0 && totalSaidasRealizadas > totalTetoGastos ? 'bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border border-rose-200/60 dark:border-rose-800/60' : totalTetoGastos > 0 && (totalSaidasRealizadas / totalTetoGastos) >= 0.8 ? 'bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border border-amber-200/60 dark:border-amber-800/60' : 'bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200/60 dark:border-indigo-800/60'}`}>
                                     {totalTetoGastos > 0 ? `${((totalSaidasRealizadas / totalTetoGastos) * 100).toFixed(1)}%` : '0%'}
                                 </span>
                             </div>
-                            <div className="grid grid-cols-2 gap-4 pt-2">
+                            <div className="grid grid-cols-2 gap-4 pt-1 tabular-nums">
                                 <div>
-                                    <span className="text-[10px] uppercase font-bold text-slate-400 block">Limite de Despesa</span>
-                                    <span className="text-lg font-black text-slate-800">R$ {totalTetoGastos.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</span>
+                                    <span className="text-[10px] uppercase font-bold text-slate-400 dark:text-slate-500 block">Limite de Despesa</span>
+                                    <span className="text-lg font-extrabold text-slate-900 dark:text-white">R$ {totalTetoGastos.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</span>
                                 </div>
                                 <div>
-                                    <span className="text-[10px] uppercase font-bold text-slate-400 block">Despesa Consumida</span>
-                                    <span className={`text-lg font-black ${totalTetoGastos > 0 && totalSaidasRealizadas > totalTetoGastos ? 'text-rose-600' : 'text-indigo-600'}`}>R$ {totalSaidasRealizadas.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</span>
+                                    <span className="text-[10px] uppercase font-bold text-slate-400 dark:text-slate-500 block">Despesa Consumida</span>
+                                    <span className={`text-lg font-extrabold ${totalTetoGastos > 0 && totalSaidasRealizadas > totalTetoGastos ? 'text-rose-600 dark:text-rose-400' : 'text-indigo-600 dark:text-indigo-400'}`}>R$ {totalSaidasRealizadas.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</span>
                                 </div>
                             </div>
                             {/* Progress Bar */}
-                            <div className="space-y-1">
-                                <div className="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                            <div className="space-y-1.5">
+                                <div className="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
                                     <div 
-                                        className={`h-full rounded-full transition-all duration-500 ${totalTetoGastos > 0 && totalSaidasRealizadas > totalTetoGastos ? 'bg-rose-500 animate-pulse' : totalTetoGastos > 0 && (totalSaidasRealizadas / totalTetoGastos) >= 0.8 ? 'bg-amber-500' : 'bg-indigo-505'}`} 
+                                        className={`h-full rounded-full transition-all duration-500 ${totalTetoGastos > 0 && totalSaidasRealizadas > totalTetoGastos ? 'bg-rose-500' : totalTetoGastos > 0 && (totalSaidasRealizadas / totalTetoGastos) >= 0.8 ? 'bg-amber-500' : 'bg-indigo-500'}`} 
                                         style={{ width: `${Math.min(100, totalTetoGastos > 0 ? (totalSaidasRealizadas / totalTetoGastos) * 100 : 0)}%` }}
                                     />
                                 </div>
-                                <div className="flex justify-between items-center text-[10px] text-slate-400 font-bold">
+                                <div className="flex justify-between items-center text-[11px] text-slate-500 dark:text-slate-400 font-semibold tabular-nums">
                                     <span>0% consumido</span>
                                     <span>{totalTetoGastos > 0 && totalSaidasRealizadas > totalTetoGastos ? 'Limite Ultrapassado!' : `R$ ${Math.max(0, totalTetoGastos - totalSaidasRealizadas).toLocaleString('pt-BR', { minimumFractionDigits: 2 })} restantes`}</span>
                                 </div>
@@ -1096,29 +1096,29 @@ const ModulePortalPastor = () => {
                     </div>
 
                     {/* List of Cost Centers with Budgets */}
-                    <div className="bg-white p-8 rounded-[2.5rem] border border-slate-100 shadow-sm space-y-6">
+                    <div className="bg-white dark:bg-slate-900 p-6 sm:p-7 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-5">
                         <div>
-                            <h3 className="font-extrabold text-slate-800 text-lg">Distribuição por Centro de Custo</h3>
-                            <p className="text-xs text-slate-400 font-medium">Veja e ajuste as metas individuais para cada linha orçamentária cadastrada.</p>
+                            <h3 className="font-extrabold text-slate-900 dark:text-white text-lg tracking-tight">Distribuição por Centro de Custo</h3>
+                            <p className="text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5">Veja e ajuste as metas individuais para cada linha orçamentária cadastrada.</p>
                         </div>
 
                         {centersInfo.length > 0 ? (
-                            <div className="grid gap-6 sm:grid-cols-2">
+                            <div className="grid gap-4 sm:grid-cols-2">
                                 {centersInfo.map((cc) => {
                                     const rPercent = cc.meta_receita > 0 ? (cc.entradasRealizadas / cc.meta_receita) * 100 : 0;
                                     const sPercent = cc.teto_gastos > 0 ? (cc.saidasRealizadas / cc.teto_gastos) * 100 : 0;
                                     const isOverLimit = cc.teto_gastos > 0 && cc.saidasRealizadas > cc.teto_gastos;
 
                                     return (
-                                        <div key={cc.id} className="bg-slate-50/50 p-6 rounded-3xl border border-slate-100 hover:border-slate-300 transition-all flex flex-col justify-between space-y-6">
-                                            <div className="flex justify-between items-start">
+                                        <div key={cc.id} className="bg-slate-50/70 dark:bg-slate-800/40 p-5 rounded-2xl border border-slate-200/70 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 transition-all flex flex-col justify-between space-y-5">
+                                            <div className="flex justify-between items-start gap-3">
                                                 <div className="flex gap-3">
-                                                    <div className="p-3 bg-indigo-50 text-indigo-600 rounded-2xl">
-                                                        <Landmark size={20} />
+                                                    <div className="p-2.5 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 rounded-xl shrink-0">
+                                                        <Landmark size={19} />
                                                     </div>
                                                     <div>
-                                                        <h4 className="font-extrabold text-slate-800 text-sm uppercase leading-tight">{cc.nome}</h4>
-                                                        <span className="text-[10px] text-slate-400 font-bold uppercase tracking-widest">{cc.responsavel ? `Resp: ${cc.responsavel}` : 'Sem Responsável'}</span>
+                                                        <h4 className="font-bold text-slate-900 dark:text-white text-sm uppercase leading-tight">{cc.nome}</h4>
+                                                        <span className="text-[10px] text-slate-500 dark:text-slate-400 font-semibold uppercase tracking-wider">{cc.responsavel ? `Resp: ${cc.responsavel}` : 'Sem Responsável'}</span>
                                                     </div>
                                                 </div>
                                                 <button 
@@ -1128,27 +1128,27 @@ const ModulePortalPastor = () => {
                                                         setTetoGastosValue(cc.teto_gastos ? String(cc.teto_gastos) : '');
                                                         setShowBudgetModal(true);
                                                     }}
-                                                    className="p-2 bg-white hover:bg-indigo-50 rounded-xl text-slate-500 hover:text-indigo-600 border border-slate-100 transition-all hover:scale-105"
+                                                    className="p-2 bg-white dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 rounded-xl text-slate-500 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 border border-slate-200/80 dark:border-slate-700 transition-colors cursor-pointer"
                                                     title="Editar Planeamento"
                                                 >
                                                     <Edit size={14} />
                                                 </button>
                                             </div>
 
-                                            <div className="space-y-4">
+                                            <div className="space-y-4 tabular-nums">
                                                 {/* Target Revenue Section */}
-                                                <div className="space-y-2">
+                                                <div className="space-y-1.5">
                                                     <div className="flex justify-between items-end">
                                                         <div>
-                                                            <span className="text-[9px] uppercase font-black text-slate-400 tracking-wider block">Meta de Receita</span>
-                                                            <span className="text-xs font-bold text-slate-700">R$ {cc.meta_receita.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</span>
+                                                            <span className="text-[10px] uppercase font-bold text-slate-400 dark:text-slate-500 tracking-wider block">Meta de Receita</span>
+                                                            <span className="text-xs font-bold text-slate-800 dark:text-slate-200">R$ {cc.meta_receita.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</span>
                                                         </div>
                                                         <div className="text-right">
-                                                            <span className="text-[9px] uppercase font-black text-slate-400 tracking-wider block">Arrecadado</span>
-                                                            <span className="text-xs font-extrabold text-emerald-600">R$ {cc.entradasRealizadas.toLocaleString('pt-BR', { minimumFractionDigits: 2 })} ({rPercent.toFixed(0)}%)</span>
+                                                            <span className="text-[10px] uppercase font-bold text-slate-400 dark:text-slate-500 tracking-wider block">Arrecadado</span>
+                                                            <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400">R$ {cc.entradasRealizadas.toLocaleString('pt-BR', { minimumFractionDigits: 2 })} ({rPercent.toFixed(0)}%)</span>
                                                         </div>
                                                     </div>
-                                                    <div className="w-full bg-slate-200/50 h-1.5 rounded-full overflow-hidden">
+                                                    <div className="w-full bg-slate-200/70 dark:bg-slate-700 h-1.5 rounded-full overflow-hidden">
                                                         <div 
                                                             className="bg-emerald-500 h-full rounded-full transition-all" 
                                                             style={{ width: `${Math.min(100, rPercent)}%` }}
@@ -1157,26 +1157,26 @@ const ModulePortalPastor = () => {
                                                 </div>
 
                                                 {/* Spending Limit Section */}
-                                                <div className="space-y-2">
+                                                <div className="space-y-1.5">
                                                     <div className="flex justify-between items-end">
                                                         <div>
-                                                            <span className="text-[9px] uppercase font-black text-slate-400 tracking-wider block">Limite de Despesa</span>
-                                                            <span className="text-xs font-bold text-slate-700">R$ {cc.teto_gastos.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</span>
+                                                            <span className="text-[10px] uppercase font-bold text-slate-400 dark:text-slate-500 tracking-wider block">Limite de Despesa</span>
+                                                            <span className="text-xs font-bold text-slate-800 dark:text-slate-200">R$ {cc.teto_gastos.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</span>
                                                         </div>
                                                         <div className="text-right">
-                                                            <span className="text-[9px] uppercase font-black text-slate-400 tracking-wider block">Gasto Atual</span>
-                                                            <span className={`text-xs font-extrabold ${isOverLimit ? 'text-rose-600 font-black' : 'text-indigo-600'}`}>R$ {cc.saidasRealizadas.toLocaleString('pt-BR', { minimumFractionDigits: 2 })} ({sPercent.toFixed(0)}%)</span>
+                                                            <span className="text-[10px] uppercase font-bold text-slate-400 dark:text-slate-500 tracking-wider block">Gasto Atual</span>
+                                                            <span className={`text-xs font-bold ${isOverLimit ? 'text-rose-600 dark:text-rose-400' : 'text-indigo-600 dark:text-indigo-400'}`}>R$ {cc.saidasRealizadas.toLocaleString('pt-BR', { minimumFractionDigits: 2 })} ({sPercent.toFixed(0)}%)</span>
                                                         </div>
                                                     </div>
-                                                    <div className="w-full bg-slate-200/50 h-1.5 rounded-full overflow-hidden">
+                                                    <div className="w-full bg-slate-200/70 dark:bg-slate-700 h-1.5 rounded-full overflow-hidden">
                                                         <div 
                                                             className={`h-full rounded-full transition-all ${isOverLimit ? 'bg-rose-500' : sPercent >= 80 ? 'bg-amber-500' : 'bg-indigo-500'}`} 
                                                             style={{ width: `${Math.min(100, sPercent)}%` }}
                                                         />
                                                     </div>
                                                     {isOverLimit && (
-                                                        <span className="text-[9px] text-rose-600 font-extrabold flex items-center gap-1 mt-1 justify-end">
-                                                            <AlertTriangle size={10} /> LIMITE EXCEDIDO EM R$ {(cc.saidasRealizadas - cc.teto_gastos).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}!
+                                                        <span className="text-[10px] text-rose-600 dark:text-rose-400 font-bold flex items-center gap-1 mt-1 justify-end">
+                                                            <AlertTriangle size={11} /> LIMITE EXCEDIDO EM R$ {(cc.saidasRealizadas - cc.teto_gastos).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}!
                                                         </span>
                                                     )}
                                                 </div>
@@ -1186,10 +1186,10 @@ const ModulePortalPastor = () => {
                                 })}
                             </div>
                         ) : (
-                            <div className="text-center p-12 bg-slate-50/50 rounded-3xl border border-slate-105">
-                                <Landmark size={48} className="text-slate-300 mx-auto mb-4" />
-                                <h4 className="font-extrabold text-slate-700 text-sm">Nenhum Centro de Custo Encontrado</h4>
-                                <p className="text-xs text-slate-400 mt-1 max-w-sm mx-auto">Para definir o planejamento orçamentário, primeiro precisa de ter centros de custos ativos na sua secretaria.</p>
+                            <div className="text-center p-12 bg-slate-50/70 dark:bg-slate-800/30 rounded-2xl border border-dashed border-slate-200 dark:border-slate-800">
+                                <Landmark size={44} className="text-slate-300 dark:text-slate-600 mx-auto mb-3" />
+                                <h4 className="font-bold text-slate-700 dark:text-slate-200 text-sm">Nenhum Centro de Custo Encontrado</h4>
+                                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-sm mx-auto">Para definir o planejamento orçamentário, primeiro precisa de ter centros de custos ativos na sua secretaria.</p>
                             </div>
                         )}
                     </div>
@@ -1199,58 +1199,58 @@ const ModulePortalPastor = () => {
             {activeTab === 'cofre' && (
                 <div>
                     {cofreLocked ? (
-                        <div className="max-w-md mx-auto bg-white p-8 md:p-10 rounded-[2.5rem] border border-slate-100 shadow-xl text-center space-y-6 animate-entrance">
-                            <div className="w-20 h-20 bg-amber-50 rounded-full flex items-center justify-center mx-auto shadow-inner">
-                                <Lock size={36} className="text-amber-500" />
+                        <div className="max-w-md mx-auto bg-white dark:bg-slate-900 p-8 md:p-9 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm text-center space-y-6 animate-entrance">
+                            <div className="w-16 h-16 bg-amber-50 dark:bg-amber-950/50 rounded-2xl border border-amber-200/70 dark:border-amber-800/60 flex items-center justify-center mx-auto">
+                                <Lock size={30} className="text-amber-600 dark:text-amber-400" />
                             </div>
-                            <div className="space-y-1">
-                                <h3 className="text-2xl font-black text-slate-800">Área Restrita (Seguro Pastoral)</h3>
-                                <p className="text-xs text-slate-400 font-medium">Insira a sua senha de acesso do Portal de Membros para abrir os seus esboços privados e relatórios estatísticos.</p>
+                            <div className="space-y-1.5">
+                                <h3 className="text-xl font-extrabold text-slate-900 dark:text-white tracking-tight">Área Restrita (Seguro Pastoral)</h3>
+                                <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">Insira a sua senha de acesso do Portal de Membros para abrir os seus esboços privados e relatórios estatísticos.</p>
                             </div>
-                            <div className="space-y-4">
-                                <input type="password" value={cofrePassword} onChange={e=>setCofrePassword(e.target.value)} onKeyDown={e=>e.key==='Enter' && handleVerifyLocker()} placeholder="Digite sua senha..." className="w-full h-12 px-4 text-center rounded-xl border border-slate-200 outline-none text-sm font-bold bg-white focus:border-amber-400 transition-all" />
-                                <button onClick={handleVerifyLocker} className="w-full py-3.5 bg-slate-900 hover:bg-slate-800 text-white font-black text-xs uppercase tracking-wider rounded-xl transition-all shadow-lg active:scale-95 flex items-center justify-center gap-2">
+                            <div className="space-y-3.5">
+                                <input type="password" value={cofrePassword} onChange={e=>setCofrePassword(e.target.value)} onKeyDown={e=>e.key==='Enter' && handleVerifyLocker()} placeholder="Digite sua senha..." className="w-full h-11 px-4 text-center rounded-xl border border-slate-200 dark:border-slate-700 outline-none text-sm font-semibold bg-slate-50/70 dark:bg-slate-800/80 focus:bg-white dark:focus:bg-slate-800 text-slate-900 dark:text-slate-100 focus:border-amber-500 transition-all" />
+                                <button onClick={handleVerifyLocker} className="w-full py-3.5 bg-slate-900 dark:bg-indigo-600 hover:bg-slate-800 dark:hover:bg-indigo-700 text-white font-bold text-xs uppercase tracking-wider rounded-xl transition-all shadow-xs active:scale-95 flex items-center justify-center gap-2 cursor-pointer">
                                     Desbloquear Cofre Pastoral
                                 </button>
                             </div>
                         </div>
                     ) : (
-                        <div className="space-y-8 animate-entrance">
-                            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                                <div className="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm flex items-center justify-between">
+                        <div className="space-y-6 animate-entrance">
+                            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex items-center justify-between">
                                     <div>
-                                        <span className="text-xs text-slate-400 font-bold uppercase tracking-wider">Membros Conectados</span>
-                                        <h2 className="text-3xl font-black text-slate-800 mt-1">{db.membros?.length || 0}</h2>
+                                        <span className="text-[11px] text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wider">Membros Conectados</span>
+                                        <h2 className="text-3xl font-extrabold text-slate-900 dark:text-white mt-1 tabular-nums">{db.membros?.length || 0}</h2>
                                     </div>
-                                    <div className="bg-indigo-50 text-indigo-600 p-3 rounded-2xl"><Users size={24}/></div>
+                                    <div className="bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 p-3 rounded-xl"><Users size={22}/></div>
                                 </div>
-                                <div className="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm flex items-center justify-between">
+                                <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex items-center justify-between">
                                     <div>
-                                        <span className="text-xs text-slate-400 font-bold uppercase tracking-wider">Visitantes Registados</span>
-                                        <h2 className="text-3xl font-black text-slate-800 mt-1">{db.visitantes?.length || 0}</h2>
+                                        <span className="text-[11px] text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wider">Visitantes Registados</span>
+                                        <h2 className="text-3xl font-extrabold text-slate-900 dark:text-white mt-1 tabular-nums">{db.visitantes?.length || 0}</h2>
                                     </div>
-                                    <div className="bg-rose-50 text-rose-600 p-3 rounded-2xl"><HeartHandshake size={24}/></div>
+                                    <div className="bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 p-3 rounded-xl"><HeartHandshake size={22}/></div>
                                 </div>
-                                <div className="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm flex items-center justify-between">
+                                <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex items-center justify-between">
                                     <div>
-                                        <span className="text-xs text-slate-400 font-bold uppercase tracking-wider">Ministérios Activos</span>
-                                        <h2 className="text-3xl font-black text-slate-800 mt-1">{db.departamentos?.length || 0}</h2>
+                                        <span className="text-[11px] text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wider">Ministérios Activos</span>
+                                        <h2 className="text-3xl font-extrabold text-slate-900 dark:text-white mt-1 tabular-nums">{db.departamentos?.length || 0}</h2>
                                     </div>
-                                    <div className="bg-amber-50 text-amber-600 p-3 rounded-2xl"><Briefcase size={24}/></div>
+                                    <div className="bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 p-3 rounded-xl"><Briefcase size={22}/></div>
                                 </div>
                             </div>
 
                             {/* Sub-Tabs Selector inside Restricted Area */}
-                            <div className="flex overflow-x-auto custom-scrollbar flex-nowrap md:flex-wrap bg-slate-100 p-1.5 rounded-2xl border border-slate-200 gap-2 shrink-0 select-none max-w-full md:max-w-fit mb-6">
+                            <div className="flex overflow-x-auto no-scrollbar flex-nowrap md:flex-wrap bg-slate-100 dark:bg-slate-800/80 p-1 rounded-xl border border-slate-200/80 dark:border-slate-700 gap-1 shrink-0 select-none max-w-full md:max-w-fit">
                                 {isPastorPresidente && (
-                                    <button onClick={() => setCofreSubTab('financeiro')} className={`px-5 py-2.5 rounded-xl text-xs font-black tracking-wide transition-all flex items-center gap-2 ${cofreSubTab === 'financeiro' ? 'bg-indigo-600 text-white shadow' : 'text-slate-500 hover:text-slate-800'}`}>
+                                    <button onClick={() => setCofreSubTab('financeiro')} className={`px-4 py-2 rounded-lg text-xs font-bold tracking-wide transition-all flex items-center gap-2 whitespace-nowrap cursor-pointer ${cofreSubTab === 'financeiro' ? 'bg-indigo-600 text-white shadow-xs' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'}`}>
                                         <DollarSign size={15}/> Financeiro
                                     </button>
                                 )}
-                                <button onClick={() => setCofreSubTab('atas')} className={`px-5 py-2.5 rounded-xl text-xs font-black tracking-wide transition-all flex items-center gap-2 ${cofreSubTab === 'atas' ? 'bg-indigo-600 text-white shadow' : 'text-slate-500 hover:text-slate-800'}`}>
+                                <button onClick={() => setCofreSubTab('atas')} className={`px-4 py-2 rounded-lg text-xs font-bold tracking-wide transition-all flex items-center gap-2 whitespace-nowrap cursor-pointer tabular-nums ${cofreSubTab === 'atas' ? 'bg-indigo-600 text-white shadow-xs' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'}`}>
                                     <FileText size={15}/> Atas de Gabinete & Reunião ({myAtas.length})
                                  </button>
-                                 <button onClick={() => setCofreSubTab('esbocos')} className={`px-5 py-2.5 rounded-xl text-xs font-black tracking-wide transition-all flex items-center gap-2 ${cofreSubTab === 'esbocos' ? 'bg-indigo-600 text-white shadow' : 'text-slate-500 hover:text-slate-800'}`}>
+                                 <button onClick={() => setCofreSubTab('esbocos')} className={`px-4 py-2 rounded-lg text-xs font-bold tracking-wide transition-all flex items-center gap-2 whitespace-nowrap cursor-pointer tabular-nums ${cofreSubTab === 'esbocos' ? 'bg-indigo-600 text-white shadow-xs' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'}`}>
                                      <BookOpenText size={15}/> Esboços de Sermão ({myEsbocos.length})
                                  </button>
                              </div>
@@ -1275,23 +1275,23 @@ const ModulePortalPastor = () => {
                                 const groupedList = Object.values(groups).sort((a, b) => (b.totalEntradas + b.totalSaidas) - (a.totalEntradas + a.totalSaidas));
 
                                 return (
-                                    <div className="w-full bg-white p-6 sm:p-8 rounded-[2rem] border border-slate-100 shadow-sm space-y-6 animate-entrance">
-                                            <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 border-b border-slate-100 pb-6">
+                                    <div className="w-full bg-white dark:bg-slate-900 p-5 sm:p-7 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-6 animate-entrance">
+                                            <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 border-b border-slate-100 dark:border-slate-800 pb-5">
                                                 <div>
-                                                    <h3 className="font-black text-slate-800 text-lg flex items-center gap-2"><DollarSign size={20} className="text-emerald-600"/> Resumo Financeiro</h3>
-                                                    <p className="text-xs text-slate-405 font-medium">Acompanhe as entradas e saídas financeiras de forma consolidada e detalhada.</p>
+                                                    <h3 className="font-extrabold text-slate-900 dark:text-white text-lg flex items-center gap-2 tracking-tight"><DollarSign size={20} className="text-emerald-600 dark:text-emerald-400"/> Resumo Financeiro</h3>
+                                                    <p className="text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5">Acompanhe as entradas e saídas financeiras de forma consolidada e detalhada.</p>
                                                 </div>
                                                 
-                                                <div className="flex flex-wrap items-center gap-3 w-full lg:w-auto">
+                                                <div className="flex flex-wrap items-center gap-2.5 w-full lg:w-auto">
                                                     {/* Date filters */}
-                                                    <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200 w-full sm:w-auto justify-between sm:justify-start overflow-hidden">
-                                                        <button onClick={() => { setFinExactDateFilter(''); setFinMonthFilter(new Date().toISOString().slice(0, 7)); }} className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${finExactDateFilter === '' ? 'bg-white shadow text-slate-800' : 'text-slate-500 hover:text-slate-800'}`}>Por Mês</button>
-                                                        <button onClick={() => { setFinMonthFilter(''); setFinExactDateFilter(new Date().toISOString().split('T')[0]); }} className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${finExactDateFilter !== '' ? 'bg-white shadow text-slate-800' : 'text-slate-500 hover:text-slate-800'}`}>Data Exata</button>
+                                                    <div className="flex items-center gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200/80 dark:border-slate-700 w-full sm:w-auto justify-between sm:justify-start overflow-hidden">
+                                                        <button onClick={() => { setFinExactDateFilter(''); setFinMonthFilter(new Date().toISOString().slice(0, 7)); }} className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${finExactDateFilter === '' ? 'bg-white dark:bg-slate-900 shadow-xs text-slate-900 dark:text-white' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'}`}>Por Mês</button>
+                                                        <button onClick={() => { setFinMonthFilter(''); setFinExactDateFilter(new Date().toISOString().split('T')[0]); }} className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${finExactDateFilter !== '' ? 'bg-white dark:bg-slate-900 shadow-xs text-slate-900 dark:text-white' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'}`}>Data Exata</button>
                                                     </div>
                                                     {finExactDateFilter === '' ? (
-                                                        <input type="month" value={finMonthFilter} onChange={(e) => setFinMonthFilter(((e.target.value || "").toUpperCase() || "").toUpperCase())} className="px-4 py-2 border border-slate-200 rounded-xl text-sm font-bold bg-white shadow-sm outline-none focus:border-emerald-500 transition-colors w-full sm:w-auto uppercase" />
+                                                        <input type="month" value={finMonthFilter} onChange={(e) => setFinMonthFilter(((e.target.value || "").toUpperCase() || "").toUpperCase())} className="px-3.5 py-2 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-bold bg-slate-50/70 dark:bg-slate-800/80 focus:bg-white dark:focus:bg-slate-800 text-slate-900 dark:text-slate-100 outline-none focus:border-emerald-500 transition-colors w-full sm:w-auto uppercase tabular-nums" />
                                                     ) : (
-                                                        <input type="date" value={finExactDateFilter} onChange={(e) => setFinExactDateFilter(e.target.value)} className="px-4 py-2 border border-slate-200 rounded-xl text-sm font-bold bg-white shadow-sm outline-none focus:border-emerald-500 transition-colors w-full sm:w-auto" />
+                                                        <input type="date" value={finExactDateFilter} onChange={(e) => setFinExactDateFilter(e.target.value)} className="px-3.5 py-2 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-bold bg-slate-50/70 dark:bg-slate-800/80 focus:bg-white dark:focus:bg-slate-800 text-slate-900 dark:text-slate-100 outline-none focus:border-emerald-500 transition-colors w-full sm:w-auto tabular-nums" />
                                                     )}
                                                 </div>
                                             </div>
@@ -1301,20 +1301,20 @@ const ModulePortalPastor = () => {
                                                 const pendingPix = (db.financeiro || []).filter(item => item.forma_pagamento === 'PIX' && item.conciliado === false);
                                                 if (pendingPix.length === 0) return null;
                                                 return (
-                                                    <div className="bg-gradient-to-r from-emerald-50 to-teal-50 p-4 sm:p-5 rounded-2xl border border-emerald-100/80 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 shadow-sm animate-fadeIn">
+                                                    <div className="bg-emerald-50/80 dark:bg-emerald-950/30 p-4 sm:p-5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 animate-fadeIn">
                                                         <div>
-                                                            <h4 className="font-extrabold text-emerald-800 text-xs sm:text-sm flex items-center gap-1.5 leading-tight">
-                                                                <Zap size={16} className="text-emerald-500 fill-emerald-500 animate-pulse shrink-0"/> 
+                                                            <h4 className="font-bold text-emerald-900 dark:text-emerald-200 text-xs sm:text-sm flex items-center gap-1.5 leading-tight tabular-nums">
+                                                                <Zap size={16} className="text-emerald-600 dark:text-emerald-400 shrink-0"/> 
                                                                 Existem {pendingPix.length} contribuições PIX pendentes de validação
                                                             </h4>
-                                                            <p className="text-[11px] text-emerald-600 font-medium mt-0.5">O sistema detectou dízimos/ofertas enviados via PIX aguardando conferência no extrato bancário.</p>
+                                                            <p className="text-xs text-emerald-700 dark:text-emerald-400 font-medium mt-0.5">O sistema detectou dízimos/ofertas enviados via PIX aguardando conferência no extrato bancário.</p>
                                                         </div>
                                                         <button 
                                                             type="button"
                                                             onClick={handleAutoValidatePix}
-                                                            className="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs uppercase tracking-wider rounded-xl transition-all shadow-md active:scale-95 shrink-0 flex items-center gap-1.5 cursor-pointer"
+                                                            className="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs uppercase tracking-wider rounded-xl transition-all shadow-xs active:scale-95 shrink-0 flex items-center gap-1.5 cursor-pointer"
                                                         >
-                                                            <RefreshCw size={13} className="animate-spin" style={{ animationDuration: '4s' }}/> Conciliador Automático PIX
+                                                            <RefreshCw size={14}/> Conciliador Automático PIX
                                                         </button>
                                                     </div>
                                                 );
@@ -1351,49 +1351,49 @@ const ModulePortalPastor = () => {
                                             )}
 
                                         {/* Totalizers */}
-                                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                                            <div className="bg-emerald-50/60 p-5 rounded-2xl border border-emerald-100/80 flex items-center justify-between">
+                                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 tabular-nums">
+                                            <div className="bg-emerald-50/70 dark:bg-emerald-950/30 p-5 rounded-xl border border-emerald-200/70 dark:border-emerald-900/50 flex items-center justify-between">
                                                 <div>
-                                                    <span className="text-[10px] font-bold text-emerald-600 uppercase tracking-wider">Entradas totais</span>
-                                                    <div className="text-xl font-black text-emerald-700 mt-1">R$ {listFiltered.filter(f => f.tipo === 'entrada').reduce((acc, f) => acc + (parseFloat(f.valor) || 0), 0).toFixed(2)}</div>
+                                                    <span className="text-[11px] font-bold text-emerald-700 dark:text-emerald-400 uppercase tracking-wider">Entradas totais</span>
+                                                    <div className="text-xl font-extrabold text-emerald-800 dark:text-emerald-300 mt-1">R$ {listFiltered.filter(f => f.tipo === 'entrada').reduce((acc, f) => acc + (parseFloat(f.valor) || 0), 0).toFixed(2)}</div>
                                                 </div>
-                                                <div className="p-2.5 bg-emerald-500/10 text-emerald-600 rounded-xl"><TrendingUp size={20}/></div>
+                                                <div className="p-2.5 bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 rounded-xl"><TrendingUp size={20}/></div>
                                             </div>
-                                            <div className="bg-rose-50/60 p-5 rounded-2xl border border-rose-100/80 flex items-center justify-between">
+                                            <div className="bg-rose-50/70 dark:bg-rose-950/30 p-5 rounded-xl border border-rose-200/70 dark:border-rose-900/50 flex items-center justify-between">
                                                 <div>
-                                                    <span className="text-[10px] font-bold text-rose-600 uppercase tracking-wider">Saídas totais</span>
-                                                    <div className="text-xl font-black text-rose-700 mt-1">R$ {listFiltered.filter(f => f.tipo === 'saida' && f.status === 'pago').reduce((acc, f) => acc + (parseFloat(f.valor) || 0), 0).toFixed(2)}</div>
+                                                    <span className="text-[11px] font-bold text-rose-700 dark:text-rose-400 uppercase tracking-wider">Saídas totais</span>
+                                                    <div className="text-xl font-extrabold text-rose-800 dark:text-rose-300 mt-1">R$ {listFiltered.filter(f => f.tipo === 'saida' && f.status === 'pago').reduce((acc, f) => acc + (parseFloat(f.valor) || 0), 0).toFixed(2)}</div>
                                                 </div>
-                                                <div className="p-2.5 bg-rose-500/10 text-rose-600 rounded-xl"><TrendingDown size={20}/></div>
+                                                <div className="p-2.5 bg-rose-500/15 text-rose-600 dark:text-rose-400 rounded-xl"><TrendingDown size={20}/></div>
                                             </div>
-                                            <div className="bg-slate-50 p-5 rounded-2xl border border-slate-200/60 flex items-center justify-between sm:col-span-2 lg:col-span-1">
+                                            <div className="bg-slate-50/80 dark:bg-slate-800/50 p-5 rounded-xl border border-slate-200/80 dark:border-slate-700 flex items-center justify-between sm:col-span-2 lg:col-span-1">
                                                 <div>
-                                                    <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Saldo do período</span>
+                                                    <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Saldo do período</span>
                                                     {(() => {
                                                         const ent = listFiltered.filter(f => f.tipo === 'entrada').reduce((acc, f) => acc + (parseFloat(f.valor) || 0), 0);
                                                         const sai = listFiltered.filter(f => f.tipo === 'saida' && f.status === 'pago').reduce((acc, f) => acc + (parseFloat(f.valor) || 0), 0);
                                                         const bal = ent - sai;
                                                         return (
-                                                            <div className={`text-xl font-black mt-1 ${bal >= 0 ? 'text-emerald-700' : 'text-rose-700'}`}>
+                                                            <div className={`text-xl font-extrabold mt-1 ${bal >= 0 ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-700 dark:text-rose-400'}`}>
                                                                 R$ {bal.toFixed(2)}
                                                             </div>
                                                         );
                                                     })()}
                                                 </div>
-                                                <div className="p-2.5 bg-slate-200/50 text-slate-600 rounded-xl"><Layers size={20}/></div>
+                                                <div className="p-2.5 bg-slate-200/60 dark:bg-slate-700 text-slate-600 dark:text-slate-300 rounded-xl"><Layers size={20}/></div>
                                             </div>
                                         </div>
 
                                         {/* Mode view toggle (All/List vs Grouped Categories) */}
-                                        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-slate-50 p-3 rounded-2xl border border-slate-100">
-                                            <div className="text-xs text-slate-500 font-bold">
+                                        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 bg-slate-50/80 dark:bg-slate-800/40 p-3 rounded-xl border border-slate-200/70 dark:border-slate-800">
+                                            <div className="text-xs text-slate-600 dark:text-slate-300 font-semibold tabular-nums pl-1">
                                                 Exibindo {listFiltered.length} transações no período
                                             </div>
-                                            <div className="flex bg-white p-1 rounded-xl border border-slate-200 gap-1.5 w-full sm:w-auto font-bold select-none shadow-sm">
-                                                <button onClick={() => setFinViewMode('categoria')} className={`flex-1 sm:flex-initial px-4 py-2 rounded-lg text-xs font-black tracking-wide transition-all flex items-center justify-center gap-1.5 ${finViewMode === 'categoria' ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-500 hover:text-slate-800'}`}>
+                                            <div className="flex bg-white dark:bg-slate-900 p-1 rounded-xl border border-slate-200/80 dark:border-slate-700 gap-1 w-full sm:w-auto select-none">
+                                                <button onClick={() => setFinViewMode('categoria')} className={`flex-1 sm:flex-initial px-3.5 py-2 rounded-lg text-xs font-bold tracking-wide transition-all flex items-center justify-center gap-1.5 cursor-pointer ${finViewMode === 'categoria' ? 'bg-indigo-600 text-white shadow-xs' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'}`}>
                                                     <Layers size={14}/> Por Categoria (Mobile)
                                                 </button>
-                                                <button onClick={() => setFinViewMode('lista')} className={`flex-1 sm:flex-initial px-4 py-2 rounded-lg text-xs font-black tracking-wide transition-all flex items-center justify-center gap-1.5 ${finViewMode === 'lista' ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-500 hover:text-slate-800'}`}>
+                                                <button onClick={() => setFinViewMode('lista')} className={`flex-1 sm:flex-initial px-3.5 py-2 rounded-lg text-xs font-bold tracking-wide transition-all flex items-center justify-center gap-1.5 cursor-pointer ${finViewMode === 'lista' ? 'bg-indigo-600 text-white shadow-xs' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'}`}>
                                                     <List size={14}/> Lista Completa
                                                 </button>
                                             </div>
@@ -1401,38 +1401,38 @@ const ModulePortalPastor = () => {
 
                                         {/* Content View Mode conditional rendering */}
                                         {finViewMode === 'categoria' ? (
-                                            <div className="space-y-4">
+                                            <div className="space-y-3.5">
                                                 {groupedList.length > 0 ? (
                                                     groupedList.map((gp, i) => {
                                                         const isOpen = !!openCategories[gp.category];
                                                         const catBalance = gp.totalEntradas - gp.totalSaidas;
                                                         return (
-                                                            <div key={i} className="bg-slate-50 border border-slate-150 rounded-2xl overflow-hidden transition-all shadow-sm hover:border-slate-300">
+                                                            <div key={i} className="bg-slate-50/70 dark:bg-slate-800/40 border border-slate-200/80 dark:border-slate-800 rounded-xl overflow-hidden transition-all hover:border-slate-300 dark:hover:border-slate-700">
                                                                 {/* Category Header Bar */}
-                                                                <button onClick={() => setOpenCategories(prev => ({ ...prev, [gp.category]: !isOpen }))} className="w-full p-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 bg-slate-50 hover:bg-slate-100/80 transition-colors text-left">
+                                                                <button onClick={() => setOpenCategories(prev => ({ ...prev, [gp.category]: !isOpen }))} className="w-full p-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 hover:bg-slate-100/70 dark:hover:bg-slate-800/70 transition-colors text-left cursor-pointer">
                                                                     <div className="flex items-center gap-3">
-                                                                        <div className="w-10 h-10 bg-indigo-50 text-indigo-600 rounded-xl flex items-center justify-center shrink-0">
-                                                                            <Layers size={20}/>
+                                                                        <div className="w-10 h-10 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 rounded-xl flex items-center justify-center shrink-0">
+                                                                            <Layers size={19}/>
                                                                         </div>
                                                                         <div>
-                                                                            <h4 className="font-extrabold text-slate-800 text-sm sm:text-base capitalize flex items-center gap-2">
+                                                                            <h4 className="font-bold text-slate-900 dark:text-white text-sm sm:text-base capitalize flex items-center gap-2">
                                                                                 {gp.category}
-                                                                                <span className="text-[10px] bg-slate-200 text-slate-700 px-2 py-0.5 rounded-full font-black">{gp.items.length}</span>
+                                                                                <span className="text-[10px] bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 px-2 py-0.5 rounded-md font-bold tabular-nums">{gp.items.length}</span>
                                                                             </h4>
-                                                                            <div className="flex gap-3 text-slate-400 font-bold text-[10px] sm:text-xs">
-                                                                                <span className="text-emerald-600">Entrada: R$ {gp.totalEntradas.toFixed(2)}</span>
-                                                                                <span className="text-rose-600">Saída: R$ {gp.totalSaidas.toFixed(2)}</span>
+                                                                            <div className="flex gap-3 font-semibold text-xs tabular-nums mt-0.5">
+                                                                                <span className="text-emerald-600 dark:text-emerald-400">Entrada: R$ {gp.totalEntradas.toFixed(2)}</span>
+                                                                                <span className="text-rose-600 dark:text-rose-400">Saída: R$ {gp.totalSaidas.toFixed(2)}</span>
                                                                             </div>
                                                                         </div>
                                                                     </div>
-                                                                    <div className="flex items-center justify-between sm:justify-end gap-3 w-full sm:w-auto pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-200 mt-2 sm:mt-0">
-                                                                        <div className="text-right">
-                                                                            <div className="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Saldo</div>
-                                                                            <div className={`text-sm sm:text-base font-black ${catBalance >= 0 ? 'text-emerald-600' : 'text-rose-600'}`}>
+                                                                    <div className="flex items-center justify-between sm:justify-end gap-3 w-full sm:w-auto pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-200 dark:border-slate-700 mt-1 sm:mt-0">
+                                                                        <div className="text-right tabular-nums">
+                                                                            <div className="text-[10px] text-slate-400 dark:text-slate-500 font-bold uppercase tracking-wider">Saldo</div>
+                                                                            <div className={`text-sm sm:text-base font-extrabold ${catBalance >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`}>
                                                                                 R$ {catBalance.toFixed(2)}
                                                                             </div>
                                                                         </div>
-                                                                        <div className="text-slate-400">
+                                                                        <div className="text-slate-400 dark:text-slate-500">
                                                                             {isOpen ? <ChevronDown size={18} className="transform rotate-180 transition-transform"/> : <ChevronDown size={18} className="transition-transform"/>}
                                                                         </div>
                                                                     </div>
@@ -1440,22 +1440,22 @@ const ModulePortalPastor = () => {
 
                                                                 {/* Accordion content list of transactions */}
                                                                 {isOpen && (
-                                                                    <div className="bg-white border-t border-slate-100 px-4 py-2 divide-y divide-slate-100 animate-entrance">
+                                                                    <div className="bg-white dark:bg-slate-900 border-t border-slate-200/70 dark:border-slate-800 px-4 py-1 divide-y divide-slate-100 dark:divide-slate-800 animate-entrance">
                                                                         {gp.items.map((item: any) => {
                                                                             const isSuccess = ['pago', 'concluído', 'concluido', 'validado'].includes((item.status || 'Concluído').toLowerCase());
                                                                             const isPending = ['pendente', 'em progresso', 'em andamento'].includes((item.status || '').toLowerCase());
                                                                             return (
                                                                                 <div key={item.id} className="py-3 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
                                                                                     <div>
-                                                                                        <span className="text-[10px] font-bold text-slate-400 mr-2">{new Date(item.data_pagamento || item.data_vencimento || item.data_competencia || new Date()).toLocaleDateString('pt-BR')}</span>
-                                                                                        <span className="font-extrabold text-slate-800 text-xs sm:text-sm">{item.descricao}</span>
+                                                                                        <span className="text-[11px] font-semibold text-slate-400 dark:text-slate-500 mr-2 tabular-nums">{new Date(item.data_pagamento || item.data_vencimento || item.data_competencia || new Date()).toLocaleDateString('pt-BR')}</span>
+                                                                                        <span className="font-bold text-slate-800 dark:text-slate-100 text-xs sm:text-sm">{item.descricao}</span>
                                                                                     </div>
                                                                                     <div className="flex items-center justify-between sm:justify-end gap-4 w-full sm:w-auto">
-                                                                                        <span className={`text-xs font-extrabold ${item.tipo === 'entrada' ? 'text-emerald-600' : 'text-rose-600'}`}>
+                                                                                        <span className={`text-xs font-bold tabular-nums ${item.tipo === 'entrada' ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`}>
                                                                                             {item.tipo === 'entrada' ? '+' : '-'} R$ {parseFloat(item.valor || '0').toFixed(2)}
                                                                                         </span>
-                                                                                        <span className={`px-2 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wider border shadow-sm flex items-center w-fit gap-1 transition-all ${isPending ? 'animate-pulse bg-amber-400/10 text-amber-700 border-amber-400/20' : isSuccess ? 'bg-emerald-400/10 text-emerald-700 border-emerald-400/20' : 'bg-slate-100 text-slate-600 border-slate-200'}`}>
-                                                                                            <span className={`w-1 h-1 rounded-full ${isPending ? 'bg-amber-500' : isSuccess ? 'bg-emerald-500' : 'bg-slate-400'}`}></span>
+                                                                                        <span className={`px-2 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wider border flex items-center w-fit gap-1.5 ${isPending ? 'bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border-amber-200/80 dark:border-amber-800/60' : isSuccess ? 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border-emerald-200/80 dark:border-emerald-800/60' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'}`}>
+                                                                                            <span className={`w-1.5 h-1.5 rounded-full ${isPending ? 'bg-amber-500' : isSuccess ? 'bg-emerald-500' : 'bg-slate-400'}`}></span>
                                                                                             {item.status || 'Concluído'}
                                                                                         </span>
                                                                                     </div>
@@ -1468,25 +1468,25 @@ const ModulePortalPastor = () => {
                                                         );
                                                     })
                                                 ) : (
-                                                    <div className="text-center p-12 bg-slate-50 border border-dashed border-slate-200 rounded-[2rem]">
-                                                        <p className="text-xs font-bold text-slate-400">Nenhuma operação financeira registrada neste período.</p>
+                                                    <div className="text-center p-12 bg-slate-50/70 dark:bg-slate-800/30 border border-dashed border-slate-200 dark:border-slate-800 rounded-2xl">
+                                                        <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">Nenhuma operação financeira registrada neste período.</p>
                                                     </div>
                                                 )}
                                             </div>
                                         ) : (
                                             /* List mode with table and/or scrolling list */
-                                            <div className="overflow-x-auto border border-slate-100 rounded-2xl shadow-sm">
+                                            <div className="overflow-x-auto border border-slate-200/80 dark:border-slate-800 rounded-xl">
                                                 <table className="w-full text-sm text-left whitespace-nowrap">
-                                                    <thead className="bg-slate-50 text-xs uppercase font-bold text-slate-500">
+                                                    <thead className="bg-slate-50/80 dark:bg-slate-800/60 text-[11px] uppercase font-bold text-slate-500 dark:text-slate-400 border-b border-slate-200/80 dark:border-slate-800">
                                                         <tr>
-                                                            <th className="p-4">Data</th>
-                                                            <th className="p-4">Descrição</th>
-                                                            <th className="p-4">Categoria</th>
-                                                            <th className="p-4">Valor</th>
-                                                            <th className="p-4">Status</th>
+                                                            <th className="p-3.5">Data</th>
+                                                            <th className="p-3.5">Descrição</th>
+                                                            <th className="p-3.5">Categoria</th>
+                                                            <th className="p-3.5">Valor</th>
+                                                            <th className="p-3.5">Status</th>
                                                         </tr>
                                                     </thead>
-                                                    <tbody>
+                                                    <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-slate-700 dark:text-slate-200">
                                                         {listFiltered.sort((a, b) => {
                                                             const getValidTime = (item: any) => {
                                                                 const dStr = item.data_pagamento || item.data_vencimento || item.data_competencia;
@@ -1499,15 +1499,15 @@ const ModulePortalPastor = () => {
                                                             const isSuccess = ['pago', 'concluído', 'concluido', 'validado'].includes((item.status || 'Concluído').toLowerCase());
                                                             const isPending = ['pendente', 'em progresso', 'em andamento'].includes((item.status || '').toLowerCase());
                                                             return (
-                                                            <tr key={item.id} className="border-b border-slate-100 hover:bg-slate-50">
-                                                                <td className="p-4">{new Date(item.data_pagamento || item.data_vencimento || item.data_competencia || new Date()).toLocaleDateString('pt-BR')}</td>
-                                                                <td className="p-4">{item.descricao}</td>
-                                                                <td className="p-4 capitalize">{item.categoria}</td>
-                                                                <td className={`p-4 font-bold ${item.tipo === 'entrada' ? 'text-emerald-600' : 'text-rose-600'}`}>
+                                                            <tr key={item.id} className="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
+                                                                <td className="p-3.5 tabular-nums text-xs font-medium text-slate-500 dark:text-slate-400">{new Date(item.data_pagamento || item.data_vencimento || item.data_competencia || new Date()).toLocaleDateString('pt-BR')}</td>
+                                                                <td className="p-3.5 font-semibold text-slate-900 dark:text-white">{item.descricao}</td>
+                                                                <td className="p-3.5 capitalize text-slate-600 dark:text-slate-300">{item.categoria}</td>
+                                                                <td className={`p-3.5 font-bold tabular-nums ${item.tipo === 'entrada' ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`}>
                                                                     {item.tipo === 'entrada' ? '+' : '-'} R$ {parseFloat(item.valor || '0').toFixed(2)}
                                                                 </td>
-                                                                <td className="p-4">
-                                                                    <span className={`px-2 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-wider border shadow-sm flex items-center w-fit gap-1.5 transition-all ${isPending ? 'animate-pulse bg-amber-400/10 text-amber-700 border-amber-400/20' : isSuccess ? 'bg-emerald-400/10 text-emerald-700 border-emerald-400/20' : 'bg-slate-100 text-slate-600 border-slate-200'}`}>
+                                                                <td className="p-3.5">
+                                                                    <span className={`px-2.5 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wider border flex items-center w-fit gap-1.5 ${isPending ? 'bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border-amber-200/80 dark:border-amber-800/60' : isSuccess ? 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border-emerald-200/80 dark:border-emerald-800/60' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'}`}>
                                                                         <span className={`w-1.5 h-1.5 rounded-full ${isPending ? 'bg-amber-500' : isSuccess ? 'bg-emerald-500' : 'bg-slate-400'}`}></span>
                                                                         {item.status || 'Concluído'}
                                                                     </span>
@@ -1516,7 +1516,7 @@ const ModulePortalPastor = () => {
                                                         )})}
                                                         {listFiltered.length === 0 && (
                                                             <tr>
-                                                                <td colSpan={5} className="p-8 text-center text-slate-400 font-bold text-xs">
+                                                                <td colSpan={5} className="p-8 text-center text-slate-400 dark:text-slate-500 font-semibold text-xs">
                                                                     Nenhuma operação financeira registrada neste período.
                                                                 </td>
                                                             </tr>
@@ -1528,21 +1528,21 @@ const ModulePortalPastor = () => {
                                     </div>
                             );
                         })() : (
-                            <div className="bg-white p-12 text-center rounded-[2rem] border border-slate-200 shadow-sm animate-entrance">
-                                <Lock className="mx-auto text-amber-500 mb-4" size={48}/>
-                                <h4 className="font-extrabold text-slate-800 text-lg">Acesso Financeiro Bloqueado</h4>
-                                <p className="text-xs text-slate-400 mt-2 max-w-sm mx-auto">Apenas o Pastor Presidente possui permissão para visualizar a área financeira do cofre.</p>
+                            <div className="bg-white dark:bg-slate-900 p-12 text-center rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs animate-entrance">
+                                <Lock className="mx-auto text-amber-500 mb-4" size={44}/>
+                                <h4 className="font-extrabold text-slate-900 dark:text-white text-lg">Acesso Financeiro Bloqueado</h4>
+                                <p className="text-xs text-slate-500 dark:text-slate-400 mt-2 max-w-sm mx-auto">Apenas o Pastor Presidente possui permissão para visualizar a área financeira do cofre.</p>
                             </div>
                         ))}
 
                             {cofreSubTab === 'esbocos' && (
-                                <div className="bg-white p-8 rounded-[2rem] border border-slate-100 shadow-sm space-y-6 animate-entrance">
-                                    <div className="flex justify-between items-center">
+                                <div className="bg-white dark:bg-slate-900 p-6 sm:p-7 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-5 animate-entrance">
+                                    <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                                         <div>
-                                            <h3 className="font-black text-slate-800 text-lg flex items-center gap-2"><BookOpenText size={20} className="text-amber-500"/> Esboços de Sermão & Notas</h3>
-                                            <p className="text-xs text-slate-400 font-medium">Seus pensamentos, mensagens, homiléticas e ensinos guardados com total sigilo.</p>
+                                            <h3 className="font-extrabold text-slate-900 dark:text-white text-lg flex items-center gap-2 tracking-tight"><BookOpenText size={20} className="text-amber-500"/> Esboços de Sermão & Notas</h3>
+                                            <p className="text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5">Seus pensamentos, mensagens, homiléticas e ensinos guardados com total sigilo.</p>
                                         </div>
-                                        <button onClick={() => { setEditingEsbocoId(null); setEsbocoForm({ titulo: '', conteudo: '', status: 'Rascunho' }); setShowEsbocoModal(true); }} className="px-4 py-3 bg-amber-400 hover:bg-amber-500 text-slate-900 font-black text-xs rounded-xl flex items-center gap-2 transition-all shadow-md shadow-amber-400/10">
+                                        <button onClick={() => { setEditingEsbocoId(null); setEsbocoForm({ titulo: '', conteudo: '', status: 'Rascunho' }); setShowEsbocoModal(true); }} className="px-4 py-2.5 bg-amber-400 hover:bg-amber-500 text-slate-950 font-bold text-xs rounded-xl flex items-center gap-2 transition-all shadow-xs cursor-pointer shrink-0">
                                             <Plus size={16}/> Novo Esboço
                                         </button>
                                     </div>
@@ -1550,24 +1550,24 @@ const ModulePortalPastor = () => {
                                     <div className="grid md:grid-cols-2 gap-4">
                                         {myEsbocos.length > 0 ? (
                                             myEsbocos.map((esb, i) => (
-                                                <div key={i} className="bg-slate-50 p-6 rounded-3xl border border-slate-100 flex flex-col justify-between gap-4 relative hover:border-amber-400 transition-all group">
+                                                <div key={i} className="bg-slate-50/70 dark:bg-slate-800/40 p-5 rounded-2xl border border-slate-200/70 dark:border-slate-800 flex flex-col justify-between gap-4 relative hover:border-amber-400 dark:hover:border-amber-600 transition-all group">
                                                     <div className="space-y-2">
-                                                        <div className="flex justify-between items-center">
-                                                            <span className={`text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded ${esb.status === 'Completo' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}`}>{esb.status}</span>
-                                                            <span className="text-[10px] text-slate-400 font-bold">{esb.created_at ? new Date(esb.created_at).toLocaleDateString('pt-BR') : ''}</span>
+                                                        <div className="flex justify-between items-center gap-2">
+                                                            <span className={`text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md ${esb.status === 'Completo' ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300' : 'bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300'}`}>{esb.status}</span>
+                                                            <span className="text-[11px] text-slate-400 dark:text-slate-500 font-semibold tabular-nums">{esb.created_at ? new Date(esb.created_at).toLocaleDateString('pt-BR') : ''}</span>
                                                         </div>
-                                                        <h4 className="font-extrabold text-slate-800 text-base">{esb.titulo}</h4>
-                                                        <p className="text-xs text-slate-500 leading-relaxed font-semibold whitespace-pre-wrap truncate max-h-16">{esb.conteudo}</p>
+                                                        <h4 className="font-bold text-slate-900 dark:text-white text-base">{esb.titulo}</h4>
+                                                        <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed font-medium whitespace-pre-wrap truncate max-h-16">{esb.conteudo}</p>
                                                     </div>
-                                                    <div className="flex justify-end gap-2 border-t border-slate-200/50 pt-4">
-                                                        <button onClick={() => handleEditEsboco(esb)} className="p-2 rounded-lg bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition-colors"><Edit size={14}/></button>
-                                                        <button onClick={() => handleDeleteEsboco(esb.id, esb.titulo)} className="p-2 rounded-lg bg-rose-50 border border-rose-100 text-rose-500 hover:bg-rose-100 transition-colors"><Trash2 size={14}/></button>
+                                                    <div className="flex justify-end gap-2 border-t border-slate-200/60 dark:border-slate-700/60 pt-3.5">
+                                                        <button onClick={() => handleEditEsboco(esb)} className="p-2 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors cursor-pointer"><Edit size={14}/></button>
+                                                        <button onClick={() => handleDeleteEsboco(esb.id, esb.titulo)} className="p-2 rounded-lg bg-rose-50 dark:bg-rose-950/40 border border-rose-200/60 dark:border-rose-900/60 text-rose-600 dark:text-rose-400 hover:bg-rose-100 dark:hover:bg-rose-950/70 transition-colors cursor-pointer"><Trash2 size={14}/></button>
                                                     </div>
                                                 </div>
                                             ))
                                         ) : (
-                                            <div className="md:col-span-2 text-center p-12 border border-dashed border-slate-200 bg-white rounded-[2rem]">
-                                                <p className="text-xs font-bold text-slate-400">Nenhum esboço de sermão guardado ainda.</p>
+                                            <div className="md:col-span-2 text-center p-12 border border-dashed border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/20 rounded-2xl">
+                                                <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">Nenhum esboço de sermão guardado ainda.</p>
                                             </div>
                                         )}
                                     </div>
@@ -1575,24 +1575,24 @@ const ModulePortalPastor = () => {
                             )}
                             
                             {cofreSubTab === 'atas' && (
-                                <div className="bg-white p-8 rounded-[2rem] border border-slate-100 shadow-sm space-y-6 animate-entrance">
+                                <div className="bg-white dark:bg-slate-900 p-6 sm:p-7 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-5 animate-entrance">
                                     <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                                         <div>
-                                            <h3 className="font-black text-slate-800 text-lg flex items-center gap-2"><FileText size={20} className="text-indigo-600"/> Atas, Reuniões & Atendimentos de Gabinete</h3>
-                                            <p className="text-xs text-slate-400 font-medium">Registro completo e confidencial de aconselhamentos, reuniões oficiais e comissões.</p>
+                                            <h3 className="font-extrabold text-slate-900 dark:text-white text-lg flex items-center gap-2 tracking-tight"><FileText size={20} className="text-indigo-600 dark:text-indigo-400"/> Atas, Reuniões & Atendimentos de Gabinete</h3>
+                                            <p className="text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5">Registro completo e confidencial de aconselhamentos, reuniões oficiais e comissões.</p>
                                         </div>
-                                        <button onClick={() => { setEditingAtaId(null); setAtaForm({ titulo: '', tipo: 'Atendimento de Gabinete', data: new Date().toISOString().split('T')[0], hora: '', pessoas: '', conteudo: '', confidencialidade: 'confidencial', decisoes: '', notas_privadas: '' }); setShowAtaModal(true); }} className="px-5 py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white font-black text-xs rounded-xl flex items-center gap-2 transition-all shadow-md shadow-indigo-500/15 shrink-0 self-start">
+                                        <button onClick={() => { setEditingAtaId(null); setAtaForm({ titulo: '', tipo: 'Atendimento de Gabinete', data: new Date().toISOString().split('T')[0], hora: '', pessoas: '', conteudo: '', confidencialidade: 'confidencial', decisoes: '', notas_privadas: '' }); setShowAtaModal(true); }} className="px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs rounded-xl flex items-center gap-2 transition-all shadow-xs shrink-0 self-start cursor-pointer">
                                             <Plus size={16}/> Lavrar Nova Ata
                                         </button>
                                     </div>
 
                                     {/* Filters & Search */}
-                                    <div className="grid md:grid-cols-3 gap-4 bg-slate-50 p-4 rounded-2xl border border-slate-100">
+                                    <div className="grid md:grid-cols-3 gap-3.5 bg-slate-50/70 dark:bg-slate-800/40 p-4 rounded-xl border border-slate-200/70 dark:border-slate-800">
                                         <div className="relative">
-                                            <input type="text" placeholder="Pesquisar por assunto ou participante..." value={searchAtaQuery} onChange={e=>setSearchAtaQuery(((e.target.value || "").toUpperCase() || "").toUpperCase())} className="w-full h-11 px-4 text-xs font-semibold rounded-xl border border-slate-200 bg-white focus:border-indigo-500 outline-none text-slate-700 shadow-sm uppercase" />
+                                            <input type="text" placeholder="Pesquisar por assunto ou participante..." value={searchAtaQuery} onChange={e=>setSearchAtaQuery(((e.target.value || "").toUpperCase() || "").toUpperCase())} className="w-full h-11 px-4 text-xs font-semibold rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 focus:border-indigo-500 dark:focus:border-indigo-400 outline-none text-slate-900 dark:text-slate-100 uppercase" />
                                         </div>
                                         <div>
-                                            <select value={filterAtaTipo} onChange={e=>setFilterAtaTipo(e.target.value)} className="w-full h-11 px-4 text-xs font-bold rounded-xl border border-slate-200 bg-white focus:border-indigo-500 outline-none text-slate-700 shadow-sm">
+                                            <select value={filterAtaTipo} onChange={e=>setFilterAtaTipo(e.target.value)} className="w-full h-11 px-4 text-xs font-semibold rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 focus:border-indigo-500 dark:focus:border-indigo-400 outline-none text-slate-900 dark:text-slate-100">
                                                 <option value="all">Filtro de Categoria: Todas</option>
                                                 <option value="Atendimento de Gabinete">Atendimento de Gabinete</option>
                                                 <option value="Reunião Ministerial">Reunião Ministerial</option>
@@ -1601,14 +1601,14 @@ const ModulePortalPastor = () => {
                                                 <option value="Outros">Outros</option>
                                             </select>
                                         </div>
-                                        <div className="text-indigo-600 font-bold text-xs flex items-center justify-end pr-2 gap-1.5 uppercase tracking-wider">
+                                        <div className="text-indigo-700 dark:text-indigo-300 font-bold text-xs flex items-center justify-end pr-1 gap-2 uppercase tracking-wider tabular-nums">
                                             <span>Métricas do Cofre:</span>
-                                            <span className="bg-indigo-100 text-indigo-800 px-3 py-1 rounded-lg text-[10px] font-black">{myAtas.length} Ata(s)</span>
+                                            <span className="bg-indigo-100 dark:bg-indigo-950/70 text-indigo-800 dark:text-indigo-200 px-3 py-1 rounded-lg text-[11px] font-bold">{myAtas.length} Ata(s)</span>
                                         </div>
                                     </div>
 
                                     {/* Atas Display List */}
-                                    <div className="space-y-4">
+                                    <div className="space-y-3.5">
                                         {myAtas.filter(item => {
                                             const matchesSearch = safeText(item.titulo).toLowerCase().includes(searchAtaQuery.toLowerCase()) || safeText(item.pessoas).toLowerCase().includes(searchAtaQuery.toLowerCase());
                                             const matchesType = filterAtaTipo === 'all' || item.tipo === filterAtaTipo;
@@ -1619,41 +1619,41 @@ const ModulePortalPastor = () => {
                                                 const matchesType = filterAtaTipo === 'all' || item.tipo === filterAtaTipo;
                                                 return matchesSearch && matchesType;
                                             }).sort((a,b) => new Date(b.data).getTime() - new Date(a.data).getTime()).map((ata, i) => (
-                                                <div key={ata.id || i} className="bg-slate-50 p-6 rounded-3xl border border-slate-200/60 hover:border-indigo-400 transition-all flex flex-col md:flex-row justify-between items-start md:items-center gap-6 group">
-                                                    <div className="space-y-3 flex-1">
+                                                <div key={ata.id || i} className="bg-slate-50/70 dark:bg-slate-800/40 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-700 transition-all flex flex-col md:flex-row justify-between items-start md:items-center gap-5 group">
+                                                    <div className="space-y-2.5 flex-1">
                                                         <div className="flex flex-wrap items-center gap-2">
-                                                            <span className="text-[9px] font-black uppercase tracking-wider px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-100">{ata.tipo}</span>
-                                                            <span className={`text-[9px] font-black uppercase tracking-wider px-2.5 py-1 rounded-lg border ${ata.confidencialidade === 'altamente_confidencial' ? 'bg-rose-50 text-rose-700 border-rose-100' : ata.confidencialidade === 'confidencial' ? 'bg-amber-50 text-amber-700 border-amber-100' : 'bg-emerald-50 text-emerald-700 border-emerald-100'}`}>
+                                                            <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200/60 dark:border-indigo-800/60">{ata.tipo}</span>
+                                                            <span className={`text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md border ${ata.confidencialidade === 'altamente_confidencial' ? 'bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border-rose-200/60 dark:border-rose-800/60' : ata.confidencialidade === 'confidencial' ? 'bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border-amber-200/60 dark:border-amber-800/60' : 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border-emerald-200/60 dark:border-emerald-800/60'}`}>
                                                                 {ata.confidencialidade === 'altamente_confidencial' ? 'Altamente Confidencial' : ata.confidencialidade === 'confidencial' ? 'Confidencial' : 'Aberto'}
                                                             </span>
-                                                            <span className="text-xs text-slate-400 font-bold flex items-center gap-1"><Calendar size={13}/> {formatDateLocal(ata.data)}</span>
-                                                            {ata.hora && <span className="text-xs text-slate-400 font-bold flex items-center gap-1"><Clock size={13}/> {ata.hora}</span>}
+                                                            <span className="text-xs text-slate-500 dark:text-slate-400 font-semibold flex items-center gap-1 tabular-nums"><Calendar size={13}/> {formatDateLocal(ata.data)}</span>
+                                                            {ata.hora && <span className="text-xs text-slate-500 dark:text-slate-400 font-semibold flex items-center gap-1 tabular-nums"><Clock size={13}/> {ata.hora}</span>}
                                                         </div>
                                                         <div>
-                                                            <h4 className="font-extrabold text-slate-800 text-base group-hover:text-indigo-600 transition-colors uppercase tracking-tight">{ata.titulo}</h4>
-                                                            <p className="text-xs text-slate-500 leading-relaxed font-semibold line-clamp-2 mt-1.5 whitespace-pre-wrap"><strong className="text-slate-700 uppercase">Resumo:</strong> {ata.conteudo}</p>
+                                                            <h4 className="font-bold text-slate-900 dark:text-white text-base group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors uppercase tracking-tight">{ata.titulo}</h4>
+                                                            <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-medium line-clamp-2 mt-1.5 whitespace-pre-wrap"><strong className="text-slate-800 dark:text-slate-200 uppercase">Resumo:</strong> {ata.conteudo}</p>
                                                             {ata.pessoas && (
-                                                                <p className="text-[10px] text-slate-400 font-bold mt-2 uppercase tracking-wide truncate max-w-2xl"><span className="text-indigo-600">Presentes:</span> {ata.pessoas}</p>
+                                                                <p className="text-[11px] text-slate-500 dark:text-slate-400 font-semibold mt-2 uppercase tracking-wide truncate max-w-2xl"><span className="text-indigo-600 dark:text-indigo-400">Presentes:</span> {ata.pessoas}</p>
                                                             )}
                                                             {ata.notas_privadas && (
-                                                                <div className="mt-3 p-3 bg-red-50/20 border border-red-100/35 rounded-xl text-[11px] text-rose-600/95 font-semibold leading-relaxed">
-                                                                    <strong className="uppercase text-[9px] block text-rose-500 tracking-wider">Anotações Exclusivas do Pastor (Não são impressas na Ata Oficial):</strong> {ata.notas_privadas}
+                                                                <div className="mt-3 p-3 bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200/70 dark:border-rose-900/60 rounded-xl text-xs text-rose-700 dark:text-rose-300 font-medium leading-relaxed">
+                                                                    <strong className="uppercase text-[10px] block text-rose-600 dark:text-rose-400 tracking-wider mb-0.5">Anotações Exclusivas do Pastor (Não são impressas na Ata Oficial):</strong> {ata.notas_privadas}
                                                                 </div>
                                                             )}
                                                         </div>
                                                     </div>
                                                     <div className="flex gap-2 self-end md:self-center shrink-0">
-                                                        <button onClick={() => handlePrintAta(ata)} className="p-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-600 border border-indigo-100 transition-colors" title="Gerar PDF e Imprimir"><Printer size={16}/></button>
-                                                        <button onClick={() => handleEditAta(ata)} className="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 border border-slate-200 transition-colors" title="Editar Ata"><Edit size={16}/></button>
-                                                        <button onClick={() => handleDeleteAta(ata.id, ata.titulo)} className="p-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-500 border border-rose-100 transition-colors" title="Eliminar Ata"><Trash2 size={16}/></button>
+                                                        <button onClick={() => handlePrintAta(ata)} className="p-2.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 text-indigo-600 dark:text-indigo-400 border border-indigo-200/70 dark:border-indigo-800/60 transition-colors cursor-pointer" title="Gerar PDF e Imprimir"><Printer size={15}/></button>
+                                                        <button onClick={() => handleEditAta(ata)} className="p-2.5 rounded-xl bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition-colors cursor-pointer" title="Editar Ata"><Edit size={15}/></button>
+                                                        <button onClick={() => handleDeleteAta(ata.id, ata.titulo)} className="p-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/40 hover:bg-rose-100 dark:hover:bg-rose-950/70 text-rose-600 dark:text-rose-400 border border-rose-200/60 dark:border-rose-900/60 transition-colors cursor-pointer" title="Eliminar Ata"><Trash2 size={15}/></button>
                                                     </div>
                                                 </div>
                                             ))
                                         ) : (
-                                            <div className="text-center p-12 border border-dashed border-slate-200 bg-slate-50 rounded-[2rem]">
-                                                <FileText className="mx-auto text-slate-300 mb-3 animate-pulse" size={40}/>
-                                                <p className="text-xs font-bold text-slate-400">Nenhum registro de ata encontrado neste cofre.</p>
-                                                <p className="text-[11px] text-slate-400 mt-1">Lave nova ata tocando em "Lavrar Nova Ata".</p>
+                                            <div className="text-center p-12 border border-dashed border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/20 rounded-2xl">
+                                                <FileText className="mx-auto text-slate-300 dark:text-slate-600 mb-3" size={40}/>
+                                                <p className="text-xs font-bold text-slate-600 dark:text-slate-300">Nenhum registro de ata encontrado neste cofre.</p>
+                                                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Lavre nova ata tocando em "Lavrar Nova Ata".</p>
                                             </div>
                                         )}
                                     </div>
@@ -1689,31 +1689,31 @@ const ModulePortalPastor = () => {
             )}
 
             {showAgendaModal && createPortal(
-                <div className="fixed inset-0 bg-slate-900/40 z-[11000] flex items-center justify-center p-4 backdrop-blur-sm animate-entrance">
-                    <div className="bg-white rounded-[2rem] shadow-2xl w-full max-w-lg overflow-hidden border border-white/20 p-8 space-y-6">
-                        <div className="flex justify-between items-center">
-                            <h3 className="text-xl font-black text-slate-800">{editingAgendaId ? 'Editar Agendamento' : 'Agendar Novo Horário'}</h3>
-                            <button onClick={()=>setShowAgendaModal(false)} className="p-1 px-1.5 rounded-lg bg-slate-50 hover:bg-slate-100 text-slate-400 hover:text-slate-600 transition-colors"><X size={18}/></button>
+                <div className="fixed inset-0 bg-slate-950/65 z-[11000] flex items-center justify-center p-4 backdrop-blur-sm animate-entrance">
+                    <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl w-full max-w-lg overflow-hidden border border-slate-200/80 dark:border-slate-800 p-6 sm:p-7 space-y-5">
+                        <div className="flex justify-between items-center border-b border-slate-100 dark:border-slate-800 pb-4">
+                            <h3 className="text-lg font-extrabold text-slate-900 dark:text-white tracking-tight">{editingAgendaId ? 'Editar Agendamento' : 'Agendar Novo Horário'}</h3>
+                            <button onClick={()=>setShowAgendaModal(false)} className="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-400 transition-colors cursor-pointer"><X size={17}/></button>
                         </div>
                         <form onSubmit={handleSaveAgenda} className="space-y-4">
                             <div>
-                                <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider ml-1 mb-1">Título do Agendamento</label>
-                                <input type="text" value={agendaForm.titulo} onChange={e=>setAgendaForm({...agendaForm, titulo: ((e.target.value || "").toUpperCase() || "").toUpperCase()})} required placeholder="Ex: Aconselhamento do Irmão Marcos" className="w-full h-11 px-4 rounded-xl border border-slate-200 outline-none text-xs font-bold bg-white focus:border-indigo-500 transition-all text-slate-700 uppercase" />
+                                <label className="block text-xs font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider mb-1.5">Título do Agendamento</label>
+                                <input type="text" value={agendaForm.titulo} onChange={e=>setAgendaForm({...agendaForm, titulo: ((e.target.value || "").toUpperCase() || "").toUpperCase()})} required placeholder="Ex: Aconselhamento do Irmão Marcos" className="w-full h-11 px-4 rounded-xl border border-slate-200 dark:border-slate-700 outline-none text-xs font-semibold bg-slate-50/70 dark:bg-slate-800/80 focus:bg-white dark:focus:bg-slate-800 focus:border-indigo-500 transition-all text-slate-900 dark:text-slate-100 uppercase" />
                             </div>
-                            <div className="grid grid-cols-2 gap-4">
+                            <div className="grid grid-cols-2 gap-3.5">
                                 <div>
-                                    <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider ml-1 mb-1">Data</label>
-                                    <input type="date" value={agendaForm.data} onChange={e=>setAgendaForm({...agendaForm, data: e.target.value})} required className="w-full h-11 px-4 rounded-xl border border-slate-200 outline-none text-xs font-bold bg-white focus:border-indigo-500 transition-all text-slate-700" />
+                                    <label className="block text-xs font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider mb-1.5">Data</label>
+                                    <input type="date" value={agendaForm.data} onChange={e=>setAgendaForm({...agendaForm, data: e.target.value})} required className="w-full h-11 px-3.5 rounded-xl border border-slate-200 dark:border-slate-700 outline-none text-xs font-semibold bg-slate-50/70 dark:bg-slate-800/80 focus:bg-white dark:focus:bg-slate-800 focus:border-indigo-500 transition-all text-slate-900 dark:text-slate-100 tabular-nums" />
                                 </div>
                                 <div>
-                                    <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider ml-2 mb-1">Hora</label>
-                                    <input type="time" value={agendaForm.hora} onChange={e=>setAgendaForm({...agendaForm, hora: e.target.value})} required className="w-full h-11 px-4 rounded-xl border border-slate-200 outline-none text-xs font-bold bg-white focus:border-indigo-500 transition-all text-slate-700" />
+                                    <label className="block text-xs font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider mb-1.5">Hora</label>
+                                    <input type="time" value={agendaForm.hora} onChange={e=>setAgendaForm({...agendaForm, hora: e.target.value})} required className="w-full h-11 px-3.5 rounded-xl border border-slate-200 dark:border-slate-700 outline-none text-xs font-semibold bg-slate-50/70 dark:bg-slate-800/80 focus:bg-white dark:focus:bg-slate-800 focus:border-indigo-500 transition-all text-slate-900 dark:text-slate-100 tabular-nums" />
                                 </div>
                             </div>
-                            <div className="grid grid-cols-2 gap-4">
+                            <div className="grid grid-cols-2 gap-3.5">
                                 <div>
-                                    <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider ml-1 mb-1">Categoria</label>
-                                    <select value={agendaForm.categoria} onChange={e=>setAgendaForm({...agendaForm, categoria: e.target.value})} className="w-full h-11 px-4 rounded-xl border border-slate-200 outline-none text-xs font-bold bg-white focus:border-indigo-500 transition-all text-slate-700">
+                                    <label className="block text-xs font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider mb-1.5">Categoria</label>
+                                    <select value={agendaForm.categoria} onChange={e=>setAgendaForm({...agendaForm, categoria: e.target.value})} className="w-full h-11 px-3.5 rounded-xl border border-slate-200 dark:border-slate-700 outline-none text-xs font-semibold bg-slate-50/70 dark:bg-slate-800/80 focus:bg-white dark:focus:bg-slate-800 focus:border-indigo-500 transition-all text-slate-900 dark:text-slate-100">
                                         <option value="Compromisso">Compromisso</option>
                                         <option value="Atendimento de Gabinete">Atendimento de Gabinete</option>
                                         <option value="Sermão">Sermão</option>
@@ -1722,17 +1722,17 @@ const ModulePortalPastor = () => {
                                     </select>
                                 </div>
                                 <div>
-                                    <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider ml-2 mb-1">Local</label>
-                                    <input type="text" value={agendaForm.local} onChange={e=>setAgendaForm({...agendaForm, local: ((e.target.value || "").toUpperCase() || "").toUpperCase()})} placeholder="Ex: Gabinete Pastoral" className="w-full h-11 px-4 rounded-xl border border-slate-200 outline-none text-xs font-bold bg-white focus:border-indigo-500 transition-all text-slate-700 uppercase" />
+                                    <label className="block text-xs font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider mb-1.5">Local</label>
+                                    <input type="text" value={agendaForm.local} onChange={e=>setAgendaForm({...agendaForm, local: ((e.target.value || "").toUpperCase() || "").toUpperCase()})} placeholder="Ex: Gabinete Pastoral" className="w-full h-11 px-3.5 rounded-xl border border-slate-200 dark:border-slate-700 outline-none text-xs font-semibold bg-slate-50/70 dark:bg-slate-800/80 focus:bg-white dark:focus:bg-slate-800 focus:border-indigo-500 transition-all text-slate-900 dark:text-slate-100 uppercase" />
                                 </div>
                             </div>
                             <div>
-                                <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider ml-1 mb-1">Descrição / Notas complementares</label>
-                                <textarea value={agendaForm.descricao} onChange={e=>setAgendaForm({...agendaForm, descricao: ((e.target.value || "").toUpperCase() || "").toUpperCase()})} placeholder="Pequeno detalhe ou motivo do agendamento..." rows={3} className="w-full p-4 rounded-xl border border-slate-200 outline-none text-xs font-bold bg-white focus:border-indigo-500 transition-all text-slate-700 resize-none uppercase" />
+                                <label className="block text-xs font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider mb-1.5">Descrição / Notas complementares</label>
+                                <textarea value={agendaForm.descricao} onChange={e=>setAgendaForm({...agendaForm, descricao: ((e.target.value || "").toUpperCase() || "").toUpperCase()})} placeholder="Pequeno detalhe ou motivo do agendamento..." rows={3} className="w-full p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 outline-none text-xs font-semibold bg-slate-50/70 dark:bg-slate-800/80 focus:bg-white dark:focus:bg-slate-800 focus:border-indigo-500 transition-all text-slate-900 dark:text-slate-100 resize-none uppercase" />
                             </div>
-                            <div className="flex gap-4 pt-4">
-                                <button type="button" onClick={()=>setShowAgendaModal(false)} className="flex-1 py-3 bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-xs rounded-xl transition-all">Cancelar</button>
-                                <button type="submit" className="flex-1 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs rounded-xl transition-all shadow-lg hover:shadow-indigo-500/20">Salvar Agendamento</button>
+                            <div className="flex gap-3 pt-3 border-t border-slate-100 dark:border-slate-800">
+                                <button type="button" onClick={()=>setShowAgendaModal(false)} className="flex-1 py-2.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs rounded-xl transition-colors cursor-pointer">Cancelar</button>
+                                <button type="submit" className="flex-1 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs rounded-xl transition-colors shadow-xs cursor-pointer">Salvar Agendamento</button>
                             </div>
                         </form>
                     </div>
@@ -1741,33 +1741,33 @@ const ModulePortalPastor = () => {
             )}
 
             {showEsbocoModal && createPortal(
-                <div className="fixed inset-0 bg-slate-900/40 z-[11000] flex items-center justify-center p-4 backdrop-blur-sm animate-entrance">
-                    <div className="bg-white rounded-[2rem] shadow-2xl w-full max-w-2xl overflow-hidden border border-white/20 p-8 space-y-6">
-                        <div className="flex justify-between items-center">
-                            <h3 className="text-xl font-black text-slate-800">{editingEsbocoId ? 'Editar Esboço' : 'Novo Esboço de Sermão'}</h3>
-                            <button onClick={()=>setShowEsbocoModal(false)} className="p-1 px-1.5 rounded-lg bg-slate-50 hover:bg-slate-100 text-slate-400 hover:text-slate-600 transition-colors"><X size={18}/></button>
+                <div className="fixed inset-0 bg-slate-950/65 z-[11000] flex items-center justify-center p-4 backdrop-blur-sm animate-entrance">
+                    <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl w-full max-w-2xl overflow-hidden border border-slate-200/80 dark:border-slate-800 p-6 sm:p-7 space-y-5">
+                        <div className="flex justify-between items-center border-b border-slate-100 dark:border-slate-800 pb-4">
+                            <h3 className="text-lg font-extrabold text-slate-900 dark:text-white tracking-tight">{editingEsbocoId ? 'Editar Esboço' : 'Novo Esboço de Sermão'}</h3>
+                            <button onClick={()=>setShowEsbocoModal(false)} className="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-400 transition-colors cursor-pointer"><X size={17}/></button>
                         </div>
                         <form onSubmit={handleSaveEsboco} className="space-y-4">
-                            <div className="grid grid-cols-3 gap-4">
+                            <div className="grid grid-cols-3 gap-3.5">
                                 <div className="col-span-2">
-                                    <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider ml-1 mb-1">Título do Sermão / Pensamento</label>
-                                    <input type="text" value={esbocoForm.titulo} onChange={e=>setEsbocoForm({...esbocoForm, titulo: ((e.target.value || "").toUpperCase() || "").toUpperCase()})} required placeholder="Ex: O Milagre da Perseverança com Fé" className="w-full h-11 px-4 rounded-xl border border-slate-200 outline-none text-xs font-bold bg-white focus:border-indigo-500 transition-all text-slate-700 uppercase" />
+                                    <label className="block text-xs font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider mb-1.5">Título do Sermão / Pensamento</label>
+                                    <input type="text" value={esbocoForm.titulo} onChange={e=>setEsbocoForm({...esbocoForm, titulo: ((e.target.value || "").toUpperCase() || "").toUpperCase()})} required placeholder="Ex: O Milagre da Perseverança com Fé" className="w-full h-11 px-4 rounded-xl border border-slate-200 dark:border-slate-700 outline-none text-xs font-semibold bg-slate-50/70 dark:bg-slate-800/80 focus:bg-white dark:focus:bg-slate-800 focus:border-indigo-500 transition-all text-slate-900 dark:text-slate-100 uppercase" />
                                 </div>
                                 <div>
-                                    <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider ml-1 mb-1">Status</label>
-                                    <select value={esbocoForm.status} onChange={e=>setEsbocoForm({...esbocoForm, status: e.target.value})} className="w-full h-11 px-4 rounded-xl border border-slate-200 outline-none text-xs font-bold bg-white focus:border-indigo-500 transition-all text-slate-700">
+                                    <label className="block text-xs font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider mb-1.5">Status</label>
+                                    <select value={esbocoForm.status} onChange={e=>setEsbocoForm({...esbocoForm, status: e.target.value})} className="w-full h-11 px-3.5 rounded-xl border border-slate-200 dark:border-slate-700 outline-none text-xs font-semibold bg-slate-50/70 dark:bg-slate-800/80 focus:bg-white dark:focus:bg-slate-800 focus:border-indigo-500 transition-all text-slate-900 dark:text-slate-100">
                                         <option value="Rascunho">Rascunho</option>
                                         <option value="Completo">Pronto / Completo</option>
                                     </select>
                                 </div>
                             </div>
                             <div>
-                                <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider ml-1 mb-1">Texto de Homilética, Versículos e Notas do Esboço</label>
-                                <textarea value={esbocoForm.conteudo} onChange={e=>setEsbocoForm({...esbocoForm, conteudo: ((e.target.value || "").toUpperCase() || "").toUpperCase()})} required placeholder="Escreva os pontos principais de homilética, citações bíblicas e conclusões para pregar..." rows={10} className="w-full p-4 rounded-xl border border-slate-200 outline-none text-xs font-bold bg-white focus:border-indigo-500 transition-all text-slate-700 resize-none font-sans uppercase" />
+                                <label className="block text-xs font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider mb-1.5">Texto de Homilética, Versículos e Notas do Esboço</label>
+                                <textarea value={esbocoForm.conteudo} onChange={e=>setEsbocoForm({...esbocoForm, conteudo: ((e.target.value || "").toUpperCase() || "").toUpperCase()})} required placeholder="Escreva os pontos principais de homilética, citações bíblicas e conclusões para pregar..." rows={10} className="w-full p-4 rounded-xl border border-slate-200 dark:border-slate-700 outline-none text-xs font-semibold bg-slate-50/70 dark:bg-slate-800/80 focus:bg-white dark:focus:bg-slate-800 focus:border-indigo-500 transition-all text-slate-900 dark:text-slate-100 resize-none font-sans uppercase" />
                             </div>
-                            <div className="flex gap-4 pt-4">
-                                <button type="button" onClick={()=>setShowEsbocoModal(false)} className="flex-1 py-3 bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-xs rounded-xl transition-all">Cancelar</button>
-                                <button type="submit" className="flex-1 py-3 bg-amber-400 hover:bg-amber-500 text-slate-900 font-bold text-xs rounded-xl transition-all shadow-lg hover:shadow-amber-400/20">Salvar no Cofre</button>
+                            <div className="flex gap-3 pt-3 border-t border-slate-100 dark:border-slate-800">
+                                <button type="button" onClick={()=>setShowEsbocoModal(false)} className="flex-1 py-2.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs rounded-xl transition-colors cursor-pointer">Cancelar</button>
+                                <button type="submit" className="flex-1 py-2.5 bg-amber-400 hover:bg-amber-500 text-slate-950 font-bold text-xs rounded-xl transition-colors shadow-xs cursor-pointer">Salvar no Cofre</button>
                             </div>
                         </form>
                     </div>
@@ -1776,24 +1776,24 @@ const ModulePortalPastor = () => {
             )}
 
             {showAtaModal && createPortal(
-                <div className="fixed inset-0 bg-slate-900/40 z-[11000] flex items-center justify-center p-4 backdrop-blur-sm overflow-y-auto">
-                    <div className="bg-white rounded-[2rem] shadow-2xl w-full max-w-3xl border border-white/20 p-8 space-y-6 my-8 animate-entrance max-h-[90vh] overflow-y-auto custom-scrollbar">
-                        <div className="flex justify-between items-center">
+                <div className="fixed inset-0 bg-slate-950/65 z-[11000] flex items-center justify-center p-4 backdrop-blur-sm overflow-y-auto">
+                    <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl w-full max-w-3xl border border-slate-200/80 dark:border-slate-800 p-6 sm:p-7 space-y-5 my-8 animate-entrance max-h-[90vh] overflow-y-auto custom-scrollbar">
+                        <div className="flex justify-between items-center border-b border-slate-100 dark:border-slate-800 pb-4">
                             <div>
-                                <h3 className="text-xl font-black text-slate-800">{editingAtaId ? 'Editar Ata de Gabinete/Reunião' : 'Lavrar Nova Ata de Gabinete/Reunião'}</h3>
-                                <p className="text-xs text-slate-400 font-medium">Preencha com exatidão as pautas, decisões e os assistidos presentes.</p>
+                                <h3 className="text-lg font-extrabold text-slate-900 dark:text-white tracking-tight">{editingAtaId ? 'Editar Ata de Gabinete/Reunião' : 'Lavrar Nova Ata de Gabinete/Reunião'}</h3>
+                                <p className="text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5">Preencha com exatidão as pautas, decisões e os assistidos presentes.</p>
                             </div>
-                            <button onClick={()=>setShowAtaModal(false)} className="p-1 px-1.5 rounded-lg bg-slate-50 hover:bg-slate-100 text-slate-400 hover:text-slate-600 transition-colors"><X size={18}/></button>
+                            <button onClick={()=>setShowAtaModal(false)} className="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-400 transition-colors cursor-pointer"><X size={17}/></button>
                         </div>
                         <form onSubmit={handleSaveAta} className="space-y-4">
                             <div className="grid md:grid-cols-2 gap-4">
                                 <div className="col-span-2 md:col-span-1">
-                                    <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider ml-1 mb-1.5">Assunto ou Título da Ata</label>
-                                    <input type="text" value={ataForm.titulo} onChange={e=>setAtaForm({...ataForm, titulo: ((e.target.value || "").toUpperCase() || "").toUpperCase()})} required placeholder="Ex: Aconselhamento de Casal / Reunião do Presbitério" className="w-full h-11 px-4 rounded-xl border border-slate-200 outline-none text-xs font-bold bg-white focus:border-indigo-500 transition-all text-slate-700 uppercase" />
+                                    <label className="block text-xs font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider mb-1.5">Assunto ou Título da Ata</label>
+                                    <input type="text" value={ataForm.titulo} onChange={e=>setAtaForm({...ataForm, titulo: ((e.target.value || "").toUpperCase() || "").toUpperCase()})} required placeholder="Ex: Aconselhamento de Casal / Reunião do Presbitério" className="w-full h-11 px-4 rounded-xl border border-slate-200 dark:border-slate-700 outline-none text-xs font-semibold bg-slate-50/70 dark:bg-slate-800/80 focus:bg-white dark:focus:bg-slate-800 focus:border-indigo-500 transition-all text-slate-900 dark:text-slate-100 uppercase" />
                                 </div>
                                 <div className="col-span-2 md:col-span-1">
-                                    <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider ml-1 mb-1.5">Tipo de Atendimento / Encontro</label>
-                                    <select value={ataForm.tipo} onChange={e=>setAtaForm({...ataForm, tipo: e.target.value})} className="w-full h-11 px-4 rounded-xl border border-slate-200 outline-none text-xs font-bold bg-white focus:border-indigo-500 transition-all text-slate-700">
+                                    <label className="block text-xs font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider mb-1.5">Tipo de Atendimento / Encontro</label>
+                                    <select value={ataForm.tipo} onChange={e=>setAtaForm({...ataForm, tipo: e.target.value})} className="w-full h-11 px-4 rounded-xl border border-slate-200 dark:border-slate-700 outline-none text-xs font-semibold bg-slate-50/70 dark:bg-slate-800/80 focus:bg-white dark:focus:bg-slate-800 focus:border-indigo-500 transition-all text-slate-900 dark:text-slate-100">
                                         <option value="Atendimento de Gabinete">Atendimento de Gabinete</option>
                                         <option value="Reunião Ministerial">Reunião Ministerial</option>
                                         <option value="Assembleia Geral">Assembleia Geral</option>
@@ -1805,16 +1805,16 @@ const ModulePortalPastor = () => {
 
                             <div className="grid md:grid-cols-3 gap-4">
                                 <div>
-                                    <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider ml-1 mb-1.5">Data</label>
-                                    <input type="date" value={ataForm.data} onChange={e=>setAtaForm({...ataForm, data: e.target.value})} required className="w-full h-11 px-4 rounded-xl border border-slate-200 outline-none text-xs font-bold bg-white focus:border-indigo-500 transition-all text-slate-700" />
+                                    <label className="block text-xs font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider mb-1.5">Data</label>
+                                    <input type="date" value={ataForm.data} onChange={e=>setAtaForm({...ataForm, data: e.target.value})} required className="w-full h-11 px-3.5 rounded-xl border border-slate-200 dark:border-slate-700 outline-none text-xs font-semibold bg-slate-50/70 dark:bg-slate-800/80 focus:bg-white dark:focus:bg-slate-800 focus:border-indigo-500 transition-all text-slate-900 dark:text-slate-100 tabular-nums" />
                                 </div>
                                 <div>
-                                    <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider ml-1 mb-1.5">Horário</label>
-                                    <input type="time" value={ataForm.hora} onChange={e=>setAtaForm({...ataForm, hora: e.target.value})} className="w-full h-11 px-4 rounded-xl border border-slate-200 outline-none text-xs font-bold bg-white focus:border-indigo-500 transition-all text-slate-700" />
+                                    <label className="block text-xs font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider mb-1.5">Horário</label>
+                                    <input type="time" value={ataForm.hora} onChange={e=>setAtaForm({...ataForm, hora: e.target.value})} className="w-full h-11 px-3.5 rounded-xl border border-slate-200 dark:border-slate-700 outline-none text-xs font-semibold bg-slate-50/70 dark:bg-slate-800/80 focus:bg-white dark:focus:bg-slate-800 focus:border-indigo-500 transition-all text-slate-900 dark:text-slate-100 tabular-nums" />
                                 </div>
                                 <div>
-                                    <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider ml-1 mb-1.5">Nível de Confidencialidade</label>
-                                    <select value={ataForm.confidencialidade} onChange={e=>setAtaForm({...ataForm, confidencialidade: e.target.value})} className="w-full h-11 px-4 rounded-xl border border-slate-200 outline-none text-xs font-bold bg-white focus:border-indigo-500 transition-all text-slate-700">
+                                    <label className="block text-xs font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider mb-1.5">Nível de Confidencialidade</label>
+                                    <select value={ataForm.confidencialidade} onChange={e=>setAtaForm({...ataForm, confidencialidade: e.target.value})} className="w-full h-11 px-3.5 rounded-xl border border-slate-200 dark:border-slate-700 outline-none text-xs font-semibold bg-slate-50/70 dark:bg-slate-800/80 focus:bg-white dark:focus:bg-slate-800 focus:border-indigo-500 transition-all text-slate-900 dark:text-slate-100">
                                         <option value="geral">Geral / Livre / Público</option>
                                         <option value="confidencial">Confidencial (Pastor e Secretário)</option>
                                         <option value="altamente_confidencial">Altamente Confidencial (Apenas Pastor)</option>
@@ -1823,28 +1823,28 @@ const ModulePortalPastor = () => {
                             </div>
 
                             <div>
-                                <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider ml-1 mb-1.5">Assistidos / Membros Presentes (Pessoas que participaram)</label>
-                                <textarea value={ataForm.pessoas} onChange={e=>setAtaForm({...ataForm, pessoas: ((e.target.value || "").toUpperCase() || "").toUpperCase()})} required placeholder="Escreva os nomes dos membros ou presentes (um por linha ou separados por vírgula)..." rows={2} className="w-full p-4 rounded-xl border border-slate-200 outline-none text-xs font-bold bg-white focus:border-indigo-500 transition-all text-slate-700 resize-none font-sans uppercase" />
+                                <label className="block text-xs font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider mb-1.5">Assistidos / Membros Presentes (Pessoas que participaram)</label>
+                                <textarea value={ataForm.pessoas} onChange={e=>setAtaForm({...ataForm, pessoas: ((e.target.value || "").toUpperCase() || "").toUpperCase()})} required placeholder="Escreva os nomes dos membros ou presentes (um por linha ou separados por vírgula)..." rows={2} className="w-full p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 outline-none text-xs font-semibold bg-slate-50/70 dark:bg-slate-800/80 focus:bg-white dark:focus:bg-slate-800 focus:border-indigo-500 transition-all text-slate-900 dark:text-slate-100 resize-none font-sans uppercase" />
                             </div>
 
                             <div>
-                                <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider ml-1 mb-1.5">Conteúdo da Ata (Tudo o que foi pautado, conversado ou confessado)</label>
-                                <textarea value={ataForm.conteudo} onChange={e=>setAtaForm({...ataForm, conteudo: ((e.target.value || "").toUpperCase() || "").toUpperCase()})} required placeholder="Insira o resumo completo dos assuntos falados. Este bloco principal é impresso no documento oficial de Ata." rows={8} className="w-full p-4 rounded-xl border border-slate-200 outline-none text-xs font-bold bg-white focus:border-indigo-500 transition-all text-slate-700 font-sans uppercase" />
+                                <label className="block text-xs font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider mb-1.5">Conteúdo da Ata (Tudo o que foi pautado, conversado ou confessado)</label>
+                                <textarea value={ataForm.conteudo} onChange={e=>setAtaForm({...ataForm, conteudo: ((e.target.value || "").toUpperCase() || "").toUpperCase()})} required placeholder="Insira o resumo completo dos assuntos falados. Este bloco principal é impresso no documento oficial de Ata." rows={8} className="w-full p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 outline-none text-xs font-semibold bg-slate-50/70 dark:bg-slate-800/80 focus:bg-white dark:focus:bg-slate-800 focus:border-indigo-500 transition-all text-slate-900 dark:text-slate-100 font-sans uppercase" />
                             </div>
 
                             <div>
-                                <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider ml-1 mb-1.5">Encaminhamentos Eclesiásticos, Orientações & Decisões Tomadas</label>
-                                <textarea value={ataForm.decisoes} onChange={e=>setAtaForm({...ataForm, decisoes: ((e.target.value || "").toUpperCase() || "").toUpperCase()})} placeholder="Decisões tomadas, compromissos firmados ou punições/disciplinas aplicadas (também serão impressos)." rows={2} className="w-full p-4 rounded-xl border border-slate-200 outline-none text-xs font-bold bg-white focus:border-indigo-500 transition-all text-slate-700 resize-none font-sans uppercase" />
+                                <label className="block text-xs font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider mb-1.5">Encaminhamentos Eclesiásticos, Orientações & Decisões Tomadas</label>
+                                <textarea value={ataForm.decisoes} onChange={e=>setAtaForm({...ataForm, decisoes: ((e.target.value || "").toUpperCase() || "").toUpperCase()})} placeholder="Decisões tomadas, compromissos firmados ou punições/disciplinas aplicadas (também serão impressos)." rows={2} className="w-full p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 outline-none text-xs font-semibold bg-slate-50/70 dark:bg-slate-800/80 focus:bg-white dark:focus:bg-slate-800 focus:border-indigo-500 transition-all text-slate-900 dark:text-slate-100 resize-none font-sans uppercase" />
                             </div>
 
                             <div>
-                                <label className="block text-xs font-bold text-rose-500 uppercase tracking-wider ml-1 mb-1.5 flex items-center gap-1"><Shield size={14}/> Anotações de Gabinete Privadíssimas do Pastor (NÃO impressas na Ata)</label>
-                                <textarea value={ataForm.notas_privadas} onChange={e=>setAtaForm({...ataForm, notas_privadas: ((e.target.value || "").toUpperCase() || "").toUpperCase()})} placeholder="Escreva percepções particulares suas, detalhes confidenciais confessionais e anotações espirituais. Elas serão salvas no cofre mas NÃO aparecerão na Ata para impressão ou PDF oficial." rows={3} className="w-full p-4 rounded-xl border border-rose-200 outline-none text-xs font-bold bg-rose-50/30 focus:border-rose-400 transition-all text-rose-800 font-sans uppercase" />
+                                <label className="block text-xs font-bold text-rose-600 dark:text-rose-400 uppercase tracking-wider mb-1.5 flex items-center gap-1"><Shield size={14}/> Anotações de Gabinete Privadíssimas do Pastor (NÃO impressas na Ata)</label>
+                                <textarea value={ataForm.notas_privadas} onChange={e=>setAtaForm({...ataForm, notas_privadas: ((e.target.value || "").toUpperCase() || "").toUpperCase()})} placeholder="Escreva percepções particulares suas, detalhes confidenciais confessionais e anotações espirituais. Elas serão salvas no cofre mas NÃO aparecerão na Ata para impressão ou PDF oficial." rows={3} className="w-full p-3.5 rounded-xl border border-rose-200 dark:border-rose-900/70 outline-none text-xs font-semibold bg-rose-50/40 dark:bg-rose-950/30 focus:border-rose-400 transition-all text-rose-900 dark:text-rose-200 font-sans uppercase" />
                             </div>
 
-                            <div className="flex gap-4 pt-4">
-                                <button type="button" onClick={()=>setShowAtaModal(false)} className="flex-1 py-3 bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-xs rounded-xl transition-all">Cancelar</button>
-                                <button type="submit" className="flex-1 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs rounded-xl transition-all shadow-lg hover:shadow-indigo-600/20">Registrar e Guardar no Cofre</button>
+                            <div className="flex gap-3 pt-3 border-t border-slate-100 dark:border-slate-800">
+                                <button type="button" onClick={()=>setShowAtaModal(false)} className="flex-1 py-2.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs rounded-xl transition-colors cursor-pointer">Cancelar</button>
+                                <button type="submit" className="flex-1 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs rounded-xl transition-colors shadow-xs cursor-pointer">Registrar e Guardar no Cofre</button>
                             </div>
                         </form>
                     </div>
@@ -1853,25 +1853,25 @@ const ModulePortalPastor = () => {
             )}
 
             {showBudgetModal && editingBudgetCC && createPortal(
-                <div className="fixed inset-0 bg-slate-900/40 z-[11000] flex items-center justify-center p-4 backdrop-blur-sm overflow-y-auto">
-                    <div className="bg-white rounded-[2rem] shadow-2xl w-full max-w-md border border-white/20 p-8 space-y-6 my-8 animate-entrance">
-                        <div className="flex justify-between items-center">
+                <div className="fixed inset-0 bg-slate-950/65 z-[11000] flex items-center justify-center p-4 backdrop-blur-sm overflow-y-auto">
+                    <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl w-full max-w-md border border-slate-200/80 dark:border-slate-800 p-6 sm:p-7 space-y-5 my-8 animate-entrance">
+                        <div className="flex justify-between items-center border-b border-slate-100 dark:border-slate-800 pb-4">
                             <div>
-                                <h3 className="text-xl font-black text-slate-800">Definir Planeamento</h3>
-                                <p className="text-xs text-slate-400 font-medium">Configure as metas financeiras para {selectedYear}.</p>
+                                <h3 className="text-lg font-extrabold text-slate-900 dark:text-white tracking-tight">Definir Planeamento</h3>
+                                <p className="text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5 tabular-nums">Configure as metas financeiras para {selectedYear}.</p>
                             </div>
-                            <button onClick={() => { setShowBudgetModal(false); setEditingBudgetCC(null); }} className="p-1 px-1.5 rounded-lg bg-slate-50 hover:bg-slate-100 text-slate-400 hover:text-slate-600 transition-colors">
-                                <X size={18}/>
+                            <button onClick={() => { setShowBudgetModal(false); setEditingBudgetCC(null); }} className="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-400 transition-colors cursor-pointer">
+                                <X size={17}/>
                             </button>
                         </div>
                         
-                        <div className="p-4 bg-slate-50 rounded-2xl border border-slate-100 flex items-center gap-3">
-                            <div className="p-3 bg-indigo-50 text-indigo-600 rounded-xl">
-                                <Landmark size={20} />
+                        <div className="p-4 bg-slate-50/80 dark:bg-slate-800/50 rounded-xl border border-slate-200/70 dark:border-slate-700 flex items-center gap-3">
+                            <div className="p-2.5 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 rounded-xl shrink-0">
+                                <Landmark size={19} />
                             </div>
                             <div>
-                                <span className="text-[10px] uppercase font-black text-slate-400 tracking-wider block">Centro de Custo</span>
-                                <h4 className="font-extrabold text-slate-800 text-sm uppercase leading-tight">{editingBudgetCC.nome}</h4>
+                                <span className="text-[10px] uppercase font-bold text-slate-400 dark:text-slate-500 tracking-wider block">Centro de Custo</span>
+                                <h4 className="font-bold text-slate-900 dark:text-white text-sm uppercase leading-tight">{editingBudgetCC.nome}</h4>
                             </div>
                         </div>
 
@@ -1899,43 +1899,43 @@ const ModulePortalPastor = () => {
                             }
                         }} className="space-y-4">
                             <div>
-                                <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider ml-1 mb-1.5">Meta de Receita do Ano (R$)</label>
+                                <label className="block text-xs font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider mb-1.5">Meta de Receita do Ano (R$)</label>
                                 <input 
                                     type="number" 
                                     step="any"
                                     value={metaReceitaValue} 
                                     onChange={e => setMetaReceitaValue(e.target.value)} 
                                     placeholder="Ex: 50000" 
-                                    className="w-full h-11 px-4 rounded-xl border border-slate-200 outline-none text-xs font-bold bg-white focus:border-indigo-500 transition-all text-slate-700 font-sans" 
+                                    className="w-full h-11 px-4 rounded-xl border border-slate-200 dark:border-slate-700 outline-none text-xs font-semibold bg-slate-50/70 dark:bg-slate-800/80 focus:bg-white dark:focus:bg-slate-800 focus:border-indigo-500 transition-all text-slate-900 dark:text-slate-100 font-sans tabular-nums" 
                                 />
-                                <span className="text-[10px] text-slate-400 font-medium ml-1 block mt-1">Quanto se projeta arrecadar no total de dízimos e ofertas neste centro neste ano.</span>
+                                <span className="text-[11px] text-slate-500 dark:text-slate-400 font-medium block mt-1">Quanto se projeta arrecadar no total de dízimos e ofertas neste centro neste ano.</span>
                             </div>
 
                             <div>
-                                <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider ml-1 mb-1.5">Teto Máximo de Gastos do Ano (R$)</label>
+                                <label className="block text-xs font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider mb-1.5">Teto Máximo de Gastos do Ano (R$)</label>
                                 <input 
                                     type="number" 
                                     step="any"
                                     value={tetoGastosValue} 
                                     onChange={e => setTetoGastosValue(e.target.value)} 
                                     placeholder="Ex: 30000" 
-                                    className="w-full h-11 px-4 rounded-xl border border-slate-200 outline-none text-xs font-bold bg-white focus:border-indigo-500 transition-all text-slate-700 font-sans" 
+                                    className="w-full h-11 px-4 rounded-xl border border-slate-200 dark:border-slate-700 outline-none text-xs font-semibold bg-slate-50/70 dark:bg-slate-800/80 focus:bg-white dark:focus:bg-slate-800 focus:border-indigo-500 transition-all text-slate-900 dark:text-slate-100 font-sans tabular-nums" 
                                 />
-                                <span className="text-[10px] text-slate-400 font-medium ml-1 block mt-1">Limite máximo de despesas planejadas para este centro de custo neste ano.</span>
+                                <span className="text-[11px] text-slate-500 dark:text-slate-400 font-medium block mt-1">Limite máximo de despesas planejadas para este centro de custo neste ano.</span>
                             </div>
 
-                            <div className="flex gap-4 pt-4">
+                            <div className="flex gap-3 pt-3 border-t border-slate-100 dark:border-slate-800">
                                 <button 
                                     type="button" 
                                     onClick={() => { setShowBudgetModal(false); setEditingBudgetCC(null); }} 
-                                    className="flex-1 py-3 bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-xs rounded-xl transition-all"
+                                    className="flex-1 py-2.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs rounded-xl transition-colors cursor-pointer"
                                 >
                                     Cancelar
                                 </button>
                                 <button 
                                     type="submit" 
                                     disabled={budgetSaving}
-                                    className="flex-1 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs rounded-xl transition-all shadow-lg hover:shadow-indigo-600/20 disabled:opacity-50"
+                                    className="flex-1 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs rounded-xl transition-colors shadow-xs disabled:opacity-50 cursor-pointer"
                                 >
                                     {budgetSaving ? 'Gravando...' : 'Gravar Planeamento'}
                                 </button>

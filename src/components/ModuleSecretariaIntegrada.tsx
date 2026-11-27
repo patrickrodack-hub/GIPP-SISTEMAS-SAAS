@@ -598,18 +598,62 @@ const ModuleSecretariaIntegrada = () => {
         setPreviewOpen(true);
     };
 
+    const kanbanColumns = [
+        {
+            id: 'Pendente',
+            label: 'Pendente',
+            icon: Clock,
+            columnBg: 'bg-amber-50/60 dark:bg-amber-950/20 border-amber-200/70 dark:border-amber-800/40',
+            headerBg: 'bg-amber-100/60 dark:bg-amber-950/40 border-amber-200/70 dark:border-amber-800/40',
+            titleColor: 'text-amber-900 dark:text-amber-300',
+            iconColor: 'text-amber-600 dark:text-amber-400',
+            countBadge: 'bg-amber-200/80 dark:bg-amber-500/20 text-amber-900 dark:text-amber-300',
+            cardHoverBorder: 'hover:border-amber-400 dark:hover:border-amber-500/60',
+            topBar: 'border-t-amber-400 dark:border-t-amber-500',
+            avatarBg: 'bg-amber-100 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300',
+        },
+        {
+            id: 'Em Andamento',
+            label: 'Em Andamento',
+            icon: Activity,
+            columnBg: 'bg-blue-50/60 dark:bg-blue-950/20 border-blue-200/70 dark:border-blue-800/40',
+            headerBg: 'bg-blue-100/60 dark:bg-blue-950/40 border-blue-200/70 dark:border-blue-800/40',
+            titleColor: 'text-blue-900 dark:text-blue-300',
+            iconColor: 'text-blue-600 dark:text-blue-400',
+            countBadge: 'bg-blue-200/80 dark:bg-blue-500/20 text-blue-900 dark:text-blue-300',
+            cardHoverBorder: 'hover:border-blue-400 dark:hover:border-blue-500/60',
+            topBar: 'border-t-blue-500 dark:border-t-blue-400',
+            avatarBg: 'bg-blue-100 dark:bg-blue-500/20 text-blue-800 dark:text-blue-300',
+        },
+        {
+            id: 'Concluido',
+            label: 'Concluído',
+            icon: CheckCircle,
+            columnBg: 'bg-emerald-50/60 dark:bg-emerald-950/20 border-emerald-200/70 dark:border-emerald-800/40',
+            headerBg: 'bg-emerald-100/60 dark:bg-emerald-950/40 border-emerald-200/70 dark:border-emerald-800/40',
+            titleColor: 'text-emerald-900 dark:text-emerald-300',
+            iconColor: 'text-emerald-600 dark:text-emerald-400',
+            countBadge: 'bg-emerald-200/80 dark:bg-emerald-500/20 text-emerald-900 dark:text-emerald-300',
+            cardHoverBorder: 'hover:border-emerald-400 dark:hover:border-emerald-500/60',
+            topBar: 'border-t-emerald-500 dark:border-t-emerald-400',
+            avatarBg: 'bg-emerald-100 dark:bg-emerald-500/20 text-emerald-800 dark:text-emerald-300',
+        }
+    ];
+
     return (
-        <div className="h-full flex flex-col space-y-6 animate-entrance">
-            <div className="flex flex-wrap justify-between items-center gap-4 bg-white/40 p-4 rounded-2xl border border-white/50 shadow-sm">
-                <div className="flex items-center gap-4">
-                    <div className="p-3 bg-indigo-50 text-indigo-600 rounded-2xl shadow-sm border border-indigo-100"><ClipboardList size={28}/></div>
+        <div className="h-full flex flex-col space-y-5 animate-entrance">
+            <div className="flex flex-wrap justify-between items-center gap-4 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs">
+                <div className="flex items-center gap-3.5">
+                    <div className="p-3 bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 rounded-xl border border-indigo-200/60 dark:border-indigo-500/20 shrink-0">
+                        <ClipboardList size={24}/>
+                    </div>
                     <div>
-                        <h2 className="text-3xl font-black text-slate-800 tracking-tight">Secretaria Digital</h2>
-                        <p className="text-xs text-slate-500 font-bold mt-1 uppercase tracking-wider">Gestão de Agenda, Tarefas e CRM</p>
+                        <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white tracking-tight leading-tight">Secretaria Digital</h2>
+                        <p className="text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5">Gestão de Agenda, Tarefas, Liturgias e CRM</p>
                     </div>
                 </div>
                 <div className="flex items-center gap-3">
-                    <select value={congregacaoFilter} onChange={e => setCongregacaoFilter(e.target.value)} className="bg-white p-2.5 rounded-xl border border-slate-200 text-sm font-bold text-slate-700 outline-none shadow-sm">
+                    <select value={congregacaoFilter} onChange={e => setCongregacaoFilter(e.target.value)} className="bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-colors cursor-pointer">
                         <option value="todas">Filtro: Todas as Filiais</option>
                         <option value="sede">Sede Principal</option>
                         {(db.congregacoes||[]).map(c=><option key={c.id} value={c.id}>{c.nome}</option>)}
@@ -618,71 +662,71 @@ const ModuleSecretariaIntegrada = () => {
             </div>
             
             {/* BARRA DE ABAS DA SECRETARIA COM ENQUADRAMENTO TOTAL E BARRA DE ROLAGEM */}
-            <div className="w-full max-w-full bg-white/80 dark:bg-slate-900/80 p-2 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs shrink-0 overflow-hidden">
+            <div className="w-full max-w-full bg-white dark:bg-slate-900 p-2 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs shrink-0 overflow-hidden">
                 <div
-                    className="flex items-center gap-2 overflow-x-auto pb-1.5 w-full"
+                    className="flex items-center gap-1.5 overflow-x-auto pb-1 w-full"
                     style={{
                         scrollbarWidth: 'thin',
-                        scrollbarColor: '#6366f1 #f1f5f9'
+                        scrollbarColor: '#6366f1 transparent'
                     }}
                 >
                     <button 
                         onClick={()=>setTab('contatos')} 
-                        className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer border ${tab==='contatos' ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm' : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700'}`}
+                        className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-all flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer border ${tab==='contatos' ? 'bg-indigo-600 text-white border-indigo-600 shadow-xs' : 'bg-slate-50/70 dark:bg-slate-800/70 text-slate-600 dark:text-slate-300 border-slate-200/70 dark:border-slate-700/70 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white'}`}
                     >
                         <BookOpen size={15} className="shrink-0" /> Agenda de Contatos
                     </button>
                     <button 
                         onClick={()=>setTab('agenda')} 
-                        className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer border ${tab==='agenda' ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm' : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700'}`}
+                        className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-all flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer border ${tab==='agenda' ? 'bg-indigo-600 text-white border-indigo-600 shadow-xs' : 'bg-slate-50/70 dark:bg-slate-800/70 text-slate-600 dark:text-slate-300 border-slate-200/70 dark:border-slate-700/70 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white'}`}
                     >
                         <Calendar size={15} className="shrink-0" /> Agenda Geral
                     </button>
                     <button 
                         onClick={()=>setTab('tarefas')} 
-                        className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer border ${tab==='tarefas' ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm' : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700'}`}
+                        className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-all flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer border ${tab==='tarefas' ? 'bg-indigo-600 text-white border-indigo-600 shadow-xs' : 'bg-slate-50/70 dark:bg-slate-800/70 text-slate-600 dark:text-slate-300 border-slate-200/70 dark:border-slate-700/70 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white'}`}
                     >
                         <CheckSquare size={15} className="shrink-0" /> Tarefas & Kanban
                     </button>
                     <button 
                         onClick={()=>setTab('whatsapp')} 
-                        className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer border ${tab==='whatsapp' ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm' : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700'}`}
+                        className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-all flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer border ${tab==='whatsapp' ? 'bg-indigo-600 text-white border-indigo-600 shadow-xs' : 'bg-slate-50/70 dark:bg-slate-800/70 text-slate-600 dark:text-slate-300 border-slate-200/70 dark:border-slate-700/70 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white'}`}
                     >
                         <MessageCircle size={15} className="shrink-0" /> Mensagens & Templates
                     </button>
                     <button 
                         onClick={()=>setTab('liturgia')} 
-                        className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer border ${tab==='liturgia' ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm' : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700'}`}
+                        className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-all flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer border ${tab==='liturgia' ? 'bg-indigo-600 text-white border-indigo-600 shadow-xs' : 'bg-slate-50/70 dark:bg-slate-800/70 text-slate-600 dark:text-slate-300 border-slate-200/70 dark:border-slate-700/70 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white'}`}
                     >
                         <ScrollText size={15} className="shrink-0" /> Roteiros & Liturgias
                     </button>
                     <button 
                         onClick={()=>setTab('cartas')} 
-                        className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer border ${tab==='cartas' ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm' : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700'}`}
+                        className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-all flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer border ${tab==='cartas' ? 'bg-indigo-600 text-white border-indigo-600 shadow-xs' : 'bg-slate-50/70 dark:bg-slate-800/70 text-slate-600 dark:text-slate-300 border-slate-200/70 dark:border-slate-700/70 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white'}`}
                     >
                         <ArrowRightLeft size={15} className="shrink-0" /> Cartas de Transferência
                     </button>
                     <button 
                         onClick={()=>setTab('visitas')} 
-                        className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer border ${tab==='visitas' ? 'bg-rose-600 text-white border-rose-600 shadow-sm' : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700'}`}
+                        className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-all flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer border ${tab==='visitas' ? 'bg-rose-600 text-white border-rose-600 shadow-xs' : 'bg-slate-50/70 dark:bg-slate-800/70 text-slate-600 dark:text-slate-300 border-slate-200/70 dark:border-slate-700/70 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white'}`}
                     >
                         <HeartHandshake size={15} className="shrink-0" /> Visitas Pastorais
                     </button>
                     <button 
                         onClick={()=>setTab('cautela')} 
-                        className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer border ${tab==='cautela' ? 'bg-teal-600 text-white border-teal-600 shadow-sm' : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700'}`}
+                        className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-all flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer border ${tab==='cautela' ? 'bg-teal-600 text-white border-teal-600 shadow-xs' : 'bg-slate-50/70 dark:bg-slate-800/70 text-slate-600 dark:text-slate-300 border-slate-200/70 dark:border-slate-700/70 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white'}`}
                     >
                         <ShieldAlert size={15} className="shrink-0" /> Termos de Cautela
                     </button>
                     <button 
                         onClick={()=>setTab('pulpito')} 
-                        className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer border ${tab==='pulpito' ? 'bg-gradient-to-r from-amber-500 to-rose-600 text-white border-rose-600 shadow-sm' : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700'}`}
+                        className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-all flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer border ${tab==='pulpito' ? 'bg-gradient-to-r from-amber-500 to-rose-600 text-white border-rose-600 shadow-xs' : 'bg-slate-50/70 dark:bg-slate-800/70 text-slate-600 dark:text-slate-300 border-slate-200/70 dark:border-slate-700/70 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white'}`}
                     >
                         <Flame size={15} className="shrink-0" /> Painel de Púlpito (Ao Vivo)
                     </button>
                     <button 
                         onClick={()=>setTab('inscricoes')} 
-                        className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer border ${tab==='inscricoes' ? 'bg-violet-600 text-white border-violet-600 shadow-sm' : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700'}`}
+                        className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-all flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer border ${tab==='inscricoes' ? 'bg-violet-600 text-white border-violet-600 shadow-xs' : 'bg-slate-50/70 dark:bg-slate-800/70 text-slate-600 dark:text-slate-300 border-slate-200/70 dark:border-slate-700/70 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white'}`}
                     >
                         <CalendarDays size={15} className="shrink-0" /> Inscrições & Eventos
                     </button>
@@ -695,138 +739,133 @@ const ModuleSecretariaIntegrada = () => {
                         <div className="flex justify-end mb-4"><Button onClick={seedAgendaAD} variant="secondary" className="text-xs"><Calendar size={16}/> Gerar Calendário Padrão AD</Button></div>
                         <GenericTable title="Agenda da Igreja" type="agenda" data={agendaFiltrada} columns={[
                             {header:'Evento', key:'titulo'}, 
-                            {header:'Data', key:'data', render: d=>formatDateLocal(d.data)}, 
-                            {header:'Hora', key:'hora'}, 
+                            {header:'Data', key:'data', render: d=><span className="tabular-nums">{formatDateLocal(d.data)}</span>}, 
+                            {header:'Hora', key:'hora', render: d=><span className="tabular-nums">{d.hora}</span>}, 
                             {header:'Local', key:'local'},
                             {header:'Lembrete Push 24h', key:'lembrete_push_ativo', render: d => d.lembrete_push_ativo ? (
-                                <span className={`text-[9px] font-black uppercase px-2 py-0.5 rounded border inline-flex items-center gap-1 ${d.push_lembrete_disparado ? 'bg-slate-100 text-slate-500 border-slate-200' : 'bg-emerald-50 text-emerald-600 border-emerald-200 shadow-xs'}`}>
-                                    <Bell size={10} className={d.push_lembrete_disparado ? "" : "animate-bounce"} />
+                                <span className={`text-[10px] font-semibold uppercase px-2 py-0.5 rounded-md border inline-flex items-center gap-1 ${d.push_lembrete_disparado ? 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border-slate-200 dark:border-slate-700' : 'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border-emerald-200 dark:border-emerald-500/30'}`}>
+                                    <Bell size={10} />
                                     {d.push_lembrete_disparado ? 'Enviado' : 'Agendado'}
                                 </span>
                             ) : (
-                                <span className="text-[9px] font-black uppercase bg-slate-50 text-slate-400 px-2 py-0.5 rounded border border-slate-150">Inativo</span>
+                                <span className="text-[10px] font-semibold uppercase bg-slate-50 dark:bg-slate-800/60 text-slate-400 dark:text-slate-500 px-2 py-0.5 rounded-md border border-slate-200 dark:border-slate-700">Inativo</span>
                             )}
                         ]} customActions={(item) => (
-                            <div className="flex gap-2">
-                                <button onClick={() => handlePrintEvent(item)} className="p-2.5 text-slate-500 hover:bg-slate-100 rounded-xl transition-all shadow-sm border border-slate-200 bg-white" title="Imprimir"><Printer size={18}/></button>
-                                <button onClick={() => handleSendWhatsApp(item)} className="p-2.5 text-emerald-500 hover:bg-emerald-50 rounded-xl transition-all shadow-sm border border-emerald-100 bg-white" title="Enviar via WhatsApp"><MessageCircle size={18}/></button>
+                            <div className="flex gap-1.5">
+                                <button onClick={() => handlePrintEvent(item)} className="p-2 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 cursor-pointer" title="Imprimir"><Printer size={16}/></button>
+                                <button onClick={() => handleSendWhatsApp(item)} className="p-2 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-500/15 rounded-lg transition-colors border border-emerald-200/70 dark:border-emerald-500/30 bg-white dark:bg-slate-900 cursor-pointer" title="Enviar via WhatsApp"><MessageCircle size={16}/></button>
                             </div>
                         )} />
                     </div>
                 )}
                 {tab === 'tarefas' && (
                     <div className="h-full flex flex-col">
-                        <div className="flex flex-wrap gap-4 justify-between items-center mb-4 bg-white/40 p-3 rounded-2xl border border-white/50">
-                            <h3 className="text-lg font-black text-slate-700 flex items-center gap-2">
-                                <CheckSquare size={20} className="text-indigo-600"/> Gestão Ágil de Tarefas
+                        <div className="flex flex-wrap gap-4 justify-between items-center mb-4 bg-white dark:bg-slate-900 px-4 py-3.5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs">
+                            <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2.5">
+                                <CheckSquare size={18} className="text-indigo-600 dark:text-indigo-400"/> Gestão Ágil de Tarefas
                             </h3>
                             <div className="flex items-center gap-3">
-                                <div className="bg-slate-100 p-1 rounded-xl flex gap-1">
-                                    <button onClick={() => setViewMode('lista')} className={`p-2 rounded-lg transition-all ${viewMode === 'lista' ? 'bg-white text-indigo-600 shadow-sm' : 'text-slate-400 hover:text-slate-600'}`} title="Modo Lista (Tabela)"><List size={16}/></button>
-                                    <button onClick={() => setViewMode('kanban')} className={`p-2 rounded-lg transition-all ${viewMode === 'kanban' ? 'bg-white text-indigo-600 shadow-sm' : 'text-slate-400 hover:text-slate-600'}`} title="Modo Kanban (Quadro Trello)"><LayoutTemplate size={16}/></button>
+                                <div className="bg-slate-100 dark:bg-slate-800 p-1 rounded-xl flex gap-1 border border-slate-200/70 dark:border-slate-700/70">
+                                    <button onClick={() => setViewMode('lista')} className={`p-2 rounded-lg transition-all cursor-pointer ${viewMode === 'lista' ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-xs' : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'}`} title="Modo Lista (Tabela)"><List size={16}/></button>
+                                    <button onClick={() => setViewMode('kanban')} className={`p-2 rounded-lg transition-all cursor-pointer ${viewMode === 'kanban' ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-xs' : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'}`} title="Modo Kanban (Quadro Trello)"><LayoutTemplate size={16}/></button>
                                 </div>
-                                <Button onClick={() => openModal('tarefa')} variant="primary" className="py-2 px-4 text-xs shadow-md"><Plus size={16}/> Nova Tarefa</Button>
+                                <Button onClick={() => openModal('tarefa')} variant="primary" className="py-2 px-4 text-xs"><Plus size={16}/> Nova Tarefa</Button>
                             </div>
                         </div>
 
                         {viewMode === 'lista' ? (
                             <div className="minhas-tarefas-tabela flex flex-col flex-1 h-full gap-4">
-                                <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-gradient-to-r from-indigo-50 via-indigo-50/50 to-white border border-indigo-150 p-4 rounded-2xl shadow-xs">
+                                <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200/70 dark:border-indigo-500/25 p-4 rounded-2xl">
                                     <div className="flex items-center gap-3">
-                                        <div className="p-2 bg-indigo-100/80 rounded-xl text-indigo-600">
-                                            <BellRing size={20} className="animate-pulse" />
+                                        <div className="p-2.5 bg-indigo-100 dark:bg-indigo-500/20 rounded-xl text-indigo-600 dark:text-indigo-400 shrink-0">
+                                            <BellRing size={18} />
                                         </div>
                                         <div className="text-left">
-                                            <p className="text-xs font-bold text-slate-800">Permissão de Notificações Desktop</p>
-                                            <p className="text-[10px] text-slate-500 font-medium">Seja alertado sobre as tarefas que vencem hoje diretamente no seu sistema operacional.</p>
+                                            <p className="text-xs font-bold text-slate-900 dark:text-white">Permissão de Notificações Desktop</p>
+                                            <p className="text-[11px] text-slate-600 dark:text-slate-400">Seja alertado sobre as tarefas que vencem hoje diretamente no seu sistema operacional.</p>
                                         </div>
                                     </div>
                                     <button 
                                         onClick={handleEnableDesktopNotifications}
-                                        className="w-full sm:w-auto px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-black shadow-md shadow-indigo-100 transition-all flex items-center justify-center gap-2 cursor-pointer hover:scale-[1.02] active:scale-[0.98]"
+                                        className="w-full sm:w-auto px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-semibold shadow-xs transition-colors flex items-center justify-center gap-2 cursor-pointer shrink-0"
                                         title="Ativar Notificações Desktop"
                                     >
                                         <Bell size={14}/> Ativar Notificações Desktop
                                     </button>
                                 </div>
-                                <GenericTable title="" type="tarefa" data={tarefasFiltradas} columns={[{header:'Descrição', key:'descricao'}, {header:'Tipo', key:'categoria', render: c => <span className="text-[10px] uppercase font-bold bg-indigo-50 text-indigo-600 px-2 py-1 rounded">{c.categoria}</span>}, {header:'Equipe', key:'equipe', render: t => (<div className="flex -space-x-2">{(t.equipe || []).slice(0, 4).map((m, i) => (<div key={i} className="w-6 h-6 rounded-full bg-white border border-slate-200 flex items-center justify-center text-[8px] font-bold text-slate-600" title={`${m.nome} - ${m.funcao_escala}`}>{m.nome ? m.nome.charAt(0) : '?'}</div>))}{(t.equipe || []).length > 4 && <div className="w-6 h-6 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center text-[8px] font-bold text-slate-500">+{t.equipe.length-4}</div>}{(!t.equipe || t.equipe.length === 0) && <span className="text-xs text-slate-400">-</span>}</div>)}, {header:'Data', key:'data', render:d=>formatDateLocal(d.data)}, {header:'Status', key:'status'}, {header:'Lembrete', key:'lembrete', render: d => d.lembrete ? (<span className="text-[10px] font-bold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-xl border border-indigo-150 inline-flex items-center gap-1.5"><Bell size={11} className="text-indigo-500 animate-pulse"/> {d.lembrete.tipo === '1_hour' ? '1h antes' : d.lembrete.tipo === '1_day' ? '1 dia antes' : `${d.lembrete.hora_especifica ? new Date(d.lembrete.hora_especifica).toLocaleString('pt-BR', {dateStyle:'short', timeStyle:'short'}) : 'Específico'}`}</span>) : (<span className="text-[10px] text-slate-400 font-semibold italic">Não configurado</span>)}]} customActions={(item) => (
-                                    <div className="flex gap-2">
+                                <GenericTable title="" type="tarefa" data={tarefasFiltradas} columns={[{header:'Descrição', key:'descricao'}, {header:'Tipo', key:'categoria', render: c => <span className="text-[10px] uppercase font-semibold bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-200/60 dark:border-indigo-500/25 px-2 py-0.5 rounded-md">{c.categoria}</span>}, {header:'Equipe', key:'equipe', render: t => (<div className="flex -space-x-2">{(t.equipe || []).slice(0, 4).map((m, i) => (<div key={i} className="w-6 h-6 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-[9px] font-bold text-slate-600 dark:text-slate-300" title={`${m.nome} - ${m.funcao_escala}`}>{m.nome ? m.nome.charAt(0) : '?'}</div>))}{(t.equipe || []).length > 4 && <div className="w-6 h-6 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-[9px] font-bold text-slate-500 dark:text-slate-400">+{t.equipe.length-4}</div>}{(!t.equipe || t.equipe.length === 0) && <span className="text-xs text-slate-400">-</span>}</div>)}, {header:'Data', key:'data', render:d=><span className="tabular-nums">{formatDateLocal(d.data)}</span>}, {header:'Status', key:'status'}, {header:'Lembrete', key:'lembrete', render: d => d.lembrete ? (<span className="text-[10px] font-semibold text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-500/15 px-2.5 py-1 rounded-lg border border-indigo-200/70 dark:border-indigo-500/30 inline-flex items-center gap-1.5 tabular-nums"><Bell size={11} className="text-indigo-500 dark:text-indigo-400"/> {d.lembrete.tipo === '1_hour' ? '1h antes' : d.lembrete.tipo === '1_day' ? '1 dia antes' : `${d.lembrete.hora_especifica ? new Date(d.lembrete.hora_especifica).toLocaleString('pt-BR', {dateStyle:'short', timeStyle:'short'}) : 'Específico'}`}</span>) : (<span className="text-[11px] text-slate-400 dark:text-slate-500 font-medium italic">Não configurado</span>)}]} customActions={(item) => (
+                                    <div className="flex gap-1.5">
                                          <button onClick={() => {
                                              setSelectedTaskForReminder(item);
                                              setReminderType(item.lembrete?.tipo || '1_hour');
                                              setReminderSpecificTime(item.lembrete?.hora_especifica || '');
                                              setShowReminderModal(true);
-                                         }} className="p-2.5 text-indigo-500 hover:bg-indigo-50 rounded-xl transition-all shadow-sm border border-indigo-100 bg-white" title="Configurar Lembrete"><Bell size={18}/></button>
-                                         <button onClick={() => handlePrintEvent(item)} className="p-2.5 text-slate-500 hover:bg-slate-100 rounded-xl transition-all shadow-sm border border-slate-200 bg-white" title="Imprimir"><Printer size={18}/></button>
+                                         }} className="p-2 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-500/15 rounded-lg transition-colors border border-indigo-200/70 dark:border-indigo-500/30 bg-white dark:bg-slate-900 cursor-pointer" title="Configurar Lembrete"><Bell size={16}/></button>
+                                         <button onClick={() => handlePrintEvent(item)} className="p-2 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 cursor-pointer" title="Imprimir"><Printer size={16}/></button>
                                          <button onClick={() => {
                                              const equipeText = (item.equipe || []).map(m => ` - ${m.nome} (${m.funcao_escala})`).join('\n');
                                              const text = encodeURIComponent(`📋 *ESCALA DE TRABALHO*\n\nMissão: *${item.descricao}*\nData: ${formatDateLocal(item.data)}\n\n*EQUIPE:*\n${equipeText}\n\nDeus conte com você! 💪`);
                                              window.open(`https://wa.me/?text=${text}`, '_blank');
-                                         }} className="p-2.5 text-emerald-500 hover:bg-emerald-50 rounded-xl transition-all shadow-sm border border-emerald-100 bg-white" title="Enviar via WhatsApp"><MessageCircle size={18}/></button>
+                                         }} className="p-2 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-500/15 rounded-lg transition-colors border border-emerald-200/70 dark:border-emerald-500/30 bg-white dark:bg-slate-900 cursor-pointer" title="Enviar via WhatsApp"><MessageCircle size={16}/></button>
                                     </div>
                                  )} />
                             </div>
                         ) : (
-                            <div className="flex-1 flex gap-6 overflow-x-auto custom-scrollbar pb-2 pt-2 items-start h-[calc(100vh-250px)]">
-                                {[
-                                    { id: 'Pendente', label: 'Pendente', color: 'amber', icon: Clock },
-                                    { id: 'Em Andamento', label: 'Em Andamento', color: 'blue', icon: Activity },
-                                    { id: 'Concluido', label: 'Concluído', color: 'emerald', icon: CheckCircle }
-                                ].map(col => (
+                            <div className="flex-1 flex gap-5 overflow-x-auto custom-scrollbar pb-2 pt-1 items-start h-[calc(100vh-250px)]">
+                                {kanbanColumns.map(col => (
                                     <div 
                                         key={col.id} 
-                                        className={`w-[340px] shrink-0 h-full flex flex-col bg-${col.color}-50/60 rounded-[2rem] border border-${col.color}-200/60 shadow-inner`}
+                                        className={`w-[340px] shrink-0 h-full flex flex-col rounded-2xl border ${col.columnBg}`}
                                         onDragOver={handleDragOver}
                                         onDrop={(e) => handleDrop(e, col.id)}
                                     >
-                                        <div className={`p-5 border-b border-${col.color}-200/60 flex justify-between items-center bg-${col.color}-100/50 rounded-t-[2rem]`}>
-                                            <h4 className={`font-black text-${col.color}-800 flex items-center gap-2 tracking-tight text-sm uppercase`}><col.icon size={18} className={`text-${col.color}-600`}/> {col.label}</h4>
-                                            <span className={`bg-${col.color}-200 text-${col.color}-800 text-xs font-black px-3 py-1 rounded-full shadow-sm`}>
+                                        <div className={`px-4 py-3.5 border-b flex justify-between items-center rounded-t-2xl ${col.headerBg}`}>
+                                            <h4 className={`font-bold flex items-center gap-2 tracking-tight text-xs uppercase ${col.titleColor}`}><col.icon size={16} className={col.iconColor}/> {col.label}</h4>
+                                            <span className={`text-xs font-bold px-2.5 py-0.5 rounded-lg tabular-nums ${col.countBadge}`}>
                                                 {tarefasFiltradas.filter(t => t.status === col.id).length}
                                             </span>
                                         </div>
-                                        <div className="p-4 flex-1 overflow-y-auto custom-scrollbar space-y-4">
+                                        <div className="p-3.5 flex-1 overflow-y-auto custom-scrollbar space-y-3">
                                             {tarefasFiltradas.filter(t => t.status === col.id).map(task => (
                                                 <div 
                                                     key={task.id} 
                                                     draggable 
                                                     onDragStart={(e) => handleDragStart(e, task.id)}
-                                                    className={`bg-white p-5 rounded-2xl shadow-sm border border-slate-200 cursor-grab active:cursor-grabbing hover:shadow-lg hover:-translate-y-1 hover:border-${col.color}-400 transition-all duration-300 group relative overflow-hidden`}
+                                                    className={`bg-white dark:bg-slate-900 p-4 rounded-xl shadow-xs border border-slate-200/90 dark:border-slate-800 border-t-2 ${col.topBar} cursor-grab active:cursor-grabbing hover:shadow-md ${col.cardHoverBorder} transition-all group`}
                                                 >
-                                                    <div className={`absolute top-0 left-0 w-1.5 h-full bg-${col.color}-400`}></div>
-                                                    <div className="flex justify-between items-start mb-3 pl-2">
-                                                        <span className={`text-[9px] uppercase font-black px-2.5 py-1 rounded bg-slate-100 text-slate-500 tracking-wider shadow-sm`}>{task.categoria}</span>
+                                                    <div className="flex justify-between items-start mb-2.5">
+                                                        <span className="text-[10px] uppercase font-semibold px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 tracking-wide">{task.categoria}</span>
                                                         <div className="flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
                                                             <button onClick={() => {
                                                                 setSelectedTaskForReminder(task);
                                                                 setReminderType(task.lembrete?.tipo || '1_hour');
                                                                 setReminderSpecificTime(task.lembrete?.hora_especifica || '');
                                                                 setShowReminderModal(true);
-                                                            }} className="text-indigo-400 hover:text-indigo-600 hover:bg-indigo-50 p-1.5 rounded-lg transition-colors" title="Configurar Lembrete"><Bell size={16}/></button>
-                                                            <button onClick={() => openModal('tarefa', task)} className="text-indigo-400 hover:text-indigo-600 hover:bg-indigo-50 p-1.5 rounded-lg transition-colors" title="Editar"><Edit size={16}/></button>
-                                                            <button onClick={() => deleteItem('tarefa', task.id)} className="text-rose-400 hover:text-rose-600 hover:bg-rose-50 p-1.5 rounded-lg transition-colors" title="Excluir"><Trash2 size={16}/></button>
+                                                            }} className="text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-500/15 p-1.5 rounded-lg transition-colors cursor-pointer" title="Configurar Lembrete"><Bell size={15}/></button>
+                                                            <button onClick={() => openModal('tarefa', task)} className="text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-500/15 p-1.5 rounded-lg transition-colors cursor-pointer" title="Editar"><Edit size={15}/></button>
+                                                            <button onClick={() => deleteItem('tarefa', task.id)} className="text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-500/15 p-1.5 rounded-lg transition-colors cursor-pointer" title="Excluir"><Trash2 size={15}/></button>
                                                         </div>
                                                     </div>
-                                                    <h5 className="font-bold text-slate-800 text-sm mb-5 pl-2 leading-snug">{task.descricao}</h5>
-                                                    <div className="flex justify-between items-end pl-2">
+                                                    <h5 className="font-semibold text-slate-900 dark:text-slate-100 text-sm mb-4 leading-snug">{task.descricao}</h5>
+                                                    <div className="flex justify-between items-end gap-2">
                                                         <div className="flex -space-x-2">
                                                             {(task.equipe || []).slice(0, 3).map((m, i) => (
-                                                                <div key={i} className={`w-8 h-8 rounded-full bg-${col.color}-100 border-2 border-white flex items-center justify-center text-[10px] font-bold text-${col.color}-700 shadow-sm`} title={`${m.nome} - ${m.funcao_escala}`}>{m.nome ? m.nome.charAt(0) : '?'}</div>
+                                                                <div key={i} className={`w-7 h-7 rounded-full border-2 border-white dark:border-slate-900 flex items-center justify-center text-[10px] font-bold ${col.avatarBg}`} title={`${m.nome} - ${m.funcao_escala}`}>{m.nome ? m.nome.charAt(0) : '?'}</div>
                                                             ))}
-                                                            {(task.equipe || []).length > 3 && <div className="w-8 h-8 rounded-full bg-slate-100 border-2 border-white flex items-center justify-center text-[10px] font-bold text-slate-500 shadow-sm">+{task.equipe.length-3}</div>}
-                                                            {(!task.equipe || task.equipe.length === 0) && <span className="text-[10px] text-slate-400 font-medium italic">Sem equipe</span>}
+                                                            {(task.equipe || []).length > 3 && <div className="w-7 h-7 rounded-full bg-slate-100 dark:bg-slate-800 border-2 border-white dark:border-slate-900 flex items-center justify-center text-[10px] font-bold text-slate-600 dark:text-slate-300">+{task.equipe.length-3}</div>}
+                                                            {(!task.equipe || task.equipe.length === 0) && <span className="text-[11px] text-slate-400 dark:text-slate-500 italic">Sem equipe</span>}
                                                         </div>
-                                                        <div className="flex flex-col items-end gap-1.5">
-                                                            {task.data && <span className={`text-[10px] font-bold flex items-center gap-1 px-2 py-1 rounded-lg border ${new Date(task.data) < new Date() && task.status !== 'Concluido' ? 'bg-rose-50 border-rose-100 text-rose-600' : 'bg-slate-50 border-slate-100 text-slate-500'}`}><Calendar size={12}/> {formatDateLocal(task.data)}</span>}
-                                                            {task.lembrete && <span className="text-[9px] font-black uppercase text-indigo-600 bg-indigo-50/80 px-2 py-0.5 rounded border border-indigo-100 flex items-center gap-1" title={task.lembrete.tipo === '1_hour' ? 'Lembrete: 1h antes' : task.lembrete.tipo === '1_day' ? 'Lembrete: 1 dia antes' : `Lembrete: ${task.lembrete.hora_especifica}`}><Bell size={10} className="animate-pulse"/> {task.lembrete.tipo === '1_hour' ? '1h antes' : task.lembrete.tipo === '1_day' ? '1 dia antes' : 'Configurado'}</span>}
+                                                        <div className="flex flex-col items-end gap-1">
+                                                            {task.data && <span className={`text-[10px] font-semibold tabular-nums flex items-center gap-1 px-2 py-0.5 rounded-md border ${new Date(task.data) < new Date() && task.status !== 'Concluido' ? 'bg-rose-50 dark:bg-rose-500/15 border-rose-200 dark:border-rose-500/30 text-rose-700 dark:text-rose-400' : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'}`}><Calendar size={11}/> {formatDateLocal(task.data)}</span>}
+                                                            {task.lembrete && <span className="text-[10px] font-semibold uppercase text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-500/15 px-2 py-0.5 rounded-md border border-indigo-200/70 dark:border-indigo-500/30 flex items-center gap-1" title={task.lembrete.tipo === '1_hour' ? 'Lembrete: 1h antes' : task.lembrete.tipo === '1_day' ? 'Lembrete: 1 dia antes' : `Lembrete: ${task.lembrete.hora_especifica}`}><Bell size={10}/> {task.lembrete.tipo === '1_hour' ? '1h antes' : task.lembrete.tipo === '1_day' ? '1 dia antes' : 'Configurado'}</span>}
                                                         </div>
                                                     </div>
                                                 </div>
                                             ))}
                                             {tarefasFiltradas.filter(t => t.status === col.id).length === 0 && (
-                                                <div className="h-28 border-2 border-dashed border-slate-300/60 rounded-2xl flex flex-col items-center justify-center text-slate-400 gap-2">
-                                                    <Move size={20} className="opacity-50"/>
-                                                    <span className="text-[10px] font-black uppercase tracking-widest opacity-60">Solte aqui</span>
+                                                <div className="h-24 border-2 border-dashed border-slate-300/70 dark:border-slate-700/70 rounded-xl flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 gap-1.5">
+                                                    <Move size={18} className="opacity-60"/>
+                                                    <span className="text-[10px] font-bold uppercase tracking-wider opacity-75">Solte aqui</span>
                                                 </div>
                                             )}
                                         </div>
@@ -837,18 +876,18 @@ const ModuleSecretariaIntegrada = () => {
                     </div>
                 )}
                 {tab === 'whatsapp' && (
-                    <div className="h-full grid grid-cols-1 lg:grid-cols-3 gap-6 overflow-hidden">
-                         <div className="lg:col-span-2 h-full flex flex-col"><GenericTable title="Selecione os Membros" type="membro" data={[...(db.membros || [])].sort((a: any, b: any) => (a.nome || '').localeCompare(b.nome || '', 'pt-BR', { sensitivity: 'base' }))} columns={[{header:'Nome', key:'nome'}, {header:'Telefone', key:'telefone'}]} onSelectionChange={setSelectedMembers} customActions={null} /></div>
-                         <div className="glass-modern p-6 rounded-[2.5rem] flex flex-col h-full overflow-y-auto">
-                             <div className="mb-6">
-                                 <h3 className="font-bold text-lg text-slate-800 flex items-center gap-2 mb-4"><MessageCircle size={20} className="text-emerald-500"/> Templates Animados</h3>
+                    <div className="h-full grid grid-cols-1 lg:grid-cols-3 gap-5 overflow-hidden">
+                         <div className="lg:col-span-2 h-full flex flex-col"><GenericTable title="Selecione os Membros" type="membro" data={[...(db.membros || [])].sort((a: any, b: any) => (a.nome || '').localeCompare(b.nome || '', 'pt-BR', { sensitivity: 'base' }))} columns={[{header:'Nome', key:'nome'}, {header:'Telefone', key:'telefone', render: m => <span className="tabular-nums">{m.telefone}</span>}]} onSelectionChange={setSelectedMembers} customActions={null} /></div>
+                         <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col h-full overflow-y-auto">
+                             <div className="mb-5">
+                                 <h3 className="font-bold text-base text-slate-900 dark:text-white flex items-center gap-2 mb-3"><MessageCircle size={18} className="text-emerald-600 dark:text-emerald-400"/> Templates Animados</h3>
                                  <div className="grid grid-cols-1 gap-2">
-                                     {templates.map((t, i) => (<button key={i} onClick={()=>setMsgTemplate(t.text)} className="text-left p-3 rounded-xl border border-slate-200 hover:bg-emerald-50 hover:border-emerald-200 transition-all text-xs font-medium text-slate-600"><span className="block font-bold text-slate-800 mb-1">{t.label}</span><span className="line-clamp-2 opacity-70">{t.text}</span></button>))}
+                                     {templates.map((t, i) => (<button key={i} onClick={()=>setMsgTemplate(t.text)} className="text-left p-3 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-50/50 dark:bg-slate-800/50 hover:bg-emerald-50 dark:hover:bg-emerald-500/10 hover:border-emerald-300 dark:hover:border-emerald-500/40 transition-colors text-xs font-medium text-slate-600 dark:text-slate-300 cursor-pointer"><span className="block font-bold text-slate-900 dark:text-white mb-0.5">{t.label}</span><span className="line-clamp-2 opacity-80">{t.text}</span></button>))}
                                  </div>
                              </div>
                              <div className="flex-1 flex flex-col">
-                                 <label className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Mensagem Final</label>
-                                 <textarea className="flex-1 w-full border border-slate-200 rounded-xl p-4 text-sm focus:ring-2 focus:ring-emerald-500 outline-none resize-none mb-2 uppercase" value={msgTemplate} onChange={e => setMsgTemplate(((e.target.value || "").toUpperCase() || "").toUpperCase())} placeholder="Digite sua mensagem aqui... Use {nome} para personalizar."></textarea>
+                                 <label className="text-xs font-semibold text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-1.5">Mensagem Final</label>
+                                 <textarea className="flex-1 w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl p-3.5 text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 outline-none resize-none mb-2.5 uppercase" value={msgTemplate} onChange={e => setMsgTemplate(((e.target.value || "").toUpperCase() || "").toUpperCase())} placeholder="Digite sua mensagem aqui... Use {nome} para personalizar."></textarea>
                                  <div className="flex gap-2 mb-4">
                                      <Button 
                                          onClick={async () => {
@@ -858,8 +897,8 @@ const ModuleSecretariaIntegrada = () => {
                                              setMsgTemplate(result.replace(/^"|"$/g, '').trim());
                                              setLoadingAi(false); addToast("✨ Mensagem aprimorada!", "success");
                                          }} 
-                                         disabled={loadingAi} variant="ghost" className="text-xs bg-indigo-50 text-indigo-600 border border-indigo-100 hover:bg-indigo-100 py-2">
-                                         {loadingAi ? <Loader2 size={14} className="animate-spin"/> : <Sparkles size={14}/>} ✨ Mais Animado
+                                         disabled={loadingAi} variant="ghost" className="text-xs bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-500/30 hover:bg-indigo-100 dark:hover:bg-indigo-500/25 py-2">
+                                         {loadingAi ? <Loader2 size={14} className="animate-spin"/> : <Sparkles size={14}/>} Mais Animado
                                      </Button>
                                      <Button 
                                          onClick={async () => {
@@ -869,85 +908,85 @@ const ModuleSecretariaIntegrada = () => {
                                              setMsgTemplate(result.replace(/^"|"$/g, '').trim());
                                              setLoadingAi(false); addToast("✨ Mensagem aprimorada!", "success");
                                          }} 
-                                         disabled={loadingAi} variant="ghost" className="text-xs bg-slate-50 text-slate-600 border border-slate-200 hover:bg-slate-100 py-2">
-                                         {loadingAi ? <Loader2 size={14} className="animate-spin"/> : <Sparkles size={14}/>} ✨ Mais Formal
+                                         disabled={loadingAi} variant="ghost" className="text-xs bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 py-2">
+                                         {loadingAi ? <Loader2 size={14} className="animate-spin"/> : <Sparkles size={14}/>} Mais Formal
                                      </Button>
                                  </div>
-                                 <div className="bg-slate-50 p-4 rounded-xl mb-4 border border-slate-200"><p className="text-xs text-slate-500 font-bold mb-1">{selectedMembers.length} membros selecionados</p><p className="text-[10px] text-slate-400">O sistema irá gerar links individuais.</p></div>
-                                 <Button onClick={() => { if(selectedMembers.length === 0) return appAlert("Selecione pelo menos um membro.", "warning"); selectedMembers.forEach(id => { const m = db.membros.find(x => x.id === id); if (m && m.telefone) { const text = encodeURIComponent(msgTemplate.replace('{nome}', m.nome.split(' ')[0])); const num = m.telefone.replace(/\D/g, ''); window.open(`https://wa.me/55${num}?text=${text}`, '_blank'); } }); }} variant="success" className="w-full shadow-emerald-500/20"><Send size={18}/> Enviar Mensagens</Button>
+                                 <div className="bg-slate-50 dark:bg-slate-800/70 p-3.5 rounded-xl mb-4 border border-slate-200 dark:border-slate-700"><p className="text-xs text-slate-700 dark:text-slate-200 font-bold mb-0.5 tabular-nums">{selectedMembers.length} membros selecionados</p><p className="text-[11px] text-slate-500 dark:text-slate-400">O sistema irá gerar links individuais.</p></div>
+                                 <Button onClick={() => { if(selectedMembers.length === 0) return appAlert("Selecione pelo menos um membro.", "warning"); selectedMembers.forEach(id => { const m = db.membros.find(x => x.id === id); if (m && m.telefone) { const text = encodeURIComponent(msgTemplate.replace('{nome}', m.nome.split(' ')[0])); const num = m.telefone.replace(/\D/g, ''); window.open(`https://wa.me/55${num}?text=${text}`, '_blank'); } }); }} variant="success" className="w-full"><Send size={16}/> Enviar Mensagens</Button>
                              </div>
                          </div>
                     </div>
                 )}
 
                 {tab === 'liturgia' && (
-                    <div className="space-y-6">
-                        <div className="flex justify-between items-center bg-white p-6 rounded-3xl border border-slate-100 shadow-sm animate-entrance">
+                    <div className="space-y-5">
+                        <div className="flex flex-wrap justify-between items-center gap-4 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs animate-entrance">
                             <div>
-                                <h3 className="font-black text-slate-800 text-lg flex items-center gap-2">
-                                    <BookOpen size={20} className="text-indigo-600" /> Roteiro Litúrgico e Série de Sermões
+                                <h3 className="font-bold text-slate-900 dark:text-white text-base sm:text-lg flex items-center gap-2">
+                                    <BookOpen size={18} className="text-indigo-600 dark:text-indigo-400" /> Roteiro Litúrgico e Série de Sermões
                                 </h3>
-                                <p className="text-xs text-slate-400 font-medium font-sans">Faça o mapeamento completo dos cânticos, leituras e pregações por culto.</p>
+                                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Faça o mapeamento completo dos cânticos, leituras e pregações por culto.</p>
                             </div>
-                            <div className="flex items-center gap-3">
+                            <div className="flex flex-wrap items-center gap-2.5">
                                 <button 
                                     onClick={() => setTab('pulpito')} 
-                                    className="px-4 py-3 bg-gradient-to-r from-amber-500 to-rose-600 hover:from-amber-600 hover:to-rose-700 text-white font-black text-xs rounded-xl flex items-center gap-2 transition-all shadow-md shadow-rose-500/20 cursor-pointer"
+                                    className="px-4 py-2.5 bg-gradient-to-r from-amber-500 to-rose-600 hover:from-amber-600 hover:to-rose-700 text-white font-semibold text-xs rounded-xl flex items-center gap-2 transition-all shadow-xs cursor-pointer"
                                 >
-                                    <Flame size={16}/> Abrir Painel de Púlpito (Ao Vivo)
+                                    <Flame size={15}/> Abrir Painel de Púlpito (Ao Vivo)
                                 </button>
-                                <button onClick={() => { setEditingLiturgiaId(null); setLiturgiaForm({ data: new Date().toISOString().split('T')[0], hora: '', titulo: '', serie: '', dirigente: '', pregador: '', louvor: '', leitura_biblica: '', esboco_pregao: '' }); setShowLiturgiaModal(true); }} className="px-5 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-black text-xs rounded-xl flex items-center gap-2 transition-all shadow-md shadow-indigo-500/10">
-                                    <Plus size={16}/> Criar Culto & Roteiro
+                                <button onClick={() => { setEditingLiturgiaId(null); setLiturgiaForm({ data: new Date().toISOString().split('T')[0], hora: '', titulo: '', serie: '', dirigente: '', pregador: '', louvor: '', leitura_biblica: '', esboco_pregao: '' }); setShowLiturgiaModal(true); }} className="px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs rounded-xl flex items-center gap-2 transition-colors shadow-xs cursor-pointer">
+                                    <Plus size={15}/> Criar Culto & Roteiro
                                 </button>
                             </div>
                         </div>
 
-                        <div className="grid gap-4 overflow-y-auto max-h-[calc(100vh-320px)] pr-2">
+                        <div className="grid gap-3.5 overflow-y-auto max-h-[calc(100vh-320px)] pr-1 custom-scrollbar">
                             {myLiturgias.length > 0 ? (
                                 [...myLiturgias].sort((a,b) => new Date(a.data + 'T' + (a.hora || '00:00')).getTime() - new Date(b.data + 'T' + (b.hora || '00:00')).getTime()).map((item, index) => {
                                     const isPast = new Date(item.data) < new Date(new Date().toISOString().split('T')[0]);
                                     return (
-                                        <div key={index} className="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm flex flex-col xl:flex-row justify-between items-start xl:items-center gap-6 hover:border-indigo-400 transition-all group animate-entrance">
-                                            <div className="flex items-start gap-5 flex-1 min-w-0 font-sans text-left">
-                                                <div className={`p-4 rounded-2xl text-center min-w-[70px] ${isPast ? 'bg-slate-100 text-slate-400' : 'bg-indigo-50 text-indigo-600 font-black'}`}>
-                                                    <div className="text-xl font-bold font-sans">{item.data ? item.data.split('-')[2] : '??'}</div>
-                                                    <div className="text-[10px] uppercase font-bold">{item.data ? new Date(item.data + 'T00:00:00').toLocaleString('pt-BR', {month: 'short'}) : 'MÊS'}</div>
+                                        <div key={index} className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col xl:flex-row justify-between items-start xl:items-center gap-5 hover:border-indigo-300 dark:hover:border-indigo-500/50 transition-colors group animate-entrance">
+                                            <div className="flex items-start gap-4 flex-1 min-w-0 text-left">
+                                                <div className={`px-3.5 py-3 rounded-xl text-center min-w-[68px] border shrink-0 tabular-nums ${isPast ? 'bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400' : 'bg-indigo-50 dark:bg-indigo-500/15 border-indigo-200/60 dark:border-indigo-500/30 text-indigo-700 dark:text-indigo-300'}`}>
+                                                    <div className="text-xl font-bold leading-none">{item.data ? item.data.split('-')[2] : '??'}</div>
+                                                    <div className="text-[10px] uppercase font-bold mt-1">{item.data ? new Date(item.data + 'T00:00:00').toLocaleString('pt-BR', {month: 'short'}) : 'MÊS'}</div>
                                                 </div>
                                                 <div className="space-y-1.5 flex-1 min-w-0">
                                                     <div className="flex flex-wrap items-center gap-2">
                                                         {item.serie && (
-                                                            <span className="text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full bg-amber-50 text-amber-600 border border-amber-100">
+                                                            <span className="text-[10px] font-semibold uppercase tracking-wide px-2 py-0.5 rounded-md bg-amber-50 dark:bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-200/70 dark:border-amber-500/30">
                                                                 Série: {item.serie}
                                                             </span>
                                                         )}
-                                                        <span className="text-xs text-slate-400 font-bold flex items-center gap-1"><Clock size={12}/> {item.hora || "Sem Horário"}</span>
-                                                        {item.dirigente && <span className="text-xs text-slate-400 font-bold">Dirigente: {item.dirigente}</span>}
-                                                        {item.pregador && <span className="text-xs text-slate-500 font-bold bg-slate-50 px-2 py-0.5 rounded-md">Pregador: {item.pregador}</span>}
+                                                        <span className="text-xs text-slate-500 dark:text-slate-400 font-semibold flex items-center gap-1 tabular-nums"><Clock size={12}/> {item.hora || "Sem Horário"}</span>
+                                                        {item.dirigente && <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">Dirigente: {item.dirigente}</span>}
+                                                        {item.pregador && <span className="text-xs text-slate-700 dark:text-slate-200 font-semibold bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-md">Pregador: {item.pregador}</span>}
                                                     </div>
-                                                    <h4 className="font-extrabold text-slate-800 text-base">{item.titulo}</h4>
+                                                    <h4 className="font-bold text-slate-900 dark:text-white text-base">{item.titulo}</h4>
                                                     {item.leitura_biblica && (
-                                                        <p className="text-xs text-slate-500 font-semibold line-clamp-1"><strong className="text-slate-600 uppercase">Texto Base:</strong> {item.leitura_biblica}</p>
+                                                        <p className="text-xs text-slate-600 dark:text-slate-300 line-clamp-1"><strong className="text-slate-700 dark:text-slate-200 uppercase text-[11px]">Texto Base:</strong> {item.leitura_biblica}</p>
                                                     )}
                                                     {item.louvor && (
-                                                        <p className="text-xs text-slate-400 font-medium line-clamp-1 truncate"><strong className="text-slate-500 uppercase">Música:</strong> {item.louvor.split('\n').join(' • ')}</p>
+                                                        <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-1 truncate"><strong className="text-slate-600 dark:text-slate-300 uppercase text-[11px]">Música:</strong> {item.louvor.split('\n').join(' • ')}</p>
                                                     )}
                                                 </div>
                                             </div>
                                             <div className="flex gap-2 self-end xl:self-center shrink-0">
-                                                <button onClick={() => setShowLiturgiaPreview(item)} className="p-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-600 transition-colors border border-indigo-100 flex items-center gap-1.5 text-xs font-bold font-sans" title="Visualizar Guia Litúrgico Completo">
+                                                <button onClick={() => setShowLiturgiaPreview(item)} className="px-3 py-2 rounded-xl bg-indigo-50 dark:bg-indigo-500/15 hover:bg-indigo-100 dark:hover:bg-indigo-500/25 text-indigo-700 dark:text-indigo-300 transition-colors border border-indigo-200/70 dark:border-indigo-500/30 flex items-center gap-1.5 text-xs font-semibold cursor-pointer" title="Visualizar Guia Litúrgico Completo">
                                                     <Eye size={14}/> Visualizar
                                                 </button>
-                                                <button onClick={() => handleEditLiturgia(item)} className="p-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-600 transition-colors border border-slate-100"><Edit size={16}/></button>
-                                                <button onClick={() => handleDeleteLiturgia(item.id, item.titulo)} className="p-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-500 transition-colors border border-rose-100"><Trash2 size={16}/></button>
+                                                <button onClick={() => handleEditLiturgia(item)} className="p-2 rounded-xl bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors border border-slate-200 dark:border-slate-700 cursor-pointer" title="Editar"><Edit size={15}/></button>
+                                                <button onClick={() => handleDeleteLiturgia(item.id, item.titulo)} className="p-2 rounded-xl bg-rose-50 dark:bg-rose-500/15 hover:bg-rose-100 dark:hover:bg-rose-500/25 text-rose-600 dark:text-rose-400 transition-colors border border-rose-200/70 dark:border-rose-500/30 cursor-pointer" title="Excluir"><Trash2 size={15}/></button>
                                             </div>
                                         </div>
                                     );
                                 })
                             ) : (
-                                <div className="bg-white p-12 text-center rounded-[2rem] border border-dashed border-slate-200">
-                                    <BookOpen className="mx-auto text-slate-300 mb-4 animate-pulse" size={48}/>
-                                    <h4 className="font-bold text-slate-600">Nenhum roteiro litúrgico ou culto planejado</h4>
-                                    <p className="text-xs text-slate-400 mt-1 max-w-xs mx-auto font-sans">Crie agora mesmo um novo compromisso de culto associando cânticos, esboços e séries de sermões para toda a comunidade.</p>
+                                <div className="bg-white dark:bg-slate-900 p-12 text-center rounded-2xl border border-dashed border-slate-300 dark:border-slate-700">
+                                    <BookOpen className="mx-auto text-slate-300 dark:text-slate-600 mb-3" size={40}/>
+                                    <h4 className="font-bold text-slate-700 dark:text-slate-200">Nenhum roteiro litúrgico ou culto planejado</h4>
+                                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-xs mx-auto">Crie agora mesmo um novo compromisso de culto associando cânticos, esboços e séries de sermões para toda a comunidade.</p>
                                 </div>
                             )}
                         </div>
@@ -955,48 +994,48 @@ const ModuleSecretariaIntegrada = () => {
                 )}
 
                 {tab === 'contatos' && (
-                    <div className="space-y-6">
-                        <div className="flex flex-wrap justify-between items-center bg-white p-6 rounded-3xl border border-slate-100 shadow-sm animate-entrance gap-4">
+                    <div className="space-y-5">
+                        <div className="flex flex-wrap justify-between items-center bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs animate-entrance gap-4">
                             <div className="text-left">
-                                <h3 className="font-black text-slate-800 text-lg flex items-center gap-2">
-                                    <Users size={20} className="text-indigo-600" /> Agenda de Contatos Integrada
+                                <h3 className="font-bold text-slate-900 dark:text-white text-base sm:text-lg flex items-center gap-2">
+                                    <Users size={18} className="text-indigo-600 dark:text-indigo-400" /> Agenda de Contatos Integrada
                                 </h3>
-                                <p className="text-xs text-slate-400 font-medium font-sans">Cadastre pessoas físicas (membros, líderes) e instituições (igrejas, conjuntos, departamentos).</p>
+                                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Cadastre pessoas físicas (membros, líderes) e instituições (igrejas, conjuntos, departamentos).</p>
                             </div>
-                            <div className="flex items-center gap-3">
+                            <div className="flex flex-wrap items-center gap-2.5">
                                 <button 
                                     onClick={() => { setShowReportSelector(true); }}
-                                    className="px-4 py-3 bg-slate-50 hover:bg-slate-100 text-slate-700 font-black text-xs rounded-xl flex items-center gap-2 transition-all border border-slate-200 cursor-pointer"
+                                    className="px-4 py-2.5 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-xs rounded-xl flex items-center gap-2 transition-colors border border-slate-200 dark:border-slate-700 cursor-pointer"
                                 >
-                                    <Printer size={16}/> Relatório Personalizado
+                                    <Printer size={15}/> Relatório Personalizado
                                 </button>
                                 <button 
                                     onClick={() => { resetContactForm(); setShowContactModal(true); }} 
-                                    className="px-5 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-black text-xs rounded-xl flex items-center gap-2 transition-all shadow-md shadow-indigo-500/10 cursor-pointer"
+                                    className="px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs rounded-xl flex items-center gap-2 transition-colors shadow-xs cursor-pointer"
                                 >
-                                    <Plus size={16}/> Novo Contato
+                                    <Plus size={15}/> Novo Contato
                                 </button>
                             </div>
                         </div>
 
                         {/* Search & Filters */}
-                        <div className="flex flex-col md:flex-row gap-4 items-center bg-white p-4 rounded-2xl border border-slate-100 shadow-sm animate-entrance">
+                        <div className="flex flex-col md:flex-row gap-3 items-center bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs animate-entrance">
                             <div className="relative flex-1 w-full">
-                                <Search size={18} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+                                <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
                                 <input 
                                     type="text" 
                                     placeholder="Buscar por nome, telefone, cargo ou presidente..." 
                                     value={contactSearch}
                                     onChange={e => setContactSearch(e.target.value)}
-                                    className="w-full pl-10 pr-4 h-11 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold outline-none focus:border-indigo-500 focus:bg-white transition-all uppercase text-slate-750"
+                                    className="w-full pl-10 pr-4 h-10 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-semibold outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:bg-white dark:focus:bg-slate-800 transition-all uppercase text-slate-800 dark:text-slate-100 placeholder-slate-400"
                                 />
                             </div>
-                            <div className="w-full md:w-56 flex gap-2">
+                            <div className="w-full md:w-72 flex gap-2">
                                 <div className="flex-1">
                                     <select 
                                         value={contactTypeFilter} 
                                         onChange={e => setContactTypeFilter(e.target.value)}
-                                        className="w-full h-11 px-3 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-700 outline-none focus:border-indigo-500 transition-all cursor-pointer"
+                                        className="w-full h-10 px-3 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 outline-none focus:border-indigo-500 transition-colors cursor-pointer"
                                     >
                                         <option value="all">Todos os Tipos</option>
                                         <option value="PF">Pessoas Físicas</option>
@@ -1007,7 +1046,7 @@ const ModuleSecretariaIntegrada = () => {
                                     <select 
                                         value={contactCategoryFilter} 
                                         onChange={e => setContactCategoryFilter(e.target.value)}
-                                        className="w-full h-11 px-3 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-700 outline-none focus:border-indigo-500 transition-all cursor-pointer"
+                                        className="w-full h-10 px-3 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 outline-none focus:border-indigo-500 transition-colors cursor-pointer"
                                     >
                                         <option value="all">Categorias (Todas)</option>
                                         <option value="Membro">Membro</option>
@@ -1022,427 +1061,160 @@ const ModuleSecretariaIntegrada = () => {
                         </div>
 
                         {/* Contacts Table Container */}
-                        <div className="bg-white rounded-[2rem] border border-slate-100 shadow-sm overflow-hidden animate-entrance">
+                        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs overflow-hidden animate-entrance">
                             <div className="overflow-x-auto">
-                                <table className="gipp-table w-full text-left border-collapse min-w-[800px] text-slate-700">
+                                <table className="gipp-table w-full text-left border-collapse min-w-[800px] text-slate-700 dark:text-slate-200">
                                     <thead>
-                                        <tr className="bg-slate-50/75 border-b border-slate-100">
-                                            {/* Coluna: Tipo */}
-                                            <th className={`py-3 px-6 text-[10px] font-black uppercase tracking-wider relative select-none w-[120px] transition-colors ${
-                                                contatosSortConfig?.key === 'tipo' 
-                                                    ? contatosSortConfig.direction === 'asc' ? 'sorted-asc text-emerald-800' : 'sorted-desc text-purple-800'
-                                                    : 'text-slate-500'
-                                            }`}>
-                                                <div className="flex flex-col gap-1.5 relative">
-                                                    <div className="flex items-center justify-between gap-1">
-                                                        <button 
-                                                            type="button"
-                                                            onClick={() => handleToggleSort('tipo')}
-                                                            className="flex items-center gap-1 group/sort cursor-pointer text-left flex-1"
-                                                            title="Ordenar por Tipo (Pessoa Física / PJ)"
-                                                        >
-                                                            <span className="font-extrabold">Tipo</span>
-                                                            <span className={`sort-signal-icon inline-flex items-center justify-center p-0.5 rounded ${
-                                                                contatosSortConfig?.key === 'tipo' 
-                                                                    ? contatosSortConfig.direction === 'asc' ? 'active-asc text-emerald-700 bg-emerald-100' : 'active-desc text-purple-700 bg-purple-100'
-                                                                    : 'text-slate-400 group-hover/sort:text-slate-600'
-                                                            }`}>
-                                                                {contatosSortConfig?.key === 'tipo' ? (
-                                                                    contatosSortConfig.direction === 'asc' ? <ArrowUp size={12}/> : <ArrowDown size={12}/>
-                                                                ) : <ArrowUpDown size={11}/>}
-                                                            </span>
-                                                        </button>
-                                                        <div className="relative group/tooltip">
+                                        <tr className="bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200/80 dark:border-slate-800">
+                                            {[
+                                                { key: 'tipo' as const, label: 'Tipo', title: 'Ordenar por Tipo (Pessoa Física / PJ)', width: 'w-[120px]' },
+                                                { key: 'nome' as const, label: 'Nome / Razão Social', title: 'Ordenar por Nome / Razão Social', width: '' },
+                                                { key: 'categoria' as const, label: 'Categoria', title: 'Ordenar por Categoria', width: 'w-[160px]' },
+                                                { key: 'cargo' as const, label: 'Cargo / Presidente', title: 'Ordenar por Cargo / Presidente', width: '' },
+                                                { key: 'contato' as const, label: 'Contato', title: 'Ordenar por Telefone / Contato', width: '' },
+                                                { key: 'cidade' as const, label: 'Cidade / UF', title: 'Ordenar por Cidade / UF', width: '' },
+                                            ].map(col => (
+                                                <th key={col.key} className={`py-3 px-5 text-[10px] font-bold uppercase tracking-wider relative select-none ${col.width} transition-colors ${
+                                                    contatosSortConfig?.key === col.key 
+                                                        ? contatosSortConfig.direction === 'asc' ? 'sorted-asc text-emerald-800 dark:text-emerald-400' : 'sorted-desc text-purple-800 dark:text-purple-400'
+                                                        : 'text-slate-500 dark:text-slate-400'
+                                                }`}>
+                                                    <div className="flex flex-col gap-1.5 relative">
+                                                        <div className="flex items-center justify-between gap-1">
                                                             <button 
-                                                                type="button" 
-                                                                onClick={(e) => { e.stopPropagation(); setActiveTooltipCol(activeTooltipCol === 'tipo' ? null : 'tipo'); }}
-                                                                className="text-slate-400 hover:text-indigo-600 p-0.5"
+                                                                type="button"
+                                                                onClick={() => handleToggleSort(col.key)}
+                                                                className="flex items-center gap-1 group/sort cursor-pointer text-left flex-1"
+                                                                title={col.title}
                                                             >
-                                                                <HelpCircle size={12}/>
+                                                                <span className="font-bold truncate">{col.label}</span>
+                                                                <span className={`sort-signal-icon shrink-0 inline-flex items-center justify-center p-0.5 rounded ${
+                                                                    contatosSortConfig?.key === col.key 
+                                                                        ? contatosSortConfig.direction === 'asc' ? 'active-asc text-emerald-700 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-500/20' : 'active-desc text-purple-700 dark:text-purple-300 bg-purple-100 dark:bg-purple-500/20'
+                                                                        : 'text-slate-400 group-hover/sort:text-slate-600 dark:group-hover/sort:text-slate-200'
+                                                                }`}>
+                                                                    {contatosSortConfig?.key === col.key ? (
+                                                                        contatosSortConfig.direction === 'asc' ? <ArrowUp size={12}/> : <ArrowDown size={12}/>
+                                                                    ) : <ArrowUpDown size={11}/>}
+                                                                </span>
                                                             </button>
-                                                            <div className={`th-tooltip-popover ${activeTooltipCol === 'tipo' ? 'block' : 'hidden group-hover/tooltip:block'}`}>
-                                                                <div className="font-bold text-indigo-300 text-xs mb-1 flex items-center gap-1">
-                                                                    <Info size={12}/> Coluna: Tipo
-                                                                </div>
-                                                                <p className="text-slate-200 text-[11px] mb-2">{getContatoTooltipInfo('tipo').desc}</p>
-                                                                <div className="bg-slate-800 rounded p-1.5 text-[10px] text-slate-300">
-                                                                    <span className="text-amber-400 font-bold block mb-0.5">Impacto:</span>
-                                                                    {getContatoTooltipInfo('tipo').impacto}
+                                                            <div className="relative group/tooltip">
+                                                                <button 
+                                                                    type="button" 
+                                                                    onClick={(e) => { e.stopPropagation(); setActiveTooltipCol(activeTooltipCol === col.key ? null : col.key); }}
+                                                                    className="text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 p-0.5 cursor-pointer"
+                                                                >
+                                                                    <HelpCircle size={12}/>
+                                                                </button>
+                                                                <div className={`th-tooltip-popover ${activeTooltipCol === col.key ? 'block' : 'hidden group-hover/tooltip:block'}`}>
+                                                                    <div className="font-bold text-indigo-300 text-xs mb-1 flex items-center gap-1">
+                                                                        <Info size={12}/> Coluna: {col.label}
+                                                                    </div>
+                                                                    <p className="text-slate-200 text-[11px] mb-2">{getContatoTooltipInfo(col.key).desc}</p>
+                                                                    <div className="bg-slate-800 rounded p-1.5 text-[10px] text-slate-300">
+                                                                        <span className="text-amber-400 font-bold block mb-0.5">Impacto:</span>
+                                                                        {getContatoTooltipInfo(col.key).impacto}
+                                                                    </div>
                                                                 </div>
                                                             </div>
                                                         </div>
+                                                        <input 
+                                                            type="text" 
+                                                            placeholder="Filtrar..." 
+                                                            value={contactColFilters[col.key]} 
+                                                            onChange={e => setContactColFilters({...contactColFilters, [col.key]: e.target.value})}
+                                                            className="px-2 py-1 text-[10px] font-medium border border-slate-200 dark:border-slate-700 rounded-md bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 placeholder-slate-400 focus:outline-none focus:border-indigo-500 w-full tracking-normal normal-case"
+                                                        />
                                                     </div>
-                                                    <input 
-                                                        type="text" 
-                                                        placeholder="Filtrar..." 
-                                                        value={contactColFilters.tipo} 
-                                                        onChange={e => setContactColFilters({...contactColFilters, tipo: e.target.value})}
-                                                        className="px-2 py-1 text-[10px] font-bold border border-slate-200/60 rounded bg-white text-slate-700 placeholder-slate-400 focus:outline-none focus:border-indigo-500 w-full tracking-normal normal-case"
-                                                    />
-                                                </div>
-                                            </th>
-
-                                            {/* Coluna: Nome / Razão Social */}
-                                            <th className={`py-3 px-6 text-[10px] font-black uppercase tracking-wider relative select-none transition-colors ${
-                                                contatosSortConfig?.key === 'nome' 
-                                                    ? contatosSortConfig.direction === 'asc' ? 'sorted-asc text-emerald-800' : 'sorted-desc text-purple-800'
-                                                    : 'text-slate-500'
-                                            }`}>
-                                                <div className="flex flex-col gap-1.5 relative">
-                                                    <div className="flex items-center justify-between gap-1">
-                                                        <button 
-                                                            type="button"
-                                                            onClick={() => handleToggleSort('nome')}
-                                                            className="flex items-center gap-1 group/sort cursor-pointer text-left flex-1"
-                                                            title="Ordenar por Nome / Razão Social"
-                                                        >
-                                                            <span className="font-extrabold truncate">Nome / Razão Social</span>
-                                                            <span className={`sort-signal-icon shrink-0 inline-flex items-center justify-center p-0.5 rounded ${
-                                                                contatosSortConfig?.key === 'nome' 
-                                                                    ? contatosSortConfig.direction === 'asc' ? 'active-asc text-emerald-700 bg-emerald-100' : 'active-desc text-purple-700 bg-purple-100'
-                                                                    : 'text-slate-400 group-hover/sort:text-slate-600'
-                                                            }`}>
-                                                                {contatosSortConfig?.key === 'nome' ? (
-                                                                    contatosSortConfig.direction === 'asc' ? <ArrowUp size={12}/> : <ArrowDown size={12}/>
-                                                                ) : <ArrowUpDown size={11}/>}
-                                                            </span>
-                                                        </button>
-                                                        <div className="relative group/tooltip">
-                                                            <button 
-                                                                type="button" 
-                                                                onClick={(e) => { e.stopPropagation(); setActiveTooltipCol(activeTooltipCol === 'nome' ? null : 'nome'); }}
-                                                                className="text-slate-400 hover:text-indigo-600 p-0.5"
-                                                            >
-                                                                <HelpCircle size={12}/>
-                                                            </button>
-                                                            <div className={`th-tooltip-popover ${activeTooltipCol === 'nome' ? 'block' : 'hidden group-hover/tooltip:block'}`}>
-                                                                <div className="font-bold text-indigo-300 text-xs mb-1 flex items-center gap-1">
-                                                                    <Info size={12}/> Coluna: Nome / Razão Social
-                                                                </div>
-                                                                <p className="text-slate-200 text-[11px] mb-2">{getContatoTooltipInfo('nome').desc}</p>
-                                                                <div className="bg-slate-800 rounded p-1.5 text-[10px] text-slate-300">
-                                                                    <span className="text-amber-400 font-bold block mb-0.5">Impacto:</span>
-                                                                    {getContatoTooltipInfo('nome').impacto}
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <input 
-                                                        type="text" 
-                                                        placeholder="Filtrar..." 
-                                                        value={contactColFilters.nome} 
-                                                        onChange={e => setContactColFilters({...contactColFilters, nome: e.target.value})}
-                                                        className="px-2 py-1 text-[10px] font-bold border border-slate-200/60 rounded bg-white text-slate-700 placeholder-slate-400 focus:outline-none focus:border-indigo-500 w-full tracking-normal normal-case"
-                                                    />
-                                                </div>
-                                            </th>
-
-                                            {/* Coluna: Categoria */}
-                                            <th className={`py-3 px-6 text-[10px] font-black uppercase tracking-wider relative select-none w-[160px] transition-colors ${
-                                                contatosSortConfig?.key === 'categoria' 
-                                                    ? contatosSortConfig.direction === 'asc' ? 'sorted-asc text-emerald-800' : 'sorted-desc text-purple-800'
-                                                    : 'text-slate-500'
-                                            }`}>
-                                                <div className="flex flex-col gap-1.5 relative">
-                                                    <div className="flex items-center justify-between gap-1">
-                                                        <button 
-                                                            type="button"
-                                                            onClick={() => handleToggleSort('categoria')}
-                                                            className="flex items-center gap-1 group/sort cursor-pointer text-left flex-1"
-                                                            title="Ordenar por Categoria"
-                                                        >
-                                                            <span className="font-extrabold truncate">Categoria</span>
-                                                            <span className={`sort-signal-icon shrink-0 inline-flex items-center justify-center p-0.5 rounded ${
-                                                                contatosSortConfig?.key === 'categoria' 
-                                                                    ? contatosSortConfig.direction === 'asc' ? 'active-asc text-emerald-700 bg-emerald-100' : 'active-desc text-purple-700 bg-purple-100'
-                                                                    : 'text-slate-400 group-hover/sort:text-slate-600'
-                                                            }`}>
-                                                                {contatosSortConfig?.key === 'categoria' ? (
-                                                                    contatosSortConfig.direction === 'asc' ? <ArrowUp size={12}/> : <ArrowDown size={12}/>
-                                                                ) : <ArrowUpDown size={11}/>}
-                                                            </span>
-                                                        </button>
-                                                        <div className="relative group/tooltip">
-                                                            <button 
-                                                                type="button" 
-                                                                onClick={(e) => { e.stopPropagation(); setActiveTooltipCol(activeTooltipCol === 'categoria' ? null : 'categoria'); }}
-                                                                className="text-slate-400 hover:text-indigo-600 p-0.5"
-                                                            >
-                                                                <HelpCircle size={12}/>
-                                                            </button>
-                                                            <div className={`th-tooltip-popover ${activeTooltipCol === 'categoria' ? 'block' : 'hidden group-hover/tooltip:block'}`}>
-                                                                <div className="font-bold text-indigo-300 text-xs mb-1 flex items-center gap-1">
-                                                                    <Info size={12}/> Coluna: Categoria
-                                                                </div>
-                                                                <p className="text-slate-200 text-[11px] mb-2">{getContatoTooltipInfo('categoria').desc}</p>
-                                                                <div className="bg-slate-800 rounded p-1.5 text-[10px] text-slate-300">
-                                                                    <span className="text-amber-400 font-bold block mb-0.5">Impacto:</span>
-                                                                    {getContatoTooltipInfo('categoria').impacto}
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <input 
-                                                        type="text" 
-                                                        placeholder="Filtrar..." 
-                                                        value={contactColFilters.categoria} 
-                                                        onChange={e => setContactColFilters({...contactColFilters, categoria: e.target.value})}
-                                                        className="px-2 py-1 text-[10px] font-bold border border-slate-200/60 rounded bg-white text-slate-700 placeholder-slate-400 focus:outline-none focus:border-indigo-500 w-full tracking-normal normal-case"
-                                                    />
-                                                </div>
-                                            </th>
-
-                                            {/* Coluna: Cargo / Presidente */}
-                                            <th className={`py-3 px-6 text-[10px] font-black uppercase tracking-wider relative select-none transition-colors ${
-                                                contatosSortConfig?.key === 'cargo' 
-                                                    ? contatosSortConfig.direction === 'asc' ? 'sorted-asc text-emerald-800' : 'sorted-desc text-purple-800'
-                                                    : 'text-slate-500'
-                                            }`}>
-                                                <div className="flex flex-col gap-1.5 relative">
-                                                    <div className="flex items-center justify-between gap-1">
-                                                        <button 
-                                                            type="button"
-                                                            onClick={() => handleToggleSort('cargo')}
-                                                            className="flex items-center gap-1 group/sort cursor-pointer text-left flex-1"
-                                                            title="Ordenar por Cargo / Presidente"
-                                                        >
-                                                            <span className="font-extrabold truncate">Cargo / Presidente</span>
-                                                            <span className={`sort-signal-icon shrink-0 inline-flex items-center justify-center p-0.5 rounded ${
-                                                                contatosSortConfig?.key === 'cargo' 
-                                                                    ? contatosSortConfig.direction === 'asc' ? 'active-asc text-emerald-700 bg-emerald-100' : 'active-desc text-purple-700 bg-purple-100'
-                                                                    : 'text-slate-400 group-hover/sort:text-slate-600'
-                                                            }`}>
-                                                                {contatosSortConfig?.key === 'cargo' ? (
-                                                                    contatosSortConfig.direction === 'asc' ? <ArrowUp size={12}/> : <ArrowDown size={12}/>
-                                                                ) : <ArrowUpDown size={11}/>}
-                                                            </span>
-                                                        </button>
-                                                        <div className="relative group/tooltip">
-                                                            <button 
-                                                                type="button" 
-                                                                onClick={(e) => { e.stopPropagation(); setActiveTooltipCol(activeTooltipCol === 'cargo' ? null : 'cargo'); }}
-                                                                className="text-slate-400 hover:text-indigo-600 p-0.5"
-                                                            >
-                                                                <HelpCircle size={12}/>
-                                                            </button>
-                                                            <div className={`th-tooltip-popover ${activeTooltipCol === 'cargo' ? 'block' : 'hidden group-hover/tooltip:block'}`}>
-                                                                <div className="font-bold text-indigo-300 text-xs mb-1 flex items-center gap-1">
-                                                                    <Info size={12}/> Coluna: Cargo / Presidente
-                                                                </div>
-                                                                <p className="text-slate-200 text-[11px] mb-2">{getContatoTooltipInfo('cargo').desc}</p>
-                                                                <div className="bg-slate-800 rounded p-1.5 text-[10px] text-slate-300">
-                                                                    <span className="text-amber-400 font-bold block mb-0.5">Impacto:</span>
-                                                                    {getContatoTooltipInfo('cargo').impacto}
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <input 
-                                                        type="text" 
-                                                        placeholder="Filtrar..." 
-                                                        value={contactColFilters.cargo} 
-                                                        onChange={e => setContactColFilters({...contactColFilters, cargo: e.target.value})}
-                                                        className="px-2 py-1 text-[10px] font-bold border border-slate-200/60 rounded bg-white text-slate-700 placeholder-slate-400 focus:outline-none focus:border-indigo-500 w-full tracking-normal normal-case"
-                                                    />
-                                                </div>
-                                            </th>
-
-                                            {/* Coluna: Contato */}
-                                            <th className={`py-3 px-6 text-[10px] font-black uppercase tracking-wider relative select-none transition-colors ${
-                                                contatosSortConfig?.key === 'contato' 
-                                                    ? contatosSortConfig.direction === 'asc' ? 'sorted-asc text-emerald-800' : 'sorted-desc text-purple-800'
-                                                    : 'text-slate-500'
-                                            }`}>
-                                                <div className="flex flex-col gap-1.5 relative">
-                                                    <div className="flex items-center justify-between gap-1">
-                                                        <button 
-                                                            type="button"
-                                                            onClick={() => handleToggleSort('contato')}
-                                                            className="flex items-center gap-1 group/sort cursor-pointer text-left flex-1"
-                                                            title="Ordenar por Telefone / Contato"
-                                                        >
-                                                            <span className="font-extrabold truncate">Contato</span>
-                                                            <span className={`sort-signal-icon shrink-0 inline-flex items-center justify-center p-0.5 rounded ${
-                                                                contatosSortConfig?.key === 'contato' 
-                                                                    ? contatosSortConfig.direction === 'asc' ? 'active-asc text-emerald-700 bg-emerald-100' : 'active-desc text-purple-700 bg-purple-100'
-                                                                    : 'text-slate-400 group-hover/sort:text-slate-600'
-                                                            }`}>
-                                                                {contatosSortConfig?.key === 'contato' ? (
-                                                                    contatosSortConfig.direction === 'asc' ? <ArrowUp size={12}/> : <ArrowDown size={12}/>
-                                                                ) : <ArrowUpDown size={11}/>}
-                                                            </span>
-                                                        </button>
-                                                        <div className="relative group/tooltip">
-                                                            <button 
-                                                                type="button" 
-                                                                onClick={(e) => { e.stopPropagation(); setActiveTooltipCol(activeTooltipCol === 'contato' ? null : 'contato'); }}
-                                                                className="text-slate-400 hover:text-indigo-600 p-0.5"
-                                                            >
-                                                                <HelpCircle size={12}/>
-                                                            </button>
-                                                            <div className={`th-tooltip-popover ${activeTooltipCol === 'contato' ? 'block' : 'hidden group-hover/tooltip:block'}`}>
-                                                                <div className="font-bold text-indigo-300 text-xs mb-1 flex items-center gap-1">
-                                                                    <Info size={12}/> Coluna: Contato
-                                                                </div>
-                                                                <p className="text-slate-200 text-[11px] mb-2">{getContatoTooltipInfo('contato').desc}</p>
-                                                                <div className="bg-slate-800 rounded p-1.5 text-[10px] text-slate-300">
-                                                                    <span className="text-amber-400 font-bold block mb-0.5">Impacto:</span>
-                                                                    {getContatoTooltipInfo('contato').impacto}
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <input 
-                                                        type="text" 
-                                                        placeholder="Filtrar..." 
-                                                        value={contactColFilters.contato} 
-                                                        onChange={e => setContactColFilters({...contactColFilters, contato: e.target.value})}
-                                                        className="px-2 py-1 text-[10px] font-bold border border-slate-200/60 rounded bg-white text-slate-700 placeholder-slate-400 focus:outline-none focus:border-indigo-500 w-full tracking-normal normal-case"
-                                                    />
-                                                </div>
-                                            </th>
-
-                                            {/* Coluna: Cidade / UF */}
-                                            <th className={`py-3 px-6 text-[10px] font-black uppercase tracking-wider relative select-none transition-colors ${
-                                                contatosSortConfig?.key === 'cidade' 
-                                                    ? contatosSortConfig.direction === 'asc' ? 'sorted-asc text-emerald-800' : 'sorted-desc text-purple-800'
-                                                    : 'text-slate-500'
-                                            }`}>
-                                                <div className="flex flex-col gap-1.5 relative">
-                                                    <div className="flex items-center justify-between gap-1">
-                                                        <button 
-                                                            type="button"
-                                                            onClick={() => handleToggleSort('cidade')}
-                                                            className="flex items-center gap-1 group/sort cursor-pointer text-left flex-1"
-                                                            title="Ordenar por Cidade / UF"
-                                                        >
-                                                            <span className="font-extrabold truncate">Cidade / UF</span>
-                                                            <span className={`sort-signal-icon shrink-0 inline-flex items-center justify-center p-0.5 rounded ${
-                                                                contatosSortConfig?.key === 'cidade' 
-                                                                    ? contatosSortConfig.direction === 'asc' ? 'active-asc text-emerald-700 bg-emerald-100' : 'active-desc text-purple-700 bg-purple-100'
-                                                                    : 'text-slate-400 group-hover/sort:text-slate-600'
-                                                            }`}>
-                                                                {contatosSortConfig?.key === 'cidade' ? (
-                                                                    contatosSortConfig.direction === 'asc' ? <ArrowUp size={12}/> : <ArrowDown size={12}/>
-                                                                ) : <ArrowUpDown size={11}/>}
-                                                            </span>
-                                                        </button>
-                                                        <div className="relative group/tooltip">
-                                                            <button 
-                                                                type="button" 
-                                                                onClick={(e) => { e.stopPropagation(); setActiveTooltipCol(activeTooltipCol === 'cidade' ? null : 'cidade'); }}
-                                                                className="text-slate-400 hover:text-indigo-600 p-0.5"
-                                                            >
-                                                                <HelpCircle size={12}/>
-                                                            </button>
-                                                            <div className={`th-tooltip-popover ${activeTooltipCol === 'cidade' ? 'block' : 'hidden group-hover/tooltip:block'}`}>
-                                                                <div className="font-bold text-indigo-300 text-xs mb-1 flex items-center gap-1">
-                                                                    <Info size={12}/> Coluna: Cidade / UF
-                                                                </div>
-                                                                <p className="text-slate-200 text-[11px] mb-2">{getContatoTooltipInfo('cidade').desc}</p>
-                                                                <div className="bg-slate-800 rounded p-1.5 text-[10px] text-slate-300">
-                                                                    <span className="text-amber-400 font-bold block mb-0.5">Impacto:</span>
-                                                                    {getContatoTooltipInfo('cidade').impacto}
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <input 
-                                                        type="text" 
-                                                        placeholder="Filtrar..." 
-                                                        value={contactColFilters.cidade} 
-                                                        onChange={e => setContactColFilters({...contactColFilters, cidade: e.target.value})}
-                                                        className="px-2 py-1 text-[10px] font-bold border border-slate-200/60 rounded bg-white text-slate-700 placeholder-slate-400 focus:outline-none focus:border-indigo-500 w-full tracking-normal normal-case"
-                                                    />
-                                                </div>
-                                            </th>
-                                            <th className="py-3 px-6 text-right text-[10px] font-black uppercase tracking-wider text-slate-400 w-[160px] align-top pt-4">Ações</th>
+                                                </th>
+                                            ))}
+                                            <th className="py-3 px-5 text-right text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 w-[150px] align-top pt-4">Ações</th>
                                         </tr>
                                     </thead>
-                                    <tbody className="divide-y divide-slate-100">
+                                    <tbody className="divide-y divide-slate-100 dark:divide-slate-800/80">
                                         {sortedContatosList.length > 0 ? (
                                             sortedContatosList.map((item, index) => {
                                                 const cat = item.categoria || 'Membro';
-                                                let catStyle = 'bg-emerald-50 text-emerald-700 border-emerald-100';
-                                                if (cat === 'Obreiro / Líder') catStyle = 'bg-indigo-50 text-indigo-700 border-indigo-100';
-                                                else if (cat === 'Igreja Parceira') catStyle = 'bg-purple-50 text-purple-700 border-purple-100';
-                                                else if (cat === 'Fornecedor') catStyle = 'bg-rose-50 text-rose-700 border-rose-100';
-                                                else if (cat === 'Prestador de Serviços') catStyle = 'bg-slate-50 text-slate-700 border-slate-100';
-                                                else if (cat === 'Outro') catStyle = 'bg-gray-50 text-gray-700 border-gray-100';
+                                                let catStyle = 'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-200/70 dark:border-emerald-500/30';
+                                                if (cat === 'Obreiro / Líder') catStyle = 'bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border-indigo-200/70 dark:border-indigo-500/30';
+                                                else if (cat === 'Igreja Parceira') catStyle = 'bg-purple-50 dark:bg-purple-500/15 text-purple-700 dark:text-purple-300 border-purple-200/70 dark:border-purple-500/30';
+                                                else if (cat === 'Fornecedor') catStyle = 'bg-rose-50 dark:bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-200/70 dark:border-rose-500/30';
+                                                else if (cat === 'Prestador de Serviços') catStyle = 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700';
+                                                else if (cat === 'Outro') catStyle = 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-700';
 
                                                 return (
-                                                    <tr key={item.id || index} className="hover:bg-slate-50/50 transition-colors group">
-                                                        <td className="py-4.5 px-6 whitespace-nowrap">
+                                                    <tr key={item.id || index} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition-colors group">
+                                                        <td className="py-3.5 px-5 whitespace-nowrap">
                                                             {item.tipo_contato === 'PJ' ? (
-                                                                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[9px] font-black uppercase tracking-wider bg-amber-50 text-amber-700 border border-amber-200">
-                                                                    <Building2 size={12}/> PJ
+                                                                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wide bg-amber-50 dark:bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-200/80 dark:border-amber-500/30">
+                                                                    <Building2 size={11}/> PJ
                                                                 </span>
                                                             ) : (
-                                                                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[9px] font-black uppercase tracking-wider bg-blue-50 text-blue-700 border border-blue-200">
-                                                                    <User size={12}/> PF
+                                                                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wide bg-blue-50 dark:bg-blue-500/15 text-blue-700 dark:text-blue-300 border border-blue-200/80 dark:border-blue-500/30">
+                                                                    <User size={11}/> PF
                                                                 </span>
                                                             )}
                                                         </td>
-                                                        <td className="py-4.5 px-6 font-sans">
-                                                            <div className="font-extrabold text-slate-800 text-xs uppercase tracking-tight line-clamp-1">
+                                                        <td className="py-3.5 px-5">
+                                                            <div className="font-bold text-slate-900 dark:text-white text-xs uppercase tracking-tight line-clamp-1">
                                                                 {item.nome}
                                                             </div>
                                                             {item.tipo_contato === 'PJ' && item.tipo_instituicao && (
-                                                                <span className="text-[9px] font-bold text-slate-400 mt-0.5 block uppercase">
+                                                                <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400 mt-0.5 block uppercase">
                                                                     {item.tipo_instituicao}
                                                                 </span>
                                                             )}
                                                         </td>
-                                                        <td className="py-4.5 px-6 whitespace-nowrap font-sans">
-                                                            <span className={`px-2.5 py-1 text-[9px] font-black uppercase tracking-wider rounded-full border ${catStyle}`}>
+                                                        <td className="py-3.5 px-5 whitespace-nowrap">
+                                                            <span className={`px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide rounded-md border ${catStyle}`}>
                                                                 {cat}
                                                             </span>
                                                         </td>
-                                                        <td className="py-4.5 px-6 font-sans">
+                                                        <td className="py-3.5 px-5">
                                                             {item.tipo_contato === 'PF' ? (
-                                                                <div className="text-xs text-slate-600 font-bold uppercase">
-                                                                    {item.cargo_eclesiastico || <span className="text-slate-300 font-normal">NÃO DEFINIDO</span>}
+                                                                <div className="text-xs text-slate-700 dark:text-slate-300 font-semibold uppercase">
+                                                                    {item.cargo_eclesiastico || <span className="text-slate-400 dark:text-slate-600 font-normal">NÃO DEFINIDO</span>}
                                                                 </div>
                                                             ) : (
-                                                                <div className="text-xs text-slate-600 font-bold uppercase line-clamp-1">
-                                                                    {item.presidente || <span className="text-slate-300 font-normal">SEM PRESIDENTE</span>}
+                                                                <div className="text-xs text-slate-700 dark:text-slate-300 font-semibold uppercase line-clamp-1">
+                                                                    {item.presidente || <span className="text-slate-400 dark:text-slate-600 font-normal">SEM PRESIDENTE</span>}
                                                                 </div>
                                                             )}
                                                         </td>
-                                                        <td className="py-4.5 px-6 whitespace-nowrap font-sans">
-                                                            <div className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+                                                        <td className="py-3.5 px-5 whitespace-nowrap">
+                                                            <div className="text-xs font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-1.5 tabular-nums">
                                                                 <Phone size={12} className="text-slate-400" /> {item.telefone || '-'}
                                                             </div>
                                                             {item.email && (
-                                                                <div className="text-[10px] text-slate-400 font-semibold mt-0.5 line-clamp-1 lowercase">
+                                                                <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-1 lowercase">
                                                                     {item.email}
                                                                 </div>
                                                             )}
                                                         </td>
-                                                        <td className="py-4.5 px-6 whitespace-nowrap font-sans">
-                                                            <div className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+                                                        <td className="py-3.5 px-5 whitespace-nowrap">
+                                                            <div className="text-xs font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
                                                                 <MapPin size={12} className="text-slate-400" /> {item.cidade ? `${item.cidade} - ${item.uf || ''}` : '-'}
                                                             </div>
                                                         </td>
-                                                        <td className="py-4.5 px-6 text-right whitespace-nowrap">
+                                                        <td className="py-3.5 px-5 text-right whitespace-nowrap">
                                                             <div className="flex gap-1.5 justify-end">
                                                                 <button 
                                                                     onClick={() => handlePrintFichaContact(item)} 
-                                                                    className="p-2 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-600 transition-colors border border-indigo-100 cursor-pointer" 
+                                                                    className="p-2 rounded-lg bg-indigo-50 dark:bg-indigo-500/15 hover:bg-indigo-100 dark:hover:bg-indigo-500/25 text-indigo-600 dark:text-indigo-400 transition-colors border border-indigo-200/70 dark:border-indigo-500/30 cursor-pointer" 
                                                                     title="Visualizar Ficha Cadastral"
                                                                 >
                                                                     <Eye size={14}/>
                                                                 </button>
                                                                 <button 
                                                                     onClick={() => handleEditContact(item)} 
-                                                                    className="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-slate-600 transition-colors border border-slate-100 cursor-pointer"
+                                                                    className="p-2 rounded-lg bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors border border-slate-200 dark:border-slate-700 cursor-pointer" 
                                                                     title="Editar"
                                                                 >
                                                                     <Edit size={14}/>
                                                                 </button>
                                                                 <button 
                                                                     onClick={() => handleDeleteContact(item.id, item.nome)} 
-                                                                    className="p-2 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-500 transition-colors border border-rose-100 cursor-pointer"
+                                                                    className="p-2 rounded-lg bg-rose-50 dark:bg-rose-500/15 hover:bg-rose-100 dark:hover:bg-rose-500/25 text-rose-600 dark:text-rose-400 transition-colors border border-rose-200/70 dark:border-rose-500/30 cursor-pointer" 
                                                                     title="Remover"
                                                                 >
                                                                     <Trash2 size={14}/>
@@ -1455,9 +1227,9 @@ const ModuleSecretariaIntegrada = () => {
                                         ) : (
                                             <tr>
                                                 <td colSpan={7} className="py-12 text-center">
-                                                    <Users className="mx-auto text-slate-300 mb-4 animate-pulse" size={48}/>
-                                                    <h4 className="font-bold text-slate-600">Nenhum contato encontrado</h4>
-                                                    <p className="text-xs text-slate-400 mt-1 max-w-xs mx-auto font-sans">
+                                                    <Users className="mx-auto text-slate-300 dark:text-slate-600 mb-3" size={40}/>
+                                                    <h4 className="font-bold text-slate-700 dark:text-slate-200">Nenhum contato encontrado</h4>
+                                                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-xs mx-auto">
                                                         Altere os filtros de busca ou cadastre novos contatos administrativos.
                                                     </p>
                                                 </td>
@@ -1502,71 +1274,71 @@ const ModuleSecretariaIntegrada = () => {
             </div>
 
             {showLiturgiaModal && createPortal(
-                <div className="fixed inset-0 z-[11000] flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-lg animate-entrance overflow-y-auto no-print text-left">
-                    <div className="bg-white rounded-[2.5rem] border border-slate-100 shadow-2xl max-w-2xl w-full flex flex-col max-h-[92vh] overflow-hidden relative">
+                <div className="fixed inset-0 z-[11000] flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm animate-entrance overflow-y-auto no-print text-left">
+                    <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-2xl max-w-2xl w-full flex flex-col max-h-[92vh] overflow-hidden relative">
                         {/* Header Banner */}
-                        <div className="p-6 bg-gradient-to-r from-indigo-600 to-indigo-800 text-white shrink-0 relative overflow-hidden flex justify-between items-center">
+                        <div className="px-6 py-5 bg-gradient-to-r from-indigo-600 to-indigo-800 text-white shrink-0 relative overflow-hidden flex justify-between items-center">
                             <div className="relative z-10">
-                                <span className="text-[10px] font-black uppercase tracking-[0.3em] text-indigo-200">GIPP Mapeamento Litúrgico</span>
-                                <h3 className="text-xl md:text-2xl font-black mt-1 font-['Outfit']">
+                                <span className="text-[10px] font-bold uppercase tracking-widest text-indigo-200">GIPP Mapeamento Litúrgico</span>
+                                <h3 className="text-lg md:text-xl font-black mt-0.5 font-['Outfit']">
                                     {editingLiturgiaId ? 'Editar Roteiro Litúrgico' : 'Novo Roteiro Litúrgico'}
                                 </h3>
                             </div>
                             <button 
+                                type="button"
                                 onClick={() => setShowLiturgiaModal(false)}
-                                className="bg-white/10 hover:bg-rose-500 backdrop-blur-md p-2.5 rounded-2xl text-white/80 hover:text-white transition-all duration-300 shadow-lg border border-white/10 relative z-10 group cursor-pointer"
+                                className="bg-white/10 hover:bg-rose-500 p-2 rounded-xl text-white/85 hover:text-white transition-all border border-white/15 relative z-10 cursor-pointer"
                             >
-                                <X size={18} className="group-hover:rotate-90 transition-transform duration-300"/>
+                                <X size={18} />
                             </button>
-                            <div className="absolute top-[-50%] right-[-10%] w-72 h-72 bg-white/[0.05] rounded-full blur-2xl pointer-events-none"></div>
                         </div>
 
-                        <form onSubmit={handleSaveLiturgia} className="p-8 overflow-y-auto custom-scrollbar flex-1 space-y-4 max-h-[70vh] text-slate-705">
-                            <div className="grid grid-cols-2 gap-4">
+                        <form onSubmit={handleSaveLiturgia} className="p-6 overflow-y-auto custom-scrollbar flex-1 space-y-4 text-slate-700 dark:text-slate-200">
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <div>
-                                    <label className="block text-xs font-black text-slate-400 uppercase tracking-wider ml-1 mb-1">Data do Culto</label>
-                                    <input type="date" value={liturgiaForm.data} onChange={e=>setLiturgiaForm({...liturgiaForm, data: e.target.value})} required className="w-full h-11 px-4 text-xs font-bold rounded-xl border border-slate-200 outline-none bg-white focus:border-indigo-500 transition-all text-slate-700 font-sans" />
+                                    <label className="block text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">Data do Culto</label>
+                                    <input type="date" value={liturgiaForm.data} onChange={e=>setLiturgiaForm({...liturgiaForm, data: e.target.value})} required className="w-full h-11 px-3.5 text-xs font-semibold tabular-nums rounded-xl border border-slate-200 dark:border-slate-700 outline-none bg-slate-50/70 dark:bg-slate-800/70 focus:bg-white dark:focus:bg-slate-800 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-all text-slate-800 dark:text-slate-100 font-sans" />
                                 </div>
                                 <div>
-                                    <label className="block text-xs font-black text-slate-400 uppercase tracking-wider ml-2 mb-1">Hora</label>
-                                    <input type="time" value={liturgiaForm.hora} onChange={e=>setLiturgiaForm({...liturgiaForm, hora: e.target.value})} required className="w-full h-11 px-4 text-xs font-bold rounded-xl border border-slate-200 outline-none bg-white focus:border-indigo-500 transition-all text-slate-700 font-sans" />
-                                </div>
-                            </div>
-                            <div className="grid grid-cols-2 gap-4">
-                                <div>
-                                    <label className="block text-xs font-black text-slate-400 uppercase tracking-wider ml-1 mb-1">Tema / Título do Culto</label>
-                                    <input type="text" value={liturgiaForm.titulo} onChange={e=>setLiturgiaForm({...liturgiaForm, titulo: e.target.value.toUpperCase()})} required placeholder="Ex: CULTO DE ADORAÇÃO E CELEBRAÇÃO" className="w-full h-11 px-4 rounded-xl border border-slate-200 outline-none text-xs font-bold bg-white focus:border-indigo-500 transition-all text-slate-700 uppercase font-sans" />
-                                </div>
-                                <div>
-                                    <label className="block text-xs font-black text-slate-400 uppercase tracking-wider ml-2 mb-1">Série de Sermões (Opcional)</label>
-                                    <input type="text" value={liturgiaForm.serie} onChange={e=>setLiturgiaForm({...liturgiaForm, serie: e.target.value.toUpperCase()})} placeholder="Ex: FAMÍLIAS INABALÁVEIS" className="w-full h-11 px-4 rounded-xl border border-slate-200 outline-none text-xs font-bold bg-white focus:border-indigo-500 transition-all text-slate-700 uppercase font-sans" />
+                                    <label className="block text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">Hora</label>
+                                    <input type="time" value={liturgiaForm.hora} onChange={e=>setLiturgiaForm({...liturgiaForm, hora: e.target.value})} required className="w-full h-11 px-3.5 text-xs font-semibold tabular-nums rounded-xl border border-slate-200 dark:border-slate-700 outline-none bg-slate-50/70 dark:bg-slate-800/70 focus:bg-white dark:focus:bg-slate-800 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-all text-slate-800 dark:text-slate-100 font-sans" />
                                 </div>
                             </div>
-                            <div className="grid grid-cols-2 gap-4">
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <div>
-                                    <label className="block text-xs font-black text-slate-400 uppercase tracking-wider ml-1 mb-1">Dirigente da Liturgia</label>
-                                    <input type="text" value={liturgiaForm.dirigente} onChange={e=>setLiturgiaForm({...liturgiaForm, dirigente: e.target.value.toUpperCase()})} placeholder="Ex: COOP. FRANCISCO SOUZA" className="w-full h-11 px-4 rounded-xl border border-slate-200 outline-none text-xs font-bold bg-white focus:border-indigo-500 transition-all text-slate-700 uppercase font-sans" />
+                                    <label className="block text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">Tema / Título do Culto</label>
+                                    <input type="text" value={liturgiaForm.titulo} onChange={e=>setLiturgiaForm({...liturgiaForm, titulo: e.target.value.toUpperCase()})} required placeholder="Ex: CULTO DE ADORAÇÃO E CELEBRAÇÃO" className="w-full h-11 px-3.5 rounded-xl border border-slate-200 dark:border-slate-700 outline-none text-xs font-semibold bg-slate-50/70 dark:bg-slate-800/70 focus:bg-white dark:focus:bg-slate-800 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-all text-slate-800 dark:text-slate-100 uppercase font-sans" />
                                 </div>
                                 <div>
-                                    <label className="block text-xs font-black text-slate-400 uppercase tracking-wider ml-2 mb-1">Pregador (Ministro da Palavra)</label>
-                                    <input type="text" value={liturgiaForm.pregador} onChange={e=>setLiturgiaForm({...liturgiaForm, pregador: e.target.value.toUpperCase()})} placeholder="Ex: PR. JOÃO SILVA" className="w-full h-11 px-4 rounded-xl border border-slate-200 outline-none text-xs font-bold bg-white focus:border-indigo-500 transition-all text-slate-700 uppercase font-sans" />
+                                    <label className="block text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">Série de Sermões (Opcional)</label>
+                                    <input type="text" value={liturgiaForm.serie} onChange={e=>setLiturgiaForm({...liturgiaForm, serie: e.target.value.toUpperCase()})} placeholder="Ex: FAMÍLIAS INABALÁVEIS" className="w-full h-11 px-3.5 rounded-xl border border-slate-200 dark:border-slate-700 outline-none text-xs font-semibold bg-slate-50/70 dark:bg-slate-800/70 focus:bg-white dark:focus:bg-slate-800 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-all text-slate-800 dark:text-slate-100 uppercase font-sans" />
                                 </div>
                             </div>
-                            <div>
-                                <label className="block text-xs font-black text-slate-400 uppercase tracking-wider ml-1 mb-1 flex items-center">Texto Bíblico Oficial (Atos / Passagem)</label>
-                                <input type="text" value={liturgiaForm.leitura_biblica} onChange={e=>setLiturgiaForm({...liturgiaForm, leitura_biblica: e.target.value.toUpperCase()})} placeholder="Ex: SALMOS 122:1-9 ou JOÃO 3:16" className="w-full h-11 px-4 rounded-xl border border-slate-200 outline-none text-xs font-bold bg-white focus:border-indigo-500 transition-all text-slate-700 uppercase font-sans" />
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label className="block text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">Dirigente da Liturgia</label>
+                                    <input type="text" value={liturgiaForm.dirigente} onChange={e=>setLiturgiaForm({...liturgiaForm, dirigente: e.target.value.toUpperCase()})} placeholder="Ex: COOP. FRANCISCO SOUZA" className="w-full h-11 px-3.5 rounded-xl border border-slate-200 dark:border-slate-700 outline-none text-xs font-semibold bg-slate-50/70 dark:bg-slate-800/70 focus:bg-white dark:focus:bg-slate-800 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-all text-slate-800 dark:text-slate-100 uppercase font-sans" />
+                                </div>
+                                <div>
+                                    <label className="block text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">Pregador (Ministro da Palavra)</label>
+                                    <input type="text" value={liturgiaForm.pregador} onChange={e=>setLiturgiaForm({...liturgiaForm, pregador: e.target.value.toUpperCase()})} placeholder="Ex: PR. JOÃO SILVA" className="w-full h-11 px-3.5 rounded-xl border border-slate-200 dark:border-slate-700 outline-none text-xs font-semibold bg-slate-50/70 dark:bg-slate-800/70 focus:bg-white dark:focus:bg-slate-800 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-all text-slate-800 dark:text-slate-100 uppercase font-sans" />
+                                </div>
                             </div>
                             <div>
-                                <label className="block text-xs font-black text-slate-400 uppercase tracking-wider ml-1 mb-1 border-slate-200">Playlist de Cânticos (Louvores / Linha por Linha)</label>
-                                <textarea value={liturgiaForm.louvor} onChange={e=>setLiturgiaForm({...liturgiaForm, louvor: e.target.value.toUpperCase()})} placeholder="Ex:&#10;1. ATRAÍDO PELO AMOR - HARPA CRISTÃ&#10;2. GRANDE É O SENHOR - REBANHO&#10;3. VENCENDO VEM JESUS" rows={3} className="w-full p-4 rounded-xl border border-slate-200 outline-none text-xs font-bold bg-white focus:border-indigo-500 transition-all text-slate-700 resize-none uppercase font-sans" />
+                                <label className="block text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">Texto Bíblico Oficial (Atos / Passagem)</label>
+                                <input type="text" value={liturgiaForm.leitura_biblica} onChange={e=>setLiturgiaForm({...liturgiaForm, leitura_biblica: e.target.value.toUpperCase()})} placeholder="Ex: SALMOS 122:1-9 ou JOÃO 3:16" className="w-full h-11 px-3.5 rounded-xl border border-slate-200 dark:border-slate-700 outline-none text-xs font-semibold bg-slate-50/70 dark:bg-slate-800/70 focus:bg-white dark:focus:bg-slate-800 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-all text-slate-800 dark:text-slate-100 uppercase font-sans" />
                             </div>
                             <div>
-                                <label className="block text-xs font-black text-slate-400 uppercase tracking-wider ml-1 mb-1">Declaração / Esboço ou Pontos Críticos do Sermão (Aparece ao Membro)</label>
-                                <textarea value={liturgiaForm.esboco_pregao} onChange={e=>setLiturgiaForm({...liturgiaForm, esboco_pregao: e.target.value})} placeholder="Pequena síntese ou divisões homiléticas (ex: I. Introdução, II. Desenvolvimento, III. Conclusão) para que os membros possam acompanhar a mensagem e tomar notas..." rows={4} className="w-full p-4 rounded-xl border border-slate-200 outline-none text-xs font-bold bg-white focus:border-indigo-500 transition-all text-slate-700 resize-none font-sans" />
+                                <label className="block text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">Playlist de Cânticos (Louvores / Linha por Linha)</label>
+                                <textarea value={liturgiaForm.louvor} onChange={e=>setLiturgiaForm({...liturgiaForm, louvor: e.target.value.toUpperCase()})} placeholder="Ex:&#10;1. ATRAÍDO PELO AMOR - HARPA CRISTÃ&#10;2. GRANDE É O SENHOR - REBANHO&#10;3. VENCENDO VEM JESUS" rows={3} className="w-full p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 outline-none text-xs font-semibold bg-slate-50/70 dark:bg-slate-800/70 focus:bg-white dark:focus:bg-slate-800 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-all text-slate-800 dark:text-slate-100 resize-none uppercase font-sans" />
                             </div>
-                            <div className="flex gap-4 pt-4 font-sans border-t border-slate-100">
-                                <button type="button" onClick={()=>setShowLiturgiaModal(false)} className="flex-1 py-3.5 bg-slate-100 hover:bg-slate-200 text-slate-600 font-extrabold text-xs uppercase tracking-wider rounded-xl transition-all cursor-pointer">Cancelar</button>
-                                <button type="submit" className="flex-1 py-3.5 bg-gradient-to-r from-indigo-600 to-indigo-800 text-white font-extrabold text-xs uppercase tracking-wider rounded-xl transition-all shadow-lg hover:shadow-indigo-505/20 cursor-pointer">Salvar Roteiro</button>
+                            <div>
+                                <label className="block text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">Declaração / Esboço ou Pontos Críticos do Sermão (Aparece ao Membro)</label>
+                                <textarea value={liturgiaForm.esboco_pregao} onChange={e=>setLiturgiaForm({...liturgiaForm, esboco_pregao: e.target.value})} placeholder="Pequena síntese ou divisões homiléticas (ex: I. Introdução, II. Desenvolvimento, III. Conclusão) para que os membros possam acompanhar a mensagem e tomar notas..." rows={4} className="w-full p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 outline-none text-xs font-semibold bg-slate-50/70 dark:bg-slate-800/70 focus:bg-white dark:focus:bg-slate-800 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-all text-slate-800 dark:text-slate-100 resize-none font-sans" />
+                            </div>
+                            <div className="flex gap-3 pt-4 font-sans border-t border-slate-200/80 dark:border-slate-800">
+                                <button type="button" onClick={()=>setShowLiturgiaModal(false)} className="flex-1 py-3 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs uppercase tracking-wider rounded-xl transition-all cursor-pointer">Cancelar</button>
+                                <button type="submit" className="flex-1 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs uppercase tracking-wider rounded-xl transition-all shadow-sm hover:shadow-indigo-500/20 cursor-pointer">Salvar Roteiro</button>
                             </div>
                         </form>
                     </div>
@@ -1575,74 +1347,75 @@ const ModuleSecretariaIntegrada = () => {
             )}
 
             {showLiturgiaPreview && createPortal(
-                <div className="fixed inset-0 z-[11000] flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-lg animate-entrance overflow-y-auto print:p-0 print:bg-white text-left">
-                    <div className="bg-white rounded-[2.5rem] border border-slate-100 shadow-2xl max-w-2xl w-full flex flex-col max-h-[92vh] overflow-hidden relative print:border-0 print:shadow-none print:rounded-none print:max-h-none print:overflow-visible">
+                <div className="fixed inset-0 z-[11000] flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm animate-entrance overflow-y-auto print:p-0 print:bg-white text-left">
+                    <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-2xl max-w-2xl w-full flex flex-col max-h-[92vh] overflow-hidden relative print:border-0 print:shadow-none print:rounded-none print:max-h-none print:overflow-visible">
                         {/* Header Banner */}
-                        <div className="p-6 bg-slate-900 text-white shrink-0 relative overflow-hidden flex justify-between items-center print:hidden">
+                        <div className="px-6 py-4 bg-slate-900 text-white shrink-0 relative overflow-hidden flex justify-between items-center print:hidden">
                             <div className="relative z-10 flex items-center gap-3">
-                                <div className="w-10 h-10 bg-amber-500 text-slate-950 rounded-xl flex items-center justify-center font-black">
+                                <div className="w-10 h-10 bg-amber-500 text-slate-950 rounded-xl flex items-center justify-center font-black shrink-0">
                                     <BookOpen size={20}/>
                                 </div>
                                 <div>
-                                    <span className="text-[9px] font-black uppercase tracking-wider text-amber-400">Preview Oficial</span>
+                                    <span className="text-[10px] font-bold uppercase tracking-wider text-amber-400">Preview Oficial</span>
                                     <h3 className="text-base font-black mt-0.5 uppercase tracking-wide leading-none">Guia Litúrgico do Culto</h3>
                                 </div>
                             </div>
                             <button 
+                                type="button"
                                 onClick={() => setShowLiturgiaPreview(null)}
-                                className="bg-white/10 hover:bg-rose-600 backdrop-blur-md p-2 sm:px-3 text-[10px] font-black uppercase tracking-widest rounded-xl text-white/80 hover:text-white transition-all duration-350 shadow-lg border border-white/15 relative z-10 cursor-pointer flex items-center gap-1.5"
+                                className="bg-white/10 hover:bg-rose-600 px-3 py-2 text-[11px] font-bold uppercase tracking-wider rounded-xl text-white/85 hover:text-white transition-all duration-200 border border-white/15 relative z-10 cursor-pointer flex items-center gap-1.5"
                             >
                                 <X size={14} /> Fechar
                             </button>
                         </div>
                         
-                        <div className="p-6 sm:p-8 overflow-y-auto flex-1 custom-scrollbar bg-slate-55/35 print:p-0 print:bg-white print:overflow-visible text-slate-800">
-                            <div id="print-liturgia-area" className="p-6 space-y-6 bg-slate-50 rounded-3xl border border-slate-100 font-sans text-slate-800 text-left print:p-0 print:bg-white print:border-0 print:rounded-none">
-                                <div className="text-center pb-6 border-b border-slate-200/60 font-sans">
-                                    <span className="text-[10px] font-black uppercase tracking-widest text-[#FFC500] px-3 py-1 bg-slate-900 rounded-full inline-block mb-3 print:hidden">Guia Litúrgico GIPP</span>
+                        <div className="p-6 overflow-y-auto flex-1 custom-scrollbar bg-slate-50/70 dark:bg-slate-950/60 print:p-0 print:bg-white print:overflow-visible text-slate-800">
+                            <div id="print-liturgia-area" className="p-6 space-y-6 bg-slate-50 rounded-2xl border border-slate-200/80 font-sans text-slate-800 text-left print:p-0 print:bg-white print:border-0 print:rounded-none">
+                                <div className="text-center pb-6 border-b border-slate-200/80 font-sans">
+                                    <span className="text-[10px] font-black uppercase tracking-widest text-[#FFC500] px-3 py-1 bg-slate-900 rounded-md inline-block mb-3 print:hidden">Guia Litúrgico GIPP</span>
                                     <h2 className="text-2xl font-black text-slate-900 tracking-tight leading-tight uppercase font-sans">{showLiturgiaPreview.titulo}</h2>
-                                    <p className="text-xs font-bold text-slate-500 mt-1 uppercase flex items-center justify-center gap-1.5 font-sans">
+                                    <p className="text-xs font-bold text-slate-500 mt-1.5 uppercase flex items-center justify-center gap-1.5 font-sans tabular-nums">
                                         <Calendar size={14} className="text-indigo-600"/> {showLiturgiaPreview.data ? new Date(showLiturgiaPreview.data + 'T00:00:00').toLocaleDateString('pt-BR', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }) : ''}
                                         {showLiturgiaPreview.hora && <span> • {showLiturgiaPreview.hora}</span>}
                                     </p>
                                 </div>
 
                                 {showLiturgiaPreview.serie && (
-                                    <div className="p-4 bg-amber-50 rounded-2xl border border-amber-100 text-center font-sans">
-                                        <span className="text-[9px] font-black uppercase text-amber-600 tracking-widest block mb-1">Série de Mensagens Ativa</span>
+                                    <div className="p-4 bg-amber-50 rounded-2xl border border-amber-200/70 text-center font-sans">
+                                        <span className="text-[10px] font-bold uppercase text-amber-700 tracking-widest block mb-1">Série de Mensagens Ativa</span>
                                         <h3 className="text-lg font-black text-amber-900 leading-tight flex items-center justify-center gap-2 font-sans">
                                             <Award size={18}/> {showLiturgiaPreview.serie}
                                         </h3>
                                     </div>
                                 )}
 
-                                <div className="grid md:grid-cols-2 gap-6 font-sans">
+                                <div className="grid md:grid-cols-2 gap-4 font-sans">
                                     <div className="space-y-4 font-sans text-left">
-                                        <div className="p-4 bg-white rounded-2xl border border-slate-150 shadow-sm space-y-1.5 font-sans">
-                                            <span className="text-[9px] font-black text-indigo-600 uppercase tracking-widest block font-sans">Direção Litúrgica</span>
+                                        <div className="p-4 bg-white rounded-xl border border-slate-200 shadow-xs space-y-1 font-sans">
+                                            <span className="text-[10px] font-bold text-indigo-600 uppercase tracking-widest block font-sans">Direção Litúrgica</span>
                                             <p className="text-xs font-bold text-slate-800 uppercase font-sans">{showLiturgiaPreview.dirigente || "Não Informado"}</p>
                                         </div>
-                                        <div className="p-4 bg-white rounded-2xl border border-slate-150 shadow-sm space-y-1.5 font-sans">
-                                            <span className="text-[9px] font-black text-indigo-600 uppercase tracking-widest block font-sans">Ministro da Palavra</span>
+                                        <div className="p-4 bg-white rounded-xl border border-slate-200 shadow-xs space-y-1 font-sans">
+                                            <span className="text-[10px] font-bold text-indigo-600 uppercase tracking-widest block font-sans">Ministro da Palavra</span>
                                             <p className="text-xs font-bold text-slate-800 uppercase font-sans">{showLiturgiaPreview.pregador || "Não Informado"}</p>
                                         </div>
                                     </div>
 
-                                    <div className="p-4 bg-white rounded-2xl border border-slate-150 shadow-sm space-y-2 font-sans text-left">
-                                        <span className="text-[9px] font-black text-[#FFC500] bg-slate-950 px-2 py-0.5 rounded uppercase tracking-widest inline-block font-sans">Leitura Bíblica Oficial</span>
+                                    <div className="p-4 bg-white rounded-xl border border-slate-200 shadow-xs space-y-2 font-sans text-left">
+                                        <span className="text-[10px] font-black text-[#FFC500] bg-slate-950 px-2 py-0.5 rounded uppercase tracking-widest inline-block font-sans">Leitura Bíblica Oficial</span>
                                         <p className="text-sm font-extrabold text-slate-800 leading-tight uppercase flex items-center gap-1.5 font-sans">
-                                            <Book size={16} className="text-[#FFC500]" /> {showLiturgiaPreview.leitura_biblica || "Salmos 122"}
+                                            <Book size={16} className="text-amber-500 shrink-0" /> {showLiturgiaPreview.leitura_biblica || "Salmos 122"}
                                         </p>
-                                        <p className="text-[11px] text-slate-400 font-medium font-sans">Recomendamos que todos acompanhem a leitura oficial com a Bíblia aberta.</p>
+                                        <p className="text-[11px] text-slate-500 font-medium font-sans">Recomendamos que todos acompanhem a leitura oficial com a Bíblia aberta.</p>
                                     </div>
                                 </div>
 
                                 {showLiturgiaPreview.louvor && (
-                                    <div className="p-5 bg-white rounded-2xl border border-slate-150 shadow-sm space-y-3 font-sans text-left">
-                                        <span className="text-[9px] font-black text-indigo-600 uppercase tracking-widest block font-sans">Playlist de Cânticos Louvores</span>
+                                    <div className="p-5 bg-white rounded-xl border border-slate-200 shadow-xs space-y-3 font-sans text-left">
+                                        <span className="text-[10px] font-bold text-indigo-600 uppercase tracking-widest block font-sans">Playlist de Cânticos Louvores</span>
                                         <div className="grid gap-2">
                                             {showLiturgiaPreview.louvor.split('\n').filter(Boolean).map((song, idx) => (
-                                                <div key={idx} className="flex items-center gap-3 text-xs font-bold text-slate-700 bg-slate-50 p-2.5 rounded-xl border border-slate-100 font-sans">
+                                                <div key={idx} className="flex items-center gap-3 text-xs font-bold text-slate-700 bg-slate-50 p-2.5 rounded-xl border border-slate-200/70 font-sans">
                                                     <Music size={14} className="text-slate-400 shrink-0"/>
                                                     <span className="uppercase font-sans">{song}</span>
                                                 </div>
@@ -1652,9 +1425,9 @@ const ModuleSecretariaIntegrada = () => {
                                 )}
 
                                 {showLiturgiaPreview.esboco_pregao && (
-                                    <div className="p-5 bg-white rounded-2xl border border-slate-150 shadow-sm space-y-3 font-sans text-left">
-                                        <span className="text-[9px] font-black text-indigo-600 uppercase tracking-widest block font-sans">Notas de Estudo e Esboço do Sermão</span>
-                                        <div className="text-xs text-slate-600 leading-relaxed font-semibold whitespace-pre-wrap bg-slate-50 p-4 rounded-xl border border-slate-100 max-h-56 overflow-y-auto font-sans text-left">
+                                    <div className="p-5 bg-white rounded-xl border border-slate-200 shadow-xs space-y-3 font-sans text-left">
+                                        <span className="text-[10px] font-bold text-indigo-600 uppercase tracking-widest block font-sans">Notas de Estudo e Esboço do Sermão</span>
+                                        <div className="text-xs text-slate-700 leading-relaxed font-medium whitespace-pre-wrap bg-slate-50 p-4 rounded-xl border border-slate-200/70 max-h-56 overflow-y-auto print:max-h-none print:overflow-visible font-sans text-left">
                                             {showLiturgiaPreview.esboco_pregao}
                                         </div>
                                     </div>
@@ -1662,10 +1435,10 @@ const ModuleSecretariaIntegrada = () => {
                             </div>
                         </div>
 
-                        <div className="p-6 border-t border-slate-150 bg-slate-50 flex gap-4 font-sans text-left shrink-0 print:hidden">
-                            <button onClick={()=>setShowLiturgiaPreview(null)} className="flex-1 py-3 bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 font-bold text-xs rounded-xl transition-all cursor-pointer">Fechar Guia</button>
-                            <button onClick={()=>{ window.print(); }} className="flex-1 py-3 bg-gradient-to-r from-indigo-600 to-indigo-800 text-white font-extrabold text-xs uppercase tracking-wider rounded-xl transition-all shadow-lg hover:shadow-indigo-600/20 flex items-center justify-center gap-1.5 cursor-pointer">
-                                <Printer size={16}/> Imprimir Guia Litúrgico
+                        <div className="px-6 py-4 border-t border-slate-200/80 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/90 flex gap-3 font-sans text-left shrink-0 print:hidden">
+                            <button type="button" onClick={()=>setShowLiturgiaPreview(null)} className="flex-1 py-2.5 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs rounded-xl transition-all cursor-pointer">Fechar Guia</button>
+                            <button type="button" onClick={()=>{ window.print(); }} className="flex-1 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs uppercase tracking-wider rounded-xl transition-all shadow-sm flex items-center justify-center gap-1.5 cursor-pointer">
+                                <Printer size={15}/> Imprimir Guia Litúrgico
                             </button>
                         </div>
                     </div>
@@ -1687,36 +1460,36 @@ const ModuleSecretariaIntegrada = () => {
                             <button 
                                 type="button" 
                                 onClick={() => setShowContactModal(false)} 
-                                className="px-5 py-2.5 hover:bg-slate-100 border border-slate-250 rounded-xl text-slate-600 text-sm font-semibold transition-all cursor-pointer"
+                                className="px-5 py-2.5 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-700 dark:text-slate-200 text-xs font-bold uppercase tracking-wider transition-all cursor-pointer"
                             >
                                 Cancelar
                             </button>
                             <button 
                                 type="submit" 
                                 form="contact-form-id" 
-                                className="px-6 py-2.5 bg-gradient-to-r from-indigo-600 to-indigo-700 hover:from-indigo-700 hover:to-indigo-800 text-white rounded-xl text-sm font-semibold shadow-lg shadow-indigo-100 flex items-center gap-2 hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer"
+                                className="px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold uppercase tracking-wider shadow-sm flex items-center gap-2 transition-all cursor-pointer"
                             >
                                 Salvar Contato
                             </button>
                         </>
                     }
                 >
-                    <form id="contact-form-id" onSubmit={handleSaveContact} className="space-y-5 text-slate-700">
+                    <form id="contact-form-id" onSubmit={handleSaveContact} className="space-y-5 text-slate-700 dark:text-slate-200">
                         {/* Toggle Type PF vs PJ */}
                         <div>
-                            <label className="block text-xs font-black text-slate-400 uppercase tracking-wider ml-1 mb-2">Tipo de Contato</label>
-                            <div className="grid grid-cols-2 gap-2 bg-slate-100 p-1 rounded-xl">
+                            <label className="block text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">Tipo de Contato</label>
+                            <div className="grid grid-cols-2 gap-1.5 bg-slate-100 dark:bg-slate-800/80 p-1 rounded-xl border border-slate-200/80 dark:border-slate-700/80">
                                 <button 
                                     type="button" 
                                     onClick={() => setContactForm({ ...contactForm, tipo_contato: 'PF' })} 
-                                    className={`py-2 text-xs font-bold rounded-lg transition-all ${contactForm.tipo_contato === 'PF' ? 'bg-white text-indigo-600 shadow-sm' : 'text-slate-500'}`}
+                                    className={`py-2 text-xs font-bold rounded-lg transition-all cursor-pointer ${contactForm.tipo_contato === 'PF' ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-xs' : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'}`}
                                 >
                                     Pessoa Física (PF)
                                 </button>
                                 <button 
                                     type="button" 
                                     onClick={() => setContactForm({ ...contactForm, tipo_contato: 'PJ' })} 
-                                    className={`py-2 text-xs font-bold rounded-lg transition-all ${contactForm.tipo_contato === 'PJ' ? 'bg-white text-indigo-600 shadow-sm' : 'text-slate-500'}`}
+                                    className={`py-2 text-xs font-bold rounded-lg transition-all cursor-pointer ${contactForm.tipo_contato === 'PJ' ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-xs' : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'}`}
                                 >
                                     Instituição / Igreja (PJ)
                                 </button>
@@ -1725,25 +1498,25 @@ const ModuleSecretariaIntegrada = () => {
 
                         {/* Nome */}
                         <div>
-                            <label className="block text-xs font-black text-slate-400 uppercase tracking-wider ml-1 mb-1">Nome Completo / Razão Social</label>
+                            <label className="block text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">Nome Completo / Razão Social</label>
                             <input 
                                 type="text" 
                                 value={contactForm.nome} 
                                 onChange={e => setContactForm({ ...contactForm, nome: e.target.value.toUpperCase() })} 
                                 required 
                                 placeholder="Ex: ADONIRAM BARBOSA ou SEGUNDA AD SÃO PAULO" 
-                                className="w-full h-11 px-4 rounded-xl border border-slate-200 outline-none text-xs font-bold bg-white focus:border-indigo-500 transition-all text-slate-700 uppercase font-sans" 
+                                className="w-full h-11 px-3.5 rounded-xl border border-slate-200 dark:border-slate-700 outline-none text-xs font-semibold bg-slate-50/70 dark:bg-slate-800/70 focus:bg-white dark:focus:bg-slate-800 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-all text-slate-800 dark:text-slate-100 uppercase font-sans" 
                             />
                         </div>
 
                         {/* Categoria */}
                         <div>
-                            <label className="block text-xs font-black text-slate-400 uppercase tracking-wider ml-1 mb-1">Categoria do Contato</label>
+                            <label className="block text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">Categoria do Contato</label>
                             <select 
                                 value={contactForm.categoria || 'Membro'} 
                                 onChange={e => setContactForm({ ...contactForm, categoria: e.target.value })} 
                                 required
-                                className="w-full h-11 px-4 text-xs font-bold rounded-xl border border-slate-200 outline-none bg-white focus:border-indigo-500 transition-all text-slate-700 font-sans cursor-pointer"
+                                className="w-full h-11 px-3.5 text-xs font-semibold rounded-xl border border-slate-200 dark:border-slate-700 outline-none bg-slate-50/70 dark:bg-slate-800/70 focus:bg-white dark:focus:bg-slate-800 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-all text-slate-800 dark:text-slate-100 font-sans cursor-pointer"
                             >
                                 <option value="Membro">Membro</option>
                                 <option value="Obreiro / Líder">Obreiro / Líder</option>
@@ -1757,13 +1530,13 @@ const ModuleSecretariaIntegrada = () => {
                         {/* Fields specific to PF */}
                         {contactForm.tipo_contato === 'PF' && (
                             <div className="space-y-4">
-                                <div className="grid grid-cols-2 gap-4">
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                     <div>
-                                        <label className="block text-xs font-black text-slate-400 uppercase tracking-wider ml-1 mb-1">Cargo Eclesiástico</label>
+                                        <label className="block text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">Cargo Eclesiástico</label>
                                         <select 
                                             value={contactForm.cargo_eclesiastico} 
                                             onChange={e => setContactForm({ ...contactForm, cargo_eclesiastico: e.target.value })} 
-                                            className="w-full h-11 px-4 text-xs font-bold rounded-xl border border-slate-200 outline-none bg-white focus:border-indigo-500 transition-all text-slate-700 font-sans cursor-pointer"
+                                            className="w-full h-11 px-3.5 text-xs font-semibold rounded-xl border border-slate-200 dark:border-slate-700 outline-none bg-slate-50/70 dark:bg-slate-800/70 focus:bg-white dark:focus:bg-slate-800 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-all text-slate-800 dark:text-slate-100 font-sans cursor-pointer"
                                         >
                                             <option value="">Nenhum / Não informado</option>
                                             <option value="PASTOR">PASTOR</option>
@@ -1778,34 +1551,34 @@ const ModuleSecretariaIntegrada = () => {
                                         </select>
                                     </div>
                                     <div>
-                                        <label className="block text-xs font-black text-slate-400 uppercase tracking-wider ml-1 mb-1">Data de Nascimento</label>
+                                        <label className="block text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">Data de Nascimento</label>
                                         <input 
                                             type="date" 
                                             value={contactForm.data_nascimento} 
                                             onChange={e => setContactForm({ ...contactForm, data_nascimento: e.target.value })} 
-                                            className="w-full h-11 px-4 text-xs font-bold rounded-xl border border-slate-200 outline-none bg-white focus:border-indigo-500 transition-all text-slate-700 font-sans" 
+                                            className="w-full h-11 px-3.5 text-xs font-semibold tabular-nums rounded-xl border border-slate-200 dark:border-slate-700 outline-none bg-slate-50/70 dark:bg-slate-800/70 focus:bg-white dark:focus:bg-slate-800 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-all text-slate-800 dark:text-slate-100 font-sans" 
                                         />
                                     </div>
                                 </div>
-                                <div className="grid grid-cols-2 gap-4">
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                     <div>
-                                        <label className="block text-xs font-black text-slate-400 uppercase tracking-wider ml-1 mb-1">CPF</label>
+                                        <label className="block text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">CPF</label>
                                         <input 
                                             type="text" 
                                             value={contactForm.cpf} 
                                             onChange={e => setContactForm({ ...contactForm, cpf: formatCPF(e.target.value) })} 
                                             placeholder="000.000.000-00" 
-                                            className="w-full h-11 px-4 rounded-xl border border-slate-200 outline-none text-xs font-bold bg-white focus:border-indigo-500 transition-all text-slate-700 font-sans" 
+                                            className="w-full h-11 px-3.5 rounded-xl border border-slate-200 dark:border-slate-700 outline-none text-xs font-semibold tabular-nums bg-slate-50/70 dark:bg-slate-800/70 focus:bg-white dark:focus:bg-slate-800 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-all text-slate-800 dark:text-slate-100 font-sans" 
                                         />
                                     </div>
                                     <div>
-                                        <label className="block text-xs font-black text-slate-400 uppercase tracking-wider ml-1 mb-1">RG</label>
+                                        <label className="block text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">RG</label>
                                         <input 
                                             type="text" 
                                             value={contactForm.rg} 
                                             onChange={e => setContactForm({ ...contactForm, rg: e.target.value.toUpperCase() })} 
                                             placeholder="Apenas números e letras" 
-                                            className="w-full h-11 px-4 rounded-xl border border-slate-200 outline-none text-xs font-bold bg-white focus:border-indigo-500 transition-all text-slate-700 uppercase font-sans" 
+                                            className="w-full h-11 px-3.5 rounded-xl border border-slate-200 dark:border-slate-700 outline-none text-xs font-semibold tabular-nums bg-slate-50/70 dark:bg-slate-800/70 focus:bg-white dark:focus:bg-slate-800 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-all text-slate-800 dark:text-slate-100 uppercase font-sans" 
                                         />
                                     </div>
                                 </div>
@@ -1815,13 +1588,13 @@ const ModuleSecretariaIntegrada = () => {
                         {/* Fields specific to PJ */}
                         {contactForm.tipo_contato === 'PJ' && (
                             <div className="space-y-4">
-                                <div className="grid grid-cols-2 gap-4">
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                     <div>
-                                        <label className="block text-xs font-black text-slate-400 uppercase tracking-wider ml-1 mb-1">Tipo de Instituição</label>
+                                        <label className="block text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">Tipo de Instituição</label>
                                         <select 
                                             value={contactForm.tipo_instituicao} 
                                             onChange={e => setContactForm({ ...contactForm, tipo_instituicao: e.target.value })} 
-                                            className="w-full h-11 px-4 text-xs font-bold rounded-xl border border-slate-200 outline-none bg-white focus:border-indigo-500 transition-all text-slate-700 font-sans cursor-pointer"
+                                            className="w-full h-11 px-3.5 text-xs font-semibold rounded-xl border border-slate-200 dark:border-slate-700 outline-none bg-slate-50/70 dark:bg-slate-800/70 focus:bg-white dark:focus:bg-slate-800 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-all text-slate-800 dark:text-slate-100 font-sans cursor-pointer"
                                         >
                                             <option value="">Selecione...</option>
                                             <option value="IGREJA SEDE">IGREJA SEDE</option>
@@ -1832,143 +1605,143 @@ const ModuleSecretariaIntegrada = () => {
                                         </select>
                                     </div>
                                     <div>
-                                        <label className="block text-xs font-black text-slate-400 uppercase tracking-wider ml-1 mb-1">CNPJ (Opcional)</label>
+                                        <label className="block text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">CNPJ (Opcional)</label>
                                         <input 
                                             type="text" 
                                             value={contactForm.cnpj} 
                                             onChange={e => setContactForm({ ...contactForm, cnpj: e.target.value })} 
                                             placeholder="00.000.000/0000-00" 
-                                            className="w-full h-11 px-4 rounded-xl border border-slate-200 outline-none text-xs font-bold bg-white focus:border-indigo-500 transition-all text-slate-700 font-sans" 
+                                            className="w-full h-11 px-3.5 rounded-xl border border-slate-200 dark:border-slate-700 outline-none text-xs font-semibold tabular-nums bg-slate-50/70 dark:bg-slate-800/70 focus:bg-white dark:focus:bg-slate-800 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-all text-slate-800 dark:text-slate-100 font-sans" 
                                         />
                                     </div>
                                 </div>
                                 <div>
-                                    <label className="block text-xs font-black text-slate-400 uppercase tracking-wider ml-1 mb-1">Presidente / Pastor Responsável</label>
+                                    <label className="block text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">Presidente / Pastor Responsável</label>
                                     <input 
                                         type="text" 
                                         value={contactForm.presidente} 
                                         onChange={e => setContactForm({ ...contactForm, presidente: e.target.value.toUpperCase() })} 
                                         placeholder="Ex: PR. SAMUEL FERREIRA" 
-                                        className="w-full h-11 px-4 rounded-xl border border-slate-200 outline-none text-xs font-bold bg-white focus:border-indigo-500 transition-all text-slate-700 uppercase font-sans" 
+                                        className="w-full h-11 px-3.5 rounded-xl border border-slate-200 dark:border-slate-700 outline-none text-xs font-semibold bg-slate-50/70 dark:bg-slate-800/70 focus:bg-white dark:focus:bg-slate-800 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-all text-slate-800 dark:text-slate-100 uppercase font-sans" 
                                     />
                                 </div>
                                 <div>
-                                    <label className="block text-xs font-black text-slate-400 uppercase tracking-wider ml-1 mb-1">Responsáveis / Contatos Adicionais (Vírgula para separar)</label>
+                                    <label className="block text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">Responsáveis / Contatos Adicionais (Vírgula para separar)</label>
                                     <input 
                                         type="text" 
                                         value={contactForm.responsaveis} 
                                         onChange={e => setContactForm({ ...contactForm, responsaveis: e.target.value.toUpperCase() })} 
                                         placeholder="Ex: SECRETÁRIO, TESOUREIRO, LÍDER DE LOUVOR" 
-                                        className="w-full h-11 px-4 rounded-xl border border-slate-200 outline-none text-xs font-bold bg-white focus:border-indigo-500 transition-all text-slate-700 uppercase font-sans" 
+                                        className="w-full h-11 px-3.5 rounded-xl border border-slate-200 dark:border-slate-700 outline-none text-xs font-semibold bg-slate-50/70 dark:bg-slate-800/70 focus:bg-white dark:focus:bg-slate-800 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-all text-slate-800 dark:text-slate-100 uppercase font-sans" 
                                     />
                                 </div>
                             </div>
                         )}
 
                         {/* Address details */}
-                        <div className="space-y-4 pt-2 border-t border-slate-100">
-                            <h4 className="text-[10px] font-black uppercase tracking-wider text-slate-400">Dados de Endereço</h4>
+                        <div className="space-y-4 pt-4 border-t border-slate-200/80 dark:border-slate-800">
+                            <h4 className="text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Dados de Endereço</h4>
                             <div>
-                                <label className="block text-xs font-black text-slate-400 uppercase tracking-wider ml-1 mb-1">Logradouro, Nº, Complemento</label>
+                                <label className="block text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">Logradouro, Nº, Complemento</label>
                                 <input 
                                     type="text" 
                                     value={contactForm.endereco} 
                                     onChange={e => setContactForm({ ...contactForm, endereco: e.target.value.toUpperCase() })} 
                                     placeholder="Ex: AV. SÃO JOÃO, 1000 - APTO 12" 
-                                    className="w-full h-11 px-4 rounded-xl border border-slate-200 outline-none text-xs font-bold bg-white focus:border-indigo-500 transition-all text-slate-700 uppercase font-sans" 
+                                    className="w-full h-11 px-3.5 rounded-xl border border-slate-200 dark:border-slate-700 outline-none text-xs font-semibold bg-slate-50/70 dark:bg-slate-800/70 focus:bg-white dark:focus:bg-slate-800 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-all text-slate-800 dark:text-slate-100 uppercase font-sans" 
                                 />
                             </div>
                             <div className="grid grid-cols-3 gap-4">
                                 <div className="col-span-2">
-                                    <label className="block text-xs font-black text-slate-400 uppercase tracking-wider ml-1 mb-1">Cidade</label>
+                                    <label className="block text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">Cidade</label>
                                     <input 
                                         type="text" 
                                         value={contactForm.cidade} 
                                         onChange={e => setContactForm({ ...contactForm, cidade: e.target.value.toUpperCase() })} 
                                         placeholder="Ex: SÃO PAULO" 
-                                        className="w-full h-11 px-4 rounded-xl border border-slate-200 outline-none text-xs font-bold bg-white focus:border-indigo-500 transition-all text-slate-700 uppercase font-sans" 
+                                        className="w-full h-11 px-3.5 rounded-xl border border-slate-200 dark:border-slate-700 outline-none text-xs font-semibold bg-slate-50/70 dark:bg-slate-800/70 focus:bg-white dark:focus:bg-slate-800 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-all text-slate-800 dark:text-slate-100 uppercase font-sans" 
                                     />
                                 </div>
                                 <div>
-                                    <label className="block text-xs font-black text-slate-400 uppercase tracking-wider ml-1 mb-1">UF</label>
+                                    <label className="block text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">UF</label>
                                     <input 
                                         type="text" 
                                         maxLength={2} 
                                         value={contactForm.uf} 
                                         onChange={e => setContactForm({ ...contactForm, uf: e.target.value.toUpperCase() })} 
                                         placeholder="SP" 
-                                        className="w-full h-11 px-4 rounded-xl border border-slate-200 outline-none text-xs font-bold bg-white focus:border-indigo-500 transition-all text-slate-700 uppercase font-sans" 
+                                        className="w-full h-11 px-3.5 rounded-xl border border-slate-200 dark:border-slate-700 outline-none text-xs font-semibold bg-slate-50/70 dark:bg-slate-800/70 focus:bg-white dark:focus:bg-slate-800 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-all text-slate-800 dark:text-slate-100 uppercase font-sans" 
                                     />
                                 </div>
                             </div>
-                            <div className="grid grid-cols-2 gap-4">
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <div>
-                                    <label className="block text-xs font-black text-slate-400 uppercase tracking-wider ml-1 mb-1">CEP</label>
+                                    <label className="block text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">CEP</label>
                                     <input 
                                         type="text" 
                                         value={contactForm.cep} 
                                         onChange={e => setContactForm({ ...contactForm, cep: e.target.value })} 
                                         placeholder="00000-000" 
-                                        className="w-full h-11 px-4 rounded-xl border border-slate-200 outline-none text-xs font-bold bg-white focus:border-indigo-500 transition-all text-slate-700 font-sans" 
+                                        className="w-full h-11 px-3.5 rounded-xl border border-slate-200 dark:border-slate-700 outline-none text-xs font-semibold tabular-nums bg-slate-50/70 dark:bg-slate-800/70 focus:bg-white dark:focus:bg-slate-800 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-all text-slate-800 dark:text-slate-100 font-sans" 
                                     />
                                 </div>
                                 <div>
-                                    <label className="block text-xs font-black text-slate-400 uppercase tracking-wider ml-1 mb-1">Bairro</label>
+                                    <label className="block text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">Bairro</label>
                                     <input 
                                         type="text" 
                                         value={contactForm.bairro} 
                                         onChange={e => setContactForm({ ...contactForm, bairro: e.target.value.toUpperCase() })} 
                                         placeholder="Ex: CENTRO" 
-                                        className="w-full h-11 px-4 rounded-xl border border-slate-200 outline-none text-xs font-bold bg-white focus:border-indigo-500 transition-all text-slate-700 uppercase font-sans" 
+                                        className="w-full h-11 px-3.5 rounded-xl border border-slate-200 dark:border-slate-700 outline-none text-xs font-semibold bg-slate-50/70 dark:bg-slate-800/70 focus:bg-white dark:focus:bg-slate-800 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-all text-slate-800 dark:text-slate-100 uppercase font-sans" 
                                     />
                                 </div>
                             </div>
                         </div>
 
                         {/* Contact Info */}
-                        <div className="space-y-4 pt-2 border-t border-slate-100">
-                            <h4 className="text-[10px] font-black uppercase tracking-wider text-slate-400">Contatos de Comunicação</h4>
-                            <div className="grid grid-cols-2 gap-4">
+                        <div className="space-y-4 pt-4 border-t border-slate-200/80 dark:border-slate-800">
+                            <h4 className="text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Contatos de Comunicação</h4>
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <div>
-                                    <label className="block text-xs font-black text-slate-400 uppercase tracking-wider ml-1 mb-1">Telefone Celular</label>
+                                    <label className="block text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">Telefone Celular</label>
                                     <input 
                                         type="text" 
                                         value={contactForm.telefone} 
                                         onChange={e => setContactForm({ ...contactForm, telefone: e.target.value })} 
                                         required 
                                         placeholder="(00) 00000-0000" 
-                                        className="w-full h-11 px-4 rounded-xl border border-slate-200 outline-none text-xs font-bold bg-white focus:border-indigo-500 transition-all text-slate-700 font-sans" 
+                                        className="w-full h-11 px-3.5 rounded-xl border border-slate-200 dark:border-slate-700 outline-none text-xs font-semibold tabular-nums bg-slate-50/70 dark:bg-slate-800/70 focus:bg-white dark:focus:bg-slate-800 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-all text-slate-800 dark:text-slate-100 font-sans" 
                                     />
                                 </div>
                                 <div>
-                                    <label className="block text-xs font-black text-slate-400 uppercase tracking-wider ml-1 mb-1">Telefone Fixo / Outro</label>
+                                    <label className="block text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">Telefone Fixo / Outro</label>
                                     <input 
                                         type="text" 
                                         value={contactForm.telefone_outro} 
                                         onChange={e => setContactForm({ ...contactForm, telefone_outro: e.target.value })} 
                                         placeholder="(00) 0000-0000" 
-                                        className="w-full h-11 px-4 rounded-xl border border-slate-200 outline-none text-xs font-bold bg-white focus:border-indigo-500 transition-all text-slate-700 font-sans" 
+                                        className="w-full h-11 px-3.5 rounded-xl border border-slate-200 dark:border-slate-700 outline-none text-xs font-semibold tabular-nums bg-slate-50/70 dark:bg-slate-800/70 focus:bg-white dark:focus:bg-slate-800 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-all text-slate-800 dark:text-slate-100 font-sans" 
                                     />
                                 </div>
                             </div>
                             <div>
-                                <label className="block text-xs font-black text-slate-400 uppercase tracking-wider ml-1 mb-1">Endereço de E-mail</label>
+                                <label className="block text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">Endereço de E-mail</label>
                                 <input 
                                     type="email" 
                                     value={contactForm.email} 
                                     onChange={e => setContactForm({ ...contactForm, email: e.target.value.toLowerCase() })} 
                                     placeholder="exemplo@email.com" 
-                                    className="w-full h-11 px-4 rounded-xl border border-slate-200 outline-none text-xs font-bold bg-white focus:border-indigo-500 transition-all text-slate-700 font-sans" 
+                                    className="w-full h-11 px-3.5 rounded-xl border border-slate-200 dark:border-slate-700 outline-none text-xs font-semibold bg-slate-50/70 dark:bg-slate-800/70 focus:bg-white dark:focus:bg-slate-800 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-all text-slate-800 dark:text-slate-100 font-sans" 
                                 />
                             </div>
                             <div>
-                                <label className="block text-xs font-black text-slate-400 uppercase tracking-wider ml-1 mb-1">Observações de Cadastro</label>
+                                <label className="block text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">Observações de Cadastro</label>
                                 <textarea 
                                     value={contactForm.observacoes} 
                                     onChange={e => setContactForm({ ...contactForm, observacoes: e.target.value })} 
                                     placeholder="Anote dados importantes como histórico ministerial, recomendações e contatos extras..." 
                                     rows={3} 
-                                    className="w-full p-4 rounded-xl border border-slate-200 outline-none text-xs font-bold bg-white focus:border-indigo-500 transition-all text-slate-700 resize-none font-sans" 
+                                    className="w-full p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 outline-none text-xs font-semibold bg-slate-50/70 dark:bg-slate-800/70 focus:bg-white dark:focus:bg-slate-800 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-all text-slate-800 dark:text-slate-100 resize-none font-sans" 
                                 />
                             </div>
                         </div>
@@ -1990,15 +1763,15 @@ const ModuleSecretariaIntegrada = () => {
                         <button 
                             type="button"
                             onClick={handlePrintCustomReport}
-                            className="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs uppercase tracking-wider rounded-xl transition-all shadow-md shadow-indigo-500/10 flex items-center justify-center gap-2 cursor-pointer"
+                            className="w-full py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs uppercase tracking-wider rounded-xl transition-all shadow-sm flex items-center justify-center gap-2 cursor-pointer"
                         >
-                            <Printer size={16}/> Gerar Relatório de Impressão
+                            <Printer size={15}/> Gerar Relatório de Impressão
                         </button>
                     }
                 >
-                    <div className="space-y-4 text-left text-slate-700">
-                        <p className="text-xs text-slate-500 font-bold uppercase tracking-wider mb-2">Marque as colunas que deseja exibir no relatório:</p>
-                        <div className="grid grid-cols-1 gap-2.5">
+                    <div className="space-y-4 text-left text-slate-700 dark:text-slate-200">
+                        <p className="text-[11px] text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wider">Marque as colunas que deseja exibir no relatório:</p>
+                        <div className="grid grid-cols-1 gap-2">
                             {[
                                 { key: 'nome', label: 'Nome / Razão Social' },
                                 { key: 'tipo_contato', label: 'Tipo (PF / PJ)' },
@@ -2011,8 +1784,8 @@ const ModuleSecretariaIntegrada = () => {
                             ].map(col => {
                                 const isSelected = selectedReportColumns.includes(col.key);
                                 return (
-                                    <label key={col.key} className={`flex items-center justify-between p-3.5 rounded-xl border cursor-pointer transition-all ${isSelected ? 'bg-indigo-50/80 border-indigo-200' : 'bg-slate-50 border-slate-200 hover:bg-slate-100'}`}>
-                                        <span className="text-xs font-bold text-slate-700">{col.label}</span>
+                                    <label key={col.key} className={`flex items-center justify-between p-3.5 rounded-xl border cursor-pointer transition-all ${isSelected ? 'bg-indigo-50/80 dark:bg-indigo-950/40 border-indigo-300 dark:border-indigo-700' : 'bg-slate-50 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}`}>
+                                        <span className="text-xs font-bold text-slate-800 dark:text-slate-100">{col.label}</span>
                                         <input 
                                             type="checkbox" 
                                             checked={isSelected}
@@ -2023,7 +1796,7 @@ const ModuleSecretariaIntegrada = () => {
                                                     setSelectedReportColumns([...selectedReportColumns, col.key]);
                                                 }
                                             }}
-                                            className="rounded text-indigo-600 focus:ring-indigo-500 h-4 w-4"
+                                            className="rounded text-indigo-600 focus:ring-indigo-500 h-4 w-4 cursor-pointer"
                                         />
                                     </label>
                                 );
@@ -2054,33 +1827,33 @@ const ModuleSecretariaIntegrada = () => {
                                     setShowReminderModal(false);
                                     setSelectedTaskForReminder(null);
                                 }} 
-                                className="px-5 py-2.5 hover:bg-slate-100 border border-slate-250 rounded-xl text-slate-600 text-sm font-semibold transition-all cursor-pointer"
+                                className="px-5 py-2.5 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-700 dark:text-slate-200 text-xs font-bold uppercase tracking-wider transition-all cursor-pointer"
                             >
                                 Cancelar
                             </button>
                             <button 
                                 type="button" 
                                 onClick={handleSaveReminder} 
-                                className="px-6 py-2.5 bg-gradient-to-r from-indigo-600 to-indigo-700 hover:from-indigo-700 hover:to-indigo-800 text-white rounded-xl text-sm font-semibold shadow-lg shadow-indigo-100 flex items-center gap-2 hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer"
+                                className="px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold uppercase tracking-wider shadow-sm flex items-center gap-2 transition-all cursor-pointer"
                             >
-                                <Save size={16}/> Salvar Lembrete
+                                <Save size={15}/> Salvar Lembrete
                             </button>
                         </>
                     }
                 >
-                    <div className="space-y-6 text-left text-slate-700 p-1">
-                        <div className="bg-slate-50 p-4 rounded-2xl border border-slate-200">
-                            <p className="text-[10px] font-black uppercase text-slate-400 mb-1">Tarefa Selecionada</p>
-                            <p className="text-sm font-bold text-slate-800 mb-2">{selectedTaskForReminder?.descricao}</p>
-                            <div className="flex gap-4 text-xs font-semibold text-slate-500">
-                                <span className="flex items-center gap-1"><Calendar size={14}/> Data: {formatDateLocal(selectedTaskForReminder?.data)}</span>
-                                <span className="flex items-center gap-1"><CheckCircle size={14}/> Status: {selectedTaskForReminder?.status}</span>
+                    <div className="space-y-5 text-left text-slate-700 dark:text-slate-200 p-1">
+                        <div className="bg-slate-50 dark:bg-slate-800/70 p-4 rounded-xl border border-slate-200 dark:border-slate-700">
+                            <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Tarefa Selecionada</p>
+                            <p className="text-sm font-bold text-slate-900 dark:text-white mb-2">{selectedTaskForReminder?.descricao}</p>
+                            <div className="flex flex-wrap gap-4 text-xs font-semibold text-slate-500 dark:text-slate-400 tabular-nums">
+                                <span className="flex items-center gap-1.5"><Calendar size={14} className="text-indigo-500"/> Data: {formatDateLocal(selectedTaskForReminder?.data)}</span>
+                                <span className="flex items-center gap-1.5"><CheckCircle size={14} className="text-emerald-500"/> Status: {selectedTaskForReminder?.status}</span>
                             </div>
                         </div>
 
                         <div>
-                            <p className="text-xs font-black uppercase text-slate-400 tracking-wider mb-3">Escolha o Momento do Lembrete</p>
-                            <div className="grid grid-cols-1 gap-3">
+                            <p className="text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400 tracking-wider mb-2.5">Escolha o Momento do Lembrete</p>
+                            <div className="grid grid-cols-1 gap-2.5">
                                 {[
                                     { key: '1_hour', label: '1 hora antes', desc: 'Disparar notificação 1 hora antes do início previsto.' },
                                     { key: '1_day', label: '1 dia antes', desc: 'Disparar notificação no dia anterior.' },
@@ -2088,18 +1861,18 @@ const ModuleSecretariaIntegrada = () => {
                                 ].map(option => (
                                     <label 
                                         key={option.key} 
-                                        className={`flex items-start gap-3.5 p-4 rounded-2xl border cursor-pointer transition-all ${reminderType === option.key ? 'bg-indigo-50/70 border-indigo-200 shadow-xs' : 'bg-white border-slate-200 hover:bg-slate-50'}`}
+                                        className={`flex items-start gap-3 p-3.5 rounded-xl border cursor-pointer transition-all ${reminderType === option.key ? 'bg-indigo-50/80 dark:bg-indigo-950/40 border-indigo-300 dark:border-indigo-700 shadow-xs' : 'bg-white dark:bg-slate-800/60 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800'}`}
                                     >
                                         <input 
                                             type="radio" 
                                             name="reminder_type"
                                             checked={reminderType === option.key}
                                             onChange={() => setReminderType(option.key)}
-                                            className="mt-1 text-indigo-600 focus:ring-indigo-500 h-4 w-4"
+                                            className="mt-0.5 text-indigo-600 focus:ring-indigo-500 h-4 w-4 cursor-pointer"
                                         />
                                         <div>
-                                            <p className="text-xs font-bold text-slate-800">{option.label}</p>
-                                            <p className="text-[10px] text-slate-400 font-medium">{option.desc}</p>
+                                            <p className="text-xs font-bold text-slate-800 dark:text-slate-100">{option.label}</p>
+                                            <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium mt-0.5">{option.desc}</p>
                                         </div>
                                     </label>
                                 ))}
@@ -2108,12 +1881,12 @@ const ModuleSecretariaIntegrada = () => {
 
                         {reminderType === 'specific' && (
                             <div className="animate-entrance">
-                                <label className="block text-xs font-bold text-slate-500 mb-2">Selecione Data e Hora Específica</label>
+                                <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Selecione Data e Hora Específica</label>
                                 <input 
                                     type="datetime-local" 
                                     value={reminderSpecificTime}
                                     onChange={e => setReminderSpecificTime(e.target.value)}
-                                    className="input-futuristic w-full p-3 rounded-2xl text-sm bg-white border border-slate-200 focus:border-indigo-500 outline-none transition-all font-bold text-slate-700"
+                                    className="w-full h-11 px-3.5 rounded-xl text-xs font-semibold tabular-nums bg-slate-50/70 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 focus:bg-white dark:focus:bg-slate-800 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none transition-all text-slate-800 dark:text-slate-100"
                                     required
                                 />
                             </div>

@@ -169,23 +169,23 @@ export const ModulePermissoesPlanos = () => {
   const planTitles: Record<string, { title: string; color: string; bg: string; border: string; desc: string }> = {
     basico: {
       title: 'Plano Básico',
-      color: 'text-sky-600',
-      bg: 'bg-sky-50',
-      border: 'border-sky-200',
+      color: 'text-sky-700 dark:text-sky-400',
+      bg: 'bg-sky-50 dark:bg-sky-950/50',
+      border: 'border-sky-200 dark:border-sky-800/70',
       desc: 'Ideal para congregações em fase inicial e pequenas frentes missionárias.'
     },
     standard: {
       title: 'Plano Standard',
-      color: 'text-indigo-600',
-      bg: 'bg-indigo-50',
-      border: 'border-indigo-200',
+      color: 'text-indigo-700 dark:text-indigo-400',
+      bg: 'bg-indigo-50 dark:bg-indigo-950/50',
+      border: 'border-indigo-200 dark:border-indigo-800/70',
       desc: 'Solução completa para igrejas locais com fluxo financeiro e escola bíblica.'
     },
     avancado: {
       title: 'Plano Avançado (Platinum)',
-      color: 'text-amber-600',
-      bg: 'bg-amber-50',
-      border: 'border-amber-200',
+      color: 'text-amber-700 dark:text-amber-400',
+      bg: 'bg-amber-50 dark:bg-amber-950/50',
+      border: 'border-amber-200 dark:border-amber-800/70',
       desc: 'Pacote total com 100% dos recursos, integrações em nuvem e governança.'
     }
   };
@@ -193,186 +193,187 @@ export const ModulePermissoesPlanos = () => {
   const currentPlanMeta = planTitles[currentPlan] || planTitles.avancado;
 
   return (
-    <div id="module-permissoes-planos-container" className="p-4 md:p-8 max-w-7xl mx-auto animate-fadeIn space-y-6">
+    <div id="module-permissoes-planos-container" className="p-4 md:p-6 max-w-7xl mx-auto animate-fadeIn space-y-5">
       
       {/* Header do Módulo */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-6 rounded-3xl border border-slate-200 shadow-sm">
-        <div className="flex items-center gap-4">
-          <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-indigo-600 to-indigo-800 text-white flex items-center justify-center shadow-lg shadow-indigo-500/20 shrink-0">
-            <Layers size={28} />
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs">
+        <div className="flex items-center gap-3.5">
+          <div className="w-12 h-12 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 border border-indigo-200/60 dark:border-indigo-800/60 flex items-center justify-center shrink-0">
+            <Layers size={24} />
           </div>
           <div>
-            <div className="flex items-center gap-2">
-              <h1 className="text-2xl font-black text-slate-800 tracking-tight">Permissões de Planos SaaS</h1>
-              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-black uppercase tracking-wider bg-indigo-50 text-indigo-700 border border-indigo-200">
-                GIPP v14.0.0
-              </span>
-            </div>
-            <p className="text-xs text-slate-500 font-medium mt-0.5">
+            <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100 tracking-tight">Permissões de Planos</h1>
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
               Governança central, controle de cotas e matriz de ativação de recursos por assinatura.
             </p>
           </div>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 flex-wrap">
           <button
             id="btn-print-plan-matrix"
             onClick={handlePrintMatrix}
-            className="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl flex items-center gap-2 transition-colors cursor-pointer"
+            className="px-4 py-2.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-xs rounded-xl border border-slate-200 dark:border-slate-700 flex items-center gap-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             <Printer size={15} />
             Imprimir Matriz
           </button>
           
-          <div className={`px-4 py-2 rounded-xl border flex items-center gap-2.5 ${currentPlanMeta.bg} ${currentPlanMeta.border}`}>
-            <Award size={18} className={currentPlanMeta.color} />
+          <div className={`px-3.5 py-2 rounded-xl border flex items-center gap-2.5 ${currentPlanMeta.bg} ${currentPlanMeta.border}`}>
+            <Award size={17} className={currentPlanMeta.color} />
             <div className="text-left">
-              <span className="text-[10px] font-black uppercase tracking-widest text-slate-400 block leading-tight">Plano Ativo</span>
-              <span className={`text-xs font-black ${currentPlanMeta.color}`}>{currentPlanMeta.title}</span>
+              <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 block leading-tight">Plano Ativo</span>
+              <span className={`text-xs font-bold ${currentPlanMeta.color}`}>{currentPlanMeta.title}</span>
             </div>
           </div>
         </div>
       </div>
 
       {/* Tabs de Navegação */}
-      <div className="flex border-b border-slate-200 gap-2">
+      <div className="bg-slate-100/90 dark:bg-slate-800/80 p-1.5 rounded-2xl flex overflow-x-auto custom-scrollbar gap-1.5 border border-slate-200/80 dark:border-slate-700/80">
         <button
           id="tab-btn-matriz"
           onClick={() => setActiveTab('matriz')}
-          className={`pb-3 px-4 font-bold text-xs uppercase tracking-wider border-b-2 transition-all flex items-center gap-2 cursor-pointer ${
-            activeTab === 'matriz' ? 'border-indigo-600 text-indigo-600' : 'border-transparent text-slate-500 hover:text-slate-800'
+          className={`px-4 py-2 rounded-xl font-semibold text-xs transition-colors flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer ${
+            activeTab === 'matriz'
+              ? 'bg-white dark:bg-slate-900 text-indigo-700 dark:text-indigo-300 shadow-xs border border-slate-200/80 dark:border-slate-700'
+              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 border border-transparent'
           }`}
         >
-          <Layers size={16} />
+          <Layers size={15} />
           Matriz Completa dos Planos
         </button>
         <button
           id="tab-btn-meu-plano"
           onClick={() => setActiveTab('meu_plano')}
-          className={`pb-3 px-4 font-bold text-xs uppercase tracking-wider border-b-2 transition-all flex items-center gap-2 cursor-pointer ${
-            activeTab === 'meu_plano' ? 'border-indigo-600 text-indigo-600' : 'border-transparent text-slate-500 hover:text-slate-800'
+          className={`px-4 py-2 rounded-xl font-semibold text-xs transition-colors flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer ${
+            activeTab === 'meu_plano'
+              ? 'bg-white dark:bg-slate-900 text-indigo-700 dark:text-indigo-300 shadow-xs border border-slate-200/80 dark:border-slate-700'
+              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 border border-transparent'
           }`}
         >
-          <Shield size={16} />
+          <Shield size={15} />
           Recursos Liberados para Minha Igreja
         </button>
         <button
           id="tab-btn-upgrade"
           onClick={() => setActiveTab('upgrade')}
-          className={`pb-3 px-4 font-bold text-xs uppercase tracking-wider border-b-2 transition-all flex items-center gap-2 cursor-pointer ${
-            activeTab === 'upgrade' ? 'border-indigo-600 text-indigo-600' : 'border-transparent text-slate-500 hover:text-slate-800'
+          className={`px-4 py-2 rounded-xl font-semibold text-xs transition-colors flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer ${
+            activeTab === 'upgrade'
+              ? 'bg-white dark:bg-slate-900 text-indigo-700 dark:text-indigo-300 shadow-xs border border-slate-200/80 dark:border-slate-700'
+              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 border border-transparent'
           }`}
         >
-          <Sparkles size={16} />
+          <Sparkles size={15} />
           Comparativo & Upgrade de Assinatura
         </button>
       </div>
 
       {/* ABA 1: MATRIZ COMPLETA DE MÓDULOS */}
       {activeTab === 'matriz' && (
-        <div className="space-y-6">
+        <div className="space-y-5">
           {/* Filtros e Barra de Pesquisa */}
-          <div className="flex flex-col md:flex-row items-center justify-between gap-4 bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-4 bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs">
             <div className="relative w-full md:w-80">
-              <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+              <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
               <input
                 id="input-search-plan-modules"
                 type="text"
                 placeholder="Pesquisar funcionalidade ou módulo..."
                 value={searchQuery}
                 onChange={e => setSearchQuery(e.target.value)}
-                className="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-700 outline-none focus:ring-2 focus:ring-indigo-500 transition-all"
+                className="w-full pl-10 pr-4 py-2.5 bg-slate-50/80 dark:bg-slate-800/80 focus:bg-white dark:focus:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-medium text-slate-900 dark:text-slate-100 placeholder:text-slate-400 outline-none focus:border-indigo-500 transition-colors"
               />
             </div>
 
-            <div className="flex items-center gap-2 overflow-x-auto w-full md:w-auto pb-1 md:pb-0">
-              <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider shrink-0 mr-1">Categoria:</span>
+            <div className="flex items-center gap-1.5 overflow-x-auto w-full md:w-auto pb-1 md:pb-0">
+              <span className="text-xs font-medium text-slate-500 dark:text-slate-400 shrink-0 mr-1">Categoria:</span>
               {categories.map(cat => (
                 <button
                   key={cat}
                   onClick={() => setSelectedCategory(cat)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-colors cursor-pointer ${
+                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                     selectedCategory === cat 
-                      ? 'bg-indigo-600 text-white shadow-xs' 
-                      : 'bg-slate-100 hover:bg-slate-200 text-slate-600'
+                      ? 'bg-indigo-600 text-white' 
+                      : 'bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300'
                   }`}
                 >
-                  {cat === 'todos' ? 'Todos os Módulos' : cat}
+                  {cat === 'todos' ? 'Todos' : cat}
                 </button>
               ))}
             </div>
           </div>
 
           {/* Tabela da Matriz */}
-          <div className="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm border-collapse">
                 <thead>
-                  <tr className="bg-slate-900 text-white text-[11px] uppercase tracking-wider font-bold">
+                  <tr className="bg-slate-900 dark:bg-slate-950 text-white text-xs font-bold">
                     <th className="p-4 w-5/12">Funcionalidade / Módulo</th>
                     <th className="p-4 w-2/12">Categoria</th>
-                    <th className="p-4 w-1/12 text-center bg-slate-800">
-                      BÁSICO
-                      <span className="block text-[9px] font-mono text-slate-400 font-normal">R$ {planosValores.basico}/mês</span>
+                    <th className="p-4 w-1/12 text-center bg-slate-800/80">
+                      Básico
+                      <span className="block text-[11px] font-mono text-slate-300 font-normal tabular-nums mt-0.5">R$ {planosValores.basico}/mês</span>
                     </th>
-                    <th className="p-4 w-2/12 text-center bg-indigo-900/80">
-                      STANDARD
-                      <span className="block text-[9px] font-mono text-indigo-300 font-normal">R$ {planosValores.standard}/mês</span>
+                    <th className="p-4 w-2/12 text-center bg-indigo-950/90">
+                      Standard
+                      <span className="block text-[11px] font-mono text-indigo-300 font-normal tabular-nums mt-0.5">R$ {planosValores.standard}/mês</span>
                     </th>
-                    <th className="p-4 w-2/12 text-center bg-amber-900/80">
-                      AVANÇADO
-                      <span className="block text-[9px] font-mono text-amber-300 font-normal">R$ {planosValores.avancado}/mês</span>
+                    <th className="p-4 w-2/12 text-center bg-amber-950/80">
+                      Avançado
+                      <span className="block text-[11px] font-mono text-amber-300 font-normal tabular-nums mt-0.5">R$ {planosValores.avancado}/mês</span>
                     </th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                   {filteredModules.map((mod, idx) => {
                     const hasBasico = planosConfig.basico.includes(mod.id);
                     const hasStandard = planosConfig.standard.includes(mod.id);
                     const hasAvancado = planosConfig.avancado.includes(mod.id);
 
                     return (
-                      <tr key={mod.id} className={idx % 2 === 0 ? 'bg-white' : 'bg-slate-50/50'}>
+                      <tr key={mod.id} className={idx % 2 === 0 ? 'bg-white dark:bg-slate-900' : 'bg-slate-50/50 dark:bg-slate-800/30'}>
                         <td className="p-4">
-                          <span className="font-extrabold text-slate-800 block text-xs md:text-sm">{mod.label}</span>
-                          <p className="text-[11px] text-slate-500 font-medium leading-relaxed mt-0.5">{mod.desc}</p>
-                          <span className="text-[9px] font-mono text-slate-400 mt-1 inline-block">chave: {mod.id}</span>
+                          <span className="font-semibold text-slate-900 dark:text-slate-100 block text-xs md:text-sm">{mod.label}</span>
+                          <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mt-0.5">{mod.desc}</p>
+                          <span className="text-[11px] font-mono text-slate-400 dark:text-slate-500 mt-1 inline-block">chave: {mod.id}</span>
                         </td>
                         <td className="p-4">
-                          <span className="px-2.5 py-1 rounded-md text-[10px] font-black uppercase tracking-wider bg-slate-100 text-slate-600 border border-slate-200">
+                          <span className="text-xs font-medium text-slate-600 dark:text-slate-400">
                             {mod.category}
                           </span>
                         </td>
-                        <td className="p-4 text-center bg-slate-50/30">
+                        <td className="p-4 text-center">
                           {hasBasico ? (
-                            <span className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-emerald-50 text-emerald-600 border border-emerald-200 shadow-xs">
-                              <Check size={16} strokeWidth={3} />
+                            <span className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800/70">
+                              <Check size={15} strokeWidth={2.5} />
                             </span>
                           ) : (
-                            <span className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-slate-100 text-slate-300">
-                              <X size={14} strokeWidth={2.5} />
+                            <span className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-400 dark:text-slate-500">
+                              <X size={14} strokeWidth={2} />
                             </span>
                           )}
                         </td>
-                        <td className="p-4 text-center bg-indigo-50/20">
+                        <td className="p-4 text-center">
                           {hasStandard ? (
-                            <span className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-emerald-50 text-emerald-600 border border-emerald-200 shadow-xs">
-                              <Check size={16} strokeWidth={3} />
+                            <span className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800/70">
+                              <Check size={15} strokeWidth={2.5} />
                             </span>
                           ) : (
-                            <span className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-slate-100 text-slate-300">
-                              <X size={14} strokeWidth={2.5} />
+                            <span className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-400 dark:text-slate-500">
+                              <X size={14} strokeWidth={2} />
                             </span>
                           )}
                         </td>
-                        <td className="p-4 text-center bg-amber-50/20">
+                        <td className="p-4 text-center">
                           {hasAvancado ? (
-                            <span className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-emerald-50 text-emerald-600 border border-emerald-200 shadow-xs">
-                              <Check size={16} strokeWidth={3} />
+                            <span className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800/70">
+                              <Check size={15} strokeWidth={2.5} />
                             </span>
                           ) : (
-                            <span className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-slate-100 text-slate-300">
-                              <X size={14} strokeWidth={2.5} />
+                            <span className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-400 dark:text-slate-500">
+                              <X size={14} strokeWidth={2} />
                             </span>
                           )}
                         </td>
@@ -383,11 +384,11 @@ export const ModulePermissoesPlanos = () => {
               </table>
             </div>
 
-            <div className="p-4 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 font-medium gap-2">
-              <span>Mostrando <strong>{filteredModules.length}</strong> de {ALL_SYSTEM_MODULES.length} módulos eclesiásticos certificados.</span>
-              <span className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span> Módulo incluso no plano
-                <span className="w-2.5 h-2.5 rounded-full bg-slate-300 inline-block ml-2"></span> Não disponível
+            <div className="p-4 bg-slate-50 dark:bg-slate-800/60 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-600 dark:text-slate-400 font-medium gap-2 tabular-nums">
+              <span>Mostrando <strong className="text-slate-900 dark:text-slate-100">{filteredModules.length}</strong> de {ALL_SYSTEM_MODULES.length} módulos eclesiásticos.</span>
+              <span className="flex items-center gap-4">
+                <span className="inline-flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400"><Check size={13}/> Incluso no plano</span>
+                <span className="inline-flex items-center gap-1.5 text-slate-400"><X size={13}/> Não disponível</span>
               </span>
             </div>
           </div>
@@ -396,30 +397,28 @@ export const ModulePermissoesPlanos = () => {
 
       {/* ABA 2: RECURSOS DO MEU PLANO */}
       {activeTab === 'meu_plano' && (
-        <div className="space-y-6">
-          <div className="bg-gradient-to-br from-indigo-900 via-indigo-950 to-slate-950 text-white p-8 rounded-3xl shadow-xl relative overflow-hidden">
-            <div className="relative z-10 max-w-2xl space-y-3">
-              <span className="px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-wider bg-white/10 text-indigo-300 border border-white/10">
-                Identificação Institucional
-              </span>
-              <h2 className="text-2xl md:text-3xl font-black tracking-tight text-white">
+        <div className="space-y-5">
+          <div className="bg-slate-900 dark:bg-slate-950 text-white p-6 md:p-8 rounded-2xl border border-slate-800 relative overflow-hidden">
+            <div className="max-w-2xl space-y-3">
+              <p className="text-xs font-medium text-indigo-300">Identificação Institucional</p>
+              <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-white">
                 {db.igreja?.nome || "Igreja Local Cadastrada"}
               </h2>
-              <p className="text-sm text-indigo-200 leading-relaxed font-medium">
-                Sua instituição está atualmente operando sob o <strong>{currentPlanMeta.title}</strong> com {planosConfig[currentPlan]?.length || ALL_SYSTEM_MODULES.length} funcionalidades ativas e sincronização contínua na nuvem.
+              <p className="text-sm text-slate-300 leading-relaxed tabular-nums">
+                Sua instituição está atualmente operando sob o <strong className="text-white">{currentPlanMeta.title}</strong> com {planosConfig[currentPlan]?.length || ALL_SYSTEM_MODULES.length} funcionalidades ativas e sincronização contínua na nuvem.
               </p>
-              <div className="pt-2 flex flex-wrap gap-4 text-xs">
-                <div className="bg-white/5 border border-white/10 rounded-xl px-4 py-2">
-                  <span className="text-white/60 block text-[10px] uppercase font-bold">CNPJ / Registro</span>
-                  <span className="font-mono font-bold text-white">{db.igreja?.cnpj || "Não cadastrado"}</span>
+              <div className="pt-2 flex flex-wrap gap-3 text-xs">
+                <div className="bg-white/5 border border-white/10 rounded-xl px-4 py-2.5">
+                  <span className="text-slate-400 block text-[11px]">CNPJ / Registro</span>
+                  <span className="font-mono font-semibold text-white tabular-nums">{db.igreja?.cnpj || "Não cadastrado"}</span>
                 </div>
-                <div className="bg-white/5 border border-white/10 rounded-xl px-4 py-2">
-                  <span className="text-white/60 block text-[10px] uppercase font-bold">Investimento Mensal</span>
-                  <span className="font-mono font-bold text-white">R$ {planosValores[currentPlan] || 197},00</span>
+                <div className="bg-white/5 border border-white/10 rounded-xl px-4 py-2.5">
+                  <span className="text-slate-400 block text-[11px]">Investimento Mensal</span>
+                  <span className="font-mono font-semibold text-white tabular-nums">R$ {planosValores[currentPlan] || 197},00</span>
                 </div>
-                <div className="bg-white/5 border border-white/10 rounded-xl px-4 py-2">
-                  <span className="text-white/60 block text-[10px] uppercase font-bold">Versão do Sistema</span>
-                  <span className="font-mono font-bold text-emerald-400">v14.0.0 Platinum v19</span>
+                <div className="bg-white/5 border border-white/10 rounded-xl px-4 py-2.5">
+                  <span className="text-slate-400 block text-[11px]">Assinatura</span>
+                  <span className="font-semibold text-emerald-400">{currentPlanMeta.title}</span>
                 </div>
               </div>
             </div>
@@ -431,28 +430,28 @@ export const ModulePermissoesPlanos = () => {
               return (
                 <div 
                   key={mod.id} 
-                  className={`p-5 rounded-2xl border transition-all ${
+                  className={`p-5 rounded-2xl border transition-colors ${
                     isIncluded 
-                      ? 'bg-white border-slate-200 hover:border-indigo-300 shadow-xs' 
-                      : 'bg-slate-50/70 border-slate-200/60 opacity-60'
+                      ? 'bg-white dark:bg-slate-900 border-slate-200/80 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-700 shadow-xs' 
+                      : 'bg-slate-50/70 dark:bg-slate-900/40 border-slate-200/60 dark:border-slate-800/60 opacity-65'
                   }`}
                 >
-                  <div className="flex items-start justify-between gap-3 mb-2">
-                    <span className="px-2 py-0.5 rounded text-[9px] font-black uppercase tracking-wider bg-slate-100 text-slate-600">
+                  <div className="flex items-center justify-between gap-2 mb-2 text-xs">
+                    <span className="font-medium text-slate-500 dark:text-slate-400">
                       {mod.category}
                     </span>
                     {isIncluded ? (
-                      <span className="inline-flex items-center gap-1 text-[11px] font-extrabold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
-                        <Check size={12} strokeWidth={3} /> Ativo
+                      <span className="inline-flex items-center gap-1 font-semibold text-emerald-600 dark:text-emerald-400">
+                        <Check size={13} strokeWidth={2.5} /> Ativo
                       </span>
                     ) : (
-                      <span className="inline-flex items-center gap-1 text-[11px] font-extrabold text-slate-500 bg-slate-200/60 px-2 py-0.5 rounded-full">
+                      <span className="inline-flex items-center gap-1 font-semibold text-slate-500 dark:text-slate-400">
                         <Lock size={12} /> Bloqueado
                       </span>
                     )}
                   </div>
-                  <h3 className="font-extrabold text-slate-800 text-sm">{mod.label}</h3>
-                  <p className="text-xs text-slate-500 font-medium leading-relaxed mt-1">{mod.desc}</p>
+                  <h3 className="font-bold text-slate-900 dark:text-slate-100 text-sm">{mod.label}</h3>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mt-1">{mod.desc}</p>
                 </div>
               );
             })}
@@ -463,68 +462,63 @@ export const ModulePermissoesPlanos = () => {
       {/* ABA 3: COMPARATIVO & UPGRADE */}
       {activeTab === 'upgrade' && (
         <div className="space-y-6">
-          <div className="text-center max-w-2xl mx-auto space-y-2 py-4">
-            <span className="px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-indigo-50 text-indigo-700 border border-indigo-200">
-              Expanda os Horizontes do Ministério
-            </span>
-            <h2 className="text-2xl md:text-3xl font-black text-slate-800 tracking-tight">
+          <div className="text-center max-w-2xl mx-auto space-y-2 py-2">
+            <p className="text-xs font-semibold text-indigo-600 dark:text-indigo-400">Planos de Assinatura</p>
+            <h2 className="text-2xl md:text-3xl font-bold text-slate-900 dark:text-slate-100 tracking-tight text-balance">
               Escolha o Pacote Ideal para Sua Igreja
             </h2>
-            <p className="text-xs md:text-sm text-slate-500 font-medium">
-              Todos os planos contam com suporte eclesiástico dedicado, banco de dados criptografado e atualizações contínuas de novos recursos.
+            <p className="text-xs md:text-sm text-slate-500 dark:text-slate-400">
+              Todos os planos contam com suporte eclesiástico dedicado, banco de dados criptografado e atualizações contínuas.
             </p>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             
             {/* CARD BÁSICO */}
-            <div className={`bg-white rounded-3xl p-6 border-2 flex flex-col justify-between shadow-sm relative transition-all ${
-              currentPlan === 'basico' ? 'border-sky-500 ring-4 ring-sky-50' : 'border-slate-200 hover:border-slate-300'
+            <div className={`bg-white dark:bg-slate-900 rounded-2xl p-6 border flex flex-col justify-between shadow-xs relative transition-colors ${
+              currentPlan === 'basico' ? 'border-sky-500 ring-2 ring-sky-500/20' : 'border-slate-200 dark:border-slate-800'
             }`}>
-              {currentPlan === 'basico' && (
-                <span className="absolute -top-3 left-1/2 -translate-x-1/2 bg-sky-600 text-white text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full shadow-md">
-                  Plano Atual
-                </span>
-              )}
               <div className="space-y-4">
-                <div className="flex items-center justify-between">
-                  <h3 className="text-lg font-black text-slate-800">Plano Básico</h3>
-                  <span className="px-2.5 py-1 rounded-lg text-xs font-black bg-sky-50 text-sky-700 border border-sky-200">Essencial</span>
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">Plano Básico</h3>
+                  <span className="text-xs font-semibold text-sky-600 dark:text-sky-400">
+                    {currentPlan === 'basico' ? 'Plano Atual' : 'Essencial'}
+                  </span>
                 </div>
-                <div>
-                  <span className="text-3xl font-black text-slate-900">R$ {planosValores.basico}</span>
-                  <span className="text-xs text-slate-400 font-semibold"> /mês</span>
+                <div className="tabular-nums">
+                  <span className="text-3xl font-bold text-slate-900 dark:text-slate-100">R$ {planosValores.basico}</span>
+                  <span className="text-xs text-slate-500 dark:text-slate-400"> /mês</span>
                 </div>
-                <p className="text-xs text-slate-500 leading-relaxed font-medium">
+                <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
                   Atende a congregações em implantação que necessitam de cadastro de membros, atas e emissão de notas e carteirinhas.
                 </p>
-                <div className="border-t border-slate-100 pt-4 space-y-2.5">
-                  <div className="flex items-center gap-2 text-xs font-bold text-slate-700">
-                    <Check size={14} className="text-emerald-500 shrink-0" />
+                <div className="border-t border-slate-100 dark:border-slate-800 pt-4 space-y-2.5">
+                  <div className="flex items-center gap-2 text-xs font-medium text-slate-700 dark:text-slate-300">
+                    <Check size={14} className="text-emerald-600 dark:text-emerald-400 shrink-0" />
                     <span>Cadastro de Membros & Fichas Ministeriais</span>
                   </div>
-                  <div className="flex items-center gap-2 text-xs font-bold text-slate-700">
-                    <Check size={14} className="text-emerald-500 shrink-0" />
+                  <div className="flex items-center gap-2 text-xs font-medium text-slate-700 dark:text-slate-300">
+                    <Check size={14} className="text-emerald-600 dark:text-emerald-400 shrink-0" />
                     <span>Secretaria & Livro Digital de Atas</span>
                   </div>
-                  <div className="flex items-center gap-2 text-xs font-bold text-slate-700">
-                    <Check size={14} className="text-emerald-500 shrink-0" />
+                  <div className="flex items-center gap-2 text-xs font-medium text-slate-700 dark:text-slate-300">
+                    <Check size={14} className="text-emerald-600 dark:text-emerald-400 shrink-0" />
                     <span>Salinha Kids com Check-in Seguro</span>
                   </div>
-                  <div className="flex items-center gap-2 text-xs font-bold text-slate-700">
-                    <Check size={14} className="text-emerald-500 shrink-0" />
+                  <div className="flex items-center gap-2 text-xs font-medium text-slate-700 dark:text-slate-300">
+                    <Check size={14} className="text-emerald-600 dark:text-emerald-400 shrink-0" />
                     <span>Loja Virtual & Emissão Fiscal / DAV</span>
                   </div>
-                  <div className="flex items-center gap-2 text-xs font-bold text-slate-700">
-                    <Check size={14} className="text-emerald-500 shrink-0" />
+                  <div className="flex items-center gap-2 text-xs font-medium text-slate-700 dark:text-slate-300">
+                    <Check size={14} className="text-emerald-600 dark:text-emerald-400 shrink-0" />
                     <span>Suíte Google Workspace Integrada</span>
                   </div>
-                  <div className="flex items-center gap-2 text-xs font-medium text-slate-400">
-                    <X size={14} className="text-slate-300 shrink-0" />
+                  <div className="flex items-center gap-2 text-xs text-slate-400 dark:text-slate-500">
+                    <X size={14} className="shrink-0" />
                     <span className="line-through">DRE Gerencial & Conciliação Bancária</span>
                   </div>
-                  <div className="flex items-center gap-2 text-xs font-medium text-slate-400">
-                    <X size={14} className="text-slate-300 shrink-0" />
+                  <div className="flex items-center gap-2 text-xs text-slate-400 dark:text-slate-500">
+                    <X size={14} className="shrink-0" />
                     <span className="line-through">Capacitações EAD & Teologia Básica</span>
                   </div>
                 </div>
@@ -535,7 +529,7 @@ export const ModulePermissoesPlanos = () => {
                   href={`https://wa.me/5511987654321?text=Olá! Gostaria de migrar para o Plano Básico no sistema GIPP da igreja ${encodeURIComponent(db.igreja?.nome || '')}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="w-full py-3 rounded-xl font-bold text-xs bg-slate-100 hover:bg-slate-200 text-slate-800 flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                  className="w-full py-2.5 rounded-xl font-semibold text-xs bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 flex items-center justify-center gap-2 transition-colors cursor-pointer"
                 >
                   <Phone size={14} /> Falar com Consultor
                 </a>
@@ -543,53 +537,50 @@ export const ModulePermissoesPlanos = () => {
             </div>
 
             {/* CARD STANDARD */}
-            <div className={`bg-white rounded-3xl p-6 border-2 flex flex-col justify-between shadow-sm relative transition-all ${
-              currentPlan === 'standard' ? 'border-indigo-500 ring-4 ring-indigo-50' : 'border-slate-200 hover:border-slate-300'
+            <div className={`bg-white dark:bg-slate-900 rounded-2xl p-6 border flex flex-col justify-between shadow-xs relative transition-colors ${
+              currentPlan === 'standard' ? 'border-indigo-500 ring-2 ring-indigo-500/20' : 'border-slate-200 dark:border-slate-800'
             }`}>
-              {currentPlan === 'standard' && (
-                <span className="absolute -top-3 left-1/2 -translate-x-1/2 bg-indigo-600 text-white text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full shadow-md">
-                  Plano Atual
-                </span>
-              )}
               <div className="space-y-4">
-                <div className="flex items-center justify-between">
-                  <h3 className="text-lg font-black text-slate-800">Plano Standard</h3>
-                  <span className="px-2.5 py-1 rounded-lg text-xs font-black bg-indigo-50 text-indigo-700 border border-indigo-200">Recomendado</span>
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">Plano Standard</h3>
+                  <span className="text-xs font-semibold text-indigo-600 dark:text-indigo-400">
+                    {currentPlan === 'standard' ? 'Plano Atual' : 'Recomendado'}
+                  </span>
                 </div>
-                <div>
-                  <span className="text-3xl font-black text-slate-900">R$ {planosValores.standard}</span>
-                  <span className="text-xs text-slate-400 font-semibold"> /mês</span>
+                <div className="tabular-nums">
+                  <span className="text-3xl font-bold text-slate-900 dark:text-slate-100">R$ {planosValores.standard}</span>
+                  <span className="text-xs text-slate-500 dark:text-slate-400"> /mês</span>
                 </div>
-                <p className="text-xs text-slate-500 leading-relaxed font-medium">
+                <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
                   Ideal para igrejas com tesouraria ativa, departamentos, células, emissão de carnês e escola bíblica regular.
                 </p>
-                <div className="border-t border-slate-100 pt-4 space-y-2.5">
-                  <div className="flex items-center gap-2 text-xs font-bold text-slate-700">
-                    <Check size={14} className="text-emerald-500 shrink-0" />
+                <div className="border-t border-slate-100 dark:border-slate-800 pt-4 space-y-2.5">
+                  <div className="flex items-center gap-2 text-xs font-medium text-slate-700 dark:text-slate-300">
+                    <Check size={14} className="text-emerald-600 dark:text-emerald-400 shrink-0" />
                     <span>Todos os recursos do Plano Básico</span>
                   </div>
-                  <div className="flex items-center gap-2 text-xs font-bold text-slate-700">
-                    <Check size={14} className="text-emerald-500 shrink-0" />
+                  <div className="flex items-center gap-2 text-xs font-medium text-slate-700 dark:text-slate-300">
+                    <Check size={14} className="text-emerald-600 dark:text-emerald-400 shrink-0" />
                     <span>Tesouraria Completa (Entradas, Saídas & DRE)</span>
                   </div>
-                  <div className="flex items-center gap-2 text-xs font-bold text-slate-700">
-                    <Check size={14} className="text-emerald-500 shrink-0" />
+                  <div className="flex items-center gap-2 text-xs font-medium text-slate-700 dark:text-slate-300">
+                    <Check size={14} className="text-emerald-600 dark:text-emerald-400 shrink-0" />
                     <span>Carnês de Dizimistas & Campanhas de Fé</span>
                   </div>
-                  <div className="flex items-center gap-2 text-xs font-bold text-slate-700">
-                    <Check size={14} className="text-emerald-500 shrink-0" />
+                  <div className="flex items-center gap-2 text-xs font-medium text-slate-700 dark:text-slate-300">
+                    <Check size={14} className="text-emerald-600 dark:text-emerald-400 shrink-0" />
                     <span>Células, Grupos & Frotas de Veículos</span>
                   </div>
-                  <div className="flex items-center gap-2 text-xs font-bold text-slate-700">
-                    <Check size={14} className="text-emerald-500 shrink-0" />
+                  <div className="flex items-center gap-2 text-xs font-medium text-slate-700 dark:text-slate-300">
+                    <Check size={14} className="text-emerald-600 dark:text-emerald-400 shrink-0" />
                     <span>Estudo de Teologia Básico (CGADB / CPAD)</span>
                   </div>
-                  <div className="flex items-center gap-2 text-xs font-bold text-slate-700">
-                    <Check size={14} className="text-emerald-500 shrink-0" />
+                  <div className="flex items-center gap-2 text-xs font-medium text-slate-700 dark:text-slate-300">
+                    <Check size={14} className="text-emerald-600 dark:text-emerald-400 shrink-0" />
                     <span>Carteirinhas PVC & Credenciais em Lote</span>
                   </div>
-                  <div className="flex items-center gap-2 text-xs font-medium text-slate-400">
-                    <X size={14} className="text-slate-300 shrink-0" />
+                  <div className="flex items-center gap-2 text-xs text-slate-400 dark:text-slate-500">
+                    <X size={14} className="shrink-0" />
                     <span className="line-through">Missões no Campo & Cursos EAD Avançados</span>
                   </div>
                 </div>
@@ -600,7 +591,7 @@ export const ModulePermissoesPlanos = () => {
                   href={`https://wa.me/5511987654321?text=Olá! Gostaria de migrar para o Plano Standard no sistema GIPP da igreja ${encodeURIComponent(db.igreja?.nome || '')}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="w-full py-3 rounded-xl font-bold text-xs bg-indigo-600 hover:bg-indigo-700 text-white flex items-center justify-center gap-2 transition-colors shadow-md shadow-indigo-500/20 cursor-pointer"
+                  className="w-full py-2.5 rounded-xl font-semibold text-xs bg-indigo-600 hover:bg-indigo-700 text-white flex items-center justify-center gap-2 transition-colors cursor-pointer"
                 >
                   <Sparkles size={14} /> Quero o Plano Standard
                 </a>
@@ -608,57 +599,49 @@ export const ModulePermissoesPlanos = () => {
             </div>
 
             {/* CARD AVANÇADO */}
-            <div className={`bg-gradient-to-b from-slate-900 to-indigo-950 text-white rounded-3xl p-6 border-2 flex flex-col justify-between shadow-xl relative transition-all ${
-              currentPlan === 'avancado' ? 'border-amber-400 ring-4 ring-amber-400/20' : 'border-indigo-500/40'
+            <div className={`bg-slate-900 dark:bg-slate-950 text-white rounded-2xl p-6 border flex flex-col justify-between shadow-sm relative transition-colors ${
+              currentPlan === 'avancado' ? 'border-amber-400 ring-2 ring-amber-400/20' : 'border-slate-800'
             }`}>
-              {currentPlan === 'avancado' ? (
-                <span className="absolute -top-3 left-1/2 -translate-x-1/2 bg-gradient-to-r from-amber-500 to-amber-600 text-slate-950 text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full shadow-md">
-                  Plano Ativo (Platinum)
-                </span>
-              ) : (
-                <span className="absolute -top-3 left-1/2 -translate-x-1/2 bg-amber-400 text-slate-900 text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full shadow-md">
-                  Mais Completo
-                </span>
-              )}
-
               <div className="space-y-4">
-                <div className="flex items-center justify-between">
-                  <h3 className="text-lg font-black text-white">Plano Avançado</h3>
-                  <span className="px-2.5 py-1 rounded-lg text-xs font-black bg-amber-400/20 text-amber-300 border border-amber-400/30">Platinum v19</span>
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="text-lg font-bold text-white">Plano Avançado</h3>
+                  <span className="text-xs font-semibold text-amber-400">
+                    {currentPlan === 'avancado' ? 'Plano Atual' : 'Mais Completo'}
+                  </span>
                 </div>
-                <div>
-                  <span className="text-3xl font-black text-white">R$ {planosValores.avancado}</span>
-                  <span className="text-xs text-indigo-300 font-semibold"> /mês</span>
+                <div className="tabular-nums">
+                  <span className="text-3xl font-bold text-white">R$ {planosValores.avancado}</span>
+                  <span className="text-xs text-slate-400"> /mês</span>
                 </div>
-                <p className="text-xs text-indigo-200 leading-relaxed font-medium">
-                  Experiência ilimitada para sedes de ministério, campos convencionais e igrejas que demandam controle pleno e governança.
+                <p className="text-xs text-slate-300 leading-relaxed">
+                  Experiência completa para sedes de ministério, campos convencionais e igrejas que demandam controle pleno e governança.
                 </p>
-                <div className="border-t border-white/10 pt-4 space-y-2.5">
-                  <div className="flex items-center gap-2 text-xs font-bold text-white">
+                <div className="border-t border-slate-800 pt-4 space-y-2.5">
+                  <div className="flex items-center gap-2 text-xs font-medium text-slate-100">
                     <Check size={14} className="text-emerald-400 shrink-0" />
                     <span>100% dos Módulos do Sistema Liberados</span>
                   </div>
-                  <div className="flex items-center gap-2 text-xs font-bold text-white">
+                  <div className="flex items-center gap-2 text-xs font-medium text-slate-100">
                     <Check size={14} className="text-emerald-400 shrink-0" />
                     <span>Plataforma EAD & Cursos de Formação Obreiros</span>
                   </div>
-                  <div className="flex items-center gap-2 text-xs font-bold text-white">
+                  <div className="flex items-center gap-2 text-xs font-medium text-slate-100">
                     <Check size={14} className="text-emerald-400 shrink-0" />
                     <span>Conciliação Bancária com DDA & Leitor OFX</span>
                   </div>
-                  <div className="flex items-center gap-2 text-xs font-bold text-white">
+                  <div className="flex items-center gap-2 text-xs font-medium text-slate-100">
                     <Check size={14} className="text-emerald-400 shrink-0" />
                     <span>Gestão de Missões & Sustento de Missionários</span>
                   </div>
-                  <div className="flex items-center gap-2 text-xs font-bold text-white">
+                  <div className="flex items-center gap-2 text-xs font-medium text-slate-100">
                     <Check size={14} className="text-emerald-400 shrink-0" />
                     <span>Ministério de Louvor com Pastas Musicais & Cifras</span>
                   </div>
-                  <div className="flex items-center gap-2 text-xs font-bold text-white">
+                  <div className="flex items-center gap-2 text-xs font-medium text-slate-100">
                     <Check size={14} className="text-emerald-400 shrink-0" />
                     <span>Backup Total Automático em Nuvem & Local</span>
                   </div>
-                  <div className="flex items-center gap-2 text-xs font-bold text-white">
+                  <div className="flex items-center gap-2 text-xs font-medium text-slate-100">
                     <Check size={14} className="text-emerald-400 shrink-0" />
                     <span>Suporte Prioritário VIP com SLA Reduzido</span>
                   </div>
@@ -670,7 +653,7 @@ export const ModulePermissoesPlanos = () => {
                   href={`https://wa.me/5511987654321?text=Olá! Gostaria de migrar para o Plano Avançado Platinum no sistema GIPP da igreja ${encodeURIComponent(db.igreja?.nome || '')}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="w-full py-3 rounded-xl font-bold text-xs bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 flex items-center justify-center gap-2 transition-all shadow-lg shadow-amber-500/20 cursor-pointer"
+                  className="w-full py-2.5 rounded-xl font-semibold text-xs bg-amber-400 hover:bg-amber-300 text-slate-950 flex items-center justify-center gap-2 transition-colors cursor-pointer"
                 >
                   <Award size={14} /> Ativar Plano Avançado Platinum
                 </a>

@@ -1706,22 +1706,22 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
     return (
         <div className="h-full flex flex-col space-y-6 animate-entrance relative">
             {isProfessorOnly ? (
-                <div className="flex flex-wrap gap-4 justify-between items-center bg-white/40 p-4 rounded-2xl border border-white/50 shadow-sm">
+                <div className="flex flex-wrap gap-4 justify-between items-center bg-white/40 dark:bg-slate-900 p-4 rounded-2xl border border-white/50 dark:border-slate-800 shadow-sm">
                     <div className="flex items-center gap-4">
-                        <div className="p-3 bg-violet-50 text-violet-600 rounded-2xl shadow-sm border border-violet-100"><GraduationCap size={28}/></div>
+                        <div className="p-3 bg-violet-50 dark:bg-violet-950/40 text-violet-600 dark:text-violet-400 rounded-2xl shadow-sm border border-violet-100 dark:border-violet-800/70"><GraduationCap size={28}/></div>
                         <div>
-                            <h2 className="text-3xl font-black text-slate-800 tracking-tight">Área do Professor</h2>
-                            <p className="text-xs text-slate-500 font-bold mt-1 uppercase tracking-wider">Menu Executivo • Lançar Presenças, Gerir Cronogramas, Lições e Financeiro de Classe</p>
+                            <h2 className="text-3xl font-black text-slate-800 dark:text-slate-100 tracking-tight">Área do Professor</h2>
+                            <p className="text-xs text-slate-500 dark:text-slate-400 font-bold mt-1 uppercase tracking-wider">Menu Executivo • Lançar Presenças, Gerir Cronogramas, Lições e Financeiro de Classe</p>
                         </div>
                     </div>
                 </div>
             ) : (
-                <div className="flex flex-wrap gap-4 justify-between items-center bg-white/40 p-4 rounded-2xl border border-white/50 shadow-sm">
+                <div className="flex flex-wrap gap-4 justify-between items-center bg-white/40 dark:bg-slate-900 p-4 rounded-2xl border border-white/50 dark:border-slate-800 shadow-sm">
                     <div className="flex items-center gap-4">
-                        <div className="p-3 bg-blue-50 text-blue-600 rounded-2xl shadow-sm border border-blue-100"><BookOpen size={28}/></div>
+                        <div className="p-3 bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 rounded-2xl shadow-sm border border-blue-100 dark:border-blue-800/70"><BookOpen size={28}/></div>
                         <div>
-                            <h2 className="text-3xl font-black text-slate-800 tracking-tight">Escola Bíblica Dominical</h2>
-                            <p className="text-xs text-slate-500 font-bold mt-1 uppercase tracking-wider">Gestão de turmas, lições e frequência</p>
+                            <h2 className="text-3xl font-black text-slate-800 dark:text-slate-100 tracking-tight">Escola Bíblica Dominical</h2>
+                            <p className="text-xs text-slate-500 dark:text-slate-400 font-bold mt-1 uppercase tracking-wider">Gestão de turmas, lições e frequência</p>
                         </div>
                     </div>
                     <div className="flex items-center gap-3">
@@ -1733,7 +1733,7 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                         >
                             <MonitorPlay size={16} /> Projetar Telão
                         </button>
-                        <select value={congregacaoFilter} onChange={e => setCongregacaoFilter(e.target.value)} className="bg-white p-2.5 rounded-xl border border-slate-200 text-sm font-bold text-slate-700 outline-none shadow-sm">
+                        <select value={congregacaoFilter} onChange={e => setCongregacaoFilter(e.target.value)} className="bg-white dark:bg-slate-900 p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-sm font-bold text-slate-700 dark:text-slate-200 outline-none shadow-sm">
                             <option value="todas">Filtro: Todas as Filiais</option>
                             <option value="sede">Sede Principal</option>
                             {(db.congregacoes||[]).map(c=><option key={c.id} value={c.id}>{c.nome}</option>)}
@@ -1753,9 +1753,9 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                         </div>
                     </div>
                     {tab === 1 && (
-                        <div className="flex items-center gap-3 bg-white/40 p-2 rounded-2xl border border-white/50 shrink-0">
-                            <Calendar size={18} className="text-indigo-600 ml-2"/>
-                            <input type="month" value={filterDate} onChange={e => setFilterDate(((e.target.value || "").toUpperCase() || "").toUpperCase())} className="bg-transparent border-none outline-none text-sm font-bold text-slate-700 uppercase"/>
+                        <div className="flex items-center gap-3 bg-white/40 dark:bg-slate-900 p-2 rounded-2xl border border-white/50 dark:border-slate-800 shrink-0">
+                            <Calendar size={18} className="text-indigo-600 dark:text-indigo-400 ml-2"/>
+                            <input type="month" value={filterDate} onChange={e => setFilterDate(((e.target.value || "").toUpperCase() || "").toUpperCase())} className="bg-transparent border-none outline-none text-sm font-bold text-slate-700 dark:text-slate-200 uppercase"/>
                         </div>
                     )}
                 </div>
@@ -1766,46 +1766,46 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                     <div className="space-y-6 h-full overflow-y-auto custom-scrollbar p-2">
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                             {/* Card 1: Turmas */}
-                            <div className="glass-card p-6 rounded-[2rem] border-t-4 border-t-blue-500 shadow-sm flex flex-col justify-between">
-                                <div className="p-3 bg-blue-50 text-blue-600 rounded-xl w-fit mb-4"><Users size={20}/></div>
+                            <div className="glass-card p-6 rounded-2xl border-t-4 border-t-blue-500 shadow-sm flex flex-col justify-between">
+                                <div className="p-3 bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 rounded-xl w-fit mb-4"><Users size={20}/></div>
                                 <div>
-                                    <h3 className="text-4xl font-black text-slate-800 tracking-tight mb-1">{totalTurmas}</h3>
-                                    <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Turmas Ativas</p>
+                                    <h3 className="text-4xl font-black text-slate-800 dark:text-slate-100 tracking-tight mb-1">{totalTurmas}</h3>
+                                    <p className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest">Turmas Ativas</p>
                                 </div>
                             </div>
                             
                             {/* Card 2: Alunos */}
-                            <div className="glass-card p-6 rounded-[2rem] border-t-4 border-t-indigo-500 shadow-sm flex flex-col justify-between">
-                                <div className="p-3 bg-indigo-50 text-indigo-600 rounded-xl w-fit mb-4"><UserPlus size={20}/></div>
+                            <div className="glass-card p-6 rounded-2xl border-t-4 border-t-indigo-500 shadow-sm flex flex-col justify-between">
+                                <div className="p-3 bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400 rounded-xl w-fit mb-4"><UserPlus size={20}/></div>
                                 <div>
-                                    <h3 className="text-4xl font-black text-slate-800 tracking-tight mb-1">{totalAlunos}</h3>
-                                    <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Alunos Matriculados</p>
+                                    <h3 className="text-4xl font-black text-slate-800 dark:text-slate-100 tracking-tight mb-1">{totalAlunos}</h3>
+                                    <p className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest">Alunos Matriculados</p>
                                 </div>
                             </div>
                             
                             {/* Card 3: Lições no Período */}
-                            <div className="glass-card p-6 rounded-[2rem] border-t-4 border-t-amber-500 shadow-sm flex flex-col justify-between">
-                                <div className="p-3 bg-amber-50 text-amber-600 rounded-xl w-fit mb-4"><BookOpen size={20}/></div>
+                            <div className="glass-card p-6 rounded-2xl border-t-4 border-t-amber-500 shadow-sm flex flex-col justify-between">
+                                <div className="p-3 bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 rounded-xl w-fit mb-4"><BookOpen size={20}/></div>
                                 <div>
-                                    <h3 className="text-4xl font-black text-slate-800 tracking-tight mb-1">{totalLicoesPeriodo}</h3>
-                                    <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-2">Lições Aplicadas</p>
-                                    <div className="bg-amber-50 p-2 rounded-lg mt-2">
-                                        <p className="text-[10px] font-bold text-amber-700 text-center">Média de {mediaPresenca} presentes/aula</p>
+                                    <h3 className="text-4xl font-black text-slate-800 dark:text-slate-100 tracking-tight mb-1">{totalLicoesPeriodo}</h3>
+                                    <p className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-2">Lições Aplicadas</p>
+                                    <div className="bg-amber-50 dark:bg-amber-950/40 p-2 rounded-lg mt-2">
+                                        <p className="text-[10px] font-bold text-amber-700 dark:text-amber-300 text-center">Média de {mediaPresenca} presentes/aula</p>
                                     </div>
                                 </div>
                             </div>
 
                             {/* Card 4: Alunos x Membros */}
-                            <div className="glass-card p-6 rounded-[2rem] border-t-4 border-t-emerald-500 shadow-sm flex flex-col justify-between">
-                                <div className="p-3 bg-emerald-50 text-emerald-600 rounded-xl w-fit mb-4"><GraduationCap size={20}/></div>
+                            <div className="glass-card p-6 rounded-2xl border-t-4 border-t-emerald-500 shadow-sm flex flex-col justify-between">
+                                <div className="p-3 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 rounded-xl w-fit mb-4"><GraduationCap size={20}/></div>
                                 <div>
                                     <div className="flex justify-between items-end mb-1">
-                                        <h3 className="text-3xl font-black text-emerald-600 tracking-tight">{totalAlunos}</h3>
+                                        <h3 className="text-3xl font-black text-emerald-600 dark:text-emerald-400 tracking-tight">{totalAlunos}</h3>
                                         <span className="text-lg font-bold text-slate-400 mb-1">/ {totalMembros}</span>
                                     </div>
-                                    <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-3">Engajamento EBD</p>
-                                    <div className="w-full h-1.5 bg-emerald-100 rounded-full overflow-hidden flex"><div className="h-full bg-emerald-500" style={{width: `${percAlunos}%`}}></div></div>
-                                    <p className="text-[10px] text-slate-500 font-bold mt-2 text-right">{percAlunos}% da igreja</p>
+                                    <p className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-3">Engajamento EBD</p>
+                                    <div className="w-full h-1.5 bg-emerald-100 dark:bg-emerald-950/60 rounded-full overflow-hidden flex"><div className="h-full bg-emerald-500" style={{width: `${percAlunos}%`}}></div></div>
+                                    <p className="text-[10px] text-slate-500 dark:text-slate-400 font-bold mt-2 text-right">{percAlunos}% da igreja</p>
                                 </div>
                             </div>
                         </div>
@@ -1813,13 +1813,13 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                         {/* NOVO: Seção Gráficas e Analytics do Dashboard */}
                         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-6">
                             {/* Gráfico de Frequência Recrente */}
-                            <div className="lg:col-span-2 glass-card p-6 rounded-[2rem] border border-slate-200/80 bg-white/50 backdrop-blur-sm shadow-sm">
+                            <div className="lg:col-span-2 glass-card p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white/50 dark:bg-slate-900 backdrop-blur-sm shadow-sm">
                                 <div className="flex justify-between items-center mb-4">
                                     <div>
-                                        <h4 className="font-black text-slate-800 text-sm uppercase tracking-wide">Frequência Semanal (Presença)</h4>
+                                        <h4 className="font-black text-slate-800 dark:text-slate-100 text-sm uppercase tracking-wide">Frequência Semanal (Presença)</h4>
                                         <p className="text-[10px] text-slate-400 font-bold">Total de presentes nas últimas lições registradas</p>
                                     </div>
-                                    <span className="p-2 bg-indigo-50 text-indigo-500 rounded-xl"><Activity size={18} /></span>
+                                    <span className="p-2 bg-indigo-50 dark:bg-indigo-950/40 text-indigo-500 rounded-xl"><Activity size={18} /></span>
                                 </div>
                                 <div className="h-64 w-full">
                                     {chartData.length > 0 ? (
@@ -1849,28 +1849,28 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                             </div>
 
                             {/* Campanha de Matrícula (Membros Não Matriculados) */}
-                            <div className="glass-card p-6 rounded-[2rem] border border-slate-200/80 bg-white/50 backdrop-blur-sm shadow-sm flex flex-col justify-between">
+                            <div className="glass-card p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white/50 dark:bg-slate-900 backdrop-blur-sm shadow-sm flex flex-col justify-between">
                                 <div>
                                     <div className="flex justify-between items-center mb-4">
                                         <div>
-                                            <h4 className="font-black text-slate-800 text-sm uppercase tracking-wide">Campanha de Integração</h4>
+                                            <h4 className="font-black text-slate-800 dark:text-slate-100 text-sm uppercase tracking-wide">Campanha de Integração</h4>
                                             <p className="text-[10px] text-slate-400 font-bold">Membros ativos sem matrícula na EBD</p>
                                         </div>
-                                        <span className="p-2 bg-amber-50 text-amber-500 rounded-xl"><Sparkles size={18} /></span>
+                                        <span className="p-2 bg-amber-50 dark:bg-amber-950/40 text-amber-500 rounded-xl"><Sparkles size={18} /></span>
                                     </div>
                                     <div className="space-y-3">
                                         {membrosNaoMatriculados.map(m => (
-                                            <div key={m.id} className="flex items-center justify-between p-2.5 rounded-2xl bg-white border border-slate-100 hover:border-slate-200 transition-colors shadow-xs">
+                                            <div key={m.id} className="flex items-center justify-between p-2.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 hover:border-slate-200 dark:hover:border-slate-600 transition-colors shadow-xs">
                                                 <div className="flex items-center gap-2">
-                                                    <div className="w-7 h-7 rounded-full bg-slate-50 text-slate-600 font-bold text-[10px] flex items-center justify-center border border-slate-200">{(m.nome || '?').charAt(0)}</div>
+                                                    <div className="w-7 h-7 rounded-full bg-slate-50 dark:bg-slate-800/50 text-slate-600 dark:text-slate-300 font-bold text-[10px] flex items-center justify-center border border-slate-200 dark:border-slate-800">{(m.nome || '?').charAt(0)}</div>
                                                     <div>
-                                                        <p className="text-xs font-bold text-slate-700 leading-tight">{m.nome || 'Membro sem nome'}</p>
+                                                        <p className="text-xs font-bold text-slate-700 dark:text-slate-200 leading-tight">{m.nome || 'Membro sem nome'}</p>
                                                         <p className="text-[9px] text-slate-400 font-bold">{m.cargo_ministerial || 'Membro'}</p>
                                                     </div>
                                                 </div>
                                                 <button 
                                                     onClick={() => openModal('ebd_aluno', { membro_id: m.id, nome: m.nome })}
-                                                    className="p-1 px-2.5 bg-indigo-50 hover:bg-indigo-600 text-indigo-600 hover:text-white text-[9px] font-black uppercase tracking-wider rounded-lg transition-all"
+                                                    className="p-1 px-2.5 bg-indigo-50 dark:bg-indigo-950/40 hover:bg-indigo-600 text-indigo-600 dark:text-indigo-400 hover:text-white text-[9px] font-black uppercase tracking-wider rounded-lg transition-all"
                                                 >
                                                     Matricular
                                                 </button>
@@ -1883,21 +1883,21 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                         )}
                                     </div>
                                 </div>
-                                <div className="mt-4 bg-indigo-50/50 p-3 rounded-2xl text-[10px] text-indigo-800 font-bold border border-indigo-100 flex items-center gap-2">
-                                    <Info size={14} className="shrink-0 text-indigo-600" />
+                                <div className="mt-4 bg-indigo-50/50 dark:bg-indigo-950/40 p-3 rounded-2xl text-[10px] text-indigo-800 dark:text-indigo-300 font-bold border border-indigo-100 dark:border-indigo-800/70 flex items-center gap-2">
+                                    <Info size={14} className="shrink-0 text-indigo-600 dark:text-indigo-400" />
                                     <span>Ao matricular membros sem classe, você aumenta o engajamento e a retenção teológica da igreja!</span>
                                 </div>
                             </div>
                         </div>
 
                         {/* NOVO: Gráfico de Rosca de Distribuição e Visualização de Turmas Superlotadas */}
-                        <div className="glass-card p-6 rounded-[2rem] border border-slate-200/80 bg-white/50 backdrop-blur-sm shadow-sm mt-6">
+                        <div className="glass-card p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white/50 dark:bg-slate-900 backdrop-blur-sm shadow-sm mt-6">
                             <div className="flex justify-between items-center mb-6">
                                 <div>
-                                    <h4 className="font-black text-slate-800 text-sm uppercase tracking-wide">Distribuição de Alunos & Lotação de Turmas</h4>
+                                    <h4 className="font-black text-slate-800 dark:text-slate-100 text-sm uppercase tracking-wide">Distribuição de Alunos & Lotação de Turmas</h4>
                                     <p className="text-[10px] text-slate-400 font-bold">Proporção de matriculados por turma para monitoramento de superlotação (Limite recomendado: ≤ 15 alunos por turma)</p>
                                 </div>
-                                <span className="p-2 bg-indigo-50 text-indigo-500 rounded-xl"><PieChartIcon size={18} /></span>
+                                <span className="p-2 bg-indigo-50 dark:bg-indigo-950/40 text-indigo-500 rounded-xl"><PieChartIcon size={18} /></span>
                             </div>
                             
                             {(() => {
@@ -1943,7 +1943,7 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                             </ResponsiveContainer>
                                             {/* Center indicator */}
                                             <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 flex flex-col items-center justify-center pointer-events-none">
-                                                <span className="text-3xl font-black text-slate-700 leading-none">{totalAlunos}</span>
+                                                <span className="text-3xl font-black text-slate-700 dark:text-slate-200 leading-none">{totalAlunos}</span>
                                                 <span className="text-[9px] font-bold text-slate-400 uppercase tracking-widest mt-1">Alunos</span>
                                             </div>
                                         </div>
@@ -1957,24 +1957,24 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                                 
                                                 // Monitoramento de Lotação
                                                 let statusLevel = "Adequada";
-                                                let statusColor = "bg-emerald-50 text-emerald-600 border-emerald-250";
+                                                let statusColor = "bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/70";
                                                 if (totalMatriculas > 15) {
-                                                    statusLevel = "Superlotada ⚠️";
-                                                    statusColor = "bg-rose-50 text-rose-600 border-rose-250";
+                                                    statusLevel = "Superlotada";
+                                                    statusColor = "bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-800/70";
                                                 } else if (totalMatriculas > 10) {
                                                     statusLevel = "Lotação Alta";
-                                                    statusColor = "bg-amber-50 text-amber-600 border-amber-250";
+                                                    statusColor = "bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-800/70";
                                                 } else if (totalMatriculas === 0) {
                                                     statusLevel = "Sem Alunos";
-                                                    statusColor = "bg-slate-100 text-slate-400 border-slate-200";
+                                                    statusColor = "bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border-slate-200 dark:border-slate-700";
                                                 }
                                                 
                                                 return (
-                                                    <div key={turma.id} className="flex flex-col sm:flex-row sm:items-center justify-between p-3.5 bg-white border border-slate-200 rounded-2xl shadow-xs gap-3">
+                                                    <div key={turma.id} className="flex flex-col sm:flex-row sm:items-center justify-between p-3.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-xs gap-3">
                                                         <div className="flex items-center gap-3 min-w-0">
-                                                            <div className="w-4 h-4 rounded-full shrink-0 border-2 border-white shadow-xs" style={{ backgroundColor: classColor }}></div>
+                                                            <div className="w-4 h-4 rounded-full shrink-0 border-2 border-white dark:border-slate-800 shadow-xs" style={{ backgroundColor: classColor }}></div>
                                                             <div className="min-w-0">
-                                                                <p className="text-xs font-black text-slate-700 truncate">{turma.nome}</p>
+                                                                <p className="text-xs font-black text-slate-700 dark:text-slate-200 truncate">{turma.nome}</p>
                                                                 <p className="text-[10px] text-slate-400 font-medium">Lugar: {turma.sala || 'Sala Geral'}</p>
                                                             </div>
                                                         </div>
@@ -1985,14 +1985,14 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                                                 <span>Ocupação</span>
                                                                 <span>{propTotal}%</span>
                                                             </div>
-                                                            <div className="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                                                            <div className="w-full h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
                                                                 <div className="h-full rounded-full" style={{ width: `${propTotal}%`, backgroundColor: classColor }}></div>
                                                             </div>
                                                         </div>
                                                         
                                                         <div className="flex items-center justify-between sm:justify-end gap-3 shrink-0">
                                                             <div className="text-right">
-                                                                <p className="text-xs font-black text-slate-700">{totalMatriculas} Aluno(s)</p>
+                                                                <p className="text-xs font-black text-slate-700 dark:text-slate-200">{totalMatriculas} Aluno(s)</p>
                                                                 <p className="text-[10px] font-bold text-slate-400">{propTotal}% do total</p>
                                                             </div>
                                                             <span className={`text-[9px] font-black uppercase tracking-wider px-2 py-1 rounded-xl border ${statusColor}`}>
@@ -2026,18 +2026,18 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                     </div>
                 )}
                 {tab === 2 && (
-                    <div className="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden flex flex-col h-full min-h-[300px]">
+                    <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden flex flex-col h-full min-h-[300px]">
                         {loadingList ? (
-                            <div className="p-6 space-y-4 animate-pulse">
-                                <div className="flex justify-between items-center pb-4 border-b border-slate-100">
-                                    <div className="h-5 bg-slate-200 rounded w-48"></div>
-                                    <div className="h-4 bg-slate-200 rounded w-16"></div>
+                            <div className="p-6 space-y-4">
+                                <div className="flex justify-between items-center pb-4 border-b border-slate-100 dark:border-slate-800">
+                                    <div className="h-5 bg-slate-200 dark:bg-slate-700 rounded w-48"></div>
+                                    <div className="h-4 bg-slate-200 dark:bg-slate-700 rounded w-16"></div>
                                 </div>
                                 {[1, 2, 3].map((n) => (
                                     <div key={n} className="grid grid-cols-3 gap-4 py-4 border-b border-slate-50 last:border-0 items-center">
-                                        <div className="h-4 bg-slate-200 rounded w-24"></div>
-                                        <div className="h-4 bg-slate-200 rounded w-16"></div>
-                                        <div className="h-4 bg-slate-200 rounded w-32"></div>
+                                        <div className="h-4 bg-slate-200 dark:bg-slate-700 rounded w-24"></div>
+                                        <div className="h-4 bg-slate-200 dark:bg-slate-700 rounded w-16"></div>
+                                        <div className="h-4 bg-slate-200 dark:bg-slate-700 rounded w-32"></div>
                                     </div>
                                 ))}
                             </div>
@@ -2048,26 +2048,26 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                 )}
                 {tab === 3 && (
                     <div className="h-full flex flex-col space-y-4">
-                        <div className="p-4 bg-slate-50 border border-slate-200/60 rounded-3xl flex justify-between items-center shrink-0">
+                        <div className="p-4 bg-slate-50 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-800 rounded-3xl flex justify-between items-center shrink-0">
                             <div>
-                                <h4 className="font-black text-slate-800 text-sm uppercase tracking-wide">Ficha de Desempenho e Matrícula</h4>
-                                <p className="text-[10px] text-slate-500 font-bold">Consulte a taxa de estudos concluídos, bíblia, revista e presença geral dos alunos.</p>
+                                <h4 className="font-black text-slate-800 dark:text-slate-100 text-sm uppercase tracking-wide">Ficha de Desempenho e Matrícula</h4>
+                                <p className="text-[10px] text-slate-500 dark:text-slate-400 font-bold">Consulte a taxa de estudos concluídos, bíblia, revista e presença geral dos alunos.</p>
                             </div>
                             <Button onClick={() => openModal('ebd_aluno')} variant="primary" className="shadow-blue-500/20"><Plus size={16}/> Matricular Novo Aluno</Button>
                         </div>
                         <div className="flex-1 overflow-hidden">
                             {loadingList ? (
-                                <div className="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 space-y-4 animate-pulse min-h-[300px]">
-                                    <div className="flex justify-between items-center pb-4 border-b border-slate-100">
-                                        <div className="h-5 bg-slate-200 rounded w-48"></div>
-                                        <div className="h-4 bg-slate-200 rounded w-16"></div>
+                                <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 space-y-4 min-h-[300px]">
+                                    <div className="flex justify-between items-center pb-4 border-b border-slate-100 dark:border-slate-800">
+                                        <div className="h-5 bg-slate-200 dark:bg-slate-700 rounded w-48"></div>
+                                        <div className="h-4 bg-slate-200 dark:bg-slate-700 rounded w-16"></div>
                                     </div>
                                     {[1, 2, 3, 4].map((n) => (
                                         <div key={n} className="grid grid-cols-4 gap-4 py-4 border-b border-slate-50 last:border-0 items-center">
-                                            <div className="h-4 bg-slate-200 rounded w-32"></div>
-                                            <div className="h-4 bg-slate-200 rounded w-20"></div>
-                                            <div className="h-4 bg-slate-200 rounded w-24"></div>
-                                            <div className="h-8 bg-slate-200 rounded w-24 justify-self-end"></div>
+                                            <div className="h-4 bg-slate-200 dark:bg-slate-700 rounded w-32"></div>
+                                            <div className="h-4 bg-slate-200 dark:bg-slate-700 rounded w-20"></div>
+                                            <div className="h-4 bg-slate-200 dark:bg-slate-700 rounded w-24"></div>
+                                            <div className="h-8 bg-slate-200 dark:bg-slate-700 rounded w-24 justify-self-end"></div>
                                         </div>
                                     ))}
                                 </div>
@@ -2086,10 +2086,10 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                                 const st = getStudentStats(a.id);
                                                 return (
                                                     <div className="flex items-center gap-2">
-                                                        <div className="w-16 bg-slate-100 rounded-full h-1.5 overflow-hidden flex">
+                                                        <div className="w-16 bg-slate-100 dark:bg-slate-800 rounded-full h-1.5 overflow-hidden flex">
                                                             <div className="bg-indigo-600 h-full" style={{ width: `${st.taxaPresenca}%` }}></div>
                                                         </div>
-                                                        <span className="text-[10px] font-black text-slate-650">{st.taxaPresenca}% ({st.presencas}/{st.totalAulas})</span>
+                                                        <span className="text-[10px] font-black text-slate-600 dark:text-slate-300">{st.taxaPresenca}% ({st.presencas}/{st.totalAulas})</span>
                                                     </div>
                                                 );
                                             }
@@ -2098,7 +2098,7 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                     customActions={(item) => (
                                         <button 
                                             onClick={() => { setSelectedAlunoForHistory(item); setAlunoHistoryModalOpen(true); }} 
-                                            className="p-2.5 bg-indigo-50 border border-indigo-100 text-indigo-700 hover:bg-indigo-600 hover:text-white rounded-xl transition-all shadow-sm flex items-center gap-1.5" 
+                                            className="p-2.5 bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-100 dark:border-indigo-800/70 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-600 hover:text-white rounded-xl transition-all shadow-sm flex items-center gap-1.5" 
                                             title="Visualizar Ficha do Aluno"
                                         >
                                             <FileBarChart size={14}/> 
@@ -2113,21 +2113,21 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                 {tab === 4 && (
                     <div className="h-full flex flex-col space-y-4 overflow-y-auto custom-scrollbar p-2">
                         {/* Barra Superior de Indicadores e Modos de Visualização Integrada */}
-                        <div className="glass-card p-5 rounded-[2rem] border border-slate-200/80 shadow-sm bg-white/85 shrink-0 space-y-4">
+                        <div className="glass-card p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm bg-white/85 dark:bg-slate-900 shrink-0 space-y-4">
                             {/* Linha 1: Cabeçalho, Resumo Rápido e Alternador de Modos de Visualização */}
-                            <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4 pb-4 border-b border-slate-100">
+                            <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4 pb-4 border-b border-slate-100 dark:border-slate-800">
                                 <div className="flex flex-wrap items-center gap-3">
                                     <div className="p-3 rounded-2xl bg-gradient-to-br from-rose-500 to-indigo-600 text-white shadow-md shadow-rose-500/20">
                                         <BookOpen size={22} />
                                     </div>
                                     <div>
                                         <div className="flex items-center gap-2">
-                                            <h3 className="text-base font-black text-slate-800 uppercase tracking-tight">Central Integrada de Lições EBD</h3>
-                                            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-indigo-50 text-indigo-600 border border-indigo-200">
+                                            <h3 className="text-base font-black text-slate-800 dark:text-slate-100 uppercase tracking-tight">Central Integrada de Lições EBD</h3>
+                                            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-800/70">
                                                 {filteredLicoesPeriodoFull.length} {filteredLicoesPeriodoFull.length === 1 ? 'Lição' : 'Lições'}
                                             </span>
                                         </div>
-                                        <p className="text-xs text-slate-500 font-medium">
+                                        <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">
                                             Navegue por estante de revistas trimestrais, catálogo em cards, classes ou tabela completa.
                                         </p>
                                     </div>
@@ -2135,14 +2135,14 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
 
                                 {/* Seletor de Módulos de Visualização */}
                                 <div className="flex flex-wrap items-center gap-2">
-                                    <div className="bg-slate-100 p-1.5 rounded-2xl border border-slate-200/80 flex items-center gap-1 overflow-x-auto max-w-full">
+                                    <div className="bg-slate-100 dark:bg-slate-800 p-1.5 rounded-2xl border border-slate-200/80 dark:border-slate-800 flex items-center gap-1 overflow-x-auto max-w-full">
                                         <button
                                             type="button"
                                             onClick={() => setLicaoViewMode('revistas')}
                                             className={`px-3.5 py-2 rounded-xl text-[11px] font-black uppercase tracking-wider flex items-center gap-1.5 transition-all whitespace-nowrap cursor-pointer ${
                                                 licaoViewMode === 'revistas'
-                                                    ? 'bg-white text-indigo-600 shadow-sm border border-slate-200/60'
-                                                    : 'text-slate-600 hover:text-slate-900 hover:bg-white/50'
+                                                    ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm border border-slate-200/60 dark:border-slate-800'
+                                                    : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-white/50 dark:hover:bg-slate-800'
                                             }`}
                                             title="Agrupar lições por Revista / Trimestre"
                                         >
@@ -2153,8 +2153,8 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                             onClick={() => setLicaoViewMode('cards')}
                                             className={`px-3.5 py-2 rounded-xl text-[11px] font-black uppercase tracking-wider flex items-center gap-1.5 transition-all whitespace-nowrap cursor-pointer ${
                                                 licaoViewMode === 'cards'
-                                                    ? 'bg-white text-indigo-600 shadow-sm border border-slate-200/60'
-                                                    : 'text-slate-600 hover:text-slate-900 hover:bg-white/50'
+                                                    ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm border border-slate-200/60 dark:border-slate-800'
+                                                    : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-white/50 dark:hover:bg-slate-800'
                                             }`}
                                             title="Visualizar lições em Grade de Cards"
                                         >
@@ -2165,8 +2165,8 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                             onClick={() => setLicaoViewMode('turmas')}
                                             className={`px-3.5 py-2 rounded-xl text-[11px] font-black uppercase tracking-wider flex items-center gap-1.5 transition-all whitespace-nowrap cursor-pointer ${
                                                 licaoViewMode === 'turmas'
-                                                    ? 'bg-white text-indigo-600 shadow-sm border border-slate-200/60'
-                                                    : 'text-slate-600 hover:text-slate-900 hover:bg-white/50'
+                                                    ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm border border-slate-200/60 dark:border-slate-800'
+                                                    : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-white/50 dark:hover:bg-slate-800'
                                             }`}
                                             title="Agrupar lições por Turma / Classe"
                                         >
@@ -2177,8 +2177,8 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                             onClick={() => setLicaoViewMode('tabela')}
                                             className={`px-3.5 py-2 rounded-xl text-[11px] font-black uppercase tracking-wider flex items-center gap-1.5 transition-all whitespace-nowrap cursor-pointer ${
                                                 licaoViewMode === 'tabela'
-                                                    ? 'bg-white text-indigo-600 shadow-sm border border-slate-200/60'
-                                                    : 'text-slate-600 hover:text-slate-900 hover:bg-white/50'
+                                                    ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm border border-slate-200/60 dark:border-slate-800'
+                                                    : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-white/50 dark:hover:bg-slate-800'
                                             }`}
                                             title="Visualizar em Tabela Detalhada"
                                         >
@@ -2202,7 +2202,7 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                         }}
                                         className="px-4 py-2.5 bg-gradient-to-r from-rose-600 to-indigo-600 hover:from-rose-700 hover:to-indigo-700 text-white rounded-xl text-[10px] font-black uppercase tracking-wider transition-all shadow-md shadow-rose-500/20 flex items-center gap-1.5 cursor-pointer shrink-0"
                                     >
-                                        <BookOpen size={14} className="animate-pulse" /> Acervo & Gerador CPAD
+                                        <BookOpen size={14} className="" /> Acervo & Gerador CPAD
                                     </button>
 
                                     <button
@@ -2226,7 +2226,7 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 items-end text-left">
                                 {/* Busca Rápida */}
                                 <div className="sm:col-span-2 lg:col-span-2">
-                                    <label className="text-[10px] font-black uppercase text-slate-500 tracking-wider block mb-1">Buscar Lição / Tema / Revista</label>
+                                    <label className="text-[10px] font-black uppercase text-slate-500 dark:text-slate-400 tracking-wider block mb-1">Buscar Lição / Tema / Revista</label>
                                     <div className="relative">
                                         <Search size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
                                         <input
@@ -2234,7 +2234,7 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                             value={licaoSearchQuery}
                                             onChange={e => setLicaoSearchQuery(e.target.value)}
                                             placeholder="Ex: Lição 1, Teontologia, Adultos..."
-                                            className="w-full pl-9 pr-8 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                                            className="w-full pl-9 pr-8 py-2 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500"
                                         />
                                         {licaoSearchQuery && (
                                             <button
@@ -2250,11 +2250,11 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
 
                                 {/* Filtro por Turma */}
                                 <div>
-                                    <label className="text-[10px] font-black uppercase text-slate-500 tracking-wider block mb-1">Filtrar por Turma</label>
+                                    <label className="text-[10px] font-black uppercase text-slate-500 dark:text-slate-400 tracking-wider block mb-1">Filtrar por Turma</label>
                                     <select
                                         value={licaoTurmaFilter}
                                         onChange={e => setLicaoTurmaFilter(e.target.value)}
-                                        className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                                        className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500"
                                     >
                                         <option value="todas">🏛️ Todas as Turmas</option>
                                         {turmasFiltradas.map((t: any) => (
@@ -2265,11 +2265,11 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
 
                                 {/* Filtro por Revista */}
                                 <div>
-                                    <label className="text-[10px] font-black uppercase text-slate-500 tracking-wider block mb-1">Filtrar por Revista</label>
+                                    <label className="text-[10px] font-black uppercase text-slate-500 dark:text-slate-400 tracking-wider block mb-1">Filtrar por Revista</label>
                                     <select
                                         value={licaoRevistaFilter}
                                         onChange={e => setLicaoRevistaFilter(e.target.value)}
-                                        className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                                        className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500"
                                     >
                                         <option value="todas">📚 Todas as Revistas</option>
                                         {revistasUnicas.map((rev: string) => (
@@ -2280,11 +2280,11 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
 
                                 {/* Filtro Trimestral */}
                                 <div>
-                                    <label className="text-[10px] font-black uppercase text-slate-500 tracking-wider block mb-1">Período / Trimestre</label>
+                                    <label className="text-[10px] font-black uppercase text-slate-500 dark:text-slate-400 tracking-wider block mb-1">Período / Trimestre</label>
                                     <select
                                         value={licaoPeriod}
                                         onChange={e => handleLicaoPeriodChange(e.target.value)}
-                                        className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-rose-500"
+                                        className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-rose-500"
                                     >
                                         <option value="todos">📅 Todo o Período</option>
                                         <option value="1_trimestre">🌸 1º Trimestre (Jan-Mar)</option>
@@ -2305,7 +2305,7 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                                 type="date"
                                                 value={licaoStartDate}
                                                 onChange={e => setLicaoStartDate(e.target.value)}
-                                                className="w-full px-2 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-[10px] font-bold text-slate-700 focus:outline-none"
+                                                className="w-full px-2 py-1.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-lg text-[10px] font-bold text-slate-700 dark:text-slate-200 focus:outline-none"
                                             />
                                         </div>
                                         <div>
@@ -2314,7 +2314,7 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                                 type="date"
                                                 value={licaoEndDate}
                                                 onChange={e => setLicaoEndDate(e.target.value)}
-                                                className="w-full px-2 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-[10px] font-bold text-slate-700 focus:outline-none"
+                                                className="w-full px-2 py-1.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-lg text-[10px] font-bold text-slate-700 dark:text-slate-200 focus:outline-none"
                                             />
                                         </div>
                                     </div>
@@ -2327,7 +2327,7 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                                 setLicaoTurmaFilter('todas');
                                                 setLicaoRevistaFilter('todas');
                                             }}
-                                            className="p-2 bg-rose-50 hover:bg-rose-100 border border-rose-200 rounded-xl text-rose-600 transition self-end cursor-pointer"
+                                            className="p-2 bg-rose-50 dark:bg-rose-950/40 hover:bg-rose-100 dark:hover:bg-rose-950/60 border border-rose-200 dark:border-rose-800/70 rounded-xl text-rose-600 dark:text-rose-400 transition self-end cursor-pointer"
                                             title="Limpar todos os filtros"
                                         >
                                             <RotateCcw size={15} />
@@ -2340,28 +2340,28 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                         {/* Área de Conteúdo Dinâmica conforme o Modo de Visualização */}
                         <div className="flex-1 min-h-[380px]">
                             {loadingList ? (
-                                <div className="bg-white rounded-3xl border border-slate-200 p-6 space-y-4 animate-pulse">
-                                    <div className="flex justify-between items-center pb-4 border-b border-slate-100">
-                                        <div className="h-5 bg-slate-200 rounded w-48"></div>
-                                        <div className="h-4 bg-slate-200 rounded w-16"></div>
+                                <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 space-y-4">
+                                    <div className="flex justify-between items-center pb-4 border-b border-slate-100 dark:border-slate-800">
+                                        <div className="h-5 bg-slate-200 dark:bg-slate-700 rounded w-48"></div>
+                                        <div className="h-4 bg-slate-200 dark:bg-slate-700 rounded w-16"></div>
                                     </div>
                                     {[1, 2, 3, 4].map((n) => (
                                         <div key={n} className="grid grid-cols-5 gap-4 py-4 border-b border-slate-50 last:border-0 items-center">
-                                            <div className="h-4 bg-slate-200 rounded w-20"></div>
-                                            <div className="h-4 bg-slate-200 rounded w-32 col-span-2"></div>
-                                            <div className="h-4 bg-slate-200 rounded w-16"></div>
-                                            <div className="h-8 bg-slate-200 rounded w-24 justify-self-end"></div>
+                                            <div className="h-4 bg-slate-200 dark:bg-slate-700 rounded w-20"></div>
+                                            <div className="h-4 bg-slate-200 dark:bg-slate-700 rounded w-32 col-span-2"></div>
+                                            <div className="h-4 bg-slate-200 dark:bg-slate-700 rounded w-16"></div>
+                                            <div className="h-8 bg-slate-200 dark:bg-slate-700 rounded w-24 justify-self-end"></div>
                                         </div>
                                     ))}
                                 </div>
                             ) : filteredLicoesPeriodoFull.length === 0 ? (
-                                <div className="bg-white rounded-3xl border border-slate-200 p-12 text-center flex flex-col items-center justify-center space-y-4 shadow-xs">
-                                    <div className="w-16 h-16 rounded-2xl bg-indigo-50 text-indigo-500 flex items-center justify-center">
+                                <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-12 text-center flex flex-col items-center justify-center space-y-4 shadow-xs">
+                                    <div className="w-16 h-16 rounded-2xl bg-indigo-50 dark:bg-indigo-950/40 text-indigo-500 flex items-center justify-center">
                                         <BookOpen size={32} />
                                     </div>
                                     <div className="max-w-md space-y-1">
-                                        <h4 className="text-lg font-black text-slate-800">Nenhuma lição encontrada para os filtros atuais</h4>
-                                        <p className="text-xs text-slate-500">
+                                        <h4 className="text-lg font-black text-slate-800 dark:text-slate-100">Nenhuma lição encontrada para os filtros atuais</h4>
+                                        <p className="text-xs text-slate-500 dark:text-slate-400">
                                             Importe um trimestre completo de 13 lições pelo Acervo & Gerador CPAD ou cadastre uma nova lição manualmente.
                                         </p>
                                     </div>
@@ -2392,7 +2392,7 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                         <button
                                             type="button"
                                             onClick={() => openModal('ebd_licao')}
-                                            className="px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-black uppercase tracking-wider flex items-center gap-2 cursor-pointer"
+                                            className="px-5 py-2.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl text-xs font-black uppercase tracking-wider flex items-center gap-2 cursor-pointer"
                                         >
                                             <Plus size={15} /> Cadastrar Lição Manual
                                         </button>
@@ -2405,11 +2405,11 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                         const isExpanded = expandedRevistas[grupo.revista] !== false; // aberto por padrão
                                         const progressPct = Math.min(100, Math.round((grupo.licoes.length / 13) * 100));
                                         return (
-                                            <div key={grupo.revista + idx} className="bg-white rounded-[2rem] border border-slate-200/90 shadow-xs overflow-hidden transition-all">
+                                            <div key={grupo.revista + idx} className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs overflow-hidden transition-all">
                                                 {/* Cabeçalho da Revista */}
-                                                <div className="p-5 bg-gradient-to-r from-slate-50 via-white to-indigo-50/40 border-b border-slate-100 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                                                <div className="p-5 bg-gradient-to-r from-slate-50 dark:from-slate-900 via-white dark:via-slate-900 to-indigo-50/40 dark:to-indigo-950/30 border-b border-slate-100 dark:border-slate-800 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                                                     <div className="flex items-center gap-4">
-                                                        <div className="w-16 h-22 bg-slate-100 border border-slate-200 rounded-xl overflow-hidden shrink-0 flex items-center justify-center text-slate-400 shadow-xs">
+                                                        <div className="w-16 h-22 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shrink-0 flex items-center justify-center text-slate-400 shadow-xs">
                                                             {grupo.capa ? (
                                                                 <img src={grupo.capa} className="w-full h-full object-cover" referrerPolicy="no-referrer" alt={grupo.revista} />
                                                             ) : (
@@ -2417,49 +2417,49 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                                             )}
                                                         </div>
                                                         <div className="space-y-1.5 text-left">
-                                                            <div className="flex flex-wrap items-center gap-2 text-[10px] font-bold text-slate-500">
-                                                                <span className="uppercase tracking-wider text-indigo-700 font-black">
+                                                            <div className="flex flex-wrap items-center gap-2 text-[10px] font-bold text-slate-500 dark:text-slate-400">
+                                                                <span className="uppercase tracking-wider text-indigo-700 dark:text-indigo-300 font-black">
                                                                     {grupo.editora || 'CPAD'}
                                                                 </span>
                                                                 {grupo.trimestre && (
                                                                     <>
                                                                         <span aria-hidden="true">·</span>
-                                                                        <span className="text-slate-600">{grupo.trimestre}</span>
+                                                                        <span className="text-slate-600 dark:text-slate-300">{grupo.trimestre}</span>
                                                                     </>
                                                                 )}
                                                                 {grupo.turmasNomes.map(tn => (
                                                                     <React.Fragment key={tn}>
                                                                         <span aria-hidden="true">·</span>
-                                                                        <span className="text-slate-700">🏛️ {tn}</span>
+                                                                        <span className="text-slate-700 dark:text-slate-200">🏛️ {tn}</span>
                                                                     </React.Fragment>
                                                                 ))}
                                                                 {grupo.autor && (
                                                                     <>
                                                                         <span aria-hidden="true">·</span>
-                                                                        <span className="text-slate-600">✍️ {grupo.autor}</span>
+                                                                        <span className="text-slate-600 dark:text-slate-300">✍️ {grupo.autor}</span>
                                                                     </>
                                                                 )}
                                                                 {grupo.offlineCount > 0 && (
                                                                     <>
                                                                         <span aria-hidden="true">·</span>
-                                                                        <span className="text-emerald-700 font-black flex items-center gap-1">
+                                                                        <span className="text-emerald-700 dark:text-emerald-300 font-black flex items-center gap-1">
                                                                             <Check size={10} /> {grupo.offlineCount} Offline
                                                                         </span>
                                                                     </>
                                                                 )}
                                                             </div>
-                                                            <h4 className="text-base md:text-lg font-black text-slate-800 leading-snug">{grupo.revista}</h4>
+                                                            <h4 className="text-base md:text-lg font-black text-slate-800 dark:text-slate-100 leading-snug">{grupo.revista}</h4>
                                                             {grupo.subtitulo && (
-                                                                <p className="text-xs font-bold text-slate-500 leading-snug">{grupo.subtitulo}</p>
+                                                                <p className="text-xs font-bold text-slate-500 dark:text-slate-400 leading-snug">{grupo.subtitulo}</p>
                                                             )}
-                                                            <div className="flex flex-wrap items-center gap-4 text-[11px] font-bold text-slate-500">
-                                                                <span>📖 <strong className="text-slate-800">{grupo.licoes.length}</strong> lições registradas</span>
-                                                                <span>👥 <strong className="text-slate-800">{grupo.totalPresentes}</strong> presenças acumuladas</span>
+                                                            <div className="flex flex-wrap items-center gap-4 text-[11px] font-bold text-slate-500 dark:text-slate-400">
+                                                                <span>📖 <strong className="text-slate-800 dark:text-slate-100">{grupo.licoes.length}</strong> lições registradas</span>
+                                                                <span>👥 <strong className="text-slate-800 dark:text-slate-100">{grupo.totalPresentes}</strong> presenças acumuladas</span>
                                                                 <div className="flex items-center gap-2">
-                                                                    <div className="w-24 h-2 bg-slate-200 rounded-full overflow-hidden">
+                                                                    <div className="w-24 h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
                                                                         <div className="h-full bg-gradient-to-r from-indigo-500 to-emerald-500 rounded-full" style={{ width: `${progressPct}%` }} />
                                                                     </div>
-                                                                    <span className="text-[10px] font-black text-indigo-600">{grupo.licoes.length}/13</span>
+                                                                    <span className="text-[10px] font-black text-indigo-600 dark:text-indigo-400">{grupo.licoes.length}/13</span>
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -2478,14 +2478,14 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                                                 turma_id: Array.from(grupo.turmasIds)[0] || '',
                                                                 numero_licao: String(Math.min(14, grupo.licoes.length + 1))
                                                             })}
-                                                            className="px-3.5 py-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 rounded-xl text-[10px] font-black uppercase tracking-wider flex items-center gap-1.5 transition cursor-pointer"
+                                                            className="px-3.5 py-2 bg-indigo-50 dark:bg-indigo-950/40 hover:bg-indigo-100 dark:hover:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800/70 rounded-xl text-[10px] font-black uppercase tracking-wider flex items-center gap-1.5 transition cursor-pointer"
                                                         >
                                                             <Plus size={13} /> Adicionar Lição nesta Revista
                                                         </button>
                                                         <button
                                                             type="button"
                                                             onClick={() => setExpandedRevistas(prev => ({ ...prev, [grupo.revista]: !isExpanded }))}
-                                                            className="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-[10px] font-black uppercase tracking-wider flex items-center gap-1.5 transition cursor-pointer"
+                                                            className="px-3.5 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl text-[10px] font-black uppercase tracking-wider flex items-center gap-1.5 transition cursor-pointer"
                                                         >
                                                             {isExpanded ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
                                                             {isExpanded ? 'Recolher Lições' : `Ver ${grupo.licoes.length} Lições`}
@@ -2495,7 +2495,7 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
 
                                                 {/* Grade de Lições da Revista */}
                                                 {isExpanded && (
-                                                    <div className="p-4 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5 bg-slate-50/40">
+                                                    <div className="p-4 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5 bg-slate-50/40 dark:bg-slate-800/50">
                                                         {grupo.licoes.map((l: any) => {
                                                             const turmaNome = turmasFiltradas.find((t: any) => t.id === l.turma_id)?.nome || 'Sem Turma';
                                                             const isOffline = downloadedLessons.includes(l.id || l.licao_numero);
@@ -2505,7 +2505,7 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                                             return (
                                                                 <div
                                                                     key={l.id || `${l.revista}-${l.licao_numero}-${l.data}`}
-                                                                    className="bg-white rounded-2xl border border-slate-200/90 p-4 hover:border-indigo-300 hover:shadow-md transition-all flex flex-col justify-between gap-3 group"
+                                                                    className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 p-4 hover:border-indigo-300 dark:hover:border-indigo-700 hover:shadow-md transition-all flex flex-col justify-between gap-3 group"
                                                                 >
                                                                     <div className="space-y-2 text-left">
                                                                         <div className="flex items-center justify-between gap-2">
@@ -2529,41 +2529,41 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                                                             </div>
                                                                         </div>
 
-                                                                        <p className="text-xs font-extrabold text-slate-800 line-clamp-2 leading-snug">
+                                                                        <p className="text-xs font-extrabold text-slate-800 dark:text-slate-100 line-clamp-2 leading-snug">
                                                                             {licaoTitleDisplay}
                                                                         </p>
                                                                         {(l.subtitulo || l.leitura_biblica) && (
-                                                                            <p className="text-[10px] font-medium text-slate-500 truncate">
+                                                                            <p className="text-[10px] font-medium text-slate-500 dark:text-slate-400 truncate">
                                                                                 {l.leitura_biblica ? `📖 ${l.leitura_biblica}` : l.subtitulo}
                                                                             </p>
                                                                         )}
 
-                                                                        <div className="flex items-center justify-between text-[10px] font-bold text-slate-500 pt-1 border-t border-slate-100">
+                                                                        <div className="flex items-center justify-between text-[10px] font-bold text-slate-500 dark:text-slate-400 pt-1 border-t border-slate-100 dark:border-slate-800">
                                                                             <span className="truncate max-w-[160px]" title={turmaNome}>🏛️ {turmaNome}{l.trimestre ? ` · ${l.trimestre}` : ''}</span>
-                                                                            <span className="text-emerald-700 font-black">
+                                                                            <span className="text-emerald-700 dark:text-emerald-300 font-black">
                                                                                 👥 {l.qtd_presentes || 0} pres.
                                                                             </span>
                                                                         </div>
                                                                     </div>
 
-                                                                    <div className="flex items-center justify-between gap-1.5 pt-2 border-t border-slate-100">
+                                                                    <div className="flex items-center justify-between gap-1.5 pt-2 border-t border-slate-100 dark:border-slate-800">
                                                                         <button
                                                                             type="button"
                                                                             onClick={() => handleGenerateLessonPlan(l)}
-                                                                            className="flex-1 py-2 px-3 bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white border border-emerald-200 rounded-xl text-[10px] font-black uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                                                                            className="flex-1 py-2 px-3 bg-emerald-50 dark:bg-emerald-950/40 hover:bg-emerald-600 text-emerald-700 dark:text-emerald-300 hover:text-white border border-emerald-200 dark:border-emerald-800/70 rounded-xl text-[10px] font-black uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 cursor-pointer"
                                                                         >
                                                                             <BookOpenText size={14} /> Estudar Lição
                                                                         </button>
 
                                                                         {isDownloading ? (
-                                                                            <button disabled className="p-2 bg-slate-100 text-slate-400 rounded-xl">
+                                                                            <button disabled className="p-2 bg-slate-100 dark:bg-slate-800 text-slate-400 rounded-xl">
                                                                                 <Loader2 size={14} className="animate-spin" />
                                                                             </button>
                                                                         ) : isOffline ? (
                                                                             <button
                                                                                 type="button"
                                                                                 onClick={(e) => handleDeleteOfflineCache(l, e)}
-                                                                                className="p-2 bg-rose-50 hover:bg-rose-500 text-rose-600 hover:text-white border border-rose-200 rounded-xl transition cursor-pointer"
+                                                                                className="p-2 bg-rose-50 dark:bg-rose-950/40 hover:bg-rose-500 text-rose-600 dark:text-rose-400 hover:text-white border border-rose-200 dark:border-rose-800/70 rounded-xl transition cursor-pointer"
                                                                                 title="Remover cache offline"
                                                                             >
                                                                                 <Trash size={14} />
@@ -2572,7 +2572,7 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                                                             <button
                                                                                 type="button"
                                                                                 onClick={(e) => handleDownloadForOffline(l, e)}
-                                                                                className="p-2 bg-indigo-50 hover:bg-indigo-600 text-indigo-600 hover:text-white border border-indigo-200 rounded-xl transition cursor-pointer"
+                                                                                className="p-2 bg-indigo-50 dark:bg-indigo-950/40 hover:bg-indigo-600 text-indigo-600 dark:text-indigo-400 hover:text-white border border-indigo-200 dark:border-indigo-800/70 rounded-xl transition cursor-pointer"
                                                                                 title="Salvar lição offline"
                                                                             >
                                                                                 <DownloadCloud size={14} />
@@ -2582,7 +2582,7 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                                                         <button
                                                                             type="button"
                                                                             onClick={() => openModal('ebd_licao', l)}
-                                                                            className="p-2 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-xl transition cursor-pointer"
+                                                                            className="p-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 rounded-xl transition cursor-pointer"
                                                                             title="Editar Lição"
                                                                         >
                                                                             <Edit size={14} />
@@ -2591,7 +2591,7 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                                                         <button
                                                                             type="button"
                                                                             onClick={() => deleteItem('ebd_licao', l.id)}
-                                                                            className="p-2 bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white rounded-xl transition cursor-pointer"
+                                                                            className="p-2 bg-rose-50 dark:bg-rose-950/40 hover:bg-rose-600 text-rose-600 dark:text-rose-400 hover:text-white rounded-xl transition cursor-pointer"
                                                                             title="Excluir Lição"
                                                                         >
                                                                             <Trash2 size={14} />
@@ -2620,10 +2620,10 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                         return (
                                             <div
                                                 key={l.id || `${l.revista}-${l.licao_numero}-${l.data}`}
-                                                className="bg-white rounded-[1.75rem] border border-slate-200/90 shadow-xs hover:shadow-md hover:border-indigo-300 transition-all p-4 flex flex-col justify-between gap-4"
+                                                className="bg-white dark:bg-slate-900 rounded-[1.75rem] border border-slate-200/90 dark:border-slate-800 shadow-xs hover:shadow-md hover:border-indigo-300 dark:hover:border-indigo-700 transition-all p-4 flex flex-col justify-between gap-4"
                                             >
                                                 <div className="flex gap-3.5 text-left">
-                                                    <div className="w-16 h-24 bg-slate-100 border border-slate-200 rounded-xl overflow-hidden shrink-0 flex items-center justify-center text-slate-400 shadow-2xs">
+                                                    <div className="w-16 h-24 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shrink-0 flex items-center justify-center text-slate-400 shadow-2xs">
                                                         {manualOrMagazineCapa ? (
                                                             <img src={manualOrMagazineCapa} className="w-full h-full object-cover" referrerPolicy="no-referrer" alt="Capa" />
                                                         ) : (
@@ -2639,14 +2639,14 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                                                 {formatDateLocal(l.data)}
                                                             </span>
                                                         </div>
-                                                        <h4 className="text-xs font-black text-slate-800 line-clamp-2 leading-snug" title={l.revista}>
+                                                        <h4 className="text-xs font-black text-slate-800 dark:text-slate-100 line-clamp-2 leading-snug" title={l.revista}>
                                                             {l.revista}
                                                         </h4>
-                                                        <p className="text-[10px] font-bold text-indigo-600 truncate">
+                                                        <p className="text-[10px] font-bold text-indigo-600 dark:text-indigo-400 truncate">
                                                             🏛️ {turmaNome}
                                                         </p>
                                                         <div className="flex items-center gap-1.5 flex-wrap pt-0.5">
-                                                            <span className="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[9px] font-black">
+                                                            <span className="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-[9px] font-black">
                                                                 👥 {l.qtd_presentes || 0} presentes
                                                             </span>
                                                             {isOffline && (
@@ -2658,23 +2658,23 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                                     </div>
                                                 </div>
 
-                                                <div className="flex items-center gap-1.5 pt-3 border-t border-slate-100">
+                                                <div className="flex items-center gap-1.5 pt-3 border-t border-slate-100 dark:border-slate-800">
                                                     <button
                                                         type="button"
                                                         onClick={() => handleGenerateLessonPlan(l)}
-                                                        className="flex-1 py-2 px-3 bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white border border-emerald-200 rounded-xl text-[10px] font-black uppercase tracking-wider transition flex items-center justify-center gap-1.5 cursor-pointer"
+                                                        className="flex-1 py-2 px-3 bg-emerald-50 dark:bg-emerald-950/40 hover:bg-emerald-600 text-emerald-700 dark:text-emerald-300 hover:text-white border border-emerald-200 dark:border-emerald-800/70 rounded-xl text-[10px] font-black uppercase tracking-wider transition flex items-center justify-center gap-1.5 cursor-pointer"
                                                     >
                                                         <BookOpenText size={14} /> Estudar com IA
                                                     </button>
                                                     {isDownloading ? (
-                                                        <button disabled className="p-2 bg-slate-100 text-slate-400 rounded-xl">
+                                                        <button disabled className="p-2 bg-slate-100 dark:bg-slate-800 text-slate-400 rounded-xl">
                                                             <Loader2 size={14} className="animate-spin" />
                                                         </button>
                                                     ) : isOffline ? (
                                                         <button
                                                             type="button"
                                                             onClick={(e) => handleDeleteOfflineCache(l, e)}
-                                                            className="p-2 bg-rose-50 hover:bg-rose-500 text-rose-600 hover:text-white border border-rose-200 rounded-xl transition cursor-pointer"
+                                                            className="p-2 bg-rose-50 dark:bg-rose-950/40 hover:bg-rose-500 text-rose-600 dark:text-rose-400 hover:text-white border border-rose-200 dark:border-rose-800/70 rounded-xl transition cursor-pointer"
                                                             title="Remover cache offline"
                                                         >
                                                             <Trash size={14} />
@@ -2683,7 +2683,7 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                                         <button
                                                             type="button"
                                                             onClick={(e) => handleDownloadForOffline(l, e)}
-                                                            className="p-2 bg-indigo-50 hover:bg-indigo-600 text-indigo-600 hover:text-white border border-indigo-200 rounded-xl transition cursor-pointer"
+                                                            className="p-2 bg-indigo-50 dark:bg-indigo-950/40 hover:bg-indigo-600 text-indigo-600 dark:text-indigo-400 hover:text-white border border-indigo-200 dark:border-indigo-800/70 rounded-xl transition cursor-pointer"
                                                             title="Pré-carregar Offline"
                                                         >
                                                             <DownloadCloud size={14} />
@@ -2692,7 +2692,7 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                                     <button
                                                         type="button"
                                                         onClick={() => openModal('ebd_licao', l)}
-                                                        className="p-2 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-xl transition cursor-pointer"
+                                                        className="p-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 rounded-xl transition cursor-pointer"
                                                         title="Editar Lição"
                                                     >
                                                         <Edit size={14} />
@@ -2700,7 +2700,7 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                                     <button
                                                         type="button"
                                                         onClick={() => deleteItem('ebd_licao', l.id)}
-                                                        className="p-2 bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white rounded-xl transition cursor-pointer"
+                                                        className="p-2 bg-rose-50 dark:bg-rose-950/40 hover:bg-rose-600 text-rose-600 dark:text-rose-400 hover:text-white rounded-xl transition cursor-pointer"
                                                         title="Excluir Lição"
                                                     >
                                                         <Trash2 size={14} />
@@ -2722,19 +2722,19 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                             : 0;
 
                                         return (
-                                            <div key={turma.id} className="bg-white rounded-[2rem] border border-slate-200 shadow-xs overflow-hidden flex flex-col">
-                                                <div className="p-5 bg-gradient-to-r from-indigo-50/70 via-white to-slate-50 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                                            <div key={turma.id} className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs overflow-hidden flex flex-col">
+                                                <div className="p-5 bg-gradient-to-r from-indigo-50/70 dark:from-indigo-950/40 via-white dark:via-slate-900 to-slate-50 dark:to-slate-900 border-b border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
                                                     <div className="text-left">
                                                         <div className="flex items-center gap-2">
                                                             <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase bg-indigo-600 text-white">
                                                                 Classe EBD
                                                             </span>
-                                                            <span className="text-[11px] font-bold text-slate-500">
+                                                            <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400">
                                                                 Prof. {turma.professor || 'Não definido'}
                                                             </span>
                                                         </div>
-                                                        <h4 className="text-base font-black text-slate-800 mt-1">{turma.nome}</h4>
-                                                        <p className="text-[11px] font-bold text-slate-500">
+                                                        <h4 className="text-base font-black text-slate-800 dark:text-slate-100 mt-1">{turma.nome}</h4>
+                                                        <p className="text-[11px] font-bold text-slate-500 dark:text-slate-400">
                                                             📖 {licoesDaTurma.length} lições • 👥 Média de {mediaTurma} presentes/aula
                                                         </p>
                                                     </div>
@@ -2749,7 +2749,7 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                                         <button
                                                             type="button"
                                                             onClick={() => openModal('ebd_licao', { turma_id: turma.id })}
-                                                            className="px-3 py-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 rounded-xl text-[10px] font-black uppercase tracking-wider flex items-center gap-1 cursor-pointer"
+                                                            className="px-3 py-2 bg-indigo-50 dark:bg-indigo-950/40 hover:bg-indigo-100 dark:hover:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800/70 rounded-xl text-[10px] font-black uppercase tracking-wider flex items-center gap-1 cursor-pointer"
                                                         >
                                                             <Plus size={13} /> Nova Lição
                                                         </button>
@@ -2765,21 +2765,21 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                                         licoesDaTurma.map((l: any) => (
                                                             <div
                                                                 key={l.id || `${l.licao_numero}-${l.data}`}
-                                                                className="p-3 rounded-2xl border border-slate-200/80 hover:border-indigo-300 bg-slate-50/50 hover:bg-white transition flex items-center justify-between gap-3"
+                                                                className="p-3 rounded-2xl border border-slate-200/80 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-700 bg-slate-50/50 dark:bg-slate-800/50 hover:bg-white dark:hover:bg-slate-800 transition flex items-center justify-between gap-3"
                                                             >
                                                                 <div className="min-w-0 text-left flex-1">
                                                                     <div className="flex items-center gap-2">
-                                                                        <span className="px-2 py-0.5 rounded bg-indigo-100 text-indigo-700 text-[9px] font-black uppercase">
+                                                                        <span className="px-2 py-0.5 rounded bg-indigo-100 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 text-[9px] font-black uppercase">
                                                                             {l.licao_numero || 'Lição'}
                                                                         </span>
                                                                         <span className="text-[10px] font-bold text-slate-400">
                                                                             {formatDateLocal(l.data)}
                                                                         </span>
-                                                                        <span className="text-[10px] font-black text-emerald-600">
+                                                                        <span className="text-[10px] font-black text-emerald-600 dark:text-emerald-400">
                                                                             👥 {l.qtd_presentes || 0}
                                                                         </span>
                                                                     </div>
-                                                                    <p className="text-xs font-bold text-slate-800 truncate mt-1" title={l.revista}>
+                                                                    <p className="text-xs font-bold text-slate-800 dark:text-slate-100 truncate mt-1" title={l.revista}>
                                                                         {l.revista}
                                                                     </p>
                                                                 </div>
@@ -2787,7 +2787,7 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                                                     <button
                                                                         type="button"
                                                                         onClick={() => handleGenerateLessonPlan(l)}
-                                                                        className="px-2.5 py-1.5 bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white border border-emerald-200 rounded-xl text-[10px] font-black uppercase flex items-center gap-1 transition cursor-pointer"
+                                                                        className="px-2.5 py-1.5 bg-emerald-50 dark:bg-emerald-950/40 hover:bg-emerald-600 text-emerald-700 dark:text-emerald-300 hover:text-white border border-emerald-200 dark:border-emerald-800/70 rounded-xl text-[10px] font-black uppercase flex items-center gap-1 transition cursor-pointer"
                                                                         title="Estudar Lição com IA"
                                                                     >
                                                                         <BookOpenText size={13} /> Estudar
@@ -2795,7 +2795,7 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                                                     <button
                                                                         type="button"
                                                                         onClick={() => openModal('ebd_licao', l)}
-                                                                        className="p-1.5 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-lg transition cursor-pointer"
+                                                                        className="p-1.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 rounded-lg transition cursor-pointer"
                                                                         title="Editar"
                                                                     >
                                                                         <Edit size={13} />
@@ -2811,7 +2811,7 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                 </div>
                             ) : (
                                 /* MODO 4: TABELA DETALHADA (LISTA COMPLETA) */
-                                <div className="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden flex flex-col h-full min-h-[300px]">
+                                <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden flex flex-col h-full min-h-[300px]">
                                     <GenericTable 
                                         title="Registro de Lições" 
                                         type="ebd_licao" 
@@ -2823,7 +2823,7 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                                 const manualOrMagazineCapa = l.capa && l.capa !== 'null' ? l.capa : ((db.ebd?.licoes || []).find((x: any) => x.revista === l.revista && x.capa && x.capa !== 'null')?.capa || null);
                                                 return (
                                                     <div className="flex items-center gap-3">
-                                                        <div className="w-10 h-14 bg-slate-50 border border-slate-200 rounded-lg overflow-hidden shrink-0 flex items-center justify-center text-slate-400">
+                                                        <div className="w-10 h-14 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-lg overflow-hidden shrink-0 flex items-center justify-center text-slate-400">
                                                             {manualOrMagazineCapa ? (
                                                                 <img src={manualOrMagazineCapa} className="w-full h-full object-cover" referrerPolicy="no-referrer" alt="Capa" />
                                                             ) : (
@@ -2831,10 +2831,10 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                                             )}
                                                         </div>
                                                         <div className="flex flex-col md:flex-row md:items-center gap-1.5 md:gap-3">
-                                                            <span className="font-semibold text-slate-800 break-all">{l.revista}</span>
+                                                            <span className="font-semibold text-slate-800 dark:text-slate-100 break-all">{l.revista}</span>
                                                             <div className="flex items-center gap-1.5 shrink-0 flex-wrap">
                                                                 {isLicaoNova(l) && (
-                                                                    <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 text-[7px] font-black bg-amber-500 text-white rounded border border-amber-600/10 shadow-3xs animate-pulse">
+                                                                    <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 text-[7px] font-black bg-amber-500 text-white rounded border border-amber-600/10 shadow-3xs">
                                                                         <Sparkles size={7} className="text-white fill-white" /> NOVO
                                                                     </span>
                                                                 )}
@@ -2854,13 +2854,13 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                         customActions={(item) => (
                                             <div className="flex items-center gap-2 flex-wrap">
                                                 {downloadingIds.includes(item.id || item.licao_numero) ? (
-                                                    <button disabled className="p-2.5 bg-slate-150 border border-slate-200 text-slate-500 rounded-xl flex items-center gap-1 text-[10px] uppercase font-bold animate-pulse">
+                                                    <button disabled className="p-2.5 bg-slate-200 dark:bg-slate-700 border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 rounded-xl flex items-center gap-1 text-[10px] uppercase font-bold">
                                                         <Loader2 size={16} className="animate-spin" /> ...
                                                     </button>
                                                 ) : downloadedLessons.includes(item.id || item.licao_numero) ? (
                                                     <button 
                                                         onClick={(e) => handleDeleteOfflineCache(item, e)}
-                                                        className="p-2.5 bg-rose-50 border border-rose-100 text-rose-600 hover:bg-rose-500 hover:text-white rounded-xl transition-all shadow-sm flex items-center gap-1" 
+                                                        className="p-2.5 bg-rose-50 dark:bg-rose-950/40 border border-rose-100 dark:border-rose-800/70 text-rose-600 dark:text-rose-400 hover:bg-rose-500 hover:text-white rounded-xl transition-all shadow-sm flex items-center gap-1" 
                                                         title="Excluir lição offline do aparelho"
                                                     >
                                                         <Trash size={16} />
@@ -2869,7 +2869,7 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                                 ) : (
                                                     <button 
                                                         onClick={(e) => handleDownloadForOffline(item, e)}
-                                                        className="p-2.5 bg-indigo-50/50 border border-indigo-150 text-indigo-500 hover:bg-indigo-500 hover:text-white rounded-xl transition-all shadow-sm flex items-center gap-1" 
+                                                        className="p-2.5 bg-indigo-50/50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800/70 text-indigo-500 hover:bg-indigo-500 hover:text-white rounded-xl transition-all shadow-sm flex items-center gap-1" 
                                                         title="Pré-carregar Lição para uso sem internet"
                                                     >
                                                         <DownloadCloud size={16} />
@@ -2879,7 +2879,7 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                                 
                                                 <button 
                                                     onClick={() => handleGenerateLessonPlan(item)} 
-                                                    className="p-2.5 bg-emerald-50 border border-emerald-100 text-emerald-600 hover:bg-emerald-500 hover:text-white rounded-xl transition-all shadow-sm flex items-center gap-1" 
+                                                    className="p-2.5 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-100 dark:border-emerald-800/70 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500 hover:text-white rounded-xl transition-all shadow-sm flex items-center gap-1" 
                                                     title="Estudar Lição Interativa"
                                                 >
                                                     <BookOpenText size={18}/> 
@@ -2897,8 +2897,8 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                     <div className="h-full flex flex-col animate-fadeIn">
                         <div className="flex justify-between items-center mb-4 px-2">
                             <div>
-                                <h3 className="text-xl font-bold text-slate-700">Mural Detalhado das Turmas</h3>
-                                <p className="text-xs text-slate-500 font-medium">Informações completas de professores e alunos por classe.</p>
+                                <h3 className="text-xl font-bold text-slate-700 dark:text-slate-200">Mural Detalhado das Turmas</h3>
+                                <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">Informações completas de professores e alunos por classe.</p>
                             </div>
                             <Button onClick={() => openModal('ebd_turma')} variant="primary" className="shadow-blue-500/20"><Plus size={18}/> Nova Turma</Button>
                         </div>
@@ -2907,19 +2907,19 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                 const profs = [turma.prof1_id, turma.prof2_id, turma.prof3_id].filter(Boolean).map(id => db.membros.find(m => m.id === id));
                                 const alunosDaTurma = alunosFiltrados.filter(a => a.turma_id === turma.id);
                                 return (
-                                    <div key={turma.id} className="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden flex flex-col hover:shadow-md transition-shadow">
+                                    <div key={turma.id} className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden flex flex-col hover:shadow-md transition-shadow">
                                         <div className="bg-blue-600 p-5 text-white flex justify-between items-center">
                                             <div>
                                                 <h4 className="font-black text-xl tracking-tight">{turma.nome}</h4>
                                                 <p className="text-blue-200 text-xs font-bold uppercase tracking-widest mt-1 flex items-center gap-1"><MapPin size={12}/> {turma.sala || 'Sala Principal'}</p>
                                             </div>
-                                            <div className="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center backdrop-blur-sm border border-white/30">
+                                            <div className="w-12 h-12 bg-white/20 dark:bg-slate-900 rounded-full flex items-center justify-center backdrop-blur-sm border border-white/30 dark:border-slate-800">
                                                 <Users size={24}/>
                                             </div>
                                         </div>
                                         <div className="p-5 flex-1 flex flex-col gap-5">
                                             {/* Ações Rápidas da Turma */}
-                                            <div className="grid grid-cols-2 gap-2 shrink-0 pb-3 border-b border-slate-100">
+                                            <div className="grid grid-cols-2 gap-2 shrink-0 pb-3 border-b border-slate-100 dark:border-slate-800">
                                                 <button
                                                     onClick={() => openChamadaModal(turma)}
                                                     className="py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-black text-[10px] uppercase tracking-wider rounded-xl transition-all flex items-center justify-center gap-1.5 shadow-sm"
@@ -2929,7 +2929,7 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                                 </button>
                                                 <button
                                                     onClick={() => openModal('ebd_aluno', { turma_id: turma.id })}
-                                                    className="py-2.5 bg-slate-50 hover:bg-slate-100 text-slate-600 hover:text-indigo-600 font-black text-[10px] uppercase tracking-wider border border-slate-200/85 hover:border-indigo-200 rounded-xl transition-all flex items-center justify-center gap-1.5"
+                                                    className="py-2.5 bg-slate-50 dark:bg-slate-800/50 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-300 font-black text-[10px] uppercase tracking-wider border border-slate-200/85 dark:border-slate-800 hover:border-indigo-200 dark:hover:border-indigo-700 rounded-xl transition-all flex items-center justify-center gap-1.5"
                                                     title="Matricular novo aluno nesta turma"
                                                 >
                                                     <UserPlus size={14}/> Matricular +
@@ -2937,14 +2937,14 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                             </div>
 
                                             <div>
-                                                <h5 className="text-xs font-black text-slate-400 uppercase tracking-widest mb-3 flex items-center gap-2 border-b border-slate-100 pb-2"><Briefcase size={14} className="text-blue-500"/> Corpo Docente</h5>
+                                                <h5 className="text-xs font-black text-slate-400 uppercase tracking-widest mb-3 flex items-center gap-2 border-b border-slate-100 dark:border-slate-800 pb-2"><Briefcase size={14} className="text-blue-500"/> Corpo Docente</h5>
                                                 <div className="space-y-2">
                                                     {profs.map((p, idx) => p && (
                                                         <div key={idx} className="flex items-center gap-3">
-                                                            <div className="w-8 h-8 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center text-[10px] font-bold border border-blue-100">{(p.nome || '?').charAt(0)}</div>
+                                                            <div className="w-8 h-8 rounded-full bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 flex items-center justify-center text-[10px] font-bold border border-blue-100 dark:border-blue-800/70">{(p.nome || '?').charAt(0)}</div>
                                                             <div>
-                                                                <p className="font-bold text-sm text-slate-800 leading-none">{p.nome || 'Sem Nome'}</p>
-                                                                <p className="text-[10px] text-slate-500">Professor(a)</p>
+                                                                <p className="font-bold text-sm text-slate-800 dark:text-slate-100 leading-none">{p.nome || 'Sem Nome'}</p>
+                                                                <p className="text-[10px] text-slate-500 dark:text-slate-400">Professor(a)</p>
                                                             </div>
                                                         </div>
                                                     ))}
@@ -2952,15 +2952,15 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                                 </div>
                                             </div>
                                             <div className="flex-1">
-                                                <div className="flex justify-between items-end mb-3 border-b border-slate-100 pb-2">
+                                                <div className="flex justify-between items-end mb-3 border-b border-slate-100 dark:border-slate-800 pb-2">
                                                     <h5 className="text-xs font-black text-slate-400 uppercase tracking-widest flex items-center gap-2"><GraduationCap size={14} className="text-emerald-500"/> Alunos Matriculados</h5>
-                                                    <span className="text-[10px] font-bold bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md">{alunosDaTurma.length}</span>
+                                                    <span className="text-[10px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 px-2 py-0.5 rounded-md">{alunosDaTurma.length}</span>
                                                 </div>
                                                 <div className="max-h-48 overflow-y-auto custom-scrollbar space-y-1 pr-1">
                                                     {alunosDaTurma.map((aluno, idx) => (
-                                                        <div key={idx} className="flex items-center justify-between p-2 rounded-lg hover:bg-slate-50 border border-transparent hover:border-slate-100 transition-colors">
-                                                            <span className="font-bold text-xs text-slate-700">{aluno.nome}</span>
-                                                            <button onClick={() => deleteItem('ebd_aluno', aluno.id)} className="text-rose-400 hover:text-rose-600 p-1" title="Remover Matrícula"><X size={14}/></button>
+                                                        <div key={idx} className="flex items-center justify-between p-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 border border-transparent hover:border-slate-100 transition-colors">
+                                                            <span className="font-bold text-xs text-slate-700 dark:text-slate-200">{aluno.nome}</span>
+                                                            <button onClick={() => deleteItem('ebd_aluno', aluno.id)} className="text-rose-400 hover:text-rose-600 dark:hover:text-rose-300 p-1" title="Remover Matrícula"><X size={14}/></button>
                                                         </div>
                                                     ))}
                                                     {alunosDaTurma.length === 0 && <p className="text-xs text-slate-400 italic">Nenhum aluno matriculado nesta turma.</p>}
@@ -2971,7 +2971,7 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                 );
                             })}
                             {turmasFiltradas.length === 0 && (
-                                <div className="col-span-full py-16 text-center text-slate-400 border-2 border-dashed border-slate-200 rounded-3xl">
+                                <div className="col-span-full py-16 text-center text-slate-400 border-2 border-dashed border-slate-200 dark:border-slate-800 rounded-3xl">
                                     <Layers size={48} className="mx-auto mb-4 opacity-50"/>
                                     <p className="font-bold text-lg">Sem turmas cadastradas.</p>
                                     <p className="text-sm mt-1">Crie uma nova turma para começar a organizar a sua EBD.</p>
@@ -2998,9 +2998,9 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                     };
 
                     return (
-                        <div className="h-full flex flex-col animate-fadeIn gap-6 pb-12 text-slate-700">
+                        <div className="h-full flex flex-col animate-fadeIn gap-6 pb-12 text-slate-700 dark:text-slate-200">
                             {/* Selector and General Info */}
-                            <div className="bg-gradient-to-r from-blue-50 to-indigo-50 p-6 rounded-3xl border border-blue-105 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 shadow-xs">
+                            <div className="bg-gradient-to-r from-blue-50 dark:from-blue-950/40 to-indigo-50 dark:to-indigo-950/30 p-6 rounded-3xl border border-blue-105 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 shadow-xs">
                                 <div className="flex-1">
                                     <label className="text-[10px] font-extrabold text-slate-400 uppercase tracking-widest block mb-1">Classe de EBD que você está Gerenciando</label>
                                     <div className="flex items-center gap-3 flex-wrap">
@@ -3010,7 +3010,7 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                                 setProfSelectedTurmaId(e.target.value);
                                                 setProfSelectedAlunoId('');
                                             }}
-                                            className="bg-white p-3 rounded-2xl border border-slate-200 text-sm font-bold text-slate-700 outline-none shadow-xs focus:ring-2 focus:ring-indigo-500"
+                                            className="bg-white dark:bg-slate-900 p-3 rounded-2xl border border-slate-200 dark:border-slate-800 text-sm font-bold text-slate-700 dark:text-slate-200 outline-none shadow-xs focus:ring-2 focus:ring-indigo-500"
                                         >
                                             <option value="">-- Selecione uma Classe --</option>
                                             {turmasFiltradas.map(t => (
@@ -3018,7 +3018,7 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                             ))}
                                         </select>
                                         {selectedProfTurma && (
-                                            <span className="text-xs bg-indigo-100/75 text-indigo-700 px-3 py-1.5 rounded-full font-bold uppercase tracking-wide flex items-center gap-1.5">
+                                            <span className="text-xs bg-indigo-100/75 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 px-3 py-1.5 rounded-full font-bold uppercase tracking-wide flex items-center gap-1.5">
                                                 <MapPin size={12}/> {selectedProfTurma.sala || 'Sala Principal'}
                                             </span>
                                         )}
@@ -3035,7 +3035,7 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                         </button>
                                         <button
                                             onClick={() => openModal('ebd_aluno', { turma_id: selectedProfTurma.id })}
-                                            className="px-5 py-3 bg-white hover:bg-slate-5  text-slate-600 font-bold text-xs uppercase tracking-wider rounded-2xl transition-all border border-slate-200/80 flex items-center gap-2 cursor-pointer"
+                                            className="px-5 py-3 bg-white dark:bg-slate-900 hover:bg-slate-5 text-slate-600 dark:text-slate-300 font-bold text-xs uppercase tracking-wider rounded-2xl transition-all border border-slate-200/80 dark:border-slate-800 flex items-center gap-2 cursor-pointer"
                                         >
                                             <UserPlus size={16}/> Matricular Aluno
                                         </button>
@@ -3044,10 +3044,10 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                             </div>
 
                             {!selectedProfTurma ? (
-                                <div className="flex-1 py-16 text-center text-slate-400 border-2 border-dashed border-slate-200 rounded-3xl bg-white/50">
-                                    <GraduationCap size={56} className="mx-auto mb-4 text-indigo-400 animate-bounce"/>
-                                    <h4 className="font-bold text-lg text-slate-700">Selecione uma Classe</h4>
-                                    <p className="text-xs text-slate-500 mt-1 max-w-sm mx-auto">Abra o menu de seleção acima para escolher qual classe da Escola Bíblica você deseja gerenciar no momento.</p>
+                                <div className="flex-1 py-16 text-center text-slate-400 border-2 border-dashed border-slate-200 dark:border-slate-800 rounded-3xl bg-white/50 dark:bg-slate-900">
+                                    <GraduationCap size={56} className="mx-auto mb-4 text-indigo-400"/>
+                                    <h4 className="font-bold text-lg text-slate-700 dark:text-slate-200">Selecione uma Classe</h4>
+                                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-sm mx-auto">Abra o menu de seleção acima para escolher qual classe da Escola Bíblica você deseja gerenciar no momento.</p>
                                 </div>
                             ) : (() => {
                                 const alunosDaTurma = alunosFiltrados.filter(a => a.turma_id === selectedProfTurma.id);
@@ -3062,72 +3062,72 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                     <div className="flex flex-col gap-6 animate-fadeIn">
                                         {/* Class Metrics Cards */}
                                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                                            <div className="bg-white p-5 rounded-3xl border border-slate-150 shadow-xs flex items-center justify-between">
+                                            <div className="bg-white dark:bg-slate-900 p-5 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xs flex items-center justify-between">
                                                 <div>
                                                     <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Alunos Matriculados</p>
-                                                    <h4 className="text-xl font-black text-slate-800 mt-1">{alunosDaTurma.length}</h4>
+                                                    <h4 className="text-xl font-black text-slate-800 dark:text-slate-100 mt-1">{alunosDaTurma.length}</h4>
                                                 </div>
-                                                <div className="w-11 h-11 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center border border-blue-100">
+                                                <div className="w-11 h-11 bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 rounded-2xl flex items-center justify-center border border-blue-100 dark:border-blue-800/70">
                                                     <Users size={18}/>
                                                 </div>
                                             </div>
 
-                                            <div className="bg-white p-5 rounded-3xl border border-slate-150 shadow-xs flex items-center justify-between">
+                                            <div className="bg-white dark:bg-slate-900 p-5 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xs flex items-center justify-between">
                                                 <div>
                                                     <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Aulas no Trimestre</p>
-                                                    <h4 className="text-xl font-black text-indigo-800 mt-1">{selectedProfTurma.cronograma?.length || 0}</h4>
+                                                    <h4 className="text-xl font-black text-indigo-800 dark:text-indigo-300 mt-1">{selectedProfTurma.cronograma?.length || 0}</h4>
                                                 </div>
-                                                <div className="w-11 h-11 bg-indigo-50 text-indigo-600 rounded-2xl flex items-center justify-center border border-indigo-100">
+                                                <div className="w-11 h-11 bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400 rounded-2xl flex items-center justify-center border border-indigo-100 dark:border-indigo-800/70">
                                                     <BookOpen size={18}/>
                                                 </div>
                                             </div>
 
-                                            <div className="bg-white p-5 rounded-3xl border border-slate-150 shadow-xs flex items-center justify-between">
+                                            <div className="bg-white dark:bg-slate-900 p-5 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xs flex items-center justify-between">
                                                 <div>
                                                     <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Controle de Mão (Caixa)</p>
-                                                    <h4 className={`text-xl font-black mt-1 ${caixaSaldo >= 0 ? 'text-emerald-600' : 'text-rose-600'}`}>
+                                                    <h4 className={`text-xl font-black mt-1 ${caixaSaldo >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`}>
                                                         R$ {caixaSaldo.toFixed(2)}
                                                     </h4>
                                                 </div>
-                                                <div className="w-11 h-11 bg-emerald-50 text-emerald-600 rounded-2xl flex items-center justify-center border border-emerald-100">
+                                                <div className="w-11 h-11 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 rounded-2xl flex items-center justify-center border border-emerald-100 dark:border-emerald-800/70">
                                                     <Wallet size={18}/>
                                                 </div>
                                             </div>
 
-                                            <div className="bg-white p-5 rounded-3xl border border-slate-150 shadow-xs flex items-center justify-between">
+                                            <div className="bg-white dark:bg-slate-900 p-5 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xs flex items-center justify-between">
                                                 <div>
                                                     <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Avisos no Painel</p>
-                                                    <h4 className="text-xl font-black text-purple-800 mt-1">{selectedProfTurma.mural_avisos?.length || 0}</h4>
+                                                    <h4 className="text-xl font-black text-purple-800 dark:text-purple-300 mt-1">{selectedProfTurma.mural_avisos?.length || 0}</h4>
                                                 </div>
-                                                <div className="w-11 h-11 bg-purple-50 text-purple-600 rounded-2xl flex items-center justify-center border border-purple-100">
+                                                <div className="w-11 h-11 bg-purple-50 dark:bg-purple-950/40 text-purple-600 dark:text-purple-400 rounded-2xl flex items-center justify-center border border-purple-100 dark:border-purple-800/70">
                                                     <Megaphone size={18}/>
                                                 </div>
                                             </div>
                                         </div>
 
                                         {/* Secondary Navigation tabs */}
-                                        <div className="flex border-b border-slate-200 gap-1 overflow-x-auto shrink-0 py-1 font-bold">
+                                        <div className="flex border-b border-slate-200 dark:border-slate-800 gap-1 overflow-x-auto shrink-0 py-1 font-bold">
                                             <button 
                                                 onClick={() => setProfActiveSubTab('alunos')} 
-                                                className={`px-4 py-2 text-xs font-bold uppercase tracking-wider whitespace-nowrap border-b-2 transition-all cursor-pointer ${profActiveSubTab === 'alunos' ? 'border-indigo-600 text-indigo-600' : 'border-transparent text-slate-500 hover:text-slate-700'}`}
+                                                className={`px-4 py-2 text-xs font-bold uppercase tracking-wider whitespace-nowrap border-b-2 transition-all cursor-pointer ${profActiveSubTab === 'alunos' ? 'border-indigo-600 text-indigo-600 dark:text-indigo-400' : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-700'}`}
                                             >
                                                 👥 Alunos & Diário Pastoral
                                             </button>
                                             <button 
                                                 onClick={() => setProfActiveSubTab('pedagogico')} 
-                                                className={`px-4 py-2 text-xs font-bold uppercase tracking-wider whitespace-nowrap border-b-2 transition-all cursor-pointer ${profActiveSubTab === 'pedagogico' ? 'border-indigo-600 text-indigo-600' : 'border-transparent text-slate-500 hover:text-slate-700'}`}
+                                                className={`px-4 py-2 text-xs font-bold uppercase tracking-wider whitespace-nowrap border-b-2 transition-all cursor-pointer ${profActiveSubTab === 'pedagogico' ? 'border-indigo-600 text-indigo-600 dark:text-indigo-400' : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-700'}`}
                                             >
                                                 📖 Conteúdo & Aulas (Pedagógico)
                                             </button>
                                             <button 
                                                 onClick={() => setProfActiveSubTab('suporte')} 
-                                                className={`px-4 py-2 text-xs font-bold uppercase tracking-wider whitespace-nowrap border-b-2 transition-all cursor-pointer ${profActiveSubTab === 'suporte' ? 'border-indigo-600 text-indigo-600' : 'border-transparent text-slate-500 hover:text-slate-700'}`}
+                                                className={`px-4 py-2 text-xs font-bold uppercase tracking-wider whitespace-nowrap border-b-2 transition-all cursor-pointer ${profActiveSubTab === 'suporte' ? 'border-indigo-600 text-indigo-600 dark:text-indigo-400' : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-700'}`}
                                             >
                                                 💼 Caixa & Recursos (Suporte)
                                             </button>
                                             <button 
                                                 onClick={() => setProfActiveSubTab('avisos')} 
-                                                className={`px-4 py-2 text-xs font-bold uppercase tracking-wider whitespace-nowrap border-b-2 transition-all cursor-pointer ${profActiveSubTab === 'avisos' ? 'border-indigo-600 text-indigo-600' : 'border-transparent text-slate-500 hover:text-slate-700'}`}
+                                                className={`px-4 py-2 text-xs font-bold uppercase tracking-wider whitespace-nowrap border-b-2 transition-all cursor-pointer ${profActiveSubTab === 'avisos' ? 'border-indigo-600 text-indigo-600 dark:text-indigo-400' : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-700'}`}
                                             >
                                                 📢 Comunicação & Avisos
                                             </button>
@@ -3137,9 +3137,9 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                         {profActiveSubTab === 'alunos' && (
                                             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 animate-fadeIn">
                                                 {/* Student List (Left Column) */}
-                                                <div className="lg:col-span-4 bg-white p-5 rounded-3xl border border-slate-200 shadow-xs flex flex-col gap-4">
+                                                <div className="lg:col-span-4 bg-white dark:bg-slate-900 p-5 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col gap-4">
                                                     <div>
-                                                        <h4 className="font-extrabold text-slate-700 text-xs">Alunos ({alunosDaTurma.length})</h4>
+                                                        <h4 className="font-extrabold text-slate-700 dark:text-slate-200 text-xs">Alunos ({alunosDaTurma.length})</h4>
                                                         <p className="text-[10px] text-slate-400 font-medium">Clique no aluno para ver o histórico pastoral e métricas de engajamento</p>
                                                     </div>
                                                     
@@ -3153,20 +3153,20 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                                                 <div 
                                                                     key={aluno.id}
                                                                     onClick={() => setProfSelectedAlunoId(aluno.id)}
-                                                                    className={`p-3 rounded-2xl border transition-all cursor-pointer flex items-center justify-between group ${profSelectedAlunoId === aluno.id ? 'bg-indigo-50/50 border-indigo-200' : 'bg-white border-slate-100 hover:bg-slate-50'}`}
+                                                                    className={`p-3 rounded-2xl border transition-all cursor-pointer flex items-center justify-between group ${profSelectedAlunoId === aluno.id ? 'bg-indigo-50/50 dark:bg-indigo-950/40 border-indigo-200 dark:border-indigo-800/70' : 'bg-white dark:bg-slate-900 border-slate-100 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800'}`}
                                                                 >
                                                                     <div className="flex items-center gap-3">
-                                                                        <div className="w-9 h-9 rounded-full bg-slate-100 text-slate-700 flex items-center justify-center font-bold text-xs border border-slate-200 shadow-xs">
+                                                                        <div className="w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 flex items-center justify-center font-bold text-xs border border-slate-200 dark:border-slate-800 shadow-xs">
                                                                             {(aluno.nome || '?').charAt(0)}
                                                                         </div>
                                                                         <div>
-                                                                            <p className="font-extrabold text-xs text-slate-700 leading-none">{aluno.nome}</p>
+                                                                            <p className="font-extrabold text-xs text-slate-700 dark:text-slate-200 leading-none">{aluno.nome}</p>
                                                                             <p className="text-[9px] text-slate-400 mt-1">{aluno.celular || 'Sem celular'}</p>
                                                                         </div>
                                                                     </div>
 
                                                                     {isBirthdayMonth && (
-                                                                        <span className="text-[9px] bg-rose-50 text-rose-650 px-2 py-0.5 rounded-full border border-rose-100 font-bold flex items-center gap-1 animate-pulse">
+                                                                        <span className="text-[9px] bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 px-2 py-0.5 rounded-full border border-rose-100 dark:border-rose-800/70 font-bold flex items-center gap-1">
                                                                             🎂 Mês Niver
                                                                         </span>
                                                                     )}
@@ -3190,9 +3190,9 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                                         const activeAluno = db.ebd?.alunos?.find(a => a.id === profSelectedAlunoId);
                                                         if (!activeAluno) {
                                                             return (
-                                                                <div className="bg-white p-12 rounded-3xl border border-slate-200 shadow-xs text-center text-slate-450 flex flex-col justify-center items-center h-full min-h-[300px]">
+                                                                <div className="bg-white dark:bg-slate-900 p-12 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xs text-center text-slate-400 flex flex-col justify-center items-center h-full min-h-[300px]">
                                                                     <UserCircle size={44} className="text-slate-300 mb-3"/>
-                                                                    <h4 className="font-bold text-slate-600 text-sm">Prontuário Pedagógico</h4>
+                                                                    <h4 className="font-bold text-slate-600 dark:text-slate-300 text-sm">Prontuário Pedagógico</h4>
                                                                     <p className="text-xs text-slate-400 mt-1 max-w-sm mx-auto">Escolha um aluno na listagem à esquerda para consultar dados pessoais de comunicação, relatórios de assiduidade e anotações espirituais pastorais.</p>
                                                                 </div>
                                                             );
@@ -3215,21 +3215,21 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                                         return (
                                                             <div className="flex flex-col gap-6 animate-fadeIn">
                                                                 {/* Student Profile Card */}
-                                                                <div className="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-xs flex flex-col sm:flex-row justify-between gap-4 items-start sm:items-center">
+                                                                <div className="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col sm:flex-row justify-between gap-4 items-start sm:items-center">
                                                                     <div className="flex items-center gap-4">
-                                                                        <div className="w-12 h-12 bg-indigo-50 border border-indigo-100 rounded-2xl flex items-center justify-center font-black text-lg text-indigo-600 shadow-xs">
+                                                                        <div className="w-12 h-12 bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-100 dark:border-indigo-800/70 rounded-2xl flex items-center justify-center font-black text-lg text-indigo-600 dark:text-indigo-400 shadow-xs">
                                                                             {(activeAluno.nome || '?').charAt(0)}
                                                                         </div>
                                                                         <div>
-                                                                            <h4 className="font-extrabold text-sm text-slate-800 leading-tight">{activeAluno.nome}</h4>
-                                                                            <div className="flex flex-col sm:flex-row gap-x-4 mt-1 text-[11px] text-slate-500 font-medium">
+                                                                            <h4 className="font-extrabold text-sm text-slate-800 dark:text-slate-100 leading-tight">{activeAluno.nome}</h4>
+                                                                            <div className="flex flex-col sm:flex-row gap-x-4 mt-1 text-[11px] text-slate-500 dark:text-slate-400 font-medium">
                                                                                 <span>🎂 Nasc: {formatDateStr(activeAluno.data_nascimento)}</span>
                                                                                 {activeAluno.celular && (
                                                                                     <span>📞 {activeAluno.celular}</span>
                                                                                 )}
                                                                             </div>
                                                                             {activeAluno.membro_status && (
-                                                                                <span className="inline-block mt-2 bg-emerald-50 text-emerald-700 px-2.5 py-0.5 rounded-full font-bold text-[9px] uppercase border border-emerald-100">
+                                                                                <span className="inline-block mt-2 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 px-2.5 py-0.5 rounded-full font-bold text-[9px] uppercase border border-emerald-100 dark:border-emerald-800/70">
                                                                                     {activeAluno.membro_status}
                                                                                 </span>
                                                                             )}
@@ -3253,7 +3253,7 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                                                                 setActiveTemplateType('aniversario');
                                                                                 setProfActiveSubTab('avisos');
                                                                             }}
-                                                                            className="px-3 py-2 bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold text-[11px] rounded-xl flex items-center justify-center gap-1 transition-all border border-rose-100 flex-1 sm:flex-initial cursor-pointer"
+                                                                            className="px-3 py-2 bg-rose-50 dark:bg-rose-950/40 hover:bg-rose-100 dark:hover:bg-rose-950/60 text-rose-600 dark:text-rose-400 font-bold text-[11px] rounded-xl flex items-center justify-center gap-1 transition-all border border-rose-100 dark:border-rose-800/70 flex-1 sm:flex-initial cursor-pointer"
                                                                         >
                                                                             <Gift size={13}/> Niver SMS
                                                                         </button>
@@ -3261,41 +3261,41 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                                                 </div>
 
                                                                 {/* Student Engagement Metrics Dashboard */}
-                                                                <div className="bg-gradient-to-br from-slate-50 to-indigo-50/20 p-5 rounded-3xl border border-slate-205 shadow-xs">
+                                                                <div className="bg-gradient-to-br from-slate-50 dark:from-slate-900 to-indigo-50/20 dark:to-indigo-950/30 p-5 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xs">
                                                                     <div className="mb-3.5">
-                                                                        <h5 className="font-extrabold text-[10px] text-slate-500 uppercase tracking-wider">Métricas de Engajamento e Pontualidade</h5>
+                                                                        <h5 className="font-extrabold text-[10px] text-slate-500 dark:text-slate-400 uppercase tracking-wider">Métricas de Engajamento e Pontualidade</h5>
                                                                         <p className="text-[10px] text-slate-400 font-medium">Índice obtido de todas as listas de chamadas arquivadas neste trimestre</p>
                                                                     </div>
 
                                                                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                                                                        <div className="bg-white p-3 rounded-2xl border border-slate-100 text-center shadow-xs">
+                                                                        <div className="bg-white dark:bg-slate-900 p-3 rounded-2xl border border-slate-100 dark:border-slate-800 text-center shadow-xs">
                                                                             <span className="text-[9px] font-bold text-slate-400 uppercase block">Presença</span>
-                                                                            <h5 className="text-base font-black text-indigo-700 mt-1">{presencaRate}%</h5>
-                                                                            <div className="w-full bg-slate-100 h-1 rounded-full mt-2 overflow-hidden">
+                                                                            <h5 className="text-base font-black text-indigo-700 dark:text-indigo-300 mt-1">{presencaRate}%</h5>
+                                                                            <div className="w-full bg-slate-100 dark:bg-slate-800 h-1 rounded-full mt-2 overflow-hidden">
                                                                                 <div className="bg-indigo-600 h-full rounded-full" style={{ width: `${presencaRate}%` }}/>
                                                                             </div>
                                                                         </div>
 
-                                                                        <div className="bg-white p-3 rounded-2xl border border-slate-100 text-center shadow-xs">
+                                                                        <div className="bg-white dark:bg-slate-900 p-3 rounded-2xl border border-slate-100 dark:border-slate-800 text-center shadow-xs">
                                                                             <span className="text-[9px] font-bold text-slate-400 uppercase block">Bíblia</span>
-                                                                            <h5 className="text-base font-black text-blue-600 mt-1">{bibliaRate}%</h5>
-                                                                            <div className="w-full bg-slate-100 h-1 rounded-full mt-2 overflow-hidden">
+                                                                            <h5 className="text-base font-black text-blue-600 dark:text-blue-400 mt-1">{bibliaRate}%</h5>
+                                                                            <div className="w-full bg-slate-100 dark:bg-slate-800 h-1 rounded-full mt-2 overflow-hidden">
                                                                                 <div className="bg-blue-500 h-full rounded-full" style={{ width: `${bibliaRate}%` }}/>
                                                                             </div>
                                                                         </div>
 
-                                                                        <div className="bg-white p-3 rounded-2xl border border-slate-100 text-center shadow-xs">
+                                                                        <div className="bg-white dark:bg-slate-900 p-3 rounded-2xl border border-slate-100 dark:border-slate-800 text-center shadow-xs">
                                                                             <span className="text-[9px] font-bold text-slate-400 uppercase block">Revista</span>
-                                                                            <h5 className="text-base font-black text-emerald-600 mt-1">{revistaRate}%</h5>
-                                                                            <div className="w-full bg-slate-100 h-1 rounded-full mt-2 overflow-hidden">
+                                                                            <h5 className="text-base font-black text-emerald-600 dark:text-emerald-400 mt-1">{revistaRate}%</h5>
+                                                                            <div className="w-full bg-slate-100 dark:bg-slate-800 h-1 rounded-full mt-2 overflow-hidden">
                                                                                 <div className="bg-emerald-500 h-full rounded-full" style={{ width: `${revistaRate}%` }}/>
                                                                             </div>
                                                                         </div>
 
-                                                                        <div className="bg-white p-3 rounded-2xl border border-slate-100 text-center shadow-xs">
+                                                                        <div className="bg-white dark:bg-slate-900 p-3 rounded-2xl border border-slate-100 dark:border-slate-800 text-center shadow-xs">
                                                                             <span className="text-[9px] font-bold text-slate-400 uppercase block">Oferta</span>
-                                                                            <h5 className="text-base font-black text-amber-600 mt-1">{ofertaRate}%</h5>
-                                                                            <div className="w-full bg-slate-100 h-1 rounded-full mt-2 overflow-hidden">
+                                                                            <h5 className="text-base font-black text-amber-600 dark:text-amber-400 mt-1">{ofertaRate}%</h5>
+                                                                            <div className="w-full bg-slate-100 dark:bg-slate-800 h-1 rounded-full mt-2 overflow-hidden">
                                                                                 <div className="bg-amber-500 h-full rounded-full" style={{ width: `${ofertaRate}%` }}/>
                                                                             </div>
                                                                         </div>
@@ -3303,23 +3303,23 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                                                 </div>
 
                                                                 {/* Spiritual Accompaniment Section */}
-                                                                <div className="bg-white p-6 rounded-3xl border border-slate-200 shadow-xs flex flex-col gap-4">
+                                                                <div className="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col gap-4">
                                                                     <div>
-                                                                        <h5 className="font-extrabold text-xs text-slate-700 flex items-center gap-1.5 uppercase tracking-wide">
+                                                                        <h5 className="font-extrabold text-xs text-slate-700 dark:text-slate-200 flex items-center gap-1.5 uppercase tracking-wide">
                                                                             <Heart className="text-rose-500" size={16}/> Acompanhamento Pastoral / Espiritual
                                                                         </h5>
                                                                         <p className="text-[10px] text-slate-400 font-medium">Anote necessidades de oração, decisões de batismo, dízimo ou visitas domiciliares</p>
                                                                     </div>
 
                                                                     {/* Create Annotation Form */}
-                                                                    <div className="bg-slate-50 p-4 rounded-2xl border border-slate-100 flex flex-col gap-3">
+                                                                    <div className="bg-slate-50 dark:bg-slate-800/50 p-4 rounded-2xl border border-slate-100 dark:border-slate-800 flex flex-col gap-3">
                                                                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                                                             <div>
-                                                                                <label className="text-[10px] font-extrabold text-slate-500 uppercase block mb-1">Categoria do Registro</label>
+                                                                                <label className="text-[10px] font-extrabold text-slate-500 dark:text-slate-400 uppercase block mb-1">Categoria do Registro</label>
                                                                                 <select 
                                                                                     value={novoAcompanhamentoTipo} 
                                                                                     onChange={(e: any) => setNovoAcompanhamentoTipo(e.target.value)}
-                                                                                    className="w-full p-2 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-700 outline-none shadow-xs"
+                                                                                    className="w-full p-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs font-bold text-slate-700 dark:text-slate-200 outline-none shadow-xs"
                                                                                 >
                                                                                     <option value="observacao">📝 Observação Geral</option>
                                                                                     <option value="pedido_oracao">🙏 Pedido de Oração</option>
@@ -3330,12 +3330,12 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                                                         </div>
 
                                                                         <div>
-                                                                            <label className="text-[10px] font-extrabold text-slate-500 uppercase block mb-1">Nota Pastoral</label>
+                                                                            <label className="text-[10px] font-extrabold text-slate-500 dark:text-slate-400 uppercase block mb-1">Nota Pastoral</label>
                                                                             <textarea 
                                                                                 value={novoAcompanhamentoAnotacao}
                                                                                 onChange={(e) => setNovoAcompanhamentoAnotacao(e.target.value)}
                                                                                 placeholder="Ex: Alunto manifestou desejo de participar do próximo batismo. Solicitar visita pastoral."
-                                                                                className="w-full p-3 rounded-xl border border-slate-200 bg-white text-xs text-slate-700 outline-none h-16 resize-none shadow-xs"
+                                                                                className="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs text-slate-700 dark:text-slate-200 outline-none h-16 resize-none shadow-xs"
                                                                             />
                                                                         </div>
 
@@ -3375,7 +3375,7 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                                                             const b = typeBadgeMap[item.tipo] || typeBadgeMap.observacao;
 
                                                                             return (
-                                                                                <div key={item.id} className="p-3 bg-white rounded-xl border border-slate-150 flex flex-col gap-1.5 relative hover:border-slate-350 transition-all">
+                                                                                <div key={item.id} className="p-3 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 flex flex-col gap-1.5 relative hover:border-slate-300 dark:hover:border-slate-600 transition-all">
                                                                                     <div className="flex justify-between items-center">
                                                                                         <span className={`text-[8px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md border ${b.bg}`}>
                                                                                             {b.label}
@@ -3387,13 +3387,13 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                                                                                     const filtered = (activeAluno.acompanhamento_espiritual || []).filter((x: any) => x.id !== item.id);
                                                                                                     await handleUpdateAlunoField(activeAluno.id, 'acompanhamento_espiritual', filtered);
                                                                                                 }}
-                                                                                                className="text-rose-400 hover:text-rose-600 p-0.5" 
+                                                                                                className="text-rose-400 hover:text-rose-600 dark:hover:text-rose-300 p-0.5" 
                                                                                             >
                                                                                                 <Trash2 size={12}/>
                                                                                             </button>
                                                                                         </div>
                                                                                     </div>
-                                                                                    <p className="text-[11px] text-slate-700 leading-normal font-medium whitespace-pre-wrap">{item.anotacao}</p>
+                                                                                    <p className="text-[11px] text-slate-700 dark:text-slate-200 leading-normal font-medium whitespace-pre-wrap">{item.anotacao}</p>
                                                                                 </div>
                                                                             );
                                                                         })}
@@ -3414,33 +3414,33 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                         {profActiveSubTab === 'pedagogico' && (
                                             <div className="grid grid-cols-1 xl:grid-cols-2 gap-6 animate-fadeIn">
                                                 {/* Classes Schedule - Trimester Cronograma */}
-                                                <div className="bg-white p-6 rounded-3xl border border-slate-200 shadow-xs flex flex-col gap-4">
+                                                <div className="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col gap-4">
                                                     <div>
-                                                        <h4 className="font-extrabold text-[13px] text-slate-700 flex items-center gap-1.5"><Calendar size={16} className="text-blue-500"/> Cronograma de Leituras & Lições</h4>
+                                                        <h4 className="font-extrabold text-[13px] text-slate-700 dark:text-slate-200 flex items-center gap-1.5"><Calendar size={16} className="text-blue-500"/> Cronograma de Leituras & Lições</h4>
                                                         <p className="text-[10px] text-slate-400 font-medium">Divida as lições bíblicas oficiais pelas datas do calendário do trimestre</p>
                                                     </div>
 
                                                     {/* Form schedule input */}
-                                                    <div className="bg-slate-50 p-4 rounded-xl border border-slate-100 grid grid-cols-1 sm:grid-cols-12 gap-3">
+                                                    <div className="bg-slate-50 dark:bg-slate-800/50 p-4 rounded-xl border border-slate-100 dark:border-slate-800 grid grid-cols-1 sm:grid-cols-12 gap-3">
                                                         <div className="sm:col-span-4">
-                                                            <label className="text-[9px] font-extrabold text-slate-500 block mb-1">Data Dominical</label>
-                                                            <input type="date" value={novoCronogramaData} onChange={e => setNovoCronogramaData(e.target.value)} className="w-full p-2 rounded-xl border border-slate-200 bg-white text-xs font-bold outline-none"/>
+                                                            <label className="text-[9px] font-extrabold text-slate-500 dark:text-slate-400 block mb-1">Data Dominical</label>
+                                                            <input type="date" value={novoCronogramaData} onChange={e => setNovoCronogramaData(e.target.value)} className="w-full p-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs font-bold outline-none"/>
                                                         </div>
                                                         <div className="sm:col-span-3">
-                                                            <label className="text-[9px] font-extrabold text-slate-500 block mb-1">Número Lição</label>
-                                                            <input type="number" placeholder="Ex: 5" value={novoCronogramaLicaoNum} onChange={e => setNovoCronogramaLicaoNum(e.target.value)} className="w-full p-2 rounded-xl border border-slate-200 bg-white text-xs font-bold outline-none"/>
+                                                            <label className="text-[9px] font-extrabold text-slate-500 dark:text-slate-400 block mb-1">Número Lição</label>
+                                                            <input type="number" placeholder="Ex: 5" value={novoCronogramaLicaoNum} onChange={e => setNovoCronogramaLicaoNum(e.target.value)} className="w-full p-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs font-bold outline-none"/>
                                                         </div>
                                                         <div className="sm:col-span-5">
-                                                            <label className="text-[9px] font-extrabold text-slate-500 block mb-1">Data Comemorativa / Festa (opcional)</label>
-                                                            <input type="text" placeholder="Ex: Círculo de Oração" value={novoCronogramaComemorativa} onChange={e => setNovoCronogramaComemorativa(e.target.value)} className="w-full p-2 rounded-xl border border-slate-200 bg-white text-xs font-bold outline-none"/>
+                                                            <label className="text-[9px] font-extrabold text-slate-500 dark:text-slate-400 block mb-1">Data Comemorativa / Festa (opcional)</label>
+                                                            <input type="text" placeholder="Ex: Círculo de Oração" value={novoCronogramaComemorativa} onChange={e => setNovoCronogramaComemorativa(e.target.value)} className="w-full p-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs font-bold outline-none"/>
                                                         </div>
                                                         <div className="sm:col-span-12">
-                                                            <label className="text-[9px] font-extrabold text-slate-500 block mb-1">Tema Oficial da Revista</label>
-                                                            <input type="text" placeholder="Ex: A Armadura de Deus para Guerrear" value={novoCronogramaTema} onChange={e => setNovoCronogramaTema(e.target.value)} className="w-full p-2 rounded-xl border border-slate-200 bg-white text-xs outline-none"/>
+                                                            <label className="text-[9px] font-extrabold text-slate-500 dark:text-slate-400 block mb-1">Tema Oficial da Revista</label>
+                                                            <input type="text" placeholder="Ex: A Armadura de Deus para Guerrear" value={novoCronogramaTema} onChange={e => setNovoCronogramaTema(e.target.value)} className="w-full p-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs outline-none"/>
                                                         </div>
                                                         <div className="sm:col-span-12">
-                                                            <label className="text-[9px] font-extrabold text-slate-500 block mb-1">Objetivo Bíblico Principal</label>
-                                                            <input type="text" placeholder="Ex: Compreender a importância de orar sem esmorecer" value={novoCronogramaObjetivo} onChange={e => setNovoCronogramaObjetivo(e.target.value)} className="w-full p-2 rounded-xl border border-slate-200 bg-white text-xs outline-none"/>
+                                                            <label className="text-[9px] font-extrabold text-slate-500 dark:text-slate-400 block mb-1">Objetivo Bíblico Principal</label>
+                                                            <input type="text" placeholder="Ex: Compreender a importância de orar sem esmorecer" value={novoCronogramaObjetivo} onChange={e => setNovoCronogramaObjetivo(e.target.value)} className="w-full p-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs outline-none"/>
                                                         </div>
                                                         <div className="sm:col-span-12 flex justify-end">
                                                             <button
@@ -3471,20 +3471,20 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                                     {/* Listings */}
                                                     <div className="space-y-2 max-h-56 overflow-y-auto custom-scrollbar pr-1">
                                                         {(selectedProfTurma.cronograma || []).map((item: any) => (
-                                                            <div key={item.id} className="p-3 bg-white rounded-xl border border-slate-150 flex justify-between gap-3 shadow-xs">
+                                                            <div key={item.id} className="p-3 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 flex justify-between gap-3 shadow-xs">
                                                                 <div>
                                                                     <div className="flex items-center gap-2">
-                                                                        <span className="text-[8px] font-black bg-blue-50 text-blue-700 px-2 py-0.5 rounded-md border border-blue-100">
+                                                                        <span className="text-[8px] font-black bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 px-2 py-0.5 rounded-md border border-blue-100 dark:border-blue-800/70">
                                                                             Lição {item.licao_numero}
                                                                         </span>
                                                                         {item.comemorativa && (
-                                                                            <span className="text-[8px] font-black bg-rose-50 text-rose-700 px-2 py-0.5 rounded-md border border-rose-100">
+                                                                            <span className="text-[8px] font-black bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 px-2 py-0.5 rounded-md border border-rose-100 dark:border-rose-800/70">
                                                                                 🎉 {item.comemorativa}
                                                                             </span>
                                                                         )}
                                                                     </div>
-                                                                    <h5 className="font-extrabold text-xs text-slate-800 mt-1">{item.tema}</h5>
-                                                                    {item.objetivo && <p className="text-[9px] text-slate-500 font-medium italic mt-0.5">Objetivo: {item.objetivo}</p>}
+                                                                    <h5 className="font-extrabold text-xs text-slate-800 dark:text-slate-100 mt-1">{item.tema}</h5>
+                                                                    {item.objetivo && <p className="text-[9px] text-slate-500 dark:text-slate-400 font-medium italic mt-0.5">Objetivo: {item.objetivo}</p>}
                                                                 </div>
                                                                 <div className="flex flex-col items-end justify-between shrink-0">
                                                                     <span className="text-[9px] font-bold text-slate-400">{formatDateStr(item.data)}</span>
@@ -3493,7 +3493,7 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                                                             const filtered = (selectedProfTurma.cronograma || []).filter((x: any) => x.id !== item.id);
                                                                             await handleUpdateTurmaField(selectedProfTurma.id, 'cronograma', filtered);
                                                                         }}
-                                                                        className="text-rose-400 hover:text-rose-600 p-0.5"
+                                                                        className="text-rose-400 hover:text-rose-600 dark:hover:text-rose-300 p-0.5"
                                                                     >
                                                                         <Trash2 size={12}/>
                                                                     </button>
@@ -3502,15 +3502,15 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                                         ))}
 
                                                         {(selectedProfTurma.cronograma || []).length === 0 && (
-                                                            <p className="text-xs text-slate-450 italic text-center py-4">Sem aulas cadastradas no cronograma ainda.</p>
+                                                            <p className="text-xs text-slate-400 italic text-center py-4">Sem aulas cadastradas no cronograma ainda.</p>
                                                         )}
                                                     </div>
                                                 </div>
 
                                                 {/* Lesson Plan Builder */}
-                                                <div className="bg-white p-6 rounded-3xl border border-slate-200 shadow-xs flex flex-col gap-4">
+                                                <div className="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col gap-4">
                                                     <div>
-                                                        <h4 className="font-extrabold text-[13px] text-slate-700 flex items-center gap-1.5"><PenTool size={16} className="text-indigo-500"/> Diário de Plano de Aula</h4>
+                                                        <h4 className="font-extrabold text-[13px] text-slate-700 dark:text-slate-200 flex items-center gap-1.5"><PenTool size={16} className="text-indigo-500"/> Diário de Plano de Aula</h4>
                                                         <p className="text-[10px] text-slate-400 font-medium">Esboço prático da lição com quebra-gelo, objetivos e dinâmicas pedagógicas</p>
                                                     </div>
 
@@ -3533,7 +3533,7 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                                                     setPlanoDinamica('');
                                                                 }
                                                             }}
-                                                            className="w-full p-2 rounded-xl border border-slate-200 bg-white text-xs font-bold outline-none"
+                                                            className="w-full p-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs font-bold outline-none"
                                                         >
                                                             <option value="">-- Selecionar Lição do Cronograma --</option>
                                                             {(selectedProfTurma.cronograma || []).map((item: any) => (
@@ -3543,22 +3543,22 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                                     </div>
 
                                                     {selectedPlanoLicaoId ? (
-                                                        <div className="bg-slate-50 p-4 rounded-xl border border-slate-100 flex flex-col gap-3 animate-fadeIn">
+                                                        <div className="bg-slate-50 dark:bg-slate-800/50 p-4 rounded-xl border border-slate-100 dark:border-slate-800 flex flex-col gap-3 animate-fadeIn">
                                                             <div>
-                                                                <label className="text-[9px] font-extrabold text-slate-500 block mb-0.5">Objetivo de Aprendizagem</label>
-                                                                <input type="text" placeholder="Entender a graça de Deus..." value={planoObjetivo} onChange={e => setPlanoObjetivo(e.target.value)} className="w-full p-2 bg-white rounded-lg border border-slate-200 text-xs outline-none shadow-xs"/>
+                                                                <label className="text-[9px] font-extrabold text-slate-500 dark:text-slate-400 block mb-0.5">Objetivo de Aprendizagem</label>
+                                                                <input type="text" placeholder="Entender a graça de Deus..." value={planoObjetivo} onChange={e => setPlanoObjetivo(e.target.value)} className="w-full p-2 bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 text-xs outline-none shadow-xs"/>
                                                             </div>
                                                             <div>
-                                                                <label className="text-[9px] font-extrabold text-slate-500 block mb-0.5">Pergunta Quebra-Gelo (Introdução)</label>
-                                                                <textarea placeholder="O que você faria se..." value={planoQuebraGelo} onChange={e => setPlanoQuebraGelo(e.target.value)} className="w-full p-2 bg-white rounded-lg border border-slate-200 text-xs outline-none h-12 resize-none shadow-xs"/>
+                                                                <label className="text-[9px] font-extrabold text-slate-500 dark:text-slate-400 block mb-0.5">Pergunta Quebra-Gelo (Introdução)</label>
+                                                                <textarea placeholder="O que você faria se..." value={planoQuebraGelo} onChange={e => setPlanoQuebraGelo(e.target.value)} className="w-full p-2 bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 text-xs outline-none h-12 resize-none shadow-xs"/>
                                                             </div>
                                                             <div>
-                                                                <label className="text-[9px] font-extrabold text-slate-500 block mb-0.5">Aplicação Prática no Cotidiano</label>
-                                                                <textarea placeholder="Como aplicar no dia a dia com a família..." value={planoAplicacao} onChange={e => setPlanoAplicacao(e.target.value)} className="w-full p-2 bg-white rounded-lg border border-slate-200 text-xs outline-none h-12 resize-none shadow-xs"/>
+                                                                <label className="text-[9px] font-extrabold text-slate-500 dark:text-slate-400 block mb-0.5">Aplicação Prática no Cotidiano</label>
+                                                                <textarea placeholder="Como aplicar no dia a dia com a família..." value={planoAplicacao} onChange={e => setPlanoAplicacao(e.target.value)} className="w-full p-2 bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 text-xs outline-none h-12 resize-none shadow-xs"/>
                                                             </div>
                                                             <div>
-                                                                <label className="text-[9px] font-extrabold text-slate-500 block mb-0.5">Dinâmica Pedagógica / Atividades do Dia</label>
-                                                                <input type="text" placeholder="Competição bíblica em grupo, questionário..." value={planoDinamica} onChange={e => setPlanoDinamica(e.target.value)} className="w-full p-2 bg-white rounded-lg border border-slate-200 text-xs outline-none shadow-xs"/>
+                                                                <label className="text-[9px] font-extrabold text-slate-500 dark:text-slate-400 block mb-0.5">Dinâmica Pedagógica / Atividades do Dia</label>
+                                                                <input type="text" placeholder="Competição bíblica em grupo, questionário..." value={planoDinamica} onChange={e => setPlanoDinamica(e.target.value)} className="w-full p-2 bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 text-xs outline-none shadow-xs"/>
                                                             </div>
 
                                                             <div className="flex justify-end mt-1">
@@ -3575,35 +3575,35 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                                                         }];
                                                                         await handleUpdateTurmaField(selectedProfTurma.id, 'planos_aula', updated);
                                                                     }}
-                                                                    className="px-4 py-2 bg-indigo-650 hover:bg-indigo-700 text-white font-bold text-xs uppercase rounded-xl transition-all cursor-pointer shadow-xs"
+                                                                    className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs uppercase rounded-xl transition-all cursor-pointer shadow-xs"
                                                                 >
                                                                     Salvar Plano de Aula
                                                                 </button>
                                                             </div>
                                                         </div>
                                                     ) : (
-                                                        <div className="text-center p-8 border border-dashed border-slate-200 rounded-2xl text-slate-400 text-xs italic">
+                                                        <div className="text-center p-8 border border-dashed border-slate-200 dark:border-slate-800 rounded-2xl text-slate-400 text-xs italic">
                                                             Escolha uma das lições do cronograma para registrar o plano pedagógico de classe.
                                                         </div>
                                                     )}
                                                 </div>
 
                                                 {/* File repository */}
-                                                <div className="bg-white p-6 rounded-3xl border border-slate-200 shadow-xs flex flex-col gap-4">
+                                                <div className="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col gap-4">
                                                     <div>
-                                                        <h4 className="font-extrabold text-[13px] text-slate-700 flex items-center gap-1.5"><UploadCloud size={16} className="text-emerald-500"/> Repositório de Revistas, Slides e Mapas</h4>
+                                                        <h4 className="font-extrabold text-[13px] text-slate-700 dark:text-slate-200 flex items-center gap-1.5"><UploadCloud size={16} className="text-emerald-500"/> Repositório de Revistas, Slides e Mapas</h4>
                                                         <p className="text-[10px] text-slate-400 font-medium">Cadastre PDFs de revistas de apoio, slides ou roteiros adicionais para auxiliar em sala</p>
                                                     </div>
 
                                                     {/* Form */}
-                                                    <div className="bg-slate-50 p-4 rounded-xl border border-slate-100 grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+                                                    <div className="bg-slate-50 dark:bg-slate-800/50 p-4 rounded-xl border border-slate-100 dark:border-slate-800 grid grid-cols-1 sm:grid-cols-12 gap-2.5">
                                                         <div className="sm:col-span-5">
-                                                            <label className="text-[9px] font-extrabold text-slate-500 block mb-1">Nome do Arquivo</label>
-                                                            <input type="text" placeholder="Ex: Revista 4T PDF" value={novoArquivoNome} onChange={e => setNovoArquivoNome(e.target.value)} className="w-full p-2 rounded-xl border border-slate-200 bg-white text-xs outline-none shadow-xs"/>
+                                                            <label className="text-[9px] font-extrabold text-slate-500 dark:text-slate-400 block mb-1">Nome do Arquivo</label>
+                                                            <input type="text" placeholder="Ex: Revista 4T PDF" value={novoArquivoNome} onChange={e => setNovoArquivoNome(e.target.value)} className="w-full p-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs outline-none shadow-xs"/>
                                                         </div>
                                                         <div className="sm:col-span-3">
-                                                            <label className="text-[9px] font-extrabold text-slate-500 block mb-1">Tipo</label>
-                                                            <select value={novoArquivoCategoria} onChange={e => setNovoArquivoCategoria(e.target.value)} className="w-full p-2 rounded-xl border border-slate-200 bg-white text-xs font-bold outline-none shadow-xs">
+                                                            <label className="text-[9px] font-extrabold text-slate-500 dark:text-slate-400 block mb-1">Tipo</label>
+                                                            <select value={novoArquivoCategoria} onChange={e => setNovoArquivoCategoria(e.target.value)} className="w-full p-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs font-bold outline-none shadow-xs">
                                                                 <option value="pdf">📕 PDF</option>
                                                                 <option value="slide">💻 Slide PPT</option>
                                                                 <option value="mapa">🌍 Mapa Bíblico</option>
@@ -3611,8 +3611,8 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                                             </select>
                                                         </div>
                                                         <div className="sm:col-span-4">
-                                                            <label className="text-[9px] font-extrabold text-slate-500 block mb-1">Link de Acesso (Drive/Drive/YouTube)</label>
-                                                            <input type="text" placeholder="https://" value={novoArquivoUrl} onChange={e => setNovoArquivoUrl(e.target.value)} className="w-full p-2 rounded-xl border border-slate-200 bg-white text-xs outline-none shadow-xs"/>
+                                                            <label className="text-[9px] font-extrabold text-slate-500 dark:text-slate-400 block mb-1">Link de Acesso (Drive/Drive/YouTube)</label>
+                                                            <input type="text" placeholder="https://" value={novoArquivoUrl} onChange={e => setNovoArquivoUrl(e.target.value)} className="w-full p-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs outline-none shadow-xs"/>
                                                         </div>
                                                         <div className="sm:col-span-12 flex justify-end">
                                                             <button
@@ -3641,11 +3641,11 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                                         {(selectedProfTurma.repositorio_arquivos || []).map((file: any) => {
                                                             const iconM = { pdf: '📕', slide: '💻', mapa: '🌍', video: '🎥' };
                                                             return (
-                                                                <div key={file.id} className="p-2.5 bg-white rounded-xl border border-slate-150 flex items-center justify-between gap-2.5 hover:border-slate-300 shadow-xs">
+                                                                <div key={file.id} className="p-2.5 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2.5 hover:border-slate-300 dark:hover:border-slate-600 shadow-xs">
                                                                     <div className="flex items-center gap-2 overflow-hidden">
                                                                         <span className="text-base shrink-0">{iconM[file.categoria] || '📄'}</span>
                                                                         <div className="overflow-hidden">
-                                                                            <h5 className="font-extrabold text-[11px] text-slate-800 leading-none truncate">{file.nome}</h5>
+                                                                            <h5 className="font-extrabold text-[11px] text-slate-800 dark:text-slate-100 leading-none truncate">{file.nome}</h5>
                                                                             <a href={file.url} target="_blank" rel="noreferrer" className="text-[8px] text-blue-500 font-bold hover:underline mt-1 block">
                                                                                 Acessar <ExternalLink size={8} className="inline"/>
                                                                             </a>
@@ -3656,7 +3656,7 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                                                             const filtered = (selectedProfTurma.repositorio_arquivos || []).filter((x: any) => x.id !== file.id);
                                                                             await handleUpdateTurmaField(selectedProfTurma.id, 'repositorio_arquivos', filtered);
                                                                         }}
-                                                                        className="text-rose-455 hover:text-rose-600 p-0.5 shrink-0"
+                                                                        className="text-rose-455 hover:text-rose-600 dark:hover:text-rose-300 p-0.5 shrink-0"
                                                                     >
                                                                         <X size={12}/>
                                                                     </button>
@@ -3673,22 +3673,22 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                                 </div>
 
                                                 {/* Atividades e tarefas e desafios */}
-                                                <div className="bg-white p-6 rounded-3xl border border-slate-200 shadow-xs flex flex-col gap-4">
+                                                <div className="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col gap-4">
                                                     <div>
-                                                        <h4 className="font-extrabold text-[13px] text-slate-700 flex items-center gap-1.5"><Target size={16} className="text-blue-500"/> Atividades & Desafios Semanais</h4>
-                                                        <p className="text-[10px] text-slate-400 font-medium font-medium">Proponha tarefas de leitura bíblica, atividades teológicas ou gincanas fora de classe</p>
+                                                        <h4 className="font-extrabold text-[13px] text-slate-700 dark:text-slate-200 flex items-center gap-1.5"><Target size={16} className="text-blue-500"/> Atividades & Desafios Semanais</h4>
+                                                        <p className="text-[10px] text-slate-400 font-medium">Proponha tarefas de leitura bíblica, atividades teológicas ou gincanas fora de classe</p>
                                                     </div>
 
                                                     {/* Form */}
-                                                    <div className="bg-slate-50 p-4 rounded-xl border border-slate-100 flex flex-col gap-3">
+                                                    <div className="bg-slate-50 dark:bg-slate-800/50 p-4 rounded-xl border border-slate-100 dark:border-slate-800 flex flex-col gap-3">
                                                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                                             <div>
-                                                                <label className="text-[9px] font-extrabold text-slate-500 block mb-0.5">Título do Desafio</label>
-                                                                <input type="text" placeholder="Ex: Ler Hebreus 11" value={novaAtividadeTitulo} onChange={e => setNovaAtividadeTitulo(e.target.value)} className="w-full p-2 rounded-xl border border-slate-200 bg-white text-xs outline-none shadow-xs"/>
+                                                                <label className="text-[9px] font-extrabold text-slate-500 dark:text-slate-400 block mb-0.5">Título do Desafio</label>
+                                                                <input type="text" placeholder="Ex: Ler Hebreus 11" value={novaAtividadeTitulo} onChange={e => setNovaAtividadeTitulo(e.target.value)} className="w-full p-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs outline-none shadow-xs"/>
                                                             </div>
                                                             <div>
-                                                                <label className="text-[9px] font-extrabold text-slate-500 block mb-0.5">Zelo / Estilo</label>
-                                                                <select value={novaAtividadeTipo} onChange={e => setNovaAtividadeTipo(e.target.value)} className="w-full p-2 rounded-xl border border-slate-200 bg-white text-xs font-bold outline-none shadow-xs">
+                                                                <label className="text-[9px] font-extrabold text-slate-500 dark:text-slate-400 block mb-0.5">Zelo / Estilo</label>
+                                                                <select value={novaAtividadeTipo} onChange={e => setNovaAtividadeTipo(e.target.value)} className="w-full p-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs font-bold outline-none shadow-xs">
                                                                     <option value="leitura">📖 Leitura Semanal</option>
                                                                     <option value="decorar">🧠 Memorização Versículo</option>
                                                                     <option value="questionario">✏ Questionário Trimestral</option>
@@ -3699,12 +3699,12 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
 
                                                         <div className="grid grid-cols-3 gap-3">
                                                             <div className="col-span-2">
-                                                                <label className="text-[9px] font-extrabold text-slate-500 block mb-0.5">Descrição Curta / Instruções</label>
-                                                                <input type="text" placeholder="Ler e grifar palavras-chave..." value={novaAtividadeDescricao} onChange={e => setNovaAtividadeDescricao(e.target.value)} className="w-full p-2 rounded-xl border border-slate-200 bg-white text-xs outline-none shadow-xs"/>
+                                                                <label className="text-[9px] font-extrabold text-slate-500 dark:text-slate-400 block mb-0.5">Descrição Curta / Instruções</label>
+                                                                <input type="text" placeholder="Ler e grifar palavras-chave..." value={novaAtividadeDescricao} onChange={e => setNovaAtividadeDescricao(e.target.value)} className="w-full p-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs outline-none shadow-xs"/>
                                                             </div>
                                                             <div>
-                                                                <label className="text-[9px] font-extrabold text-slate-500 block mb-0.5">Prazo Entrega</label>
-                                                                <input type="date" value={novaAtividadeEntrega} onChange={e => setNovaAtividadeEntrega(e.target.value)} className="w-full p-2 rounded-xl border border-slate-200 bg-white text-xs outline-none shadow-xs"/>
+                                                                <label className="text-[9px] font-extrabold text-slate-500 dark:text-slate-400 block mb-0.5">Prazo Entrega</label>
+                                                                <input type="date" value={novaAtividadeEntrega} onChange={e => setNovaAtividadeEntrega(e.target.value)} className="w-full p-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs outline-none shadow-xs"/>
                                                             </div>
                                                         </div>
 
@@ -3725,7 +3725,7 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                                                     setNovaAtividadeDescricao('');
                                                                     setNovaAtividadeEntrega('');
                                                                 }}
-                                                                className="px-4 py-2 bg-blue-650 hover:bg-blue-700 text-white font-bold text-xs uppercase rounded-xl transition-all cursor-pointer shadow-xs"
+                                                                className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs uppercase rounded-xl transition-all cursor-pointer shadow-xs"
                                                             >
                                                                 Enviar Atividade
                                                             </button>
@@ -3736,25 +3736,25 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                                         {(selectedProfTurma.atividades_desafios || []).map((chal: any) => {
                                                             const mapB = { leitura: '📖 Leitura', decorar: '🧠 Memorização', questionario: '✏ Questionário', outro: '🎯 Gincana' };
                                                             return (
-                                                                <div key={chal.id} className="p-3 bg-white rounded-xl border border-slate-150 flex justify-between gap-3 shadow-xs">
+                                                                <div key={chal.id} className="p-3 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 flex justify-between gap-3 shadow-xs">
                                                                     <div>
                                                                         <div className="flex items-center gap-2">
-                                                                            <span className="text-[8px] font-extrabold bg-indigo-50 border border-indigo-150 text-indigo-700 px-2 py-0.5 rounded-md">
+                                                                            <span className="text-[8px] font-extrabold bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800/70 text-indigo-700 dark:text-indigo-300 px-2 py-0.5 rounded-md">
                                                                                 {mapB[chal.tipo] || mapB.outro}
                                                                             </span>
                                                                             {chal.deadline && (
                                                                                 <span className="text-[9px] font-bold text-slate-400">Até: {formatDateStr(chal.deadline)}</span>
                                                                             )}
                                                                         </div>
-                                                                        <h5 className="font-extrabold text-xs text-slate-800 mt-1">{chal.titulo}</h5>
-                                                                        {chal.descricao && <p className="text-[10px] text-slate-500 font-medium">{chal.descricao}</p>}
+                                                                        <h5 className="font-extrabold text-xs text-slate-800 dark:text-slate-100 mt-1">{chal.titulo}</h5>
+                                                                        {chal.descricao && <p className="text-[10px] text-slate-500 dark:text-slate-400 font-medium">{chal.descricao}</p>}
                                                                     </div>
                                                                     <button
                                                                         onClick={async () => {
                                                                             const filtered = (selectedProfTurma.atividades_desafios || []).filter((x: any) => x.id !== chal.id);
                                                                             await handleUpdateTurmaField(selectedProfTurma.id, 'atividades_desafios', filtered);
                                                                         }}
-                                                                        className="text-rose-400 hover:text-rose-600 p-0.5 shrink-0"
+                                                                        className="text-rose-400 hover:text-rose-600 dark:hover:text-rose-300 p-0.5 shrink-0"
                                                                     >
                                                                         <Trash2 size={13}/>
                                                                     </button>
@@ -3774,10 +3774,10 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                         {profActiveSubTab === 'suporte' && (
                                             <div className="grid grid-cols-1 xl:grid-cols-2 gap-6 animate-fadeIn">
                                                 {/* Class Petty cash controller */}
-                                                <div className="bg-white p-6 rounded-3xl border border-slate-200 shadow-xs flex flex-col gap-4">
+                                                <div className="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col gap-4">
                                                     <div>
-                                                        <h4 className="font-extrabold text-[13px] text-slate-700 flex items-center gap-1.5"><Wallet size={16} className="text-emerald-500"/> Livro de Caixa de Classe (Tesouraria Básica)</h4>
-                                                        <p className="text-[10px] text-slate-400 font-medium font-medium font-medium">Controle as ofertas arrecadadas e as saídas (ex: lanche dos alunos, brindes, lembrancinhas)</p>
+                                                        <h4 className="font-extrabold text-[13px] text-slate-700 dark:text-slate-200 flex items-center gap-1.5"><Wallet size={16} className="text-emerald-500"/> Livro de Caixa de Classe (Tesouraria Básica)</h4>
+                                                        <p className="text-[10px] text-slate-400 font-medium">Controle as ofertas arrecadadas e as saídas (ex: lanche dos alunos, brindes, lembrancinhas)</p>
                                                     </div>
 
                                                     {/* Balance card indicator */}
@@ -3794,21 +3794,21 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                                     </div>
 
                                                     {/* Ledger inputs form */}
-                                                    <div className="bg-slate-50 p-4 rounded-xl border border-slate-100 grid grid-cols-1 sm:grid-cols-12 gap-3">
+                                                    <div className="bg-slate-50 dark:bg-slate-800/50 p-4 rounded-xl border border-slate-100 dark:border-slate-800 grid grid-cols-1 sm:grid-cols-12 gap-3">
                                                         <div className="sm:col-span-3">
-                                                            <label className="text-[9px] font-extrabold text-slate-500 block mb-1">Operação</label>
-                                                            <select value={caixaTipo} onChange={(e: any) => setCaixaTipo(e.target.value)} className="w-full p-2.5 rounded-xl border border-slate-200 bg-white text-xs font-bold outline-none">
+                                                            <label className="text-[9px] font-extrabold text-slate-500 dark:text-slate-400 block mb-1">Operação</label>
+                                                            <select value={caixaTipo} onChange={(e: any) => setCaixaTipo(e.target.value)} className="w-full p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs font-bold outline-none">
                                                                 <option value="entrada">🟢 Entrada (Oferta)</option>
                                                                 <option value="saida">🔴 Saída (Lanche)</option>
                                                             </select>
                                                         </div>
                                                         <div className="sm:col-span-3">
-                                                            <label className="text-[9px] font-extrabold text-slate-500 block mb-1">Valor do Lançamento</label>
-                                                            <input type="number" step="0.01" placeholder="R$ 0.00" value={caixaValor} onChange={e => setCaixaValor(e.target.value)} className="w-full p-2 bg-white rounded-xl border border-slate-200 text-xs font-bold outline-none shadow-xs"/>
+                                                            <label className="text-[9px] font-extrabold text-slate-500 dark:text-slate-400 block mb-1">Valor do Lançamento</label>
+                                                            <input type="number" step="0.01" placeholder="R$ 0.00" value={caixaValor} onChange={e => setCaixaValor(e.target.value)} className="w-full p-2 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 text-xs font-bold outline-none shadow-xs"/>
                                                         </div>
                                                         <div className="sm:col-span-6">
-                                                            <label className="text-[9px] font-extrabold text-slate-500 block mb-1">Memorial Descritivo / Finalidade</label>
-                                                            <input type="text" placeholder="Ex: Oferta dominical, Refrigerantes pro lanche..." value={caixaDescricao} onChange={e => setCaixaDescricao(e.target.value)} className="w-full p-2 bg-white rounded-xl border border-slate-200 text-xs outline-none shadow-xs"/>
+                                                            <label className="text-[9px] font-extrabold text-slate-500 dark:text-slate-400 block mb-1">Memorial Descritivo / Finalidade</label>
+                                                            <input type="text" placeholder="Ex: Oferta dominical, Refrigerantes pro lanche..." value={caixaDescricao} onChange={e => setCaixaDescricao(e.target.value)} className="w-full p-2 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 text-xs outline-none shadow-xs"/>
                                                         </div>
                                                         <div className="sm:col-span-12 flex justify-end">
                                                             <button
@@ -3826,7 +3826,7 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                                                     setCaixaValor('');
                                                                     setCaixaDescricao('');
                                                                 }}
-                                                                className="px-4 py-2 bg-emerald-600 hover:bg-emerald-750 text-white font-bold text-xs uppercase rounded-xl transition-all cursor-pointer shadow-xs"
+                                                                className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs uppercase rounded-xl transition-all cursor-pointer shadow-xs"
                                                             >
                                                                 Lançar no Livro de Caixa
                                                             </button>
@@ -3836,16 +3836,16 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                                     {/* Petty cash lists */}
                                                     <div className="space-y-1.5 max-h-56 overflow-y-auto custom-scrollbar pr-1">
                                                         {transactions.slice().reverse().map((t: any) => (
-                                                            <div key={t.id} className="p-3 bg-white rounded-xl border border-slate-150 flex items-center justify-between gap-3 shadow-xs hover:border-slate-300">
+                                                            <div key={t.id} className="p-3 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3 shadow-xs hover:border-slate-300 dark:hover:border-slate-600">
                                                                 <div className="flex items-center gap-2">
                                                                     <span className="text-base">{t.tipo === 'entrada' ? '🟢' : '🔴'}</span>
                                                                     <div>
-                                                                        <h5 className="font-extrabold text-xs text-slate-800 leading-none">{t.descricao}</h5>
+                                                                        <h5 className="font-extrabold text-xs text-slate-800 dark:text-slate-100 leading-none">{t.descricao}</h5>
                                                                         <p className="text-[9px] text-slate-400 mt-1 font-semibold">{formatDateStr(t.data)}</p>
                                                                     </div>
                                                                 </div>
                                                                 <div className="flex items-center gap-3 shrink-0">
-                                                                    <span className={`font-black text-xs ${t.tipo === 'entrada' ? 'text-emerald-600' : 'text-rose-600'}`}>
+                                                                    <span className={`font-black text-xs ${t.tipo === 'entrada' ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`}>
                                                                         {t.tipo === 'entrada' ? '+' : '-'} R$ {parseFloat(t.valor).toFixed(2)}
                                                                     </span>
                                                                     <button
@@ -3853,7 +3853,7 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                                                             const filtered = transactions.filter((x: any) => x.id !== t.id);
                                                                             await handleUpdateTurmaField(selectedProfTurma.id, 'caixa_transacoes', filtered);
                                                                         }}
-                                                                        className="text-rose-400 hover:text-rose-605 p-0.5"
+                                                                        className="text-rose-400 hover:text-rose-600 dark:hover:text-rose-300 p-0.5"
                                                                     >
                                                                         <Trash size={12}/>
                                                                     </button>
@@ -3868,25 +3868,25 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                                 </div>
 
                                                 {/* Inventory Controller */}
-                                                <div className="bg-white p-6 rounded-3xl border border-slate-200 shadow-xs flex flex-col gap-4">
+                                                <div className="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col gap-4">
                                                     <div>
-                                                        <h4 className="font-extrabold text-[13px] text-slate-700 flex items-center gap-1.5"><Package size={16} className="text-indigo-500"/> Almoxarifado / Armário Física da Classe</h4>
-                                                        <p className="text-[10px] text-slate-400 font-medium font-medium">Controles itens estocados (Bíblias sobressalentes, revistas extras, fita adesiva, lápis do dia)</p>
+                                                        <h4 className="font-extrabold text-[13px] text-slate-700 dark:text-slate-200 flex items-center gap-1.5"><Package size={16} className="text-indigo-500"/> Almoxarifado / Armário Física da Classe</h4>
+                                                        <p className="text-[10px] text-slate-400 font-medium">Controles itens estocados (Bíblias sobressalentes, revistas extras, fita adesiva, lápis do dia)</p>
                                                     </div>
 
                                                     {/* Form */}
-                                                    <div className="bg-slate-50 p-4 rounded-xl border border-slate-100 grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+                                                    <div className="bg-slate-50 dark:bg-slate-800/50 p-4 rounded-xl border border-slate-100 dark:border-slate-800 grid grid-cols-1 sm:grid-cols-12 gap-2.5">
                                                         <div className="sm:col-span-5">
-                                                            <label className="text-[9px] font-extrabold text-slate-500 block mb-1">Item / Descrição</label>
-                                                            <input type="text" placeholder="Ex: Lápis de cor Faber" value={materialNome} onChange={e => setMaterialNome(e.target.value)} className="w-full p-2 bg-white rounded-xl border border-slate-205 text-xs outline-none shadow-xs"/>
+                                                            <label className="text-[9px] font-extrabold text-slate-500 dark:text-slate-400 block mb-1">Item / Descrição</label>
+                                                            <input type="text" placeholder="Ex: Lápis de cor Faber" value={materialNome} onChange={e => setMaterialNome(e.target.value)} className="w-full p-2 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 text-xs outline-none shadow-xs"/>
                                                         </div>
                                                         <div className="sm:col-span-3">
-                                                            <label className="text-[9px] font-extrabold text-slate-500 block mb-1">Qtd</label>
-                                                            <input type="number" placeholder="Ex: 12" value={materialQtd} onChange={e => setMaterialQtd(e.target.value)} className="w-full p-2 bg-white rounded-xl border border-slate-205 text-xs outline-none shadow-xs"/>
+                                                            <label className="text-[9px] font-extrabold text-slate-500 dark:text-slate-400 block mb-1">Qtd</label>
+                                                            <input type="number" placeholder="Ex: 12" value={materialQtd} onChange={e => setMaterialQtd(e.target.value)} className="w-full p-2 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 text-xs outline-none shadow-xs"/>
                                                         </div>
                                                         <div className="sm:col-span-4">
-                                                            <label className="text-[9px] font-extrabold text-slate-500 block mb-1">Status de Conservação</label>
-                                                            <select value={materialStatus} onChange={e => setMaterialStatus(e.target.value)} className="w-full p-2.5 rounded-xl border border-slate-200 bg-white text-xs font-bold outline-none shadow-xs">
+                                                            <label className="text-[9px] font-extrabold text-slate-500 dark:text-slate-400 block mb-1">Status de Conservação</label>
+                                                            <select value={materialStatus} onChange={e => setMaterialStatus(e.target.value)} className="w-full p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs font-bold outline-none shadow-xs">
                                                                 <option value="excelente">Excelente ✨</option>
                                                                 <option value="bom">Bom 👍</option>
                                                                 <option value="desgastado">Desgastado 🛠</option>
@@ -3894,8 +3894,8 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                                             </select>
                                                         </div>
                                                         <div className="sm:col-span-12">
-                                                            <label className="text-[9px] font-extrabold text-slate-500 block mb-1">Localização física / Armário notas</label>
-                                                            <input type="text" placeholder="Ex: Gaveta B do armário no canto superior..." value={materialNotas} onChange={e => setMaterialNotas(e.target.value)} className="w-full p-2 bg-white rounded-xl border border-slate-205 text-xs outline-none shadow-xs"/>
+                                                            <label className="text-[9px] font-extrabold text-slate-500 dark:text-slate-400 block mb-1">Localização física / Armário notas</label>
+                                                            <input type="text" placeholder="Ex: Gaveta B do armário no canto superior..." value={materialNotas} onChange={e => setMaterialNotas(e.target.value)} className="w-full p-2 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 text-xs outline-none shadow-xs"/>
                                                         </div>
                                                         <div className="sm:col-span-12 flex justify-end">
                                                             <button
@@ -3931,10 +3931,10 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                                                 falta: 'bg-rose-50 text-rose-700 border-rose-120'
                                                             };
                                                             return (
-                                                                <div key={item.id} className="p-3 bg-white rounded-xl border border-slate-150 flex items-center justify-between gap-3 shadow-xs hover:border-slate-300">
+                                                                <div key={item.id} className="p-3 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3 shadow-xs hover:border-slate-300 dark:hover:border-slate-600">
                                                                     <div className="flex-1">
                                                                         <div className="flex items-center gap-2">
-                                                                            <h5 className="font-extrabold text-[11px] text-slate-800 leading-tight">{item.nome}</h5>
+                                                                            <h5 className="font-extrabold text-[11px] text-slate-800 dark:text-slate-100 leading-tight">{item.nome}</h5>
                                                                             <span className={`text-[8px] font-black uppercase tracking-wider px-2 py-0.2 rounded border ${condStyleM[item.status] || condStyleM.bom}`}>
                                                                                 {item.status}
                                                                             </span>
@@ -3943,7 +3943,7 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                                                     </div>
                                                                     <div className="flex items-center gap-3.5 shrink-0">
                                                                         {/* Qtd controllers */}
-                                                                        <div className="flex items-center gap-2 bg-slate-50 border border-slate-200 px-2 py-1 rounded-lg">
+                                                                        <div className="flex items-center gap-2 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 px-2 py-1 rounded-lg">
                                                                             <button 
                                                                                 onClick={async () => {
                                                                                     const updated = (selectedProfTurma.inventario_materiais || []).map((x: any) => {
@@ -3952,11 +3952,11 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                                                                     });
                                                                                     await handleUpdateTurmaField(selectedProfTurma.id, 'inventario_materiais', updated);
                                                                                 }}
-                                                                                className="text-slate-550 hover:text-indigo-600 font-bold text-xs px-1 select-none cursor-pointer"
+                                                                                className="text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-300 font-bold text-xs px-1 select-none cursor-pointer"
                                                                             >
                                                                                 -
                                                                             </button>
-                                                                            <span className="font-black text-xs text-slate-750 min-w-4 text-center">{item.qtd}</span>
+                                                                            <span className="font-black text-xs text-slate-700 dark:text-slate-200 min-w-4 text-center">{item.qtd}</span>
                                                                             <button 
                                                                                 onClick={async () => {
                                                                                     const updated = (selectedProfTurma.inventario_materiais || []).map((x: any) => {
@@ -3965,7 +3965,7 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                                                                     });
                                                                                     await handleUpdateTurmaField(selectedProfTurma.id, 'inventario_materiais', updated);
                                                                                 }}
-                                                                                className="text-slate-550 hover:text-indigo-600 font-bold text-xs px-1 select-none cursor-pointer"
+                                                                                className="text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-300 font-bold text-xs px-1 select-none cursor-pointer"
                                                                             >
                                                                                 +
                                                                             </button>
@@ -3975,7 +3975,7 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                                                                 const filtered = (selectedProfTurma.inventario_materiais || []).filter((x: any) => x.id !== item.id);
                                                                                 await handleUpdateTurmaField(selectedProfTurma.id, 'inventario_materiais', filtered);
                                                                             }}
-                                                                            className="text-rose-400 hover:text-rose-600 p-0.5 cursor-pointer"
+                                                                            className="text-rose-400 hover:text-rose-600 dark:hover:text-rose-300 p-0.5 cursor-pointer"
                                                                         >
                                                                             <Trash2 size={12}/>
                                                                         </button>
@@ -3996,22 +3996,22 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                         {profActiveSubTab === 'avisos' && (
                                             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 animate-fadeIn">
                                                 {/* Notice Board */}
-                                                <div className="lg:col-span-6 bg-white p-5 rounded-3xl border border-slate-205 shadow-xs flex flex-col gap-4">
+                                                <div className="lg:col-span-6 bg-white dark:bg-slate-900 p-5 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col gap-4">
                                                     <div>
-                                                        <h4 className="font-extrabold text-[13px] text-slate-700 flex items-center gap-1.5"><Newspaper size={16} className="text-purple-500"/> Mural de Avisos de Classe</h4>
-                                                        <p className="text-[10px] text-slate-400 font-medium font-medium">Escreva informativos que aparecem no feed da igreja ou avisos para pais</p>
+                                                        <h4 className="font-extrabold text-[13px] text-slate-700 dark:text-slate-200 flex items-center gap-1.5"><Newspaper size={16} className="text-purple-500"/> Mural de Avisos de Classe</h4>
+                                                        <p className="text-[10px] text-slate-400 font-medium">Escreva informativos que aparecem no feed da igreja ou avisos para pais</p>
                                                     </div>
 
                                                     {/* Notice add */}
-                                                    <div className="bg-slate-50 p-4 rounded-xl border border-slate-100 flex flex-col gap-3">
+                                                    <div className="bg-slate-50 dark:bg-slate-800/50 p-4 rounded-xl border border-slate-100 dark:border-slate-800 flex flex-col gap-3">
                                                         <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
                                                             <div className="sm:col-span-8">
-                                                                <label className="text-[9px] font-extrabold text-slate-500 block mb-0.5">Assunto / Título do Recado</label>
-                                                                <input type="text" placeholder="Ex: Próximo domingo teremos lanche especial" value={avisoTitulo} onChange={e => setAvisoTitulo(e.target.value)} className="w-full p-2 bg-white rounded-xl border border-slate-200 text-xs outline-none shadow-xs"/>
+                                                                <label className="text-[9px] font-extrabold text-slate-500 dark:text-slate-400 block mb-0.5">Assunto / Título do Recado</label>
+                                                                <input type="text" placeholder="Ex: Próximo domingo teremos lanche especial" value={avisoTitulo} onChange={e => setAvisoTitulo(e.target.value)} className="w-full p-2 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 text-xs outline-none shadow-xs"/>
                                                             </div>
                                                             <div className="sm:col-span-4">
-                                                                <label className="text-[9px] font-extrabold text-slate-500 block mb-0.5">Sinalizador / Tom do Aviso</label>
-                                                                <select value={avisoTipo} onChange={(e: any) => setAvisoTipo(e.target.value)} className="w-full p-2 bg-white rounded-xl border border-slate-200 text-xs font-bold outline-none shadow-xs">
+                                                                <label className="text-[9px] font-extrabold text-slate-500 dark:text-slate-400 block mb-0.5">Sinalizador / Tom do Aviso</label>
+                                                                <select value={avisoTipo} onChange={(e: any) => setAvisoTipo(e.target.value)} className="w-full p-2 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 text-xs font-bold outline-none shadow-xs">
                                                                     <option value="geral">🔵 Geral</option>
                                                                     <option value="urgente">🔴 Urgente</option>
                                                                     <option value="festividade">🟣 Festividade</option>
@@ -4020,8 +4020,8 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                                         </div>
 
                                                         <div>
-                                                            <label className="text-[9px] font-extrabold text-slate-500 block mb-0.5">Informativo Completo</label>
-                                                            <textarea placeholder="Ex: Solicitamos a cooperação de R$ 5,00 de cada família..." value={avisoConteudo} onChange={e => setAvisoConteudo(e.target.value)} className="w-full p-2 bg-white rounded-xl border border-slate-200 text-xs outline-none h-14 resize-none shadow-xs"/>
+                                                            <label className="text-[9px] font-extrabold text-slate-500 dark:text-slate-400 block mb-0.5">Informativo Completo</label>
+                                                            <textarea placeholder="Ex: Solicitamos a cooperação de R$ 5,00 de cada família..." value={avisoConteudo} onChange={e => setAvisoConteudo(e.target.value)} className="w-full p-2 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 text-xs outline-none h-14 resize-none shadow-xs"/>
                                                         </div>
 
                                                         <div className="flex justify-end">
@@ -4040,7 +4040,7 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                                                     setAvisoTitulo('');
                                                                     setAvisoConteudo('');
                                                                 }}
-                                                                className="px-4 py-2 bg-indigo-600 hover:bg-indigo-750 text-white font-bold text-xs uppercase rounded-xl transition-all shadow-xs cursor-pointer"
+                                                                className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs uppercase rounded-xl transition-all shadow-xs cursor-pointer"
                                                             >
                                                                 Inserir no Mural
                                                             </button>
@@ -4051,27 +4051,27 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                                     <div className="space-y-2 max-h-72 overflow-y-auto custom-scrollbar pr-1">
                                                         {(selectedProfTurma.mural_avisos || []).slice().reverse().map((rec: any) => {
                                                             const colorMap = {
-                                                                geral: 'border-blue-150 bg-blue-50/50 text-blue-700',
-                                                                urgente: 'border-rose-150 bg-rose-50/70 text-rose-700 font-extrabold',
-                                                                festividade: 'border-purple-150 bg-purple-50/50 text-purple-700'
+                                                                geral: 'border-blue-200 dark:border-blue-800/70 bg-blue-50/50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300',
+                                                                urgente: 'border-rose-200 dark:border-rose-800/70 bg-rose-50/70 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 font-extrabold',
+                                                                festividade: 'border-purple-200 dark:border-purple-800/70 bg-purple-50/50 dark:bg-purple-950/40 text-purple-700 dark:text-purple-300'
                                                             };
                                                             return (
-                                                                <div key={rec.id} className={`p-4 rounded-2xl border ${rec.tipo === 'urgente' ? 'border-l-4 border-rose-500 bg-rose-50/10' : 'bg-white border-slate-200'} flex flex-col gap-2 relative shadow-xs`}>
+                                                                <div key={rec.id} className={`p-4 rounded-2xl border ${rec.tipo === 'urgente' ? 'border-l-4 border-rose-500 bg-rose-50/10 dark:bg-rose-950/40' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800'} flex flex-col gap-2 relative shadow-xs`}>
                                                                     <div className="flex justify-between items-center">
                                                                         <span className={`text-[8px] font-black uppercase tracking-wider px-2 py-0.5 rounded border ${colorMap[rec.tipo] || colorMap.geral}`}>
                                                                             {rec.tipo}
                                                                         </span>
                                                                         <span className="text-[9px] text-slate-400 font-medium">{formatDateStr(rec.data)}</span>
                                                                     </div>
-                                                                    <h5 className="font-extrabold text-xs text-slate-800 leading-none">{rec.titulo}</h5>
-                                                                    <p className="text-[11px] text-slate-600 leading-normal font-medium whitespace-pre-wrap">{rec.conteudo}</p>
+                                                                    <h5 className="font-extrabold text-xs text-slate-800 dark:text-slate-100 leading-none">{rec.titulo}</h5>
+                                                                    <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-normal font-medium whitespace-pre-wrap">{rec.conteudo}</p>
                                                                     
                                                                     <button
                                                                         onClick={async () => {
                                                                             const filtered = (selectedProfTurma.mural_avisos || []).filter((x: any) => x.id !== rec.id);
                                                                             await handleUpdateTurmaField(selectedProfTurma.id, 'mural_avisos', filtered);
                                                                         }}
-                                                                        className="absolute bottom-3 right-3 text-rose-455 hover:text-rose-600 p-1 cursor-pointer"
+                                                                        className="absolute bottom-3 right-3 text-rose-455 hover:text-rose-600 dark:hover:text-rose-300 p-1 cursor-pointer"
                                                                     >
                                                                         <Trash2 size={13}/>
                                                                     </button>
@@ -4086,18 +4086,18 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                                 </div>
 
                                                 {/* Prebuilt alerts and communications */}
-                                                <div className="lg:col-span-6 bg-white p-5 rounded-3xl border border-slate-205 shadow-xs flex flex-col gap-4">
+                                                <div className="lg:col-span-6 bg-white dark:bg-slate-900 p-5 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col gap-4">
                                                     <div>
-                                                        <h4 className="font-extrabold text-[13px] text-slate-700 flex items-center gap-1.5"><Share2 size={16} className="text-emerald-500"/> Central de Comunicados Integrados</h4>
+                                                        <h4 className="font-extrabold text-[13px] text-slate-700 dark:text-slate-200 flex items-center gap-1.5"><Share2 size={16} className="text-emerald-500"/> Central de Comunicados Integrados</h4>
                                                         <p className="text-[10px] text-slate-400 font-medium">Gere formulários, avisos e campanhas prontas de WhatsApp para agilizar a vida ministerial</p>
                                                     </div>
 
-                                                    <div className="grid grid-cols-2 gap-2 font-black text-slate-700">
+                                                    <div className="grid grid-cols-2 gap-2 font-black text-slate-700 dark:text-slate-200">
                                                         <button 
                                                             onClick={() => setActiveTemplateType('lembrete')}
-                                                            className={`p-3 rounded-2xl border text-center transition-all cursor-pointer ${activeTemplateType === 'lembrete' ? 'bg-emerald-50 border-emerald-300 text-emerald-700 font-extrabold shadow-xs' : 'bg-slate-50 border-slate-150 text-slate-600'}`}
+                                                            className={`p-3 rounded-2xl border text-center transition-all cursor-pointer ${activeTemplateType === 'lembrete' ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-300 dark:border-emerald-800/70 text-emerald-700 dark:text-emerald-300 font-extrabold shadow-xs' : 'bg-slate-50 dark:bg-slate-800/50 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300'}`}
                                                         >
-                                                            <BookOpen size={16} className="mx-auto mb-1 text-emerald-600"/>
+                                                            <BookOpen size={16} className="mx-auto mb-1 text-emerald-600 dark:text-emerald-400"/>
                                                             <span className="text-[9px] uppercase tracking-wide block">Lembrete de Aula</span>
                                                         </button>
 
@@ -4105,7 +4105,7 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                                             onClick={() => {
                                                                 setActiveTemplateType('aniversario');
                                                             }}
-                                                            className={`p-3 rounded-2xl border text-center transition-all cursor-pointer ${activeTemplateType === 'aniversario' ? 'bg-emerald-50 border-emerald-300 text-emerald-700 font-extrabold shadow-xs' : 'bg-slate-50 border-slate-150 text-slate-600'}`}
+                                                            className={`p-3 rounded-2xl border text-center transition-all cursor-pointer ${activeTemplateType === 'aniversario' ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-300 dark:border-emerald-800/70 text-emerald-700 dark:text-emerald-300 font-extrabold shadow-xs' : 'bg-slate-50 dark:bg-slate-800/50 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300'}`}
                                                         >
                                                             <Gift size={16} className="mx-auto mb-1 text-pink-500"/>
                                                             <span className="text-[9px] uppercase tracking-wide block">Feliz Aniversário</span>
@@ -4115,7 +4115,7 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                                             onClick={() => {
                                                                 setActiveTemplateType('oracao');
                                                             }}
-                                                            className={`p-3 rounded-2xl border text-center transition-all cursor-pointer ${activeTemplateType === 'oracao' ? 'bg-emerald-50 border-emerald-300 text-emerald-700 font-extrabold shadow-xs' : 'bg-slate-50 border-slate-150 text-slate-600'}`}
+                                                            className={`p-3 rounded-2xl border text-center transition-all cursor-pointer ${activeTemplateType === 'oracao' ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-300 dark:border-emerald-800/70 text-emerald-700 dark:text-emerald-300 font-extrabold shadow-xs' : 'bg-slate-50 dark:bg-slate-800/50 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300'}`}
                                                         >
                                                             <Heart size={16} className="mx-auto mb-1 text-rose-500"/>
                                                             <span className="text-[9px] uppercase tracking-wide block">Estudo / Clamor</span>
@@ -4125,7 +4125,7 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                                             onClick={() => {
                                                                 setActiveTemplateType('aviso');
                                                             }}
-                                                            className={`p-3 rounded-2xl border text-center transition-all cursor-pointer ${activeTemplateType === 'aviso' ? 'bg-emerald-50 border-emerald-300 text-emerald-700 font-extrabold shadow-xs' : 'bg-slate-50 border-slate-150 text-slate-600'}`}
+                                                            className={`p-3 rounded-2xl border text-center transition-all cursor-pointer ${activeTemplateType === 'aviso' ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-300 dark:border-emerald-800/70 text-emerald-700 dark:text-emerald-300 font-extrabold shadow-xs' : 'bg-slate-50 dark:bg-slate-800/50 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300'}`}
                                                         >
                                                             <Megaphone size={16} className="mx-auto mb-1 text-blue-500"/>
                                                             <span className="text-[9px] uppercase tracking-wide block">Aviso Geral</span>
@@ -4133,13 +4133,13 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                                     </div>
 
                                                     {/* Template configuration panel */}
-                                                    <div className="bg-slate-50 p-4 rounded-xl border border-slate-100 flex flex-col gap-3">
+                                                    <div className="bg-slate-50 dark:bg-slate-800/50 p-4 rounded-xl border border-slate-100 dark:border-slate-800 flex flex-col gap-3">
                                                         <div>
-                                                            <label className="text-[9px] font-extrabold text-slate-500 block mb-0.5">Destinatário (Membro ou Aluno)</label>
+                                                            <label className="text-[9px] font-extrabold text-slate-500 dark:text-slate-400 block mb-0.5">Destinatário (Membro ou Aluno)</label>
                                                             <select
                                                                 value={templateSelectedAlunoId}
                                                                 onChange={e => setTemplateSelectedAlunoId(e.target.value)}
-                                                                className="w-full p-2 bg-white rounded-lg border border-slate-200 text-xs font-bold text-slate-700 shadow-xs outline-none"
+                                                                className="w-full p-2 bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 shadow-xs outline-none"
                                                             >
                                                                 <option value="">-- Escolher Aluno --</option>
                                                                 {alunosDaTurma.map(a => (
@@ -4150,15 +4150,15 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
 
                                                         {activeTemplateType === 'lembrete' && (
                                                             <div>
-                                                                <label className="text-[9px] font-extrabold text-slate-500 block mb-0.5">Assunto da Aula de Amanhã</label>
-                                                                <input type="text" placeholder="Ex: O Caráter do Cristão..." value={templateTemaCustom} onChange={e => setTemplateTemaCustom(e.target.value)} className="w-full p-2 bg-white rounded-lg border border-slate-200 text-xs outline-none shadow-xs"/>
+                                                                <label className="text-[9px] font-extrabold text-slate-500 dark:text-slate-400 block mb-0.5">Assunto da Aula de Amanhã</label>
+                                                                <input type="text" placeholder="Ex: O Caráter do Cristão..." value={templateTemaCustom} onChange={e => setTemplateTemaCustom(e.target.value)} className="w-full p-2 bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 text-xs outline-none shadow-xs"/>
                                                             </div>
                                                         )}
 
                                                         {(activeTemplateType === 'oracao' || activeTemplateType === 'aviso') && (
                                                             <div>
-                                                                <label className="text-[9px] font-extrabold text-slate-500 block mb-0.5">Informações e Motivo do Aviso</label>
-                                                                <input type="text" placeholder="Ex: saúde do pé, reforma do templo..." value={templateRecadoCustom} onChange={e => setTemplateRecadoCustom(e.target.value)} className="w-full p-2 bg-white rounded-lg border border-slate-200 text-xs outline-none shadow-xs"/>
+                                                                <label className="text-[9px] font-extrabold text-slate-500 dark:text-slate-400 block mb-0.5">Informações e Motivo do Aviso</label>
+                                                                <input type="text" placeholder="Ex: saúde do pé, reforma do templo..." value={templateRecadoCustom} onChange={e => setTemplateRecadoCustom(e.target.value)} className="w-full p-2 bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 text-xs outline-none shadow-xs"/>
                                                             </div>
                                                         )}
 
@@ -4181,11 +4181,11 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                                             return (
                                                                 <div className="flex flex-col gap-2.5">
                                                                     <div>
-                                                                        <label className="text-[9px] font-extrabold text-slate-500 block mb-0.5">Preview da Mensagem</label>
+                                                                        <label className="text-[9px] font-extrabold text-slate-500 dark:text-slate-400 block mb-0.5">Preview da Mensagem</label>
                                                                         <textarea 
                                                                             readOnly
                                                                             value={cText}
-                                                                            className="w-full p-2.5 bg-white rounded-lg border border-slate-200 text-xs text-slate-700 outline-none h-20 select-all resize-none shadow-inner"
+                                                                            className="w-full p-2.5 bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 text-xs text-slate-700 dark:text-slate-200 outline-none h-20 select-all resize-none shadow-inner"
                                                                         />
                                                                     </div>
 
@@ -4195,7 +4195,7 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                                                                 copyToClipboard(cText);
                                                                                 addToast("Copiado!", "success");
                                                                             }}
-                                                                            className="px-3 py-1.5 bg-slate-100 hover:bg-slate-205 text-slate-600 font-bold text-[10px] uppercase rounded-lg select-none cursor-pointer flex items-center gap-1"
+                                                                            className="px-3 py-1.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 font-bold text-[10px] uppercase rounded-lg select-none cursor-pointer flex items-center gap-1"
                                                                         >
                                                                             <Copy size={11}/> Copiar
                                                                         </button>
@@ -4230,8 +4230,8 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                         {/* Header do Módulo */}
                         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6 px-2">
                             <div>
-                                <h3 className="text-xl font-bold text-slate-800">Escala de Professores (EBD)</h3>
-                                <p className="text-xs text-slate-500 font-medium">Crie, planeje, edite e exporte o cronograma de lições e professores de forma trimestral, semestral ou anual.</p>
+                                <h3 className="text-xl font-bold text-slate-800 dark:text-slate-100">Escala de Professores (EBD)</h3>
+                                <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">Crie, planeje, edite e exporte o cronograma de lições e professores de forma trimestral, semestral ou anual.</p>
                             </div>
                             
                             <div className="flex flex-wrap items-center gap-2">
@@ -4254,7 +4254,7 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                         setLocalEscalaRows(prev => [newRow, ...prev]);
                                         addToast("Linha avulsa adicionada ao início do rascunho.", "info");
                                     }}
-                                    className="px-4 py-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-xs rounded-xl flex items-center gap-1.5 transition-colors border border-indigo-100 cursor-pointer"
+                                    className="px-4 py-2 bg-indigo-50 dark:bg-indigo-950/40 hover:bg-indigo-100 dark:hover:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 font-bold text-xs rounded-xl flex items-center gap-1.5 transition-colors border border-indigo-100 dark:border-indigo-800/70 cursor-pointer"
                                 >
                                     <Plus size={16}/> Linha Avulsa
                                 </button>
@@ -4283,12 +4283,12 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                         </div>
 
                         {/* Painel do Gerador Automático em Lote */}
-                        <div className="bg-white rounded-3xl border border-slate-200 p-5 shadow-sm mb-6 flex flex-col gap-4">
-                            <div className="flex items-center gap-2 pb-2 border-b border-slate-100">
-                                <div className="p-1.5 bg-indigo-50 rounded-lg text-indigo-600">
+                        <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm mb-6 flex flex-col gap-4">
+                            <div className="flex items-center gap-2 pb-2 border-b border-slate-100 dark:border-slate-800">
+                                <div className="p-1.5 bg-indigo-50 dark:bg-indigo-950/40 rounded-lg text-indigo-600 dark:text-indigo-400">
                                     <Calendar size={18}/>
                                 </div>
-                                <h4 className="font-bold text-sm text-slate-800">Gerador Automático de Cronogramas em Lote</h4>
+                                <h4 className="font-bold text-sm text-slate-800 dark:text-slate-100">Gerador Automático de Cronogramas em Lote</h4>
                             </div>
                             
                             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-4">
@@ -4297,7 +4297,7 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                     <select 
                                         value={escalaPeriodo} 
                                         onChange={(e) => setEscalaPeriodo(e.target.value)}
-                                        className="w-full text-xs font-medium text-slate-600 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 outline-none focus:border-indigo-500 transition-all cursor-pointer"
+                                        className="w-full text-xs font-medium text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2.5 outline-none focus:border-indigo-500 transition-all cursor-pointer"
                                     >
                                         <option value="semanal">Uma única semana (1 Domingo)</option>
                                         <option value="trimestral">1 Trimestre (13 Domingos)</option>
@@ -4312,7 +4312,7 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                         type="date"
                                         value={generatorStartDate}
                                         onChange={(e) => setGeneratorStartDate(e.target.value)}
-                                        className="w-full text-xs font-medium text-slate-600 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 outline-none focus:border-indigo-500 transition-all cursor-pointer"
+                                        className="w-full text-xs font-medium text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 outline-none focus:border-indigo-500 transition-all cursor-pointer"
                                     />
                                 </div>
                                 
@@ -4321,7 +4321,7 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                     <select 
                                         value={generatorTurmaId}
                                         onChange={(e) => setGeneratorTurmaId(e.target.value)}
-                                        className="w-full text-xs font-medium text-slate-600 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 outline-none focus:border-indigo-500 transition-all cursor-pointer"
+                                        className="w-full text-xs font-medium text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2.5 outline-none focus:border-indigo-500 transition-all cursor-pointer"
                                     >
                                         <option value="todas">Todas as Turmas da Escola</option>
                                         {turmasFiltradas.map(t => (
@@ -4337,7 +4337,7 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                         placeholder="Ex: Vida Cristã, CPAD..."
                                         value={generatorRevista}
                                         onChange={(e) => setGeneratorRevista(e.target.value)}
-                                        className="w-full text-xs font-medium text-slate-600 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 outline-none focus:border-indigo-500 transition-all placeholder:text-slate-300"
+                                        className="w-full text-xs font-medium text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 outline-none focus:border-indigo-500 transition-all placeholder:text-slate-300"
                                     />
                                 </div>
                                 
@@ -4360,7 +4360,7 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                     placeholder="Pesquisar lição, tema ou professor..."
                                     value={escalaSearch}
                                     onChange={(e) => setEscalaSearch(e.target.value)}
-                                    className="w-full bg-white border border-slate-200 rounded-2xl py-2 pl-9 pr-4 text-xs font-medium text-slate-600 placeholder-slate-400 focus:outline-none focus:border-indigo-500 transition-all"
+                                    className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl py-2 pl-9 pr-4 text-xs font-medium text-slate-600 dark:text-slate-300 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition-all"
                                 />
                                 <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"/>
                             </div>
@@ -4370,7 +4370,7 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                 <select 
                                     value={escalaFiltroTurmaId}
                                     onChange={(e) => setEscalaFiltroTurmaId(e.target.value)}
-                                    className="w-full sm:w-56 text-xs font-medium text-slate-600 bg-white border border-slate-200 rounded-xl px-3 py-2 outline-none focus:border-indigo-500 transition-all cursor-pointer"
+                                    className="w-full sm:w-56 text-xs font-medium text-slate-600 dark:text-slate-300 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 outline-none focus:border-indigo-500 transition-all cursor-pointer"
                                 >
                                     <option value="">Todas as Turmas</option>
                                     {turmasFiltradas.map(t => (
@@ -4381,10 +4381,10 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                         </div>
 
                         {/* Tabela Planilha de Escala */}
-                        <div className="flex-1 overflow-x-auto border border-slate-200 rounded-[2rem] bg-white shadow-sm custom-scrollbar">
+                        <div className="flex-1 overflow-x-auto border border-slate-200 dark:border-slate-800 rounded-2xl bg-white dark:bg-slate-900 shadow-sm custom-scrollbar">
                             <table className="w-full border-collapse text-left min-w-[1200px]">
                                 <thead>
-                                    <tr className="bg-slate-50 border-b border-slate-200 text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                                    <tr className="bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-800 text-[10px] font-bold text-slate-400 uppercase tracking-wider">
                                         <th className="py-3 px-4 w-[130px]">
                                             <div className="flex flex-col gap-1.5 text-center items-center">
                                                 <span>Data</span>
@@ -4393,7 +4393,7 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                                     placeholder="Filtrar..." 
                                                     value={escalaColFilters.data} 
                                                     onChange={e => setEscalaColFilters({...escalaColFilters, data: e.target.value})}
-                                                    className="px-2 py-1 text-[9px] font-semibold border border-slate-200/80 rounded bg-white text-slate-700 placeholder-slate-400 focus:outline-none focus:border-indigo-500 w-full text-center"
+                                                    className="px-2 py-1 text-[9px] font-semibold border border-slate-200/80 dark:border-slate-800 rounded bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-indigo-500 w-full text-center"
                                                 />
                                             </div>
                                         </th>
@@ -4405,7 +4405,7 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                                     placeholder="Filtrar..." 
                                                     value={escalaColFilters.turma} 
                                                     onChange={e => setEscalaColFilters({...escalaColFilters, turma: e.target.value})}
-                                                    className="px-2 py-1 text-[9px] font-semibold border border-slate-200/80 rounded bg-white text-slate-700 placeholder-slate-400 focus:outline-none focus:border-indigo-500 w-full"
+                                                    className="px-2 py-1 text-[9px] font-semibold border border-slate-200/80 dark:border-slate-800 rounded bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-indigo-500 w-full"
                                                 />
                                             </div>
                                         </th>
@@ -4417,7 +4417,7 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                                     placeholder="Filtrar..." 
                                                     value={escalaColFilters.revista} 
                                                     onChange={e => setEscalaColFilters({...escalaColFilters, revista: e.target.value})}
-                                                    className="px-2 py-1 text-[9px] font-semibold border border-slate-200/80 rounded bg-white text-slate-700 placeholder-slate-400 focus:outline-none focus:border-indigo-500 w-full"
+                                                    className="px-2 py-1 text-[9px] font-semibold border border-slate-200/80 dark:border-slate-800 rounded bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-indigo-500 w-full"
                                                 />
                                             </div>
                                         </th>
@@ -4429,7 +4429,7 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                                     placeholder="Filtrar..." 
                                                     value={escalaColFilters.licao} 
                                                     onChange={e => setEscalaColFilters({...escalaColFilters, licao: e.target.value})}
-                                                    className="px-2 py-1 text-[9px] font-semibold border border-slate-200/80 rounded bg-white text-slate-700 placeholder-slate-400 focus:outline-none focus:border-indigo-500 w-full"
+                                                    className="px-2 py-1 text-[9px] font-semibold border border-slate-200/80 dark:border-slate-800 rounded bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-indigo-500 w-full"
                                                 />
                                             </div>
                                         </th>
@@ -4441,7 +4441,7 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                                     placeholder="Filtrar..." 
                                                     value={escalaColFilters.tema} 
                                                     onChange={e => setEscalaColFilters({...escalaColFilters, tema: e.target.value})}
-                                                    className="px-2 py-1 text-[9px] font-semibold border border-slate-200/80 rounded bg-white text-slate-700 placeholder-slate-400 focus:outline-none focus:border-indigo-500 w-full"
+                                                    className="px-2 py-1 text-[9px] font-semibold border border-slate-200/80 dark:border-slate-800 rounded bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-indigo-500 w-full"
                                                 />
                                             </div>
                                         </th>
@@ -4453,7 +4453,7 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                                     placeholder="Filtrar..." 
                                                     value={escalaColFilters.texto_biblico} 
                                                     onChange={e => setEscalaColFilters({...escalaColFilters, texto_biblico: e.target.value})}
-                                                    className="px-2 py-1 text-[9px] font-semibold border border-slate-200/80 rounded bg-white text-slate-700 placeholder-slate-400 focus:outline-none focus:border-indigo-500 w-full"
+                                                    className="px-2 py-1 text-[9px] font-semibold border border-slate-200/80 dark:border-slate-800 rounded bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-indigo-500 w-full"
                                                 />
                                             </div>
                                         </th>
@@ -4465,7 +4465,7 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                                     placeholder="Filtrar..." 
                                                     value={escalaColFilters.professor} 
                                                     onChange={e => setEscalaColFilters({...escalaColFilters, professor: e.target.value})}
-                                                    className="px-2 py-1 text-[9px] font-semibold border border-slate-200/80 rounded bg-white text-slate-700 placeholder-slate-400 focus:outline-none focus:border-indigo-500 w-full"
+                                                    className="px-2 py-1 text-[9px] font-semibold border border-slate-200/80 dark:border-slate-800 rounded bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-indigo-500 w-full"
                                                 />
                                             </div>
                                         </th>
@@ -4477,7 +4477,7 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                                     placeholder="Filtrar..." 
                                                     value={escalaColFilters.auxiliar} 
                                                     onChange={e => setEscalaColFilters({...escalaColFilters, auxiliar: e.target.value})}
-                                                    className="px-2 py-1 text-[9px] font-semibold border border-slate-200/80 rounded bg-white text-slate-700 placeholder-slate-400 focus:outline-none focus:border-indigo-500 w-full"
+                                                    className="px-2 py-1 text-[9px] font-semibold border border-slate-200/80 dark:border-slate-800 rounded bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-indigo-500 w-full"
                                                 />
                                             </div>
                                         </th>
@@ -4489,14 +4489,14 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                                     placeholder="Filtrar..." 
                                                     value={escalaColFilters.obs} 
                                                     onChange={e => setEscalaColFilters({...escalaColFilters, obs: e.target.value})}
-                                                    className="px-2 py-1 text-[9px] font-semibold border border-slate-200/80 rounded bg-white text-slate-700 placeholder-slate-400 focus:outline-none focus:border-indigo-500 w-full"
+                                                    className="px-2 py-1 text-[9px] font-semibold border border-slate-200/80 dark:border-slate-800 rounded bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-indigo-500 w-full"
                                                 />
                                             </div>
                                         </th>
                                         <th className="py-3 px-4 w-[100px] text-center align-top pt-4">Ações</th>
                                     </tr>
                                 </thead>
-                                <tbody className="divide-y divide-slate-100">
+                                <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                                     {filteredEscalas.map((row, idx) => {
                                         const actualIndex = localEscalaRows.findIndex(x => x === row);
                                         if (actualIndex === -1) return null;
@@ -4508,14 +4508,14 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                         };
 
                                         return (
-                                            <tr key={idx} className="hover:bg-indigo-50/20 group/row transition-all">
+                                            <tr key={idx} className="hover:bg-indigo-50/20 dark:hover:bg-indigo-950/60 group/row transition-all">
                                                 {/* DATA */}
                                                 <td className="py-3 px-3">
                                                     <input 
                                                         type="date"
                                                         value={row.data || ''}
                                                         onChange={(e) => handleRowFieldChange('data', e.target.value)}
-                                                        className="w-full text-xs font-semibold text-slate-600 bg-transparent border border-transparent group-hover/row:border-slate-200 rounded-md py-1 px-1.5 focus:bg-white focus:border-indigo-500 focus:outline-none"
+                                                        className="w-full text-xs font-semibold text-slate-600 dark:text-slate-300 bg-transparent border border-transparent group-hover/row:border-slate-200 rounded-md py-1 px-1.5 focus:bg-white focus:border-indigo-500 focus:outline-none"
                                                     />
                                                 </td>
                                                 {/* TURMA */}
@@ -4523,7 +4523,7 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                                     <select
                                                         value={row.turma_id || ''}
                                                         onChange={(e) => handleRowFieldChange('turma_id', e.target.value)}
-                                                        className="w-full text-xs font-bold text-slate-600 bg-transparent border border-transparent group-hover/row:border-slate-200 rounded-md py-1 px-1.5 focus:bg-white focus:border-indigo-500 focus:outline-none cursor-pointer"
+                                                        className="w-full text-xs font-bold text-slate-600 dark:text-slate-300 bg-transparent border border-transparent group-hover/row:border-slate-200 rounded-md py-1 px-1.5 focus:bg-white focus:border-indigo-500 focus:outline-none cursor-pointer"
                                                     >
                                                         <option value="">Selecione...</option>
                                                         {turmasFiltradas.map(t => (
@@ -4538,7 +4538,7 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                                         placeholder="Revista..."
                                                         value={row.revista || ''}
                                                         onChange={(e) => handleRowFieldChange('revista', e.target.value)}
-                                                        className="w-full text-xs font-medium text-slate-600 bg-transparent border border-transparent group-hover/row:border-slate-200 rounded-md py-1 px-1.5 focus:bg-white focus:border-indigo-500 focus:outline-none placeholder:text-slate-300"
+                                                        className="w-full text-xs font-medium text-slate-600 dark:text-slate-300 bg-transparent border border-transparent group-hover/row:border-slate-200 rounded-md py-1 px-1.5 focus:bg-white focus:border-indigo-500 focus:outline-none placeholder:text-slate-300"
                                                     />
                                                 </td>
                                                 {/* LIÇÃO */}
@@ -4548,7 +4548,7 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                                         placeholder="Lição..."
                                                         value={row.licao || ''}
                                                         onChange={(e) => handleRowFieldChange('licao', e.target.value)}
-                                                        className="w-full text-xs font-semibold text-slate-600 bg-transparent border border-transparent group-hover/row:border-slate-200 rounded-md py-1 px-1.5 focus:bg-white focus:border-indigo-500 focus:outline-none placeholder:text-slate-300"
+                                                        className="w-full text-xs font-semibold text-slate-600 dark:text-slate-300 bg-transparent border border-transparent group-hover/row:border-slate-200 rounded-md py-1 px-1.5 focus:bg-white focus:border-indigo-500 focus:outline-none placeholder:text-slate-300"
                                                     />
                                                 </td>
                                                 {/* TEMA */}
@@ -4558,7 +4558,7 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                                         placeholder="Tema da aula..."
                                                         value={row.tema || ''}
                                                         onChange={(e) => handleRowFieldChange('tema', e.target.value)}
-                                                        className="w-full text-xs font-bold text-slate-700 bg-transparent border border-transparent group-hover/row:border-slate-200 rounded-md py-1 px-1.5 focus:bg-white focus:border-indigo-500 focus:outline-none placeholder:text-slate-300"
+                                                        className="w-full text-xs font-bold text-slate-700 dark:text-slate-200 bg-transparent border border-transparent group-hover/row:border-slate-200 rounded-md py-1 px-1.5 focus:bg-white focus:border-indigo-500 focus:outline-none placeholder:text-slate-300"
                                                     />
                                                 </td>
                                                 {/* CAPÍTULO */}
@@ -4568,7 +4568,7 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                                         placeholder="Atos 1:1..."
                                                         value={row.capitulo || ''}
                                                         onChange={(e) => handleRowFieldChange('capitulo', e.target.value)}
-                                                        className="w-full text-xs font-medium text-slate-500 bg-transparent border border-transparent group-hover/row:border-slate-200 rounded-md py-1 px-1.5 focus:bg-white focus:border-indigo-500 focus:outline-none placeholder:text-slate-300"
+                                                        className="w-full text-xs font-medium text-slate-500 dark:text-slate-400 bg-transparent border border-transparent group-hover/row:border-slate-200 rounded-md py-1 px-1.5 focus:bg-white focus:border-indigo-500 focus:outline-none placeholder:text-slate-300"
                                                     />
                                                 </td>
                                                 {/* PROFESSOR TITULAR */}
@@ -4576,7 +4576,7 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                                     <select
                                                         value={row.prof_id || ''}
                                                         onChange={(e) => handleRowFieldChange('prof_id', e.target.value)}
-                                                        className="w-full text-xs font-bold text-indigo-700 bg-transparent border border-transparent group-hover/row:border-slate-200 rounded-md py-1 px-1.5 focus:bg-white focus:border-indigo-500 focus:outline-none cursor-pointer"
+                                                        className="w-full text-xs font-bold text-indigo-700 dark:text-indigo-300 bg-transparent border border-transparent group-hover/row:border-slate-200 rounded-md py-1 px-1.5 focus:bg-white focus:border-indigo-500 focus:outline-none cursor-pointer"
                                                     >
                                                         <option value="">Selecione...</option>
                                                         {db.membros?.map((m: any) => (
@@ -4589,7 +4589,7 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                                     <select
                                                         value={row.aux_id || ''}
                                                         onChange={(e) => handleRowFieldChange('aux_id', e.target.value)}
-                                                        className="w-full text-xs font-semibold text-slate-600 bg-transparent border border-transparent group-hover/row:border-slate-200 rounded-md py-1 px-1.5 focus:bg-white focus:border-indigo-500 focus:outline-none cursor-pointer"
+                                                        className="w-full text-xs font-semibold text-slate-600 dark:text-slate-300 bg-transparent border border-transparent group-hover/row:border-slate-200 rounded-md py-1 px-1.5 focus:bg-white focus:border-indigo-500 focus:outline-none cursor-pointer"
                                                     >
                                                         <option value="">Selecione...</option>
                                                         {db.membros?.map((m: any) => (
@@ -4604,7 +4604,7 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                                         placeholder="Observações..."
                                                         value={row.observacoes || ''}
                                                         onChange={(e) => handleRowFieldChange('observacoes', e.target.value)}
-                                                        className="w-full text-xs font-medium text-slate-500 bg-transparent border border-transparent group-hover/row:border-slate-200 rounded-md py-1 px-1.5 focus:bg-white focus:border-indigo-500 focus:outline-none placeholder:text-slate-300"
+                                                        className="w-full text-xs font-medium text-slate-500 dark:text-slate-400 bg-transparent border border-transparent group-hover/row:border-slate-200 rounded-md py-1 px-1.5 focus:bg-white focus:border-indigo-500 focus:outline-none placeholder:text-slate-300"
                                                     />
                                                 </td>
                                                 {/* AÇÕES DE LINHA */}
@@ -4612,14 +4612,14 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                                     <div className="flex items-center justify-center gap-1">
                                                         <button 
                                                             onClick={() => handleSaveEscalaRow(actualIndex)}
-                                                            className="p-1.5 hover:bg-emerald-50 text-emerald-600 hover:text-emerald-700 rounded-lg transition-colors cursor-pointer"
+                                                            className="p-1.5 hover:bg-emerald-50 dark:hover:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 hover:text-emerald-700 dark:hover:text-emerald-300 rounded-lg transition-colors cursor-pointer"
                                                             title="Salvar esta linha individualmente"
                                                         >
                                                             <Check size={14}/>
                                                         </button>
                                                         <button 
                                                             onClick={() => handleRemoveEscalaRow(actualIndex)}
-                                                            className="p-1.5 hover:bg-rose-50 text-rose-500 hover:text-rose-700 rounded-lg transition-colors cursor-pointer"
+                                                            className="p-1.5 hover:bg-rose-50 dark:hover:bg-rose-950/60 text-rose-500 hover:text-rose-700 dark:hover:text-rose-300 rounded-lg transition-colors cursor-pointer"
                                                             title="Excluir de vez"
                                                         >
                                                             <Trash2 size={14}/>
@@ -4632,8 +4632,8 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                     {filteredEscalas.length === 0 && (
                                         <tr>
                                             <td colSpan={10} className="py-20 text-center text-slate-400 font-medium">
-                                                <Calendar size={48} className="mx-auto mb-3 opacity-30 text-indigo-500 animate-bounce"/>
-                                                <p className="font-extrabold text-[15px] text-slate-700">A escala de professores está vazia.</p>
+                                                <Calendar size={48} className="mx-auto mb-3 opacity-30 text-indigo-500"/>
+                                                <p className="font-extrabold text-[15px] text-slate-700 dark:text-slate-200">A escala de professores está vazia.</p>
                                                 <p className="text-xs text-slate-400 mt-1 max-w-md mx-auto">Insira rascunhos de cronograma usando o Gerador Automático acima ou clique em "Linha Avulsa" para organizar as datas.</p>
                                             </td>
                                         </tr>
@@ -4674,17 +4674,14 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
             {/* AI Lesson Modal - Estudo Interativo */}
             {aiLesson && createPortal(
                 <div className="fixed inset-0 z-[11000] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-lg animate-entrance">
-                    <div className="glass-modern rounded-[2.5rem] shadow-2xl w-full max-w-5xl overflow-hidden flex flex-col max-h-[92vh] ring-1 ring-white/40 border-0 relative">
+                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl w-full max-w-5xl overflow-hidden flex flex-col max-h-[92vh] relative">
                         {/* Modal Header inside gradient wrapper */}
-                        <div className="p-6 sm:p-8 flex justify-between items-start relative overflow-hidden shrink-0 shadow-lg border-b border-white/20">
-                            <div className="absolute inset-0 bg-gradient-to-br from-indigo-700 via-blue-700 to-indigo-900 bg-[length:200%_200%] animate-pulse-glow"></div>
-                            <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-[0.15] mix-blend-overlay pointer-events-none"></div>
-                            <div className="absolute top-[-50%] left-[-50%] w-[200%] h-[200%] bg-[conic-gradient(from_90deg_at_50%_50%,rgba(0,0,0,0)_50%,rgba(255,255,255,0.15)_100%)] animate-spin mix-blend-overlay pointer-events-none" style={{ animationDuration: '10s' }} />
-                            <div className="absolute bottom-0 left-0 w-full h-2/3 bg-gradient-to-t from-black/50 to-transparent pointer-events-none"></div>
+                        <div className="p-6 sm:p-8 flex justify-between items-start relative overflow-hidden shrink-0 shadow-lg border-b border-indigo-800/40">
+                            <div className="absolute inset-0 bg-gradient-to-br from-indigo-700 via-blue-700 to-indigo-900"></div>
+                            <div className="absolute bottom-0 left-0 w-full h-2/3 bg-gradient-to-t from-black/40 to-transparent pointer-events-none"></div>
                             <div className="relative z-10 flex items-center gap-4 sm:gap-6 w-full">
-                                <div className="w-16 h-16 sm:w-20 sm:h-20 bg-white/10 backdrop-blur-xl rounded-[1.2rem] shadow-[0_0_25px_rgba(255,255,255,0.15)] border-y border-white/40 border-x border-white/10 flex items-center justify-center text-white transform -rotate-6 hover:rotate-0 transition-all duration-500 hover:scale-110 shrink-0 group relative">
-                                    <div className="absolute inset-0 rounded-[1.2rem] bg-gradient-to-tr from-white/0 to-white/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
-                                    <Sparkles size={36} className="drop-shadow-[0_4px_4px_rgba(0,0,0,0.5)] relative z-10 sm:w-10 sm:h-10 text-rose-300 animate-pulse"/>
+                                <div className="w-16 h-16 sm:w-20 sm:h-20 bg-white/15 backdrop-blur-md rounded-2xl border border-white/25 flex items-center justify-center text-white shrink-0">
+                                    <Sparkles size={36} className="relative z-10 sm:w-10 sm:h-10 text-indigo-200"/>
                                 </div>
                                 <div className="min-w-0 flex-1">
                                     <p className="text-[9px] sm:text-[10px] font-black text-white/80 uppercase tracking-[0.4em] mb-1.5 drop-shadow-md">
@@ -4700,7 +4697,7 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                     <button
                                         type="button"
                                         onClick={() => setMagazineFullscreen(prev => !prev)}
-                                        className="bg-amber-400/20 hover:bg-amber-400 text-amber-200 hover:text-slate-950 backdrop-blur-md px-3.5 py-2.5 sm:py-3 rounded-2xl font-black text-xs flex items-center gap-2 transition-all duration-300 shadow-lg border border-amber-300/30 cursor-pointer"
+                                        className="bg-amber-400/20 hover:bg-amber-400 text-amber-200 hover:text-slate-950 backdrop-blur-md px-3.5 py-2.5 sm:py-3 rounded-2xl font-black text-xs flex items-center gap-2 transition-all duration-300 shadow-lg border border-amber-300/30 dark:border-amber-800/70 cursor-pointer"
                                         title="Abrir a revista interativa em Tela Cheia para melhor visualização e leitura"
                                     >
                                         <Maximize size={16} />
@@ -4717,13 +4714,13 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                         </div>
                         
                         {aiLesson.loading ? (
-                            <div className="flex-1 overflow-y-auto custom-scrollbar flex flex-col items-center justify-center text-indigo-650 min-h-[450px] bg-slate-50/50">
-                                <div className="w-16 h-16 border-4 border-indigo-100 border-t-indigo-600 rounded-full animate-spin mb-6"></div>
-                                <p className="font-black text-base animate-pulse mb-1 animate-duration-1500">Buscando na biblioteca teológica...</p>
-                                <p className="text-xs font-medium text-slate-500 text-center">A preparar o texto áureo e a explicação dos tópicos.</p>
+                            <div className="flex-1 overflow-y-auto custom-scrollbar flex flex-col items-center justify-center text-indigo-600 dark:text-indigo-400 min-h-[450px] bg-slate-50/50 dark:bg-slate-800/50">
+                                <div className="w-16 h-16 border-4 border-indigo-100 dark:border-indigo-800/70 border-t-indigo-600 rounded-full animate-spin mb-6"></div>
+                                <p className="font-black text-base mb-1 animate-duration-1500">Buscando na biblioteca teológica...</p>
+                                <p className="text-xs font-medium text-slate-500 dark:text-slate-400 text-center">A preparar o texto áureo e a explicação dos tópicos.</p>
                             </div>
                         ) : (
-                            <div className="flex-1 overflow-y-auto custom-scrollbar bg-slate-50 flex flex-col">
+                            <div className="flex-1 overflow-y-auto custom-scrollbar bg-slate-50 dark:bg-slate-800/50 flex flex-col">
                                 <div className="flex-1">
                                     <InteractiveMagazineView 
                                         lessonText={aiLesson.text}
@@ -4752,13 +4749,13 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                                     />
                                 </div>
                                 {aiQuizText && (
-                                    <div className="p-8 bg-slate-100/50 border-t border-slate-200">
-                                        <div className="max-w-4xl mx-auto p-6 bg-rose-50/40 border-2 border-dashed border-rose-200/80 rounded-3xl animate-fadeIn">
-                                            <div className="flex items-center gap-2 text-rose-900 font-black text-xs uppercase tracking-wider mb-3">
-                                                <Sparkles size={16} className="text-rose-500 animate-bounce" />
+                                    <div className="p-8 bg-slate-100/50 dark:bg-slate-800 border-t border-slate-200 dark:border-slate-800">
+                                        <div className="max-w-4xl mx-auto p-6 bg-rose-50/40 dark:bg-rose-950/40 border-2 border-dashed border-rose-200/80 dark:border-rose-800/70 rounded-3xl animate-fadeIn">
+                                            <div className="flex items-center gap-2 text-rose-900 dark:text-rose-200 font-black text-xs uppercase tracking-wider mb-3">
+                                                <Sparkles size={16} className="text-rose-500" />
                                                 <span>Dinâmica Pedagógica & Quiz do Professor (IA)</span>
                                             </div>
-                                            <div className="text-slate-700 whitespace-pre-wrap font-sans text-xs leading-relaxed bg-white/95 p-4 rounded-xl border border-rose-100/50">
+                                            <div className="text-slate-700 dark:text-slate-200 whitespace-pre-wrap font-sans text-xs leading-relaxed bg-white/95 dark:bg-slate-900 p-4 rounded-xl border border-rose-100/50 dark:border-rose-800/70">
                                                 {aiQuizText}
                                             </div>
                                         </div>
@@ -4767,16 +4764,16 @@ const ModuleEBD = ({ isProfessorOnly = false }: ModuleEBDProps) => {
                             </div>
                         )}
                         
-                        <div className="p-6 border-t border-white/30 bg-white/60 backdrop-blur-md flex flex-wrap gap-3 justify-end items-center shrink-0">
+                        <div className="p-6 border-t border-white/30 dark:border-slate-800 bg-white/60 dark:bg-slate-900 backdrop-blur-md flex flex-wrap gap-3 justify-end items-center shrink-0">
                             {!aiLesson.loading && (
                                 <>
                                     {aiLesson.rawLicao && (
                                         <button
                                             onClick={() => handleGenerateLessonPlan(aiLesson.rawLicao, false, true)}
-                                            className="px-4 py-2.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 font-black text-[10px] uppercase tracking-wider rounded-xl border border-indigo-200/80 transition-all flex items-center gap-1.5 cursor-pointer"
+                                            className="px-4 py-2.5 bg-indigo-50 dark:bg-indigo-950/40 hover:bg-indigo-100 dark:hover:bg-indigo-950/60 text-indigo-800 dark:text-indigo-300 font-black text-[10px] uppercase tracking-wider rounded-xl border border-indigo-200/80 dark:border-indigo-800/70 transition-all flex items-center gap-1.5 cursor-pointer"
                                             title="Aprofundar e regerar o conteúdo da revista com base nos dados cadastrados da lição"
                                         >
-                                            <RefreshCw size={14} className="text-indigo-600" /> Aprofundar / Regerar Revista
+                                            <RefreshCw size={14} className="text-indigo-600 dark:text-indigo-400" /> Aprofundar / Regerar Revista
                                         </button>
                                     )}
                                     <button 
@@ -4799,9 +4796,9 @@ Gere em formatação simples e amigável.`;
                                             }
                                         }}
                                         disabled={aiGeneratingQuiz}
-                                        className="px-4 py-2.5 bg-rose-50 hover:bg-rose-100 disabled:bg-slate-100 text-rose-750 disabled:text-slate-400 font-black text-[10px] uppercase tracking-wider rounded-xl border border-rose-200/60 transition-all flex items-center gap-1.5 cursor-pointer"
+                                        className="px-4 py-2.5 bg-rose-50 dark:bg-rose-950/40 hover:bg-rose-100 dark:hover:bg-rose-950/60 disabled:bg-slate-100 text-rose-700 dark:text-rose-300 disabled:text-slate-400 font-black text-[10px] uppercase tracking-wider rounded-xl border border-rose-200/60 dark:border-rose-800/70 transition-all flex items-center gap-1.5 cursor-pointer"
                                     >
-                                        <Sparkles size={14} className="text-rose-500 animate-pulse" /> {aiGeneratingQuiz ? "Gerando Dinâmica..." : "Gerar Dinâmica + Quiz (IA)"}
+                                        <Sparkles size={14} className="text-rose-500" /> {aiGeneratingQuiz ? "Gerando Dinâmica..." : "Gerar Dinâmica + Quiz (IA)"}
                                     </button>
 
                                     <button 
@@ -4810,7 +4807,7 @@ Gere em formatação simples e amigável.`;
                                             navigator.clipboard.writeText(copyText);
                                             addToast("Resumo formatado p/ WhatsApp copiado!", "success");
                                         }}
-                                        className="px-4 py-2.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-750 font-black text-[10px] uppercase tracking-wider rounded-xl border border-emerald-200/60 transition-all flex items-center gap-1.5 cursor-pointer"
+                                        className="px-4 py-2.5 bg-emerald-50 dark:bg-emerald-950/40 hover:bg-emerald-100 dark:hover:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 font-black text-[10px] uppercase tracking-wider rounded-xl border border-emerald-200/60 dark:border-emerald-800/70 transition-all flex items-center gap-1.5 cursor-pointer"
                                         title="Copiar resumo curto com emojis para grupos de classe"
                                     >
                                         <Smartphone size={14} className="text-emerald-500" /> Copiar para WhatsApp
@@ -4844,12 +4841,12 @@ Gere em formatação simples e amigável.`;
                                             doc.save(`estudo_ebd_licao_${aiLesson.licao}.pdf`);
                                             addToast("Guia de Estudo em PDF baixado com sucesso!", "success");
                                         }}
-                                        className="px-4 py-2.5 bg-blue-50 hover:bg-blue-100 text-blue-750 font-black text-[10px] uppercase tracking-wider rounded-xl border border-blue-200/60 transition-all flex items-center gap-1.5 cursor-pointer"
+                                        className="px-4 py-2.5 bg-blue-50 dark:bg-blue-950/40 hover:bg-blue-100 dark:hover:bg-blue-950/60 text-blue-700 dark:text-blue-300 font-black text-[10px] uppercase tracking-wider rounded-xl border border-blue-200/60 dark:border-blue-800/70 transition-all flex items-center gap-1.5 cursor-pointer"
                                     >
                                         <Download size={14} className="text-blue-500" /> Salvar PDF
                                     </button>
 
-                                    <Button onClick={() => { navigator.clipboard.writeText(aiLesson.text); addToast("Estudo completo copiado!", "success"); }} variant="secondary" className="shadow-sm border-slate-300 text-[10px] font-black uppercase"><Copy size={16}/> Copiar Completo</Button>
+                                    <Button onClick={() => { navigator.clipboard.writeText(aiLesson.text); addToast("Estudo completo copiado!", "success"); }} variant="secondary" className="shadow-sm border-slate-300 dark:border-slate-700 text-[10px] font-black uppercase"><Copy size={16}/> Copiar Completo</Button>
                                 </>
                             )}
                             <Button onClick={() => { setAiLesson(null); setAiQuizText(''); }} variant="primary" className="shadow-indigo-500/30 px-8 text-[10px] font-black uppercase">Concluir</Button>
@@ -4872,14 +4869,14 @@ Gere em formatação simples e amigável.`;
                     defaultHeight={670}
                     footer={
                         <div className="flex justify-end gap-3 w-full">
-                            <Button type="button" onClick={() => setChamadaModalOpen(false)} variant="ghost" className="border border-slate-200 bg-white hover:bg-slate-50 text-slate-700">Cancelar</Button>
+                            <Button type="button" onClick={() => setChamadaModalOpen(false)} variant="ghost" className="border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200">Cancelar</Button>
                             <Button type="button" onClick={(e) => handleSaveChamada(e as any)} variant="primary" className="shadow-indigo-500/25 px-8">Salvar Frequência</Button>
                         </div>
                     }
                 >
                     <div className="space-y-6 text-left">
                         {/* Inputs de Configuração da Lição Ministrada */}
-                        <div className="bg-white/60 p-4 sm:p-5 rounded-3xl border border-white/80 shadow-sm space-y-4">
+                        <div className="bg-white/60 dark:bg-slate-900 p-4 sm:p-5 rounded-3xl border border-white/80 dark:border-slate-800 shadow-sm space-y-4">
                             <h4 className="text-xs font-black text-indigo-950 uppercase tracking-wider">Dados da Lição de EBD</h4>
                             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                                 <FormInput
@@ -4907,10 +4904,10 @@ Gere em formatação simples e amigável.`;
                         </div>
 
                         {/* Tabela de Alunos com Chamada Dinâmica */}
-                        <div className="bg-white/60 p-4 sm:p-5 rounded-3xl border border-white/80 shadow-sm">
+                        <div className="bg-white/60 dark:bg-slate-900 p-4 sm:p-5 rounded-3xl border border-white/80 dark:border-slate-800 shadow-sm">
                             <div className="flex justify-between items-center mb-4">
                                 <h4 className="text-xs font-black text-slate-400 uppercase tracking-widest flex items-center gap-1.5"><Users size={14} className="text-indigo-500" /> Alunos Matriculados</h4>
-                                <span className="text-[10px] font-black bg-emerald-50 text-emerald-700 border border-emerald-100 px-2 py-0.5 rounded-md">
+                                <span className="text-[10px] font-black bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-100 dark:border-emerald-800/70 px-2 py-0.5 rounded-md">
                                     Presentes hoje: {Object.values(studentAttendanceMap).filter((st: any) => st.presente).length}
                                 </span>
                             </div>
@@ -4954,17 +4951,17 @@ Gere em formatação simples e amigável.`;
                                     };
 
                                     return (
-                                        <div key={aluno.id} className={`p-3 rounded-2xl border transition-all flex items-center justify-between ${cur.presente ? 'bg-indigo-50/40 border-indigo-250' : 'bg-slate-50/50 border-slate-200/60'}`}>
+                                        <div key={aluno.id} className={`p-3 rounded-2xl border transition-all flex items-center justify-between ${cur.presente ? 'bg-indigo-50/40 dark:bg-indigo-950/40 border-indigo-300 dark:border-indigo-800/70' : 'bg-slate-50/50 dark:bg-slate-800/50 border-slate-200/60 dark:border-slate-800'}`}>
                                             <div className="flex items-center gap-2.5">
                                                 <button
                                                     type="button"
                                                     onClick={() => toggleProp('presente')}
-                                                    className={`w-5 h-5 rounded-md border flex items-center justify-center transition-all cursor-pointer ${cur.presente ? 'bg-indigo-600 border-indigo-600 text-white' : 'border-slate-300 bg-white hover:border-slate-400'}`}
+                                                    className={`w-5 h-5 rounded-md border flex items-center justify-center transition-all cursor-pointer ${cur.presente ? 'bg-indigo-600 border-indigo-600 text-white' : 'border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-slate-400'}`}
                                                 >
                                                     {cur.presente && <Check size={12} strokeWidth={3} />}
                                                 </button>
                                                 <div>
-                                                    <p className={`text-xs font-black transition-colors ${cur.presente ? 'text-indigo-950' : 'text-slate-500'}`}>{aluno.nome}</p>
+                                                    <p className={`text-xs font-black transition-colors ${cur.presente ? 'text-indigo-950' : 'text-slate-500 dark:text-slate-400'}`}>{aluno.nome}</p>
                                                     <span className="text-[9px] text-slate-400 font-bold">Matrícula EBD</span>
                                                 </div>
                                             </div>
@@ -4974,7 +4971,7 @@ Gere em formatação simples e amigável.`;
                                                 <button
                                                     type="button"
                                                     onClick={() => toggleProp('trouxeBiblia')}
-                                                    className={`p-1.5 rounded-lg border text-[10px] font-black flex items-center gap-1 transition-all cursor-pointer ${cur.trouxeBiblia ? 'bg-emerald-50 border-emerald-200 text-emerald-700 shadow-xs' : 'bg-white border-slate-200 text-slate-400 hover:border-slate-350'}`}
+                                                    className={`p-1.5 rounded-lg border text-[10px] font-black flex items-center gap-1 transition-all cursor-pointer ${cur.trouxeBiblia ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800/70 text-emerald-700 dark:text-emerald-300 shadow-xs' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-400 hover:border-slate-300 dark:hover:border-slate-600'}`}
                                                     title="Trouxe Bíblia Sagrada"
                                                 >
                                                     📖 <span className="hidden sm:inline">Bíblia</span>
@@ -4982,7 +4979,7 @@ Gere em formatação simples e amigável.`;
                                                 <button
                                                     type="button"
                                                     onClick={() => toggleProp('trouxeRevista')}
-                                                    className={`p-1.5 rounded-lg border text-[10px] font-black flex items-center gap-1 transition-all cursor-pointer ${cur.trouxeRevista ? 'bg-blue-50 border-blue-200 text-blue-700 shadow-xs' : 'bg-white border-slate-200 text-slate-400 hover:border-slate-350'}`}
+                                                    className={`p-1.5 rounded-lg border text-[10px] font-black flex items-center gap-1 transition-all cursor-pointer ${cur.trouxeRevista ? 'bg-blue-50 dark:bg-blue-950/40 border-blue-200 dark:border-blue-800/70 text-blue-700 dark:text-blue-300 shadow-xs' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-400 hover:border-slate-300 dark:hover:border-slate-600'}`}
                                                     title="Trouxe Revista de Lição"
                                                 >
                                                     📚 <span className="hidden sm:inline">Revista</span>
@@ -4990,7 +4987,7 @@ Gere em formatação simples e amigável.`;
                                                 <button
                                                     type="button"
                                                     onClick={() => toggleProp('oferta')}
-                                                    className={`p-1.5 rounded-lg border text-[10px] font-black flex items-center gap-1 transition-all cursor-pointer ${cur.oferta ? 'bg-amber-50 border-amber-200 text-amber-700 shadow-xs' : 'bg-white border-slate-200 text-slate-400 hover:border-slate-350'}`}
+                                                    className={`p-1.5 rounded-lg border text-[10px] font-black flex items-center gap-1 transition-all cursor-pointer ${cur.oferta ? 'bg-amber-50 dark:bg-amber-950/40 border-amber-200 dark:border-amber-800/70 text-amber-700 dark:text-amber-300 shadow-xs' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-400 hover:border-slate-300 dark:hover:border-slate-600'}`}
                                                     title="Contribuição de Oferta para Classe"
                                                 >
                                                     🪙 <span className="hidden sm:inline">Oferta</span>
@@ -5027,30 +5024,30 @@ Gere em formatação simples e amigável.`;
                     <div className="space-y-6 text-left font-sans">
                         {/* Cartões de Indicadores Chave de Frequência */}
                         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                            <div className="bg-indigo-50/50 border border-indigo-100/60 rounded-2xl p-4 text-center">
+                            <div className="bg-indigo-50/50 dark:bg-indigo-950/40 border border-indigo-100/60 dark:border-indigo-800/70 rounded-2xl p-4 text-center">
                                 <p className="text-[10px] font-black text-indigo-500 uppercase tracking-wider">Presenças</p>
-                                <h4 className="text-3xl font-black text-indigo-800 mt-1">{getStudentStats(selectedAlunoForHistory.id).presencas}</h4>
-                                <span className="text-[9px] text-slate-500 font-bold block mt-1">/{getStudentStats(selectedAlunoForHistory.id).totalAulas} aulas</span>
+                                <h4 className="text-3xl font-black text-indigo-800 dark:text-indigo-300 mt-1">{getStudentStats(selectedAlunoForHistory.id).presencas}</h4>
+                                <span className="text-[9px] text-slate-500 dark:text-slate-400 font-bold block mt-1">/{getStudentStats(selectedAlunoForHistory.id).totalAulas} aulas</span>
                             </div>
-                            <div className="bg-emerald-50/50 border border-emerald-100/60 rounded-2xl p-4 text-center">
-                                <p className="text-[10px] font-black text-emerald-600 uppercase tracking-wider">Bíblias</p>
-                                <h4 className="text-3xl font-black text-emerald-800 mt-1">{getStudentStats(selectedAlunoForHistory.id).biblias}</h4>
-                                <span className="text-[9px] text-slate-500 font-bold block mt-1">Trouxe nas aulas</span>
+                            <div className="bg-emerald-50/50 dark:bg-emerald-950/40 border border-emerald-100/60 dark:border-emerald-800/70 rounded-2xl p-4 text-center">
+                                <p className="text-[10px] font-black text-emerald-600 dark:text-emerald-400 uppercase tracking-wider">Bíblias</p>
+                                <h4 className="text-3xl font-black text-emerald-800 dark:text-emerald-300 mt-1">{getStudentStats(selectedAlunoForHistory.id).biblias}</h4>
+                                <span className="text-[9px] text-slate-500 dark:text-slate-400 font-bold block mt-1">Trouxe nas aulas</span>
                             </div>
-                            <div className="bg-blue-50/50 border border-blue-105/60 rounded-2xl p-4 text-center">
-                                <p className="text-[10px] font-black text-blue-600 uppercase tracking-wider">Revistas</p>
-                                <h4 className="text-3xl font-black text-blue-800 mt-1">{getStudentStats(selectedAlunoForHistory.id).revistas}</h4>
-                                <span className="text-[9px] text-slate-500 font-bold block mt-1">Estudou a lição</span>
+                            <div className="bg-blue-50/50 dark:bg-blue-950/40 border border-blue-105/60 rounded-2xl p-4 text-center">
+                                <p className="text-[10px] font-black text-blue-600 dark:text-blue-400 uppercase tracking-wider">Revistas</p>
+                                <h4 className="text-3xl font-black text-blue-800 dark:text-blue-300 mt-1">{getStudentStats(selectedAlunoForHistory.id).revistas}</h4>
+                                <span className="text-[9px] text-slate-500 dark:text-slate-400 font-bold block mt-1">Estudou a lição</span>
                             </div>
-                            <div className="bg-amber-50/50 border border-amber-105/60 rounded-2xl p-4 text-center">
-                                <p className="text-[10px] font-black text-amber-600 uppercase tracking-wider">Ofertas</p>
-                                <h4 className="text-3xl font-black text-amber-800 mt-1">{getStudentStats(selectedAlunoForHistory.id).ofertas}</h4>
-                                <span className="text-[9px] text-slate-500 font-bold block mt-1">Aulas ofertadas</span>
+                            <div className="bg-amber-50/50 dark:bg-amber-950/40 border border-amber-105/60 rounded-2xl p-4 text-center">
+                                <p className="text-[10px] font-black text-amber-600 dark:text-amber-400 uppercase tracking-wider">Ofertas</p>
+                                <h4 className="text-3xl font-black text-amber-800 dark:text-amber-300 mt-1">{getStudentStats(selectedAlunoForHistory.id).ofertas}</h4>
+                                <span className="text-[9px] text-slate-500 dark:text-slate-400 font-bold block mt-1">Aulas ofertadas</span>
                             </div>
                         </div>
 
                         {/* Desempenho e Medalhas de Aproveitamento */}
-                        <div className="bg-white/60 border border-white/80 rounded-3xl p-5 flex flex-col sm:flex-row items-center gap-5 shadow-xs text-left">
+                        <div className="bg-white/60 dark:bg-slate-900 border border-white/80 dark:border-slate-800 rounded-3xl p-5 flex flex-col sm:flex-row items-center gap-5 shadow-xs text-left">
                             <div className="relative w-24 h-24 flex items-center justify-center shrink-0 mx-auto sm:mx-0">
                                 <svg className="absolute w-full h-full transform -rotate-90">
                                     <circle cx="48" cy="48" r="40" stroke="#e2e8f0" strokeWidth="8" fill="transparent" />
@@ -5061,18 +5058,18 @@ Gere em formatação simples e amigável.`;
                                 <span className="text-xl font-extrabold text-indigo-950 font-['Outfit']">{getStudentStats(selectedAlunoForHistory.id).taxaPresenca}%</span>
                             </div>
                             <div className="flex-1">
-                                <h4 className="font-extrabold text-slate-800 text-sm">Status Dominical: {
+                                <h4 className="font-extrabold text-slate-800 dark:text-slate-100 text-sm">Status Dominical: {
                                     getStudentStats(selectedAlunoForHistory.id).taxaPresenca >= 90 ? '🏅 Aluno Ouro' :
                                     getStudentStats(selectedAlunoForHistory.id).taxaPresenca >= 75 ? '🥈 Aluno Prata' :
                                     getStudentStats(selectedAlunoForHistory.id).taxaPresenca >= 50 ? '🥉 Aluno Integrado' : '🌱 Aluno Iniciante'
                                 }</h4>
-                                <p className="text-xs text-slate-500 mt-1 leading-relaxed">Considerando a assiduidade histórica na leitura doutrinária das lições, pontualidade e engajamento geral no trimestre corrente.</p>
+                                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">Considerando a assiduidade histórica na leitura doutrinária das lições, pontualidade e engajamento geral no trimestre corrente.</p>
                             </div>
                         </div>
 
                         {/* Registro Fino de Lições Ministradas */}
-                        <div className="bg-white/60 border border-white/80 rounded-3xl p-5 shadow-xs text-left">
-                            <h4 className="text-xs font-black text-slate-400 uppercase tracking-widest mb-4 flex items-center gap-1.5"><Calendar size={14} className="text-slate-500" /> Histórico de Presenças</h4>
+                        <div className="bg-white/60 dark:bg-slate-900 border border-white/80 dark:border-slate-800 rounded-3xl p-5 shadow-xs text-left">
+                            <h4 className="text-xs font-black text-slate-400 uppercase tracking-widest mb-4 flex items-center gap-1.5"><Calendar size={14} className="text-slate-500 dark:text-slate-400" /> Histórico de Presenças</h4>
                             <div className="space-y-2 max-h-[25vh] overflow-y-auto custom-scrollbar pr-1">
                                 {(db.ebd?.licoes || []).filter(l => {
                                     const t = turmasFiltradas.find(tf=>tf.id===l.turma_id);
@@ -5080,16 +5077,16 @@ Gere em formatação simples e amigável.`;
                                 }).map(licao => {
                                     const det = licao.detalhes_chamada?.[selectedAlunoForHistory.id];
                                     return (
-                                        <div key={licao.id} className="p-3 bg-white/70 border border-slate-100 rounded-2xl flex items-center justify-between hover:border-slate-250 transition-all font-sans text-left">
+                                        <div key={licao.id} className="p-3 bg-white/70 dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-2xl flex items-center justify-between hover:border-slate-300 dark:hover:border-slate-600 transition-all font-sans text-left">
                                             <div>
-                                                <p className="font-extrabold text-xs text-slate-800">{licao.revista || 'Revista EBD'}</p>
+                                                <p className="font-extrabold text-xs text-slate-800 dark:text-slate-100">{licao.revista || 'Revista EBD'}</p>
                                                 <p className="text-[9px] text-slate-400 font-bold">{licao.licao_numero || 'Lição'} • {formatDateLocal(licao.data)}</p>
                                             </div>
                                             <div className="flex items-center gap-2">
                                                 {det?.presente ? (
-                                                    <span className="px-2.5 py-0.5 bg-emerald-50 text-emerald-750 font-black text-[9px] uppercase tracking-wider rounded-md border border-emerald-100">✔ Presente</span>
+                                                    <span className="px-2.5 py-0.5 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 font-black text-[9px] uppercase tracking-wider rounded-md border border-emerald-100 dark:border-emerald-800/70">✔ Presente</span>
                                                 ) : (
-                                                    <span className="px-2.5 py-0.5 bg-rose-50 text-rose-750 font-black text-[9px] uppercase tracking-wider rounded-md border border-rose-100">❌ Ausente</span>
+                                                    <span className="px-2.5 py-0.5 bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 font-black text-[9px] uppercase tracking-wider rounded-md border border-rose-100 dark:border-rose-800/70">❌ Ausente</span>
                                                 )}
                                                 {det?.trouxeBiblia && <span className="text-xs select-none" title="Trouxe Bíblia">📖</span>}
                                                 {det?.trouxeRevista && <span className="text-xs select-none" title="Trouxe Revista">📚</span>}
@@ -5132,14 +5129,14 @@ Gere em formatação simples e amigável.`;
                                     href="https://escolabiblicadominical.org"
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="text-[11px] font-black text-amber-600 hover:text-amber-700 flex items-center gap-1 underline"
+                                    className="text-[11px] font-black text-amber-600 dark:text-amber-400 hover:text-amber-700 dark:hover:text-amber-300 flex items-center gap-1 underline"
                                 >
                                     <ExternalLink size={12} /> Abrir https://escolabiblicadominical.org
                                 </a>
                             </div>
                             <div className="flex gap-2">
                                 {selectedCpadMagazine && (
-                                    <Button type="button" onClick={() => setSelectedCpadMagazine(null)} variant="ghost" className="border border-slate-200">
+                                    <Button type="button" onClick={() => setSelectedCpadMagazine(null)} variant="ghost" className="border border-slate-200 dark:border-slate-800">
                                         Voltar ao Acervo
                                     </Button>
                                 )}
@@ -5160,7 +5157,7 @@ Gere em formatação simples e amigável.`;
                                     className={`px-3.5 py-2 rounded-xl text-xs font-black transition cursor-pointer flex items-center gap-1.5 ${
                                         acervoViewTab === 'acervo'
                                             ? 'bg-rose-600 text-white shadow-sm'
-                                            : 'bg-white/10 hover:bg-white/20 text-slate-200'
+                                            : 'bg-white/10 dark:bg-slate-900 hover:bg-white/20 dark:hover:bg-slate-800 text-slate-200'
                                     }`}
                                 >
                                     <BookOpen size={14} />
@@ -5178,7 +5175,7 @@ Gere em formatação simples e amigável.`;
                                     className={`px-3.5 py-2 rounded-xl text-xs font-black transition cursor-pointer flex items-center gap-1.5 ${
                                         acervoViewTab === 'escolabiblica_search'
                                             ? 'bg-amber-500 text-slate-950 shadow-sm'
-                                            : 'bg-white/10 hover:bg-white/20 text-amber-200'
+                                            : 'bg-white/10 dark:bg-slate-900 hover:bg-white/20 dark:hover:bg-slate-800 text-amber-200'
                                     }`}
                                 >
                                     <Search size={14} />
@@ -5191,7 +5188,7 @@ Gere em formatação simples e amigável.`;
                                     className={`px-3.5 py-2 rounded-xl text-xs font-black transition cursor-pointer flex items-center gap-1.5 ${
                                         acervoViewTab === 'escolabiblica_site'
                                             ? 'bg-emerald-500 text-slate-950 shadow-sm'
-                                            : 'bg-white/10 hover:bg-white/20 text-emerald-200'
+                                            : 'bg-white/10 dark:bg-slate-900 hover:bg-white/20 dark:hover:bg-slate-800 text-emerald-200'
                                     }`}
                                 >
                                     <Globe size={14} />
@@ -5244,11 +5241,11 @@ Gere em formatação simples e amigável.`;
                                     </div>
                                 </div>
 
-                                <div className="bg-white rounded-3xl border border-slate-200 shadow-md overflow-hidden h-[560px] flex flex-col">
+                                <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-md overflow-hidden h-[560px] flex flex-col">
                                     <iframe
                                         src="https://escolabiblicadominical.org"
                                         title="Escola Bíblica Dominical - escolabiblicadominical.org"
-                                        className="w-full flex-1 border-0 bg-white"
+                                        className="w-full flex-1 border-0 bg-white dark:bg-slate-900"
                                         sandbox="allow-same-origin allow-scripts allow-popups allow-forms"
                                     />
                                 </div>
@@ -5256,17 +5253,17 @@ Gere em formatação simples e amigável.`;
                         ) : acervoViewTab === 'escolabiblica_search' ? (
                             /* ABA 2: BUSCADOR ONLINE DE REVISTAS, CAPAS E CONTEÚDOS EM https://escolabiblicadominical.org */
                             <div className="space-y-5 animate-fadeIn">
-                                <div className="bg-gradient-to-br from-amber-50 via-orange-50/60 to-white p-5 rounded-3xl border border-amber-200 shadow-xs space-y-4">
+                                <div className="bg-gradient-to-br from-amber-50 dark:from-amber-950/40 via-orange-50/60 dark:via-orange-950/30 to-white dark:to-slate-900 p-5 rounded-3xl border border-amber-200 dark:border-amber-800/70 shadow-xs space-y-4">
                                     <div className="flex flex-wrap items-center justify-between gap-2">
                                         <div className="flex items-center gap-2.5">
                                             <span className="p-2.5 bg-amber-600 text-white rounded-xl shadow-xs">
                                                 <Globe size={18} />
                                             </span>
                                             <div>
-                                                <h4 className="text-xs font-black text-slate-900 uppercase tracking-wider">
+                                                <h4 className="text-xs font-black text-slate-900 dark:text-slate-100 uppercase tracking-wider">
                                                     Banco de Dados Online: https://escolabiblicadominical.org
                                                 </h4>
-                                                <p className="text-[11px] text-slate-600 font-medium">
+                                                <p className="text-[11px] text-slate-600 dark:text-slate-300 font-medium">
                                                     Busque revistas, capas trimestrais, lições, tópicos e subsídios diretamente em escolabiblicadominical.org para gerar a revista interativa.
                                                 </p>
                                             </div>
@@ -5282,7 +5279,7 @@ Gere em formatação simples e amigável.`;
 
                                     <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
                                         <div className="sm:col-span-5">
-                                            <label className="text-[10px] font-black uppercase text-slate-600 block mb-1">
+                                            <label className="text-[10px] font-black uppercase text-slate-600 dark:text-slate-300 block mb-1">
                                                 Buscar Revista, Tema, Trimestre ou Lição no Site
                                             </label>
                                             <input
@@ -5291,11 +5288,11 @@ Gere em formatação simples e amigável.`;
                                                 onChange={(e) => setEbdOrgQuery(e.target.value)}
                                                 onKeyDown={(e) => e.key === 'Enter' && handleSearchEbdOrgPortal()}
                                                 placeholder="Ex: Lição 1, Promessas de Deus, Atos, Jovens..."
-                                                className="w-full px-3.5 py-2 bg-white border border-amber-300 rounded-xl text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-500"
+                                                className="w-full px-3.5 py-2 bg-white dark:bg-slate-900 border border-amber-300 dark:border-amber-800/70 rounded-xl text-xs font-bold text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500"
                                             />
                                         </div>
                                         <div className="sm:col-span-4">
-                                            <label className="text-[10px] font-black uppercase text-slate-600 block mb-1">
+                                            <label className="text-[10px] font-black uppercase text-slate-600 dark:text-slate-300 block mb-1">
                                                 Ou Link Direto de escolabiblicadominical.org (Opcional)
                                             </label>
                                             <input
@@ -5303,7 +5300,7 @@ Gere em formatação simples e amigável.`;
                                                 value={ebdOrgSpecificUrl}
                                                 onChange={(e) => setEbdOrgSpecificUrl(e.target.value)}
                                                 placeholder="https://escolabiblicadominical.org/..."
-                                                className="w-full px-3.5 py-2 bg-white border border-amber-300 rounded-xl text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-500"
+                                                className="w-full px-3.5 py-2 bg-white dark:bg-slate-900 border border-amber-300 dark:border-amber-800/70 rounded-xl text-xs font-bold text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500"
                                             />
                                         </div>
                                         <div className="sm:col-span-3 flex items-end">
@@ -5321,42 +5318,42 @@ Gere em formatação simples e amigável.`;
                                 </div>
 
                                 {ebdOrgSearching ? (
-                                    <div className="p-10 text-center bg-white rounded-3xl border border-slate-200 space-y-3">
-                                        <RefreshCw size={28} className="text-amber-600 animate-spin mx-auto" />
-                                        <p className="text-xs font-bold text-slate-600">
+                                    <div className="p-10 text-center bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 space-y-3">
+                                        <RefreshCw size={28} className="text-amber-600 dark:text-amber-400 animate-spin mx-auto" />
+                                        <p className="text-xs font-bold text-slate-600 dark:text-slate-300">
                                             Consultando https://escolabiblicadominical.org para buscar revistas, capas e subsídios...
                                         </p>
                                     </div>
                                 ) : (
                                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-h-[52vh] overflow-y-auto custom-scrollbar pr-1">
                                         {ebdOrgArticles.map((art: any, idx: number) => (
-                                            <div key={art.id || idx} className="bg-white border border-amber-200/90 hover:border-amber-400 rounded-3xl p-4 shadow-xs hover:shadow-md transition-all flex flex-col justify-between gap-3">
+                                            <div key={art.id || idx} className="bg-white dark:bg-slate-900 border border-amber-200/90 dark:border-amber-800/70 hover:border-amber-400 rounded-3xl p-4 shadow-xs hover:shadow-md transition-all flex flex-col justify-between gap-3">
                                                 <div className="flex gap-3.5 items-start">
                                                     <img
                                                         src={art.capa || 'https://images.unsplash.com/photo-1504052434569-70ad58565b90?auto=format&fit=crop&w=800&q=80'}
                                                         alt={art.titulo}
-                                                        className="w-20 h-28 object-cover rounded-2xl shadow-sm border border-slate-200 shrink-0"
+                                                        className="w-20 h-28 object-cover rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 shrink-0"
                                                         referrerPolicy="no-referrer"
                                                     />
                                                     <div className="space-y-1.5 flex-1 min-w-0">
-                                                        <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-amber-100 text-amber-900 font-black text-[9px] uppercase rounded-md">
+                                                        <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-amber-100 dark:bg-amber-950/60 text-amber-900 dark:text-amber-200 font-black text-[9px] uppercase rounded-md">
                                                             <Globe size={10} /> escolabiblicadominical.org
                                                         </span>
-                                                        <h5 className="text-xs font-black text-slate-900 leading-snug line-clamp-2">
+                                                        <h5 className="text-xs font-black text-slate-900 dark:text-slate-100 leading-snug line-clamp-2">
                                                             {art.titulo}
                                                         </h5>
-                                                        <p className="text-[11px] text-slate-600 line-clamp-3 leading-relaxed">
+                                                        <p className="text-[11px] text-slate-600 dark:text-slate-300 line-clamp-3 leading-relaxed">
                                                             {art.resumo}
                                                         </p>
                                                     </div>
                                                 </div>
 
-                                                <div className="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-slate-100">
+                                                <div className="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-slate-100 dark:border-slate-800">
                                                     <a
                                                         href={art.url || 'https://escolabiblicadominical.org'}
                                                         target="_blank"
                                                         rel="noopener noreferrer"
-                                                        className="text-[10px] font-bold text-indigo-700 hover:text-indigo-900 flex items-center gap-1"
+                                                        className="text-[10px] font-bold text-indigo-700 dark:text-indigo-300 hover:text-indigo-900 flex items-center gap-1"
                                                     >
                                                         <ExternalLink size={11} /> Abrir Fonte no Site
                                                     </a>
@@ -5380,7 +5377,7 @@ Gere em formatação simples e amigável.`;
                                                                     descricao: art.resumo
                                                                 });
                                                             }}
-                                                            className="px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 font-black text-[10px] uppercase rounded-xl transition cursor-pointer"
+                                                            className="px-2.5 py-1.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 font-black text-[10px] uppercase rounded-xl transition cursor-pointer"
                                                         >
                                                             13 Lições
                                                         </button>
@@ -5402,22 +5399,22 @@ Gere em formatação simples e amigável.`;
                         ) : (
                         <>
                         {/* Barra de Pesquisa e Gerador Completo por Revista / Tema Central, Nº e Título da Lição, Editora e Autor */}
-                        <div className="bg-gradient-to-r from-rose-50/90 via-indigo-50/60 to-white p-5 rounded-3xl border border-rose-200/80 shadow-xs space-y-4">
+                        <div className="bg-gradient-to-r from-rose-50/90 dark:from-rose-950/40 via-indigo-50/60 dark:via-indigo-950/30 to-white dark:to-slate-900 p-5 rounded-3xl border border-rose-200/80 dark:border-rose-800/70 shadow-xs space-y-4">
                             <div className="flex items-center justify-between flex-wrap gap-2">
                                 <div className="flex items-center gap-2.5">
                                     <span className="p-2.5 bg-gradient-to-br from-rose-600 to-indigo-700 text-white rounded-xl shadow-xs">
                                         <BookOpen size={18} />
                                     </span>
                                     <div>
-                                        <h4 className="text-xs font-black text-slate-900 uppercase tracking-wider">
+                                        <h4 className="text-xs font-black text-slate-900 dark:text-slate-100 uppercase tracking-wider">
                                             Buscador & Gerador Automático de Revistas da EBD (Integrado a escolabiblicadominical.org)
                                         </h4>
-                                        <p className="text-[11px] text-slate-600 font-medium">
+                                        <p className="text-[11px] text-slate-600 dark:text-slate-300 font-medium">
                                             Informe o Nome da Revista / Tema Central, Número e Título da Lição, Editora e Autor para buscar capas e conteúdos online em escolabiblicadominical.org.
                                         </p>
                                     </div>
                                 </div>
-                                <span className="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-black uppercase">
+                                <span className="px-2.5 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 text-[10px] font-black uppercase">
                                     ✓ escolabiblicadominical.org + Bíblia ARC + 24 Cap. CGADB
                                 </span>
                             </div>
@@ -5425,7 +5422,7 @@ Gere em formatação simples e amigável.`;
                             {/* Grade de Campos Solicitados: Revista/Tema Central, Nº da Lição, Título da Lição, Editora, Autor e Público */}
                             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3">
                                 <div className="lg:col-span-5">
-                                    <label className="text-[10px] font-black uppercase text-slate-600 block mb-1">
+                                    <label className="text-[10px] font-black uppercase text-slate-600 dark:text-slate-300 block mb-1">
                                         1. Nome da Revista / Tema Central *
                                     </label>
                                     <input
@@ -5434,18 +5431,18 @@ Gere em formatação simples e amigável.`;
                                         value={cpadSearchQuery}
                                         onChange={(e) => setCpadSearchQuery(e.target.value)}
                                         onKeyDown={(e) => e.key === 'Enter' && handleSearchCpadWithAI()}
-                                        className="w-full px-3.5 py-2 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-rose-500 shadow-2xs"
+                                        className="w-full px-3.5 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-bold text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-rose-500 shadow-2xs"
                                     />
                                 </div>
 
                                 <div className="lg:col-span-2">
-                                    <label className="text-[10px] font-black uppercase text-slate-600 block mb-1">
+                                    <label className="text-[10px] font-black uppercase text-slate-600 dark:text-slate-300 block mb-1">
                                         2. Nº da Lição
                                     </label>
                                     <select
                                         value={cpadLicaoNum}
                                         onChange={(e) => setCpadLicaoNum(e.target.value)}
-                                        className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-black text-indigo-800 focus:outline-none focus:ring-2 focus:ring-rose-500"
+                                        className="w-full px-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-black text-indigo-800 dark:text-indigo-300 focus:outline-none focus:ring-2 focus:ring-rose-500"
                                     >
                                         {Array.from({ length: 14 }, (_, i) => (
                                             <option key={i + 1} value={`${i + 1}`}>Lição {i + 1}</option>
@@ -5454,7 +5451,7 @@ Gere em formatação simples e amigável.`;
                                 </div>
 
                                 <div className="lg:col-span-5">
-                                    <label className="text-[10px] font-black uppercase text-slate-600 block mb-1">
+                                    <label className="text-[10px] font-black uppercase text-slate-600 dark:text-slate-300 block mb-1">
                                         3. Título da Lição (Opcional p/ Trimestre)
                                     </label>
                                     <input
@@ -5462,18 +5459,18 @@ Gere em formatação simples e amigável.`;
                                         placeholder="Ex: A Realidade da Promessa Divina, O Fruto do Espírito..."
                                         value={cpadTituloLicao}
                                         onChange={(e) => setCpadTituloLicao(e.target.value)}
-                                        className="w-full px-3.5 py-2 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-rose-500 shadow-2xs"
+                                        className="w-full px-3.5 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-bold text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-rose-500 shadow-2xs"
                                     />
                                 </div>
 
                                 <div className="lg:col-span-3">
-                                    <label className="text-[10px] font-black uppercase text-slate-600 block mb-1">
+                                    <label className="text-[10px] font-black uppercase text-slate-600 dark:text-slate-300 block mb-1">
                                         4. Editora / Fonte Online
                                     </label>
                                     <select
                                         value={cpadEditora}
                                         onChange={(e) => setCpadEditora(e.target.value)}
-                                        className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-rose-500"
+                                        className="w-full px-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-bold text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-rose-500"
                                     >
                                         <option value="CPAD">📚 CPAD + escolabiblicadominical.org</option>
                                         <option value="escolabiblicadominical.org">🌐 escolabiblicadominical.org (Portal EBD)</option>
@@ -5485,7 +5482,7 @@ Gere em formatação simples e amigável.`;
                                 </div>
 
                                 <div className="lg:col-span-4">
-                                    <label className="text-[10px] font-black uppercase text-slate-600 block mb-1">
+                                    <label className="text-[10px] font-black uppercase text-slate-600 dark:text-slate-300 block mb-1">
                                         5. Autor / Comentarista
                                     </label>
                                     <input
@@ -5493,18 +5490,18 @@ Gere em formatação simples e amigável.`;
                                         placeholder="Ex: Pr. Elienai Cabral, Pr. Esequias Soares, Pr. José Gonçalves..."
                                         value={cpadAutor}
                                         onChange={(e) => setCpadAutor(e.target.value)}
-                                        className="w-full px-3.5 py-2 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-rose-500 shadow-2xs"
+                                        className="w-full px-3.5 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-bold text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-rose-500 shadow-2xs"
                                     />
                                 </div>
 
                                 <div className="lg:col-span-2">
-                                    <label className="text-[10px] font-black uppercase text-slate-600 block mb-1">
+                                    <label className="text-[10px] font-black uppercase text-slate-600 dark:text-slate-300 block mb-1">
                                         6. Classe / Público
                                     </label>
                                     <select
                                         value={cpadAudienceFilter}
                                         onChange={(e) => setCpadAudienceFilter(e.target.value)}
-                                        className="w-full px-2.5 py-2 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-700"
+                                        className="w-full px-2.5 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200"
                                     >
                                         <option value="todos">👥 Todos</option>
                                         <option value="Adultos">👨‍👩‍👧‍👦 Adultos</option>
@@ -5544,45 +5541,45 @@ Gere em formatação simples e amigável.`;
                         {selectedCpadMagazine ? (
                             <div className="space-y-5 animate-fadeIn">
                                 {/* Banner da Revista Selecionada */}
-                                <div className="bg-white border border-slate-200 rounded-3xl p-5 shadow-sm flex flex-col sm:flex-row gap-5 items-start">
+                                <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 shadow-sm flex flex-col sm:flex-row gap-5 items-start">
                                     <img
                                         src={selectedCpadMagazine.capa || 'https://images.unsplash.com/photo-1504052434569-70ad58565b90?auto=format&fit=crop&w=800&q=80'}
                                         alt={selectedCpadMagazine.titulo}
-                                        className="w-24 h-32 object-cover rounded-2xl shadow-md border border-slate-100 shrink-0 mx-auto sm:mx-0"
+                                        className="w-24 h-32 object-cover rounded-2xl shadow-md border border-slate-100 dark:border-slate-800 shrink-0 mx-auto sm:mx-0"
                                     />
                                     <div className="flex-1 space-y-2 text-left">
                                         <div className="flex flex-wrap items-center gap-2">
-                                            <span className="px-2.5 py-0.5 bg-rose-50 text-rose-750 font-black text-[9px] uppercase tracking-wider rounded-md border border-rose-100">
+                                            <span className="px-2.5 py-0.5 bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 font-black text-[9px] uppercase tracking-wider rounded-md border border-rose-100 dark:border-rose-800/70">
                                                 {selectedCpadMagazine.editora || cpadEditora || 'CPAD'} • {selectedCpadMagazine.publico || 'Adultos'}
                                             </span>
-                                            <span className="px-2.5 py-0.5 bg-indigo-50 text-indigo-750 font-black text-[9px] uppercase tracking-wider rounded-md border border-indigo-100">
+                                            <span className="px-2.5 py-0.5 bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 font-black text-[9px] uppercase tracking-wider rounded-md border border-indigo-100 dark:border-indigo-800/70">
                                                 {selectedCpadMagazine.declaracaoCap || 'Declaração de Fé CGADB'}
                                             </span>
                                         </div>
-                                        <h3 className="text-base font-black text-slate-900">{selectedCpadMagazine.titulo}</h3>
-                                        <p className="text-xs text-slate-600 font-bold">{selectedCpadMagazine.subtitulo}</p>
+                                        <h3 className="text-base font-black text-slate-900 dark:text-slate-100">{selectedCpadMagazine.titulo}</h3>
+                                        <p className="text-xs text-slate-600 dark:text-slate-300 font-bold">{selectedCpadMagazine.subtitulo}</p>
                                         {(selectedCpadMagazine.comentarista || cpadAutor) && (
-                                            <p className="text-[11px] text-indigo-700 font-bold">
+                                            <p className="text-[11px] text-indigo-700 dark:text-indigo-300 font-bold">
                                                 ✍️ Autor / Comentarista: {selectedCpadMagazine.comentarista || cpadAutor}
                                             </p>
                                         )}
-                                        <p className="text-xs text-slate-500 leading-relaxed">{selectedCpadMagazine.descricao}</p>
+                                        <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">{selectedCpadMagazine.descricao}</p>
                                     </div>
                                 </div>
 
                                 {/* Painel de Lançamento em Lote para Turma */}
-                                <div className="bg-indigo-50/70 border border-indigo-150 rounded-3xl p-5 space-y-3">
+                                <div className="bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800/70 rounded-3xl p-5 space-y-3">
                                     <div className="flex items-center gap-2">
-                                        <Calendar size={16} className="text-indigo-600" />
+                                        <Calendar size={16} className="text-indigo-600 dark:text-indigo-400" />
                                         <h4 className="text-xs font-black text-indigo-950 uppercase tracking-wider">Lançar as 13 Lições no Cronograma de uma Turma</h4>
                                     </div>
                                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
                                         <div>
-                                            <label className="text-[10px] font-black uppercase text-indigo-900 tracking-wider block mb-1">Turma Destino</label>
+                                            <label className="text-[10px] font-black uppercase text-indigo-900 dark:text-indigo-200 tracking-wider block mb-1">Turma Destino</label>
                                             <select
                                                 value={targetTurmaForBatchImport}
                                                 onChange={(e) => setTargetTurmaForBatchImport(e.target.value)}
-                                                className="w-full px-3 py-2 bg-white border border-indigo-200 rounded-xl text-xs font-bold text-slate-800 focus:outline-none"
+                                                className="w-full px-3 py-2 bg-white dark:bg-slate-900 border border-indigo-200 dark:border-indigo-800/70 rounded-xl text-xs font-bold text-slate-800 dark:text-slate-100 focus:outline-none"
                                             >
                                                 <option value="">Selecione a Turma...</option>
                                                 {turmasFiltradas.map((t: any) => (
@@ -5591,12 +5588,12 @@ Gere em formatação simples e amigável.`;
                                             </select>
                                         </div>
                                         <div>
-                                            <label className="text-[10px] font-black uppercase text-indigo-900 tracking-wider block mb-1">Data do 1º Domingo</label>
+                                            <label className="text-[10px] font-black uppercase text-indigo-900 dark:text-indigo-200 tracking-wider block mb-1">Data do 1º Domingo</label>
                                             <input
                                                 type="date"
                                                 value={batchImportStartDate}
                                                 onChange={(e) => setBatchImportStartDate(e.target.value)}
-                                                className="w-full px-3 py-2 bg-white border border-indigo-200 rounded-xl text-xs font-bold text-slate-800 focus:outline-none"
+                                                className="w-full px-3 py-2 bg-white dark:bg-slate-900 border border-indigo-200 dark:border-indigo-800/70 rounded-xl text-xs font-bold text-slate-800 dark:text-slate-100 focus:outline-none"
                                             />
                                         </div>
                                         <button
@@ -5614,25 +5611,25 @@ Gere em formatação simples e amigável.`;
                                 {/* Lista das 13 Lições */}
                                 <div className="space-y-3">
                                     <div className="flex justify-between items-center">
-                                        <h4 className="text-xs font-black text-slate-500 uppercase tracking-widest flex items-center gap-1.5">
+                                        <h4 className="text-xs font-black text-slate-500 dark:text-slate-400 uppercase tracking-widest flex items-center gap-1.5">
                                             <BookOpen size={14} className="text-rose-500" /> Grade das 13 Lições Trimestrais ({selectedCpadMagazine.editora || cpadEditora || 'CPAD'})
                                         </h4>
-                                        <span className="text-[10px] font-black bg-rose-50 text-rose-700 px-2 py-0.5 rounded-md border border-rose-100">
+                                        <span className="text-[10px] font-black bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 px-2 py-0.5 rounded-md border border-rose-100 dark:border-rose-800/70">
                                             {(selectedCpadMagazine.licoes || []).length} Lições
                                         </span>
                                     </div>
 
                                     {generatingCpadCatalog ? (
-                                        <div className="p-8 text-center bg-white rounded-2xl border border-slate-100 space-y-3">
+                                        <div className="p-8 text-center bg-white dark:bg-slate-900 rounded-2xl border border-slate-100 dark:border-slate-800 space-y-3">
                                             <Sparkles size={28} className="text-rose-500 animate-spin mx-auto" />
-                                            <p className="text-xs font-bold text-slate-600">Consultando o acervo e estruturando as 13 lições da revista...</p>
+                                            <p className="text-xs font-bold text-slate-600 dark:text-slate-300">Consultando o acervo e estruturando as 13 lições da revista...</p>
                                         </div>
                                     ) : (
                                         <div className="space-y-2.5 max-h-[40vh] overflow-y-auto custom-scrollbar pr-1">
                                             {(selectedCpadMagazine.licoes || []).map((lic: any, idx: number) => (
-                                                <div key={idx} className="p-4 bg-white border border-slate-200/80 rounded-2xl hover:border-rose-300 transition-all shadow-xs space-y-2">
+                                                <div key={idx} className="p-4 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl hover:border-rose-300 dark:hover:border-rose-700 transition-all shadow-xs space-y-2">
                                                     <div className="flex items-center justify-between">
-                                                        <span className="px-2 py-0.5 bg-rose-100 text-rose-800 font-black text-[10px] uppercase rounded-md">
+                                                        <span className="px-2 py-0.5 bg-rose-100 dark:bg-rose-950/60 text-rose-800 dark:text-rose-300 font-black text-[10px] uppercase rounded-md">
                                                             Lição {lic.licao_numero || idx + 1}
                                                         </span>
                                                         <button
@@ -5658,15 +5655,15 @@ Gere em formatação simples e amigável.`;
                                                             <BookOpen size={12} /> Gerar & Abrir Revista desta Lição
                                                         </button>
                                                     </div>
-                                                    <h5 className="text-xs font-black text-slate-900">{lic.titulo}</h5>
-                                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[10px] bg-slate-50 p-2.5 rounded-xl border border-slate-100">
+                                                    <h5 className="text-xs font-black text-slate-900 dark:text-slate-100">{lic.titulo}</h5>
+                                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[10px] bg-slate-50 dark:bg-slate-800/50 p-2.5 rounded-xl border border-slate-100 dark:border-slate-800">
                                                         <div>
-                                                            <span className="font-black text-rose-700 block">Texto Áureo:</span>
-                                                            <p className="text-slate-600 italic">"{lic.texto_aureo}"</p>
+                                                            <span className="font-black text-rose-700 dark:text-rose-300 block">Texto Áureo:</span>
+                                                            <p className="text-slate-600 dark:text-slate-300 italic">"{lic.texto_aureo}"</p>
                                                         </div>
                                                         <div>
-                                                            <span className="font-black text-indigo-700 block">Verdade Prática:</span>
-                                                            <p className="text-slate-600 italic">"{lic.verdade_pratica}"</p>
+                                                            <span className="font-black text-indigo-700 dark:text-indigo-300 block">Verdade Prática:</span>
+                                                            <p className="text-slate-600 dark:text-slate-300 italic">"{lic.verdade_pratica}"</p>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -5681,19 +5678,19 @@ Gere em formatação simples e amigável.`;
                                 {/* Se houver resultados da pesquisa com IA */}
                                 {cpadSearchResults.length > 0 && (
                                     <div className="space-y-3">
-                                        <h4 className="text-xs font-black text-rose-600 uppercase tracking-widest flex items-center gap-1.5">
+                                        <h4 className="text-xs font-black text-rose-600 dark:text-rose-400 uppercase tracking-widest flex items-center gap-1.5">
                                             <Sparkles size={14} /> Resultados Encontrados no Acervo CPAD pela IA
                                         </h4>
                                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                             {cpadSearchResults.map((mag: any, i: number) => (
-                                                <div key={mag.id || i} className="bg-white border border-rose-200 rounded-2xl p-4 hover:shadow-md transition-all flex gap-3 text-left">
+                                                <div key={mag.id || i} className="bg-white dark:bg-slate-900 border border-rose-200 dark:border-rose-800/70 rounded-2xl p-4 hover:shadow-md transition-all flex gap-3 text-left">
                                                     <img src={mag.capa} alt={mag.titulo} className="w-16 h-22 object-cover rounded-xl shadow-xs border shrink-0" />
                                                     <div className="flex-1 space-y-1.5">
-                                                        <span className="px-2 py-0.5 bg-rose-50 text-rose-700 font-black text-[8px] uppercase rounded">
+                                                        <span className="px-2 py-0.5 bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 font-black text-[8px] uppercase rounded">
                                                             {mag.publico} • {mag.trimestre}
                                                         </span>
-                                                        <h5 className="text-xs font-black text-slate-900 line-clamp-1">{mag.titulo}</h5>
-                                                        <p className="text-[10px] text-slate-500 line-clamp-2">{mag.subtitulo}</p>
+                                                        <h5 className="text-xs font-black text-slate-900 dark:text-slate-100 line-clamp-1">{mag.titulo}</h5>
+                                                        <p className="text-[10px] text-slate-500 dark:text-slate-400 line-clamp-2">{mag.subtitulo}</p>
                                                         <button
                                                             type="button"
                                                             onClick={() => handleGenerateFullCpadMagazine(mag)}
@@ -5714,7 +5711,7 @@ Gere em formatação simples e amigável.`;
                                         <h4 className="text-xs font-black text-slate-400 uppercase tracking-widest flex items-center gap-1.5">
                                             <BookOpen size={14} className="text-indigo-500" /> Acervo Oficial de Revistas da CPAD
                                         </h4>
-                                        <span className="text-[10px] font-black bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md">
+                                        <span className="text-[10px] font-black bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 px-2 py-0.5 rounded-md">
                                             {PRESET_CPAD_MAGAZINES.filter(m => cpadAudienceFilter === 'todos' || m.publico.includes(cpadAudienceFilter)).length} Revistas
                                         </span>
                                     </div>
@@ -5723,9 +5720,9 @@ Gere em formatação simples e amigável.`;
                                         {PRESET_CPAD_MAGAZINES
                                             .filter(m => cpadAudienceFilter === 'todos' || m.publico.includes(cpadAudienceFilter))
                                             .map((mag) => (
-                                                <div key={mag.id} className="bg-white border border-slate-200/80 hover:border-indigo-300 rounded-3xl p-4 hover:shadow-md transition-all flex flex-col justify-between text-left group">
+                                                <div key={mag.id} className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-700 rounded-3xl p-4 hover:shadow-md transition-all flex flex-col justify-between text-left group">
                                                     <div className="space-y-3">
-                                                        <div className="relative overflow-hidden rounded-2xl h-36 border border-slate-100">
+                                                        <div className="relative overflow-hidden rounded-2xl h-36 border border-slate-100 dark:border-slate-800">
                                                             <img
                                                                 src={mag.capa}
                                                                 alt={mag.titulo}
@@ -5739,9 +5736,9 @@ Gere em formatação simples e amigável.`;
                                                         </div>
 
                                                         <div>
-                                                            <span className="text-[9px] font-extrabold text-indigo-600 uppercase tracking-wider block">{mag.declaracaoCap}</span>
-                                                            <h5 className="text-xs font-black text-slate-900 group-hover:text-indigo-600 transition-colors">{mag.titulo}</h5>
-                                                            <p className="text-[10px] text-slate-500 font-bold mt-0.5 line-clamp-1">{mag.subtitulo}</p>
+                                                            <span className="text-[9px] font-extrabold text-indigo-600 dark:text-indigo-400 uppercase tracking-wider block">{mag.declaracaoCap}</span>
+                                                            <h5 className="text-xs font-black text-slate-900 dark:text-slate-100 group-hover:text-indigo-600 transition-colors">{mag.titulo}</h5>
+                                                            <p className="text-[10px] text-slate-500 dark:text-slate-400 font-bold mt-0.5 line-clamp-1">{mag.subtitulo}</p>
                                                             <p className="text-[10px] text-slate-400 mt-1 line-clamp-2 leading-relaxed">{mag.descricao}</p>
                                                         </div>
                                                     </div>

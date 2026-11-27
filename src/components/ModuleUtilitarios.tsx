@@ -63,21 +63,34 @@ const ModuleUtilitarios = () => {
         {id: 2, label: 'Fornecedores', icon: Truck}
     ];
 
-    const TabButton: any = ({ item }) => (<button onClick={() => setTab(item.id)} className={`flex items-center gap-2 px-5 py-3 rounded-2xl transition-all font-bold text-sm whitespace-nowrap ${tab === item.id ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-500/30' : 'bg-white text-slate-500 hover:bg-indigo-50 hover:text-indigo-600'}`}><item.icon size={18}/> {item.label}</button>);
+    const TabButton: any = ({ item }) => (
+        <button
+            onClick={() => setTab(item.id)}
+            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl transition-all font-semibold text-xs whitespace-nowrap shrink-0 cursor-pointer ${
+                tab === item.id
+                    ? 'bg-white dark:bg-slate-900 text-indigo-700 dark:text-indigo-300 shadow-xs border border-slate-200/80 dark:border-slate-700'
+                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 border border-transparent'
+            }`}
+        >
+            <item.icon size={15} /> {item.label}
+        </button>
+    );
 
     return (
-        <div className="h-full flex flex-col space-y-6 animate-entrance">
-            <div className="flex justify-between items-center">
-                <div className="flex items-center gap-3">
-                    <div className="p-3 bg-indigo-50 rounded-2xl text-indigo-600 shadow-sm"><Settings size={28}/></div>
+        <div className="h-full flex flex-col space-y-5 animate-entrance">
+            <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex justify-between items-center">
+                <div className="flex items-center gap-3.5">
+                    <div className="w-12 h-12 rounded-xl bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 border border-indigo-100 dark:border-indigo-500/20 flex items-center justify-center shrink-0">
+                        <Settings size={24} />
+                    </div>
                     <div>
-                        <h2 className="text-3xl font-black text-slate-800 text-gradient">Utilitários Financeiros</h2>
-                        <p className="text-sm text-slate-500 font-medium">Gestão consolidada de Centros de Custo e Fornecedores.</p>
+                        <h2 className="text-2xl font-bold text-slate-900 dark:text-slate-100 tracking-tight">Utilitários Financeiros</h2>
+                        <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Gestão consolidada de Centros de Custo e Fornecedores.</p>
                     </div>
                 </div>
             </div>
             
-            <div className="glass-modern p-2 rounded-[2rem] flex overflow-x-auto custom-scrollbar gap-2 border border-white/50 w-full md:w-auto">
+            <div className="bg-slate-100/90 dark:bg-slate-800/80 p-1.5 rounded-2xl flex overflow-x-auto custom-scrollbar gap-1.5 border border-slate-200/80 dark:border-slate-700/80 w-full md:w-fit">
                 {menuItems.map(item => <TabButton key={item.id} item={item} />)}
             </div>
 
@@ -88,11 +101,11 @@ const ModuleUtilitarios = () => {
                         type="centro_custo"
                         data={ccData}
                         columns={[
-                            {header: 'Nome do Centro', key: 'nome', render: c => <span className="font-bold text-slate-700 uppercase tracking-wider">{c.nome}</span>},
-                            {header: 'Responsável', key: 'responsavel'},
-                            {header: 'Total Entradas', key: 'total_entradas', render: c => <span className="font-bold text-emerald-600">R$ {c.total_entradas.toFixed(2)}</span>},
-                            {header: 'Total Saídas', key: 'total_saidas', render: c => <span className="font-bold text-rose-600">R$ {c.total_saidas.toFixed(2)}</span>},
-                            {header: 'Balanço', key: 'saldo', render: c => <span className={`font-black px-3 py-1.5 rounded-xl text-xs uppercase tracking-wider ${c.saldo >= 0 ? 'bg-emerald-100 text-emerald-700 border border-emerald-200' : 'bg-rose-100 text-rose-700 border border-rose-200'}`}>R$ {c.saldo.toFixed(2)}</span>}
+                            {header: 'Nome do Centro', key: 'nome', render: c => <span className="font-semibold text-slate-900 dark:text-slate-100 uppercase tracking-wide">{c.nome}</span>},
+                            {header: 'Responsável', key: 'responsavel', render: c => <span className="text-slate-600 dark:text-slate-400">{c.responsavel || '-'}</span>},
+                            {header: 'Total Entradas', key: 'total_entradas', render: c => <span className="font-semibold text-emerald-600 dark:text-emerald-400 tabular-nums">R$ {c.total_entradas.toFixed(2)}</span>},
+                            {header: 'Total Saídas', key: 'total_saidas', render: c => <span className="font-semibold text-rose-600 dark:text-rose-400 tabular-nums">R$ {c.total_saidas.toFixed(2)}</span>},
+                            {header: 'Balanço', key: 'saldo', render: c => <span className={`font-bold px-2.5 py-1 rounded-lg text-xs tabular-nums border ${c.saldo >= 0 ? 'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-200/80 dark:border-emerald-500/25' : 'bg-rose-50 dark:bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-200/80 dark:border-rose-500/25'}`}>R$ {c.saldo.toFixed(2)}</span>}
                         ]}
                     />
                 )}
@@ -102,11 +115,11 @@ const ModuleUtilitarios = () => {
                         type="fornecedor" 
                         data={db.fornecedores} 
                         columns={[
-                            {header: 'Razão Social / Nome', key: 'nome', render: f => <span className="font-bold text-slate-700 uppercase tracking-wider">{f.nome}</span>}, 
-                            {header: 'CNPJ/CPF', key: 'cnpj'}, 
-                            {header: 'Contato', key: 'telefone'}, 
-                            {header: 'E-mail', key: 'email'}, 
-                            {header: 'Status', key: 'status', render: f => <span className={`text-[10px] font-bold px-2 py-1.5 rounded-lg border shadow-sm uppercase tracking-wider ${f.status === 'Ativo' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-rose-50 text-rose-700 border-rose-200'}`}>{f.status || 'Ativo'}</span>}
+                            {header: 'Razão Social / Nome', key: 'nome', render: f => <span className="font-semibold text-slate-900 dark:text-slate-100 uppercase tracking-wide">{f.nome}</span>}, 
+                            {header: 'CNPJ/CPF', key: 'cnpj', render: f => <span className="tabular-nums text-slate-600 dark:text-slate-400">{f.cnpj || '-'}</span>}, 
+                            {header: 'Contato', key: 'telefone', render: f => <span className="tabular-nums text-slate-600 dark:text-slate-400">{f.telefone || '-'}</span>}, 
+                            {header: 'E-mail', key: 'email', render: f => <span className="text-slate-600 dark:text-slate-400">{f.email || '-'}</span>}, 
+                            {header: 'Status', key: 'status', render: f => <span className={`text-[11px] font-semibold px-2.5 py-0.5 rounded-lg border ${f.status === 'Ativo' || !f.status ? 'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-200/80 dark:border-emerald-500/25' : 'bg-rose-50 dark:bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-200/80 dark:border-rose-500/25'}`}>{f.status || 'Ativo'}</span>}
                         ]} 
                     />
                 )}

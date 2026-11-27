@@ -67,223 +67,220 @@ const PortalPerfil = ({ user, db, setView }) => {
 
     return (
         <div className="max-w-6xl mx-auto space-y-6 animate-entrance pb-10">
-            {/* Header consolidado com visual robusto */}
-            <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-white/60 backdrop-blur-md p-6 rounded-[2rem] border border-slate-100 shadow-xs">
-                <div>
-                    <h2 className="text-2xl font-black text-slate-800 flex items-center gap-3">
-                        <UserCheck size={28} className="text-emerald-500" />
-                        Perfil do Membro
-                    </h2>
-                    <p className="text-xs text-slate-500 font-medium mt-1">Gerencie suas credenciais de segurança e atualize suas informações cadastrais em tempo real.</p>
+            {/* Header consolidado */}
+            <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs">
+                <div className="flex items-center gap-3.5">
+                    <div className="p-2.5 bg-emerald-50 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 rounded-xl">
+                        <UserCheck size={24} />
+                    </div>
+                    <div>
+                        <h2 className="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">Perfil do Membro</h2>
+                        <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium mt-0.5">Gerencie suas credenciais de segurança e atualize suas informações cadastrais em tempo real.</p>
+                    </div>
                 </div>
-                <button onClick={() => setView('portal_home')} className="px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl font-bold text-xs transition-all flex items-center gap-2 cursor-pointer">
+                <button onClick={() => setView('portal_home')} className="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl font-semibold text-xs transition-colors flex items-center gap-2 cursor-pointer whitespace-nowrap shrink-0">
                     <ChevronLeft size={16} /> Voltar ao Painel
                 </button>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-                {/* Painel Esquerdo (Dados de Resumo & Visuals) */}
-                <div className="lg:col-span-4 bg-white p-8 rounded-[2rem] border border-slate-100 shadow-sm flex flex-col items-center justify-between min-h-[500px] relative overflow-hidden group">
-                    <div className="absolute top-0 right-0 w-32 h-32 bg-emerald-50 rounded-bl-full pointer-events-none"></div>
-                    
-                    <div className="w-full relative z-10 text-center space-y-6 flex-1 flex flex-col justify-center">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                {/* Painel Esquerdo (Dados de Resumo) */}
+                <div className="lg:col-span-4 bg-white dark:bg-slate-900 p-6 sm:p-7 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col items-center justify-between min-h-[460px]">
+                    <div className="w-full text-center space-y-5 flex-1 flex flex-col justify-center">
                         <div className="relative inline-block mx-auto">
-                            <div className="w-28 h-28 bg-gradient-to-br from-emerald-500 to-teal-600 text-white rounded-[2rem] flex items-center justify-center font-black text-4xl mx-auto border-8 border-slate-100 shadow-xl transition-transform duration-500 group-hover:scale-105">
+                            <div className="w-24 h-24 bg-gradient-to-br from-emerald-500 to-teal-600 text-white rounded-2xl flex items-center justify-center font-extrabold text-3xl mx-auto ring-4 ring-slate-100 dark:ring-slate-800 shadow-sm">
                                 {formData.nome ? formData.nome.charAt(0) : '?'}
                             </div>
-                            <span className="absolute -bottom-1 -right-1 bg-emerald-500 border-4 border-white w-7 h-7 rounded-full flex items-center justify-center text-white" title="Status Online">
-                                <span className="w-2.5 h-2.5 bg-emerald-200 rounded-full animate-ping"></span>
-                            </span>
                         </div>
                         
                         <div>
-                            <h3 className="text-lg font-black text-slate-800 truncate px-2">{formData.nome || 'Membro do Sistema'}</h3>
-                            <p className="text-[10px] text-indigo-600 bg-indigo-50 px-3.5 py-1.5 rounded-full font-black uppercase tracking-wider inline-block mt-2 border border-indigo-100 shadow-2xs">
+                            <h3 className="text-lg font-extrabold text-slate-900 dark:text-white truncate px-2">{formData.nome || 'Membro do Sistema'}</h3>
+                            <p className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 mt-1">
                                 {user.funcao_administrativa && user.funcao_administrativa !== 'NENHUMA' ? user.funcao_administrativa : (user.cargo || 'Membro Oficial')}
                             </p>
                         </div>
 
-                        {/* Metadados do Sistema para preencher a tela */}
-                        <div className="space-y-3 pt-6 border-t border-slate-150 w-full text-left">
+                        {/* Metadados do Sistema */}
+                        <div className="space-y-3 pt-5 border-t border-slate-200/80 dark:border-slate-800 w-full text-left">
                             <div className="flex items-center justify-between text-xs py-1">
-                                <span className="font-bold text-slate-400">Congregação:</span>
-                                <span className="font-extrabold text-slate-700 bg-slate-100 px-2.5 py-0.5 rounded-md uppercase text-[10px]">
-                                    {user.congregacao_id === 'sede' || !user.congregacao_id ? 'Tempo Sede' : 'Filial Registrada'}
+                                <span className="font-semibold text-slate-500 dark:text-slate-400">Congregação</span>
+                                <span className="font-bold text-slate-800 dark:text-slate-200">
+                                    {user.congregacao_id === 'sede' || !user.congregacao_id ? 'Templo Sede' : 'Filial Registrada'}
                                 </span>
                             </div>
                             <div className="flex items-center justify-between text-xs py-1">
-                                <span className="font-bold text-slate-400">Admissão:</span>
-                                <span className="font-extrabold text-slate-600">
+                                <span className="font-semibold text-slate-500 dark:text-slate-400">Admissão</span>
+                                <span className="font-bold text-slate-700 dark:text-slate-300 tabular-nums">
                                     {user.dataAdmissao ? formatDateLocal(user.dataAdmissao) : 'Não Informada'}
                                 </span>
                             </div>
                             <div className="flex items-center justify-between text-xs py-1">
-                                <span className="font-bold text-slate-400">ID Eletrônico:</span>
-                                <span className="font-mono text-slate-400 text-[10px] truncate max-w-[140px]">{user.id}</span>
+                                <span className="font-semibold text-slate-500 dark:text-slate-400">ID Eletrônico</span>
+                                <span className="font-mono text-slate-500 dark:text-slate-400 text-[11px] truncate max-w-[140px]">{user.id}</span>
                             </div>
                         </div>
                     </div>
 
-                    <div className="w-full pt-6 border-t border-slate-100 relative z-10 text-center">
-                        <p className="text-slate-400 text-[10px] font-bold leading-relaxed">
+                    <div className="w-full pt-5 border-t border-slate-200/80 dark:border-slate-800 text-center">
+                        <p className="text-slate-500 dark:text-slate-400 text-xs leading-relaxed">
                             As atualizações de dados sensíveis devem ser protocoladas diretamente perante a secretaria administrativa de sua congregação.
                         </p>
                     </div>
                 </div>
 
-                {/* Painel Direito (Formulário Otimizado e Expandido) */}
-                <div className="lg:col-span-8 bg-white p-8 md:p-10 rounded-[2rem] border border-slate-100 shadow-sm flex flex-col justify-between">
+                {/* Painel Direito (Formulário) */}
+                <div className="lg:col-span-8 bg-white dark:bg-slate-900 p-6 sm:p-8 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col justify-between">
                     <div>
-                        <div className="mb-6">
-                            <h3 className="text-xl font-extrabold text-slate-800">Ficha Informativa & Credenciais</h3>
-                            <p className="text-xs text-slate-400 font-medium">Os campos abaixo refletem sua identificação oficial sincronizada em nuvem.</p>
+                        <div className="mb-6 pb-4 border-b border-slate-100 dark:border-slate-800">
+                            <h3 className="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">Ficha Informativa & Credenciais</h3>
+                            <p className="text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5">Os campos abaixo refletem sua identificação oficial sincronizada em nuvem.</p>
                         </div>
 
                         <form onSubmit={handleSave} className="space-y-6">
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                <div className="space-y-2 md:col-span-2">
-                                    <label className="block text-[10px] font-bold text-slate-500 uppercase tracking-widest ml-1">Nome Completo</label>
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                                <div className="space-y-1.5 md:col-span-2">
+                                    <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 ml-0.5">Nome Completo</label>
                                     <div className="relative">
                                         <input 
                                             type="text" 
                                             value={formData.nome} 
                                             onChange={e=>setFormData({...formData, nome: (e.target.value || "").toUpperCase()})} 
                                             required 
-                                            className="w-full h-12 pl-11 pr-4 rounded-xl border border-slate-200 outline-none text-xs font-black bg-slate-50/50 focus:bg-white focus:border-emerald-500 transition-all text-slate-800 uppercase shadow-inner" 
+                                            className="w-full h-11 pl-10 pr-4 rounded-xl border border-slate-200 dark:border-slate-700 outline-none text-sm font-semibold bg-slate-50/70 dark:bg-slate-800/80 focus:bg-white dark:focus:bg-slate-800 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition-all text-slate-900 dark:text-slate-100 uppercase" 
                                         />
-                                        <User size={16} className="absolute left-4 top-4 text-slate-400" />
+                                        <User size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
                                     </div>
                                 </div>
 
-                                <div className="space-y-2">
-                                    <label className="block text-[10px] font-bold text-slate-500 uppercase tracking-widest ml-1">Endereço de E-mail</label>
+                                <div className="space-y-1.5">
+                                    <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 ml-0.5">Endereço de E-mail</label>
                                     <div className="relative">
                                         <input 
                                             type="email" 
                                             value={formData.email} 
                                             onChange={e=>setFormData({...formData, email: e.target.value})} 
-                                            className="w-full h-12 pl-11 pr-4 rounded-xl border border-slate-200 outline-none text-xs font-black bg-slate-50/50 focus:bg-white focus:border-emerald-500 transition-all text-slate-800 shadow-inner" 
+                                            className="w-full h-11 pl-10 pr-4 rounded-xl border border-slate-200 dark:border-slate-700 outline-none text-sm font-semibold bg-slate-50/70 dark:bg-slate-800/80 focus:bg-white dark:focus:bg-slate-800 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition-all text-slate-900 dark:text-slate-100" 
                                         />
-                                        <Mail size={16} className="absolute left-4 top-4 text-slate-400" />
+                                        <Mail size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
                                     </div>
                                 </div>
 
-                                <div className="space-y-2">
-                                    <label className="block text-[10px] font-bold text-slate-500 uppercase tracking-widest ml-1">Telemóvel / Celular</label>
+                                <div className="space-y-1.5">
+                                    <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 ml-0.5">Telemóvel / Celular</label>
                                     <div className="relative">
                                         <input 
                                             type="text" 
                                             value={formData.telefone} 
                                             onChange={e=>setFormData({...formData, telefone: (e.target.value || "").toUpperCase()})} 
                                             placeholder="(11) 98765-4321" 
-                                            className="w-full h-12 pl-11 pr-4 rounded-xl border border-slate-200 outline-none text-xs font-black bg-slate-50/50 focus:bg-white focus:border-emerald-500 transition-all text-slate-800 uppercase shadow-inner" 
+                                            className="w-full h-11 pl-10 pr-4 rounded-xl border border-slate-200 dark:border-slate-700 outline-none text-sm font-semibold bg-slate-50/70 dark:bg-slate-800/80 focus:bg-white dark:focus:bg-slate-800 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition-all text-slate-900 dark:text-slate-100 uppercase tabular-nums" 
                                         />
-                                        <Phone size={16} className="absolute left-4 top-4 text-slate-400" />
+                                        <Phone size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
                                     </div>
                                 </div>
 
-                                <div className="space-y-2">
-                                    <label className="block text-[10px] font-bold text-slate-500 uppercase tracking-widest ml-1">Data de Nascimento</label>
+                                <div className="space-y-1.5">
+                                    <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 ml-0.5">Data de Nascimento</label>
                                     <div className="relative">
                                         <input 
                                             type="date" 
                                             value={formData.dataNascimento} 
                                             onChange={e=>setFormData({...formData, dataNascimento: e.target.value})} 
-                                            className="w-full h-12 pl-11 pr-4 rounded-xl border border-slate-200 outline-none text-xs font-black bg-slate-50/50 focus:bg-white focus:border-emerald-500 transition-all text-slate-800 shadow-inner" 
+                                            className="w-full h-11 pl-10 pr-4 rounded-xl border border-slate-200 dark:border-slate-700 outline-none text-sm font-semibold bg-slate-50/70 dark:bg-slate-800/80 focus:bg-white dark:focus:bg-slate-800 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition-all text-slate-900 dark:text-slate-100 tabular-nums" 
                                         />
-                                        <Calendar size={16} className="absolute left-4 top-4 text-slate-400" />
+                                        <Calendar size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
                                     </div>
                                 </div>
 
-                                <div className="space-y-2">
-                                    <label className="block text-[10px] font-bold text-slate-500 uppercase tracking-widest ml-1">Nova Senha do Portal</label>
+                                <div className="space-y-1.5">
+                                    <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 ml-0.5">Nova Senha do Portal</label>
                                     <div className="relative">
                                         <input 
                                             type="password" 
                                             value={formData.senha_portal} 
                                             onChange={e=>setFormData({...formData, senha_portal: e.target.value})} 
                                             required 
-                                            className="w-full h-12 pl-11 pr-4 rounded-xl border border-slate-200 outline-none text-xs font-black bg-slate-50/50 focus:bg-white focus:border-emerald-500 transition-all text-slate-800 shadow-inner" 
+                                            className="w-full h-11 pl-10 pr-4 rounded-xl border border-slate-200 dark:border-slate-700 outline-none text-sm font-semibold bg-slate-50/70 dark:bg-slate-800/80 focus:bg-white dark:focus:bg-slate-800 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition-all text-slate-900 dark:text-slate-100" 
                                         />
-                                        <Lock size={16} className="absolute left-4 top-4 text-slate-400" />
+                                        <Lock size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
                                     </div>
                                 </div>
                             </div>
 
-                            <div className="space-y-4 border-t border-slate-100 pt-6">
+                            <div className="space-y-4 border-t border-slate-200/80 dark:border-slate-800 pt-6">
                                 <div>
-                                    <h4 className="text-sm font-extrabold text-slate-800">Preferências de Notificações Push (FCM)</h4>
-                                    <p className="text-[10px] text-slate-400 font-bold uppercase tracking-wider mt-0.5">Selecione quais alertas instantâneos deseja que cheguem a seu smartphone</p>
+                                    <h4 className="text-sm font-bold text-slate-900 dark:text-white">Preferências de Notificações Push (FCM)</h4>
+                                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Selecione quais alertas instantâneos deseja que cheguem ao seu smartphone</p>
                                 </div>
-                                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                                    <label className="p-4 rounded-2xl border border-slate-150 bg-slate-50/50 hover:bg-slate-50 flex items-center justify-between cursor-pointer select-none">
+                                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                                    <label className="p-4 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/40 hover:border-emerald-300 dark:hover:border-emerald-500/40 flex items-center justify-between cursor-pointer select-none transition-colors">
                                         <div>
-                                            <span className="text-xs font-black text-slate-700 block">Minhas Escalas</span>
-                                            <span className="text-[10px] text-slate-400 font-bold uppercase tracking-wide">Escalas de voluntariado</span>
+                                            <span className="text-xs font-bold text-slate-800 dark:text-slate-100 block">Minhas Escalas</span>
+                                            <span className="text-[11px] text-slate-500 dark:text-slate-400">Escalas de voluntariado</span>
                                         </div>
                                         <input 
                                             type="checkbox" 
                                             checked={formData.notify_escala} 
                                             onChange={e => setFormData({ ...formData, notify_escala: e.target.checked })}
-                                            className="w-5 h-5 accent-emerald-500 rounded"
+                                            className="w-4 h-4 accent-emerald-600 rounded"
                                         />
                                     </label>
 
-                                    <label className="p-4 rounded-2xl border border-slate-150 bg-slate-50/50 hover:bg-slate-50 flex items-center justify-between cursor-pointer select-none">
+                                    <label className="p-4 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/40 hover:border-emerald-300 dark:hover:border-emerald-500/40 flex items-center justify-between cursor-pointer select-none transition-colors">
                                         <div>
-                                            <span className="text-xs font-black text-slate-700 block">Agenda Oficial</span>
-                                            <span className="text-[10px] text-slate-400 font-bold uppercase tracking-wide">Estudos & cultos</span>
+                                            <span className="text-xs font-bold text-slate-800 dark:text-slate-100 block">Agenda Oficial</span>
+                                            <span className="text-[11px] text-slate-500 dark:text-slate-400">Estudos e cultos</span>
                                         </div>
                                         <input 
                                             type="checkbox" 
                                             checked={formData.notify_agenda} 
                                             onChange={e => setFormData({ ...formData, notify_agenda: e.target.checked })}
-                                            className="w-5 h-5 accent-emerald-500 rounded"
+                                            className="w-4 h-4 accent-emerald-600 rounded"
                                         />
                                     </label>
 
-                                    <label className="p-4 rounded-2xl border border-slate-150 bg-slate-50/50 hover:bg-slate-50 flex items-center justify-between cursor-pointer select-none">
+                                    <label className="p-4 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/40 hover:border-emerald-300 dark:hover:border-emerald-500/40 flex items-center justify-between cursor-pointer select-none transition-colors">
                                         <div>
-                                            <span className="text-xs font-black text-slate-700 block">Eventos da Igreja</span>
-                                            <span className="text-[10px] text-slate-400 font-bold uppercase tracking-wide">Festas e conferências</span>
+                                            <span className="text-xs font-bold text-slate-800 dark:text-slate-100 block">Eventos da Igreja</span>
+                                            <span className="text-[11px] text-slate-500 dark:text-slate-400">Festas e conferências</span>
                                         </div>
                                         <input 
                                             type="checkbox" 
                                             checked={formData.notify_eventos} 
                                             onChange={e => setFormData({ ...formData, notify_eventos: e.target.checked })}
-                                            className="w-5 h-5 accent-emerald-500 rounded"
+                                            className="w-4 h-4 accent-emerald-600 rounded"
                                         />
                                     </label>
                                 </div>
 
                                 {/* Botão de Teste de Notificação Local / PWA */}
-                                <div className="p-5 mt-4 bg-gradient-to-r from-emerald-50 to-teal-50/40 border border-emerald-100 rounded-2xl">
-                                    <h4 className="text-xs font-black text-emerald-900 uppercase tracking-widest flex items-center gap-1.5 leading-none">
-                                        <Smartphone size={14} className="text-emerald-600 animate-pulse" />
+                                <div className="p-5 mt-4 bg-emerald-50/70 dark:bg-emerald-500/10 border border-emerald-200/70 dark:border-emerald-500/30 rounded-xl">
+                                    <h4 className="text-xs font-bold text-emerald-900 dark:text-emerald-300 flex items-center gap-2">
+                                        <Smartphone size={15} className="text-emerald-600 dark:text-emerald-400" />
                                         Teste de Conectividade Push
                                     </h4>
-                                    <p className="text-[11px] text-emerald-700 mt-1 font-semibold">
+                                    <p className="text-xs text-emerald-800/80 dark:text-emerald-300/80 mt-1">
                                         Verifique instantaneamente se seu dispositivo (Android, iOS ou Windows) e o navegador atual estão configurados para exibir as notificações reais da congregação.
                                     </p>
                                     <div className="mt-3.5 flex flex-wrap gap-3 items-center">
                                         <button 
                                             type="button" 
                                             onClick={handleTestNotification}
-                                            className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white text-[10px] font-black uppercase tracking-wider rounded-lg transition-transform flex items-center gap-1.5 cursor-pointer shadow-xs"
+                                            className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white text-xs font-semibold rounded-xl transition-all flex items-center gap-1.5 cursor-pointer shadow-xs"
                                         >
-                                            <Bell size={12} /> Testar Notificações
+                                            <Bell size={13} /> Testar Notificações
                                         </button>
-                                        <span className="text-[9px] font-extrabold uppercase bg-emerald-100 text-emerald-800 px-2 py-1 rounded">
+                                        <span className="text-xs font-semibold text-emerald-800 dark:text-emerald-300">
                                             Status: {typeof window !== 'undefined' && 'Notification' in window ? Notification.permission.toUpperCase() : 'NÃO SUPORTADO'}
                                         </span>
                                     </div>
                                 </div>
                             </div>
 
-                            <div className="flex gap-4 pt-6 border-t border-slate-100">
-                                <button type="button" onClick={()=>setView('portal_home')} className="flex-1 py-3.5 bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-600 font-extrabold text-xs uppercase tracking-wider rounded-xl transition-all cursor-pointer">Cancelar</button>
-                                <button type="submit" disabled={saving} className="flex-1 py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs uppercase tracking-wider rounded-xl transition-all shadow-lg hover:shadow-emerald-500/20 flex items-center justify-center gap-2 cursor-pointer">
-                                    {saving ? <Loader2 size={14} className="animate-spin" /> : <Save size={16} />}
+                            <div className="flex gap-3 pt-6 border-t border-slate-200/80 dark:border-slate-800">
+                                <button type="button" onClick={()=>setView('portal_home')} className="flex-1 py-3 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-xs rounded-xl transition-colors cursor-pointer">Cancelar</button>
+                                <button type="submit" disabled={saving} className="flex-1 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs rounded-xl transition-all shadow-xs flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50">
+                                    {saving ? <Loader2 size={15} className="animate-spin" /> : <Save size={15} />}
                                     {saving ? 'A Processar...' : 'Salvar Alterações'}
                                 </button>
                             </div>

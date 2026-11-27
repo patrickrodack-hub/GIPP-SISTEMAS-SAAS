@@ -258,21 +258,21 @@ Pastor Presidente: ${db.igreja?.pastor || 'Pastor Presidente'} (Reg. CGADB)`;
   return (
     <div id="modulo_mapa_estatistico_convencional" className="space-y-6 animate-entrance">
       {/* Header com filtros de controle */}
-      <div className="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+      <div className="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-6">
         <div className="flex items-center gap-4">
           <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-600 to-blue-700 text-white flex items-center justify-center shadow-lg shadow-indigo-600/20 shrink-0">
             <Landmark size={28} />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h2 className="text-xl font-black text-slate-800 tracking-tight">
+              <h2 className="text-xl font-black text-slate-800 dark:text-slate-100 tracking-tight">
                 Mapa Estatístico Oficial do Campo (CGADB / Convenção)
               </h2>
-              <span className="bg-indigo-100 text-indigo-800 text-[10px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider">
+              <span className="bg-indigo-100 dark:bg-indigo-950/60 text-indigo-800 dark:text-indigo-300 text-[10px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider">
                 Oficial
               </span>
             </div>
-            <p className="text-xs text-slate-500 font-medium mt-0.5">
+            <p className="text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5">
               Formulário canônico de movimentação de membros, censo ministerial e demografia para envio à Convenção Estadual e Geral.
             </p>
           </div>
@@ -282,9 +282,9 @@ Pastor Presidente: ${db.igreja?.pastor || 'Pastor Presidente'} (Reg. CGADB)`;
         <div className="flex flex-wrap items-center gap-2 shrink-0">
           <button
             onClick={handleCopySummary}
-            className="px-4 py-2.5 rounded-xl border border-slate-200 hover:border-slate-300 bg-white text-slate-700 font-bold text-xs flex items-center gap-1.5 transition-all shadow-xs cursor-pointer"
+            className="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-600 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 font-bold text-xs flex items-center gap-1.5 transition-all shadow-xs cursor-pointer"
           >
-            {copiedSummary ? <Check size={14} className="text-emerald-600" /> : <Copy size={14} />}
+            {copiedSummary ? <Check size={14} className="text-emerald-600 dark:text-emerald-400" /> : <Copy size={14} />}
             <span>{copiedSummary ? 'Copiado!' : 'Copiar Resumo p/ Ata'}</span>
           </button>
 
@@ -309,7 +309,7 @@ Pastor Presidente: ${db.igreja?.pastor || 'Pastor Presidente'} (Reg. CGADB)`;
       </div>
 
       {/* Barra de Filtros Operacionais */}
-      <div className="bg-slate-50 rounded-2xl p-4 border border-slate-200/80 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="bg-slate-50 dark:bg-slate-800/50 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div>
           <label className="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1.5">
             Exercício / Ano
@@ -317,7 +317,7 @@ Pastor Presidente: ${db.igreja?.pastor || 'Pastor Presidente'} (Reg. CGADB)`;
           <select
             value={selectedYear}
             onChange={(e) => setSelectedYear(Number(e.target.value))}
-            className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-700 outline-none focus:border-indigo-500"
+            className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs font-bold text-slate-700 dark:text-slate-200 outline-none focus:border-indigo-500"
           >
             {[currentYear - 2, currentYear - 1, currentYear, currentYear + 1].map((yr) => (
               <option key={yr} value={yr}>
@@ -334,7 +334,7 @@ Pastor Presidente: ${db.igreja?.pastor || 'Pastor Presidente'} (Reg. CGADB)`;
           <select
             value={selectedPeriod}
             onChange={(e) => setSelectedPeriod(e.target.value as any)}
-            className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-700 outline-none focus:border-indigo-500"
+            className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs font-bold text-slate-700 dark:text-slate-200 outline-none focus:border-indigo-500"
           >
             <option value="1sem">1º Semestre (Janeiro a Junho)</option>
             <option value="2sem">2º Semestre (Julho a Dezembro)</option>
@@ -349,7 +349,7 @@ Pastor Presidente: ${db.igreja?.pastor || 'Pastor Presidente'} (Reg. CGADB)`;
           <select
             value={selectedCongregacao}
             onChange={(e) => setSelectedCongregacao(e.target.value)}
-            className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-700 outline-none focus:border-indigo-500"
+            className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs font-bold text-slate-700 dark:text-slate-200 outline-none focus:border-indigo-500"
           >
             <option value="todas">Consolidado Geral do Campo (Sede + Filiais)</option>
             {congregacoes.map((c: any) => (
@@ -369,30 +369,30 @@ Pastor Presidente: ${db.igreja?.pastor || 'Pastor Presidente'} (Reg. CGADB)`;
             value={convencaoNome}
             onChange={(e) => setConvencaoNome(e.target.value)}
             placeholder="Ex: CGADB / CIEADEP"
-            className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-700 outline-none focus:border-indigo-500"
+            className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs font-bold text-slate-700 dark:text-slate-200 outline-none focus:border-indigo-500"
           />
         </div>
       </div>
 
       {/* Resumo Rápido em Cards no Painel */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-        <div className="bg-white p-5 rounded-2xl border border-slate-100 shadow-xs">
+        <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-xs">
           <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Saldo Anterior</p>
-          <h3 className="text-2xl font-black text-slate-700 mt-1">{estatisticas.saldoAnterior}</h3>
+          <h3 className="text-2xl font-black text-slate-700 dark:text-slate-200 mt-1">{estatisticas.saldoAnterior}</h3>
           <p className="text-[10px] text-slate-400 mt-0.5">Membros em comunhão</p>
         </div>
 
-        <div className="bg-white p-5 rounded-2xl border border-emerald-100 shadow-xs">
-          <p className="text-[10px] font-black text-emerald-600 uppercase tracking-widest flex items-center gap-1">
+        <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-emerald-100 dark:border-emerald-800/70 shadow-xs">
+          <p className="text-[10px] font-black text-emerald-600 dark:text-emerald-400 uppercase tracking-widest flex items-center gap-1">
             <TrendingUp size={12} /> Entradas (+{estatisticas.totalEntradas})
           </p>
-          <h3 className="text-2xl font-black text-emerald-700 mt-1">+{estatisticas.totalEntradas}</h3>
-          <p className="text-[10px] text-emerald-600 mt-0.5">{estatisticas.batismosAguas} por Batismo em Águas</p>
+          <h3 className="text-2xl font-black text-emerald-700 dark:text-emerald-300 mt-1">+{estatisticas.totalEntradas}</h3>
+          <p className="text-[10px] text-emerald-600 dark:text-emerald-400 mt-0.5">{estatisticas.batismosAguas} por Batismo em Águas</p>
         </div>
 
-        <div className="bg-white p-5 rounded-2xl border border-rose-100 shadow-xs">
-          <p className="text-[10px] font-black text-rose-600 uppercase tracking-widest">Saídas (-{estatisticas.totalSaidas})</p>
-          <h3 className="text-2xl font-black text-rose-700 mt-1">-{estatisticas.totalSaidas}</h3>
+        <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-rose-100 dark:border-rose-800/70 shadow-xs">
+          <p className="text-[10px] font-black text-rose-600 dark:text-rose-400 uppercase tracking-widest">Saídas (-{estatisticas.totalSaidas})</p>
+          <h3 className="text-2xl font-black text-rose-700 dark:text-rose-300 mt-1">-{estatisticas.totalSaidas}</h3>
           <p className="text-[10px] text-rose-500 mt-0.5">{estatisticas.cartasExpedidas} Transferências</p>
         </div>
 

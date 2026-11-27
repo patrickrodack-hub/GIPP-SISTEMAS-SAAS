@@ -194,22 +194,22 @@ export const Button = ({
     const sizeClasses = {
         sm: "px-3 py-1.5 text-xs rounded-lg gap-1.5",
         md: "px-4 py-2.5 text-sm rounded-xl gap-2",
-        lg: "px-5 py-3 text-base rounded-xl gap-2.5 font-extrabold"
+        lg: "px-5 py-3 text-[15px] rounded-xl gap-2.5 font-bold"
     };
 
     const variantClasses = { 
-        primary: "bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm hover:shadow border border-indigo-600/30 active:scale-[0.98]", 
-        secondary: "bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 active:scale-[0.98]", 
-        danger: "bg-rose-600 hover:bg-rose-700 text-white shadow-sm hover:shadow border border-rose-600/30 active:scale-[0.98]", 
-        success: "bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm hover:shadow border border-emerald-600/30 active:scale-[0.98]", 
-        warning: "bg-amber-600 hover:bg-amber-700 text-white shadow-sm hover:shadow border border-amber-600/30 active:scale-[0.98]",
-        ghost: "bg-transparent text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-slate-800 border-transparent active:scale-[0.98]",
-        outline: "bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 border border-slate-300 dark:border-slate-700 active:scale-[0.98]"
+        primary: "bg-indigo-600 hover:bg-indigo-700 text-white shadow-[0_1px_2px_rgba(15,23,42,0.08),inset_0_1px_0_rgba(255,255,255,0.16)] hover:shadow-[0_6px_16px_-4px_rgba(79,70,229,0.45)] border border-indigo-700/30 active:scale-[0.985]", 
+        secondary: "bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700/90 text-slate-700 dark:text-slate-200 border border-slate-200/90 dark:border-slate-700 shadow-[0_1px_2px_rgba(15,23,42,0.04)] active:scale-[0.985]", 
+        danger: "bg-rose-600 hover:bg-rose-700 text-white shadow-[0_1px_2px_rgba(15,23,42,0.08),inset_0_1px_0_rgba(255,255,255,0.16)] hover:shadow-[0_6px_16px_-4px_rgba(225,29,72,0.4)] border border-rose-700/30 active:scale-[0.985]", 
+        success: "bg-emerald-600 hover:bg-emerald-700 text-white shadow-[0_1px_2px_rgba(15,23,42,0.08),inset_0_1px_0_rgba(255,255,255,0.16)] hover:shadow-[0_6px_16px_-4px_rgba(5,150,105,0.4)] border border-emerald-700/30 active:scale-[0.985]", 
+        warning: "bg-amber-600 hover:bg-amber-700 text-white shadow-[0_1px_2px_rgba(15,23,42,0.08),inset_0_1px_0_rgba(255,255,255,0.16)] hover:shadow-[0_6px_16px_-4px_rgba(217,119,6,0.4)] border border-amber-700/30 active:scale-[0.985]",
+        ghost: "bg-transparent text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/90 dark:hover:bg-slate-800/80 border border-transparent active:scale-[0.985]",
+        outline: "bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 border border-slate-300/90 dark:border-slate-700 hover:border-slate-400 dark:hover:border-slate-600 shadow-[0_1px_2px_rgba(15,23,42,0.03)] active:scale-[0.985]"
     }; 
 
     return (
         <button 
-            className={`inline-flex items-center justify-center font-bold transition-all duration-150 select-none whitespace-nowrap cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:pointer-events-none ${sizeClasses[size] || sizeClasses.md} ${variantClasses[variant] || variantClasses.primary} ${className}`} 
+            className={`inline-flex items-center justify-center font-semibold tracking-[-0.01em] transition-all duration-150 select-none whitespace-nowrap cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:pointer-events-none ${sizeClasses[size] || sizeClasses.md} ${variantClasses[variant] || variantClasses.primary} ${className}`} 
             onClick={onClick} 
             disabled={disabled}
             {...props}
@@ -248,13 +248,13 @@ export const FormInput = ({
     return ( 
         <div className={`mb-4 group ${className}`}>
             {label && (
-                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5 ml-0.5 transition-colors group-focus-within:text-indigo-600 dark:group-focus-within:text-indigo-400">
+                <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 uppercase tracking-[0.08em] mb-1.5 ml-0.5 transition-colors group-focus-within:text-indigo-600 dark:group-focus-within:text-indigo-400">
                     {label} {required && <span className="text-rose-500 font-bold">*</span>}
                 </label>
             )}
             <input 
                 type={type} 
-                className={`w-full bg-slate-50 dark:bg-slate-800/80 border ${error ? 'border-rose-500 focus:ring-rose-500/20' : 'border-slate-200 dark:border-slate-700 focus:border-indigo-600 focus:ring-indigo-500/20'} rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:bg-white dark:focus:bg-slate-900 focus:outline-none focus:ring-2 transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed ${!preserveCase && type !== 'password' && type !== 'email' ? 'uppercase' : 'normal-case'}`} 
+                className={`w-full bg-white dark:bg-slate-900/90 border ${error ? 'border-rose-500 focus:border-rose-500 focus:ring-rose-500/15' : 'border-slate-200/90 dark:border-slate-700/90 hover:border-slate-300 dark:hover:border-slate-600 focus:border-indigo-500 focus:ring-indigo-500/15'} rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 shadow-[0_1px_2px_rgba(15,23,42,0.03)] focus:bg-white dark:focus:bg-slate-900 focus:outline-none focus:ring-4 transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed ${!preserveCase && type !== 'password' && type !== 'email' ? 'uppercase' : 'normal-case'}`} 
                 value={safeVal} 
                 onChange={e => {
                     let val = e.target.value;
@@ -270,9 +270,9 @@ export const FormInput = ({
                 {...props}
             />
             {error ? (
-                <p className="text-[11px] font-semibold text-rose-600 dark:text-rose-400 mt-1 ml-0.5">{error}</p>
+                <p className="text-[11px] font-semibold text-rose-600 dark:text-rose-400 mt-1.5 ml-0.5">{error}</p>
             ) : helperText ? (
-                <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 ml-0.5">{helperText}</p>
+                <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1.5 ml-0.5">{helperText}</p>
             ) : null}
         </div> 
     );
@@ -303,13 +303,13 @@ export const FormSelect = ({
     return ( 
         <div className={`mb-4 group ${className}`}>
             {label && (
-                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5 ml-0.5 transition-colors group-focus-within:text-indigo-600 dark:group-focus-within:text-indigo-400">
+                <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 uppercase tracking-[0.08em] mb-1.5 ml-0.5 transition-colors group-focus-within:text-indigo-600 dark:group-focus-within:text-indigo-400">
                     {label} {required && <span className="text-rose-500 font-bold">*</span>}
                 </label>
             )}
             <div className="relative">
                 <select 
-                    className={`w-full bg-slate-50 dark:bg-slate-800/80 border ${error ? 'border-rose-500 focus:ring-rose-500/20' : 'border-slate-200 dark:border-slate-700 focus:border-indigo-600 focus:ring-indigo-500/20'} rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-900 focus:outline-none focus:ring-2 transition-all duration-150 appearance-none cursor-pointer pr-10`} 
+                    className={`w-full bg-white dark:bg-slate-900/90 border ${error ? 'border-rose-500 focus:border-rose-500 focus:ring-rose-500/15' : 'border-slate-200/90 dark:border-slate-700/90 hover:border-slate-300 dark:hover:border-slate-600 focus:border-indigo-500 focus:ring-indigo-500/15'} rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-900 dark:text-slate-100 shadow-[0_1px_2px_rgba(15,23,42,0.03)] focus:bg-white dark:focus:bg-slate-900 focus:outline-none focus:ring-4 transition-all duration-150 appearance-none cursor-pointer pr-10`} 
                     value={safeVal} 
                     onChange={e => {
                         const val = e.target.value;
@@ -329,12 +329,14 @@ export const FormSelect = ({
                         return <option key={idx} value={val}>{lab}</option>;
                     })}
                 </select>
-                <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3.5 text-slate-400 group-hover:text-indigo-500 transition-colors"><ChevronDown size={18} /></div>
+                <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-slate-400 group-hover:text-slate-600 group-focus-within:text-indigo-500 transition-colors">
+                    <ChevronDown size={16} strokeWidth={2.2} />
+                </div>
             </div>
             {error ? (
-                <p className="text-[11px] font-semibold text-rose-600 dark:text-rose-400 mt-1 ml-0.5">{error}</p>
+                <p className="text-[11px] font-semibold text-rose-600 dark:text-rose-400 mt-1.5 ml-0.5">{error}</p>
             ) : helperText ? (
-                <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 ml-0.5">{helperText}</p>
+                <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1.5 ml-0.5">{helperText}</p>
             ) : null}
         </div> 
     );

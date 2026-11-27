@@ -824,13 +824,13 @@ function TextEditor({ initialFile }: TextEditorProps) {
 
     if (isMinimized) {
         return (
-            <div className="fixed bottom-4 right-4 z-[200] bg-white/95 backdrop-blur border border-slate-300 shadow-2xl rounded-2xl p-3 flex items-center gap-3 animate-bounce-short font-sans">
+            <div className="fixed bottom-4 right-4 z-[200] bg-white/95 dark:bg-slate-900 backdrop-blur border border-slate-300 dark:border-slate-700 shadow-2xl rounded-2xl p-3 flex items-center gap-3 animate-bounce-short font-sans">
                 <div className="w-9 h-9 bg-blue-600 text-white rounded-xl flex items-center justify-center font-bold shadow-md p-1">
                     <GippDocsIcon size={22} />
                 </div>
                 <div>
-                    <div className="font-bold text-xs text-slate-800 truncate max-w-[200px]">{fileName}</div>
-                    <div className="text-[10px] text-slate-500 font-medium">Documento Minimizado</div>
+                    <div className="font-bold text-xs text-slate-800 dark:text-slate-100 truncate max-w-[200px]">{fileName}</div>
+                    <div className="text-[10px] text-slate-500 dark:text-slate-400 font-medium">Documento Minimizado</div>
                 </div>
                 <button 
                     onClick={() => setIsMinimized(false)} 
@@ -840,7 +840,7 @@ function TextEditor({ initialFile }: TextEditorProps) {
                 </button>
                 <button 
                     onClick={() => setView('dashboard')} 
-                    className="p-1 hover:bg-slate-200 rounded-lg text-slate-500 transition-colors"
+                    className="p-1 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-lg text-slate-500 dark:text-slate-400 transition-colors"
                     title="Fechar"
                 >
                     <X size={16} />
@@ -866,7 +866,7 @@ function TextEditor({ initialFile }: TextEditorProps) {
                         }
                     : { zIndex: 9999 }
             }
-            className={`flex flex-col bg-[#f8f9fa] overflow-hidden shadow-2xl border border-slate-200 animate-entrance font-sans mx-auto relative ${getFullscreenClasses()}`}
+            className={`flex flex-col bg-[#f8f9fa] dark:bg-slate-800/50 overflow-hidden shadow-2xl border border-slate-200 dark:border-slate-800 animate-entrance font-sans mx-auto relative ${getFullscreenClasses()}`}
         >
             {/* Microsoft Word Style Initial Splash Screen Overlay */}
             <AnimatePresence>
@@ -890,7 +890,7 @@ function TextEditor({ initialFile }: TextEditorProps) {
                                 className="w-24 h-24 bg-white/10 backdrop-blur-md rounded-3xl border border-white/20 flex items-center justify-center p-4 mb-6 shadow-2xl relative group cursor-pointer"
                                 onClick={() => setShowSplashScreen(false)}
                             >
-                                <div className="absolute inset-0 rounded-3xl bg-blue-400/20 blur-xl animate-pulse"></div>
+                                <div className="absolute inset-0 rounded-3xl bg-blue-400/20 blur-xl"></div>
                                 <GippDocsIcon size={56} className="relative z-10 text-white drop-shadow-md" />
                             </motion.div>
 
@@ -904,14 +904,14 @@ function TextEditor({ initialFile }: TextEditorProps) {
                             {/* Progress Bar */}
                             <div className="w-full bg-black/30 h-2 rounded-full overflow-hidden border border-white/10 mb-3 shadow-inner">
                                 <motion.div 
-                                    className="h-full bg-gradient-to-r from-blue-300 via-white to-blue-200 rounded-full"
+                                    className="h-full bg-gradient-to-r from-blue-300 via-white dark:via-slate-900 to-blue-200 rounded-full"
                                     style={{ width: `${splashProgress}%` }}
                                     transition={{ duration: 0.15 }}
                                 />
                             </div>
 
                             <div className="text-xs text-blue-200 font-medium h-5 flex items-center justify-center gap-2">
-                                <span className="w-2 h-2 rounded-full bg-blue-300 animate-ping"></span>
+                                <span className="w-2 h-2 rounded-full bg-blue-300"></span>
                                 {splashMessages[splashMessageIndex]}
                             </div>
                         </div>
@@ -928,7 +928,7 @@ function TextEditor({ initialFile }: TextEditorProps) {
 
             {/* Top Bar (Docs style) */}
             <div 
-                className="flex items-center px-4 py-2 bg-white border-b border-slate-200 shrink-0 select-none cursor-move"
+                className="flex items-center px-4 py-2 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 shrink-0 select-none cursor-move"
                 onMouseDown={handleDragMouseDown}
             >
                 <div className="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center mr-3 shrink-0 shadow-sm p-1.5">
@@ -940,58 +940,58 @@ function TextEditor({ initialFile }: TextEditorProps) {
                             type="text" 
                             value={fileName}
                             onChange={(e) => setFileName(e.target.value)}
-                            className="font-medium text-slate-800 text-lg px-2 py-0.5 border border-transparent hover:border-slate-300 rounded focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none w-auto max-w-[300px] truncate bg-transparent transition-all"
+                            className="font-medium text-slate-800 dark:text-slate-100 text-lg px-2 py-0.5 border border-transparent hover:border-slate-300 dark:hover:border-slate-600 rounded focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none w-auto max-w-[300px] truncate bg-transparent transition-all"
                         />
-                        <div className="flex ml-4 space-x-1 text-slate-500">
-                            <button className="p-1.5 hover:bg-slate-100 rounded-full transition-colors tooltip-trigger" title="Estrela"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg></button>
-                            <button className="p-1.5 hover:bg-slate-100 rounded-full transition-colors tooltip-trigger" title="Mover para pasta"><FolderOpen size={18} /></button>
-                            <button className="p-1.5 hover:bg-slate-100 rounded-full transition-colors tooltip-trigger" title="Status do documento"><FileCheck size={18} /></button>
+                        <div className="flex ml-4 space-x-1 text-slate-500 dark:text-slate-400">
+                            <button className="p-1.5 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-colors tooltip-trigger" title="Estrela"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg></button>
+                            <button className="p-1.5 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-colors tooltip-trigger" title="Mover para pasta"><FolderOpen size={18} /></button>
+                            <button className="p-1.5 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-colors tooltip-trigger" title="Status do documento"><FileCheck size={18} /></button>
                         </div>
                     </div>
                     {/* Menus Dropdown (Estilo Windows/Office) */}
-                    <div className="flex space-x-1 mt-0.5 text-[13px] text-slate-700 gipp-docs-menu-container relative z-[100]">
+                    <div className="flex space-x-1 mt-0.5 text-[13px] text-slate-700 dark:text-slate-200 gipp-docs-menu-container relative z-[100]">
                         {/* ARQUIVO */}
                         <div className="relative">
                             <button 
-                                className={`px-2.5 py-1 rounded transition-colors ${activeMenu === 'arquivo' ? 'bg-slate-200 font-semibold text-slate-900' : 'hover:bg-slate-100'}`}
+                                className={`px-2.5 py-1 rounded transition-colors ${activeMenu === 'arquivo' ? 'bg-slate-200 dark:bg-slate-700 font-semibold text-slate-900 dark:text-slate-100' : 'hover:bg-slate-100 dark:hover:bg-slate-800'}`}
                                 onClick={() => setActiveMenu(activeMenu === 'arquivo' ? null : 'arquivo')}
                                 onMouseEnter={() => activeMenu && setActiveMenu('arquivo')}
                             >
                                 Arquivo
                             </button>
                             {activeMenu === 'arquivo' && (
-                                <div className="absolute top-full left-0 mt-1 w-60 bg-white border border-slate-200 rounded-xl shadow-2xl py-1.5 z-[200] text-xs font-sans text-slate-700 divide-y divide-slate-100 animate-in fade-in zoom-in-95 duration-100">
+                                <div className="absolute top-full left-0 mt-1 w-60 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-2xl py-1.5 z-[200] text-xs font-sans text-slate-700 dark:text-slate-200 divide-y divide-slate-100 dark:divide-slate-800 animate-in fade-in zoom-in-95 duration-100">
                                     <div className="py-1">
-                                        <button onClick={() => { setEditorHtml('<p><br/></p>'); setFileName('Novo Documento'); setEditorKey(k => k + 1); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-blue-50 hover:text-blue-700 flex items-center justify-between transition-colors">
-                                            <span className="flex items-center gap-2.5"><FileText size={15} className="text-blue-600" /> Novo Documento</span>
+                                        <button onClick={() => { setEditorHtml('<p><br/></p>'); setFileName('Novo Documento'); setEditorKey(k => k + 1); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-blue-50 dark:hover:bg-blue-950/60 hover:text-blue-700 dark:hover:text-blue-300 flex items-center justify-between transition-colors">
+                                            <span className="flex items-center gap-2.5"><FileText size={15} className="text-blue-600 dark:text-blue-400" /> Novo Documento</span>
                                             <span className="text-[10px] text-slate-400 font-mono">Ctrl+N</span>
                                         </button>
-                                        <button onClick={() => { triggerFileOpen(); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-blue-50 hover:text-blue-700 flex items-center justify-between transition-colors">
-                                            <span className="flex items-center gap-2.5"><FolderOpen size={15} className="text-amber-600" /> Abrir Arquivo...</span>
+                                        <button onClick={() => { triggerFileOpen(); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-blue-50 dark:hover:bg-blue-950/60 hover:text-blue-700 dark:hover:text-blue-300 flex items-center justify-between transition-colors">
+                                            <span className="flex items-center gap-2.5"><FolderOpen size={15} className="text-amber-600 dark:text-amber-400" /> Abrir Arquivo...</span>
                                             <span className="text-[10px] text-slate-400 font-mono">Ctrl+O</span>
                                         </button>
                                     </div>
                                     <div className="py-1">
-                                        <button onClick={() => { handleSaveFile(); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-blue-50 hover:text-blue-700 flex items-center justify-between transition-colors">
-                                            <span className="flex items-center gap-2.5"><Save size={15} className="text-emerald-600" /> Salvar (.GDOC)</span>
+                                        <button onClick={() => { handleSaveFile(); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-blue-50 dark:hover:bg-blue-950/60 hover:text-blue-700 dark:hover:text-blue-300 flex items-center justify-between transition-colors">
+                                            <span className="flex items-center gap-2.5"><Save size={15} className="text-emerald-600 dark:text-emerald-400" /> Salvar (.GDOC)</span>
                                             <span className="text-[10px] text-slate-400 font-mono">Ctrl+S</span>
                                         </button>
-                                        <button onClick={() => { exportToDocx(); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-blue-50 hover:text-blue-700 flex items-center justify-between transition-colors">
-                                            <span className="flex items-center gap-2.5"><FileBox size={15} className="text-indigo-600" /> Exportar para Word (.DOCX)</span>
+                                        <button onClick={() => { exportToDocx(); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-blue-50 dark:hover:bg-blue-950/60 hover:text-blue-700 dark:hover:text-blue-300 flex items-center justify-between transition-colors">
+                                            <span className="flex items-center gap-2.5"><FileBox size={15} className="text-indigo-600 dark:text-indigo-400" /> Exportar para Word (.DOCX)</span>
                                         </button>
                                     </div>
                                     <div className="py-1">
-                                        <button onClick={() => { handlePrint(); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-blue-50 hover:text-blue-700 flex items-center justify-between transition-colors">
-                                            <span className="flex items-center gap-2.5"><Printer size={15} className="text-slate-600" /> Imprimir Documento...</span>
+                                        <button onClick={() => { handlePrint(); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-blue-50 dark:hover:bg-blue-950/60 hover:text-blue-700 dark:hover:text-blue-300 flex items-center justify-between transition-colors">
+                                            <span className="flex items-center gap-2.5"><Printer size={15} className="text-slate-600 dark:text-slate-300" /> Imprimir Documento...</span>
                                             <span className="text-[10px] text-slate-400 font-mono">Ctrl+P</span>
                                         </button>
-                                        <button onClick={() => { setIsFullscreen(!isFullscreen); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-blue-50 hover:text-blue-700 flex items-center justify-between transition-colors">
-                                            <span className="flex items-center gap-2.5"><Maximize size={15} className="text-slate-600" /> Visualizar / Tela Cheia</span>
+                                        <button onClick={() => { setIsFullscreen(!isFullscreen); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-blue-50 dark:hover:bg-blue-950/60 hover:text-blue-700 dark:hover:text-blue-300 flex items-center justify-between transition-colors">
+                                            <span className="flex items-center gap-2.5"><Maximize size={15} className="text-slate-600 dark:text-slate-300" /> Visualizar / Tela Cheia</span>
                                             <span className="text-[10px] text-slate-400 font-mono">F11</span>
                                         </button>
                                     </div>
                                     <div className="py-1">
-                                        <button onClick={() => { setView('dashboard'); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-rose-50 hover:text-rose-700 flex items-center justify-between transition-colors text-rose-600 font-medium">
+                                        <button onClick={() => { setView('dashboard'); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-rose-50 dark:hover:bg-rose-950/60 hover:text-rose-700 dark:hover:text-rose-300 flex items-center justify-between transition-colors text-rose-600 dark:text-rose-400 font-medium">
                                             <span className="flex items-center gap-2.5"><X size={15} /> Fechar / Sair</span>
                                             <span className="text-[10px] text-rose-400 font-mono">Alt+F4</span>
                                         </button>
@@ -1003,41 +1003,41 @@ function TextEditor({ initialFile }: TextEditorProps) {
                         {/* EDITAR */}
                         <div className="relative">
                             <button 
-                                className={`px-2.5 py-1 rounded transition-colors ${activeMenu === 'editar' ? 'bg-slate-200 font-semibold text-slate-900' : 'hover:bg-slate-100'}`}
+                                className={`px-2.5 py-1 rounded transition-colors ${activeMenu === 'editar' ? 'bg-slate-200 dark:bg-slate-700 font-semibold text-slate-900 dark:text-slate-100' : 'hover:bg-slate-100 dark:hover:bg-slate-800'}`}
                                 onClick={() => setActiveMenu(activeMenu === 'editar' ? null : 'editar')}
                                 onMouseEnter={() => activeMenu && setActiveMenu('editar')}
                             >
                                 Editar
                             </button>
                             {activeMenu === 'editar' && (
-                                <div className="absolute top-full left-0 mt-1 w-56 bg-white border border-slate-200 rounded-xl shadow-2xl py-1.5 z-[200] text-xs font-sans text-slate-700 divide-y divide-slate-100 animate-in fade-in zoom-in-95 duration-100">
+                                <div className="absolute top-full left-0 mt-1 w-56 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-2xl py-1.5 z-[200] text-xs font-sans text-slate-700 dark:text-slate-200 divide-y divide-slate-100 dark:divide-slate-800 animate-in fade-in zoom-in-95 duration-100">
                                     <div className="py-1">
-                                        <button onClick={() => { formatDoc('undo'); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-blue-50 hover:text-blue-700 flex items-center justify-between transition-colors">
+                                        <button onClick={() => { formatDoc('undo'); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-blue-50 dark:hover:bg-blue-950/60 hover:text-blue-700 dark:hover:text-blue-300 flex items-center justify-between transition-colors">
                                             <span className="flex items-center gap-2.5"><Undo size={15} /> Desfazer</span>
                                             <span className="text-[10px] text-slate-400 font-mono">Ctrl+Z</span>
                                         </button>
-                                        <button onClick={() => { formatDoc('redo'); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-blue-50 hover:text-blue-700 flex items-center justify-between transition-colors">
+                                        <button onClick={() => { formatDoc('redo'); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-blue-50 dark:hover:bg-blue-950/60 hover:text-blue-700 dark:hover:text-blue-300 flex items-center justify-between transition-colors">
                                             <span className="flex items-center gap-2.5"><Redo size={15} /> Refazer</span>
                                             <span className="text-[10px] text-slate-400 font-mono">Ctrl+Y</span>
                                         </button>
                                     </div>
                                     <div className="py-1">
-                                        <button onClick={() => { formatDoc('cut'); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-blue-50 hover:text-blue-700 flex items-center justify-between transition-colors">
+                                        <button onClick={() => { formatDoc('cut'); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-blue-50 dark:hover:bg-blue-950/60 hover:text-blue-700 dark:hover:text-blue-300 flex items-center justify-between transition-colors">
                                             <span className="flex items-center gap-2.5"><Scissors size={15} /> Recortar</span>
                                             <span className="text-[10px] text-slate-400 font-mono">Ctrl+X</span>
                                         </button>
-                                        <button onClick={() => { formatDoc('copy'); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-blue-50 hover:text-blue-700 flex items-center justify-between transition-colors">
+                                        <button onClick={() => { formatDoc('copy'); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-blue-50 dark:hover:bg-blue-950/60 hover:text-blue-700 dark:hover:text-blue-300 flex items-center justify-between transition-colors">
                                             <span className="flex items-center gap-2.5"><Copy size={15} /> Copiar</span>
                                             <span className="text-[10px] text-slate-400 font-mono">Ctrl+C</span>
                                         </button>
-                                        <button onClick={() => { formatDoc('selectAll'); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-blue-50 hover:text-blue-700 flex items-center justify-between transition-colors">
+                                        <button onClick={() => { formatDoc('selectAll'); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-blue-50 dark:hover:bg-blue-950/60 hover:text-blue-700 dark:hover:text-blue-300 flex items-center justify-between transition-colors">
                                             <span className="flex items-center gap-2.5"><Type size={15} /> Selecionar Tudo</span>
                                             <span className="text-[10px] text-slate-400 font-mono">Ctrl+A</span>
                                         </button>
                                     </div>
                                     <div className="py-1">
-                                        <button onClick={() => { formatDoc('removeFormat'); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-blue-50 hover:text-blue-700 flex items-center justify-between transition-colors">
-                                            <span className="flex items-center gap-2.5"><Highlighter size={15} className="text-amber-600" /> Limpar Formatação</span>
+                                        <button onClick={() => { formatDoc('removeFormat'); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-blue-50 dark:hover:bg-blue-950/60 hover:text-blue-700 dark:hover:text-blue-300 flex items-center justify-between transition-colors">
+                                            <span className="flex items-center gap-2.5"><Highlighter size={15} className="text-amber-600 dark:text-amber-400" /> Limpar Formatação</span>
                                         </button>
                                     </div>
                                 </div>
@@ -1047,37 +1047,37 @@ function TextEditor({ initialFile }: TextEditorProps) {
                         {/* EXIBIR / VER */}
                         <div className="relative">
                             <button 
-                                className={`px-2.5 py-1 rounded transition-colors ${activeMenu === 'exibir' ? 'bg-slate-200 font-semibold text-slate-900' : 'hover:bg-slate-100'}`}
+                                className={`px-2.5 py-1 rounded transition-colors ${activeMenu === 'exibir' ? 'bg-slate-200 dark:bg-slate-700 font-semibold text-slate-900 dark:text-slate-100' : 'hover:bg-slate-100 dark:hover:bg-slate-800'}`}
                                 onClick={() => setActiveMenu(activeMenu === 'exibir' ? null : 'exibir')}
                                 onMouseEnter={() => activeMenu && setActiveMenu('exibir')}
                             >
                                 Exibir
                             </button>
                             {activeMenu === 'exibir' && (
-                                <div className="absolute top-full left-0 mt-1 w-56 bg-white border border-slate-200 rounded-xl shadow-2xl py-1.5 z-[200] text-xs font-sans text-slate-700 divide-y divide-slate-100 animate-in fade-in zoom-in-95 duration-100">
+                                <div className="absolute top-full left-0 mt-1 w-56 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-2xl py-1.5 z-[200] text-xs font-sans text-slate-700 dark:text-slate-200 divide-y divide-slate-100 dark:divide-slate-800 animate-in fade-in zoom-in-95 duration-100">
                                     <div className="py-1">
-                                        <button onClick={() => { handleZoomIn(); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-blue-50 hover:text-blue-700 flex items-center justify-between transition-colors">
+                                        <button onClick={() => { handleZoomIn(); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-blue-50 dark:hover:bg-blue-950/60 hover:text-blue-700 dark:hover:text-blue-300 flex items-center justify-between transition-colors">
                                             <span className="flex items-center gap-2.5"><Plus size={15} /> Aumentar Zoom</span>
                                             <span className="text-[10px] text-slate-400 font-mono">+10%</span>
                                         </button>
-                                        <button onClick={() => { handleZoomOut(); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-blue-50 hover:text-blue-700 flex items-center justify-between transition-colors">
+                                        <button onClick={() => { handleZoomOut(); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-blue-50 dark:hover:bg-blue-950/60 hover:text-blue-700 dark:hover:text-blue-300 flex items-center justify-between transition-colors">
                                             <span className="flex items-center gap-2.5"><Minus size={15} /> Diminuir Zoom</span>
                                             <span className="text-[10px] text-slate-400 font-mono">-10%</span>
                                         </button>
-                                        <button onClick={() => { setZoom(100); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-blue-50 hover:text-blue-700 flex items-center justify-between transition-colors">
+                                        <button onClick={() => { setZoom(100); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-blue-50 dark:hover:bg-blue-950/60 hover:text-blue-700 dark:hover:text-blue-300 flex items-center justify-between transition-colors">
                                             <span className="flex items-center gap-2.5"><Maximize size={15} /> Zoom Normal (100%)</span>
                                         </button>
                                     </div>
                                     <div className="py-1">
-                                        <button onClick={() => { setPageOrientation(o => o === 'portrait' ? 'landscape' : 'portrait'); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-blue-50 hover:text-blue-700 flex items-center justify-between transition-colors">
+                                        <button onClick={() => { setPageOrientation(o => o === 'portrait' ? 'landscape' : 'portrait'); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-blue-50 dark:hover:bg-blue-950/60 hover:text-blue-700 dark:hover:text-blue-300 flex items-center justify-between transition-colors">
                                             <span className="flex items-center gap-2.5"><FileText size={15} /> Orientação: {pageOrientation === 'portrait' ? 'Retrato' : 'Paisagem'}</span>
                                         </button>
-                                        <button onClick={() => { setShowMargins(!showMargins); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-blue-50 hover:text-blue-700 flex items-center justify-between transition-colors">
+                                        <button onClick={() => { setShowMargins(!showMargins); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-blue-50 dark:hover:bg-blue-950/60 hover:text-blue-700 dark:hover:text-blue-300 flex items-center justify-between transition-colors">
                                             <span className="flex items-center gap-2.5"><Settings size={15} /> Guia de Margens ({showMargins ? 'Ativa' : 'Oculta'})</span>
                                         </button>
                                     </div>
                                     <div className="py-1">
-                                        <button onClick={() => { setIsFullscreen(!isFullscreen); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-blue-50 hover:text-blue-700 flex items-center justify-between transition-colors">
+                                        <button onClick={() => { setIsFullscreen(!isFullscreen); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-blue-50 dark:hover:bg-blue-950/60 hover:text-blue-700 dark:hover:text-blue-300 flex items-center justify-between transition-colors">
                                             <span className="flex items-center gap-2.5"><Maximize size={15} /> {isFullscreen ? 'Sair da Tela Cheia' : 'Modo Tela Cheia'}</span>
                                             <span className="text-[10px] text-slate-400 font-mono">F11</span>
                                         </button>
@@ -1089,25 +1089,25 @@ function TextEditor({ initialFile }: TextEditorProps) {
                         {/* INSERIR */}
                         <div className="relative">
                             <button 
-                                className={`px-2.5 py-1 rounded transition-colors ${activeMenu === 'inserir' ? 'bg-slate-200 font-semibold text-slate-900' : 'hover:bg-slate-100'}`}
+                                className={`px-2.5 py-1 rounded transition-colors ${activeMenu === 'inserir' ? 'bg-slate-200 dark:bg-slate-700 font-semibold text-slate-900 dark:text-slate-100' : 'hover:bg-slate-100 dark:hover:bg-slate-800'}`}
                                 onClick={() => setActiveMenu(activeMenu === 'inserir' ? null : 'inserir')}
                                 onMouseEnter={() => activeMenu && setActiveMenu('inserir')}
                             >
                                 Inserir
                             </button>
                             {activeMenu === 'inserir' && (
-                                <div className="absolute top-full left-0 mt-1 w-64 bg-white border border-slate-200 rounded-xl shadow-2xl py-1.5 z-[200] text-xs font-sans text-slate-700 divide-y divide-slate-100 animate-in fade-in zoom-in-95 duration-100">
+                                <div className="absolute top-full left-0 mt-1 w-64 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-2xl py-1.5 z-[200] text-xs font-sans text-slate-700 dark:text-slate-200 divide-y divide-slate-100 dark:divide-slate-800 animate-in fade-in zoom-in-95 duration-100">
                                     <div className="py-1">
-                                        <button onClick={() => { insertOfficialHeader(); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-amber-50 hover:text-amber-800 flex items-center gap-2.5 transition-colors font-medium">
+                                        <button onClick={() => { insertOfficialHeader(); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-amber-50 dark:hover:bg-amber-950/60 hover:text-amber-800 flex items-center gap-2.5 transition-colors font-medium">
                                             <span>🏛️ Timbre Oficial da Igreja</span>
                                         </button>
-                                        <button onClick={() => { insertSignatureBlock(); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-indigo-50 hover:text-indigo-800 flex items-center gap-2.5 transition-colors font-medium">
+                                        <button onClick={() => { insertSignatureBlock(); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 hover:text-indigo-800 flex items-center gap-2.5 transition-colors font-medium">
                                             <span>✍️ Bloco de Assinatura Pastoral</span>
                                         </button>
-                                        <button onClick={() => { insertTable(3, 3); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-blue-50 hover:text-blue-800 flex items-center gap-2.5 transition-colors font-medium">
+                                        <button onClick={() => { insertTable(3, 3); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-blue-50 dark:hover:bg-blue-950/60 hover:text-blue-800 flex items-center gap-2.5 transition-colors font-medium">
                                             <span>▦ Tabela (3x3)</span>
                                         </button>
-                                        <button onClick={() => { insertCallout(); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-emerald-50 hover:text-emerald-800 flex items-center gap-2.5 transition-colors font-medium">
+                                        <button onClick={() => { insertCallout(); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-emerald-50 dark:hover:bg-emerald-950/60 hover:text-emerald-800 flex items-center gap-2.5 transition-colors font-medium">
                                             <span>💡 Caixa de Destaque / Nota</span>
                                         </button>
                                     </div>
@@ -1116,29 +1116,29 @@ function TextEditor({ initialFile }: TextEditorProps) {
                                             const url = prompt('Insira a URL da imagem:');
                                             if (url) formatDoc('insertImage', url);
                                             setActiveMenu(null);
-                                        }} className="w-full text-left px-3.5 py-1.5 hover:bg-blue-50 hover:text-blue-700 flex items-center gap-2.5 transition-colors">
-                                            <ImageIcon size={15} className="text-slate-600" /> Imagem da Web...
+                                        }} className="w-full text-left px-3.5 py-1.5 hover:bg-blue-50 dark:hover:bg-blue-950/60 hover:text-blue-700 dark:hover:text-blue-300 flex items-center gap-2.5 transition-colors">
+                                            <ImageIcon size={15} className="text-slate-600 dark:text-slate-300" /> Imagem da Web...
                                         </button>
                                         <button onClick={() => {
                                             const url = prompt('Insira a URL do link:');
                                             if (url) formatDoc('createLink', url);
                                             setActiveMenu(null);
-                                        }} className="w-full text-left px-3.5 py-1.5 hover:bg-blue-50 hover:text-blue-700 flex items-center gap-2.5 transition-colors">
-                                            <Link size={15} className="text-slate-600" /> Link / Hiperlink...
+                                        }} className="w-full text-left px-3.5 py-1.5 hover:bg-blue-50 dark:hover:bg-blue-950/60 hover:text-blue-700 dark:hover:text-blue-300 flex items-center gap-2.5 transition-colors">
+                                            <Link size={15} className="text-slate-600 dark:text-slate-300" /> Link / Hiperlink...
                                         </button>
                                     </div>
                                     <div className="py-1">
                                         <div className="px-3.5 py-1 text-[10px] font-bold text-slate-400 uppercase tracking-wider">Variáveis Dinâmicas</div>
-                                        <button onClick={() => { insertVariable('{NOME_MEMBRO}'); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1 hover:bg-blue-50 hover:text-blue-700 flex items-center justify-between font-mono text-[11px] transition-colors">
+                                        <button onClick={() => { insertVariable('{NOME_MEMBRO}'); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1 hover:bg-blue-50 dark:hover:bg-blue-950/60 hover:text-blue-700 dark:hover:text-blue-300 flex items-center justify-between font-mono text-[11px] transition-colors">
                                             <span>{'{NOME_MEMBRO}'}</span>
                                         </button>
-                                        <button onClick={() => { insertVariable('{NOME_IGREJA}'); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1 hover:bg-blue-50 hover:text-blue-700 flex items-center justify-between font-mono text-[11px] transition-colors">
+                                        <button onClick={() => { insertVariable('{NOME_IGREJA}'); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1 hover:bg-blue-50 dark:hover:bg-blue-950/60 hover:text-blue-700 dark:hover:text-blue-300 flex items-center justify-between font-mono text-[11px] transition-colors">
                                             <span>{'{NOME_IGREJA}'}</span>
                                         </button>
-                                        <button onClick={() => { insertVariable('{NOME_PASTOR}'); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1 hover:bg-blue-50 hover:text-blue-700 flex items-center justify-between font-mono text-[11px] transition-colors">
+                                        <button onClick={() => { insertVariable('{NOME_PASTOR}'); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1 hover:bg-blue-50 dark:hover:bg-blue-950/60 hover:text-blue-700 dark:hover:text-blue-300 flex items-center justify-between font-mono text-[11px] transition-colors">
                                             <span>{'{NOME_PASTOR}'}</span>
                                         </button>
-                                        <button onClick={() => { insertVariable('{DATA_ATUAL}'); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1 hover:bg-blue-50 hover:text-blue-700 flex items-center justify-between font-mono text-[11px] transition-colors">
+                                        <button onClick={() => { insertVariable('{DATA_ATUAL}'); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1 hover:bg-blue-50 dark:hover:bg-blue-950/60 hover:text-blue-700 dark:hover:text-blue-300 flex items-center justify-between font-mono text-[11px] transition-colors">
                                             <span>{'{DATA_ATUAL}'}</span>
                                         </button>
                                     </div>
@@ -1149,50 +1149,50 @@ function TextEditor({ initialFile }: TextEditorProps) {
                         {/* FORMATAR */}
                         <div className="relative">
                             <button 
-                                className={`px-2.5 py-1 rounded transition-colors ${activeMenu === 'formatar' ? 'bg-slate-200 font-semibold text-slate-900' : 'hover:bg-slate-100'}`}
+                                className={`px-2.5 py-1 rounded transition-colors ${activeMenu === 'formatar' ? 'bg-slate-200 dark:bg-slate-700 font-semibold text-slate-900 dark:text-slate-100' : 'hover:bg-slate-100 dark:hover:bg-slate-800'}`}
                                 onClick={() => setActiveMenu(activeMenu === 'formatar' ? null : 'formatar')}
                                 onMouseEnter={() => activeMenu && setActiveMenu('formatar')}
                             >
                                 Formatar
                             </button>
                             {activeMenu === 'formatar' && (
-                                <div className="absolute top-full left-0 mt-1 w-56 bg-white border border-slate-200 rounded-xl shadow-2xl py-1.5 z-[200] text-xs font-sans text-slate-700 divide-y divide-slate-100 animate-in fade-in zoom-in-95 duration-100">
+                                <div className="absolute top-full left-0 mt-1 w-56 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-2xl py-1.5 z-[200] text-xs font-sans text-slate-700 dark:text-slate-200 divide-y divide-slate-100 dark:divide-slate-800 animate-in fade-in zoom-in-95 duration-100">
                                     <div className="py-1">
-                                        <button onClick={() => { formatDoc('bold'); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-blue-50 hover:text-blue-700 flex items-center justify-between transition-colors font-bold">
+                                        <button onClick={() => { formatDoc('bold'); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-blue-50 dark:hover:bg-blue-950/60 hover:text-blue-700 dark:hover:text-blue-300 flex items-center justify-between transition-colors font-bold">
                                             <span className="flex items-center gap-2.5"><Bold size={15} /> Negrito</span>
                                             <span className="text-[10px] text-slate-400 font-mono">Ctrl+B</span>
                                         </button>
-                                        <button onClick={() => { formatDoc('italic'); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-blue-50 hover:text-blue-700 flex items-center justify-between transition-colors italic">
+                                        <button onClick={() => { formatDoc('italic'); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-blue-50 dark:hover:bg-blue-950/60 hover:text-blue-700 dark:hover:text-blue-300 flex items-center justify-between transition-colors italic">
                                             <span className="flex items-center gap-2.5"><Italic size={15} /> Itálico</span>
                                             <span className="text-[10px] text-slate-400 font-mono">Ctrl+I</span>
                                         </button>
-                                        <button onClick={() => { formatDoc('underline'); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-blue-50 hover:text-blue-700 flex items-center justify-between transition-colors underline">
+                                        <button onClick={() => { formatDoc('underline'); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-blue-50 dark:hover:bg-blue-950/60 hover:text-blue-700 dark:hover:text-blue-300 flex items-center justify-between transition-colors underline">
                                             <span className="flex items-center gap-2.5"><Underline size={15} /> Sublinhado</span>
                                             <span className="text-[10px] text-slate-400 font-mono">Ctrl+U</span>
                                         </button>
-                                        <button onClick={() => { formatDoc('strikeThrough'); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-blue-50 hover:text-blue-700 flex items-center justify-between transition-colors line-through">
+                                        <button onClick={() => { formatDoc('strikeThrough'); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-blue-50 dark:hover:bg-blue-950/60 hover:text-blue-700 dark:hover:text-blue-300 flex items-center justify-between transition-colors line-through">
                                             <span className="flex items-center gap-2.5"><Strikethrough size={15} /> Tachado</span>
                                         </button>
                                     </div>
                                     <div className="py-1">
-                                        <button onClick={() => { formatDoc('justifyLeft'); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-blue-50 hover:text-blue-700 flex items-center gap-2.5 transition-colors">
+                                        <button onClick={() => { formatDoc('justifyLeft'); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-blue-50 dark:hover:bg-blue-950/60 hover:text-blue-700 dark:hover:text-blue-300 flex items-center gap-2.5 transition-colors">
                                             <AlignLeft size={15} /> Alinhar à Esquerda
                                         </button>
-                                        <button onClick={() => { formatDoc('justifyCenter'); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-blue-50 hover:text-blue-700 flex items-center gap-2.5 transition-colors">
+                                        <button onClick={() => { formatDoc('justifyCenter'); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-blue-50 dark:hover:bg-blue-950/60 hover:text-blue-700 dark:hover:text-blue-300 flex items-center gap-2.5 transition-colors">
                                             <AlignCenter size={15} /> Centralizar
                                         </button>
-                                        <button onClick={() => { formatDoc('justifyRight'); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-blue-50 hover:text-blue-700 flex items-center gap-2.5 transition-colors">
+                                        <button onClick={() => { formatDoc('justifyRight'); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-blue-50 dark:hover:bg-blue-950/60 hover:text-blue-700 dark:hover:text-blue-300 flex items-center gap-2.5 transition-colors">
                                             <AlignRight size={15} /> Alinhar à Direita
                                         </button>
-                                        <button onClick={() => { formatDoc('justifyFull'); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-blue-50 hover:text-blue-700 flex items-center gap-2.5 transition-colors">
+                                        <button onClick={() => { formatDoc('justifyFull'); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-blue-50 dark:hover:bg-blue-950/60 hover:text-blue-700 dark:hover:text-blue-300 flex items-center gap-2.5 transition-colors">
                                             <AlignJustify size={15} /> Justificar
                                         </button>
                                     </div>
                                     <div className="py-1">
-                                        <button onClick={() => { formatDoc('insertUnorderedList'); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-blue-50 hover:text-blue-700 flex items-center gap-2.5 transition-colors">
+                                        <button onClick={() => { formatDoc('insertUnorderedList'); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-blue-50 dark:hover:bg-blue-950/60 hover:text-blue-700 dark:hover:text-blue-300 flex items-center gap-2.5 transition-colors">
                                             <List size={15} /> Lista com Marcadores
                                         </button>
-                                        <button onClick={() => { formatDoc('insertOrderedList'); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-blue-50 hover:text-blue-700 flex items-center gap-2.5 transition-colors">
+                                        <button onClick={() => { formatDoc('insertOrderedList'); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-blue-50 dark:hover:bg-blue-950/60 hover:text-blue-700 dark:hover:text-blue-300 flex items-center gap-2.5 transition-colors">
                                             <ListOrdered size={15} /> Lista Numerada
                                         </button>
                                     </div>
@@ -1203,31 +1203,31 @@ function TextEditor({ initialFile }: TextEditorProps) {
                         {/* MODELOS */}
                         <div className="relative">
                             <button 
-                                className={`px-2.5 py-1 rounded transition-colors ${activeMenu === 'modelos' ? 'bg-slate-200 font-semibold text-slate-900' : 'hover:bg-slate-100'}`}
+                                className={`px-2.5 py-1 rounded transition-colors ${activeMenu === 'modelos' ? 'bg-slate-200 dark:bg-slate-700 font-semibold text-slate-900 dark:text-slate-100' : 'hover:bg-slate-100 dark:hover:bg-slate-800'}`}
                                 onClick={() => setActiveMenu(activeMenu === 'modelos' ? null : 'modelos')}
                                 onMouseEnter={() => activeMenu && setActiveMenu('modelos')}
                             >
                                 Modelos
                             </button>
                             {activeMenu === 'modelos' && (
-                                <div className="absolute top-full left-0 mt-1 w-64 bg-white border border-slate-200 rounded-xl shadow-2xl py-1.5 z-[200] text-xs font-sans text-slate-700 divide-y divide-slate-100 animate-in fade-in zoom-in-95 duration-100">
+                                <div className="absolute top-full left-0 mt-1 w-64 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-2xl py-1.5 z-[200] text-xs font-sans text-slate-700 dark:text-slate-200 divide-y divide-slate-100 dark:divide-slate-800 animate-in fade-in zoom-in-95 duration-100">
                                     <div className="py-1">
-                                        <button onClick={() => { applyDocumentTemplate('declaracao'); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-blue-50 hover:text-blue-700 flex items-center gap-2.5 transition-colors font-medium">
+                                        <button onClick={() => { applyDocumentTemplate('declaracao'); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-blue-50 dark:hover:bg-blue-950/60 hover:text-blue-700 dark:hover:text-blue-300 flex items-center gap-2.5 transition-colors font-medium">
                                             <span>📋 Declaração de Membresia</span>
                                         </button>
-                                        <button onClick={() => { loadDocTemplate('carta_recomendacao'); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-blue-50 hover:text-blue-700 flex items-center gap-2.5 transition-colors font-medium">
+                                        <button onClick={() => { loadDocTemplate('carta_recomendacao'); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-blue-50 dark:hover:bg-blue-950/60 hover:text-blue-700 dark:hover:text-blue-300 flex items-center gap-2.5 transition-colors font-medium">
                                             <span>✉️ Carta de Recomendação</span>
                                         </button>
-                                        <button onClick={() => { loadDocTemplate('oficio_pastoral'); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-blue-50 hover:text-blue-700 flex items-center gap-2.5 transition-colors font-medium">
+                                        <button onClick={() => { loadDocTemplate('oficio_pastoral'); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-blue-50 dark:hover:bg-blue-950/60 hover:text-blue-700 dark:hover:text-blue-300 flex items-center gap-2.5 transition-colors font-medium">
                                             <span>📜 Ofício Pastoral Oficial</span>
                                         </button>
-                                        <button onClick={() => { loadDocTemplate('ata_reuniao'); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-blue-50 hover:text-blue-700 flex items-center gap-2.5 transition-colors font-medium">
+                                        <button onClick={() => { loadDocTemplate('ata_reuniao'); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-blue-50 dark:hover:bg-blue-950/60 hover:text-blue-700 dark:hover:text-blue-300 flex items-center gap-2.5 transition-colors font-medium">
                                             <span>📝 Ata de Reunião de Diretoria</span>
                                         </button>
-                                        <button onClick={() => { loadDocTemplate('certificado_batismo'); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-blue-50 hover:text-blue-700 flex items-center gap-2.5 transition-colors font-medium">
+                                        <button onClick={() => { loadDocTemplate('certificado_batismo'); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-blue-50 dark:hover:bg-blue-950/60 hover:text-blue-700 dark:hover:text-blue-300 flex items-center gap-2.5 transition-colors font-medium">
                                             <span>🕊️ Certificado de Batismo</span>
                                         </button>
-                                        <button onClick={() => { loadDocTemplate('regimento_interno'); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-blue-50 hover:text-blue-700 flex items-center gap-2.5 transition-colors font-medium">
+                                        <button onClick={() => { loadDocTemplate('regimento_interno'); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-blue-50 dark:hover:bg-blue-950/60 hover:text-blue-700 dark:hover:text-blue-300 flex items-center gap-2.5 transition-colors font-medium">
                                             <span>📖 Regimento Interno</span>
                                         </button>
                                     </div>
@@ -1244,7 +1244,7 @@ function TextEditor({ initialFile }: TextEditorProps) {
                                 e.target.value = '';
                             }
                         }}
-                        className="h-8 border border-blue-400 bg-blue-50 text-blue-900 font-bold rounded-full px-3 outline-none text-xs hover:bg-blue-100 transition-all cursor-pointer shadow-sm"
+                        className="h-8 border border-blue-400 bg-blue-50 dark:bg-blue-950/40 text-blue-900 dark:text-blue-200 font-bold rounded-full px-3 outline-none text-xs hover:bg-blue-100 dark:hover:bg-blue-950/60 transition-all cursor-pointer shadow-sm"
                     >
                         <option value="">📄 Modelos de Documentos...</option>
                         <option value="carta_recomendacao">✉️ Carta de Recomendação</option>
@@ -1253,36 +1253,36 @@ function TextEditor({ initialFile }: TextEditorProps) {
                         <option value="certificado_batismo">🕊️ Certificado de Batismo / Apresentação</option>
                         <option value="regimento_interno">📖 Regimento Interno de Departamento</option>
                     </select>
-                    <button onClick={exportToDocx} className="flex items-center gap-2 bg-indigo-100 text-indigo-700 hover:bg-indigo-200 px-3.5 py-1.5 rounded-full font-medium text-xs transition-colors" title="Exportar para formato Word (.docx)">
+                    <button onClick={exportToDocx} className="flex items-center gap-2 bg-indigo-100 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-200 px-3.5 py-1.5 rounded-full font-medium text-xs transition-colors" title="Exportar para formato Word (.docx)">
                         <FileBox size={16} /> .DOCX
                     </button>
-                    <button onClick={handleSaveFile} className="flex items-center gap-2 bg-blue-100 text-blue-700 hover:bg-blue-200 px-3.5 py-1.5 rounded-full font-medium text-xs transition-colors">
+                    <button onClick={handleSaveFile} className="flex items-center gap-2 bg-blue-100 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 hover:bg-blue-200 px-3.5 py-1.5 rounded-full font-medium text-xs transition-colors">
                         <Save size={16} /> .GDOC
                     </button>
-                    <button onClick={triggerFileOpen} className="flex items-center gap-2 bg-slate-100 text-slate-700 hover:bg-slate-200 px-3.5 py-1.5 rounded-full font-medium text-xs transition-colors" title="Abrir Arquivo">
+                    <button onClick={triggerFileOpen} className="flex items-center gap-2 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 px-3.5 py-1.5 rounded-full font-medium text-xs transition-colors" title="Abrir Arquivo">
                         <FolderOpen size={16} />
                     </button>
                     <input type="file" ref={fileInputRef} onChange={handleOpenFile} accept=".gdoc,.html,.txt,.docx,.doc,.rtf,.gplan,.json,.xlsx,.xls,.csv" className="hidden" />
 
                     {/* Window Controls (Minimizar, Maximizar, Fechar) */}
-                    <div className="flex items-center gap-1 pl-3 border-l border-slate-200 ml-2 shrink-0">
+                    <div className="flex items-center gap-1 pl-3 border-l border-slate-200 dark:border-slate-800 ml-2 shrink-0">
                         <button 
                             onClick={() => setIsMinimized(true)} 
-                            className="p-2 hover:bg-slate-200 text-slate-700 rounded-lg transition-all flex items-center justify-center" 
+                            className="p-2 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-lg transition-all flex items-center justify-center" 
                             title="Minimizar Janela (GIPP Docs)"
                         >
                             <Minus size={18} className="stroke-[2.5]" />
                         </button>
                         <button 
                             onClick={() => setIsFullscreen(!isFullscreen)} 
-                            className="p-2 hover:bg-blue-100 text-blue-800 rounded-lg transition-all flex items-center justify-center" 
+                            className="p-2 hover:bg-blue-100 dark:hover:bg-blue-950/60 text-blue-800 dark:text-blue-300 rounded-lg transition-all flex items-center justify-center" 
                             title={isFullscreen ? "Restaurar Tamanho Normal" : "Maximizar Janela (Tela Cheia)"}
                         >
                             {isFullscreen ? <Minimize size={18} className="stroke-[2.5]" /> : <Maximize size={18} className="stroke-[2.5]" />}
                         </button>
                         <button 
                             onClick={() => setView('dashboard')} 
-                            className="p-2 hover:bg-rose-600 hover:text-white text-rose-700 rounded-lg transition-all flex items-center justify-center" 
+                            className="p-2 hover:bg-rose-600 hover:text-white text-rose-700 dark:text-rose-300 rounded-lg transition-all flex items-center justify-center" 
                             title="Fechar Editor (Voltar ao Painel)"
                         >
                             <X size={18} className="stroke-[2.5]" />
@@ -1292,11 +1292,11 @@ function TextEditor({ initialFile }: TextEditorProps) {
             </div>
 
             {/* Enhanced Colorful Toolbar */}
-            <div className="flex items-center flex-wrap gap-1.5 px-3 py-2 bg-[#f1f5f9] border-b border-slate-200 shrink-0 text-slate-700 text-sm overflow-x-auto">
-                <div className="flex items-center bg-white border border-slate-200 rounded-lg p-0.5 shadow-sm">
-                    <button onClick={() => formatDoc('undo')} className="p-1.5 hover:bg-slate-100 rounded text-slate-600 transition-colors" title="Desfazer (Ctrl+Z)"><Undo size={16} /></button>
-                    <button onClick={() => formatDoc('redo')} className="p-1.5 hover:bg-slate-100 rounded text-slate-600 transition-colors" title="Refazer (Ctrl+Y)"><Redo size={16} /></button>
-                    <button onClick={handlePrint} className="p-1.5 hover:bg-amber-50 text-amber-600 rounded transition-colors font-semibold flex items-center gap-1" title="Imprimir Documento">
+            <div className="flex items-center flex-wrap gap-1.5 px-3 py-2 bg-[#f1f5f9] border-b border-slate-200 dark:border-slate-800 shrink-0 text-slate-700 dark:text-slate-200 text-sm overflow-x-auto">
+                <div className="flex items-center bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-0.5 shadow-sm">
+                    <button onClick={() => formatDoc('undo')} className="p-1.5 hover:bg-slate-100 dark:hover:bg-slate-800 rounded text-slate-600 dark:text-slate-300 transition-colors" title="Desfazer (Ctrl+Z)"><Undo size={16} /></button>
+                    <button onClick={() => formatDoc('redo')} className="p-1.5 hover:bg-slate-100 dark:hover:bg-slate-800 rounded text-slate-600 dark:text-slate-300 transition-colors" title="Refazer (Ctrl+Y)"><Redo size={16} /></button>
+                    <button onClick={handlePrint} className="p-1.5 hover:bg-amber-50 dark:hover:bg-amber-950/60 text-amber-600 dark:text-amber-400 rounded transition-colors font-semibold flex items-center gap-1" title="Imprimir Documento">
                         <Printer size={16} />
                     </button>
                 </div>
@@ -1311,7 +1311,7 @@ function TextEditor({ initialFile }: TextEditorProps) {
                             e.target.value = '';
                         }
                     }}
-                    className="h-8 border border-emerald-300 bg-emerald-50 text-emerald-800 font-bold rounded-lg px-2 outline-none text-xs hover:bg-emerald-100 transition-all cursor-pointer shadow-sm"
+                    className="h-8 border border-emerald-300 dark:border-emerald-800/70 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 font-bold rounded-lg px-2 outline-none text-xs hover:bg-emerald-100 dark:hover:bg-emerald-950/60 transition-all cursor-pointer shadow-sm"
                 >
                     <option value="">📄 Modelos de Documento...</option>
                     <option value="declaracao">📋 Declaração de Membresia</option>
@@ -1322,17 +1322,17 @@ function TextEditor({ initialFile }: TextEditorProps) {
 
                 <div className="w-px h-5 bg-slate-300 mx-0.5"></div>
                 
-                <div className="flex items-center bg-white border border-slate-200 rounded-lg px-1 h-8 shadow-sm">
-                    <button onClick={handleZoomOut} className="p-1 hover:bg-slate-100 rounded text-slate-600"><Minus size={14} /></button>
-                    <span className="px-1.5 text-xs font-semibold w-11 text-center text-slate-700">{zoom}%</span>
-                    <button onClick={handleZoomIn} className="p-1 hover:bg-slate-100 rounded text-slate-600"><Plus size={14} /></button>
+                <div className="flex items-center bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg px-1 h-8 shadow-sm">
+                    <button onClick={handleZoomOut} className="p-1 hover:bg-slate-100 dark:hover:bg-slate-800 rounded text-slate-600 dark:text-slate-300"><Minus size={14} /></button>
+                    <span className="px-1.5 text-xs font-semibold w-11 text-center text-slate-700 dark:text-slate-200">{zoom}%</span>
+                    <button onClick={handleZoomIn} className="p-1 hover:bg-slate-100 dark:hover:bg-slate-800 rounded text-slate-600 dark:text-slate-300"><Plus size={14} /></button>
                 </div>
                 
                 <div className="w-px h-5 bg-slate-300 mx-0.5"></div>
                 
                 <select 
                     onChange={(e) => formatDoc('formatBlock', e.target.value)}
-                    className="h-8 border border-slate-200 bg-white rounded-lg px-2 outline-none text-xs font-medium w-28 truncate shadow-sm focus:border-blue-500"
+                    className="h-8 border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 rounded-lg px-2 outline-none text-xs font-medium w-28 truncate shadow-sm focus:border-blue-500"
                 >
                     <option value="P">Texto Normal</option>
                     <option value="H1">Título 1</option>
@@ -1343,7 +1343,7 @@ function TextEditor({ initialFile }: TextEditorProps) {
 
                 <select 
                     onChange={(e) => formatDoc('fontName', e.target.value)}
-                    className="h-8 border border-slate-200 bg-white rounded-lg px-2 outline-none text-xs w-28 truncate shadow-sm focus:border-blue-500"
+                    className="h-8 border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 rounded-lg px-2 outline-none text-xs w-28 truncate shadow-sm focus:border-blue-500"
                 >
                     <option value="Arial">Arial</option>
                     <option value="Times New Roman">Times New Roman</option>
@@ -1359,7 +1359,7 @@ function TextEditor({ initialFile }: TextEditorProps) {
                         insertVariable(e.target.value);
                         e.target.value = '';
                     }}
-                    className="h-8 border border-indigo-300 bg-indigo-50 text-indigo-700 rounded-lg px-2 outline-none text-xs font-bold w-32 truncate shadow-sm cursor-pointer"
+                    className="h-8 border border-indigo-300 dark:border-indigo-800/70 bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 rounded-lg px-2 outline-none text-xs font-bold w-32 truncate shadow-sm cursor-pointer"
                 >
                     <option value="">{'{'} Variáveis {'}'}</option>
                     <option value="{NOME_MEMBRO}">{'{'}NOME_MEMBRO{'}'}</option>
@@ -1373,19 +1373,19 @@ function TextEditor({ initialFile }: TextEditorProps) {
                 <div className="w-px h-5 bg-slate-300 mx-0.5"></div>
                 
                 {/* Estilos de Texto */}
-                <div className="flex items-center bg-white border border-slate-200 rounded-lg p-0.5 shadow-sm">
-                    <button onClick={() => formatDoc('bold')} className="p-1.5 hover:bg-blue-50 hover:text-blue-600 rounded transition-colors font-bold text-slate-700" title="Negrito"><Bold size={16} /></button>
-                    <button onClick={() => formatDoc('italic')} className="p-1.5 hover:bg-blue-50 hover:text-blue-600 rounded transition-colors italic text-slate-700" title="Itálico"><Italic size={16} /></button>
-                    <button onClick={() => formatDoc('underline')} className="p-1.5 hover:bg-blue-50 hover:text-blue-600 rounded transition-colors underline text-slate-700" title="Sublinhado"><Underline size={16} /></button>
-                    <button onClick={() => formatDoc('strikeThrough')} className="p-1.5 hover:bg-blue-50 hover:text-blue-600 rounded transition-colors text-slate-700" title="Tachado"><Strikethrough size={16} /></button>
+                <div className="flex items-center bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-0.5 shadow-sm">
+                    <button onClick={() => formatDoc('bold')} className="p-1.5 hover:bg-blue-50 dark:hover:bg-blue-950/60 hover:text-blue-600 dark:hover:text-blue-300 rounded transition-colors font-bold text-slate-700 dark:text-slate-200" title="Negrito"><Bold size={16} /></button>
+                    <button onClick={() => formatDoc('italic')} className="p-1.5 hover:bg-blue-50 dark:hover:bg-blue-950/60 hover:text-blue-600 dark:hover:text-blue-300 rounded transition-colors italic text-slate-700 dark:text-slate-200" title="Itálico"><Italic size={16} /></button>
+                    <button onClick={() => formatDoc('underline')} className="p-1.5 hover:bg-blue-50 dark:hover:bg-blue-950/60 hover:text-blue-600 dark:hover:text-blue-300 rounded transition-colors underline text-slate-700 dark:text-slate-200" title="Sublinhado"><Underline size={16} /></button>
+                    <button onClick={() => formatDoc('strikeThrough')} className="p-1.5 hover:bg-blue-50 dark:hover:bg-blue-950/60 hover:text-blue-600 dark:hover:text-blue-300 rounded transition-colors text-slate-700 dark:text-slate-200" title="Tachado"><Strikethrough size={16} /></button>
                 </div>
                 
                 <div className="w-px h-5 bg-slate-300 mx-0.5"></div>
                 
-                <div className="flex items-center bg-white border border-slate-200 rounded-lg px-1.5 h-8 gap-1 shadow-sm">
+                <div className="flex items-center bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg px-1.5 h-8 gap-1 shadow-sm">
                     <span className="text-[10px] font-bold text-slate-400 uppercase">Cores</span>
                     <div className="flex items-center gap-1 relative" title="Cor do Texto">
-                        <Type size={14} className="text-blue-600" />
+                        <Type size={14} className="text-blue-600 dark:text-blue-400" />
                         <input type="color" className="w-4 h-4 p-0 border-none rounded cursor-pointer bg-transparent" onChange={(e) => formatDoc('foreColor', e.target.value)} />
                     </div>
                     <div className="flex items-center gap-1 relative" title="Marca-Texto / Destaque">
@@ -1397,71 +1397,71 @@ function TextEditor({ initialFile }: TextEditorProps) {
                 <div className="w-px h-5 bg-slate-300 mx-0.5"></div>
 
                 {/* Alinhamentos */}
-                <div className="flex items-center bg-white border border-slate-200 rounded-lg p-0.5 shadow-sm">
-                    <button onClick={() => formatDoc('justifyLeft')} className="p-1.5 hover:bg-slate-100 rounded text-slate-600 transition-colors" title="Alinhar à Esquerda"><AlignLeft size={16} /></button>
-                    <button onClick={() => formatDoc('justifyCenter')} className="p-1.5 hover:bg-slate-100 rounded text-slate-600 transition-colors" title="Centralizar"><AlignCenter size={16} /></button>
-                    <button onClick={() => formatDoc('justifyRight')} className="p-1.5 hover:bg-slate-100 rounded text-slate-600 transition-colors" title="Alinhar à Direita"><AlignRight size={16} /></button>
-                    <button onClick={() => formatDoc('justifyFull')} className="p-1.5 hover:bg-slate-100 rounded text-slate-600 transition-colors" title="Justificar"><AlignJustify size={16} /></button>
+                <div className="flex items-center bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-0.5 shadow-sm">
+                    <button onClick={() => formatDoc('justifyLeft')} className="p-1.5 hover:bg-slate-100 dark:hover:bg-slate-800 rounded text-slate-600 dark:text-slate-300 transition-colors" title="Alinhar à Esquerda"><AlignLeft size={16} /></button>
+                    <button onClick={() => formatDoc('justifyCenter')} className="p-1.5 hover:bg-slate-100 dark:hover:bg-slate-800 rounded text-slate-600 dark:text-slate-300 transition-colors" title="Centralizar"><AlignCenter size={16} /></button>
+                    <button onClick={() => formatDoc('justifyRight')} className="p-1.5 hover:bg-slate-100 dark:hover:bg-slate-800 rounded text-slate-600 dark:text-slate-300 transition-colors" title="Alinhar à Direita"><AlignRight size={16} /></button>
+                    <button onClick={() => formatDoc('justifyFull')} className="p-1.5 hover:bg-slate-100 dark:hover:bg-slate-800 rounded text-slate-600 dark:text-slate-300 transition-colors" title="Justificar"><AlignJustify size={16} /></button>
                 </div>
 
                 <div className="w-px h-5 bg-slate-300 mx-0.5"></div>
 
-                <div className="flex items-center bg-white border border-slate-200 rounded-lg p-0.5 shadow-sm">
-                    <button onClick={() => formatDoc('insertUnorderedList')} className="p-1.5 hover:bg-slate-100 rounded text-slate-600 transition-colors" title="Lista"><List size={16} /></button>
-                    <button onClick={() => formatDoc('insertOrderedList')} className="p-1.5 hover:bg-slate-100 rounded text-slate-600 transition-colors" title="Lista Numerada"><ListOrdered size={16} /></button>
+                <div className="flex items-center bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-0.5 shadow-sm">
+                    <button onClick={() => formatDoc('insertUnorderedList')} className="p-1.5 hover:bg-slate-100 dark:hover:bg-slate-800 rounded text-slate-600 dark:text-slate-300 transition-colors" title="Lista"><List size={16} /></button>
+                    <button onClick={() => formatDoc('insertOrderedList')} className="p-1.5 hover:bg-slate-100 dark:hover:bg-slate-800 rounded text-slate-600 dark:text-slate-300 transition-colors" title="Lista Numerada"><ListOrdered size={16} /></button>
                 </div>
 
                 <div className="w-px h-5 bg-slate-300 mx-0.5"></div>
 
                 {/* Elementos Especiais */}
-                <div className="flex items-center bg-white border border-slate-200 rounded-lg p-0.5 shadow-sm gap-0.5">
-                    <button onClick={insertOfficialHeader} className="px-2 py-1 bg-amber-100 text-amber-800 hover:bg-amber-200 rounded text-xs font-bold transition-colors flex items-center gap-1" title="Inserir Timbre Oficial da Igreja">
+                <div className="flex items-center bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-0.5 shadow-sm gap-0.5">
+                    <button onClick={insertOfficialHeader} className="px-2 py-1 bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 hover:bg-amber-200 rounded text-xs font-bold transition-colors flex items-center gap-1" title="Inserir Timbre Oficial da Igreja">
                         <span className="text-[11px]">🏛️ Timbre</span>
                     </button>
-                    <button onClick={insertSignatureBlock} className="px-2 py-1 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 rounded text-xs font-bold transition-colors flex items-center gap-1" title="Inserir Bloco de Assinaturas Pastoral">
+                    <button onClick={insertSignatureBlock} className="px-2 py-1 bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-950/60 rounded text-xs font-bold transition-colors flex items-center gap-1" title="Inserir Bloco de Assinaturas Pastoral">
                         <span className="text-[11px]">✍️ Assinatura</span>
                     </button>
-                    <button onClick={() => insertTable(3, 3)} className="px-2 py-1 bg-blue-50 text-blue-700 hover:bg-blue-100 rounded text-xs font-bold transition-colors flex items-center gap-1" title="Inserir Tabela 3x3">
+                    <button onClick={() => insertTable(3, 3)} className="px-2 py-1 bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 hover:bg-blue-100 dark:hover:bg-blue-950/60 rounded text-xs font-bold transition-colors flex items-center gap-1" title="Inserir Tabela 3x3">
                         <span className="text-[11px]">▦ Tabela</span>
                     </button>
-                    <button onClick={insertCallout} className="px-2 py-1 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 rounded text-xs font-bold transition-colors flex items-center gap-1" title="Inserir Caixa de Destaque">
+                    <button onClick={insertCallout} className="px-2 py-1 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-950/60 rounded text-xs font-bold transition-colors flex items-center gap-1" title="Inserir Caixa de Destaque">
                         <span className="text-[11px]">💡 Nota</span>
                     </button>
                     <button onClick={() => {
                         const url = prompt('Insira a URL da imagem:');
                         if (url) formatDoc('insertImage', url);
-                    }} className="p-1.5 hover:bg-slate-100 text-slate-600 rounded transition-colors" title="Inserir Imagem"><ImageIcon size={16} /></button>
+                    }} className="p-1.5 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 rounded transition-colors" title="Inserir Imagem"><ImageIcon size={16} /></button>
                     <button onClick={() => {
                         const url = prompt('Insira a URL do link:');
                         if (url) formatDoc('createLink', url);
-                    }} className="p-1.5 hover:bg-slate-100 text-slate-600 rounded transition-colors" title="Inserir Link"><Link size={16} /></button>
+                    }} className="p-1.5 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 rounded transition-colors" title="Inserir Link"><Link size={16} /></button>
                 </div>
 
                 <div className="w-px h-5 bg-slate-300 mx-0.5"></div>
 
-                <button onClick={() => setPageOrientation(o => o === 'portrait' ? 'landscape' : 'portrait')} className="px-2 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-bold transition-colors flex items-center gap-1" title="Alternar Orientação (Retrato / Paisagem)">
+                <button onClick={() => setPageOrientation(o => o === 'portrait' ? 'landscape' : 'portrait')} className="px-2 py-1 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-lg text-xs font-bold transition-colors flex items-center gap-1" title="Alternar Orientação (Retrato / Paisagem)">
                     <span>{pageOrientation === 'portrait' ? '📄 Retrato' : '🖼️ Paisagem'}</span>
                 </button>
 
-                <button onClick={() => formatDoc('removeFormat')} className="px-2 py-1 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-lg text-xs font-bold transition-colors" title="Limpar formatação">Limpar Tx</button>
+                <button onClick={() => formatDoc('removeFormat')} className="px-2 py-1 bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 text-slate-700 dark:text-slate-200 rounded-lg text-xs font-bold transition-colors" title="Limpar formatação">Limpar Tx</button>
             </div>
 
             {/* Ruler area (Decorative to look like Word/Docs) */}
-            <div className="h-6 bg-slate-100 border-b border-slate-200 shrink-0 flex items-center justify-center overflow-hidden">
-                <div className={`h-full bg-white relative w-full ${pageOrientation === 'portrait' ? 'max-w-[850px]' : 'max-w-[1100px]'} shadow-[0_1px_3px_rgba(0,0,0,0.1)] transition-all duration-300`}>
+            <div className="h-6 bg-slate-100 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-800 shrink-0 flex items-center justify-center overflow-hidden">
+                <div className={`h-full bg-white dark:bg-slate-900 relative w-full ${pageOrientation === 'portrait' ? 'max-w-[850px]' : 'max-w-[1100px]'} shadow-[0_1px_3px_rgba(0,0,0,0.1)] transition-all duration-300`}>
                     {/* Ruler tick marks - simulated */}
                     <div className="absolute inset-0 flex" style={{ background: 'repeating-linear-gradient(90deg, transparent, transparent 49px, #cbd5e1 49px, #cbd5e1 50px)' }}>
-                        <div className="w-16 h-full bg-slate-200 shrink-0"></div>
+                        <div className="w-16 h-full bg-slate-200 dark:bg-slate-700 shrink-0"></div>
                         <div className="flex-1"></div>
-                        <div className="w-16 h-full bg-slate-200 shrink-0"></div>
+                        <div className="w-16 h-full bg-slate-200 dark:bg-slate-700 shrink-0"></div>
                     </div>
                 </div>
             </div>
 
             {/* Workspace Editor */}
-            <div className="flex-1 min-h-0 overflow-auto bg-[#f8f9fa] flex justify-center py-8 relative custom-scrollbar">
+            <div className="flex-1 min-h-0 overflow-auto bg-[#f8f9fa] dark:bg-slate-800/50 flex justify-center py-8 relative custom-scrollbar">
                 <div 
-                    className={`bg-white shadow-md border border-slate-200 outline-none w-full ${pageOrientation === 'portrait' ? 'max-w-[850px] min-h-[1100px]' : 'max-w-[1100px] min-h-[800px]'} mb-16 relative transition-all duration-300`}
+                    className={`bg-white text-slate-900 shadow-md border border-slate-200 outline-none w-full ${pageOrientation === 'portrait' ? 'max-w-[850px] min-h-[1100px]' : 'max-w-[1100px] min-h-[800px]'} mb-16 relative transition-all duration-300`}
                     style={{ 
                         transform: `scale(${zoom / 100})`, 
                         transformOrigin: 'top center', 
@@ -1502,35 +1502,35 @@ function TextEditor({ initialFile }: TextEditorProps) {
                 </div>
 
                 {/* Margins Sidebar */}
-                <div className={`absolute top-0 right-0 bottom-0 w-64 bg-white border-l border-slate-200 shadow-xl transition-transform duration-300 transform ${showMargins ? 'translate-x-0' : 'translate-x-full'} z-40`}>
-                    <div className="p-4 border-b border-slate-200 flex items-center justify-between">
-                        <h3 className="font-bold text-slate-800 flex items-center gap-2"><Settings size={18} /> Margens (mm)</h3>
-                        <button onClick={() => setShowMargins(false)} className="p-1 hover:bg-slate-100 rounded text-slate-500"><PanelRightClose size={18} /></button>
+                <div className={`absolute top-0 right-0 bottom-0 w-64 bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 shadow-xl transition-transform duration-300 transform ${showMargins ? 'translate-x-0' : 'translate-x-full'} z-40`}>
+                    <div className="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                        <h3 className="font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2"><Settings size={18} /> Margens (mm)</h3>
+                        <button onClick={() => setShowMargins(false)} className="p-1 hover:bg-slate-100 dark:hover:bg-slate-800 rounded text-slate-500 dark:text-slate-400"><PanelRightClose size={18} /></button>
                     </div>
                     <div className="p-4 space-y-4">
                         <div>
-                            <label className="block text-xs font-semibold text-slate-600 mb-1">Superior (Top)</label>
-                            <input type="number" value={margins.top} onChange={(e) => setMargins({...margins, top: Number(e.target.value)})} className="w-full border border-slate-300 rounded px-3 py-2 text-sm focus:border-blue-500 outline-none" />
+                            <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Superior (Top)</label>
+                            <input type="number" value={margins.top} onChange={(e) => setMargins({...margins, top: Number(e.target.value)})} className="w-full border border-slate-300 dark:border-slate-700 rounded px-3 py-2 text-sm focus:border-blue-500 outline-none" />
                         </div>
                         <div>
-                            <label className="block text-xs font-semibold text-slate-600 mb-1">Inferior (Bottom)</label>
-                            <input type="number" value={margins.bottom} onChange={(e) => setMargins({...margins, bottom: Number(e.target.value)})} className="w-full border border-slate-300 rounded px-3 py-2 text-sm focus:border-blue-500 outline-none" />
+                            <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Inferior (Bottom)</label>
+                            <input type="number" value={margins.bottom} onChange={(e) => setMargins({...margins, bottom: Number(e.target.value)})} className="w-full border border-slate-300 dark:border-slate-700 rounded px-3 py-2 text-sm focus:border-blue-500 outline-none" />
                         </div>
                         <div>
-                            <label className="block text-xs font-semibold text-slate-600 mb-1">Esquerda (Left)</label>
-                            <input type="number" value={margins.left} onChange={(e) => setMargins({...margins, left: Number(e.target.value)})} className="w-full border border-slate-300 rounded px-3 py-2 text-sm focus:border-blue-500 outline-none" />
+                            <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Esquerda (Left)</label>
+                            <input type="number" value={margins.left} onChange={(e) => setMargins({...margins, left: Number(e.target.value)})} className="w-full border border-slate-300 dark:border-slate-700 rounded px-3 py-2 text-sm focus:border-blue-500 outline-none" />
                         </div>
                         <div>
-                            <label className="block text-xs font-semibold text-slate-600 mb-1">Direita (Right)</label>
-                            <input type="number" value={margins.right} onChange={(e) => setMargins({...margins, right: Number(e.target.value)})} className="w-full border border-slate-300 rounded px-3 py-2 text-sm focus:border-blue-500 outline-none" />
+                            <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Direita (Right)</label>
+                            <input type="number" value={margins.right} onChange={(e) => setMargins({...margins, right: Number(e.target.value)})} className="w-full border border-slate-300 dark:border-slate-700 rounded px-3 py-2 text-sm focus:border-blue-500 outline-none" />
                         </div>
 
-                        <div className="pt-3 border-t border-slate-100">
-                            <label className="block text-xs font-bold text-slate-700 mb-1.5">Janela & Posição</label>
+                        <div className="pt-3 border-t border-slate-100 dark:border-slate-800">
+                            <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">Janela & Posição</label>
                             
                             <button 
                                 onClick={handleCenterWindow}
-                                className="w-full mb-2 py-1.5 px-2 rounded border border-slate-200 text-center text-[11px] font-medium transition-colors text-slate-600 hover:bg-slate-50 flex justify-center items-center gap-1.5"
+                                className="w-full mb-2 py-1.5 px-2 rounded border border-slate-200 dark:border-slate-800 text-center text-[11px] font-medium transition-colors text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 flex justify-center items-center gap-1.5"
                             >
                                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"></path><path d="M12 12v9"></path><path d="m8 17 4 4 4-4"></path></svg>
                                 Centralizar Janela
@@ -1539,32 +1539,32 @@ function TextEditor({ initialFile }: TextEditorProps) {
                             <div className="grid grid-cols-2 gap-1.5">
                                 <button 
                                     onClick={() => updateWindowSizePreset('100%', '100%')} 
-                                    className={`py-1 px-2 rounded border text-center text-[11px] font-medium transition-colors ${windowSize.width === '100%' ? 'bg-blue-50 border-blue-500 text-blue-700 font-bold' : 'border-slate-200 text-slate-600 hover:bg-slate-50'}`}
+                                    className={`py-1 px-2 rounded border text-center text-[11px] font-medium transition-colors ${windowSize.width === '100%' ? 'bg-blue-50 dark:bg-blue-950/40 border-blue-500 text-blue-700 dark:text-blue-300 font-bold' : 'border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'}`}
                                 >
                                     100% Total
                                 </button>
                                 <button 
                                     onClick={() => updateWindowSizePreset('90%', '85%')} 
-                                    className={`py-1 px-2 rounded border text-center text-[11px] font-medium transition-colors ${windowSize.width === '90%' ? 'bg-blue-50 border-blue-500 text-blue-700 font-bold' : 'border-slate-200 text-slate-600 hover:bg-slate-50'}`}
+                                    className={`py-1 px-2 rounded border text-center text-[11px] font-medium transition-colors ${windowSize.width === '90%' ? 'bg-blue-50 dark:bg-blue-950/40 border-blue-500 text-blue-700 dark:text-blue-300 font-bold' : 'border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'}`}
                                 >
                                     90% Largo
                                 </button>
                                 <button 
                                     onClick={() => updateWindowSizePreset('80%', '75%')} 
-                                    className={`py-1 px-2 rounded border text-center text-[11px] font-medium transition-colors ${windowSize.width === '80%' ? 'bg-blue-50 border-blue-500 text-blue-700 font-bold' : 'border-slate-200 text-slate-600 hover:bg-slate-50'}`}
+                                    className={`py-1 px-2 rounded border text-center text-[11px] font-medium transition-colors ${windowSize.width === '80%' ? 'bg-blue-50 dark:bg-blue-950/40 border-blue-500 text-blue-700 dark:text-blue-300 font-bold' : 'border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'}`}
                                 >
                                     80% Médio
                                 </button>
                                 <button 
                                     onClick={() => updateWindowSizePreset('70%', '65%')} 
-                                    className={`py-1 px-2 rounded border text-center text-[11px] font-medium transition-colors ${windowSize.width === '70%' ? 'bg-blue-50 border-blue-500 text-blue-700 font-bold' : 'border-slate-200 text-slate-600 hover:bg-slate-50'}`}
+                                    className={`py-1 px-2 rounded border text-center text-[11px] font-medium transition-colors ${windowSize.width === '70%' ? 'bg-blue-50 dark:bg-blue-950/40 border-blue-500 text-blue-700 dark:text-blue-300 font-bold' : 'border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'}`}
                                 >
                                     70% Compacto
                                 </button>
                             </div>
                         </div>
 
-                        <div className="pt-4 mt-4 border-t border-slate-100 text-xs text-slate-500">
+                        <div className="pt-4 mt-4 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400">
                             As margens afetam a visualização do editor, impressão e exportação para PDF/DOCX.
                         </div>
                     </div>
@@ -1572,26 +1572,26 @@ function TextEditor({ initialFile }: TextEditorProps) {
             </div>
             
             {/* Status Bar */}
-            <div className="h-8 bg-slate-100 border-t border-slate-200 shrink-0 flex items-center px-4 justify-between text-xs text-slate-600 font-medium relative select-none">
+            <div className="h-8 bg-slate-100 dark:bg-slate-800 border-t border-slate-200 dark:border-slate-800 shrink-0 flex items-center px-4 justify-between text-xs text-slate-600 dark:text-slate-300 font-medium relative select-none">
                 <div className="flex items-center gap-3">
-                    <span className="font-bold text-blue-700 bg-blue-100 px-2 py-0.5 rounded text-[11px]">GIPP DOCs v1.0</span>
-                    <span className="hidden sm:inline border-l border-slate-300 pl-3">
+                    <span className="font-bold text-blue-700 dark:text-blue-300 bg-blue-100 dark:bg-blue-950/60 px-2 py-0.5 rounded text-[11px]">GIPP DOCs v1.0</span>
+                    <span className="hidden sm:inline border-l border-slate-300 dark:border-slate-700 pl-3">
                         📄 <strong>Página 1 de {pageCount}</strong> &nbsp;|&nbsp; 📝 <strong>{docStats.words}</strong> palavras &nbsp;|&nbsp; <strong>{docStats.chars}</strong> caracteres &nbsp;|&nbsp; <strong>{docStats.paragraphs}</strong> parágrafos
                     </span>
-                    <span className="hidden md:inline border-l border-slate-300 pl-3 text-slate-500">
+                    <span className="hidden md:inline border-l border-slate-300 dark:border-slate-700 pl-3 text-slate-500 dark:text-slate-400">
                         ⏱️ ~{docStats.readingTime} min de leitura
                     </span>
                 </div>
                 <div className="flex items-center gap-4 mr-6">
-                    <span className="truncate max-w-[150px] font-semibold text-slate-700">{fileName}</span>
-                    <span className="text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded text-[10px] font-bold">Edição Ativa</span>
+                    <span className="truncate max-w-[150px] font-semibold text-slate-700 dark:text-slate-200">{fileName}</span>
+                    <span className="text-emerald-700 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-950/60 px-2 py-0.5 rounded text-[10px] font-bold">Edição Ativa</span>
                 </div>
 
                 {!isFullscreen && (
                     <div 
                         onMouseDown={handleResizeMouseDown}
                         title="Clique e arraste para redimensionar a janela livremente"
-                        className="absolute bottom-0 right-0 z-50 w-6 h-6 cursor-se-resize flex items-center justify-center text-slate-400 hover:text-blue-600 hover:bg-blue-100 rounded-tl transition-colors group select-none border-t border-l border-slate-300 bg-slate-200/80"
+                        className="absolute bottom-0 right-0 z-50 w-6 h-6 cursor-se-resize flex items-center justify-center text-slate-400 hover:text-blue-600 dark:hover:text-blue-300 hover:bg-blue-100 dark:hover:bg-blue-950/60 rounded-tl transition-colors group select-none border-t border-l border-slate-300 dark:border-slate-700 bg-slate-200/80 dark:bg-slate-700"
                     >
                         <svg width="10" height="10" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg" className="opacity-70 group-hover:opacity-100">
                             <path d="M8 2L2 8M8 5L5 8M8 8L8 8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
@@ -1671,18 +1671,18 @@ export default function ModuleGippDocs() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, scale: 0.95 }}
                     transition={{ duration: 0.4 }}
-                    className={`flex flex-col bg-[#f8f9fa] overflow-hidden shadow-2xl border border-slate-200 animate-entrance font-sans items-center justify-center p-8 ${getFullscreenClasses()}`}
+                    className={`flex flex-col bg-[#f8f9fa] dark:bg-slate-800/50 overflow-hidden shadow-2xl border border-slate-200 dark:border-slate-800 animate-entrance font-sans items-center justify-center p-8 ${getFullscreenClasses()}`}
                     onDrop={handleDrop}
                     onDragOver={handleDragOver}
                     onDragLeave={handleDragLeave}
                 >
-                    <div className={`w-full max-w-2xl border-4 border-dashed rounded-3xl p-16 flex flex-col items-center justify-center text-center transition-colors duration-300 ${isDragging ? 'border-blue-500 bg-blue-50' : 'border-slate-300 bg-white'}`}>
+                    <div className={`w-full max-w-2xl border-4 border-dashed rounded-3xl p-16 flex flex-col items-center justify-center text-center transition-colors duration-300 ${isDragging ? 'border-blue-500 bg-blue-50 dark:bg-blue-950/40' : 'border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900'}`}>
                         <div className="flex gap-4 mb-6">
-                            <GippDocsIcon size={64} className={isDragging ? 'animate-bounce' : ''} />
-                            <GippSheetsIcon size={64} className={isDragging ? 'animate-bounce delay-75' : ''} />
+                            <GippDocsIcon size={64} className={isDragging ? '' : ''} />
+                            <GippSheetsIcon size={64} className={isDragging ? 'delay-75' : ''} />
                         </div>
-                        <h2 className="text-2xl font-bold text-slate-700 mb-2">Arraste e solte seus arquivos aqui</h2>
-                        <p className="text-slate-500 mb-8 max-w-md">
+                        <h2 className="text-2xl font-bold text-slate-700 dark:text-slate-200 mb-2">Arraste e solte seus arquivos aqui</h2>
+                        <p className="text-slate-500 dark:text-slate-400 mb-8 max-w-md">
                             GIPP Docs suporta arquivos Word (.docx, .doc) e planilhas Excel (.xlsx, .xls). O editor correto será carregado automaticamente.
                         </p>
                         

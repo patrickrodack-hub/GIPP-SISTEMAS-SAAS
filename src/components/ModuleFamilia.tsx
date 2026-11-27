@@ -3,7 +3,7 @@ import {
   Heart, Users, GraduationCap, Calendar, TrendingUp, ClipboardList, 
   CheckCircle, AlertCircle, MapPin, Activity, FileText, Search, Plus, 
   Edit, Trash2, Clock, BookOpen, HeartHandshake, RefreshCw, Sparkles, 
-  ChevronRight, ArrowRight, User, BookOpenText, MessageCircle, Send, Award, FileBadge
+  ChevronRight, ArrowRight, User, BookOpenText, MessageCircle, Send, Award, FileBadge, X
 } from 'lucide-react';
 import { ChurchContext } from '../context/ChurchContext';
 import { ConfirmModal } from './ConfirmModal';
@@ -654,25 +654,31 @@ const ModuleFamilia: React.FC = () => {
   );
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5 animate-entrance">
       {/* Header do Módulo */}
-      <div className="bg-gradient-to-r from-rose-600 via-rose-500 to-indigo-600 rounded-[2rem] p-8 text-white shadow-lg relative overflow-hidden">
-        <div className="absolute right-0 bottom-0 translate-x-10 translate-y-10 opacity-10">
-          <Heart size={300} />
-        </div>
-        <div className="relative z-10 space-y-2">
-          <span className="text-[10px] font-black uppercase tracking-widest bg-white/20 px-3 py-1 rounded-full">Doutrina e Fortalecimento de Lares</span>
-          <h1 className="text-3xl font-black tracking-tight uppercase flex items-center gap-3">
-            <Heart className="animate-pulse" /> Ministério da Família e Casais
-          </h1>
-          <p className="text-xs text-white/80 max-w-2xl font-bold uppercase tracking-wider">
-            Alinhado ao Capítulo 24 da Declaração de Fé de {churchName}. Agrupamento familiar automático, mentoria de casais, altar doméstico interativo e IA Pastoral.
-          </p>
+      <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div className="flex items-start sm:items-center gap-4">
+          <div className="w-12 h-12 rounded-xl bg-rose-50 dark:bg-rose-950/60 border border-rose-200/70 dark:border-rose-800/60 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0">
+            <Heart size={24} />
+          </div>
+          <div className="space-y-1">
+            <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 font-medium">
+              <span>Doutrina e Fortalecimento de Lares</span>
+              <span aria-hidden="true">·</span>
+              <span>Capítulo 24 — {churchName}</span>
+            </div>
+            <h1 className="text-xl sm:text-2xl font-black tracking-tight text-slate-900 dark:text-white">
+              Ministério da Família e Casais
+            </h1>
+            <p className="text-xs text-slate-500 dark:text-slate-400 max-w-2xl leading-relaxed">
+              Agrupamento familiar integrado, mentoria de casais, altar doméstico interativo e acompanhamento pastoral com IA.
+            </p>
+          </div>
         </div>
       </div>
 
       {/* Navegação de Abas */}
-      <div className="flex flex-wrap gap-2 bg-slate-100 p-2 rounded-2xl border border-slate-200">
+      <div className="flex flex-wrap gap-1.5 bg-slate-100/90 dark:bg-slate-800/70 p-1.5 rounded-2xl border border-slate-200/80 dark:border-slate-800">
         {[
           { id: 1, label: 'Painel Geral', icon: Activity },
           { id: 2, label: 'Núcleos Familiares', icon: Users },
@@ -684,14 +690,15 @@ const ModuleFamilia: React.FC = () => {
           { id: 8, label: 'Capítulo 24 (Apostila & Quiz)', icon: FileText }
         ].map(t => {
           const Icon = t.icon;
+          const active = tab === t.id;
           return (
             <button
               key={t.id}
               onClick={() => setTab(t.id)}
-              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-black text-xs uppercase tracking-wider transition-all duration-250 ${
-                tab === t.id 
-                  ? 'bg-rose-600 text-white shadow-md shadow-rose-600/10' 
-                  : 'text-slate-600 hover:bg-slate-200/50 hover:text-slate-800'
+              className={`flex items-center gap-2 px-3.5 py-2 rounded-xl font-bold text-xs transition-all whitespace-nowrap shrink-0 ${
+                active 
+                  ? 'bg-rose-600 text-white shadow-xs' 
+                  : 'text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-900/80 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
               <Icon size={14} />
@@ -705,68 +712,84 @@ const ModuleFamilia: React.FC = () => {
           TAB 1: PAINEL GERAL (DASHBOARD)
           ---------------------------------------------------- */}
       {tab === 1 && (
-        <div className="space-y-6">
-          {/* Bento Grid de Indicadores */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="bg-white border border-slate-200 p-6 rounded-3xl space-y-2 relative overflow-hidden">
-              <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest block">Famílias Ativas</span>
-              <p className="text-3xl font-black text-slate-800">{familias.filter(f=>f.statusEspiritual==='ativa'||f.statusEspiritual==='restaurada').length}</p>
-              <span className="text-[9px] text-emerald-600 font-bold uppercase">Lar estruturado e integrado</span>
-              <Heart className="absolute right-4 bottom-4 text-rose-100 -z-0" size={48} />
+        <div className="space-y-5">
+          {/* Grid de Indicadores */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-5 rounded-2xl shadow-xs flex items-start justify-between gap-3">
+              <div className="space-y-1">
+                <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 block">Famílias Ativas</span>
+                <p className="text-3xl font-black text-slate-900 dark:text-white tabular-nums">{familias.filter(f=>f.statusEspiritual==='ativa'||f.statusEspiritual==='restaurada').length}</p>
+                <span className="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold block">Lar estruturado e integrado</span>
+              </div>
+              <div className="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200/60 dark:border-emerald-800/50 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                <Heart size={20} />
+              </div>
             </div>
 
-            <div className="bg-white border border-slate-200 p-6 rounded-3xl space-y-2 relative overflow-hidden">
-              <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest block">Em Acompanhamento / Crise</span>
-              <p className="text-3xl font-black text-rose-600">{familias.filter(f=>f.statusEspiritual==='crise').length}</p>
-              <span className="text-[9px] text-rose-500 font-bold uppercase">Necessitam de visita urgente</span>
-              <AlertCircle className="absolute right-4 bottom-4 text-rose-50/80 -z-0" size={48} />
+            <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-5 rounded-2xl shadow-xs flex items-start justify-between gap-3">
+              <div className="space-y-1">
+                <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 block">Em Acompanhamento / Crise</span>
+                <p className="text-3xl font-black text-rose-600 dark:text-rose-400 tabular-nums">{familias.filter(f=>f.statusEspiritual==='crise').length}</p>
+                <span className="text-[11px] text-rose-600 dark:text-rose-400 font-semibold block">Necessitam de visita urgente</span>
+              </div>
+              <div className="w-10 h-10 rounded-xl bg-rose-50 dark:bg-rose-950/60 border border-rose-200/60 dark:border-rose-800/50 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0">
+                <AlertCircle size={20} />
+              </div>
             </div>
 
-            <div className="bg-white border border-slate-200 p-6 rounded-3xl space-y-2 relative overflow-hidden">
-              <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest block">Novos Convertidos (Lares)</span>
-              <p className="text-3xl font-black text-indigo-600">{familias.filter(f=>f.statusEspiritual==='nova_convertida').length}</p>
-              <span className="text-[9px] text-indigo-500 font-bold uppercase">Em processo de discipulado</span>
-              <Users className="absolute right-4 bottom-4 text-indigo-50/80 -z-0" size={48} />
+            <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-5 rounded-2xl shadow-xs flex items-start justify-between gap-3">
+              <div className="space-y-1">
+                <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 block">Novos Convertidos (Lares)</span>
+                <p className="text-3xl font-black text-indigo-600 dark:text-indigo-400 tabular-nums">{familias.filter(f=>f.statusEspiritual==='nova_convertida').length}</p>
+                <span className="text-[11px] text-indigo-600 dark:text-indigo-400 font-semibold block">Em processo de discipulado</span>
+              </div>
+              <div className="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200/60 dark:border-indigo-800/50 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+                <Users size={20} />
+              </div>
             </div>
 
-            <div className="bg-white border border-slate-200 p-6 rounded-3xl space-y-2 relative overflow-hidden">
-              <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest block">Mentores Ativos</span>
-              <p className="text-3xl font-black text-slate-800">{lideres.length}</p>
-              <span className="text-[9px] text-slate-500 font-bold uppercase">Casais capacitados para mentoria</span>
-              <HeartHandshake className="absolute right-4 bottom-4 text-slate-100 -z-0" size={48} />
+            <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-5 rounded-2xl shadow-xs flex items-start justify-between gap-3">
+              <div className="space-y-1">
+                <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 block">Mentores Ativos</span>
+                <p className="text-3xl font-black text-slate-900 dark:text-white tabular-nums">{lideres.length}</p>
+                <span className="text-[11px] text-slate-500 dark:text-slate-400 font-semibold block">Casais capacitados para mentoria</span>
+              </div>
+              <div className="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 text-slate-600 dark:text-slate-300 flex items-center justify-center shrink-0">
+                <HeartHandshake size={20} />
+              </div>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
             {/* Monitoramento de Crises e Visitas Prioritárias */}
-            <div className="lg:col-span-2 bg-white border border-slate-200 rounded-[2rem] p-6 space-y-4">
-              <div className="border-b border-slate-100 pb-3">
-                <h2 className="text-sm font-black text-slate-800 uppercase flex items-center gap-2">
-                  <Activity size={16} className="text-rose-500" />
+            <div className="lg:col-span-2 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-6 shadow-xs space-y-4">
+              <div className="border-b border-slate-100 dark:border-slate-800 pb-3.5">
+                <h2 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                  <Activity size={18} className="text-rose-600 dark:text-rose-400" />
                   Lares em Alerta / Visitas Prioritárias
                 </h2>
-                <p className="text-[10px] text-slate-400 font-bold uppercase">Acompanhamento e cuidado preventivo para evitar divórcios e fraturas familiares.</p>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Acompanhamento e cuidado preventivo para evitar divórcios e fraturas familiares.</p>
               </div>
 
               <div className="space-y-3">
                 {familias.filter(f=>f.statusEspiritual==='crise').length > 0 ? (
                   familias.filter(f=>f.statusEspiritual==='crise').map(fam => (
-                    <div key={fam.id} className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-rose-50/30 border border-rose-100 p-4 rounded-2xl">
-                      <div>
-                        <h3 className="text-xs font-black text-slate-800 uppercase">{fam.nome}</h3>
-                        <p className="text-[10px] text-slate-500 font-bold">Contato: {fam.telefone} | Endereço: {fam.endereco}</p>
-                        <p className="text-[11px] text-rose-700 italic font-medium mt-1">"{fam.notasPastorais[0] || 'Nenhuma nota informada'}"</p>
+                    <div key={fam.id} className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-rose-50/50 dark:bg-rose-950/30 border border-rose-200/70 dark:border-rose-800/50 p-4 rounded-xl">
+                      <div className="space-y-1">
+                        <h3 className="text-sm font-bold text-slate-900 dark:text-white">{fam.nome}</h3>
+                        <p className="text-xs text-slate-600 dark:text-slate-300 tabular-nums">Contato: {fam.telefone} · Endereço: {fam.endereco}</p>
+                        <p className="text-xs text-rose-700 dark:text-rose-300 italic">"{fam.notasPastorais[0] || 'Nenhuma nota informada'}"</p>
                       </div>
                       <button 
                         onClick={() => { setTab(6); setAcoFamId(fam.id); setShowAcoModal(true); }}
-                        className="px-3 py-1.5 bg-rose-600 hover:bg-rose-700 text-white font-black text-[10px] uppercase tracking-wider rounded-lg transition-all"
+                        className="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white font-semibold text-xs rounded-xl transition-colors whitespace-nowrap shrink-0"
                       >
                         Iniciar Aconselhamento
                       </button>
                     </div>
                   ))
                 ) : (
-                  <div className="p-8 text-center text-slate-400 text-xs font-bold">
+                  <div className="p-8 text-center text-slate-500 dark:text-slate-400 text-xs font-medium">
                     <CheckCircle className="text-emerald-500 mx-auto mb-2" size={24} />
                     Glória a Deus! Nenhum lar registrado em crise aguda no momento.
                   </div>
@@ -775,26 +798,32 @@ const ModuleFamilia: React.FC = () => {
             </div>
 
             {/* Frentes Doutrinárias - Base Teológica */}
-            <div className="bg-indigo-950 text-white rounded-[2rem] p-6 space-y-4 relative overflow-hidden">
-              <div className="absolute right-0 top-0 translate-x-6 -translate-y-6 opacity-5">
-                <BookOpen size={180} />
+            <div className="bg-slate-900 dark:bg-slate-950 text-white border border-slate-800 rounded-2xl p-6 space-y-4 shadow-xs">
+              <div className="flex items-center gap-2.5 pb-3 border-b border-slate-800">
+                <BookOpen size={18} className="text-rose-400 shrink-0" />
+                <h3 className="text-sm font-bold text-white">Pilares Doutrinários da Família</h3>
               </div>
-              <h3 className="text-xs font-black uppercase tracking-widest text-indigo-400">Pilares Doutrinários da Família</h3>
-              <div className="space-y-4 text-xs">
-                <div className="border-l-2 border-rose-500 pl-3">
-                  <span className="font-black uppercase text-[10px] text-rose-400">Sacerdócio do Lar</span>
-                  <p className="text-white/80 mt-0.5">O homem como cabeça e sacerdote do lar, conduzindo a esposa e filhos na santidade das Escrituras.</p>
-                  <span className="text-[9px] font-black uppercase text-indigo-300">— Josué 24:15</span>
+              <div className="divide-y divide-slate-800/80 text-xs">
+                <div className="py-3 first:pt-0">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-bold text-rose-400">Sacerdócio do Lar</span>
+                    <span className="text-[11px] text-slate-400 font-medium">Josué 24:15</span>
+                  </div>
+                  <p className="text-slate-300 mt-1 leading-relaxed">O homem como cabeça e sacerdote do lar, conduzindo a esposa e filhos na santidade das Escrituras.</p>
                 </div>
-                <div className="border-l-2 border-indigo-400 pl-3">
-                  <span className="font-black uppercase text-[10px] text-indigo-300">Aliança Indissolúvel</span>
-                  <p className="text-white/80 mt-0.5">Defesa intransigente do casamento monogâmico tradicional e rejeição do divórcio consensual leviano.</p>
-                  <span className="text-[9px] font-black uppercase text-indigo-300">— Efésios 5:31</span>
+                <div className="py-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-bold text-indigo-400">Aliança Indissolúvel</span>
+                    <span className="text-[11px] text-slate-400 font-medium">Efésios 5:31</span>
+                  </div>
+                  <p className="text-slate-300 mt-1 leading-relaxed">Defesa intransigente do casamento monogâmico tradicional e rejeição do divórcio consensual leviano.</p>
                 </div>
-                <div className="border-l-2 border-emerald-400 pl-3">
-                  <span className="font-black uppercase text-[10px] text-emerald-300">Instrução Religiosa Infantil</span>
-                  <p className="text-white/80 mt-0.5">Dever indelegável dos pais em discipular os filhos no temor do Senhor e na obediência.</p>
-                  <span className="text-[9px] font-black uppercase text-indigo-300">— Provérbios 22:6</span>
+                <div className="py-3 last:pb-0">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-bold text-emerald-400">Instrução Religiosa Infantil</span>
+                    <span className="text-[11px] text-slate-400 font-medium">Provérbios 22:6</span>
+                  </div>
+                  <p className="text-slate-300 mt-1 leading-relaxed">Dever indelegável dos pais em discipular os filhos no temor do Senhor e na obediência.</p>
                 </div>
               </div>
             </div>
@@ -806,44 +835,44 @@ const ModuleFamilia: React.FC = () => {
           TAB 2: CADASTRO E VÍNCULO FAMILIAR (FAMÍLIAS)
           ---------------------------------------------------- */}
       {tab === 2 && (
-        <div className="space-y-6">
-          <div className="bg-white border border-slate-200 rounded-[2rem] p-6">
+        <div className="space-y-5">
+          <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-6 shadow-xs">
             <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
               <div>
-                <h2 className="text-base font-black text-slate-800 uppercase flex items-center gap-2">
-                  <Users size={18} className="text-rose-500" />
+                <h2 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                  <Users size={18} className="text-rose-600 dark:text-rose-400" />
                   Famílias e Núcleos Familiares
                 </h2>
-                <p className="text-xs text-slate-400 font-bold uppercase">Criação de perfis familiares agrupando membros. Cada lar possui uma jornada espiritual própria.</p>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Criação de perfis familiares agrupando membros. Cada lar possui uma jornada espiritual própria.</p>
               </div>
-              <div className="flex gap-2 w-full md:w-auto">
-                <div className="relative flex-1 md:flex-initial">
-                  <Search className="absolute left-3 top-2.5 text-slate-400" size={16} />
+              <div className="flex flex-col sm:flex-row gap-2.5 w-full md:w-auto">
+                <div className="relative flex-1 sm:w-64">
+                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={16} />
                   <input 
                     type="text" 
                     placeholder="Buscar família ou membro..."
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
-                    className="pl-9 pr-4 py-2 w-full bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-700 focus:outline-none focus:border-rose-400"
+                    className="pl-9 pr-4 py-2 w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-medium text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500"
                   />
                 </div>
                 <button 
                   onClick={() => handleOpenFamModal(null)}
-                  className="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white font-black text-xs uppercase tracking-wider rounded-xl flex items-center gap-1 transition-all"
+                  className="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white font-semibold text-xs rounded-xl flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap shrink-0"
                 >
-                  <Plus size={14} /> Cadastrar Família
+                  <Plus size={15} /> Cadastrar Família
                 </button>
               </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
               {filteredFamilias.map(fam => {
                 const statusStyles = {
-                  ativa: 'bg-emerald-50 text-emerald-700 border-emerald-100',
-                  nova_convertida: 'bg-indigo-50 text-indigo-700 border-indigo-100',
-                  discipulado: 'bg-blue-50 text-blue-700 border-blue-100',
-                  crise: 'bg-rose-50 text-rose-700 border-rose-100 animate-pulse',
-                  restaurada: 'bg-amber-50 text-amber-700 border-amber-100'
+                  ativa: 'text-emerald-700 dark:text-emerald-400',
+                  nova_convertida: 'text-indigo-700 dark:text-indigo-400',
+                  discipulado: 'text-blue-700 dark:text-blue-400',
+                  crise: 'text-rose-700 dark:text-rose-400',
+                  restaurada: 'text-amber-700 dark:text-amber-400'
                 };
 
                 const statusLabel = {
@@ -851,49 +880,49 @@ const ModuleFamilia: React.FC = () => {
                   nova_convertida: 'Lar Novo Convertido',
                   discipulado: 'Em Discipulado do Lar',
                   crise: 'Crise / Atenção Especial',
-                  restaurada: 'Lar Restaurado (Glória a Deus)'
+                  restaurada: 'Lar Restaurado'
                 };
 
                 return (
-                  <div key={fam.id} className="bg-white border border-slate-200 hover:border-slate-300 rounded-[2rem] p-5 space-y-4 transition-all">
-                    <div className="flex justify-between items-start gap-2 border-b border-slate-100 pb-3">
-                      <div>
-                        <h3 className="text-sm font-black text-slate-800 uppercase">{fam.nome}</h3>
-                        <p className="text-[10px] text-slate-400 font-bold uppercase">{fam.membros.length} integrantes vinculados</p>
+                  <div key={fam.id} className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 rounded-2xl p-5 flex flex-col justify-between gap-4 transition-colors">
+                    <div className="space-y-4">
+                      <div className="border-b border-slate-100 dark:border-slate-800 pb-3 space-y-1">
+                        <div className="flex items-center justify-between gap-2 text-[11px] font-semibold">
+                          <span className={statusStyles[fam.statusEspiritual]}>{statusLabel[fam.statusEspiritual]}</span>
+                          <span className="text-slate-400 dark:text-slate-500 tabular-nums">{fam.membros.length} integrantes</span>
+                        </div>
+                        <h3 className="text-sm font-bold text-slate-900 dark:text-white">{fam.nome}</h3>
                       </div>
-                      <span className={`text-[9px] font-black uppercase px-2.5 py-1 rounded-full border ${statusStyles[fam.statusEspiritual]}`}>
-                        {statusLabel[fam.statusEspiritual]}
-                      </span>
+
+                      <div className="space-y-2">
+                        <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 block">Membros do Lar</span>
+                        <ul className="divide-y divide-slate-100 dark:divide-slate-800/80">
+                          {fam.membros.map((memb, idx) => (
+                            <li key={idx} className="flex justify-between items-center py-2 first:pt-0 last:pb-0 text-xs">
+                              <div className="min-w-0 pr-2">
+                                <span className="font-semibold text-slate-800 dark:text-slate-100 block truncate">{memb.nome}</span>
+                                <span className="text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">{memb.parentesco} · {memb.idade} anos</span>
+                              </div>
+                              <div className="flex items-center gap-1.5 text-[10px] font-bold shrink-0">
+                                {memb.batizado && <span className="text-blue-600 dark:text-blue-400">BAT</span>}
+                                {memb.batizado && memb.discipulado && <span className="text-slate-300 dark:text-slate-600">·</span>}
+                                {memb.discipulado && <span className="text-emerald-600 dark:text-emerald-400">DISC</span>}
+                              </div>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      <div className="text-xs text-slate-500 dark:text-slate-400 bg-slate-50/80 dark:bg-slate-800/50 p-3 rounded-xl space-y-1 border border-slate-100 dark:border-slate-800">
+                        <p className="font-semibold text-slate-700 dark:text-slate-200 tabular-nums">{fam.telefone || 'Sem telefone'}</p>
+                        <p className="text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">{fam.endereco || 'Endereço não informado'}</p>
+                      </div>
                     </div>
 
-                    <div className="space-y-2">
-                      <span className="text-[9px] font-black text-slate-400 uppercase tracking-widest block">Membros do Lar:</span>
-                      <ul className="space-y-1">
-                        {fam.membros.map((memb, idx) => (
-                          <li key={idx} className="flex justify-between items-center text-xs text-slate-600 bg-slate-50 border border-slate-100 px-3 py-1.5 rounded-xl">
-                            <div>
-                              <span className="font-bold text-slate-800">{memb.nome}</span>
-                              <span className="text-[9px] text-slate-400 font-bold block">{memb.parentesco} • {memb.idade} anos</span>
-                            </div>
-                            <div className="flex gap-1.5">
-                              {memb.batizado && <span className="bg-blue-50 border border-blue-100 text-blue-600 font-black text-[8px] uppercase px-1 rounded">BAT</span>}
-                              {memb.discipulado && <span className="bg-emerald-50 border border-emerald-100 text-emerald-600 font-black text-[8px] uppercase px-1 rounded">DISC</span>}
-                            </div>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    <div className="text-xs text-slate-500 bg-slate-50/50 p-3 rounded-2xl space-y-1 border border-slate-100">
-                      <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Contato & Endereço:</p>
-                      <p className="font-bold text-slate-700">{fam.telefone}</p>
-                      <p className="text-[11px] leading-relaxed text-slate-500">{fam.endereco}</p>
-                    </div>
-
-                    <div className="flex justify-between items-center gap-2 pt-2 border-t border-slate-100">
+                    <div className="flex justify-between items-center gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
                       <button 
                         onClick={() => handleDeleteFam(fam.id)}
-                        className="text-rose-400 hover:text-rose-600 font-bold text-xs p-1"
+                        className="p-2 text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50 rounded-lg transition-colors"
                         title="Deletar Família"
                       >
                         <Trash2 size={15} />
@@ -901,13 +930,13 @@ const ModuleFamilia: React.FC = () => {
                       <div className="flex gap-2">
                         <button 
                           onClick={() => { setTab(6); setAcoFamId(fam.id); setShowAcoModal(true); }}
-                          className="px-2.5 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-100 font-black text-[10px] uppercase tracking-wider rounded-lg transition-all"
+                          className="px-3 py-1.5 bg-rose-50 dark:bg-rose-950/60 hover:bg-rose-100 dark:hover:bg-rose-900/60 text-rose-700 dark:text-rose-300 border border-rose-200/70 dark:border-rose-800/60 font-semibold text-xs rounded-lg transition-colors"
                         >
                           Pastorar
                         </button>
                         <button 
                           onClick={() => handleOpenFamModal(fam)}
-                          className="px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-black text-[10px] uppercase tracking-wider rounded-lg transition-all"
+                          className="px-3 py-1.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-xs rounded-lg transition-colors"
                         >
                           Editar Lar
                         </button>
@@ -923,36 +952,36 @@ const ModuleFamilia: React.FC = () => {
 
       {/* MODAL CADASTRO/EDIÇÃO DE FAMÍLIA */}
       {showFamModal && (
-        <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-[2rem] border border-slate-200 max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 space-y-6 shadow-2xl">
-            <div className="flex justify-between items-center border-b border-slate-100 pb-3">
-              <h3 className="text-base font-black text-slate-800 uppercase flex items-center gap-2">
-                <Heart className="text-rose-500" size={18} />
+        <div className="fixed inset-0 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center z-50 p-4">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 space-y-5 shadow-2xl">
+            <div className="flex justify-between items-center border-b border-slate-200/80 dark:border-slate-800 pb-4">
+              <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <Heart className="text-rose-600 dark:text-rose-400" size={18} />
                 {editingFam ? 'Editar Núcleo Familiar' : 'Novo Cadastro de Família'}
               </h3>
-              <button onClick={() => setShowFamModal(false)} className="text-slate-400 hover:text-slate-600">
-                &times;
+              <button onClick={() => setShowFamModal(false)} className="p-1.5 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors">
+                <X size={18} />
               </button>
             </div>
 
             <div className="space-y-4">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-[10px] font-black text-slate-500 uppercase mb-1">Nome da Família (Ex: Família Souza):</label>
+                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Nome da Família (Ex: Família Souza)</label>
                   <input 
                     type="text" 
                     value={famNome}
                     onChange={(e) => setFamNome(e.target.value)}
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-700 focus:outline-none focus:border-rose-400"
+                    className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-medium text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500"
                     placeholder="Família Santos..."
                   />
                 </div>
                 <div>
-                  <label className="block text-[10px] font-black text-slate-500 uppercase mb-1">Status Espiritual:</label>
+                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Status Espiritual</label>
                   <select 
                     value={famStatus}
                     onChange={(e) => setFamStatus(e.target.value as any)}
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-700 focus:outline-none focus:border-rose-400"
+                    className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-medium text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500"
                   >
                     <option value="ativa">Ativa e Saudável</option>
                     <option value="nova_convertida">Nova Convertida</option>
@@ -965,64 +994,64 @@ const ModuleFamilia: React.FC = () => {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-[10px] font-black text-slate-500 uppercase mb-1">Endereço da Família:</label>
+                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Endereço da Família</label>
                   <input 
                     type="text" 
                     value={famEndereco}
                     onChange={(e) => setFamEndereco(e.target.value)}
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-700 focus:outline-none focus:border-rose-400"
+                    className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-medium text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500"
                     placeholder="Rua, Número, Bairro..."
                   />
                 </div>
                 <div>
-                  <label className="block text-[10px] font-black text-slate-500 uppercase mb-1">Telefone Principal (WhatsApp):</label>
+                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Telefone Principal (WhatsApp)</label>
                   <input 
                     type="text" 
                     value={famTelefone}
                     onChange={(e) => setFamTelefone(e.target.value)}
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-700 focus:outline-none focus:border-rose-400"
+                    className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-medium text-slate-900 dark:text-white placeholder:text-slate-400 tabular-nums focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500"
                     placeholder="(11) 99999-9999"
                   />
                 </div>
               </div>
 
               {/* VINCULAR INTEGRANTES DA FAMÍLIA */}
-              <div className="bg-slate-50 p-4 rounded-2xl border border-slate-100 space-y-4">
-                <span className="text-[10px] font-black text-slate-500 uppercase tracking-wider block">Membros do Núcleo Familiar</span>
+              <div className="bg-slate-50/80 dark:bg-slate-800/40 p-4 rounded-xl border border-slate-200/70 dark:border-slate-800 space-y-4">
+                <span className="text-xs font-bold text-slate-700 dark:text-slate-200 block">Membros do Núcleo Familiar</span>
                 
                 {/* Lista Atual */}
                 <div className="space-y-1.5">
                   {famMembros.map((m, i) => (
-                    <div key={i} className="flex justify-between items-center text-xs bg-white border border-slate-200 px-3 py-2 rounded-xl">
+                    <div key={i} className="flex justify-between items-center text-xs bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 px-3 py-2 rounded-xl">
                       <div>
-                        <span className="font-bold text-slate-800">{m.nome}</span>
-                        <span className="text-[9px] text-slate-400 font-bold block">{m.parentesco} • {m.idade} anos • {m.estadoCivil}</span>
+                        <span className="font-semibold text-slate-900 dark:text-white">{m.nome}</span>
+                        <span className="text-[11px] text-slate-500 dark:text-slate-400 block tabular-nums">{m.parentesco} · {m.idade} anos · {m.estadoCivil}</span>
                       </div>
                       <button 
                         onClick={() => setFamMembros(famMembros.filter((_, idx) => idx !== i))}
-                        className="text-rose-500 hover:text-rose-700 font-bold"
+                        className="text-rose-600 dark:text-rose-400 hover:underline font-semibold text-xs"
                       >
                         Remover
                       </button>
                     </div>
                   ))}
                   {famMembros.length === 0 && (
-                    <p className="text-[11px] text-slate-400 italic">Nenhum integrante vinculado ainda. Adicione abaixo.</p>
+                    <p className="text-xs text-slate-500 dark:text-slate-400 italic">Nenhum integrante vinculado ainda. Adicione abaixo.</p>
                   )}
                 </div>
 
                 {/* Adicionar Integrante */}
-                <div className="border-t border-slate-200/60 pt-4 space-y-3">
-                  <span className="text-[9px] font-black text-slate-400 uppercase tracking-widest block">Vincular Novo Integrante</span>
+                <div className="border-t border-slate-200/80 dark:border-slate-700/80 pt-4 space-y-3">
+                  <span className="text-xs font-semibold text-slate-600 dark:text-slate-300 block">Vincular Novo Integrante</span>
                   
                   {/* Seletor Integrado com Cadastro de Membros */}
                   {dbMembros.length > 0 && (
                     <div>
-                      <label className="block text-[9px] font-bold text-slate-400 uppercase mb-1">Buscar no Cadastro Geral de Membros da Igreja:</label>
+                      <label className="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Buscar no Cadastro Geral de Membros da Igreja</label>
                       <select 
                         value={selectedMembroGeralId}
                         onChange={(e) => setSelectedMembroGeralId(e.target.value)}
-                        className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-700 focus:outline-none focus:border-rose-400"
+                        className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs font-medium text-slate-900 dark:text-white focus:outline-none focus:border-rose-500"
                       >
                         <option value="">-- Selecione do Rol de Membros da Igreja --</option>
                         {dbMembros.map((m: any) => (
@@ -1035,22 +1064,22 @@ const ModuleFamilia: React.FC = () => {
                   {!selectedMembroGeralId && (
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                       <div>
-                        <label className="block text-[9px] font-bold text-slate-400 uppercase mb-1">Nome Completo:</label>
+                        <label className="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Nome Completo</label>
                         <input 
                           type="text" 
                           value={newMembNome}
                           onChange={(e) => setNewMembNome(e.target.value)}
-                          className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-700 focus:outline-none focus:border-rose-400"
+                          className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs font-medium text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-rose-500"
                           placeholder="Nome do integrante..."
                         />
                       </div>
                       <div>
-                        <label className="block text-[9px] font-bold text-slate-400 uppercase mb-1">Idade:</label>
+                        <label className="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Idade</label>
                         <input 
                           type="number" 
                           value={newMembIdade}
                           onChange={(e) => setNewMembIdade(e.target.value)}
-                          className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-700 focus:outline-none focus:border-rose-400"
+                          className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs font-medium text-slate-900 dark:text-white placeholder:text-slate-400 tabular-nums focus:outline-none focus:border-rose-500"
                           placeholder="Idade do integrante..."
                         />
                       </div>
@@ -1059,11 +1088,11 @@ const ModuleFamilia: React.FC = () => {
 
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                     <div>
-                      <label className="block text-[9px] font-bold text-slate-400 uppercase mb-1">Parentesco no Lar:</label>
+                      <label className="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Parentesco no Lar</label>
                       <select 
                         value={newMembParentesco}
                         onChange={(e) => setNewMembParentesco(e.target.value)}
-                        className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-700 focus:outline-none"
+                        className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs font-medium text-slate-900 dark:text-white focus:outline-none focus:border-rose-500"
                       >
                         <option value="Pai (Cabeça do Lar)">Pai (Cabeça do Lar)</option>
                         <option value="Mãe">Mãe</option>
@@ -1076,11 +1105,11 @@ const ModuleFamilia: React.FC = () => {
                       </select>
                     </div>
                     <div>
-                      <label className="block text-[9px] font-bold text-slate-400 uppercase mb-1">Estado Civil:</label>
+                      <label className="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Estado Civil</label>
                       <select 
                         value={newMembEstadoCivil}
                         onChange={(e) => setNewMembEstadoCivil(e.target.value)}
-                        className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-700 focus:outline-none"
+                        className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs font-medium text-slate-900 dark:text-white focus:outline-none focus:border-rose-500"
                       >
                         <option value="Casado">Casado</option>
                         <option value="Solteiro">Solteiro</option>
@@ -1089,13 +1118,13 @@ const ModuleFamilia: React.FC = () => {
                         <option value="Viúvo">Viúvo</option>
                       </select>
                     </div>
-                    <div className="flex items-center gap-4 pt-4">
-                      <label className="flex items-center gap-1.5 text-xs text-slate-600 font-bold">
-                        <input type="checkbox" checked={newMembBatizado} onChange={(e)=>setNewMembBatizado(e.target.checked)} />
+                    <div className="flex items-center gap-4 pt-5">
+                      <label className="flex items-center gap-1.5 text-xs text-slate-700 dark:text-slate-300 font-semibold cursor-pointer">
+                        <input type="checkbox" checked={newMembBatizado} onChange={(e)=>setNewMembBatizado(e.target.checked)} className="rounded border-slate-300 text-rose-600 focus:ring-rose-500" />
                         Batizado?
                       </label>
-                      <label className="flex items-center gap-1.5 text-xs text-slate-600 font-bold">
-                        <input type="checkbox" checked={newMembDiscipulado} onChange={(e)=>setNewMembDiscipulado(e.target.checked)} />
+                      <label className="flex items-center gap-1.5 text-xs text-slate-700 dark:text-slate-300 font-semibold cursor-pointer">
+                        <input type="checkbox" checked={newMembDiscipulado} onChange={(e)=>setNewMembDiscipulado(e.target.checked)} className="rounded border-slate-300 text-rose-600 focus:ring-rose-500" />
                         Discipulado?
                       </label>
                     </div>
@@ -1103,7 +1132,7 @@ const ModuleFamilia: React.FC = () => {
 
                   <button 
                     onClick={handleAddMembroToFamList}
-                    className="w-full py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-black text-xs uppercase tracking-wider rounded-xl transition-all"
+                    className="w-full py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs rounded-xl transition-colors"
                   >
                     Vincular ao Lar
                   </button>
@@ -1111,16 +1140,16 @@ const ModuleFamilia: React.FC = () => {
               </div>
             </div>
 
-            <div className="flex justify-end gap-2 pt-4 border-t border-slate-100">
+            <div className="flex justify-end gap-2.5 pt-4 border-t border-slate-200/80 dark:border-slate-800">
               <button 
                 onClick={() => setShowFamModal(false)}
-                className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-black text-xs uppercase tracking-wider rounded-xl"
+                className="px-4 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-xs rounded-xl transition-colors"
               >
                 Cancelar
               </button>
               <button 
                 onClick={handleSaveFam}
-                className="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white font-black text-xs uppercase tracking-wider rounded-xl shadow-md shadow-rose-600/10"
+                className="px-5 py-2 bg-rose-600 hover:bg-rose-700 text-white font-semibold text-xs rounded-xl shadow-xs transition-colors"
               >
                 Salvar Família
               </button>
@@ -1133,15 +1162,15 @@ const ModuleFamilia: React.FC = () => {
           TAB 3: COORDENAÇÃO E MENTORES (LIDERANÇAS)
           ---------------------------------------------------- */}
       {tab === 3 && (
-        <div className="space-y-6">
-          <div className="bg-white border border-slate-200 rounded-[2rem] p-6">
+        <div className="space-y-5">
+          <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-6 shadow-xs">
             <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
               <div>
-                <h2 className="text-base font-black text-slate-800 uppercase flex items-center gap-2">
-                  <HeartHandshake size={18} className="text-rose-500" />
+                <h2 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                  <HeartHandshake size={18} className="text-rose-600 dark:text-rose-400" />
                   Coordenação e Líderes por Área
                 </h2>
-                <p className="text-xs text-slate-400 font-bold uppercase">Casais capacitados e mentores pastorais encarregados de acompanhar frentes ativas de cuidado.</p>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Casais capacitados e mentores pastorais encarregados de acompanhar frentes ativas de cuidado.</p>
               </div>
               <button 
                 onClick={() => {
@@ -1151,13 +1180,13 @@ const ModuleFamilia: React.FC = () => {
                   setLidTelefone('');
                   setShowLidModal(true);
                 }}
-                className="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white font-black text-xs uppercase tracking-wider rounded-xl flex items-center gap-1"
+                className="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white font-semibold text-xs rounded-xl flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0"
               >
-                <Plus size={14} /> Adicionar Mentor/Líder
+                <Plus size={15} /> Adicionar Mentor/Líder
               </button>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
               {lideres.map(lid => {
                 const funcLabels = {
                   geral: 'Líder Geral do Ministério',
@@ -1169,38 +1198,41 @@ const ModuleFamilia: React.FC = () => {
                 };
 
                 return (
-                  <div key={lid.id} className="bg-slate-50 border border-slate-200 hover:border-slate-300 rounded-[2rem] p-5 space-y-4 transition-all">
-                    <div>
-                      <span className="text-[9px] font-black uppercase text-rose-600 tracking-widest bg-rose-50 border border-rose-100 px-2.5 py-0.5 rounded-full">
-                        {funcLabels[lid.funcao]}
-                      </span>
-                      <h3 className="text-sm font-black text-slate-800 uppercase mt-2.5">{lid.nome}</h3>
+                  <div key={lid.id} className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 rounded-2xl p-5 flex flex-col justify-between gap-4 transition-colors">
+                    <div className="space-y-4">
+                      <div className="border-b border-slate-100 dark:border-slate-800 pb-3 space-y-1">
+                        <span className="text-[11px] font-semibold text-rose-600 dark:text-rose-400 block">
+                          {funcLabels[lid.funcao]}
+                        </span>
+                        <h3 className="text-sm font-bold text-slate-900 dark:text-white">{lid.nome}</h3>
+                      </div>
+
+                      <div className="text-xs space-y-1.5 text-slate-600 dark:text-slate-300">
+                        <p><strong className="text-slate-800 dark:text-slate-100">Formação:</strong> {lid.formacao || 'Não informada'}</p>
+                        <p className="tabular-nums"><strong className="text-slate-800 dark:text-slate-100">Contato:</strong> {lid.telefone || 'Não informado'}</p>
+                      </div>
+
+                      <div className="bg-slate-50/80 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800 rounded-xl p-3 text-xs space-y-1.5">
+                        <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 block">Frentes de Trabalho / Relatórios</span>
+                        <ul className="space-y-1">
+                          {lid.relatoriosAtividades.map((rel, idx) => (
+                            <li key={idx} className="text-slate-600 dark:text-slate-300 list-disc list-inside">{rel}</li>
+                          ))}
+                        </ul>
+                      </div>
                     </div>
 
-                    <div className="text-xs space-y-2 text-slate-600">
-                      <p><strong>Formação Teológica/Apoio:</strong> {lid.formacao}</p>
-                      <p><strong>Contato:</strong> {lid.telefone}</p>
-                    </div>
-
-                    <div className="bg-white border border-slate-100 rounded-2xl p-3 text-xs space-y-2">
-                      <span className="text-[9px] font-black text-slate-400 uppercase tracking-widest block">Frentes de Trabalho / Relatórios:</span>
-                      <ul className="space-y-1">
-                        {lid.relatoriosAtividades.map((rel, idx) => (
-                          <li key={idx} className="text-slate-500 list-disc list-inside">{rel}</li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    <div className="pt-2 border-t border-slate-200/60 flex justify-between items-center text-xs">
+                    <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex justify-between items-center text-xs">
                       <button 
                         onClick={() => {
                           setDeleteConfirmInfo({ type: 'lider', id: lid.id });
                         }}
-                        className="text-rose-400 hover:text-rose-600"
+                        className="p-2 text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50 rounded-lg transition-colors"
+                        title="Remover Coordenador"
                       >
-                        <Trash2 size={14} />
+                        <Trash2 size={15} />
                       </button>
-                      <span className="text-[10px] text-slate-400 font-bold uppercase">Famílias sob cuidado: {lid.familiasCuidado.length}</span>
+                      <span className="text-xs text-slate-500 dark:text-slate-400 font-medium tabular-nums">Famílias sob cuidado: <strong className="text-slate-800 dark:text-slate-200">{lid.familiasCuidado.length}</strong></span>
                     </div>
                   </div>
                 );
@@ -1212,31 +1244,34 @@ const ModuleFamilia: React.FC = () => {
 
       {/* MODAL COORDENADOR */}
       {showLidModal && (
-        <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-[2rem] border border-slate-200 max-w-md w-full p-6 space-y-6 shadow-2xl animate-entrance">
-            <h3 className="text-sm font-black text-slate-800 uppercase flex items-center gap-2 border-b border-slate-100 pb-3">
-              <HeartHandshake className="text-rose-500" size={18} />
-              Novo Mentor / Coordenador
-            </h3>
+        <div className="fixed inset-0 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center z-50 p-4">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 max-w-md w-full p-6 space-y-5 shadow-2xl animate-entrance">
+            <div className="flex justify-between items-center border-b border-slate-200/80 dark:border-slate-800 pb-3.5">
+              <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <HeartHandshake className="text-rose-600 dark:text-rose-400" size={18} />
+                Novo Mentor / Coordenador
+              </h3>
+              <button onClick={()=>setShowLidModal(false)} className="p-1.5 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors"><X size={18}/></button>
+            </div>
 
             <div className="space-y-4">
               <div>
-                <label className="block text-[10px] font-black text-slate-500 uppercase mb-1">Nome do Casal ou Líder:</label>
+                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Nome do Casal ou Líder</label>
                 <input 
                   type="text" 
                   value={lidNome}
                   onChange={(e)=>setLidNome(e.target.value)}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-700 focus:outline-none"
+                  className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-medium text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500"
                   placeholder="Ex: Pr. Marcos Souza & Pra. Ester"
                 />
               </div>
 
               <div>
-                <label className="block text-[10px] font-black text-slate-500 uppercase mb-1">Frente de Atuação / Função:</label>
+                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Frente de Atuação / Função</label>
                 <select 
                   value={lidFuncao}
                   onChange={(e)=>setLidFuncao(e.target.value as any)}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-700 focus:outline-none"
+                  className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-medium text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500"
                 >
                   <option value="geral">Coordenação Geral do Ministério</option>
                   <option value="casais">Curso de Casais & Noivos</option>
@@ -1248,31 +1283,31 @@ const ModuleFamilia: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-[10px] font-black text-slate-500 uppercase mb-1">Formação / Qualificação:</label>
+                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Formação / Qualificação</label>
                 <input 
                   type="text" 
                   value={lidFormacao}
                   onChange={(e)=>setLidFormacao(e.target.value)}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-700 focus:outline-none"
+                  className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-medium text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500"
                   placeholder="Ex: Seminário de Família, Psicólogo, Teólogo..."
                 />
               </div>
 
               <div>
-                <label className="block text-[10px] font-black text-slate-500 uppercase mb-1">WhatsApp de Contato:</label>
+                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">WhatsApp de Contato</label>
                 <input 
                   type="text" 
                   value={lidTelefone}
                   onChange={(e)=>setLidTelefone(e.target.value)}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-700 focus:outline-none"
+                  className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-medium text-slate-900 dark:text-white placeholder:text-slate-400 tabular-nums focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500"
                   placeholder="(11) 99999-9999"
                 />
               </div>
             </div>
 
-            <div className="flex justify-end gap-2 pt-4 border-t border-slate-100">
-              <button onClick={()=>setShowLidModal(false)} className="px-4 py-2 bg-slate-100 text-slate-700 font-black text-xs uppercase tracking-wider rounded-xl">Cancelar</button>
-              <button onClick={handleSaveLid} className="px-4 py-2 bg-rose-600 text-white font-black text-xs uppercase tracking-wider rounded-xl">Salvar</button>
+            <div className="flex justify-end gap-2.5 pt-4 border-t border-slate-200/80 dark:border-slate-800">
+              <button onClick={()=>setShowLidModal(false)} className="px-4 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-xs rounded-xl transition-colors">Cancelar</button>
+              <button onClick={handleSaveLid} className="px-5 py-2 bg-rose-600 hover:bg-rose-700 text-white font-semibold text-xs rounded-xl transition-colors">Salvar</button>
             </div>
           </div>
         </div>
@@ -1282,15 +1317,15 @@ const ModuleFamilia: React.FC = () => {
           TAB 4: EVENTOS E RETIROS (ENCONTROS DA FAMÍLIA)
           ---------------------------------------------------- */}
       {tab === 4 && (
-        <div className="space-y-6">
-          <div className="bg-white p-6 rounded-[2rem] border border-slate-200">
+        <div className="space-y-5">
+          <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs">
             <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
               <div>
-                <h2 className="text-base font-black text-slate-800 uppercase flex items-center gap-2">
-                  <Calendar size={18} className="text-rose-500" />
+                <h2 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                  <Calendar size={18} className="text-rose-600 dark:text-rose-400" />
                   Agenda de Encontros, Cultos e Retiros da Família
                 </h2>
-                <p className="text-xs text-slate-400 font-bold uppercase">Planejamento e engajamento da família cristã em retiros, congressos e cultos festivos.</p>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Planejamento e engajamento da família cristã em retiros, congressos e cultos festivos.</p>
               </div>
               <button 
                 onClick={()=>{
@@ -1301,13 +1336,13 @@ const ModuleFamilia: React.FC = () => {
                   setEveLocal('');
                   setShowEveModal(true);
                 }}
-                className="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white font-black text-xs uppercase tracking-wider rounded-xl flex items-center gap-1"
+                className="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white font-semibold text-xs rounded-xl flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0"
               >
-                <Plus size={14} /> Novo Evento Familiar
+                <Plus size={15} /> Novo Evento Familiar
               </button>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               {eventos.map(eve => {
                 const typeLabels = {
                   retiro: 'Retiro Espiritual',
@@ -1317,68 +1352,70 @@ const ModuleFamilia: React.FC = () => {
                 };
 
                 return (
-                  <div key={eve.id} className="bg-slate-50 border border-slate-200 rounded-[2rem] p-5 space-y-4">
-                    <div className="flex justify-between items-start gap-2 border-b border-slate-200/60 pb-3">
-                      <div>
-                        <span className="text-[9px] font-black uppercase text-indigo-600 tracking-widest bg-indigo-50 px-2.5 py-0.5 rounded-full">
-                          {typeLabels[eve.tipo]}
-                        </span>
-                        <h3 className="text-sm font-black text-slate-800 uppercase mt-2">{eve.titulo}</h3>
+                  <div key={eve.id} className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 flex flex-col justify-between gap-4">
+                    <div className="space-y-4">
+                      <div className="flex justify-between items-start gap-3 border-b border-slate-100 dark:border-slate-800 pb-3">
+                        <div className="space-y-1">
+                          <div className="flex items-center gap-2 text-[11px] font-semibold">
+                            <span className="text-indigo-600 dark:text-indigo-400">{typeLabels[eve.tipo]}</span>
+                            <span aria-hidden="true" className="text-slate-300 dark:text-slate-600">·</span>
+                            <span className="text-slate-500 dark:text-slate-400 tabular-nums">{eve.data.split('-').reverse().join('/')}</span>
+                          </div>
+                          <h3 className="text-sm font-bold text-slate-900 dark:text-white">{eve.titulo}</h3>
+                        </div>
                       </div>
-                      <span className="text-xs text-indigo-700 font-bold uppercase bg-indigo-50 border border-indigo-100 px-3 py-1 rounded-xl">
-                        {eve.data.split('-').reverse().join('/')}
-                      </span>
-                    </div>
 
-                    <p className="text-xs text-slate-600 leading-relaxed font-medium">{eve.descricao}</p>
+                      <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">{eve.descricao}</p>
 
-                    <div className="grid grid-cols-2 gap-4 text-xs bg-white border border-slate-100 rounded-2xl p-3">
-                      <div>
-                        <p className="text-[10px] font-black text-slate-400 uppercase">Local do Encontro:</p>
-                        <p className="font-bold text-slate-700 flex items-center gap-1 mt-0.5"><MapPin size={12} className="text-rose-500" /> {eve.local}</p>
+                      <div className="grid grid-cols-2 gap-4 text-xs bg-slate-50/80 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800 rounded-xl p-3">
+                        <div>
+                          <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Local do Encontro</p>
+                          <p className="font-semibold text-slate-800 dark:text-slate-100 flex items-center gap-1 mt-0.5"><MapPin size={12} className="text-rose-500 shrink-0" /> {eve.local}</p>
+                        </div>
+                        <div>
+                          <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Capacidade Máxima</p>
+                          <p className="font-semibold text-slate-800 dark:text-slate-100 mt-0.5 tabular-nums">{eve.capacidade} Casais / Vagas</p>
+                        </div>
                       </div>
-                      <div>
-                        <p className="text-[10px] font-black text-slate-400 uppercase">Capacidade Máxima:</p>
-                        <p className="font-bold text-slate-700 mt-0.5">{eve.capacidade} Casais / Vagas</p>
-                      </div>
-                    </div>
 
-                    {/* Lista de Inscritos */}
-                    <div className="space-y-1.5">
-                      <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest block">Inscrições Realizadas ({eve.inscritos.length}):</span>
-                      {eve.inscritos.length > 0 ? (
-                        <div className="flex flex-wrap gap-1.5">
-                          {eve.inscritos.map((ins, idx) => (
-                            <span key={idx} className="bg-white border border-slate-200 text-slate-700 text-[10px] font-bold uppercase px-2.5 py-1 rounded-lg">
-                              {ins}
-                            </span>
+                      {/* Lista de Inscritos */}
+                      <div className="space-y-1.5">
+                        <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 block tabular-nums">Inscrições Realizadas ({eve.inscritos.length})</span>
+                        {eve.inscritos.length > 0 ? (
+                          <div className="flex flex-wrap gap-1.5">
+                            {eve.inscritos.map((ins, idx) => (
+                              <span key={idx} className="bg-slate-50 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-[11px] font-medium px-2.5 py-1 rounded-lg">
+                                {ins}
+                              </span>
+                            ))}
+                          </div>
+                        ) : (
+                          <p className="text-xs text-slate-400 dark:text-slate-500 italic">Nenhuma família inscrita no painel ainda.</p>
+                        )}
+                      </div>
+
+                      {/* Feedbacks dos participantes */}
+                      {eve.feedback.length > 0 && (
+                        <div className="bg-emerald-50/40 dark:bg-emerald-950/20 border border-emerald-200/60 dark:border-emerald-800/40 rounded-xl p-3 space-y-1">
+                          <span className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 block">Depoimento e Avaliação</span>
+                          {eve.feedback.map((f, i) => (
+                            <p key={i} className="text-xs text-slate-600 dark:text-slate-300 italic">
+                              <strong className="text-slate-800 dark:text-slate-100">"{f.comentario}"</strong> — {f.autor} ({'★'.repeat(f.nota)})
+                            </p>
                           ))}
                         </div>
-                      ) : (
-                        <p className="text-[10px] text-slate-400 italic">Nenhuma família inscrita no painel ainda.</p>
                       )}
                     </div>
 
-                    {/* Feedbacks dos participantes */}
-                    {eve.feedback.length > 0 && (
-                      <div className="bg-white border border-slate-100 rounded-2xl p-3 space-y-1">
-                        <span className="text-[9px] font-black text-emerald-600 uppercase tracking-widest block">Depoimento e Avaliação:</span>
-                        {eve.feedback.map((f, i) => (
-                          <p key={i} className="text-[11px] text-slate-600 italic">
-                            <strong>"{f.comentario}"</strong> — {f.autor} ({'★'.repeat(f.nota)})
-                          </p>
-                        ))}
-                      </div>
-                    )}
-
-                    <div className="pt-2 border-t border-slate-200/60 flex justify-between items-center text-xs">
+                    <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex justify-between items-center text-xs">
                       <button 
                         onClick={() => {
                           setDeleteConfirmInfo({ type: 'evento', id: eve.id });
                         }}
-                        className="text-rose-400 hover:text-rose-600"
+                        className="p-2 text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50 rounded-lg transition-colors"
+                        title="Excluir Evento"
                       >
-                        <Trash2 size={14} />
+                        <Trash2 size={15} />
                       </button>
 
                       <div className="flex gap-2">
@@ -1392,7 +1429,7 @@ const ModuleFamilia: React.FC = () => {
                               if (addToast) addToast('Família inscrita com sucesso!', 'success');
                             }
                           }}
-                          className="bg-white border border-slate-200 rounded-lg px-2 py-1 text-[10px] font-bold text-slate-700 focus:outline-none"
+                          className="bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 focus:outline-none focus:border-rose-500"
                         >
                           <option value="">+ Inscrever Família</option>
                           {familias.map(f => (
@@ -1411,31 +1448,34 @@ const ModuleFamilia: React.FC = () => {
 
       {/* MODAL EVENTO */}
       {showEveModal && (
-        <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-[2rem] border border-slate-200 max-w-md w-full p-6 space-y-6 shadow-2xl animate-entrance">
-            <h3 className="text-sm font-black text-slate-800 uppercase flex items-center gap-2 border-b border-slate-100 pb-3">
-              <Calendar className="text-rose-500" size={18} />
-              Criar Novo Evento Familiar
-            </h3>
+        <div className="fixed inset-0 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center z-50 p-4">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 max-w-md w-full p-6 space-y-5 shadow-2xl animate-entrance">
+            <div className="flex justify-between items-center border-b border-slate-200/80 dark:border-slate-800 pb-3.5">
+              <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <Calendar className="text-rose-600 dark:text-rose-400" size={18} />
+                Criar Novo Evento Familiar
+              </h3>
+              <button onClick={()=>setShowEveModal(false)} className="p-1.5 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors"><X size={18}/></button>
+            </div>
 
             <div className="space-y-4">
               <div>
-                <label className="block text-[10px] font-black text-slate-500 uppercase mb-1">Título do Evento:</label>
+                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Título do Evento</label>
                 <input 
                   type="text" 
                   value={eveTitulo} 
                   onChange={(e)=>setEveTitulo(e.target.value)}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-700 focus:outline-none"
+                  className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-medium text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500"
                   placeholder="Encontro de Casais..."
                 />
               </div>
 
               <div>
-                <label className="block text-[10px] font-black text-slate-500 uppercase mb-1">Tipo de Evento:</label>
+                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Tipo de Evento</label>
                 <select 
                   value={eveTipo} 
                   onChange={(e)=>setEveTipo(e.target.value as any)}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-700 focus:outline-none"
+                  className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-medium text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500"
                 >
                   <option value="culto">Culto da Família no Templo</option>
                   <option value="retiro">Retiro Espiritual / Chácara</option>
@@ -1444,51 +1484,52 @@ const ModuleFamilia: React.FC = () => {
                 </select>
               </div>
 
-              <div>
-                <label className="block text-[10px] font-black text-slate-500 uppercase mb-1">Data:</label>
-                <input 
-                  type="date" 
-                  value={eveData} 
-                  onChange={(e)=>setEveData(e.target.value)}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-700 focus:outline-none"
-                />
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Data</label>
+                  <input 
+                    type="date" 
+                    value={eveData} 
+                    onChange={(e)=>setEveData(e.target.value)}
+                    className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-medium text-slate-900 dark:text-white tabular-nums focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Capacidade (Vagas)</label>
+                  <input 
+                    type="number" 
+                    value={eveCapac} 
+                    onChange={(e)=>setEveCapac(Number(e.target.value))}
+                    className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-medium text-slate-900 dark:text-white tabular-nums focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500"
+                  />
+                </div>
               </div>
 
               <div>
-                <label className="block text-[10px] font-black text-slate-500 uppercase mb-1">Local / Endereço:</label>
+                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Local / Endereço</label>
                 <input 
                   type="text" 
                   value={eveLocal} 
                   onChange={(e)=>setEveLocal(e.target.value)}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-700 focus:outline-none"
+                  className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-medium text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500"
                   placeholder="Ex: Templo Sede ou Chácara Peniel"
                 />
               </div>
 
               <div>
-                <label className="block text-[10px] font-black text-slate-500 uppercase mb-1">Capacidade (Casais/Inscritos):</label>
-                <input 
-                  type="number" 
-                  value={eveCapac} 
-                  onChange={(e)=>setEveCapac(Number(e.target.value))}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-700 focus:outline-none"
-                />
-              </div>
-
-              <div>
-                <label className="block text-[10px] font-black text-slate-500 uppercase mb-1">Descrição Breve:</label>
+                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Descrição Breve</label>
                 <textarea 
                   value={eveDesc} 
                   onChange={(e)=>setEveDesc(e.target.value)}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-700 focus:outline-none h-20"
+                  className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-medium text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500 h-20"
                   placeholder="Objetivos espirituais e preparativos..."
                 />
               </div>
             </div>
 
-            <div className="flex justify-end gap-2 pt-4 border-t border-slate-100">
-              <button onClick={()=>setShowEveModal(false)} className="px-4 py-2 bg-slate-100 text-slate-700 font-black text-xs uppercase tracking-wider rounded-xl">Cancelar</button>
-              <button onClick={handleSaveEve} className="px-4 py-2 bg-rose-600 text-white font-black text-xs uppercase tracking-wider rounded-xl">Criar</button>
+            <div className="flex justify-end gap-2.5 pt-4 border-t border-slate-200/80 dark:border-slate-800">
+              <button onClick={()=>setShowEveModal(false)} className="px-4 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-xs rounded-xl transition-colors">Cancelar</button>
+              <button onClick={handleSaveEve} className="px-5 py-2 bg-rose-600 hover:bg-rose-700 text-white font-semibold text-xs rounded-xl transition-colors">Criar</button>
             </div>
           </div>
         </div>
@@ -1498,15 +1539,15 @@ const ModuleFamilia: React.FC = () => {
           TAB 5: CURSOS E TREINAMENTOS
           ---------------------------------------------------- */}
       {tab === 5 && (
-        <div className="space-y-6">
-          <div className="bg-white p-6 rounded-[2rem] border border-slate-200">
+        <div className="space-y-5">
+          <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs">
             <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
               <div>
-                <h2 className="text-base font-black text-slate-800 uppercase flex items-center gap-2">
-                  <GraduationCap size={18} className="text-rose-500" />
+                <h2 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                  <GraduationCap size={18} className="text-rose-600 dark:text-rose-400" />
                   Cursos de Formação Familiar e Certificados
                 </h2>
-                <p className="text-xs text-slate-400 font-bold uppercase">Cursos de capacitação de noivos, recém-casados e educação bíblica de filhos sob alinhamento tradicional.</p>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Cursos de capacitação de noivos, recém-casados e educação bíblica de filhos sob alinhamento tradicional.</p>
               </div>
               <button 
                 onClick={()=>{
@@ -1516,100 +1557,99 @@ const ModuleFamilia: React.FC = () => {
                   setCurInstrutor('');
                   setShowCurModal(true);
                 }}
-                className="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white font-black text-xs uppercase tracking-wider rounded-xl flex items-center gap-1"
+                className="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white font-semibold text-xs rounded-xl flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0"
               >
-                <Plus size={14} /> Novo Curso
+                <Plus size={15} /> Novo Curso
               </button>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               {treinamentos.map(tre => (
-                <div key={tre.id} className="bg-slate-50 border border-slate-200 rounded-[2rem] p-5 space-y-4">
-                  <div className="flex justify-between items-start gap-2 border-b border-slate-200/60 pb-3">
-                    <div>
-                      <span className="text-[9px] font-black uppercase text-emerald-600 tracking-widest bg-emerald-50 px-2.5 py-0.5 rounded-full">
-                        Capacitação Eclesiástica
-                      </span>
-                      <h3 className="text-sm font-black text-slate-800 uppercase mt-2">{tre.titulo}</h3>
+                <div key={tre.id} className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 flex flex-col justify-between gap-4">
+                  <div className="space-y-4">
+                    <div className="border-b border-slate-100 dark:border-slate-800 pb-3 space-y-1">
+                      <div className="flex items-center justify-between gap-2 text-[11px] font-semibold">
+                        <span className="text-emerald-600 dark:text-emerald-400">Capacitação Eclesiástica</span>
+                        <span className="text-slate-500 dark:text-slate-400 tabular-nums">{tre.cargaHoraria} horas</span>
+                      </div>
+                      <h3 className="text-sm font-bold text-slate-900 dark:text-white">{tre.titulo}</h3>
                     </div>
-                    <span className="text-xs text-emerald-700 font-black bg-emerald-50 border border-emerald-100 px-3 py-1 rounded-xl">
-                      {tre.cargaHoraria} Horas
-                    </span>
-                  </div>
 
-                  <p className="text-xs text-slate-600 leading-relaxed font-medium"><strong>Objetivo:</strong> {tre.objetivo}</p>
+                    <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed"><strong className="text-slate-800 dark:text-slate-100">Objetivo:</strong> {tre.objetivo}</p>
 
-                  <div className="grid grid-cols-2 gap-4 text-xs bg-white border border-slate-100 rounded-2xl p-3">
-                    <div>
-                      <p className="text-[10px] font-black text-slate-400 uppercase">Ministrante / Professor:</p>
-                      <p className="font-bold text-slate-700 mt-0.5">{tre.instrutor}</p>
+                    <div className="grid grid-cols-2 gap-4 text-xs bg-slate-50/80 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800 rounded-xl p-3">
+                      <div>
+                        <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Ministrante / Professor</p>
+                        <p className="font-semibold text-slate-800 dark:text-slate-100 mt-0.5">{tre.instrutor}</p>
+                      </div>
+                      <div>
+                        <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Bases Bíblicas</p>
+                        <p className="font-semibold text-rose-600 dark:text-rose-400 mt-0.5">{tre.baseBiblica}</p>
+                      </div>
                     </div>
-                    <div>
-                      <p className="text-[10px] font-black text-slate-400 uppercase">Bases Bíblicas:</p>
-                      <p className="font-bold text-rose-600 mt-0.5">{tre.baseBiblica}</p>
-                    </div>
-                  </div>
 
-                  {/* Alunos / Participantes */}
-                  <div className="space-y-1.5">
-                    <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest block">Alunos & Certificação Digital ({tre.participantes.length}):</span>
-                    {tre.participantes.length > 0 ? (
-                      <div className="space-y-1.5">
-                        {tre.participantes.map((part, index) => (
-                          <div key={index} className="flex justify-between items-center text-xs bg-white border border-slate-100 px-3 py-2 rounded-xl">
-                            <span className="font-bold text-slate-800">{part.nome}</span>
-                            <div className="flex items-center gap-2">
-                              {part.concluido ? (
-                                <>
-                                  <span className="text-emerald-600 font-black text-[9px] uppercase tracking-wider flex items-center gap-1 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-100">
-                                    <CheckCircle size={10} /> Concluído
-                                  </span>
+                    {/* Alunos / Participantes */}
+                    <div className="space-y-2">
+                      <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 block tabular-nums">Alunos & Certificação Digital ({tre.participantes.length})</span>
+                      {tre.participantes.length > 0 ? (
+                        <div className="divide-y divide-slate-100 dark:divide-slate-800 border border-slate-200/70 dark:border-slate-800 rounded-xl overflow-hidden">
+                          {tre.participantes.map((part, index) => (
+                            <div key={index} className="flex flex-wrap justify-between items-center gap-2 text-xs bg-white dark:bg-slate-900 px-3 py-2.5">
+                              <span className="font-semibold text-slate-800 dark:text-slate-100">{part.nome}</span>
+                              <div className="flex items-center gap-2">
+                                {part.concluido ? (
+                                  <>
+                                    <span className="text-emerald-600 dark:text-emerald-400 font-semibold text-[11px] flex items-center gap-1">
+                                      <CheckCircle size={12} /> Concluído
+                                    </span>
+                                    <button 
+                                      onClick={() => {
+                                        const atualizados = tre.participantes.map((p, idx) => idx === index ? { ...p, certificadoEmitido: true } : p);
+                                        const atualTreinamentos = treinamentos.map(t => t.id === tre.id ? { ...t, participantes: atualizados } : t);
+                                        saveTreinamentos(atualTreinamentos);
+                                        if (addToast) addToast(`Certificado Digital emitido para ${part.nome}!`, 'success');
+                                      }}
+                                      className={`px-2.5 py-1 text-[11px] font-semibold rounded-lg border transition-colors ${
+                                        part.certificadoEmitido 
+                                          ? 'bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border-amber-200/70 dark:border-amber-800/60' 
+                                          : 'bg-indigo-600 text-white border-indigo-600 hover:bg-indigo-700'
+                                      }`}
+                                    >
+                                      {part.certificadoEmitido ? 'Certificado Emitido' : 'Emitir Certificado'}
+                                    </button>
+                                  </>
+                                ) : (
                                   <button 
                                     onClick={() => {
-                                      const atualizados = tre.participantes.map((p, idx) => idx === index ? { ...p, certificadoEmitido: true } : p);
+                                      const atualizados = tre.participantes.map((p, idx) => idx === index ? { ...p, concluido: true } : p);
                                       const atualTreinamentos = treinamentos.map(t => t.id === tre.id ? { ...t, participantes: atualizados } : t);
                                       saveTreinamentos(atualTreinamentos);
-                                      if (addToast) addToast(`Certificado Digital emitido para ${part.nome}!`, 'success');
+                                      if (addToast) addToast(`Parabéns! ${part.nome} concluiu o curso.`, 'success');
                                     }}
-                                    className={`px-2 py-0.5 text-[9px] font-black uppercase tracking-wider rounded-md border ${
-                                      part.certificadoEmitido 
-                                        ? 'bg-amber-50 text-amber-700 border-amber-100' 
-                                        : 'bg-indigo-600 text-white border-indigo-700 hover:bg-indigo-700'
-                                    }`}
+                                    className="px-2.5 py-1 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-[11px] rounded-lg transition-colors"
                                   >
-                                    {part.certificadoEmitido ? '✔ Certificado Emitido' : 'Emitir Certificado'}
+                                    Marcar Conclusão
                                   </button>
-                                </>
-                              ) : (
-                                <button 
-                                  onClick={() => {
-                                    const atualizados = tre.participantes.map((p, idx) => idx === index ? { ...p, concluido: true } : p);
-                                    const atualTreinamentos = treinamentos.map(t => t.id === tre.id ? { ...t, participantes: atualizados } : t);
-                                    saveTreinamentos(atualTreinamentos);
-                                    if (addToast) addToast(`Parabéns! ${part.nome} concluiu o curso.`, 'success');
-                                  }}
-                                  className="px-2 py-0.5 bg-slate-200 hover:bg-slate-300 text-slate-700 font-black text-[9px] uppercase tracking-wider rounded-md"
-                                >
-                                  Marcar Conclusão
-                                </button>
-                              )}
+                                )}
+                              </div>
                             </div>
-                          </div>
-                        ))}
-                      </div>
-                    ) : (
-                      <p className="text-[10px] text-slate-400 italic">Nenhum matriculado registrado no painel.</p>
-                    )}
+                          ))}
+                        </div>
+                      ) : (
+                        <p className="text-xs text-slate-400 dark:text-slate-500 italic">Nenhum matriculado registrado no painel.</p>
+                      )}
+                    </div>
                   </div>
 
-                  <div className="pt-2 border-t border-slate-200/60 flex justify-between items-center text-xs">
+                  <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex justify-between items-center text-xs">
                     <button 
                       onClick={() => {
                         setDeleteConfirmInfo({ type: 'treinamento', id: tre.id });
                       }}
-                      className="text-rose-400 hover:text-rose-600"
+                      className="p-2 text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50 rounded-lg transition-colors"
+                      title="Excluir Curso"
                     >
-                      <Trash2 size={14} />
+                      <Trash2 size={15} />
                     </button>
 
                     <div className="flex gap-2">
@@ -1622,7 +1662,7 @@ const ModuleFamilia: React.FC = () => {
                             if (addToast) addToast(`${e.target.value} matriculado no curso!`, 'success');
                           }
                         }}
-                        className="bg-white border border-slate-200 rounded-lg px-2 py-1 text-[10px] font-bold text-slate-700 focus:outline-none"
+                        className="bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 focus:outline-none focus:border-rose-500"
                       >
                         <option value="">+ Matricular Aluno</option>
                         {familias.flatMap(f=>f.membros).map((m, idx) => (
@@ -1640,72 +1680,76 @@ const ModuleFamilia: React.FC = () => {
 
       {/* MODAL CURSO */}
       {showCurModal && (
-        <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-[2rem] border border-slate-200 max-w-md w-full p-6 space-y-6 shadow-2xl animate-entrance">
-            <h3 className="text-sm font-black text-slate-800 uppercase flex items-center gap-2 border-b border-slate-100 pb-3">
-              <GraduationCap className="text-rose-500" size={18} />
-              Criar Novo Curso Pastoral
-            </h3>
+        <div className="fixed inset-0 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center z-50 p-4">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 max-w-md w-full p-6 space-y-5 shadow-2xl animate-entrance">
+            <div className="flex justify-between items-center border-b border-slate-200/80 dark:border-slate-800 pb-3.5">
+              <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <GraduationCap className="text-rose-600 dark:text-rose-400" size={18} />
+                Criar Novo Curso Pastoral
+              </h3>
+              <button onClick={()=>setShowCurModal(false)} className="p-1.5 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors"><X size={18}/></button>
+            </div>
 
             <div className="space-y-4">
               <div>
-                <label className="block text-[10px] font-black text-slate-500 uppercase mb-1">Título do Curso:</label>
+                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Título do Curso</label>
                 <input 
                   type="text" 
                   value={curTitulo} 
                   onChange={(e)=>setCurTitulo(e.target.value)}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-700 focus:outline-none"
+                  className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-medium text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500"
                   placeholder="Ex: Curso de Noivos e Namorados..."
                 />
               </div>
 
               <div>
-                <label className="block text-[10px] font-black text-slate-500 uppercase mb-1">Objetivo Espiritual:</label>
+                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Objetivo Espiritual</label>
                 <input 
                   type="text" 
                   value={curObjetivo} 
                   onChange={(e)=>setCurObjetivo(e.target.value)}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-700 focus:outline-none"
+                  className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-medium text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500"
                   placeholder="Ex: Fundamentar o casamento na doutrina clássica..."
                 />
               </div>
 
               <div>
-                <label className="block text-[10px] font-black text-slate-500 uppercase mb-1">Bases Bíblicas Associadas:</label>
+                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Bases Bíblicas Associadas</label>
                 <input 
                   type="text" 
                   value={curBase} 
                   onChange={(e)=>setCurBase(e.target.value)}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-700 focus:outline-none"
+                  className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-medium text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500"
                   placeholder="Ex: Efésios 5:22-33, Tito 2"
                 />
               </div>
 
-              <div>
-                <label className="block text-[10px] font-black text-slate-500 uppercase mb-1">Instrutor Responsável:</label>
-                <input 
-                  type="text" 
-                  value={curInstrutor} 
-                  onChange={(e)=>setCurInstrutor(e.target.value)}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-700 focus:outline-none"
-                  placeholder="Pastor ou Obreiro Qualificado..."
-                />
-              </div>
-
-              <div>
-                <label className="block text-[10px] font-black text-slate-500 uppercase mb-1">Carga Horária (Aulas / Horas):</label>
-                <input 
-                  type="number" 
-                  value={curCarga} 
-                  onChange={(e)=>setCurCarga(Number(e.target.value))}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-700 focus:outline-none"
-                />
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Instrutor Responsável</label>
+                  <input 
+                    type="text" 
+                    value={curInstrutor} 
+                    onChange={(e)=>setCurInstrutor(e.target.value)}
+                    className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-medium text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500"
+                    placeholder="Pastor ou Obreiro..."
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Carga Horária (Horas)</label>
+                  <input 
+                    type="number" 
+                    value={curCarga} 
+                    onChange={(e)=>setCurCarga(Number(e.target.value))}
+                    className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-medium text-slate-900 dark:text-white tabular-nums focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500"
+                  />
+                </div>
               </div>
             </div>
 
-            <div className="flex justify-end gap-2 pt-4 border-t border-slate-100">
-              <button onClick={()=>setShowCurModal(false)} className="px-4 py-2 bg-slate-100 text-slate-700 font-black text-xs uppercase tracking-wider rounded-xl">Cancelar</button>
-              <button onClick={handleSaveCur} className="px-4 py-2 bg-rose-600 text-white font-black text-xs uppercase tracking-wider rounded-xl">Criar</button>
+            <div className="flex justify-end gap-2.5 pt-4 border-t border-slate-200/80 dark:border-slate-800">
+              <button onClick={()=>setShowCurModal(false)} className="px-4 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-xs rounded-xl transition-colors">Cancelar</button>
+              <button onClick={handleSaveCur} className="px-5 py-2 bg-rose-600 hover:bg-rose-700 text-white font-semibold text-xs rounded-xl transition-colors">Criar</button>
             </div>
           </div>
         </div>
@@ -1715,15 +1759,15 @@ const ModuleFamilia: React.FC = () => {
           TAB 6: ACONSELHAMENTO, MENTORIA & IA PASTORAL
           ---------------------------------------------------- */}
       {tab === 6 && (
-        <div className="space-y-6">
-          <div className="bg-white p-6 rounded-[2rem] border border-slate-200">
+        <div className="space-y-5">
+          <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs">
             <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
               <div>
-                <h2 className="text-base font-black text-slate-800 uppercase flex items-center gap-2">
-                  <Sparkles size={18} className="text-rose-500" />
+                <h2 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                  <Sparkles size={18} className="text-rose-600 dark:text-rose-400" />
                   Mentoria Eclesiástica, Prontuário Confidencial & IA Pastoral
                 </h2>
-                <p className="text-xs text-slate-400 font-bold uppercase">Sessões de mentoria e acompanhamento. Use nossa IA baseada na Declaração de Fé de {churchName} para guiar estratégias de reconciliação.</p>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Sessões de mentoria e acompanhamento. Use nossa IA baseada na Declaração de Fé de {churchName} para guiar estratégias de reconciliação.</p>
               </div>
               <button 
                 onClick={()=>{
@@ -1732,39 +1776,40 @@ const ModuleFamilia: React.FC = () => {
                   setAcoNotas('');
                   setShowAcoModal(true);
                 }}
-                className="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white font-black text-xs uppercase tracking-wider rounded-xl flex items-center gap-1"
+                className="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white font-semibold text-xs rounded-xl flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0"
               >
-                <Plus size={14} /> Nova Sessão de Aconselhamento
+                <Plus size={15} /> Nova Sessão de Aconselhamento
               </button>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
               {/* Lista de Sessões Ativas */}
-              <div className="lg:col-span-1 space-y-4">
-                <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest block">Sessões de Aconselhamento:</span>
-                <div className="space-y-3">
+              <div className="lg:col-span-1 space-y-3">
+                <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 block">Sessões de Aconselhamento</span>
+                <div className="space-y-2.5">
                   {aconselhamentos.map(aco => {
                     const fam = familias.find(f => f.id === aco.familiaId);
+                    const isSelected = selectedAcoForIA?.id === aco.id;
                     return (
                       <div 
                         key={aco.id} 
                         onClick={() => handleIAStrategy(aco)}
-                        className={`p-4 rounded-2xl border transition-all cursor-pointer ${
-                          selectedAcoForIA?.id === aco.id 
-                            ? 'bg-rose-50/40 border-rose-300' 
-                            : 'bg-slate-50 border-slate-200 hover:border-slate-300'
+                        className={`p-4 rounded-xl border transition-colors cursor-pointer ${
+                          isSelected 
+                            ? 'bg-rose-50/60 dark:bg-rose-950/30 border-rose-300 dark:border-rose-700' 
+                            : 'bg-slate-50/70 dark:bg-slate-800/50 border-slate-200/80 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700'
                         }`}
                       >
-                        <div className="flex justify-between items-start">
-                          <h4 className="text-xs font-black text-slate-800 uppercase">{fam?.nome || 'Família'}</h4>
-                          <span className={`text-[8px] font-black uppercase px-2 py-0.5 rounded ${
-                            aco.status === 'em_andamento' ? 'bg-amber-50 text-amber-700 border border-amber-100' : 'bg-emerald-50 text-emerald-700'
+                        <div className="flex justify-between items-start gap-2">
+                          <h4 className="text-xs font-bold text-slate-900 dark:text-white">{fam?.nome || 'Família'}</h4>
+                          <span className={`text-[11px] font-semibold shrink-0 ${
+                            aco.status === 'em_andamento' ? 'text-amber-600 dark:text-amber-400' : 'text-emerald-600 dark:text-emerald-400'
                           }`}>
                             {aco.status === 'em_andamento' ? 'Ativo' : 'Concluído'}
                           </span>
                         </div>
-                        <p className="text-xs text-slate-600 font-bold mt-1.5">{aco.tema}</p>
-                        <p className="text-[9px] text-slate-400 font-bold mt-1 uppercase">Sessão em: {aco.data.split('-').reverse().join('/')}</p>
+                        <p className="text-xs text-slate-600 dark:text-slate-300 font-medium mt-1.5">{aco.tema}</p>
+                        <p className="text-[11px] text-slate-400 dark:text-slate-500 mt-1 tabular-nums">Sessão em {aco.data.split('-').reverse().join('/')}</p>
                       </div>
                     );
                   })}
@@ -1774,22 +1819,22 @@ const ModuleFamilia: React.FC = () => {
               {/* Detalhes / Estratégia de Apoio com IA */}
               <div className="lg:col-span-2 space-y-4">
                 {selectedAcoForIA ? (
-                  <div className="bg-white border border-slate-200 rounded-[2rem] p-6 space-y-6">
-                    <div className="border-b border-slate-100 pb-4">
-                      <span className="text-[9px] font-black uppercase tracking-widest bg-rose-50 text-rose-600 border border-rose-100 px-2.5 py-0.5 rounded-full">Prontuário de Mentoria</span>
-                      <h3 className="text-base font-black text-slate-800 uppercase mt-2">Família: {familias.find(f => f.id === selectedAcoForIA.familiaId)?.nome}</h3>
-                      <p className="text-xs font-bold text-indigo-700 mt-1 uppercase">Tema Pastoral: {selectedAcoForIA.tema}</p>
+                  <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-6 space-y-5">
+                    <div className="border-b border-slate-100 dark:border-slate-800 pb-4 space-y-1">
+                      <span className="text-[11px] font-semibold text-rose-600 dark:text-rose-400 block">Prontuário de Mentoria</span>
+                      <h3 className="text-base font-bold text-slate-900 dark:text-white">Família: {familias.find(f => f.id === selectedAcoForIA.familiaId)?.nome}</h3>
+                      <p className="text-xs font-semibold text-indigo-600 dark:text-indigo-400">Tema Pastoral: {selectedAcoForIA.tema}</p>
                     </div>
 
-                    <div className="p-4 bg-slate-50 border border-slate-200 rounded-2xl text-xs space-y-1.5">
-                      <span className="text-[9px] font-black text-slate-400 uppercase tracking-wider block">Notas Confidenciais do Conselheiro:</span>
-                      <p className="text-slate-600 font-medium whitespace-pre-line">{selectedAcoForIA.notasConfidenciais || 'Nenhuma anotação confidencial cadastrada.'}</p>
+                    <div className="p-4 bg-slate-50/80 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-800 rounded-xl text-xs space-y-1.5">
+                      <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 block">Notas Confidenciais do Conselheiro</span>
+                      <p className="text-slate-700 dark:text-slate-300 leading-relaxed whitespace-pre-line">{selectedAcoForIA.notasConfidenciais || 'Nenhuma anotação confidencial cadastrada.'}</p>
                     </div>
 
-                    <div className="border-t border-slate-100 pt-4 space-y-4">
-                      <div className="flex justify-between items-center gap-2 flex-wrap">
-                        <span className="text-xs font-black text-slate-800 uppercase flex items-center gap-1.5">
-                          <Sparkles size={15} className="text-rose-500" />
+                    <div className="border-t border-slate-100 dark:border-slate-800 pt-4 space-y-4">
+                      <div className="flex justify-between items-center gap-3 flex-wrap">
+                        <span className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+                          <Sparkles size={16} className="text-rose-600 dark:text-rose-400" />
                           Estratégia de Intervenção Espiritual (IA)
                         </span>
                         <div className="flex gap-2">
@@ -1807,40 +1852,40 @@ const ModuleFamilia: React.FC = () => {
                                 setPrintMode('rel_ia_aconselhamento');
                                 setPreviewOpen(true);
                               }}
-                              className="px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-600 border border-indigo-100 font-black text-[10px] uppercase tracking-wider rounded-lg flex items-center gap-1 transition-all cursor-pointer"
+                              className="px-3 py-1.5 bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800/60 font-semibold text-xs rounded-xl flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap"
                             >
-                              <FileText size={11} /> Imprimir / PDF
+                              <FileText size={13} /> Imprimir / PDF
                             </button>
                           )}
                           <button 
                             onClick={() => handleIAStrategy(selectedAcoForIA)}
                             disabled={iaLoading}
-                            className="px-3 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-100 font-black text-[10px] uppercase tracking-wider rounded-lg flex items-center gap-1 transition-all"
+                            className="px-3 py-1.5 bg-rose-50 dark:bg-rose-950/60 hover:bg-rose-100 dark:hover:bg-rose-900/60 text-rose-700 dark:text-rose-300 border border-rose-200/70 dark:border-rose-800/60 font-semibold text-xs rounded-xl flex items-center gap-1.5 transition-colors whitespace-nowrap"
                           >
-                            <RefreshCw size={11} className={iaLoading ? 'animate-spin' : ''} /> Recalcular Estratégia
+                            <RefreshCw size={13} className={iaLoading ? 'animate-spin' : ''} /> Recalcular Estratégia
                           </button>
                         </div>
                       </div>
 
                       {iaLoading ? (
-                        <div className="p-8 text-center bg-slate-50 rounded-2xl space-y-2 border border-slate-100">
-                          <RefreshCw size={24} className="animate-spin text-rose-500 mx-auto" />
-                          <p className="text-xs font-bold text-slate-600">IA Pastoral elaborando roteiro exegético de restauração familiar...</p>
+                        <div className="p-8 text-center bg-slate-50/80 dark:bg-slate-800/50 rounded-xl space-y-2 border border-slate-200/70 dark:border-slate-800">
+                          <RefreshCw size={22} className="animate-spin text-rose-600 dark:text-rose-400 mx-auto" />
+                          <p className="text-xs font-semibold text-slate-600 dark:text-slate-300">IA Pastoral elaborando roteiro exegético de restauração familiar...</p>
                         </div>
                       ) : iaResponse ? (
-                        <div className="bg-rose-50/15 border border-rose-100/50 rounded-2xl p-4 text-xs text-slate-600 leading-relaxed whitespace-pre-line">
+                        <div className="bg-slate-50/70 dark:bg-slate-800/40 border border-slate-200/70 dark:border-slate-800 rounded-xl p-5 text-xs text-slate-700 dark:text-slate-200 leading-relaxed whitespace-pre-line">
                           {iaResponse}
                         </div>
                       ) : (
-                        <p className="text-xs text-slate-400 italic">Clique em "Recalcular Estratégia" acima para obter orientações, versículos exegéticos aplicados e deveres de casa formulados por inteligência artificial e alinhados à teologia assembleiana.</p>
+                        <p className="text-xs text-slate-500 dark:text-slate-400 italic">Clique em "Recalcular Estratégia" acima para obter orientações, versículos exegéticos aplicados e deveres de casa formulados por inteligência artificial e alinhados à teologia assembleiana.</p>
                       )}
                     </div>
                   </div>
                 ) : (
-                  <div className="h-full min-h-[300px] flex flex-col items-center justify-center bg-slate-50/40 border-2 border-dashed border-slate-200 rounded-3xl p-8 text-center">
-                    <Sparkles className="text-rose-300 animate-pulse mb-3" size={36} />
-                    <p className="text-xs font-black text-slate-600">Nenhum prontuário de mentoria selecionado</p>
-                    <p className="text-[11px] text-slate-400 max-w-sm mt-1">Selecione uma das sessões à esquerda ou clique em "Nova Sessão" para monitorar crises e obter orientações teológicas assistidas via IA.</p>
+                  <div className="h-full min-h-[300px] flex flex-col items-center justify-center bg-slate-50/60 dark:bg-slate-800/30 border-2 border-dashed border-slate-200 dark:border-slate-700 rounded-2xl p-8 text-center">
+                    <Sparkles className="text-rose-400 dark:text-rose-500 mb-3" size={32} />
+                    <p className="text-sm font-bold text-slate-700 dark:text-slate-200">Nenhum prontuário de mentoria selecionado</p>
+                    <p className="text-xs text-slate-500 dark:text-slate-400 max-w-sm mt-1">Selecione uma das sessões à esquerda ou clique em "Nova Sessão" para monitorar crises e obter orientações teológicas assistidas via IA.</p>
                   </div>
                 )}
               </div>
@@ -1851,20 +1896,23 @@ const ModuleFamilia: React.FC = () => {
 
       {/* MODAL NOVO ACONSELHAMENTO */}
       {showAcoModal && (
-        <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-[2rem] border border-slate-200 max-w-md w-full p-6 space-y-6 shadow-2xl animate-entrance">
-            <h3 className="text-sm font-black text-slate-800 uppercase flex items-center gap-2 border-b border-slate-100 pb-3">
-              <Sparkles className="text-rose-500" size={18} />
-              Iniciar Nova Mentoria de Família
-            </h3>
+        <div className="fixed inset-0 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center z-50 p-4">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 max-w-md w-full p-6 space-y-5 shadow-2xl animate-entrance">
+            <div className="flex justify-between items-center border-b border-slate-200/80 dark:border-slate-800 pb-3.5">
+              <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <Sparkles className="text-rose-600 dark:text-rose-400" size={18} />
+                Iniciar Nova Mentoria de Família
+              </h3>
+              <button onClick={()=>setShowAcoModal(false)} className="p-1.5 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors"><X size={18}/></button>
+            </div>
 
             <div className="space-y-4">
               <div>
-                <label className="block text-[10px] font-black text-slate-500 uppercase mb-1">Selecione a Família Acompanhada:</label>
+                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Selecione a Família Acompanhada</label>
                 <select 
                   value={acoFamId} 
                   onChange={(e)=>setAcoFamId(e.target.value)}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-700 focus:outline-none"
+                  className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-medium text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500"
                 >
                   <option value="">-- Escolher Núcleo Familiar --</option>
                   {familias.map(f => (
@@ -1874,11 +1922,11 @@ const ModuleFamilia: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-[10px] font-black text-slate-500 uppercase mb-1">Mentor Responsável (Líder/Pastor):</label>
+                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Mentor Responsável (Líder/Pastor)</label>
                 <select 
                   value={acoLidId} 
                   onChange={(e)=>setAcoLidId(e.target.value)}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-700 focus:outline-none"
+                  className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-medium text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500"
                 >
                   {lideres.map(l => (
                     <option key={l.id} value={l.id}>{l.nome} ({l.funcao})</option>
@@ -1887,30 +1935,30 @@ const ModuleFamilia: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-[10px] font-black text-slate-500 uppercase mb-1">Tema ou Conflito Principal:</label>
+                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Tema ou Conflito Principal</label>
                 <input 
                   type="text" 
                   value={acoTema} 
                   onChange={(e)=>setAcoTema(e.target.value)}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-700 focus:outline-none"
+                  className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-medium text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500"
                   placeholder="Ex: Falta de comunicação mansa ou crise financeira..."
                 />
               </div>
 
               <div>
-                <label className="block text-[10px] font-black text-slate-500 uppercase mb-1">Notas Pastorais Confidenciais (Serão lidas apenas por você e pela IA):</label>
+                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Notas Pastorais Confidenciais</label>
                 <textarea 
                   value={acoNotas} 
                   onChange={(e)=>setAcoNotas(e.target.value)}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-700 focus:outline-none h-24"
+                  className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-medium text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500 h-24"
                   placeholder="Descreva detalhes, impressões e o histórico das visitas para que a IA possa elaborar estratégias exegéticas de crescimento do lar..."
                 />
               </div>
             </div>
 
-            <div className="flex justify-end gap-2 pt-4 border-t border-slate-100">
-              <button onClick={()=>setShowAcoModal(false)} className="px-4 py-2 bg-slate-100 text-slate-700 font-black text-xs uppercase tracking-wider rounded-xl">Cancelar</button>
-              <button onClick={handleSaveAco} className="px-4 py-2 bg-rose-600 text-white font-black text-xs uppercase tracking-wider rounded-xl">Iniciar Sessão</button>
+            <div className="flex justify-end gap-2.5 pt-4 border-t border-slate-200/80 dark:border-slate-800">
+              <button onClick={()=>setShowAcoModal(false)} className="px-4 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-xs rounded-xl transition-colors">Cancelar</button>
+              <button onClick={handleSaveAco} className="px-5 py-2 bg-rose-600 hover:bg-rose-700 text-white font-semibold text-xs rounded-xl transition-colors">Iniciar Sessão</button>
             </div>
           </div>
         </div>
@@ -1920,29 +1968,29 @@ const ModuleFamilia: React.FC = () => {
           TAB 7: CULTO DOMÉSTICO (DEVOCIONAIS COM IA)
           ---------------------------------------------------- */}
       {tab === 7 && (
-        <div className="space-y-6">
-          <div className="bg-white p-6 rounded-[2rem] border border-slate-200">
+        <div className="space-y-5">
+          <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs">
             <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
               <div>
-                <h2 className="text-base font-black text-slate-800 flex items-center gap-2">
-                  <Sparkles size={18} className="text-rose-500" />
+                <h2 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                  <Sparkles size={18} className="text-rose-600 dark:text-rose-400" />
                   Gerador de Roteiros de Culto Doméstico & Altar no Lar
                 </h2>
-                <p className="text-xs text-slate-400 font-bold uppercase">Crie guias bíblicos para edificar o altar de adoração no lar da família com base em sua configuração familiar.</p>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Crie guias bíblicos para edificar o altar de adoração no lar da família com base em sua configuração familiar.</p>
               </div>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
               {/* Painel de Configuração */}
-              <div className="lg:col-span-1 bg-slate-50 border border-slate-200 p-5 rounded-3xl space-y-4">
-                <h3 className="text-xs font-black text-slate-700 uppercase tracking-wider">Configuração do Devocional</h3>
+              <div className="lg:col-span-1 bg-slate-50/80 dark:bg-slate-800/40 border border-slate-200/80 dark:border-slate-800 p-5 rounded-2xl space-y-4">
+                <h3 className="text-sm font-bold text-slate-900 dark:text-white">Configuração do Devocional</h3>
                 
                 <div>
-                  <label className="block text-[10px] font-black text-slate-500 uppercase mb-1">Tema Principal do Altar:</label>
+                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Tema Principal do Altar</label>
                   <select 
                     value={devTheme}
                     onChange={(e) => setDevTheme(e.target.value)}
-                    className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-700 focus:outline-none focus:border-rose-400"
+                    className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-medium text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500"
                   >
                     <option value="gratidao">Gratidão em Tempos de Crise</option>
                     <option value="perdao">O Perdão como Restaurador do Lar</option>
@@ -1954,11 +2002,11 @@ const ModuleFamilia: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-[10px] font-black text-slate-500 uppercase mb-1">Perfil e Ajuste Familiar:</label>
+                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Perfil e Ajuste Familiar</label>
                   <select 
                     value={devProfile}
                     onChange={(e) => setDevProfile(e.target.value)}
-                    className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-700 focus:outline-none focus:border-rose-400"
+                    className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-medium text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500"
                   >
                     <option value="casal_filhos_pequenos">Casal com filhos pequenos (infância)</option>
                     <option value="casal_filhos_adolescentes">Casal com filhos adolescentes (juventude)</option>
@@ -1971,33 +2019,33 @@ const ModuleFamilia: React.FC = () => {
                 <button 
                   onClick={handleGenerateDevotional}
                   disabled={devGenerating}
-                  className="w-full py-3 bg-rose-600 hover:bg-rose-700 disabled:bg-rose-400 text-white font-black text-xs rounded-xl shadow-md shadow-rose-600/10 flex items-center justify-center gap-1.5 transition-all"
+                  className="w-full py-2.5 bg-rose-600 hover:bg-rose-700 disabled:bg-rose-400 text-white font-semibold text-xs rounded-xl shadow-xs flex items-center justify-center gap-2 transition-colors"
                 >
                   {devGenerating ? (
                     <>
-                      <RefreshCw size={13} className="animate-spin" /> Gerando Altar da Família...
+                      <RefreshCw size={14} className="animate-spin" /> Gerando Altar da Família...
                     </>
                   ) : (
                     <>
-                      <Sparkles size={13} /> Gerar Roteiro Oficial
+                      <Sparkles size={14} /> Gerar Roteiro Oficial
                     </>
                   )}
                 </button>
 
                 {devError && (
-                  <p className="text-[10px] font-bold text-rose-600 bg-rose-50 p-3 rounded-xl border border-rose-100">{devError}</p>
+                  <p className="text-xs font-medium text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/40 p-3 rounded-xl border border-rose-200/70 dark:border-rose-800/50">{devError}</p>
                 )}
               </div>
 
               {/* Exibição do Roteiro Gerado */}
               <div className="lg:col-span-2">
                 {devResult && devResult.titulo_devocional ? (
-                  <div className="bg-white border border-slate-200 rounded-3xl p-6 space-y-6 shadow-xs">
-                    <div className="border-b border-slate-100 pb-4 flex justify-between items-start gap-4">
-                      <div>
-                        <span className="text-[9px] font-black uppercase tracking-widest bg-rose-50 text-rose-600 border border-rose-100 px-2.5 py-0.5 rounded-full">Roteiro de Culto Doméstico</span>
-                        <h3 className="text-base font-black text-slate-800 uppercase mt-2">{devResult.titulo_devocional}</h3>
-                        <p className="text-[10px] text-slate-400 font-bold mt-1">Guia adaptado para: <strong className="text-slate-600 uppercase">{devProfile.replace(/_/g, ' ')}</strong></p>
+                  <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-6 space-y-5 shadow-xs">
+                    <div className="border-b border-slate-100 dark:border-slate-800 pb-4 flex flex-wrap justify-between items-start gap-4">
+                      <div className="space-y-1">
+                        <span className="text-[11px] font-semibold text-rose-600 dark:text-rose-400 block">Roteiro de Culto Doméstico</span>
+                        <h3 className="text-base font-bold text-slate-900 dark:text-white">{devResult.titulo_devocional}</h3>
+                        <p className="text-xs text-slate-500 dark:text-slate-400">Guia adaptado para: <strong className="text-slate-700 dark:text-slate-200 capitalize">{devProfile.replace(/_/g, ' ')}</strong></p>
                       </div>
                       <button
                         type="button"
@@ -2010,51 +2058,51 @@ const ModuleFamilia: React.FC = () => {
                           setPrintMode('rel_ia_culto_domestico');
                           setPreviewOpen(true);
                         }}
-                        className="px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-600 border border-indigo-100 font-black text-[10px] uppercase tracking-wider rounded-lg flex items-center gap-1 transition-all cursor-pointer whitespace-nowrap self-center"
+                        className="px-3.5 py-2 bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800/60 font-semibold text-xs rounded-xl flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap"
                       >
-                        <FileText size={11} /> Imprimir / PDF
+                        <FileText size={13} /> Imprimir / PDF
                       </button>
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                      <div className="p-4 bg-rose-50/15 border border-rose-100/30 rounded-2xl">
-                        <span className="text-[9px] font-black text-rose-600 uppercase tracking-wider block mb-1">Leitura Bíblica Recomendada:</span>
-                        <p className="text-xs font-black text-slate-700 italic">{devResult.leitura_biblica}</p>
+                      <div className="p-4 bg-rose-50/40 dark:bg-rose-950/20 border border-rose-200/60 dark:border-rose-800/40 rounded-xl">
+                        <span className="text-[11px] font-semibold text-rose-700 dark:text-rose-400 block mb-1">Leitura Bíblica Recomendada</span>
+                        <p className="text-xs font-semibold text-slate-800 dark:text-slate-100 italic leading-relaxed">{devResult.leitura_biblica}</p>
                       </div>
 
-                      <div className="p-4 bg-indigo-50/15 border border-indigo-100/30 rounded-2xl">
-                        <span className="text-[9px] font-black text-indigo-600 uppercase tracking-wider block mb-1">Quebra-Gelo / Atividade Inicial:</span>
-                        <p className="text-xs text-slate-600 font-medium leading-relaxed">{devResult.quebra_gelo}</p>
+                      <div className="p-4 bg-indigo-50/40 dark:bg-indigo-950/20 border border-indigo-200/60 dark:border-indigo-800/40 rounded-xl">
+                        <span className="text-[11px] font-semibold text-indigo-700 dark:text-indigo-400 block mb-1">Quebra-Gelo / Atividade Inicial</span>
+                        <p className="text-xs text-slate-700 dark:text-slate-200 leading-relaxed">{devResult.quebra_gelo}</p>
                       </div>
                     </div>
 
-                    <div className="space-y-2 bg-slate-50 border border-slate-100/80 rounded-2xl p-4 text-xs text-slate-600 leading-relaxed">
-                      <span className="text-[9px] font-black text-slate-400 uppercase tracking-wider block mb-1">Breve Mensagem e Aplicação Doutrinária:</span>
-                      <p className="font-medium whitespace-pre-line">{devResult.explicacao_teologica}</p>
+                    <div className="space-y-1.5 bg-slate-50/80 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-800 rounded-xl p-4 text-xs text-slate-700 dark:text-slate-200 leading-relaxed">
+                      <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 block">Breve Mensagem e Aplicação Doutrinária</span>
+                      <p className="whitespace-pre-line">{devResult.explicacao_teologica}</p>
                     </div>
 
-                    <div className="p-4 bg-purple-50/15 border border-purple-100/30 rounded-2xl text-xs text-slate-600">
-                      <span className="text-[9px] font-black text-purple-700 uppercase block mb-1">Pergunta para Diálogo:</span>
-                      <p className="font-medium">{devResult.pergunta_dialogo}</p>
+                    <div className="p-4 bg-violet-50/40 dark:bg-violet-950/20 border border-violet-200/60 dark:border-violet-800/40 rounded-xl text-xs text-slate-700 dark:text-slate-200 leading-relaxed">
+                      <span className="text-[11px] font-semibold text-violet-700 dark:text-violet-400 block mb-1">Pergunta para Diálogo</span>
+                      <p>{devResult.pergunta_dialogo}</p>
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                      <div className="p-4 bg-emerald-50/15 border border-emerald-100/30 rounded-2xl text-xs text-slate-600">
-                        <span className="text-[9px] font-black text-emerald-600 uppercase tracking-wider block mb-1">Motivo e Oração sugerida:</span>
-                        <p className="font-medium">{devResult.oracao_proposta}</p>
+                      <div className="p-4 bg-emerald-50/40 dark:bg-emerald-950/20 border border-emerald-200/60 dark:border-emerald-800/40 rounded-xl text-xs text-slate-700 dark:text-slate-200 leading-relaxed">
+                        <span className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 block mb-1">Motivo e Oração Sugerida</span>
+                        <p>{devResult.oracao_proposta}</p>
                       </div>
 
-                      <div className="p-4 bg-amber-50/15 border border-amber-100/30 rounded-2xl text-xs text-slate-600">
-                        <span className="text-[9px] font-black text-amber-700 uppercase tracking-wider block mb-1">Desafio Prático da Semana:</span>
-                        <p className="font-medium">{devResult.desafio_pratico}</p>
+                      <div className="p-4 bg-amber-50/40 dark:bg-amber-950/20 border border-amber-200/60 dark:border-amber-800/40 rounded-xl text-xs text-slate-700 dark:text-slate-200 leading-relaxed">
+                        <span className="text-[11px] font-semibold text-amber-700 dark:text-amber-400 block mb-1">Desafio Prático da Semana</span>
+                        <p>{devResult.desafio_pratico}</p>
                       </div>
                     </div>
                   </div>
                 ) : (
-                  <div className="h-full min-h-[300px] flex flex-col items-center justify-center bg-slate-50/40 border-2 border-dashed border-slate-200 rounded-3xl p-8 text-center">
-                    <Sparkles className="text-rose-300 animate-pulse mb-3" size={36} />
-                    <p className="text-xs font-black text-slate-600">Nenhum roteiro gerado ainda</p>
-                    <p className="text-[11px] text-slate-400 max-w-sm mt-1">Configure o tema e o perfil familiar no painel ao lado e clique em "Gerar Roteiro Oficial" para receber as orientações pedagógicas pastorais via IA.</p>
+                  <div className="h-full min-h-[300px] flex flex-col items-center justify-center bg-slate-50/60 dark:bg-slate-800/30 border-2 border-dashed border-slate-200 dark:border-slate-700 rounded-2xl p-8 text-center">
+                    <Sparkles className="text-rose-400 dark:text-rose-500 mb-3" size={32} />
+                    <p className="text-sm font-bold text-slate-700 dark:text-slate-200">Nenhum roteiro gerado ainda</p>
+                    <p className="text-xs text-slate-500 dark:text-slate-400 max-w-sm mt-1">Configure o tema e o perfil familiar no painel ao lado e clique em "Gerar Roteiro Oficial" para receber as orientações pedagógicas pastorais via IA.</p>
                   </div>
                 )}
               </div>
@@ -2067,21 +2115,21 @@ const ModuleFamilia: React.FC = () => {
           TAB 8: DOUTRINA & CAPÍTULO 24 ({churchName}) - APOSTILA DE ESTUDO
           ---------------------------------------------------- */}
       {tab === 8 && (
-        <div className="space-y-6">
+        <div className="space-y-5">
           {/* Apostila Principal */}
-          <div className="bg-white rounded-[2rem] border border-slate-200 shadow-xs p-8 max-w-4xl mx-auto space-y-6">
-            <div className="border-b border-slate-200 pb-4">
-              <span className="text-[10px] font-black uppercase tracking-widest bg-rose-50 text-rose-600 border border-rose-100 px-3 py-1 rounded-full">
-                Declaração de Fé de {churchName} • Capítulo 24
-              </span>
-              <h1 className="text-2xl font-black text-slate-800 uppercase mt-3">A Família na Visão Pentecostal Clássica</h1>
-              <p className="text-xs text-slate-400 font-bold uppercase mt-1">Material Didático e de Estudo da Universidade Teológica.</p>
+          <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs p-6 sm:p-8 max-w-4xl mx-auto space-y-6">
+            <div className="border-b border-slate-200/80 dark:border-slate-800 pb-5 space-y-1.5">
+              <p className="text-xs font-semibold text-rose-600 dark:text-rose-400">
+                Declaração de Fé de {churchName} · Capítulo 24
+              </p>
+              <h1 className="text-2xl font-black text-slate-900 dark:text-white tracking-tight">A Família na Visão Pentecostal Clássica</h1>
+              <p className="text-xs text-slate-500 dark:text-slate-400">Material didático e de estudo da Universidade Teológica.</p>
             </div>
 
             {/* 1. Título do Módulo e Tema */}
             <div className="space-y-2">
-              <h2 className="text-sm font-black text-rose-600 uppercase tracking-wider">1. Introdução Histórica e de Princípios</h2>
-              <p className="text-xs text-slate-600 leading-relaxed font-medium">
+              <h2 className="text-sm font-bold text-rose-600 dark:text-rose-400">1. Introdução Histórica e de Princípios</h2>
+              <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                 A família é a instituição divinamente concebida e estabelecida por Deus antes de qualquer outra organização social ou civil. Criada no Éden com a união entre um homem e uma mulher originais, ela serve como o núcleo primário para a santidade, comunhão e expansão do Reino de Deus. 
                 As Assembleias de Deus no Brasil historicamente preservam a literalidade desta aliança, repelindo movimentos pós-modernos de secularização e fragilização do matrimônio.
               </p>
@@ -2089,86 +2137,88 @@ const ModuleFamilia: React.FC = () => {
 
             {/* 2. Fundamentação Doutrinária */}
             <div className="space-y-2">
-              <h2 className="text-sm font-black text-rose-600 uppercase tracking-wider">2. Fundamentação Doutrinária Assembleiana</h2>
-              <div className="bg-slate-50 border border-slate-100 p-4 rounded-2xl text-xs text-slate-600 leading-relaxed font-medium">
-                <strong>O que a denominação ensina oficialmente:</strong> Conforme o Capítulo 24 da Declaração de Fé de {churchName}, o casamento é uma aliança monogâmica, heterossexual e indissolúvel até a morte de um dos cônjuges. Rejeitamos qualquer relativização dos papéis divinamente ordenados, sustentando a submissão mútua e o amor sacrificial do marido, que reflete a união entre Cristo e a Igreja. A dissolução injustificada da aliança é combatida pastoralmente em favor da reconciliação mansa.
+              <h2 className="text-sm font-bold text-rose-600 dark:text-rose-400">2. Fundamentação Doutrinária Assembleiana</h2>
+              <div className="bg-slate-50/80 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-800 p-4 rounded-xl text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                <strong className="text-slate-900 dark:text-white">O que a denominação ensina oficialmente:</strong> Conforme o Capítulo 24 da Declaração de Fé de {churchName}, o casamento é uma aliança monogâmica, heterossexual e indissolúvel até a morte de um dos cônjuges. Rejeitamos qualquer relativização dos papéis divinamente ordenados, sustentando a submissão mútua e o amor sacrificial do marido, que reflete a união entre Cristo e a Igreja. A dissolução injustificada da aliança é combatida pastoralmente em favor da reconciliação mansa.
               </div>
             </div>
 
             {/* 3. Referências Bíblicas */}
-            <div className="space-y-2">
-              <h2 className="text-sm font-black text-rose-600 uppercase tracking-wider">3. Referências Bíblicas Exegéticas</h2>
+            <div className="space-y-2.5">
+              <h2 className="text-sm font-bold text-rose-600 dark:text-rose-400">3. Referências Bíblicas Exegéticas</h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-                <div className="p-3.5 bg-rose-50/15 border border-rose-100/30 rounded-2xl">
-                  <p className="font-bold text-rose-700">Efésios 5:22-25</p>
-                  <p className="text-slate-600 italic mt-1">"Vós, mulheres, sujeitai-vos a vossos maridos, como ao Senhor... Vós, maridos, amai vossas mulheres, como também Cristo amou a igreja, e a si mesmo se entregou por ela."</p>
+                <div className="p-4 bg-rose-50/40 dark:bg-rose-950/20 border border-rose-200/60 dark:border-rose-800/40 rounded-xl">
+                  <p className="font-bold text-rose-700 dark:text-rose-400">Efésios 5:22-25</p>
+                  <p className="text-slate-600 dark:text-slate-300 italic mt-1.5 leading-relaxed">"Vós, mulheres, sujeitai-vos a vossos maridos, como ao Senhor... Vós, maridos, amai vossas mulheres, como também Cristo amou a igreja, e a si mesmo se entregou por ela."</p>
                 </div>
-                <div className="p-3.5 bg-rose-50/15 border border-rose-100/30 rounded-2xl">
-                  <p className="font-bold text-rose-700">Provérbios 22:6</p>
-                  <p className="text-slate-600 italic mt-1">"Educa a criança no caminho em que deve andar; e até quando envelhecer não se desviará dele."</p>
+                <div className="p-4 bg-rose-50/40 dark:bg-rose-950/20 border border-rose-200/60 dark:border-rose-800/40 rounded-xl">
+                  <p className="font-bold text-rose-700 dark:text-rose-400">Provérbios 22:6</p>
+                  <p className="text-slate-600 dark:text-slate-300 italic mt-1.5 leading-relaxed">"Educa a criança no caminho em que deve andar; e até quando envelhecer não se desviará dele."</p>
                 </div>
               </div>
             </div>
 
             {/* 4. Aplicação Prática */}
             <div className="space-y-2">
-              <h2 className="text-sm font-black text-rose-600 uppercase tracking-wider">4. Aplicação Prática Pastoral</h2>
-              <p className="text-xs text-slate-600 leading-relaxed font-medium">
+              <h2 className="text-sm font-bold text-rose-600 dark:text-rose-400">4. Aplicação Prática Pastoral</h2>
+              <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                 O obreiro e membro assembleiano aplicam esta doutrina promovendo de forma prática o culto doméstico familiar semanal, mantendo conversação irrepreensível, prestando socorro imediato a lares em discórdia, e ensinando os filhos a guardarem a ortodoxia pentecostal face às influências secularistas.
               </p>
             </div>
 
             {/* 5. Validação (Quiz de fixação) */}
-            <div className="border-t border-slate-200/80 pt-6 space-y-6">
+            <div className="border-t border-slate-200/80 dark:border-slate-800 pt-6 space-y-5">
               <div className="flex items-center gap-2">
-                <FileBadge size={18} className="text-indigo-600" />
-                <h3 className="text-xs font-black text-slate-800 uppercase tracking-widest">Questionário de Validação de Aprendizado</h3>
+                <FileBadge size={18} className="text-indigo-600 dark:text-indigo-400" />
+                <h3 className="text-sm font-bold text-slate-900 dark:text-white">Questionário de Validação de Aprendizado</h3>
               </div>
 
-              <div className="space-y-6">
+              <div className="space-y-5">
                 {/* Pergunta 1 */}
-                <div className="space-y-2 bg-slate-50 border border-slate-200/60 p-5 rounded-2xl">
-                  <p className="text-xs font-black text-slate-800 uppercase">Questão 1: De acordo com a Declaração de Fé de {churchName} (Capítulo 24), qual o papel sacerdotal primordial do homem no lar?</p>
+                <div className="space-y-3 bg-slate-50/80 dark:bg-slate-800/40 border border-slate-200/70 dark:border-slate-800 p-5 rounded-xl">
+                  <p className="text-xs font-bold text-slate-900 dark:text-white leading-relaxed">Questão 1: De acordo com a Declaração de Fé de {churchName} (Capítulo 24), qual o papel sacerdotal primordial do homem no lar?</p>
                   <div className="space-y-2 text-xs">
                     {[
                       { l: 'A', t: 'Conduzir a família em oração e santidade como cabeça e sacerdote do lar, refletindo o amor de Cristo pela Igreja.' },
                       { l: 'B', t: 'Apenas ser o mantenedor financeiro sem envolvimento na instrução religiosa dos filhos.' },
                       { l: 'C', t: 'Exercer soberania autoritária sem necessidade de amar sacrificialmente a esposa.' }
                     ].map(opt => (
-                      <label key={opt.l} className="flex items-start gap-2.5 p-2 bg-white rounded-xl border border-slate-100 hover:border-slate-300 cursor-pointer">
+                      <label key={opt.l} className={`flex items-start gap-2.5 p-3 rounded-xl border cursor-pointer transition-colors ${selectedAnswers[1] === opt.l ? 'bg-indigo-50/70 dark:bg-indigo-950/40 border-indigo-300 dark:border-indigo-700' : 'bg-white dark:bg-slate-900 border-slate-200/80 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600'}`}>
                         <input 
                           type="radio" 
                           name="q1" 
                           checked={selectedAnswers[1] === opt.l}
                           disabled={quizSubmitted}
-                          onChange={() => handleQuizAnswer(1, opt.l)} 
+                          onChange={() => handleQuizAnswer(1, opt.l)}
+                          className="mt-0.5 text-indigo-600 focus:ring-indigo-500"
                         />
-                        <span className="font-bold text-slate-800">{opt.l})</span>
-                        <span className="text-slate-600 font-medium">{opt.t}</span>
+                        <span className="font-bold text-slate-900 dark:text-white">{opt.l})</span>
+                        <span className="text-slate-700 dark:text-slate-300 leading-relaxed">{opt.t}</span>
                       </label>
                     ))}
                   </div>
                 </div>
 
                 {/* Pergunta 2 */}
-                <div className="space-y-2 bg-slate-50 border border-slate-200/60 p-5 rounded-2xl">
-                  <p className="text-xs font-black text-slate-800 uppercase">Questão 2: Qual a visão assembleiana clássica sobre o divórcio consensual leviano?</p>
+                <div className="space-y-3 bg-slate-50/80 dark:bg-slate-800/40 border border-slate-200/70 dark:border-slate-800 p-5 rounded-xl">
+                  <p className="text-xs font-bold text-slate-900 dark:text-white leading-relaxed">Questão 2: Qual a visão assembleiana clássica sobre o divórcio consensual leviano?</p>
                   <div className="space-y-2 text-xs">
                     {[
                       { l: 'A', t: 'É aceito sem restrições em qualquer dificuldade de convivência.' },
                       { l: 'B', t: 'O casamento não possui caráter permanente diante das transformações da modernidade.' },
                       { l: 'C', t: 'É rejeitado de forma absoluta, pois o casamento é uma aliança monogâmica, heterossexual e indissolúvel consagrada por Deus.' }
                     ].map(opt => (
-                      <label key={opt.l} className="flex items-start gap-2.5 p-2 bg-white rounded-xl border border-slate-100 hover:border-slate-300 cursor-pointer">
+                      <label key={opt.l} className={`flex items-start gap-2.5 p-3 rounded-xl border cursor-pointer transition-colors ${selectedAnswers[2] === opt.l ? 'bg-indigo-50/70 dark:bg-indigo-950/40 border-indigo-300 dark:border-indigo-700' : 'bg-white dark:bg-slate-900 border-slate-200/80 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600'}`}>
                         <input 
                           type="radio" 
                           name="q2" 
                           checked={selectedAnswers[2] === opt.l}
                           disabled={quizSubmitted}
-                          onChange={() => handleQuizAnswer(2, opt.l)} 
+                          onChange={() => handleQuizAnswer(2, opt.l)}
+                          className="mt-0.5 text-indigo-600 focus:ring-indigo-500"
                         />
-                        <span className="font-bold text-slate-800">{opt.l})</span>
-                        <span className="text-slate-600 font-medium">{opt.t}</span>
+                        <span className="font-bold text-slate-900 dark:text-white">{opt.l})</span>
+                        <span className="text-slate-700 dark:text-slate-300 leading-relaxed">{opt.t}</span>
                       </label>
                     ))}
                   </div>
@@ -2179,20 +2229,20 @@ const ModuleFamilia: React.FC = () => {
                   <button 
                     onClick={handleQuizSubmit}
                     disabled={!selectedAnswers[1] || !selectedAnswers[2]}
-                    className="w-full py-3 bg-indigo-600 hover:bg-indigo-700 disabled:bg-indigo-400 text-white font-black text-xs uppercase tracking-wider rounded-xl transition-all shadow-md shadow-indigo-600/10"
+                    className="w-full py-3 bg-indigo-600 hover:bg-indigo-700 disabled:bg-indigo-400 dark:disabled:bg-indigo-800 text-white font-semibold text-xs rounded-xl transition-colors shadow-xs"
                   >
                     Enviar Respostas para Correção
                   </button>
                 ) : (
-                  <div className="p-4 bg-emerald-50 border border-emerald-100 text-emerald-700 rounded-2xl space-y-2 text-xs">
-                    <p className="font-black text-sm">✓ Questionário Concluído!</p>
-                    <p className="font-bold">Sua pontuação: <strong className="text-emerald-800 text-base">{quizScore}%</strong> ({quizScore === 100 ? 'Excelente! Conhecimento Doutrinário Perfeito.' : 'Revise a apostila e tente novamente.'})</p>
+                  <div className="p-4 bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200/70 dark:border-emerald-800/60 text-emerald-800 dark:text-emerald-200 rounded-xl space-y-2 text-xs">
+                    <p className="font-bold text-sm">Questionário Concluído!</p>
+                    <p className="font-medium tabular-nums">Sua pontuação: <strong className="text-emerald-900 dark:text-emerald-100 text-base">{quizScore}%</strong> ({quizScore === 100 ? 'Excelente! Conhecimento Doutrinário Perfeito.' : 'Revise a apostila e tente novamente.'})</p>
                     <button 
                       onClick={() => {
                         setSelectedAnswers({});
                         setQuizSubmitted(false);
                       }}
-                      className="mt-2 text-[10px] font-black uppercase text-indigo-700 hover:underline"
+                      className="mt-1 text-xs font-semibold text-indigo-700 dark:text-indigo-400 hover:underline"
                     >
                       Refazer Quiz
                     </button>

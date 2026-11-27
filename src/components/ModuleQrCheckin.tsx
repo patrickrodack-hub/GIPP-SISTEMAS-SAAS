@@ -151,41 +151,47 @@ export const ModuleQrCheckin: React.FC = () => {
   }, []);
 
   return (
-    <div className="p-4 sm:p-6 max-w-6xl mx-auto space-y-6 animate-fadeIn text-slate-800 dark:text-slate-100">
+    <div className="p-1 sm:p-2 max-w-6xl mx-auto space-y-5 animate-entrance text-slate-900 dark:text-slate-100">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-gradient-to-r from-blue-700 via-indigo-700 to-purple-800 p-6 rounded-3xl text-white shadow-xl">
-        <div className="flex items-center gap-4">
-          <div className="w-14 h-14 rounded-2xl bg-white/10 flex items-center justify-center backdrop-blur-md">
-            <QrCode size={30} className="text-blue-300" />
+      <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div className="flex items-center gap-3.5">
+          <div className="w-12 h-12 rounded-xl bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 border border-indigo-100 dark:border-indigo-500/20 flex items-center justify-center shrink-0">
+            <QrCode size={24} />
           </div>
           <div>
-            <h1 className="text-xl sm:text-2xl font-black tracking-wide">Terminal QR Code & Chamada Express</h1>
-            <p className="text-xs text-blue-100 mt-1 font-medium">Bipagem rápida de presenças para Escola Bíblica Dominical e Salinha Kids</p>
+            <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100 tracking-tight">Terminal QR Code &amp; Chamada Express</h1>
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Bipagem rápida de presenças para Escola Bíblica Dominical e Salinha Kids.</p>
           </div>
         </div>
 
         {/* Mode Switcher */}
-        <div className="flex items-center gap-2 bg-black/20 p-1 rounded-2xl backdrop-blur-xs">
+        <div className="bg-slate-100/90 dark:bg-slate-800/80 p-1.5 rounded-2xl flex items-center gap-1.5 border border-slate-200/80 dark:border-slate-700/80 overflow-x-auto custom-scrollbar">
           <button
             onClick={() => setActiveMode('scan')}
-            className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-              activeMode === 'scan' ? 'bg-white text-slate-900 shadow-md' : 'text-white/80 hover:text-white'
+            className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all whitespace-nowrap shrink-0 cursor-pointer ${
+              activeMode === 'scan'
+                ? 'bg-white dark:bg-slate-900 text-indigo-700 dark:text-indigo-300 shadow-xs border border-slate-200/80 dark:border-slate-700'
+                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 border border-transparent'
             }`}
           >
             Terminal Leitor
           </button>
           <button
             onClick={() => setActiveMode('gerar_ebd')}
-            className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-              activeMode === 'gerar_ebd' ? 'bg-white text-slate-900 shadow-md' : 'text-white/80 hover:text-white'
+            className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all whitespace-nowrap shrink-0 cursor-pointer ${
+              activeMode === 'gerar_ebd'
+                ? 'bg-white dark:bg-slate-900 text-indigo-700 dark:text-indigo-300 shadow-xs border border-slate-200/80 dark:border-slate-700'
+                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 border border-transparent'
             }`}
           >
             Cartões EBD
           </button>
           <button
             onClick={() => setActiveMode('gerar_kids')}
-            className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-              activeMode === 'gerar_kids' ? 'bg-white text-slate-900 shadow-md' : 'text-white/80 hover:text-white'
+            className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all whitespace-nowrap shrink-0 cursor-pointer ${
+              activeMode === 'gerar_kids'
+                ? 'bg-white dark:bg-slate-900 text-indigo-700 dark:text-indigo-300 shadow-xs border border-slate-200/80 dark:border-slate-700'
+                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 border border-transparent'
             }`}
           >
             Crachás Kids
@@ -194,18 +200,18 @@ export const ModuleQrCheckin: React.FC = () => {
       </div>
 
       {activeMode === 'scan' && (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
           {/* Scanner & Manual Input */}
           <div className="lg:col-span-7 space-y-4">
-            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-sm space-y-5">
+            <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xs space-y-5">
               {/* Context Selector: EBD vs Kids */}
-              <div className="flex items-center gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <button
                   onClick={() => setTargetContext('ebd')}
-                  className={`flex-1 py-3 px-4 rounded-2xl border text-xs font-bold flex items-center justify-center gap-2 transition-all cursor-pointer ${
+                  className={`py-3 px-4 rounded-xl border text-xs font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer ${
                     targetContext === 'ebd'
-                      ? 'bg-blue-50 dark:bg-blue-950/40 border-blue-500 text-blue-600 dark:text-blue-400 shadow-xs'
-                      : 'bg-slate-50 dark:bg-slate-800/40 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'
+                      ? 'bg-indigo-50/70 dark:bg-indigo-500/15 border-indigo-500 dark:border-indigo-500/60 text-indigo-700 dark:text-indigo-300 shadow-xs'
+                      : 'bg-slate-50/80 dark:bg-slate-800/50 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
                   }`}
                 >
                   <GraduationCap size={16} />
@@ -213,10 +219,10 @@ export const ModuleQrCheckin: React.FC = () => {
                 </button>
                 <button
                   onClick={() => setTargetContext('kids')}
-                  className={`flex-1 py-3 px-4 rounded-2xl border text-xs font-bold flex items-center justify-center gap-2 transition-all cursor-pointer ${
+                  className={`py-3 px-4 rounded-xl border text-xs font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer ${
                     targetContext === 'kids'
-                      ? 'bg-pink-50 dark:bg-pink-950/40 border-pink-500 text-pink-600 dark:text-pink-400 shadow-xs'
-                      : 'bg-slate-50 dark:bg-slate-800/40 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'
+                      ? 'bg-rose-50/70 dark:bg-rose-500/15 border-rose-500 dark:border-rose-500/60 text-rose-700 dark:text-rose-300 shadow-xs'
+                      : 'bg-slate-50/80 dark:bg-slate-800/50 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
                   }`}
                 >
                   <Baby size={16} />
@@ -225,38 +231,38 @@ export const ModuleQrCheckin: React.FC = () => {
               </div>
 
               {/* Camera Area */}
-              <div className="relative aspect-video rounded-3xl bg-slate-950 flex flex-col items-center justify-center overflow-hidden border border-slate-800 shadow-inner">
+              <div className="relative aspect-video rounded-2xl bg-slate-950 flex flex-col items-center justify-center overflow-hidden border border-slate-800">
                 <video ref={videoRef} className={`w-full h-full object-cover ${isCameraActive ? 'block' : 'hidden'}`} playsInline muted />
                 {!isCameraActive && (
-                  <div className="text-center p-6 text-slate-400 space-y-3">
-                    <Camera size={40} className="mx-auto text-slate-500 opacity-60" />
-                    <p className="text-xs font-bold">Câmera em espera</p>
+                  <div className="text-center p-6 text-slate-400 space-y-2.5">
+                    <Camera size={36} className="mx-auto text-slate-500" />
+                    <p className="text-xs font-semibold text-slate-300">Câmera em espera</p>
                     <p className="text-[11px] text-slate-500 max-w-xs">Aponte a câmera para o QR Code da carteirinha ou digite o código/CPF abaixo.</p>
                   </div>
                 )}
                 {/* Aiming frame overlay */}
                 {isCameraActive && (
-                  <div className="absolute inset-0 border-4 border-blue-500/50 m-12 rounded-2xl animate-pulse pointer-events-none" />
+                  <div className="absolute inset-0 border-2 border-indigo-400/70 m-12 rounded-xl pointer-events-none" />
                 )}
               </div>
 
               <div className="flex gap-2">
                 <button
                   onClick={toggleCamera}
-                  className={`flex-1 py-3 rounded-2xl text-xs font-bold flex items-center justify-center gap-2 transition-all cursor-pointer ${
+                  className={`flex-1 py-2.5 px-4 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer ${
                     isCameraActive 
-                      ? 'bg-rose-600 hover:bg-rose-500 text-white' 
-                      : 'bg-blue-600 hover:bg-blue-500 text-white shadow-md'
+                      ? 'bg-rose-600 hover:bg-rose-700 text-white' 
+                      : 'bg-indigo-600 hover:bg-indigo-700 text-white shadow-xs'
                   }`}
                 >
-                  <Camera size={16} />
+                  <Camera size={15} />
                   {isCameraActive ? 'Desativar Câmera' : 'Ativar Câmera Scanner'}
                 </button>
               </div>
 
               {/* Manual Barcode / Code input */}
-              <div className="pt-2 border-t border-slate-100 dark:border-slate-800">
-                <label className="text-xs font-bold text-slate-600 dark:text-slate-300 block mb-2">
+              <div className="pt-4 border-t border-slate-100 dark:border-slate-800">
+                <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 block mb-2">
                   Digitação Manual de Código / CPF / ID:
                 </label>
                 <form
@@ -271,11 +277,11 @@ export const ModuleQrCheckin: React.FC = () => {
                     placeholder="Bipe com leitor USB ou digite aqui..."
                     value={manualCodeInput}
                     onChange={(e) => setManualCodeInput(e.target.value)}
-                    className="flex-1 px-4 py-2.5 text-xs font-mono rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 focus:border-blue-500 focus:outline-none"
+                    className="flex-1 px-4 py-2.5 text-xs font-mono rounded-xl bg-slate-50/80 dark:bg-slate-800/80 focus:bg-white dark:focus:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 border border-slate-200 dark:border-slate-700 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none transition-all"
                   />
                   <button
                     type="submit"
-                    className="px-5 py-2.5 bg-slate-900 dark:bg-slate-100 dark:text-slate-900 text-white rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer hover:opacity-90 active:scale-95"
+                    className="px-5 py-2.5 bg-slate-900 dark:bg-indigo-600 hover:bg-slate-800 dark:hover:bg-indigo-500 text-white rounded-xl text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors"
                   >
                     <CheckCircle2 size={15} />
                     Confirmar
@@ -287,15 +293,15 @@ export const ModuleQrCheckin: React.FC = () => {
 
           {/* Result Confirmation Card */}
           <div className="lg:col-span-5 space-y-4">
-            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-sm space-y-5">
-              <h3 className="text-xs font-black uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-2">
-                <CheckCircle2 size={16} className="text-emerald-500" />
+            <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xs space-y-5 h-full flex flex-col">
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-2">
+                <CheckCircle2 size={15} className="text-emerald-500" />
                 Última Presença Confirmada
               </h3>
 
               {lastChecked ? (
-                <div className="p-5 rounded-2xl bg-emerald-50/60 dark:bg-emerald-950/30 border border-emerald-300 dark:border-emerald-700/60 space-y-4 text-center">
-                  <div className="w-20 h-20 mx-auto rounded-2xl bg-emerald-600 text-white flex items-center justify-center font-black text-2xl shadow-lg overflow-hidden">
+                <div className="p-5 rounded-xl bg-emerald-50/60 dark:bg-emerald-500/10 border border-emerald-200/80 dark:border-emerald-500/30 space-y-4 text-center flex-1 flex flex-col items-center justify-center">
+                  <div className="w-20 h-20 mx-auto rounded-2xl bg-emerald-600 text-white flex items-center justify-center font-bold text-2xl shadow-xs overflow-hidden">
                     {lastChecked.foto ? (
                       <img src={lastChecked.foto} alt={lastChecked.nome} className="w-full h-full object-cover" />
                     ) : (
@@ -303,18 +309,18 @@ export const ModuleQrCheckin: React.FC = () => {
                     )}
                   </div>
                   <div>
-                    <h4 className="text-base font-bold text-slate-900 dark:text-white">{lastChecked.nome}</h4>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{lastChecked.detalhe}</p>
-                    <span className="inline-block mt-2 px-3 py-1 bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-300 font-bold text-[10px] rounded-full uppercase tracking-wider">
+                    <h4 className="text-base font-bold text-slate-900 dark:text-slate-100">{lastChecked.nome}</h4>
+                    <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">{lastChecked.detalhe}</p>
+                    <span className="inline-block mt-3 px-3 py-1 bg-emerald-100 dark:bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-500/30 font-semibold text-[11px] rounded-lg tabular-nums">
                       Presença Registrada às {lastChecked.hora}
                     </span>
                   </div>
                 </div>
               ) : (
-                <div className="py-16 text-center text-slate-400 space-y-2">
-                  <QrCode size={40} className="mx-auto opacity-30" />
-                  <p className="text-xs font-semibold">Nenhuma chamada realizada nesta sessão</p>
-                  <p className="text-[10px]">Aguardando leitura do leitor ou câmera...</p>
+                <div className="py-14 px-4 text-center text-slate-400 dark:text-slate-500 bg-slate-50/70 dark:bg-slate-800/40 rounded-xl border border-dashed border-slate-200 dark:border-slate-700 space-y-2 flex-1 flex flex-col items-center justify-center">
+                  <QrCode size={36} className="mx-auto opacity-40" />
+                  <p className="text-xs font-semibold text-slate-600 dark:text-slate-300">Nenhuma chamada realizada nesta sessão</p>
+                  <p className="text-[11px]">Aguardando leitura do leitor ou câmera...</p>
                 </div>
               )}
             </div>
@@ -324,31 +330,31 @@ export const ModuleQrCheckin: React.FC = () => {
 
       {/* Generator Modes for EBD / Kids */}
       {(activeMode === 'gerar_ebd' || activeMode === 'gerar_kids') && (
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-sm space-y-5">
-          <div className="flex items-center justify-between">
+        <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xs space-y-5">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <h3 className="text-base font-bold text-slate-900 dark:text-white">
+              <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">
                 {activeMode === 'gerar_ebd' ? 'Cartões Rápidos de Chamada - EBD' : 'Crachás de Identificação - Salinha Kids'}
               </h3>
-              <p className="text-xs text-slate-500 mt-0.5">Impressão em lote com QR Code individual para chamada instantânea</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Impressão em lote com QR Code individual para chamada instantânea.</p>
             </div>
             <button
               onClick={() => window.print()}
-              className="px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white rounded-xl text-xs font-bold flex items-center gap-2 cursor-pointer shadow-sm"
+              className="px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-semibold flex items-center justify-center gap-2 cursor-pointer shadow-xs transition-colors shrink-0"
             >
               <Printer size={15} />
               Imprimir Cartões
             </button>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 pt-2">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 pt-1">
             {(activeMode === 'gerar_ebd' ? membros : kids).slice(0, 12).map((item: any) => (
               <div
                 key={item.id}
-                className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/40 text-center space-y-3 flex flex-col items-center justify-between shadow-xs"
+                className="p-4 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 text-center space-y-3 flex flex-col items-center justify-between"
               >
-                <div className="text-xs font-bold text-slate-900 dark:text-white truncate w-full">{item.nome}</div>
-                <div className="w-28 h-28 bg-white p-2 rounded-xl border border-slate-200 shadow-inner flex items-center justify-center">
+                <div className="text-xs font-semibold text-slate-900 dark:text-slate-100 truncate w-full">{item.nome}</div>
+                <div className="w-28 h-28 bg-white p-2 rounded-xl border border-slate-200 flex items-center justify-center">
                   {/* SVG Mock QR Code with actual ID encoded */}
                   <img
                     src={`https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(item.id || item.cpf || item.nome)}`}
@@ -356,7 +362,7 @@ export const ModuleQrCheckin: React.FC = () => {
                     className="w-full h-full object-contain"
                   />
                 </div>
-                <div className="text-[10px] text-slate-400 font-mono">ID: {item.id ? item.id.substring(0, 8) : 'GIPP'}</div>
+                <div className="text-[11px] text-slate-500 dark:text-slate-400 font-mono tabular-nums">ID: {item.id ? item.id.substring(0, 8) : 'GIPP'}</div>
               </div>
             ))}
           </div>

@@ -131,7 +131,7 @@ export const ComunicacaoInscritos: React.FC<ComunicacaoInscritosProps> = ({
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2 mb-1">
-              <span className="text-xs font-black uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-white/20 backdrop-blur-md">
+              <span className="text-xs font-black uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-white dark:bg-slate-900 backdrop-blur-md">
                 Central de Comunicação
               </span>
             </div>
@@ -141,12 +141,12 @@ export const ComunicacaoInscritos: React.FC<ComunicacaoInscritosProps> = ({
             </p>
           </div>
 
-          <div className="bg-white/10 backdrop-blur-md border border-white/20 p-3 rounded-2xl flex items-center gap-4 text-xs font-medium">
+          <div className="bg-white dark:bg-slate-900 backdrop-blur-md border border-white/20 p-3 rounded-2xl flex items-center gap-4 text-xs font-medium">
             <div>
               <p className="text-violet-200">Inscritos no Evento:</p>
               <p className="text-lg font-black text-white">{inscritosDoEvento.length}</p>
             </div>
-            <div className="w-px h-8 bg-white/20" />
+            <div className="w-px h-8 bg-white dark:bg-slate-900" />
             <div>
               <p className="text-violet-200">Destinatários Selecionados:</p>
               <p className="text-lg font-black text-emerald-300">{destinatarios.length}</p>
@@ -160,19 +160,19 @@ export const ComunicacaoInscritos: React.FC<ComunicacaoInscritosProps> = ({
         {/* Left Settings Column */}
         <div className="lg:col-span-2 space-y-5">
           {/* Select Event and Channel */}
-          <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-            <h3 className="text-sm font-bold text-slate-800 flex items-center gap-2">
-              <Calendar size={18} className="text-violet-600" />
+          <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+            <h3 className="text-sm font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2">
+              <Calendar size={18} className="text-violet-600 dark:text-violet-400" />
               <span>Configurações do Disparo</span>
             </h3>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-bold text-slate-600 uppercase mb-1">Evento</label>
+                <label className="block text-xs font-bold text-slate-600 dark:text-slate-300 uppercase mb-1">Evento</label>
                 <select
                   value={selectedEventoId}
                   onChange={(e) => setSelectedEventoId(e.target.value)}
-                  className="w-full text-xs bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 font-medium text-slate-700 focus:ring-2 focus:ring-violet-500/20"
+                  className="w-full text-xs bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2.5 font-medium text-slate-700 dark:text-slate-200 focus:ring-2 focus:ring-violet-500/20"
                 >
                   {eventos.map((evt) => (
                     <option key={evt.id} value={evt.id}>
@@ -183,11 +183,11 @@ export const ComunicacaoInscritos: React.FC<ComunicacaoInscritosProps> = ({
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-600 uppercase mb-1">Público-Alvo</label>
+                <label className="block text-xs font-bold text-slate-600 dark:text-slate-300 uppercase mb-1">Público-Alvo</label>
                 <select
                   value={filtroDestinatarios}
                   onChange={(e) => setFiltroDestinatarios(e.target.value as any)}
-                  className="w-full text-xs bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 font-medium text-slate-700 focus:ring-2 focus:ring-violet-500/20"
+                  className="w-full text-xs bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2.5 font-medium text-slate-700 dark:text-slate-200 focus:ring-2 focus:ring-violet-500/20"
                 >
                   <option value="todos">Todos os Inscritos Ativos ({inscritosDoEvento.length})</option>
                   <option value="confirmados">Apenas Confirmados / Pagos</option>
@@ -199,7 +199,7 @@ export const ComunicacaoInscritos: React.FC<ComunicacaoInscritosProps> = ({
 
             {/* Canal de Envio */}
             <div>
-              <label className="block text-xs font-bold text-slate-600 uppercase mb-2">Canal de Envio</label>
+              <label className="block text-xs font-bold text-slate-600 dark:text-slate-300 uppercase mb-2">Canal de Envio</label>
               <div className="grid grid-cols-3 gap-3">
                 <button
                   type="button"
@@ -244,7 +244,7 @@ export const ComunicacaoInscritos: React.FC<ComunicacaoInscritosProps> = ({
 
             {/* Template Selector */}
             <div>
-              <label className="block text-xs font-bold text-slate-600 uppercase mb-2">Modelos Prontos (Templates)</label>
+              <label className="block text-xs font-bold text-slate-600 dark:text-slate-300 uppercase mb-2">Modelos Prontos (Templates)</label>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                 {TEMPLATES_MENSAGENS_INICIAIS.map((tpl) => (
                   <button
@@ -265,8 +265,8 @@ export const ComunicacaoInscritos: React.FC<ComunicacaoInscritosProps> = ({
           </div>
 
           {/* Message Editor */}
-          <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-            <h3 className="text-sm font-bold text-slate-800 flex items-center justify-between">
+          <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+            <h3 className="text-sm font-bold text-slate-800 dark:text-slate-100 flex items-center justify-between">
               <span>Texto Personalizado da Mensagem</span>
               <span className="text-[11px] text-slate-400 font-normal">
                 Tags disponíveis: &#123;nome&#125;, &#123;evento&#125;, &#123;data&#125;, &#123;horario&#125;, &#123;local&#125;, &#123;codigo_checkin&#125;
@@ -275,28 +275,28 @@ export const ComunicacaoInscritos: React.FC<ComunicacaoInscritosProps> = ({
 
             {canalEnvio === 'email' && (
               <div>
-                <label className="block text-xs font-bold text-slate-600 uppercase mb-1">Assunto do E-mail</label>
+                <label className="block text-xs font-bold text-slate-600 dark:text-slate-300 uppercase mb-1">Assunto do E-mail</label>
                 <input
                   type="text"
                   value={customAssunto}
                   onChange={(e) => setCustomAssunto(e.target.value)}
-                  className="w-full text-xs px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-violet-500/20"
+                  className="w-full text-xs px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 rounded-xl focus:ring-2 focus:ring-violet-500/20"
                 />
               </div>
             )}
 
             <div>
-              <label className="block text-xs font-bold text-slate-600 uppercase mb-1">Corpo da Mensagem</label>
+              <label className="block text-xs font-bold text-slate-600 dark:text-slate-300 uppercase mb-1">Corpo da Mensagem</label>
               <textarea
                 rows={9}
                 value={customCorpo}
                 onChange={(e) => setCustomCorpo(e.target.value)}
-                className="w-full text-xs font-mono px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-violet-500/20 leading-relaxed"
+                className="w-full text-xs font-mono px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 rounded-xl focus:ring-2 focus:ring-violet-500/20 leading-relaxed"
               />
             </div>
 
             <div className="flex items-center justify-between pt-2">
-              <span className="text-xs text-slate-500 font-medium">
+              <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">
                 {destinatarios.length} destinatários receberão esta mensagem
               </span>
 
@@ -344,23 +344,23 @@ export const ComunicacaoInscritos: React.FC<ComunicacaoInscritosProps> = ({
           </div>
 
           {/* Quick Individual Dispatch List */}
-          <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm space-y-3">
-            <h4 className="text-xs font-bold text-slate-700 uppercase tracking-wider">
+          <div className="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+            <h4 className="text-xs font-bold text-slate-700 dark:text-slate-200 uppercase tracking-wider">
               Envio Rápido Individual ({destinatarios.length})
             </h4>
             <div className="space-y-2 max-h-60 overflow-y-auto pr-1">
               {destinatarios.slice(0, 10).map((ins) => (
                 <div
                   key={ins.id}
-                  className="flex items-center justify-between p-2 rounded-xl bg-slate-50 border border-slate-100 text-xs"
+                  className="flex items-center justify-between p-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800 text-xs"
                 >
                   <div className="truncate pr-2">
-                    <p className="font-bold text-slate-800 truncate">{ins.nome}</p>
-                    <p className="text-[10px] text-slate-500">{ins.telefone || ins.email || 'Sem contato'}</p>
+                    <p className="font-bold text-slate-800 dark:text-slate-100 truncate">{ins.nome}</p>
+                    <p className="text-[10px] text-slate-500 dark:text-slate-400">{ins.telefone || ins.email || 'Sem contato'}</p>
                   </div>
                   <button
                     onClick={() => handleOpenSingleWhatsapp(ins)}
-                    className="p-1.5 bg-emerald-100 hover:bg-emerald-200 text-emerald-800 rounded-lg shrink-0 transition-colors"
+                    className="p-1.5 bg-emerald-100 dark:bg-emerald-900/40 hover:bg-emerald-200 text-emerald-800 dark:text-emerald-200 rounded-lg shrink-0 transition-colors"
                     title="Enviar no WhatsApp deste participante com 1 clique"
                   >
                     <Send size={13} />

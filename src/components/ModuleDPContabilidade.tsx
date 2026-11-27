@@ -345,7 +345,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                   <p class="text-[10px] text-gray-500 font-mono mt-0.5">Documento de Arrecadação de Receitas Federais</p>
                 </div>
               </div>
-              <div class="text-right border-l border-gray-350 pl-4 flex flex-col justify-center">
+              <div class="text-right border-l border-gray-300 pl-4 flex flex-col justify-center">
                 <span class="font-black text-2xl uppercase tracking-widest text-green-905">DARF</span>
                 <span class="text-[9px] text-gray-400 font-bold uppercase tracking-wider">Documento Tributário</span>
               </div>
@@ -598,7 +598,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
               <div class="flex items-center gap-4">
                 <div class="w-14 h-14 bg-orange-600 rounded-full flex flex-col items-center justify-center text-white font-extrabold text-[10px] text-center border-2 border-white">
                   <span class="leading-none text-[8px] tracking-wide">FGTS</span>
-                  <span class="leading-none text-[8px] text-orange-250 font-bold">DIGITAL</span>
+                  <span class="leading-none text-[8px] text-orange-200 font-bold">DIGITAL</span>
                 </div>
                 <div>
                   <h1 class="font-black text-sm uppercase leading-tight text-orange-950">Ministério do Trabalho e Emprego</h1>
@@ -647,7 +647,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                     As contas individuais de FGTS dos colaboradores serão individualizadas e creditadas de forma instantânea junto à Caixa Econômica Federal após a correspondente quitação desta guia.
                   </p>
                 </div>
-                <div class="bg-orange-50 p-2.5 rounded border border-dashed border-orange-250 text-[9px] text-orange-850 font-mono">
+                <div class="bg-orange-50 p-2.5 rounded border border-dashed border-orange-200 text-[9px] text-orange-800 font-mono">
                   Identificador FGTSD Lote #982 | Autenticação Eletrônica: FGTSD-9284-FJS9-12543-MK2
                 </div>
               </div>
@@ -852,7 +852,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
             </div>
             
             <div class="flex items-center gap-6 border-b border-slate-200 pb-6 mb-6">
-              <div class="w-16 h-16 bg-emerald-750 bg-emerald-700 rounded-full flex items-center justify-center text-white shrink-0 shadow-sm flex flex-col justify-center">
+              <div class="w-16 h-16 bg-emerald-700 rounded-full flex items-center justify-center text-white shrink-0 shadow-sm flex flex-col justify-center">
                 <span class="font-extrabold text-[14px]">RFB</span>
               </div>
               <div>
@@ -3215,34 +3215,34 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
   return (
     <div className="h-full flex flex-col space-y-6 animate-entrance">
       {/* HEADER CONTROLE CORPORATIVO */}
-      <div className="flex justify-between items-center bg-white/45 backdrop-blur-md p-6 rounded-2.5xl border border-white/60 shadow-sm flex-wrap gap-4">
+      <div className="flex justify-between items-center bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm flex-wrap gap-4">
         <div>
-          <span className="text-[10px] bg-indigo-100/70 border border-indigo-200 text-indigo-700 font-black px-2.5 py-1 rounded-full uppercase tracking-wider">
+          <span className="text-[11px] text-indigo-600 dark:text-indigo-400 font-bold uppercase tracking-widest block">
             Módulo Corporativo
           </span>
-          <h2 className="text-xl font-black text-slate-800 flex items-center gap-2 mt-2">
-            <Building2 className="text-indigo-600" size={24} /> Departamento Pessoal & Contabilidade
+          <h2 className="text-xl font-black text-slate-900 dark:text-slate-100 flex items-center gap-2 mt-1">
+            <Building2 className="text-indigo-600 dark:text-indigo-400" size={24} /> Departamento Pessoal & Contabilidade
           </h2>
-          <p className="text-xs text-slate-500 mt-1">
+          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
             Controle de funcionários, prestadores, clero, folha de pagamento e emissão de contra-cheques profissionais.
           </p>
         </div>
         
         {/* TAB CONTROLS NAVIGATION - ARQUITETURA DE 4 PILARES RH & DP */}
-        <div className="flex bg-slate-100 p-1.5 rounded-2xl border border-slate-200/80 shadow-inner overflow-x-auto whitespace-nowrap hide-scrollbar gap-1">
+        <div className="flex bg-slate-100 dark:bg-slate-950/60 p-1.5 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-x-auto whitespace-nowrap hide-scrollbar gap-1">
           <button 
             onClick={() => setActiveTab('dashboard')} 
-            className={`px-3.5 py-2 text-xs font-black rounded-xl transition-all flex items-center gap-1.5 cursor-pointer shrink-0 ${activeTab === 'dashboard' ? 'bg-white text-indigo-700 shadow-sm border border-slate-200/60' : 'text-slate-600 hover:text-indigo-600'}`}
+            className={`px-3.5 py-2 text-xs font-black rounded-xl transition-all flex items-center gap-1.5 cursor-pointer shrink-0 ${activeTab === 'dashboard' ? 'bg-white dark:bg-slate-800 text-indigo-700 dark:text-indigo-300 shadow-sm border border-slate-200 dark:border-slate-700' : 'text-slate-600 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-300'}`}
           >
             <TrendingUp size={14} /> Dashboard
           </button>
 
-          <div className="h-5 w-px bg-slate-250 self-center my-auto" />
+          <div className="h-5 w-px bg-slate-300 dark:bg-slate-700 self-center my-auto" />
 
           {/* PILAR 1: PESSOAS & VÍNCULOS */}
           <button 
             onClick={() => setActiveTab('colaboradores')} 
-            className={`px-3.5 py-2 text-xs font-black rounded-xl transition-all flex items-center gap-1.5 cursor-pointer shrink-0 ${activeTab === 'colaboradores' ? 'bg-white text-indigo-700 shadow-sm border border-slate-200/60' : 'text-slate-600 hover:text-indigo-600'}`}
+            className={`px-3.5 py-2 text-xs font-black rounded-xl transition-all flex items-center gap-1.5 cursor-pointer shrink-0 ${activeTab === 'colaboradores' ? 'bg-white dark:bg-slate-800 text-indigo-700 dark:text-indigo-300 shadow-sm border border-slate-200 dark:border-slate-700' : 'text-slate-600 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-300'}`}
           >
             <Users size={14} /> 1. Pessoas & Vínculos ({colaboradores.filter((c: any) => !c.deleted).length})
           </button>
@@ -3250,7 +3250,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
           {/* PILAR 2: FOLHA & PREBENDAS */}
           <button 
             onClick={() => setActiveTab('folha')} 
-            className={`px-3.5 py-2 text-xs font-black rounded-xl transition-all flex items-center gap-1.5 cursor-pointer shrink-0 ${activeTab === 'folha' ? 'bg-white text-indigo-700 shadow-sm border border-slate-200/60' : 'text-slate-600 hover:text-indigo-600'}`}
+            className={`px-3.5 py-2 text-xs font-black rounded-xl transition-all flex items-center gap-1.5 cursor-pointer shrink-0 ${activeTab === 'folha' ? 'bg-white dark:bg-slate-800 text-indigo-700 dark:text-indigo-300 shadow-sm border border-slate-200 dark:border-slate-700' : 'text-slate-600 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-300'}`}
           >
             <CreditCard size={14} /> 2. Folha & Prebendas
           </button>
@@ -3258,24 +3258,24 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
           {/* PILAR 3: JORNADA & PONTO */}
           <button 
             onClick={() => setActiveTab('ponto')} 
-            className={`px-3.5 py-2 text-xs font-black rounded-xl transition-all flex items-center gap-1.5 cursor-pointer shrink-0 ${activeTab === 'ponto' ? 'bg-white text-indigo-700 shadow-sm border border-slate-200/60' : 'text-slate-600 hover:text-indigo-600'}`}
+            className={`px-3.5 py-2 text-xs font-black rounded-xl transition-all flex items-center gap-1.5 cursor-pointer shrink-0 ${activeTab === 'ponto' ? 'bg-white dark:bg-slate-800 text-indigo-700 dark:text-indigo-300 shadow-sm border border-slate-200 dark:border-slate-700' : 'text-slate-600 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-300'}`}
           >
             <Clock size={14} /> 3. Jornada & Ponto
           </button>
 
           <button 
             onClick={() => setActiveTab('ferias')} 
-            className={`px-3 py-2 text-xs font-bold rounded-xl transition-all flex items-center gap-1 cursor-pointer shrink-0 ${activeTab === 'ferias' ? 'bg-white text-indigo-700 shadow-sm border border-slate-200/60' : 'text-slate-500 hover:text-indigo-600'}`}
+            className={`px-3 py-2 text-xs font-bold rounded-xl transition-all flex items-center gap-1 cursor-pointer shrink-0 ${activeTab === 'ferias' ? 'bg-white dark:bg-slate-800 text-indigo-700 dark:text-indigo-300 shadow-sm border border-slate-200 dark:border-slate-700' : 'text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-300'}`}
           >
             <Plane size={13} /> Férias / Licenças
           </button>
 
-          <div className="h-5 w-px bg-slate-250 self-center my-auto" />
+          <div className="h-5 w-px bg-slate-300 dark:bg-slate-700 self-center my-auto" />
 
           {/* PILAR 4: OBRIGAÇÕES & RESCISÕES */}
           <button 
             onClick={() => setActiveTab('esocial')} 
-            className={`px-3.5 py-2 text-xs font-black rounded-xl transition-all flex items-center gap-1.5 cursor-pointer shrink-0 ${activeTab === 'esocial' ? 'bg-emerald-50 text-emerald-700 shadow-sm border border-emerald-300' : 'text-slate-600 hover:text-emerald-700'}`}
+            className={`px-3.5 py-2 text-xs font-black rounded-xl transition-all flex items-center gap-1.5 cursor-pointer shrink-0 ${activeTab === 'esocial' ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 shadow-sm border border-emerald-300 dark:border-emerald-700' : 'text-slate-600 dark:text-slate-400 hover:text-emerald-700 dark:hover:text-emerald-300'}`}
           >
             <Shield size={14} /> 4. Obrigações (eSocial / DCTFWeb)
           </button>
@@ -3283,19 +3283,19 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
           {/* APOIO E GESTÃO: RH ESTRATÉGICO & JURÍDICO */}
           <button 
             onClick={() => setActiveTab('rh')} 
-            className={`px-3 py-2 text-xs font-bold rounded-xl transition-all flex items-center gap-1 cursor-pointer shrink-0 ${activeTab === 'rh' ? 'bg-white text-indigo-700 shadow-sm border border-slate-200/60' : 'text-slate-500 hover:text-indigo-600'}`}
+            className={`px-3 py-2 text-xs font-bold rounded-xl transition-all flex items-center gap-1 cursor-pointer shrink-0 ${activeTab === 'rh' ? 'bg-white dark:bg-slate-800 text-indigo-700 dark:text-indigo-300 shadow-sm border border-slate-200 dark:border-slate-700' : 'text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-300'}`}
           >
             <UserPlus size={13} /> Gestão & Cargos
           </button>
           <button 
             onClick={() => setActiveTab('juridico')} 
-            className={`px-3.5 py-2 text-xs font-black rounded-xl transition-all flex items-center gap-1.5 cursor-pointer shrink-0 ${activeTab === 'juridico' ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-600 hover:text-indigo-600'}`}
+            className={`px-3.5 py-2 text-xs font-black rounded-xl transition-all flex items-center gap-1.5 cursor-pointer shrink-0 ${activeTab === 'juridico' ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-600 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-300'}`}
           >
             <Scale size={14} /> Jurídico & TRCT
           </button>
           <button 
             onClick={() => setActiveTab('relatorios')} 
-            className={`px-3 py-2 text-xs font-bold rounded-xl transition-all flex items-center gap-1 cursor-pointer shrink-0 ${activeTab === 'relatorios' ? 'bg-white text-indigo-700 shadow-sm border border-slate-200/60' : 'text-slate-500 hover:text-indigo-600'}`}
+            className={`px-3 py-2 text-xs font-bold rounded-xl transition-all flex items-center gap-1 cursor-pointer shrink-0 ${activeTab === 'relatorios' ? 'bg-white dark:bg-slate-800 text-indigo-700 dark:text-indigo-300 shadow-sm border border-slate-200 dark:border-slate-700' : 'text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-300'}`}
           >
             <FileText size={13} /> Relatórios
           </button>
@@ -3311,46 +3311,46 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
           {/* STATS ROW */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             
-            <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs flex items-center justify-between">
+            <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex items-center justify-between">
               <div>
                 <p className="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Membro CLT / Funcionários</p>
-                <h3 className="text-2xl font-black text-slate-800 mt-1">{stats.countClt} <span className="text-xs text-slate-400 font-normal">Ativos</span></h3>
-                <p className="text-[10px] text-emerald-600 font-bold mt-1.5">Ficha e base integrada</p>
+                <h3 className="text-2xl font-black text-slate-800 dark:text-slate-100 mt-1">{stats.countClt} <span className="text-xs text-slate-400 font-normal">Ativos</span></h3>
+                <p className="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold mt-1.5">Ficha e base integrada</p>
               </div>
-              <div className="p-3.5 bg-blue-50 text-blue-600 rounded-xl">
+              <div className="p-3.5 bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 rounded-xl">
                 <Users size={22} />
               </div>
             </div>
 
-            <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs flex items-center justify-between">
+            <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex items-center justify-between">
               <div>
                 <p className="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Líderes Religiosos (Pastores)</p>
-                <h3 className="text-2xl font-black text-slate-800 mt-1">{stats.countClerigos} <span className="text-xs text-slate-400 font-normal">Clérigos</span></h3>
-                <p className="text-[10px] text-indigo-600 font-bold mt-1.5">Sustento (Prebenda)</p>
+                <h3 className="text-2xl font-black text-slate-800 dark:text-slate-100 mt-1">{stats.countClerigos} <span className="text-xs text-slate-400 font-normal">Clérigos</span></h3>
+                <p className="text-[10px] text-indigo-600 dark:text-indigo-400 font-bold mt-1.5">Sustento (Prebenda)</p>
               </div>
-              <div className="p-3.5 bg-indigo-50 text-indigo-600 rounded-xl">
+              <div className="p-3.5 bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400 rounded-xl">
                 <Building2 size={22} />
               </div>
             </div>
 
-            <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs flex items-center justify-between">
+            <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex items-center justify-between">
               <div>
                 <p className="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Folha de Pagamento Líquida</p>
-                <h3 className="text-2xl font-black text-slate-800 mt-1">{formatBRL(stats.totalPayrollCost)}</h3>
-                <p className="text-[10px] text-slate-500 font-medium mt-1.5">Total para: {selectedMonth}</p>
+                <h3 className="text-2xl font-black text-slate-800 dark:text-slate-100 mt-1">{formatBRL(stats.totalPayrollCost)}</h3>
+                <p className="text-[10px] text-slate-500 dark:text-slate-400 font-medium mt-1.5">Total para: {selectedMonth}</p>
               </div>
-              <div className="p-3.5 bg-emerald-50 text-emerald-600 rounded-xl">
+              <div className="p-3.5 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 rounded-xl">
                 <DollarSign size={22} />
               </div>
             </div>
 
-            <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs flex items-center justify-between">
+            <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex items-center justify-between">
               <div>
                 <p className="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Custos Removidos / Inativos</p>
-                <h3 className="text-xl font-black text-slate-800 mt-1">{colaboradores.filter((c: any) => c.status === 'inativo' || c.deleted).length}</h3>
+                <h3 className="text-xl font-black text-slate-800 dark:text-slate-100 mt-1">{colaboradores.filter((c: any) => c.status === 'inativo' || c.deleted).length}</h3>
                 <p className="text-[10px] text-rose-500 font-bold mt-1.5">Afastados/Desligados</p>
               </div>
-              <div className="p-3.5 bg-rose-50 text-rose-600 rounded-xl">
+              <div className="p-3.5 bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 rounded-xl">
                 <ShieldAlert size={22} />
               </div>
             </div>
@@ -3364,24 +3364,24 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
               <h3 className="text-2xl font-black mt-1">4.2%</h3>
               <p className="text-[10px] text-indigo-100 mt-1.5 flex items-center gap-1"><ArrowDownRight size={12} /> -1.2% em relação ao ano anterior</p>
             </div>
-            <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs flex flex-col justify-center">
+            <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col justify-center">
               <p className="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Custo Médio de Admissão</p>
-              <h3 className="text-2xl font-black text-slate-800 mt-1">R$ 1.250<span className="text-xs text-slate-400 font-normal">,00</span></h3>
-              <p className="text-[10px] text-slate-500 font-medium mt-1.5">Acumulado do exercício</p>
+              <h3 className="text-2xl font-black text-slate-800 dark:text-slate-100 mt-1">R$ 1.250<span className="text-xs text-slate-400 font-normal">,00</span></h3>
+              <p className="text-[10px] text-slate-500 dark:text-slate-400 font-medium mt-1.5">Acumulado do exercício</p>
             </div>
-            <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs flex flex-col justify-center">
+            <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col justify-center">
               <p className="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Índice de Engajamento</p>
-              <h3 className="text-2xl font-black text-emerald-600 mt-1">82%</h3>
-              <p className="text-[10px] text-slate-500 font-medium mt-1.5">Pesquisa de clima (H1 2026)</p>
+              <h3 className="text-2xl font-black text-emerald-600 dark:text-emerald-400 mt-1">82%</h3>
+              <p className="text-[10px] text-slate-500 dark:text-slate-400 font-medium mt-1.5">Pesquisa de clima (H1 2026)</p>
             </div>
           </div>
 
           {/* SECONDARY GRAPHICS AND ACCORDIONS */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             
-            <div className="lg:col-span-8 bg-white p-6 rounded-2.5xl border border-slate-200/85 shadow-sm space-y-4">
-              <h4 className="text-xs font-black text-slate-600 uppercase tracking-widest flex items-center gap-1.5">
-                <TrendingUp size={16} className="text-indigo-600"/> Gastos Mensais por Tipo de Colaborador (Base Salarial)
+            <div className="lg:col-span-8 bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200/85 dark:border-slate-800 shadow-sm space-y-4">
+              <h4 className="text-xs font-black text-slate-600 dark:text-slate-300 uppercase tracking-widest flex items-center gap-1.5">
+                <TrendingUp size={16} className="text-indigo-600 dark:text-indigo-400"/> Gastos Mensais por Tipo de Colaborador (Base Salarial)
               </h4>
               <div className="h-64 mt-4">
                 <ResponsiveContainer width="100%" height="100%">
@@ -3396,9 +3396,9 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
               </div>
             </div>
 
-            <div className="lg:col-span-4 bg-white p-6 rounded-2.5xl border border-slate-200/85 shadow-sm flex flex-col justify-between">
-              <h4 className="text-xs font-black text-slate-600 uppercase tracking-widest flex items-center gap-1.5">
-                <Building2 size={16} className="text-indigo-600"/> Divisão por Congregação
+            <div className="lg:col-span-4 bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200/85 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+              <h4 className="text-xs font-black text-slate-600 dark:text-slate-300 uppercase tracking-widest flex items-center gap-1.5">
+                <Building2 size={16} className="text-indigo-600 dark:text-indigo-400"/> Divisão por Congregação
               </h4>
               <div className="h-44 flex items-center justify-center relative mt-4">
                 {colaboradores.filter((c: any) => c.status === 'ativo' && !c.deleted).length > 0 ? (
@@ -3426,20 +3426,20 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                 )}
                 <div className="absolute flex flex-col items-center">
                   <span className="text-xs font-bold text-slate-400">Total Base</span>
-                  <span className="text-sm font-black text-slate-700">R$ {colaboradores.filter((c: any) => c.status === 'ativo' && !c.deleted).reduce((acc: number, cur: any) => acc + (parseFloat(cur.salario_base) || 0), 0).toFixed(0)}</span>
+                  <span className="text-sm font-black text-slate-700 dark:text-slate-200">R$ {colaboradores.filter((c: any) => c.status === 'ativo' && !c.deleted).reduce((acc: number, cur: any) => acc + (parseFloat(cur.salario_base) || 0), 0).toFixed(0)}</span>
                 </div>
               </div>
 
               {/* LIST LEGEND */}
-              <div className="border-t border-slate-100 pt-3 space-y-2 mt-4">
+              <div className="border-t border-slate-100 dark:border-slate-800 pt-3 space-y-2 mt-4">
                 <span className="text-[10px] font-black text-slate-400 uppercase tracking-wider block">Balanço do Referencial</span>
                 <div className="flex justify-between items-center text-xs">
-                  <span className="text-slate-500 flex items-center gap-1"><span className="w-2.5 h-2.5 bg-emerald-500 rounded-full inline-block"></span> Total Pago:</span>
-                  <strong className="text-emerald-600">{formatBRL(stats.paidPayrollCost)}</strong>
+                  <span className="text-slate-500 dark:text-slate-400 flex items-center gap-1"><span className="w-2.5 h-2.5 bg-emerald-500 rounded-full inline-block"></span> Total Pago:</span>
+                  <strong className="text-emerald-600 dark:text-emerald-400">{formatBRL(stats.paidPayrollCost)}</strong>
                 </div>
                 <div className="flex justify-between items-center text-xs">
-                  <span className="text-slate-500 flex items-center gap-1"><span className="w-2.5 h-2.5 bg-amber-500 rounded-full inline-block"></span> Pendentes/Rascunho:</span>
-                  <strong className="text-amber-600">{formatBRL(stats.pendingPayrollCost)}</strong>
+                  <span className="text-slate-500 dark:text-slate-400 flex items-center gap-1"><span className="w-2.5 h-2.5 bg-amber-500 rounded-full inline-block"></span> Pendentes/Rascunho:</span>
+                  <strong className="text-amber-600 dark:text-amber-400">{formatBRL(stats.pendingPayrollCost)}</strong>
                 </div>
               </div>
             </div>
@@ -3447,15 +3447,15 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
           </div>
 
           {/* HISTÓRICO ANUAL E COMPARATIVO DE EXTRATOS DE DP */}
-          <div className="bg-white p-6 rounded-2.5xl border border-slate-200/85 shadow-sm space-y-4">
+          <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200/85 dark:border-slate-800 shadow-sm space-y-4">
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
               <div>
-                <h4 className="text-xs font-black text-slate-600 uppercase tracking-widest flex items-center gap-1.5 font-sans">
-                  <TrendingUp size={16} className="text-indigo-600"/> Histórico Mensal de DP (Prebendas vs. Salários CLT/Serviços)
+                <h4 className="text-xs font-black text-slate-600 dark:text-slate-300 uppercase tracking-widest flex items-center gap-1.5 font-sans">
+                  <TrendingUp size={16} className="text-indigo-600 dark:text-indigo-400"/> Histórico Mensal de DP (Prebendas vs. Salários CLT/Serviços)
                 </h4>
                 <p className="text-[11px] text-slate-400 mt-0.5">Evolução dos gastos de folha de pagamento consolidados acumulados do clero e administrativos</p>
               </div>
-              <span className="px-3 py-1 bg-indigo-50 border border-indigo-100/50 text-indigo-700 text-[10px] font-black rounded-lg">
+              <span className="px-3 py-1 bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-100/50 dark:border-indigo-800/70 text-indigo-700 dark:text-indigo-300 text-[10px] font-black rounded-lg">
                 EXERCÍCIO {selectedMonth ? selectedMonth.split('-')[0] : new Date().getFullYear()}
               </span>
             </div>
@@ -3476,13 +3476,13 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
             </div>
           </div>
 
-          <div className="bg-indigo-50/50 p-6 rounded-2.5xl border border-indigo-150 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="bg-indigo-50/50 dark:bg-indigo-950/40 p-6 rounded-2xl border border-indigo-200 dark:border-indigo-800/70 flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="flex items-start gap-3">
               <div className="p-3 bg-indigo-600 text-white rounded-xl shadow-md shrink-0">
                 <Sparkles size={20} />
               </div>
               <div>
-                <h4 className="text-sm font-black text-indigo-900">Integração Eclesiástica Contábil Direta!</h4>
+                <h4 className="text-sm font-black text-indigo-900 dark:text-indigo-200">Integração Eclesiástica Contábil Direta!</h4>
                 <p className="text-xs text-indigo-700/85 mt-1">
                   Seus membros cadastrados na congregação podem ser convertidos em funcionários ou líderes de forma automatizada com 1 clique. Além disso, as prebendas ministeriais são classificadas como obrigações religiosas dedutíveis em conformidade legal.
                 </p>
@@ -3503,16 +3503,16 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
         <div className="space-y-4 animate-entrance">
           
           {/* SEARCH & ADD ACTIONS */}
-          <div className="flex flex-col sm:flex-row justify-between items-stretch sm:items-center gap-3 bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs">
+          <div className="flex flex-col sm:flex-row justify-between items-stretch sm:items-center gap-3 bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs">
             
-            <div className="flex-1 flex items-center gap-2 bg-slate-50 px-3.5 py-2.5 rounded-xl border border-slate-200/50">
+            <div className="flex-1 flex items-center gap-2 bg-slate-50 dark:bg-slate-800/50 px-3.5 py-2.5 rounded-xl border border-slate-200/50 dark:border-slate-800">
               <Search className="text-slate-400 shrink-0" size={16} />
               <input 
                 type="text" 
                 placeholder="Pesquisar por nome, CPF ou cargo administrativo..." 
                 value={colabSearch}
                 onChange={(e) => setColabSearch(e.target.value)}
-                className="w-full text-xs font-medium text-slate-800 bg-transparent outline-hidden focus:ring-0" 
+                className="w-full text-xs font-medium text-slate-800 dark:text-slate-100 bg-transparent outline-hidden focus:ring-0" 
               />
               {colabSearch && (
                 <button onClick={() => setColabSearch('')} className="text-slate-400 hover:text-slate-600 cursor-pointer">
@@ -3525,7 +3525,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
               <select 
                 value={colabTypeFilter}
                 onChange={(e: any) => setColabTypeFilter(e.target.value)}
-                className="bg-white border border-slate-250 rounded-xl px-3 py-2 text-xs font-bold text-slate-600 cursor-pointer outline-hidden"
+                className="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-slate-600 dark:text-slate-300 cursor-pointer outline-hidden"
               >
                 <option value="todos">Todos os Vínculos</option>
                 <option value="funcionario">1. Empregados CLT</option>
@@ -3537,7 +3537,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
               <select 
                 value={colabStatusFilter}
                 onChange={(e: any) => setColabStatusFilter(e.target.value)}
-                className="bg-white border border-slate-250 rounded-xl px-3 py-2 text-xs font-bold text-slate-600 cursor-pointer outline-hidden focus:border-indigo-500"
+                className="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-slate-600 dark:text-slate-300 cursor-pointer outline-hidden focus:border-indigo-500"
               >
                 <option value="todos">Todos os Status</option>
                 <option value="ativo">Ativos</option>
@@ -3557,10 +3557,10 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
 
           {/* GRID OF COLLABORATORS */}
           {filteredColaboradores.length === 0 ? (
-            <div className="bg-white/55 text-center p-12 rounded-2.5xl border border-dashed border-slate-300 space-y-4">
+            <div className="bg-white/55 dark:bg-slate-900 text-center p-12 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 space-y-4">
               <div>
                 <Users size={36} className="text-slate-300 mx-auto mb-2" />
-                <p className="text-xs text-slate-500 font-bold">Nenhum colaborador encontrado com os filtros selecionados.</p>
+                <p className="text-xs text-slate-500 dark:text-slate-400 font-bold">Nenhum colaborador encontrado com os filtros selecionados.</p>
               </div>
               <div className="flex flex-col sm:flex-row justify-center items-center gap-3 pt-2">
                 <button 
@@ -3571,7 +3571,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                 </button>
                 <button 
                   onClick={handleGenerateDemoColaboradores} 
-                  className="px-4 py-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 rounded-lg text-xs font-black cursor-pointer transition-colors"
+                  className="px-4 py-2 bg-emerald-50 dark:bg-emerald-950/40 hover:bg-emerald-100 dark:hover:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/70 rounded-lg text-xs font-black cursor-pointer transition-colors"
                 >
                   ✨ Criar Colaboradores de Exemplo
                 </button>
@@ -3592,18 +3592,18 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                 const activeVacation = (c.ferias_lista || []).find((v: any) => todayStr >= v.inicio && todayStr <= v.fim);
 
                 return (
-                  <div key={c.id} className={`bg-white p-5 rounded-2xl border shadow-xs flex flex-col justify-between hover:border-slate-350 transition-colors group ${isDeletedSec ? 'border-dashed border-slate-300 opacity-90' : 'border-slate-200/80'}`}>
+                  <div key={c.id} className={`bg-white dark:bg-slate-900 p-5 rounded-2xl border shadow-xs flex flex-col justify-between hover:border-slate-300 dark:hover:border-slate-600 transition-colors group ${isDeletedSec ? 'border-dashed border-slate-300 dark:border-slate-700 opacity-90' : 'border-slate-200/80 dark:border-slate-800'}`}>
                     <div>
                       <div className="flex items-start justify-between">
                         <div>
                           <span className={`inline-block text-[8px] font-black px-2 py-0.5 rounded border uppercase tracking-wider ${typeStyle.color}`}>
                             {typeStyle.label}
                           </span>
-                          <h4 className="text-sm font-black text-slate-800 mt-2 block break-all">
+                          <h4 className="text-sm font-black text-slate-800 dark:text-slate-100 mt-2 block break-all">
                             {c.nome}
                           </h4>
                           {activeVacation && (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 mt-1 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-lg text-[8px] font-black uppercase tracking-wider animate-pulse">
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 mt-1 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70 text-emerald-800 dark:text-emerald-300 rounded-lg text-[8px] font-black uppercase tracking-wider">
                               🌴 {activeVacation.tipo}
                             </span>
                           )}
@@ -3611,27 +3611,27 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                             {safeText(c.cargo, 'Sem Função')} • {getCongregacaoNome(c.congregacao_id)}
                           </p>
                         </div>
-                        <span className={`text-[9px] font-black uppercase px-2 py-0.5 rounded ${isDeletedSec ? 'bg-slate-100 text-slate-500' : c.status === 'ativo' ? 'bg-emerald-50 text-emerald-600' : 'bg-rose-50 text-rose-500'}`}>
+                        <span className={`text-[9px] font-black uppercase px-2 py-0.5 rounded ${isDeletedSec ? 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400' : c.status === 'ativo' ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400' : 'bg-rose-50 dark:bg-rose-950/40 text-rose-500'}`}>
                           {isDeletedSec ? 'Excluído' : c.status}
                         </span>
                       </div>
 
-                      <div className="border-t border-slate-100 mt-4 pt-3 grid grid-cols-2 gap-x-2 gap-y-3.5 text-xs font-semibold">
+                      <div className="border-t border-slate-100 dark:border-slate-800 mt-4 pt-3 grid grid-cols-2 gap-x-2 gap-y-3.5 text-xs font-semibold">
                         <div>
                           <span className="block text-[9px] text-slate-400 font-bold uppercase">Base Salarial / Subsídio</span>
-                          <span className="font-extrabold text-slate-700">{formatBRL(c.salario_base)}</span>
+                          <span className="font-extrabold text-slate-700 dark:text-slate-200">{formatBRL(c.salario_base)}</span>
                         </div>
                         <div>
                           <span className="block text-[9px] text-slate-400 font-bold uppercase">Documento CPF</span>
-                          <span className="font-mono text-slate-600">{safeText(c.cpf, 'N/A')}</span>
+                          <span className="font-mono text-slate-600 dark:text-slate-300">{safeText(c.cpf, 'N/A')}</span>
                         </div>
                         <div>
                           <span className="block text-[9px] text-slate-400 font-bold uppercase">Admissão</span>
-                          <span className="text-slate-600">{c.admissao ? new Date(c.admissao + 'T12:00:00').toLocaleDateString('pt-BR') : '-'}</span>
+                          <span className="text-slate-600 dark:text-slate-300">{c.admissao ? new Date(c.admissao + 'T12:00:00').toLocaleDateString('pt-BR') : '-'}</span>
                         </div>
                         <div>
                           <span className="block text-[9px] text-slate-400 font-bold uppercase">Recolhimentos</span>
-                          <span className="text-slate-500">
+                          <span className="text-slate-500 dark:text-slate-400">
                             {c.inss ? 'INSS Sim ' : ''}{c.irpf ? 'IRRF Sim ' : ''}{!c.inss && !c.irpf ? 'Isento' : ''}
                           </span>
                         </div>
@@ -3639,12 +3639,12 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
 
                       {/* Eclesiastical and Corporate Additional Badges */}
                       {(c.igreja_origem || (c.documentos && c.documentos.length > 0)) && (
-                        <div className="border-t border-slate-100 mt-3 pt-2.5 flex items-center justify-between text-[10px] text-slate-550 font-bold">
+                        <div className="border-t border-slate-100 dark:border-slate-800 mt-3 pt-2.5 flex items-center justify-between text-[10px] text-slate-500 dark:text-slate-400 font-bold">
                           <span className="truncate max-w-[170px]" title={c.igreja_origem ? `Origem: ${c.igreja_origem}` : ''}>
                             {c.igreja_origem ? `⛪ ${c.igreja_origem}` : '⛪ Igreja Local'}
                           </span>
                           {c.documentos && c.documentos.length > 0 && (
-                            <span className="flex items-center gap-0.5 px-1.5 py-0.5 bg-indigo-50 border border-indigo-150 rounded-full text-indigo-650 shrink-0 select-none">
+                            <span className="flex items-center gap-0.5 px-1.5 py-0.5 bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800/70 rounded-full text-indigo-600 dark:text-indigo-400 shrink-0 select-none">
                               <Paperclip size={10} /> {c.documentos.length} {c.documentos.length === 1 ? 'anexo' : 'anexos'}
                             </span>
                           )}
@@ -3652,7 +3652,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                       )}
                     </div>
 
-                    <div className="border-t border-slate-100 mt-4 pt-3 flex justify-between items-center bg-slate-50/50 -mx-5 -mb-5 p-4 rounded-b-2xl">
+                    <div className="border-t border-slate-100 dark:border-slate-800 mt-4 pt-3 flex justify-between items-center bg-slate-50/50 dark:bg-slate-800/50 -mx-5 -mb-5 p-4 rounded-b-2xl">
                       <div className="text-[10px] text-slate-400 font-bold uppercase">
                         {c.pix ? `PIX: ${c.pix.slice(0,18)}...` : 'Pix Não cadastrado'}
                       </div>
@@ -3675,7 +3675,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                               setPreviewOpen(true);
                             }}
                             title="Gerar Termo de Adesão ao Serviço Voluntário (Lei 9.608/98)"
-                            className="p-1 px-2 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200 rounded-lg text-[10px] font-bold flex items-center gap-1 cursor-pointer transition-colors"
+                            className="p-1 px-2 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800/70 rounded-lg text-[10px] font-bold flex items-center gap-1 cursor-pointer transition-colors"
                           >
                             <Printer size={10} /> Termo Voluntário
                           </button>
@@ -3693,7 +3693,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                               setJuridicoActiveTab('rescisao_simulador');
                             }}
                             title="Simular Rescisão Trabalhista (TRCT)"
-                            className="p-1 px-2 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border border-indigo-200 rounded-lg text-[10px] font-bold flex items-center gap-1 cursor-pointer transition-colors"
+                            className="p-1 px-2 bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800/70 rounded-lg text-[10px] font-bold flex items-center gap-1 cursor-pointer transition-colors"
                           >
                             <Calculator size={10} /> Simular TRCT
                           </button>
@@ -3702,13 +3702,13 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                           <>
                             <button 
                               onClick={() => handleRestoreColaborador(c.id, c.nome)}
-                              className="p-1 px-2.5 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border border-indigo-200 rounded-lg text-[10px] font-black flex items-center gap-1 cursor-pointer transition-colors"
+                              className="p-1 px-2.5 bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800/70 rounded-lg text-[10px] font-black flex items-center gap-1 cursor-pointer transition-colors"
                             >
                               <RefreshCw size={11} /> Restaurar
                             </button>
                             <button 
                               onClick={() => handlePermanentDeleteColaborador(c.id, c.nome)}
-                              className="p-1 px-1.5 bg-rose-50 text-rose-600 hover:bg-rose-100 border border-rose-150 rounded-lg text-xs cursor-pointer transition-colors"
+                              className="p-1 px-1.5 bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 hover:bg-rose-100 dark:hover:bg-rose-950/60 border border-rose-200 dark:border-rose-800/70 rounded-lg text-xs cursor-pointer transition-colors"
                               title="Excluir Permanentemente"
                             >
                               <Trash2 size={12} />
@@ -3718,13 +3718,13 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                           <>
                             <button 
                               onClick={() => openEditColaborador(c)}
-                              className="p-1 px-2.5 bg-white text-indigo-500 hover:bg-indigo-50 border border-slate-200 rounded-lg text-[10px] font-black flex items-center gap-0.5 cursor-pointer"
+                              className="p-1 px-2.5 bg-white dark:bg-slate-900 text-indigo-500 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 border border-slate-200 dark:border-slate-800 rounded-lg text-[10px] font-black flex items-center gap-0.5 cursor-pointer"
                             >
                               <Edit size={12} /> Editar
                             </button>
                             <button 
                               onClick={() => handleDeleteColaborador(c.id, c.nome)}
-                              className="p-1 px-1.5 bg-rose-50 text-rose-600 hover:bg-rose-100 border border-rose-100 rounded-lg text-xs cursor-pointer"
+                              className="p-1 px-1.5 bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 hover:bg-rose-100 dark:hover:bg-rose-950/60 border border-rose-100 dark:border-rose-800/70 rounded-lg text-xs cursor-pointer"
                             >
                               <Trash2 size={12} />
                             </button>
@@ -3746,9 +3746,9 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
         <div className="space-y-4 animate-entrance">
           
           {/* REFERENCE MONTH & ACTION CONTROLS */}
-          <div className="flex flex-col sm:flex-row justify-between items-stretch sm:items-center p-5 bg-white rounded-2.5xl border border-slate-200/80 shadow-xs gap-4 flex-wrap">
+          <div className="flex flex-col sm:flex-row justify-between items-stretch sm:items-center p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs gap-4 flex-wrap">
             <div className="flex items-center gap-2.5">
-              <Calendar className="text-indigo-600 stroke-[2.5]" size={20} />
+              <Calendar className="text-indigo-600 dark:text-indigo-400 stroke-[2.5]" size={20} />
               <div>
                 <label className="block text-[9px] text-slate-400 font-black uppercase tracking-wider">Mês de Referência Contábil</label>
                 <select 
@@ -3778,14 +3778,14 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                 <>
                   <button 
                     onClick={handlePrintBatch}
-                    className="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 rounded-xl text-xs font-extrabold flex items-center gap-1.5 cursor-pointer active:scale-95 transition-transform"
+                    className="px-4 py-2.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 rounded-xl text-xs font-extrabold flex items-center gap-1.5 cursor-pointer active:scale-95 transition-transform"
                     title="Imprimir todos os contracheques do mês selecionado em lote"
                   >
                     <Printer size={14} /> Imprimir Lote
                   </button>
                   <button 
                     onClick={handleDownloadBatchPDF}
-                    className="px-4 py-2.5 bg-emerald-50 hover:bg-emerald-100 border border-emerald-205 text-emerald-800 rounded-xl text-xs font-extrabold flex items-center gap-1.5 cursor-pointer active:scale-95 transition-transform"
+                    className="px-4 py-2.5 bg-emerald-50 dark:bg-emerald-950/40 hover:bg-emerald-100 dark:hover:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800/70 text-emerald-800 dark:text-emerald-300 rounded-xl text-xs font-extrabold flex items-center gap-1.5 cursor-pointer active:scale-95 transition-transform"
                     title="Fazer download de um único PDF contendo todos os contracheques deste mês"
                   >
                     <Download size={14} /> Download Lote (PDF)
@@ -3798,28 +3798,28 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
           {/* LIST OF GENERATED PAY SLIPS */}
           {currentMonthSlips.length === 0 ? (
             <div className="space-y-6">
-              <div className="bg-white text-center p-10 rounded-2.5xl border border-shadow-sm border-slate-200/90 shadow-sm space-y-4">
-                <div className="mx-auto w-12 h-12 bg-indigo-50 border border-indigo-100 flex items-center justify-center rounded-2xl text-indigo-600">
+              <div className="bg-white dark:bg-slate-900 text-center p-10 rounded-2xl border border-shadow-sm border-slate-200/90 dark:border-slate-800 shadow-sm space-y-4">
+                <div className="mx-auto w-12 h-12 bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-100 dark:border-indigo-800/70 flex items-center justify-center rounded-2xl text-indigo-600 dark:text-indigo-400">
                   <CreditCard size={24} />
                 </div>
                 <div>
-                  <h4 className="text-sm font-black text-slate-800">Nenhum contracheque foi gerado para {selectedMonth}</h4>
-                  <p className="text-xs text-slate-500 mt-1 max-w-md mx-auto">
+                  <h4 className="text-sm font-black text-slate-800 dark:text-slate-100">Nenhum contracheque foi gerado para {selectedMonth}</h4>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-md mx-auto">
                     A folha de pagamento deste mês ainda não existe. Você pode gerá-la de forma consolidada para todos os colaboradores ativos abaixo.
                   </p>
                 </div>
 
                 {colaboradores.filter((c: any) => c.status === 'ativo' && !c.deleted).length > 0 ? (
-                  <div className="space-y-3 max-w-xl mx-auto pt-4 border-t border-slate-100">
-                    <p className="text-xs font-bold text-slate-600 text-left">
+                  <div className="space-y-3 max-w-xl mx-auto pt-4 border-t border-slate-100 dark:border-slate-800">
+                    <p className="text-xs font-bold text-slate-600 dark:text-slate-300 text-left">
                       📋 Colaboradores Ativos Elegíveis para Geração ({colaboradores.filter((c: any) => c.status === 'ativo' && !c.deleted).length}):
                     </p>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-left">
                       {colaboradores.filter((c: any) => c.status === 'ativo' && !c.deleted).map((c: any) => (
-                        <div key={c.id} className="p-2.5 bg-slate-50 border border-slate-200/60 rounded-xl flex items-center gap-2">
+                        <div key={c.id} className="p-2.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-800 rounded-xl flex items-center gap-2">
                           <div className="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></div>
                           <div className="overflow-hidden">
-                            <p className="text-xs font-extrabold text-slate-700 truncate">{c.nome}</p>
+                            <p className="text-xs font-extrabold text-slate-700 dark:text-slate-200 truncate">{c.nome}</p>
                             <p className="text-[10px] text-slate-400 font-bold uppercase truncate">{c.cargo || 'Cargo não cadastrado'}</p>
                           </div>
                         </div>
@@ -3833,11 +3833,11 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                     </button>
                   </div>
                 ) : (
-                  <div className="p-5 bg-amber-50/50 border border-amber-200 text-amber-900 rounded-xl text-xs space-y-3 max-w-md mx-auto">
-                    <p className="font-extrabold flex items-center justify-center gap-1.5 text-amber-800">
+                  <div className="p-5 bg-amber-50/50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/70 text-amber-900 dark:text-amber-200 rounded-xl text-xs space-y-3 max-w-md mx-auto">
+                    <p className="font-extrabold flex items-center justify-center gap-1.5 text-amber-800 dark:text-amber-300">
                       <AlertCircle size={15} /> Nenhum colaborador ATIVO encontrado!
                     </p>
-                    <p className="text-[11px] text-amber-700 leading-relaxed">
+                    <p className="text-[11px] text-amber-700 dark:text-amber-300 leading-relaxed">
                       Para gerar a folha de pagamento, você precisa ter colaboradores cadastrados e ativos no sistema (p. ex., Pastor, Secretária, etc.).
                     </p>
                     <div className="pt-2 flex flex-col gap-2.5">
@@ -3849,7 +3849,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                       </button>
                       <button 
                         onClick={() => setActiveTab('colaboradores')} 
-                        className="w-full px-4 py-2 bg-white border border-amber-250 text-amber-800 hover:bg-amber-50 font-black rounded-xl text-[11px] cursor-pointer"
+                        className="w-full px-4 py-2 bg-white dark:bg-slate-900 border border-amber-300 dark:border-amber-800/70 text-amber-800 dark:text-amber-300 hover:bg-amber-50 dark:hover:bg-amber-950/60 font-black rounded-xl text-[11px] cursor-pointer"
                       >
                         Ir para Cadastro de Colaboradores
                       </button>
@@ -3868,7 +3868,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                 const totDescontos = (f.descontos || []).reduce((acc: number, item: any) => acc + item.valor, 0);
 
                 return (
-                  <div key={f.id} className="bg-white border border-slate-200/90 rounded-2xl shadow-xs overflow-hidden hover:border-slate-300 transition-colors">
+                  <div key={f.id} className="bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl shadow-xs overflow-hidden hover:border-slate-300 dark:hover:border-slate-600 transition-colors">
                     
                     {/* ACCORDION BAR ROW */}
                     <div className="p-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -3876,7 +3876,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                       <div className="flex items-center gap-3">
                         <button 
                           onClick={() => setExpandedSlipId(isExpanded ? null : f.id)} 
-                          className="p-1 hover:bg-slate-50 text-slate-500 hover:text-slate-800 rounded-lg cursor-pointer"
+                          className="p-1 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-100 rounded-lg cursor-pointer"
                         >
                           {isExpanded ? <ChevronDown size={18} /> : <ChevronRight size={18} />}
                         </button>
@@ -3884,22 +3884,22 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                           <div className="flex items-center gap-2 flex-wrap">
                             <h5 className="text-xs font-black text-slate-755">{safeText(f.colaborador?.nome, 'Colaborador não encontrado')}</h5>
                             {f.colaborador?.tipo === 'pastor' && (
-                              <span className="text-[8px] bg-amber-50 text-amber-800 border border-amber-200 font-black tracking-widest uppercase px-1.5 py-0.5 rounded">
+                              <span className="text-[8px] bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800/70 font-black tracking-widest uppercase px-1.5 py-0.5 rounded">
                                 Sustento Pastoral (Isento Patronal)
                               </span>
                             )}
                             {f.colaborador?.tipo === 'funcionario' && (
-                              <span className="text-[8px] bg-blue-50 text-blue-800 border border-blue-200 font-black tracking-widest uppercase px-1.5 py-0.5 rounded">
+                              <span className="text-[8px] bg-blue-50 dark:bg-blue-950/40 text-blue-800 dark:text-blue-300 border border-blue-200 dark:border-blue-800/70 font-black tracking-widest uppercase px-1.5 py-0.5 rounded">
                                 Empregado CLT
                               </span>
                             )}
                             {f.colaborador?.tipo === 'colaborador' && (
-                              <span className="text-[8px] bg-emerald-50 text-emerald-800 border border-emerald-200 font-black tracking-widest uppercase px-1.5 py-0.5 rounded">
+                              <span className="text-[8px] bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/70 font-black tracking-widest uppercase px-1.5 py-0.5 rounded">
                                 Voluntário (Lei 9.608/98)
                               </span>
                             )}
                             {f.colaborador?.tipo === 'prestador' && (
-                              <span className="text-[8px] bg-purple-50 text-purple-800 border border-purple-200 font-black tracking-widest uppercase px-1.5 py-0.5 rounded">
+                              <span className="text-[8px] bg-purple-50 dark:bg-purple-950/40 text-purple-800 dark:text-purple-300 border border-purple-200 dark:border-purple-800/70 font-black tracking-widest uppercase px-1.5 py-0.5 rounded">
                                 Prestador Terceirizado RPA
                               </span>
                             )}
@@ -3913,7 +3913,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                       <div className="grid grid-cols-2 md:grid-cols-4 gap-x-4 gap-y-1 text-xs">
                         <div>
                           <span className="block text-[8px] text-slate-400 font-bold uppercase">Proventos (+)</span>
-                          <span className="font-extrabold text-emerald-600">{formatBRL(totProventos)}</span>
+                          <span className="font-extrabold text-emerald-600 dark:text-emerald-400">{formatBRL(totProventos)}</span>
                         </div>
                         <div>
                           <span className="block text-[8px] text-slate-400 font-bold uppercase">Descontos (-)</span>
@@ -3921,18 +3921,18 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                         </div>
                         <div>
                           <span className="block text-[8px] text-slate-400 font-bold uppercase">Líquido Recebido</span>
-                          <span className="font-black text-slate-850 bg-slate-50 px-2 py-0.5 rounded shadow-inner inline-block">{formatBRL(f.valor_liquido)}</span>
+                          <span className="font-black text-slate-800 dark:text-slate-100 bg-slate-50 dark:bg-slate-800/50 px-2 py-0.5 rounded shadow-inner inline-block">{formatBRL(f.valor_liquido)}</span>
                         </div>
                         <div className="flex flex-col justify-center items-start">
                           <button 
                             onClick={() => toggleSlipStatus(f)}
-                            className={`px-2.5 py-1 text-[9px] font-black uppercase rounded cursor-pointer transition-all hover:scale-105 active:scale-95 ${f.status === 'pago' ? 'bg-emerald-50 border border-emerald-100 text-emerald-600' : 'bg-red-50 border border-red-100 text-red-600'}`}
+                            className={`px-2.5 py-1 text-[9px] font-black uppercase rounded cursor-pointer transition-all hover:scale-105 active:scale-95 ${f.status === 'pago' ? 'bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-100 dark:border-emerald-800/70 text-emerald-600 dark:text-emerald-400' : 'bg-red-50 dark:bg-red-950/40 border border-red-100 dark:border-red-800/70 text-red-600 dark:text-red-400'}`}
                             title="Clique para confirmar pagamento e enviar ao financeiro"
                           >
                             ● {f.status === 'pago' ? 'PAGO' : 'RASCUNHO'}
                           </button>
                           {f.status === 'pago' && (
-                            <span className="text-[8px] text-emerald-600 font-extrabold flex items-center gap-0.5 mt-1 animate-pulse">
+                            <span className="text-[8px] text-emerald-600 dark:text-emerald-400 font-extrabold flex items-center gap-0.5 mt-1">
                               <Check size={9} className="stroke-[3.5]" /> Integrado Fin.
                             </span>
                           )}
@@ -3942,20 +3942,20 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                       <div className="flex items-center gap-1.5 self-end md:self-auto">
                         <button 
                           onClick={() => handleDownloadPDF(f, f.colaborador)}
-                          className="px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 border border-indigo-100 text-indigo-700 rounded-xl text-[11px] font-bold flex items-center gap-1 cursor-pointer transition-colors"
+                          className="px-3 py-1.5 bg-indigo-50 dark:bg-indigo-950/40 hover:bg-indigo-100 dark:hover:bg-indigo-950/60 border border-indigo-100 dark:border-indigo-800/70 text-indigo-700 dark:text-indigo-300 rounded-xl text-[11px] font-bold flex items-center gap-1 cursor-pointer transition-colors"
                           title="Fazer download do PDF profissional"
                         >
                           <Download size={13} /> Baixar PDF
                         </button>
                         <button 
                           onClick={() => handlePrintSlip(f, f.colaborador)}
-                          className="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 border border-slate-200/60 rounded-xl text-[11px] font-bold text-slate-700 flex items-center gap-1 cursor-pointer transition-colors"
+                          className="px-3 py-1.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200/60 dark:border-slate-800 rounded-xl text-[11px] font-bold text-slate-700 dark:text-slate-200 flex items-center gap-1 cursor-pointer transition-colors"
                         >
-                          <Printer size={13} className="text-slate-500" /> Contra-Cheque
+                          <Printer size={13} className="text-slate-500 dark:text-slate-400" /> Contra-Cheque
                         </button>
                         <button 
                           onClick={() => handleDeleteSlip(f.id)}
-                          className="p-1.5 hover:bg-rose-50 text-rose-500 rounded-lg cursor-pointer transition-colors"
+                          className="p-1.5 hover:bg-rose-50 dark:hover:bg-rose-950/60 text-rose-500 rounded-lg cursor-pointer transition-colors"
                         >
                           <Trash2 size={15} />
                         </button>
@@ -3965,9 +3965,9 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
 
                     {/* EXPANDED ENTRY EDITOR TABLE */}
                     {isExpanded && (
-                      <div className="border-t border-slate-150 p-5 bg-slate-50/70 space-y-4 animate-entrance">
-                        <div className="flex justify-between items-center border-b border-indigo-100 pb-2">
-                          <span className="text-[10px] font-black text-indigo-700 uppercase tracking-widest flex items-center gap-1">
+                      <div className="border-t border-slate-200 dark:border-slate-800 p-5 bg-slate-50/70 dark:bg-slate-800/50 space-y-4 animate-entrance">
+                        <div className="flex justify-between items-center border-b border-indigo-100 dark:border-indigo-800/70 pb-2">
+                          <span className="text-[10px] font-black text-indigo-700 dark:text-indigo-300 uppercase tracking-widest flex items-center gap-1">
                             <Edit size={12} /> Detalhamento de Lançamentos Contábeis
                           </span>
                           <span className="text-[11px] font-bold text-slate-400">Ref: {selectedMonth}</span>
@@ -3976,12 +3976,12 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                           
                           {/* 1. PROVENTOS SECTION */}
-                          <div className="bg-white rounded-xl border border-slate-200 p-4 space-y-3 shadow-xs">
-                            <span className="text-[10px] font-black text-emerald-600 uppercase tracking-wider block">Proventos (Vantagens/Ganhos)</span>
+                          <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 space-y-3 shadow-xs">
+                            <span className="text-[10px] font-black text-emerald-600 dark:text-emerald-400 uppercase tracking-wider block">Proventos (Vantagens/Ganhos)</span>
                             
                             <table className="w-full text-xs text-left">
                               <thead>
-                                <tr className="text-[9px] text-slate-400 uppercase tracking-wider border-b border-slate-100">
+                                <tr className="text-[9px] text-slate-400 uppercase tracking-wider border-b border-slate-100 dark:border-slate-800">
                                   <th className="py-2">Descrição Lançamento</th>
                                   <th className="py-2 text-right">Valor</th>
                                   <th className="py-2 text-center w-12">Ações</th>
@@ -3994,13 +3994,13 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                                   </tr>
                                 ) : (
                                   (f.proventos || []).map((p: any, idx: number) => (
-                                    <tr key={idx} className="border-b border-slate-50 hover:bg-slate-50/50">
-                                      <td className="py-2 text-slate-700 font-extrabold">{p.descricao}</td>
-                                      <td className="py-2 text-right font-semibold text-slate-700">{formatBRL(p.valor)}</td>
+                                    <tr key={idx} className="border-b border-slate-50 hover:bg-slate-50/50 dark:hover:bg-slate-800">
+                                      <td className="py-2 text-slate-700 dark:text-slate-200 font-extrabold">{p.descricao}</td>
+                                      <td className="py-2 text-right font-semibold text-slate-700 dark:text-slate-200">{formatBRL(p.valor)}</td>
                                       <td className="py-2 text-center">
                                         <button 
                                           onClick={() => handleRemoveSlipItem(f.id, 'provento', idx)}
-                                          className="p-1 hover:bg-rose-50 text-rose-500 rounded-md cursor-pointer"
+                                          className="p-1 hover:bg-rose-50 dark:hover:bg-rose-950/60 text-rose-500 rounded-md cursor-pointer"
                                         >
                                           <X size={12} />
                                         </button>
@@ -4013,12 +4013,12 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                           </div>
 
                           {/* 2. DESCONTOS SECTION */}
-                          <div className="bg-white rounded-xl border border-slate-200 p-4 space-y-3 shadow-xs">
+                          <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 space-y-3 shadow-xs">
                             <span className="text-[10px] font-black text-rose-500 uppercase tracking-wider block">Descontos (Retenções/Deduções)</span>
                             
                             <table className="w-full text-xs text-left">
                               <thead>
-                                <tr className="text-[9px] text-slate-400 uppercase tracking-wider border-b border-slate-100">
+                                <tr className="text-[9px] text-slate-400 uppercase tracking-wider border-b border-slate-100 dark:border-slate-800">
                                   <th className="py-2">Descrição Lançamento</th>
                                   <th className="py-2 text-right">Valor</th>
                                   <th className="py-2 text-center w-12">Ações</th>
@@ -4031,13 +4031,13 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                                   </tr>
                                 ) : (
                                   (f.descontos || []).map((d: any, idx: number) => (
-                                    <tr key={idx} className="border-b border-slate-50 hover:bg-slate-50/50">
-                                      <td className="py-2 text-slate-650 font-extrabold">{d.descricao}</td>
+                                    <tr key={idx} className="border-b border-slate-50 hover:bg-slate-50/50 dark:hover:bg-slate-800">
+                                      <td className="py-2 text-slate-600 dark:text-slate-300 font-extrabold">{d.descricao}</td>
                                       <td className="py-2 text-right font-semibold text-rose-500">{formatBRL(d.valor)}</td>
                                       <td className="py-2 text-center">
                                         <button 
                                           onClick={() => handleRemoveSlipItem(f.id, 'desconto', idx)}
-                                          className="p-1 hover:bg-rose-50 text-rose-500 rounded-md cursor-pointer"
+                                          className="p-1 hover:bg-rose-50 dark:hover:bg-rose-950/60 text-rose-500 rounded-md cursor-pointer"
                                         >
                                           <X size={12} />
                                         </button>
@@ -4052,7 +4052,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                         </div>
 
                         {/* ADD QUICK LAUNCH FORM */}
-                        <div className="bg-white/80 p-4 rounded-xl border border-slate-250/60 shadow-xs flex flex-col md:flex-row items-end gap-3.5">
+                        <div className="bg-white/80 dark:bg-slate-900 p-4 rounded-xl border border-slate-300/60 dark:border-slate-700 shadow-xs flex flex-col md:flex-row items-end gap-3.5">
                           <div className="flex-1 space-y-1.5 w-full">
                             <label className="block text-[9px] text-slate-400 font-bold uppercase">Novo Lançamento Rápido</label>
                             <input 
@@ -4060,7 +4060,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                               placeholder="Ex: Gratificação, Horas Extras, Adiantamento, Faltas..." 
                               value={newAddDesc}
                               onChange={(e) => setNewAddDesc(e.target.value)}
-                              className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2 text-xs font-bold text-slate-700 outline-hidden"
+                              className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-lg p-2 text-xs font-bold text-slate-700 dark:text-slate-200 outline-hidden"
                             />
                           </div>
                           
@@ -4072,7 +4072,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                               placeholder="150,00" 
                               value={newAddValue}
                               onChange={(e) => setNewAddValue(e.target.value)}
-                              className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2 text-xs font-bold text-slate-700 outline-hidden"
+                              className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-lg p-2 text-xs font-bold text-slate-700 dark:text-slate-200 outline-hidden"
                             />
                           </div>
 
@@ -4115,31 +4115,31 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
       {/* 4. REPORTS TAB */}
       {activeTab === 'relatorios' && (
         <div className="space-y-6 animate-entrance">
-          <div className="bg-white p-6 rounded-2.5xl border border-slate-200/80 shadow-xs">
+          <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs">
             
             {/* Contabilidade inner tabs */}
-            <div className="flex border-b border-slate-200 mb-6 space-x-6 overflow-x-auto hide-scrollbar">
+            <div className="flex border-b border-slate-200 dark:border-slate-800 mb-6 space-x-6 overflow-x-auto hide-scrollbar">
               <button 
                 onClick={() => setContabActiveTab('relatorios')}
-                className={`pb-3 text-xs font-black uppercase tracking-wider transition-all border-b-2 whitespace-nowrap cursor-pointer ${contabActiveTab === 'relatorios' ? 'border-indigo-600 text-indigo-705' : 'border-transparent text-slate-400 hover:text-slate-600'}`}
+                className={`pb-3 text-xs font-black uppercase tracking-wider transition-all border-b-2 whitespace-nowrap cursor-pointer ${contabActiveTab === 'relatorios' ? 'border-indigo-600 text-indigo-700 dark:text-indigo-300' : 'border-transparent text-slate-400 hover:text-slate-600'}`}
               >
                 Relatórios do DP
               </button>
               <button 
                 onClick={() => setContabActiveTab('conciliacao')}
-                className={`pb-3 text-xs font-black uppercase tracking-wider transition-all border-b-2 whitespace-nowrap cursor-pointer ${contabActiveTab === 'conciliacao' ? 'border-indigo-600 text-indigo-750' : 'border-transparent text-slate-400 hover:text-slate-600'}`}
+                className={`pb-3 text-xs font-black uppercase tracking-wider transition-all border-b-2 whitespace-nowrap cursor-pointer ${contabActiveTab === 'conciliacao' ? 'border-indigo-600 text-indigo-700 dark:text-indigo-300' : 'border-transparent text-slate-400 hover:text-slate-600'}`}
               >
                 Conciliação Bancária
               </button>
               <button 
                 onClick={() => setContabActiveTab('postings')}
-                className={`pb-3 text-xs font-black uppercase tracking-wider transition-all border-b-2 whitespace-nowrap cursor-pointer ${contabActiveTab === 'postings' ? 'border-indigo-600 text-indigo-750' : 'border-transparent text-slate-400 hover:text-slate-600'}`}
+                className={`pb-3 text-xs font-black uppercase tracking-wider transition-all border-b-2 whitespace-nowrap cursor-pointer ${contabActiveTab === 'postings' ? 'border-indigo-600 text-indigo-700 dark:text-indigo-300' : 'border-transparent text-slate-400 hover:text-slate-600'}`}
               >
                 Lançamentos & Obrigações Fiscais
               </button>
               <button 
                 onClick={() => setContabActiveTab('contas')}
-                className={`pb-3 text-xs font-black uppercase tracking-wider transition-all border-b-2 whitespace-nowrap cursor-pointer ${contabActiveTab === 'contas' ? 'border-indigo-600 text-indigo-750' : 'border-transparent text-slate-400 hover:text-slate-600'}`}
+                className={`pb-3 text-xs font-black uppercase tracking-wider transition-all border-b-2 whitespace-nowrap cursor-pointer ${contabActiveTab === 'contas' ? 'border-indigo-600 text-indigo-700 dark:text-indigo-300' : 'border-transparent text-slate-400 hover:text-slate-600'}`}
               >
                 Plano de Contas Eclesiástico
               </button>
@@ -4149,10 +4149,10 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
               <div className="space-y-6">
                 <div className="flex justify-between items-center mb-4">
                   <div>
-                    <h3 className="text-sm font-black text-slate-700 uppercase tracking-widest flex items-center gap-1 border-b border-slate-100 pb-2">
-                      <Printer size={18} className="text-indigo-600" /> Emissão de Relatórios Oficiais do Departamento Pessoal
+                    <h3 className="text-sm font-black text-slate-700 dark:text-slate-200 uppercase tracking-widest flex items-center gap-1 border-b border-slate-100 dark:border-slate-800 pb-2">
+                      <Printer size={18} className="text-indigo-600 dark:text-indigo-400" /> Emissão de Relatórios Oficiais do Departamento Pessoal
                     </h3>
-                    <p className="text-xs text-slate-500 mt-1">
+                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
                       Consolide os gastos de funcionários e liderança religiosa para fins de conciliação bancária, fechamentos de contabilidade ou emissão de balanços.
                     </p>
                   </div>
@@ -4160,68 +4160,68 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               
-              <div className="bg-slate-50 border border-slate-200 p-5 rounded-2xl shadow-xs flex flex-col justify-between hover:border-slate-350 transition-colors">
+              <div className="bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 p-5 rounded-2xl shadow-xs flex flex-col justify-between hover:border-slate-300 dark:hover:border-slate-600 transition-colors">
                 <div>
-                  <span className="p-2.5 bg-blue-100 text-blue-600 rounded-xl inline-block mb-3.5 shadow-sm">
+                  <span className="p-2.5 bg-blue-100 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 rounded-xl inline-block mb-3.5 shadow-sm">
                     <Users size={20} />
                   </span>
-                  <h4 className="text-xs font-black text-slate-800 uppercase tracking-wider">RELAÇÃO GERAL DE COLABORADORES</h4>
-                  <p className="text-[11px] text-slate-500 mt-2">
+                  <h4 className="text-xs font-black text-slate-800 dark:text-slate-100 uppercase tracking-wider">RELAÇÃO GERAL DE COLABORADORES</h4>
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-2">
                      Lista completa de funcionários ativos, prestadores, clérigos, contendo cargo, CPF, data de admissão e base salarial associada.
                   </p>
                 </div>
                 <button 
                   onClick={() => handlePrintReports('colaboradores_lista')}
-                  className="mt-6 px-4 py-2 bg-white hover:bg-slate-100 border border-slate-250 font-bold rounded-xl text-xs text-slate-700 flex items-center justify-center gap-1.5 cursor-pointer shadow-xs transition-colors w-full"
+                  className="mt-6 px-4 py-2 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-300 dark:border-slate-700 font-bold rounded-xl text-xs text-slate-700 dark:text-slate-200 flex items-center justify-center gap-1.5 cursor-pointer shadow-xs transition-colors w-full"
                 >
-                  <Printer size={14} className="text-slate-500" /> Imprimir Quadro Geral
+                  <Printer size={14} className="text-slate-500 dark:text-slate-400" /> Imprimir Quadro Geral
                 </button>
               </div>
 
-              <div className="bg-slate-50 border border-slate-200 p-5 rounded-2xl shadow-xs flex flex-col justify-between hover:border-slate-350 transition-colors">
+              <div className="bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 p-5 rounded-2xl shadow-xs flex flex-col justify-between hover:border-slate-300 dark:hover:border-slate-600 transition-colors">
                 <div>
-                  <span className="p-2.5 bg-rose-100 text-rose-600 rounded-xl inline-block mb-3.5 shadow-sm">
+                  <span className="p-2.5 bg-rose-100 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 rounded-xl inline-block mb-3.5 shadow-sm">
                     <Building2 size={20} />
                   </span>
-                  <h4 className="text-xs font-black text-slate-800 uppercase tracking-wider">QUADRO CLERO (PREBENDAS DO MÊS)</h4>
-                  <p className="text-[11px] text-slate-500 mt-2">
+                  <h4 className="text-xs font-black text-slate-800 dark:text-slate-100 uppercase tracking-wider">QUADRO CLERO (PREBENDAS DO MÊS)</h4>
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-2">
                     Focalizado no sustentáculo pastoral e eclesiástico. Útil para declarações de isenções e controle de prebendas do conselho de administração.
                   </p>
                 </div>
                 <button 
                   onClick={() => handlePrintReports('prebendas_clero')}
-                  className="mt-6 px-4 py-2 bg-white hover:bg-slate-100 border border-slate-250 font-bold rounded-xl text-xs text-slate-700 flex items-center justify-center gap-1.5 cursor-pointer shadow-xs transition-colors w-full"
+                  className="mt-6 px-4 py-2 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-300 dark:border-slate-700 font-bold rounded-xl text-xs text-slate-700 dark:text-slate-200 flex items-center justify-center gap-1.5 cursor-pointer shadow-xs transition-colors w-full"
                 >
-                  <Printer size={14} className="text-slate-500" /> Imprimir Relatório Clero
+                  <Printer size={14} className="text-slate-500 dark:text-slate-400" /> Imprimir Relatório Clero
                 </button>
               </div>
 
-              <div className="bg-slate-50 border border-slate-200 p-5 rounded-2xl shadow-xs flex flex-col justify-between hover:border-slate-350 transition-colors">
+              <div className="bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 p-5 rounded-2xl shadow-xs flex flex-col justify-between hover:border-slate-300 dark:hover:border-slate-600 transition-colors">
                 <div>
-                  <span className="p-2.5 bg-emerald-100 text-emerald-600 rounded-xl inline-block mb-3.5 shadow-sm">
+                  <span className="p-2.5 bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 rounded-xl inline-block mb-3.5 shadow-sm">
                     <Building2 size={20} />
                   </span>
-                  <h4 className="text-xs font-black text-slate-800 uppercase tracking-wider">DEMONSTRATIVO POR FILIAL CONGREGADO</h4>
-                  <p className="text-[11px] text-slate-500 mt-2">
+                  <h4 className="text-xs font-black text-slate-800 dark:text-slate-100 uppercase tracking-wider">DEMONSTRATIVO POR FILIAL CONGREGADO</h4>
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-2">
                     Consolidação agregada de gastos de pessoal organizados por Congregação / Sub-divisões, ideal para tesourarias setoriais.
                   </p>
                 </div>
                 <button 
                   onClick={() => handlePrintReports('consolidado_congregacao')}
-                  className="mt-6 px-4 py-2 bg-white hover:bg-slate-100 border border-slate-250 font-bold rounded-xl text-xs text-slate-700 flex items-center justify-center gap-1.5 cursor-pointer shadow-xs transition-colors w-full"
+                  className="mt-6 px-4 py-2 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-300 dark:border-slate-700 font-bold rounded-xl text-xs text-slate-700 dark:text-slate-200 flex items-center justify-center gap-1.5 cursor-pointer shadow-xs transition-colors w-full"
                 >
-                  <Printer size={14} className="text-slate-500" /> Imprimir Dividido por Filial
+                  <Printer size={14} className="text-slate-500 dark:text-slate-400" /> Imprimir Dividido por Filial
                 </button>
               </div>
 
               {/* CARTÃO 4: RELATÓRIO DE FOLHA ANALÍTICA DE FECHAMENTO */}
-              <div className="bg-indigo-50/20 border border-indigo-150 p-5 rounded-2xl shadow-xs flex flex-col justify-between hover:border-indigo-300/80 transition-colors">
+              <div className="bg-indigo-50/20 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800/70 p-5 rounded-2xl shadow-xs flex flex-col justify-between hover:border-indigo-300/80 dark:hover:border-indigo-700 transition-colors">
                 <div>
-                  <span className="p-2.5 bg-indigo-100 text-indigo-600 rounded-xl inline-block mb-3.5 shadow-sm">
+                  <span className="p-2.5 bg-indigo-100 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 rounded-xl inline-block mb-3.5 shadow-sm">
                     <FileText size={20} />
                   </span>
-                  <h4 className="text-xs font-black text-indigo-850 uppercase tracking-wider">RELATÓRIO DE FOLHA ANALÍTICA</h4>
-                  <p className="text-[11px] text-slate-500 mt-1 pb-3 border-b border-indigo-100/40">
+                  <h4 className="text-xs font-black text-indigo-800 dark:text-indigo-300 uppercase tracking-wider">RELATÓRIO DE FOLHA ANALÍTICA</h4>
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 pb-3 border-b border-indigo-100/40 dark:border-indigo-800/70">
                     Consolide em lote dízimos, deduções de INSS, IRRF e valores líquidos integrados para fechamentos mensais, trimestrais ou anuais.
                   </p>
 
@@ -4229,7 +4229,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                     {/* Period selection inputs */}
                     <div className="md:col-span-12 space-y-2">
                       <label className="text-[9px] font-black uppercase text-slate-400 tracking-wider">Filtro Temporal de Fechamento</label>
-                      <div className="grid grid-cols-4 gap-1 bg-slate-105 p-1 rounded-xl border border-slate-200">
+                      <div className="grid grid-cols-4 gap-1 bg-slate-105 p-1 rounded-xl border border-slate-200 dark:border-slate-800">
                         {(['mensal', 'trimestral', 'anual', 'periodo'] as const).map((t) => (
                           <button
                             key={t}
@@ -4241,7 +4241,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                             className={`px-1.5 py-1 text-center text-[9px] font-bold rounded-lg transition-all capitalize select-none cursor-pointer ${
                               folhaReportType === t 
                                 ? 'bg-indigo-600 text-white shadow-xs' 
-                                : 'text-slate-500 hover:text-slate-800'
+                                : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-100'
                             }`}
                           >
                             {t === 'periodo' ? 'Lote Livre' : t === 'mensal' ? 'Mensal' : t === 'trimestral' ? 'Trimestral' : 'Anual'}
@@ -4251,19 +4251,19 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                     </div>
 
                     {/* Param Details */}
-                    <div className="md:col-span-12 space-y-1 bg-slate-50 p-3 rounded-xl border border-slate-200">
+                    <div className="md:col-span-12 space-y-1 bg-slate-50 dark:bg-slate-800/50 p-3 rounded-xl border border-slate-200 dark:border-slate-800">
                       <div className="grid grid-cols-2 gap-2 text-left">
                         {folhaReportType === 'mensal' && (
                           <>
                             <div className="space-y-1">
-                              <label className="text-[8px] font-black uppercase text-slate-500">Mês</label>
+                              <label className="text-[8px] font-black uppercase text-slate-500 dark:text-slate-400">Mês</label>
                               <select 
                                 value={folhaReportMonth}
                                 onChange={(e) => {
                                   setFolhaReportMonth(e.target.value);
                                   setShowInAppFolhaPreview(true);
                                 }}
-                                className="w-full text-[11px] bg-white border border-slate-250 p-1 font-bold rounded text-slate-700 shadow-xs"
+                                className="w-full text-[11px] bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 p-1 font-bold rounded text-slate-700 dark:text-slate-200 shadow-xs"
                               >
                                 {['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12'].map(m => (
                                   <option key={m} value={m}>{new Date(2026, parseInt(m)-1, 1).toLocaleDateString('pt-BR', {month: 'long'}).toUpperCase()}</option>
@@ -4271,7 +4271,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                               </select>
                             </div>
                             <div className="space-y-1">
-                              <label className="text-[8px] font-black uppercase text-slate-500">Ano</label>
+                              <label className="text-[8px] font-black uppercase text-slate-500 dark:text-slate-400">Ano</label>
                               <input 
                                 type="number" 
                                 value={folhaReportYear}
@@ -4279,7 +4279,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                                   setFolhaReportYear(e.target.value);
                                   setShowInAppFolhaPreview(true);
                                 }}
-                                className="w-full text-[11px] bg-white border border-slate-250 p-1 font-bold rounded text-slate-700 shadow-xs text-center"
+                                className="w-full text-[11px] bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 p-1 font-bold rounded text-slate-700 dark:text-slate-200 shadow-xs text-center"
                                 min="2020"
                                 max="2035"
                               />
@@ -4290,14 +4290,14 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                         {folhaReportType === 'trimestral' && (
                           <>
                             <div className="space-y-1">
-                              <label className="text-[8px] font-black uppercase text-slate-500">Trimestre</label>
+                              <label className="text-[8px] font-black uppercase text-slate-500 dark:text-slate-400">Trimestre</label>
                               <select 
                                 value={folhaReportQuarter}
                                 onChange={(e) => {
                                   setFolhaReportQuarter(e.target.value as any);
                                   setShowInAppFolhaPreview(true);
                                 }}
-                                className="w-full text-[11px] bg-white border border-slate-250 p-1 font-bold rounded text-slate-700 shadow-xs"
+                                className="w-full text-[11px] bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 p-1 font-bold rounded text-slate-700 dark:text-slate-200 shadow-xs"
                               >
                                 <option value="1">1º Trimestre (Jan-Mar)</option>
                                 <option value="2">2º Trimestre (Abr-Jun)</option>
@@ -4306,7 +4306,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                               </select>
                             </div>
                             <div className="space-y-1">
-                              <label className="text-[8px] font-black uppercase text-slate-500">Ano</label>
+                              <label className="text-[8px] font-black uppercase text-slate-500 dark:text-slate-400">Ano</label>
                               <input 
                                 type="number" 
                                 value={folhaReportYear}
@@ -4314,7 +4314,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                                   setFolhaReportYear(e.target.value);
                                   setShowInAppFolhaPreview(true);
                                 }}
-                                className="w-full text-[11px] bg-white border border-slate-250 p-1 font-bold rounded text-slate-700 shadow-xs text-center"
+                                className="w-full text-[11px] bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 p-1 font-bold rounded text-slate-700 dark:text-slate-200 shadow-xs text-center"
                                 min="2020"
                                 max="2035"
                               />
@@ -4324,7 +4324,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
 
                         {folhaReportType === 'anual' && (
                           <div className="col-span-2 space-y-1">
-                            <label className="text-[8px] font-black uppercase text-slate-500">Exercício Anual</label>
+                            <label className="text-[8px] font-black uppercase text-slate-500 dark:text-slate-400">Exercício Anual</label>
                             <input 
                               type="number" 
                               value={folhaReportYear}
@@ -4332,7 +4332,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                                 setFolhaReportYear(e.target.value);
                                 setShowInAppFolhaPreview(true);
                               }}
-                              className="w-full text-[11px] bg-white border border-slate-250 p-1 font-bold rounded text-slate-700 shadow-xs text-center font-bold"
+                              className="w-full text-[11px] bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 p-1 font-bold rounded text-slate-700 dark:text-slate-200 shadow-xs text-center"
                               min="2020"
                               max="2035"
                             />
@@ -4342,7 +4342,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                         {folhaReportType === 'periodo' && (
                           <>
                             <div className="space-y-1">
-                              <label className="text-[8px] font-black uppercase text-slate-500">Início Ref.</label>
+                              <label className="text-[8px] font-black uppercase text-slate-500 dark:text-slate-400">Início Ref.</label>
                               <input 
                                 type="month" 
                                 value={folhaReportStartMonth}
@@ -4350,11 +4350,11 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                                   setFolhaReportStartMonth(e.target.value);
                                   setShowInAppFolhaPreview(true);
                                 }}
-                                className="w-full text-[11px] bg-white border border-slate-250 p-0.5 px-2 font-bold rounded text-slate-700 shadow-xs"
+                                className="w-full text-[11px] bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 p-0.5 px-2 font-bold rounded text-slate-700 dark:text-slate-200 shadow-xs"
                               />
                             </div>
                             <div className="space-y-1">
-                              <label className="text-[8px] font-black uppercase text-slate-500">Fim Ref.</label>
+                              <label className="text-[8px] font-black uppercase text-slate-500 dark:text-slate-400">Fim Ref.</label>
                               <input 
                                 type="month" 
                                 value={folhaReportEndMonth}
@@ -4362,7 +4362,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                                   setFolhaReportEndMonth(e.target.value);
                                   setShowInAppFolhaPreview(true);
                                 }}
-                                className="w-full text-[11px] bg-white border border-slate-250 p-0.5 px-2 font-bold rounded text-slate-700 shadow-xs"
+                                className="w-full text-[11px] bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 p-0.5 px-2 font-bold rounded text-slate-700 dark:text-slate-200 shadow-xs"
                               />
                             </div>
                           </>
@@ -4370,22 +4370,22 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                       </div>
                       <div className="text-[9px] text-slate-400 mt-2 font-bold flex items-center gap-1">
                         <CheckCircle size={10} className="text-emerald-500" />
-                        <span>Contratos do lote: <strong className="text-indigo-600 font-extrabold">{filteredFolhasForReport.length} folhas registradas</strong>.</span>
+                        <span>Contratos do lote: <strong className="text-indigo-600 dark:text-indigo-400 font-extrabold">{filteredFolhasForReport.length} folhas registradas</strong>.</span>
                       </div>
                     </div>
                   </div>
                 </div>
 
-                <div className="mt-5 pt-3.5 border-t border-slate-200/65 flex gap-2 justify-end">
+                <div className="mt-5 pt-3.5 border-t border-slate-200/65 dark:border-slate-800 flex gap-2 justify-end">
                   <button 
                     onClick={() => setShowInAppFolhaPreview(!showInAppFolhaPreview)}
-                    className="px-3 py-1.5 border border-indigo-200 hover:bg-indigo-50 font-black rounded-xl text-[11px] text-indigo-750 flex items-center gap-1 cursor-pointer shadow-xs transition-colors"
+                    className="px-3 py-1.5 border border-indigo-200 dark:border-indigo-800/70 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 font-black rounded-xl text-[11px] text-indigo-700 dark:text-indigo-300 flex items-center gap-1 cursor-pointer shadow-xs transition-colors"
                   >
                     <Eye size={12} /> {showInAppFolhaPreview ? 'Ocultar Visualização' : 'Conferir na Tela'}
                   </button>
                   <button 
                     onClick={handlePrintAnalitico}
-                    className="px-3 py-1.5 bg-indigo-650 hover:bg-indigo-750 text-white font-black rounded-xl text-[11px] flex items-center gap-1 cursor-pointer shadow-sm shadow-indigo-500/10 transition-all"
+                    className="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white font-black rounded-xl text-[11px] flex items-center gap-1 cursor-pointer shadow-sm shadow-indigo-500/10 transition-all"
                   >
                     <Printer size={12} /> Imprimir Folha Analítica
                   </button>
@@ -4396,11 +4396,11 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
 
             {/* LIVE IN-APP PREVIEW OF ANALYTICAL PAYROLL */}
             {showInAppFolhaPreview && (
-              <div className="mt-8 border-t border-slate-200/80 pt-6 animate-entrance">
+              <div className="mt-8 border-t border-slate-200/80 dark:border-slate-800 pt-6 animate-entrance">
                 <div className="flex justify-between items-center mb-4 flex-wrap gap-2">
                   <div>
-                    <h4 className="text-xs font-black text-slate-700 uppercase tracking-widest flex items-center gap-1.5">
-                      <Sparkles size={16} className="text-indigo-500 animate-pulse" /> Quadro Analítico Consolidado (Visualizador Rápido)
+                    <h4 className="text-xs font-black text-slate-700 dark:text-slate-200 uppercase tracking-widest flex items-center gap-1.5">
+                      <Sparkles size={16} className="text-indigo-500" /> Quadro Analítico Consolidado (Visualizador Rápido)
                     </h4>
                     <p className="text-[10px] text-slate-400 mt-0.5">
                       Confira os dízimos, incentivos sacerdotais, repasses previdenciários e salários líquidos antes de enviar à impressora.
@@ -4415,10 +4415,10 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                 </div>
 
                 {filteredFolhasForReport.length > 0 ? (
-                  <div className="overflow-x-auto rounded-xl border border-slate-200 shadow-xs bg-white scrollbar-thin">
+                  <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800 shadow-xs bg-white dark:bg-slate-900 scrollbar-thin">
                     <table className="w-full text-left border-collapse text-[11px]">
                       <thead>
-                        <tr className="bg-slate-50 border-b border-slate-200 text-slate-500 font-black select-none uppercase text-[8px] tracking-widest">
+                        <tr className="bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 font-black select-none uppercase text-[8px] tracking-widest">
                           <th className="p-3">Colaborador / Cargo</th>
                           <th className="p-3 text-center">Ref.</th>
                           <th className="p-3 text-right">Salário Base</th>
@@ -4426,7 +4426,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                           <th className="p-3 text-right">INSS Estimado</th>
                           <th className="p-3 text-right">IRRF Retido</th>
                           <th className="p-3 text-right">Outros Descontos</th>
-                          <th className="p-3 text-right font-black text-indigo-700 bg-indigo-50/20">Líquido Pago</th>
+                          <th className="p-3 text-right font-black text-indigo-700 dark:text-indigo-300 bg-indigo-50/20 dark:bg-indigo-950/40">Líquido Pago</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -4446,46 +4446,46 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                           const liquido = parseFloat(slip.valor_liquido || 0) || 0;
 
                           return (
-                            <tr key={slip.id} className="border-b border-slate-150/80 hover:bg-slate-50 font-medium">
-                              <td className="p-3 text-slate-800">
+                            <tr key={slip.id} className="border-b border-slate-200/80 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 font-medium">
+                              <td className="p-3 text-slate-800 dark:text-slate-100">
                                 <div className="font-extrabold">{slip.colaborador_nome}</div>
                                 <div className="text-[9px] text-slate-400 uppercase font-black">{slip.colaborador_tipo === 'pastor' ? 'Prebenda' : 'CLT'} • {slip.colaborador_cargo || 'Vínculo'}</div>
                               </td>
-                              <td className="p-3 text-center font-mono font-bold text-slate-650">{slip.mes_referencia}</td>
-                              <td className="p-3 text-right font-mono text-slate-600">{formatBRL(base)}</td>
-                              <td className="p-3 text-right font-mono text-emerald-700 font-bold">+{formatBRL(totProventos)}</td>
+                              <td className="p-3 text-center font-mono font-bold text-slate-600 dark:text-slate-300">{slip.mes_referencia}</td>
+                              <td className="p-3 text-right font-mono text-slate-600 dark:text-slate-300">{formatBRL(base)}</td>
+                              <td className="p-3 text-right font-mono text-emerald-700 dark:text-emerald-300 font-bold">+{formatBRL(totProventos)}</td>
                               <td className="p-3 text-right font-mono text-rose-500 font-bold">-{formatBRL(inssVal)}</td>
                               <td className="p-3 text-right font-mono text-rose-500 font-bold">-{formatBRL(irrfVal)}</td>
-                              <td className="p-3 text-right font-mono text-rose-450">-{formatBRL(outrosDescVal)}</td>
-                              <td className="p-3 text-right font-mono font-black text-indigo-700 bg-indigo-50/20">{formatBRL(liquido)}</td>
+                              <td className="p-3 text-right font-mono text-rose-400">-{formatBRL(outrosDescVal)}</td>
+                              <td className="p-3 text-right font-mono font-black text-indigo-700 dark:text-indigo-300 bg-indigo-50/20 dark:bg-indigo-950/40">{formatBRL(liquido)}</td>
                             </tr>
                           );
                         })}
                         {/* Totals Row */}
-                        <tr className="bg-slate-50/85 font-black border-t border-slate-300 text-slate-900 shadow-sm leading-6">
-                          <td colSpan={2} className="p-3.5 text-right uppercase tracking-widest text-[8px] text-slate-500 font-black">Totais do Lote:</td>
+                        <tr className="bg-slate-50/85 dark:bg-slate-800/50 font-black border-t border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 shadow-sm leading-6">
+                          <td colSpan={2} className="p-3.5 text-right uppercase tracking-widest text-[8px] text-slate-500 dark:text-slate-400 font-black">Totais do Lote:</td>
                           <td className="p-3.5 text-right font-mono">
                             {formatBRL(filteredFolhasForReport.reduce((acc, f: any) => acc + (parseFloat(f.salario_base || 0) || 0), 0))}
                           </td>
-                          <td className="p-3.5 text-right font-mono text-emerald-800 font-black">
+                          <td className="p-3.5 text-right font-mono text-emerald-800 dark:text-emerald-300 font-black">
                             +{formatBRL(filteredFolhasForReport.reduce((acc, f: any) => {
                               const prov = (f.proventos || []).reduce((pAcc: number, p: any) => pAcc + (parseFloat(p.valor) || 0), 0);
                               return acc + prov;
                             }, 0))}
                           </td>
-                          <td className="p-3.5 text-right font-mono text-rose-700 font-black">
+                          <td className="p-3.5 text-right font-mono text-rose-700 dark:text-rose-300 font-black">
                             -{formatBRL(filteredFolhasForReport.reduce((acc, f: any) => {
                               const inss = (f.descontos || []).find((d: any) => d.descricao?.includes('INSS'));
                               return acc + (inss ? (parseFloat(inss.valor) || 0) : 0);
                             }, 0))}
                           </td>
-                          <td className="p-3.5 text-right font-mono text-rose-700 font-black">
+                          <td className="p-3.5 text-right font-mono text-rose-700 dark:text-rose-300 font-black">
                             -{formatBRL(filteredFolhasForReport.reduce((acc, f: any) => {
                               const irrf = (f.descontos || []).find((d: any) => d.descricao?.includes('IRRF') || d.descricao?.includes('IRPF'));
                               return acc + (irrf ? (parseFloat(irrf.valor) || 0) : 0);
                             }, 0))}
                           </td>
-                          <td className="p-3.5 text-right font-mono text-rose-600 font-black">
+                          <td className="p-3.5 text-right font-mono text-rose-600 dark:text-rose-400 font-black">
                             -{formatBRL(filteredFolhasForReport.reduce((acc, f: any) => {
                               const totalD = (f.descontos || []).reduce((dAcc: number, d: any) => dAcc + (parseFloat(d.valor) || 0), 0);
                               const inss = (f.descontos || []).find((d: any) => d.descricao?.includes('INSS'));
@@ -4495,7 +4495,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                               return acc + Math.max(0, totalD - inssVal - irrfVal);
                             }, 0))}
                           </td>
-                          <td className="p-3.5 text-right font-mono text-xs text-indigo-900 bg-indigo-100/40">
+                          <td className="p-3.5 text-right font-mono text-xs text-indigo-900 dark:text-indigo-200 bg-indigo-100/40 dark:bg-indigo-950/60">
                             {formatBRL(filteredFolhasForReport.reduce((acc, f: any) => acc + (parseFloat(f.valor_liquido || 0) || 0), 0))}
                           </td>
                         </tr>
@@ -4503,8 +4503,8 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                     </table>
                   </div>
                 ) : (
-                  <div className="p-8 text-center border-2 border-dashed border-slate-200 rounded-xl bg-white mt-1">
-                    <AlertCircle className="mx-auto text-slate-350 mb-2" size={24} />
+                  <div className="p-8 text-center border-2 border-dashed border-slate-200 dark:border-slate-800 rounded-xl bg-white dark:bg-slate-900 mt-1">
+                    <AlertCircle className="mx-auto text-slate-300 mb-2" size={24} />
                     <p className="text-[11px] font-bold text-slate-400 uppercase tracking-widest">Nenhum contra-cheque localizado para o lote e intervalo informados.</p>
                   </div>
                 )}
@@ -4517,13 +4517,13 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
             {/* 4b. CONCILIAÇÃO BANCÁRIA SUB-TAB */}
             {contabActiveTab === 'conciliacao' && (
               <div className="space-y-6 animate-in fade-in duration-300">
-                <div className="bg-slate-50 border border-slate-200 rounded-2xl p-5">
+                <div className="bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-2xl p-5">
                   <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
                     <div>
-                      <h4 className="font-black text-sm text-slate-800 flex items-center gap-2">
-                        <RefreshCw size={16} className={`text-indigo-600 ${isReconciling ? 'animate-spin' : ''}`} /> Importação e Conciliação de Extratos
+                      <h4 className="font-black text-sm text-slate-800 dark:text-slate-100 flex items-center gap-2">
+                        <RefreshCw size={16} className={`text-indigo-600 dark:text-indigo-400 ${isReconciling ? 'animate-spin' : ''}`} /> Importação e Conciliação de Extratos
                       </h4>
-                      <p className="text-xs text-slate-500 mt-1">
+                      <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
                         Carregue arquivos de extrato bancário (.OFX, .CSV) para cruzar automaticamente com pagamentos de folha de DP, encargos sociais e lançamentos da igreja.
                       </p>
                     </div>
@@ -4541,20 +4541,20 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                             setTransactions(prev => prev.map(t => ({ ...t, status: 'conciliado', conciliadoCom: t.conciliadoCom || 'Localizado automaticamente via cruzamento de dados' })));
                           }, 1500);
                         }}
-                        className="border-2 border-dashed border-slate-300 hover:border-indigo-500 rounded-xl p-8 text-center cursor-pointer bg-white transition-all hover:bg-slate-50/50"
+                        className="border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-indigo-500 rounded-xl p-8 text-center cursor-pointer bg-white dark:bg-slate-900 transition-all hover:bg-slate-50/50 dark:hover:bg-slate-800"
                       >
-                        <Upload size={32} className="mx-auto text-slate-400 mb-2 animate-bounce" />
-                        <h5 className="font-bold text-xs text-slate-700">Arraste ou clique para carregar o extrato (.OFX, .CSV)</h5>
+                        <Upload size={32} className="mx-auto text-slate-400 mb-2" />
+                        <h5 className="font-bold text-xs text-slate-700 dark:text-slate-200">Arraste ou clique para carregar o extrato (.OFX, .CSV)</h5>
                         <p className="text-[10px] text-slate-400 mt-1">Conecta instantaneamente com as contas bancárias cadastradas</p>
                       </div>
                     ) : (
-                      <div className="bg-white border border-slate-200 rounded-xl p-4 flex flex-col sm:flex-row justify-between items-center gap-4">
+                      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 flex flex-col sm:flex-row justify-between items-center gap-4">
                         <div className="flex items-center gap-3">
-                          <div className="p-2.5 bg-emerald-50 text-emerald-600 rounded-lg">
+                          <div className="p-2.5 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 rounded-lg">
                             <FileSpreadsheet size={20} />
                           </div>
                           <div>
-                            <h5 className="font-bold text-xs text-slate-800">{importedFileName}</h5>
+                            <h5 className="font-bold text-xs text-slate-800 dark:text-slate-100">{importedFileName}</h5>
                             <p className="text-[10px] text-slate-400 mt-0.5">OFX Importado com Sucesso • 5 Lançamentos</p>
                           </div>
                         </div>
@@ -4567,7 +4567,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                                 addToast('Regras de amarração de CNPJ aplicadas. Conciliação concluída!', 'success');
                               }, 1000);
                             }}
-                            className="px-3.5 py-1.5 bg-indigo-650 hover:bg-indigo-700 text-white font-black text-[10px] uppercase tracking-wider rounded-lg shadow-sm border border-indigo-500 cursor-pointer transition-colors"
+                            className="px-3.5 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white font-black text-[10px] uppercase tracking-wider rounded-lg shadow-sm border border-indigo-500 cursor-pointer transition-colors"
                           >
                             Reconciliar Novamente
                           </button>
@@ -4583,7 +4583,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                               ]);
                               addToast('Arquivo de extrato removido.', 'info');
                             }}
-                            className="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-xs rounded-lg cursor-pointer transition-colors"
+                            className="px-3 py-1.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 font-bold text-xs rounded-lg cursor-pointer transition-colors"
                           >
                             Limpar
                           </button>
@@ -4594,16 +4594,16 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                 </div>
 
                 {isReconciling && (
-                  <div className="flex items-center justify-center p-8 bg-slate-50 rounded-xl border border-dashed border-slate-300">
+                  <div className="flex items-center justify-center p-8 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-dashed border-slate-300 dark:border-slate-700">
                     <div className="text-center space-y-2">
                       <RefreshCw className="mx-auto text-indigo-500 animate-spin" size={24} />
-                      <p className="text-xs font-bold text-slate-600">Cruzando dados bancários com as folhas salariais de DP...</p>
+                      <p className="text-xs font-bold text-slate-600 dark:text-slate-300">Cruzando dados bancários com as folhas salariais de DP...</p>
                     </div>
                   </div>
                 )}
 
-                <div className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-xs">
-                  <div className="p-4 border-b border-slate-150 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 bg-slate-50/50">
+                <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-xs">
+                  <div className="p-4 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 bg-slate-50/50 dark:bg-slate-800/50">
                     <div className="relative w-full sm:w-72">
                       <Search className="absolute left-2.5 top-2.5 text-slate-400" size={14} />
                       <input 
@@ -4611,7 +4611,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                         placeholder="Buscar transação..."
                         value={searchTrans}
                         onChange={(e) => setSearchTrans(e.target.value)}
-                        className="w-full bg-white border border-slate-200 rounded-lg pl-8 pr-3 py-1.5 text-xs text-slate-700 outline-hidden focus:border-indigo-500 transition-colors"
+                        className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg pl-8 pr-3 py-1.5 text-xs text-slate-700 dark:text-slate-200 outline-hidden focus:border-indigo-500 transition-colors"
                       />
                     </div>
                     
@@ -4620,7 +4620,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                       <select 
                         value={filterTransStatus}
                         onChange={(e: any) => setFilterTransStatus(e.target.value)}
-                        className="bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-600 font-semibold outline-hidden cursor-pointer"
+                        className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-slate-600 dark:text-slate-300 font-semibold outline-hidden cursor-pointer"
                       >
                         <option value="todos">Todos os Lançamentos</option>
                         <option value="conciliado">Conciliados (Ok)</option>
@@ -4631,7 +4631,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
 
                   <div className="overflow-x-auto">
                     <table className="w-full text-sm text-left">
-                      <thead className="bg-[#f8fafc] border-b border-slate-200 text-slate-600">
+                      <thead className="bg-[#f8fafc] border-b border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300">
                         <tr>
                           <th className="px-4 py-3 font-semibold text-xs uppercase tracking-wider">Data</th>
                           <th className="px-4 py-3 font-semibold text-xs uppercase tracking-wider">Descrição do Extrato</th>
@@ -4649,28 +4649,28 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                             return true;
                           })
                           .map((t) => (
-                            <tr key={t.id} className="border-b border-slate-100 hover:bg-slate-50 transition-colors">
-                              <td className="px-4 py-3 text-xs text-slate-500 font-medium">
+                            <tr key={t.id} className="border-b border-slate-100 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+                              <td className="px-4 py-3 text-xs text-slate-500 dark:text-slate-400 font-medium">
                                 {new Date(t.data).toLocaleDateString('pt-BR')}
                               </td>
-                              <td className="px-4 py-3 text-xs font-bold text-slate-700">
+                              <td className="px-4 py-3 text-xs font-bold text-slate-700 dark:text-slate-200">
                                 {t.descricao}
                               </td>
-                              <td className={`px-4 py-3 text-xs font-black text-right font-mono ${t.tipo === 'entrada' ? 'text-emerald-650' : 'text-slate-800'}`}>
+                              <td className={`px-4 py-3 text-xs font-black text-right font-mono ${t.tipo === 'entrada' ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-800 dark:text-slate-100'}`}>
                                 {t.tipo === 'entrada' ? '+' : '-'}{formatBRL(t.valor)}
                               </td>
                               <td className="px-4 py-3 text-center">
-                                <span className={`text-[9px] px-2 py-0.5 rounded-full font-black uppercase tracking-wider ${t.status === 'conciliado' ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-amber-50 text-amber-700 border border-amber-250/60'}`}>
+                                <span className={`text-[9px] px-2 py-0.5 rounded-full font-black uppercase tracking-wider ${t.status === 'conciliado' ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/70' : 'bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border border-amber-300/60 dark:border-amber-800/70'}`}>
                                   {t.status === 'conciliado' ? 'Conciliado' : 'Pendente'}
                                 </span>
                               </td>
-                              <td className="px-4 py-3 text-xs font-semibold text-slate-600">
+                              <td className="px-4 py-3 text-xs font-semibold text-slate-600 dark:text-slate-300">
                                 {t.conciliadoCom ? (
-                                  <span className="flex items-center gap-1 text-slate-650">
+                                  <span className="flex items-center gap-1 text-slate-600 dark:text-slate-300">
                                     <CheckCircle size={12} className="text-emerald-500" /> {t.conciliadoCom}
                                   </span>
                                 ) : (
-                                  <span className="text-slate-450 italic">Vínculo não identificado</span>
+                                  <span className="text-slate-400 italic">Vínculo não identificado</span>
                                 )}
                               </td>
                               <td className="px-4 py-3 text-center">
@@ -4680,7 +4680,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                                       setTransactions(prev => prev.map(item => item.id === t.id ? { ...item, status: 'conciliado', conciliadoCom: 'Conciliado manualmente pelo usuário' } : item));
                                       addToast('Transação reconciliada com sucesso!', 'success');
                                     }}
-                                    className="px-2 py-1 bg-indigo-50 hover:bg-indigo-100 text-indigo-600 text-[10px] font-black rounded-md cursor-pointer transition-colors"
+                                    className="px-2 py-1 bg-indigo-50 dark:bg-indigo-950/40 hover:bg-indigo-100 dark:hover:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 text-[10px] font-black rounded-md cursor-pointer transition-colors"
                                   >
                                     Conciliar
                                   </button>
@@ -4690,7 +4690,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                                       setTransactions(prev => prev.map(item => item.id === t.id ? { ...item, status: 'pendente', conciliadoCom: '' } : item));
                                       addToast('Desfeito vínculo contábil da transação.', 'info');
                                     }}
-                                    className="px-2 py-1 bg-slate-50 hover:bg-slate-100 text-slate-400 hover:text-slate-600 text-[10px] font-bold rounded-md cursor-pointer transition-colors"
+                                    className="px-2 py-1 bg-slate-50 dark:bg-slate-800/50 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 hover:text-slate-600 text-[10px] font-bold rounded-md cursor-pointer transition-colors"
                                   >
                                     Desfazer
                                   </button>
@@ -4711,106 +4711,106 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
               <div className="space-y-6 animate-in fade-in duration-300">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
                   {/* Ledger entries mapping */}
-                  <div className="lg:col-span-7 bg-white border border-slate-200 rounded-xl p-5 space-y-4">
+                  <div className="lg:col-span-7 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-4">
                     <div>
-                      <h4 className="font-black text-xs text-slate-700 uppercase tracking-wide border-b border-slate-100 pb-2 flex items-center gap-1.5">
-                        <Database size={15} className="text-indigo-600" /> Razonete / Lançamentos Contábeis Automáticos do DP
+                      <h4 className="font-black text-xs text-slate-700 dark:text-slate-200 uppercase tracking-wide border-b border-slate-100 dark:border-slate-800 pb-2 flex items-center gap-1.5">
+                        <Database size={15} className="text-indigo-600 dark:text-indigo-400" /> Razonete / Lançamentos Contábeis Automáticos do DP
                       </h4>
-                      <p className="text-xs text-slate-450 mt-1">
+                      <p className="text-xs text-slate-400 mt-1">
                         Lançamentos gerados a partir do processamento da Folha e Benefícios de modo integrado com a contabilidade geral.
                       </p>
                     </div>
 
                     <div className="space-y-3.5">
-                      <div className="p-3 border border-slate-150 rounded-lg bg-slate-50/50 flex justify-between items-start">
+                      <div className="p-3 border border-slate-200 dark:border-slate-800 rounded-lg bg-slate-50/50 dark:bg-slate-800/50 flex justify-between items-start">
                         <div className="space-y-1">
-                          <span className="text-[9px] bg-slate-200 text-slate-600 px-2 py-0.5 rounded font-black tracking-wider uppercase">Lançamento #L-9811</span>
-                          <h5 className="text-xs font-bold text-slate-800 mt-1">Provisão de Folha de Pagamento CLP</h5>
+                          <span className="text-[9px] bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300 px-2 py-0.5 rounded font-black tracking-wider uppercase">Lançamento #L-9811</span>
+                          <h5 className="text-xs font-bold text-slate-800 dark:text-slate-100 mt-1">Provisão de Folha de Pagamento CLP</h5>
                           <p className="text-[10px] text-slate-400">D: Despesa com Pessoal (Resultado)<br />C: Salários a Pagar (Passivo)</p>
                         </div>
                         <div className="text-right">
-                          <span className="text-xs font-black text-slate-700">{formatBRL(45000)}</span>
-                          <p className="text-[10px] text-emerald-600 font-bold mt-1">Sincronizado</p>
+                          <span className="text-xs font-black text-slate-700 dark:text-slate-200">{formatBRL(45000)}</span>
+                          <p className="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold mt-1">Sincronizado</p>
                         </div>
                       </div>
 
-                      <div className="p-3 border border-slate-150 rounded-lg bg-slate-50/50 flex justify-between items-start">
+                      <div className="p-3 border border-slate-200 dark:border-slate-800 rounded-lg bg-slate-50/50 dark:bg-slate-800/50 flex justify-between items-start">
                         <div className="space-y-1">
-                          <span className="text-[9px] bg-slate-200 text-slate-600 px-2 py-0.5 rounded font-black tracking-wider uppercase">Lançamento #L-9812</span>
-                          <h5 className="text-xs font-bold text-slate-800 mt-1">Retenção de Encargos - INSS</h5>
+                          <span className="text-[9px] bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300 px-2 py-0.5 rounded font-black tracking-wider uppercase">Lançamento #L-9812</span>
+                          <h5 className="text-xs font-bold text-slate-800 dark:text-slate-100 mt-1">Retenção de Encargos - INSS</h5>
                           <p className="text-[10px] text-slate-400">D: Salários a Pagar (Passivo)<br />C: INSS a Recolher (Passivo)</p>
                         </div>
                         <div className="text-right">
-                          <span className="text-xs font-black text-slate-700">{formatBRL(3560)}</span>
-                          <p className="text-[10px] text-emerald-600 font-bold mt-1">Sincronizado</p>
+                          <span className="text-xs font-black text-slate-700 dark:text-slate-200">{formatBRL(3560)}</span>
+                          <p className="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold mt-1">Sincronizado</p>
                         </div>
                       </div>
 
-                      <div className="p-3 border border-slate-150 rounded-lg bg-slate-50/50 flex justify-between items-start">
+                      <div className="p-3 border border-slate-200 dark:border-slate-800 rounded-lg bg-slate-50/50 dark:bg-slate-800/50 flex justify-between items-start">
                         <div className="space-y-1">
-                          <span className="text-[9px] bg-indigo-100 text-indigo-700 px-2 py-0.5 rounded font-black tracking-wider uppercase">RH ↔ DP Integração</span>
-                          <h5 className="text-xs font-bold text-slate-800 mt-1">Ajuste de Salário & Promoções</h5>
+                          <span className="text-[9px] bg-indigo-100 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 px-2 py-0.5 rounded font-black tracking-wider uppercase">RH ↔ DP Integração</span>
+                          <h5 className="text-xs font-bold text-slate-800 dark:text-slate-100 mt-1">Ajuste de Salário & Promoções</h5>
                           <p className="text-[10px] text-slate-400">D: Provisões para Promoção / Ajustes<br />C: Reservas Especiais (Passivo)</p>
                         </div>
                         <div className="text-right">
-                          <span className="text-xs font-black text-slate-700">{formatBRL(1800)}</span>
-                          <p className="text-[10px] text-indigo-600 font-bold mt-1">Vinculado (RH)</p>
+                          <span className="text-xs font-black text-slate-700 dark:text-slate-200">{formatBRL(1800)}</span>
+                          <p className="text-[10px] text-indigo-600 dark:text-indigo-400 font-bold mt-1">Vinculado (RH)</p>
                         </div>
                       </div>
 
-                      <div className="p-3 border border-slate-150 rounded-lg bg-slate-50/50 flex justify-between items-start">
+                      <div className="p-3 border border-slate-200 dark:border-slate-800 rounded-lg bg-slate-50/50 dark:bg-slate-800/50 flex justify-between items-start">
                         <div className="space-y-1">
-                          <span className="text-[9px] bg-slate-200 text-slate-600 px-2 py-0.5 rounded font-black tracking-wider uppercase">Lançamento #L-9813</span>
-                          <h5 className="text-xs font-bold text-slate-800 mt-1">Vale Transporte e Benefícios</h5>
+                          <span className="text-[9px] bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300 px-2 py-0.5 rounded font-black tracking-wider uppercase">Lançamento #L-9813</span>
+                          <h5 className="text-xs font-bold text-slate-800 dark:text-slate-100 mt-1">Vale Transporte e Benefícios</h5>
                           <p className="text-[10px] text-slate-400">D: Custos com Benefícios (Resultado)<br />C: Caixa/Bancos (Ativo)</p>
                         </div>
                         <div className="text-right">
-                          <span className="text-xs font-black text-slate-700">{formatBRL(1250)}</span>
-                          <p className="text-[10px] text-emerald-600 font-bold mt-1">Sincronizado</p>
+                          <span className="text-xs font-black text-slate-700 dark:text-slate-200">{formatBRL(1250)}</span>
+                          <p className="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold mt-1">Sincronizado</p>
                         </div>
                       </div>
                     </div>
                   </div>
 
                   {/* Tax obligations alerts / compliance */}
-                  <div className="lg:col-span-5 bg-white border border-slate-200 rounded-xl p-5 space-y-4">
+                  <div className="lg:col-span-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-4">
                     <div>
-                      <h4 className="font-black text-xs text-slate-700 uppercase tracking-wide border-b border-slate-100 pb-2 flex items-center gap-1.5">
+                      <h4 className="font-black text-xs text-slate-700 dark:text-slate-200 uppercase tracking-wide border-b border-slate-100 dark:border-slate-800 pb-2 flex items-center gap-1.5">
                         <ShieldAlert size={15} className="text-amber-500" /> Obrigações Fiscais & Calendário Federal
                       </h4>
-                      <p className="text-xs text-slate-450 mt-1">
+                      <p className="text-xs text-slate-400 mt-1">
                         Acompanhe as transmissões obrigatórias federais integradas.
                       </p>
                     </div>
 
                     <div className="space-y-3">
-                      <div className="p-3 bg-red-50 border border-red-150 rounded-xl flex items-start gap-3">
+                      <div className="p-3 bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800/70 rounded-xl flex items-start gap-3">
                         <AlertCircle size={20} className="text-red-500 shrink-0 mt-0.5" />
                         <div>
-                          <h5 className="text-xs font-bold text-red-900">DCTFWeb Previdenciária</h5>
-                          <p className="text-[10px] text-red-700 mt-0.5 font-semibold">Vence no dia 15 do próximo mês. Realize o fechamento do período no eSocial!</p>
+                          <h5 className="text-xs font-bold text-red-900 dark:text-red-200">DCTFWeb Previdenciária</h5>
+                          <p className="text-[10px] text-red-700 dark:text-red-300 mt-0.5 font-semibold">Vence no dia 15 do próximo mês. Realize o fechamento do período no eSocial!</p>
                           <button 
                             onClick={() => addToast('Fechamento consolidado transmitido ao eCac com sucesso.', 'success')}
-                            className="mt-2 text-[9px] font-black uppercase text-red-700 bg-red-100 border border-red-200 px-2 py-1 rounded hover:bg-red-200 cursor-pointer"
+                            className="mt-2 text-[9px] font-black uppercase text-red-700 dark:text-red-300 bg-red-100 dark:bg-red-950/60 border border-red-200 dark:border-red-800/70 px-2 py-1 rounded hover:bg-red-200 cursor-pointer"
                           >
                             Transmitir Apuração
                           </button>
                         </div>
                       </div>
 
-                      <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl flex items-start gap-3">
+                      <div className="p-3 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-xl flex items-start gap-3">
                         <CheckCircle size={20} className="text-emerald-500 shrink-0 mt-0.5" />
                         <div>
-                          <h5 className="text-xs font-bold text-slate-800">SPED EFD-Reinf</h5>
-                          <p className="text-[10px] text-slate-450 mt-0.5">Retenções na fonte (IR, CSLL, PIS/Cofins) transmitidas.</p>
-                          <span className="text-[8px] bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold uppercase mt-1 inline-block">Recibo: 2.193.123-11</span>
+                          <h5 className="text-xs font-bold text-slate-800 dark:text-slate-100">SPED EFD-Reinf</h5>
+                          <p className="text-[10px] text-slate-400 mt-0.5">Retenções na fonte (IR, CSLL, PIS/Cofins) transmitidas.</p>
+                          <span className="text-[8px] bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 px-1.5 py-0.5 rounded font-bold uppercase mt-1 inline-block">Recibo: 2.193.123-11</span>
                         </div>
                       </div>
 
-                      <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl flex items-start gap-3">
+                      <div className="p-3 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-xl flex items-start gap-3">
                         <CheckCircle size={20} className="text-emerald-500 shrink-0 mt-0.5" />
                         <div>
-                          <h5 className="text-xs font-bold text-slate-800">Declaração Coletiva do Clero</h5>
+                          <h5 className="text-xs font-bold text-slate-800 dark:text-slate-100">Declaração Coletiva do Clero</h5>
                           <p className="text-[10px] text-slate-400 mt-0.5">Integrada automaticamente com a DIRF anual previdenciária.</p>
                         </div>
                       </div>
@@ -4823,13 +4823,13 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
             {/* 4d. PLANO DE CONTAS SUB-TAB */}
             {contabActiveTab === 'contas' && (
               <div className="space-y-6 animate-in fade-in duration-300">
-                <div className="bg-slate-50 border border-slate-200 rounded-2xl p-5">
+                <div className="bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-2xl p-5">
                   <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
                     <div>
-                      <h4 className="font-black text-sm text-slate-800 flex items-center gap-2">
-                        <Scale size={16} className="text-indigo-600" /> Plano de Contas & Estruturação Contábil
+                      <h4 className="font-black text-sm text-slate-800 dark:text-slate-100 flex items-center gap-2">
+                        <Scale size={16} className="text-indigo-600 dark:text-indigo-400" /> Plano de Contas & Estruturação Contábil
                       </h4>
-                      <p className="text-xs text-slate-500 mt-1">
+                      <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
                         Gerencie a classificação oficial do caixa, dízimos, ofertas, despesas ministeriais e encargos sociais. Mantém o GIPP 100% em conformidade com as regras contábeis do Terceiro Setor e eSocial.
                       </p>
                     </div>
@@ -4858,45 +4858,45 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
 
                 {/* Account Balances Row */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                  <div className="bg-blue-50/50 border border-blue-100 p-4 rounded-xl">
-                    <h5 className="text-[10px] uppercase font-bold text-blue-800 tracking-wider mb-1">Ativo Circulante (Disponível)</h5>
-                    <p className="font-black text-lg text-blue-900">
+                  <div className="bg-blue-50/50 dark:bg-blue-950/40 border border-blue-100 dark:border-blue-800/70 p-4 rounded-xl">
+                    <h5 className="text-[10px] uppercase font-bold text-blue-800 dark:text-blue-300 tracking-wider mb-1">Ativo Circulante (Disponível)</h5>
+                    <p className="font-black text-lg text-blue-900 dark:text-blue-200">
                       {formatBRL(planoDeContas.filter(c => c.grupo === 'Ativo Circulante' && c.status === 'ativo').reduce((sum, c) => sum + (parseFloat(c.saldo) || 0), 0))}
                     </p>
-                    <span className="text-[9px] text-blue-600 font-semibold mt-0.5 block">Liquidez imediata (Caixa/Bancos)</span>
+                    <span className="text-[9px] text-blue-600 dark:text-blue-400 font-semibold mt-0.5 block">Liquidez imediata (Caixa/Bancos)</span>
                   </div>
 
-                  <div className="bg-emerald-50/50 border border-emerald-100 p-4 rounded-xl">
-                    <h5 className="text-[10px] uppercase font-bold text-emerald-800 tracking-wider mb-1">Receitas Acumuladas</h5>
-                    <p className="font-black text-lg text-emerald-900">
+                  <div className="bg-emerald-50/50 dark:bg-emerald-950/40 border border-emerald-100 dark:border-emerald-800/70 p-4 rounded-xl">
+                    <h5 className="text-[10px] uppercase font-bold text-emerald-800 dark:text-emerald-300 tracking-wider mb-1">Receitas Acumuladas</h5>
+                    <p className="font-black text-lg text-emerald-900 dark:text-emerald-200">
                       {formatBRL(planoDeContas.filter(c => c.grupo === 'Receita Operacional' && c.status === 'ativo').reduce((sum, c) => sum + (parseFloat(c.saldo) || 0), 0))}
                     </p>
-                    <span className="text-[9px] text-emerald-600 font-semibold mt-0.5 block">Dízimos, Ofertas e Doações</span>
+                    <span className="text-[9px] text-emerald-600 dark:text-emerald-400 font-semibold mt-0.5 block">Dízimos, Ofertas e Doações</span>
                   </div>
 
-                  <div className="bg-red-50/50 border border-red-100 p-4 rounded-xl">
-                    <h5 className="text-[10px] uppercase font-bold text-red-800 tracking-wider mb-1">Despesas Operacionais</h5>
-                    <p className="font-black text-lg text-red-900">
+                  <div className="bg-red-50/50 dark:bg-red-950/40 border border-red-100 dark:border-red-800/70 p-4 rounded-xl">
+                    <h5 className="text-[10px] uppercase font-bold text-red-800 dark:text-red-300 tracking-wider mb-1">Despesas Operacionais</h5>
+                    <p className="font-black text-lg text-red-900 dark:text-red-200">
                       {formatBRL(planoDeContas.filter(c => (c.grupo === 'Despesa Operacional' || c.grupo === 'Gastos Administrativos') && c.status === 'ativo').reduce((sum, c) => sum + (parseFloat(c.saldo) || 0), 0))}
                     </p>
-                    <span className="text-[9px] text-red-650 font-semibold mt-0.5 block">Salários, Encargos e Custo Sede</span>
+                    <span className="text-[9px] text-red-600 dark:text-red-400 font-semibold mt-0.5 block">Salários, Encargos e Custo Sede</span>
                   </div>
 
-                  <div className="bg-indigo-50/50 border border-indigo-100 p-4 rounded-xl">
-                    <h5 className="text-[10px] uppercase font-bold text-indigo-800 tracking-wider mb-1">Superávit Consolidado</h5>
-                    <p className="font-black text-lg text-indigo-900">
+                  <div className="bg-indigo-50/50 dark:bg-indigo-950/40 border border-indigo-100 dark:border-indigo-800/70 p-4 rounded-xl">
+                    <h5 className="text-[10px] uppercase font-bold text-indigo-800 dark:text-indigo-300 tracking-wider mb-1">Superávit Consolidado</h5>
+                    <p className="font-black text-lg text-indigo-900 dark:text-indigo-200">
                       {formatBRL(
                         planoDeContas.filter(c => c.grupo === 'Receita Operacional' && c.status === 'ativo').reduce((sum, c) => sum + (parseFloat(c.saldo) || 0), 0) -
                         planoDeContas.filter(c => (c.grupo === 'Despesa Operacional' || c.grupo === 'Gastos Administrativos' || c.grupo === 'Passivo Circulante') && c.status === 'ativo').reduce((sum, c) => sum + (parseFloat(c.saldo) || 0), 0)
                       )}
                     </p>
-                    <span className="text-[9px] text-indigo-600 font-semibold mt-0.5 block">Resultado eclesiástico do período</span>
+                    <span className="text-[9px] text-indigo-600 dark:text-indigo-400 font-semibold mt-0.5 block">Resultado eclesiástico do período</span>
                   </div>
                 </div>
 
                 {/* Filter and accounts table */}
-                <div className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-xs">
-                  <div className="p-4 border-b border-slate-150 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 bg-slate-50/50">
+                <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-xs">
+                  <div className="p-4 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 bg-slate-50/50 dark:bg-slate-800/50">
                     <div className="relative w-full sm:w-72">
                       <Search className="absolute left-2.5 top-2.5 text-slate-400" size={14} />
                       <input 
@@ -4904,7 +4904,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                         placeholder="Buscar conta por código ou nome..."
                         value={contaSearch}
                         onChange={(e) => setContaSearch(e.target.value)}
-                        className="w-full bg-white border border-slate-200 rounded-lg pl-8 pr-3 py-1.5 text-xs text-slate-700 outline-hidden focus:border-indigo-500 transition-colors"
+                        className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg pl-8 pr-3 py-1.5 text-xs text-slate-700 dark:text-slate-200 outline-hidden focus:border-indigo-500 transition-colors"
                       />
                     </div>
                     
@@ -4913,7 +4913,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                       <select 
                         value={contaGroupFilter}
                         onChange={(e: any) => setContaGroupFilter(e.target.value)}
-                        className="bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-600 font-semibold outline-hidden cursor-pointer"
+                        className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-slate-600 dark:text-slate-300 font-semibold outline-hidden cursor-pointer"
                       >
                         <option value="todos">Todos os Grupos</option>
                         <option value="Ativo Circulante">Ativo Circulante</option>
@@ -4928,7 +4928,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
 
                   <div className="overflow-x-auto">
                     <table className="w-full text-sm text-left">
-                      <thead className="bg-[#f8fafc] border-b border-slate-200 text-slate-600">
+                      <thead className="bg-[#f8fafc] border-b border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300">
                         <tr>
                           <th className="px-4 py-3 font-semibold text-xs uppercase tracking-wider w-28">Código</th>
                           <th className="px-4 py-3 font-semibold text-xs uppercase tracking-wider">Nome da Conta</th>
@@ -4955,28 +4955,28 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                             else if (c.codigo.startsWith('4.')) groupColor = 'bg-rose-100 text-rose-900 border border-rose-200';
 
                             return (
-                              <tr key={c.id} className="border-b border-slate-100 hover:bg-slate-50 transition-colors">
+                              <tr key={c.id} className="border-b border-slate-100 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
                                 <td className="px-4 py-3 text-xs font-mono font-black">
                                   <span className={`px-2 py-0.5 rounded text-[10px] ${groupColor}`}>
                                     {c.codigo}
                                   </span>
                                 </td>
-                                <td className="px-4 py-3 text-xs font-bold text-slate-800">
+                                <td className="px-4 py-3 text-xs font-bold text-slate-800 dark:text-slate-100">
                                   {c.nome}
                                 </td>
-                                <td className="px-4 py-3 text-xs font-semibold text-slate-500">
+                                <td className="px-4 py-3 text-xs font-semibold text-slate-500 dark:text-slate-400">
                                   {c.grupo}
                                 </td>
                                 <td className="px-4 py-3 text-center">
-                                  <span className={`text-[9px] px-2 py-0.5 rounded font-black uppercase ${c.tipo === 'Devedora' ? 'bg-indigo-50 text-indigo-700' : 'bg-slate-100 text-slate-600'}`}>
+                                  <span className={`text-[9px] px-2 py-0.5 rounded font-black uppercase ${c.tipo === 'Devedora' ? 'bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}`}>
                                     {c.tipo}
                                   </span>
                                 </td>
-                                <td className={`px-4 py-3 text-xs font-black text-right font-mono ${c.grupo.includes('Receita') ? 'text-emerald-700' : c.grupo.includes('Despesa') ? 'text-rose-650' : 'text-slate-800'}`}>
+                                <td className={`px-4 py-3 text-xs font-black text-right font-mono ${c.grupo.includes('Receita') ? 'text-emerald-700 dark:text-emerald-300' : c.grupo.includes('Despesa') ? 'text-rose-600 dark:text-rose-400' : 'text-slate-800 dark:text-slate-100'}`}>
                                   {formatBRL(c.saldo)}
                                 </td>
                                 <td className="px-4 py-3 text-center">
-                                  <span className={`text-[9px] px-2 py-0.5 rounded-full font-black uppercase tracking-wider ${c.status === 'ativo' ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-slate-50 text-slate-400'}`}>
+                                  <span className={`text-[9px] px-2 py-0.5 rounded-full font-black uppercase tracking-wider ${c.status === 'ativo' ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/70' : 'bg-slate-50 dark:bg-slate-800/50 text-slate-400'}`}>
                                     {c.status === 'ativo' ? 'Ativo' : 'Inativo'}
                                   </span>
                                 </td>
@@ -4987,7 +4987,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                                       setContaForm({ ...c });
                                       setShowContaModal(true);
                                     }}
-                                    className="p-1.5 text-indigo-600 hover:bg-indigo-50 rounded-md cursor-pointer transition-colors"
+                                    className="p-1.5 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 rounded-md cursor-pointer transition-colors"
                                     title="Editar Conta"
                                   >
                                     <Edit size={13} />
@@ -4999,7 +4999,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                                         addToast('Conta contábil excluída com sucesso!', 'success');
                                       }
                                     }}
-                                    className="p-1.5 text-red-600 hover:bg-red-50 rounded-md cursor-pointer transition-colors"
+                                    className="p-1.5 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/60 rounded-md cursor-pointer transition-colors"
                                     title="Excluir Conta"
                                   >
                                     <Trash2 size={13} />
@@ -5023,15 +5023,15 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
       {/* 5. TAB PONTO */}
       {activeTab === 'ponto' && (
         <div className="animate-in fade-in slide-in-from-bottom-2 duration-300">
-          <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-200/80">
+          <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-sm border border-slate-200/80 dark:border-slate-800">
             
             {/* Header Area */}
-            <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4 border-b border-slate-100 pb-4">
+            <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4 border-b border-slate-100 dark:border-slate-800 pb-4">
               <div>
-                <h3 className="text-sm font-black text-slate-700 uppercase tracking-widest flex items-center gap-1.5 mb-1">
-                  <Clock size={16} className="text-indigo-600" /> Controle de Ponto & Ocupacional
+                <h3 className="text-sm font-black text-slate-700 dark:text-slate-200 uppercase tracking-widest flex items-center gap-1.5 mb-1">
+                  <Clock size={16} className="text-indigo-600 dark:text-indigo-400" /> Controle de Ponto & Ocupacional
                 </h3>
-                <p className="text-xs text-slate-500">Gestão integrada de escalas, jornadas de trabalho, atestados e transmissão automática de SST ao eSocial Fase 4.</p>
+                <p className="text-xs text-slate-500 dark:text-slate-400">Gestão integrada de escalas, jornadas de trabalho, atestados e transmissão automática de SST ao eSocial Fase 4.</p>
               </div>
               <div className="flex items-center gap-2.5 flex-wrap">
                 <button 
@@ -5061,40 +5061,40 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
             </div>
 
             {/* Sub-Tabs Navigator */}
-            <div className="flex border-b border-slate-200 mb-6 gap-2 overflow-x-auto pb-1 scrollbar-thin">
+            <div className="flex border-b border-slate-200 dark:border-slate-800 mb-6 gap-2 overflow-x-auto pb-1 scrollbar-thin">
               <button 
                 onClick={() => setPontoSubTab('jornadas')}
-                className={`py-2 px-3 text-xs font-bold transition-all border-b-2 flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${pontoSubTab === 'jornadas' ? 'border-indigo-600 text-indigo-600 font-extrabold' : 'border-transparent text-slate-500 hover:text-indigo-600'}`}
+                className={`py-2 px-3 text-xs font-bold transition-all border-b-2 flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${pontoSubTab === 'jornadas' ? 'border-indigo-600 text-indigo-600 dark:text-indigo-400 font-extrabold' : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-300'}`}
               >
                 <Clock size={14} /> Registrar Jornadas ({pontoPunches.length})
               </button>
               <button 
                 onClick={() => setPontoSubTab('planilha')}
-                className={`py-2 px-3 text-xs font-bold transition-all border-b-2 flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${pontoSubTab === 'planilha' ? 'border-indigo-600 text-indigo-600 font-extrabold' : 'border-transparent text-slate-500 hover:text-indigo-600'}`}
+                className={`py-2 px-3 text-xs font-bold transition-all border-b-2 flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${pontoSubTab === 'planilha' ? 'border-indigo-600 text-indigo-600 dark:text-indigo-400 font-extrabold' : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-300'}`}
               >
                 <FileSpreadsheet size={14} /> Planilha de Ponto (Mensal)
               </button>
               <button 
                 onClick={() => setPontoSubTab('escalas')}
-                className={`py-2 px-3 text-xs font-bold transition-all border-b-2 flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${pontoSubTab === 'escalas' ? 'border-indigo-600 text-indigo-600 font-extrabold' : 'border-transparent text-slate-500 hover:text-indigo-600'}`}
+                className={`py-2 px-3 text-xs font-bold transition-all border-b-2 flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${pontoSubTab === 'escalas' ? 'border-indigo-600 text-indigo-600 dark:text-indigo-400 font-extrabold' : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-300'}`}
               >
                 <Calendar size={14} /> Escalas & Folgas
               </button>
               <button 
                 onClick={() => setPontoSubTab('justificativas')}
-                className={`py-2 px-3 text-xs font-bold transition-all border-b-2 flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${pontoSubTab === 'justificativas' ? 'border-indigo-600 text-indigo-600 font-extrabold' : 'border-transparent text-slate-500 hover:text-indigo-600'}`}
+                className={`py-2 px-3 text-xs font-bold transition-all border-b-2 flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${pontoSubTab === 'justificativas' ? 'border-indigo-600 text-indigo-600 dark:text-indigo-400 font-extrabold' : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-300'}`}
               >
                 <FileText size={14} /> Justificativas & Atestados ({(pontoAtestados).length})
               </button>
               <button 
                 onClick={() => setPontoSubTab('integracao')}
-                className={`py-2 px-3 text-xs font-bold transition-all border-b-2 flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${pontoSubTab === 'integracao' ? 'border-indigo-600 text-indigo-600 font-extrabold' : 'border-transparent text-slate-500 hover:text-indigo-600'}`}
+                className={`py-2 px-3 text-xs font-bold transition-all border-b-2 flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${pontoSubTab === 'integracao' ? 'border-indigo-600 text-indigo-600 dark:text-indigo-400 font-extrabold' : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-300'}`}
               >
                 <RefreshCw size={14} /> Integração Folha
               </button>
               <button 
                 onClick={() => setPontoSubTab('relatorios')}
-                className={`py-2 px-3 text-xs font-bold transition-all border-b-2 flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${pontoSubTab === 'relatorios' ? 'border-indigo-600 text-indigo-600 font-extrabold' : 'border-transparent text-slate-500 hover:text-indigo-600'}`}
+                className={`py-2 px-3 text-xs font-bold transition-all border-b-2 flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${pontoSubTab === 'relatorios' ? 'border-indigo-600 text-indigo-600 dark:text-indigo-400 font-extrabold' : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-300'}`}
               >
                 <TrendingUp size={14} /> Relatórios & Alertas
               </button>
@@ -5104,7 +5104,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
             {pontoSubTab === 'jornadas' && (
               <div className="space-y-4">
                 {/* Filters */}
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 bg-slate-50 p-4 rounded-xl border border-slate-150">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 bg-slate-50 dark:bg-slate-800/50 p-4 rounded-xl border border-slate-200 dark:border-slate-800">
                   <div className="relative">
                     <Search className="absolute left-3 top-2.5 text-slate-400" size={13} />
                     <input 
@@ -5112,14 +5112,14 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                       placeholder="Buscar por colaborador..."
                       value={colabSearch}
                       onChange={(e) => setColabSearch(e.target.value)}
-                      className="w-full bg-white border border-slate-200 p-2 pl-8.5 rounded-lg text-xs outline-hidden font-semibold text-slate-700"
+                      className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-2 pl-8.5 rounded-lg text-xs outline-hidden font-semibold text-slate-700 dark:text-slate-200"
                     />
                   </div>
                   <div>
                     <select 
                       value={selectedMonth}
                       onChange={(e) => setSelectedMonth(e.target.value)}
-                      className="w-full bg-white border border-slate-200 p-2 rounded-lg text-xs outline-hidden font-semibold text-slate-700"
+                      className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-2 rounded-lg text-xs outline-hidden font-semibold text-slate-700 dark:text-slate-200"
                     >
                       {Array.from(availableMonths).map((m: any) => (
                         <option key={m} value={m}>{m.split('-')[1]}/{m.split('-')[0]}</option>
@@ -5127,10 +5127,10 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                     </select>
                   </div>
                   <div className="flex items-center gap-2">
-                    <label className="text-[10px] uppercase font-bold text-slate-500 whitespace-nowrap">Exibir:</label>
+                    <label className="text-[10px] uppercase font-bold text-slate-500 dark:text-slate-400 whitespace-nowrap">Exibir:</label>
                     <button 
                       onClick={() => setColabStatusFilter(colabStatusFilter === 'todos' ? 'ativo' : 'todos')}
-                      className={`text-[10px] uppercase font-black px-2 py-1 rounded border transition-all ${colabStatusFilter === 'todos' ? 'bg-slate-200 text-slate-700 border-slate-300' : 'bg-indigo-50 border-indigo-200 text-indigo-700'}`}
+                      className={`text-[10px] uppercase font-black px-2 py-1 rounded border transition-all ${colabStatusFilter === 'todos' ? 'bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 border-slate-300 dark:border-slate-700' : 'bg-indigo-50 dark:bg-indigo-950/40 border-indigo-200 dark:border-indigo-800/70 text-indigo-700 dark:text-indigo-300'}`}
                     >
                       {colabStatusFilter === 'todos' ? 'Todos' : 'Somente Inconsistentes'}
                     </button>
@@ -5138,9 +5138,9 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                 </div>
 
                 {/* Table Layout */}
-                <div className="border border-slate-200 rounded-xl overflow-hidden shadow-xs">
+                <div className="border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-xs">
                   <table className="w-full text-sm text-left">
-                    <thead className="bg-[#f8fafc] border-b border-slate-200 text-slate-600">
+                    <thead className="bg-[#f8fafc] border-b border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300">
                       <tr>
                         <th className="px-4 py-3 font-semibold text-xs uppercase tracking-wider">Colaborador</th>
                         <th className="px-4 py-3 font-semibold text-xs uppercase tracking-wider">Data</th>
@@ -5163,9 +5163,9 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                         })
                         .length === 0 ? (
                         <tr>
-                          <td colSpan={9} className="px-4 py-12 text-center text-slate-500 bg-white">
-                            <Clock size={32} className="mx-auto text-slate-300 mb-2 animate-bounce" />
-                            <p className="font-semibold text-slate-600">Nenhum registro de ponto encontrado para a pesquisa</p>
+                          <td colSpan={9} className="px-4 py-12 text-center text-slate-500 dark:text-slate-400 bg-white dark:bg-slate-900">
+                            <Clock size={32} className="mx-auto text-slate-300 mb-2" />
+                            <p className="font-semibold text-slate-600 dark:text-slate-300">Nenhum registro de ponto encontrado para a pesquisa</p>
                             <p className="text-xs text-slate-400 mt-0.5">Altere os filtros acima ou lance uma nova batida / ausência de obreiro.</p>
                           </td>
                         </tr>
@@ -5178,33 +5178,33 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                             return matchesSearch && matchesMonth && matchesInconsistencies;
                           })
                           .map((p: any) => (
-                            <tr key={p.id} className={`border-b border-slate-100 hover:bg-slate-50/70 transition-colors ${p.inconsistente ? 'bg-amber-50/30' : ''}`}>
-                              <td className="px-4 py-3 text-xs font-bold text-slate-800">
+                            <tr key={p.id} className={`border-b border-slate-100 dark:border-slate-800 hover:bg-slate-50/70 dark:hover:bg-slate-800 transition-colors ${p.inconsistente ? 'bg-amber-50/30 dark:bg-amber-950/40' : ''}`}>
+                              <td className="px-4 py-3 text-xs font-bold text-slate-800 dark:text-slate-100">
                                 {p.colaborador}
                                 {p.inconsistente && (
-                                  <span className="block text-[8px] text-amber-600 font-extrabold uppercase mt-0.5 flex items-center gap-0.5">
+                                  <span className="block text-[8px] text-amber-600 dark:text-amber-400 font-extrabold uppercase mt-0.5 flex items-center gap-0.5">
                                     <AlertCircle size={9} /> {p.alerta}
                                   </span>
                                 )}
                               </td>
-                              <td className="px-4 py-3 text-xs text-slate-600 font-bold whitespace-nowrap">
+                              <td className="px-4 py-3 text-xs text-slate-600 dark:text-slate-300 font-bold whitespace-nowrap">
                                 {p.data ? new Date(p.data + 'T12:00:00').toLocaleDateString('pt-BR') : '-'}
                               </td>
                               <td className="px-4 py-3 text-xs text-slate-505 font-mono font-bold">
                                 {p.entrada || '--:--'}
                               </td>
-                              <td className="px-4 py-3 text-xs text-slate-500 font-mono">
+                              <td className="px-4 py-3 text-xs text-slate-500 dark:text-slate-400 font-mono">
                                 {p.alm_saida ? `${p.alm_saida} - ${p.alm_retorno}` : <span className="text-slate-300 font-semibold text-[10px]">Sem intervalo</span>}
                               </td>
                               <td className="px-4 py-3 text-xs text-slate-505 font-mono font-bold">
                                 {p.saida || '--:--'}
                               </td>
-                              <td className="px-4 py-3 text-xs font-bold text-slate-700 font-mono">
+                              <td className="px-4 py-3 text-xs font-bold text-slate-700 dark:text-slate-200 font-mono">
                                 {p.horas_trabalhadas ? `${p.horas_trabalhadas.toFixed(2)}h` : '0.00h'}
                               </td>
                               <td className="px-4 py-3 text-xs font-mono">
                                 {p.horas_extras > 0 ? (
-                                  <span className="text-emerald-700 font-extrabold flex items-center gap-0.5 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200 w-fit">
+                                  <span className="text-emerald-700 dark:text-emerald-300 font-extrabold flex items-center gap-0.5 bg-emerald-50 dark:bg-emerald-950/40 px-1.5 py-0.5 rounded border border-emerald-200 dark:border-emerald-800/70 w-fit">
                                     <ArrowUpRight size={10} /> +{p.horas_extras.toFixed(2)}h
                                   </span>
                                 ) : (
@@ -5213,16 +5213,16 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                               </td>
                               <td className="px-4 py-3">
                                 <span className={`text-[9px] font-black uppercase px-2 py-0.5 rounded border ${
-                                  p.status === 'Inconsistente' ? 'bg-amber-100 border-amber-300 text-amber-800' :
-                                  p.status === 'Justificado' ? 'bg-blue-100 border-blue-300 text-blue-800' :
-                                  p.status === 'Falta' ? 'bg-rose-100 border-rose-300 text-rose-800' :
-                                  p.status?.includes('Extras') ? 'bg-emerald-100 border-emerald-350 text-emerald-800 animate-pulse' :
-                                  'bg-slate-100 border-slate-300 text-slate-600'
+                                  p.status === 'Inconsistente' ? 'bg-amber-100 dark:bg-amber-950/60 border-amber-300 dark:border-amber-800/70 text-amber-800 dark:text-amber-300' :
+                                  p.status === 'Justificado' ? 'bg-blue-100 dark:bg-blue-950/60 border-blue-300 dark:border-blue-800/70 text-blue-800 dark:text-blue-300' :
+                                  p.status === 'Falta' ? 'bg-rose-100 dark:bg-rose-950/60 border-rose-300 dark:border-rose-800/70 text-rose-800 dark:text-rose-300' :
+                                  p.status?.includes('Extras') ? 'bg-emerald-100 dark:bg-emerald-950/60 border-emerald-300 dark:border-emerald-800/70 text-emerald-800 dark:text-emerald-300' :
+                                  'bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300'
                                 }`}>
                                   {p.status}
                                 </span>
                                 {p.justificativa && (
-                                  <span className="block text-[9px] text-slate-450 italic mt-0.5 font-bold truncate max-w-[150px]">
+                                  <span className="block text-[9px] text-slate-400 italic mt-0.5 font-bold truncate max-w-[150px]">
                                     Motivo: {p.justificativa}
                                   </span>
                                 )}
@@ -5248,7 +5248,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                                       });
                                       setShowPontoModal(true);
                                     }}
-                                    className="p-1.5 text-slate-600 hover:bg-slate-100 rounded-md cursor-pointer transition-colors"
+                                    className="p-1.5 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-md cursor-pointer transition-colors"
                                     title="Editar Batida"
                                   >
                                     <Edit size={13} />
@@ -5258,7 +5258,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                                       setPontoPunches(prev => prev.filter(item => item.id !== p.id));
                                       addToast('Registro de ponto removido!', 'info');
                                     }}
-                                    className="p-1.5 text-rose-600 hover:bg-rose-50 rounded-md cursor-pointer transition-colors"
+                                    className="p-1.5 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/60 rounded-md cursor-pointer transition-colors"
                                     title="Remover Registro"
                                   >
                                     <Trash2 size={13} />
@@ -5272,9 +5272,9 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                   </table>
                 </div>
 
-                <div className="flex justify-between items-center bg-slate-50 p-4 border border-slate-200 rounded-xl">
-                  <span className="text-[11px] text-slate-600 font-semibold flex items-center gap-1">
-                    <Shield size={12} className="text-emerald-600" /> Sincronização eSocial Fase 4 (SST/Jornadas de Trabalho e Descansos) homologada e ativa.
+                <div className="flex justify-between items-center bg-slate-50 dark:bg-slate-800/50 p-4 border border-slate-200 dark:border-slate-800 rounded-xl">
+                  <span className="text-[11px] text-slate-600 dark:text-slate-300 font-semibold flex items-center gap-1">
+                    <Shield size={12} className="text-emerald-600 dark:text-emerald-400" /> Sincronização eSocial Fase 4 (SST/Jornadas de Trabalho e Descansos) homologada e ativa.
                   </span>
                   <span className="text-[9px] bg-emerald-600 text-white px-2 py-0.5 rounded font-black uppercase">Homologado</span>
                 </div>
@@ -5284,14 +5284,14 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
             {pontoSubTab === 'planilha' && (
               <div className="space-y-4">
                 {/* Spreadsheet Top Control Panel */}
-                <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div className="bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
                   <div className="flex flex-wrap items-center gap-3">
                     <div className="flex flex-col">
-                      <label className="text-[10px] font-black uppercase text-slate-500 mb-1">Colaborador</label>
+                      <label className="text-[10px] font-black uppercase text-slate-500 dark:text-slate-400 mb-1">Colaborador</label>
                       <select
                         value={planilhaColabId}
                         onChange={(e) => setPlanilhaColabId(e.target.value)}
-                        className="bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-800 outline-none focus:border-indigo-500"
+                        className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-800 dark:text-slate-100 outline-none focus:border-indigo-500"
                       >
                         {colaboradores.filter((c: any) => !c.deleted).map((c: any) => (
                           <option key={c.id} value={c.id}>{c.nome} ({c.cargo || 'Funcional'})</option>
@@ -5300,11 +5300,11 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                     </div>
 
                     <div className="flex flex-col">
-                      <label className="text-[10px] font-black uppercase text-slate-500 mb-1">Mês de Referência</label>
+                      <label className="text-[10px] font-black uppercase text-slate-500 dark:text-slate-400 mb-1">Mês de Referência</label>
                       <select
                         value={selectedMonth}
                         onChange={(e) => setSelectedMonth(e.target.value)}
-                        className="bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-800 outline-none focus:border-indigo-500"
+                        className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-800 dark:text-slate-100 outline-none focus:border-indigo-500"
                       >
                         {availableMonths.map((m: any) => (
                           <option key={m} value={m}>{m.split('-').reverse().join('/')}</option>
@@ -5317,10 +5317,10 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                     <button
                       type="button"
                       onClick={handleAutoFillPlanilha}
-                      className="bg-white hover:bg-slate-100 border border-slate-250 text-slate-700 font-bold text-xs px-3 py-2 rounded-xl transition-all shadow-xs flex items-center gap-1.5 cursor-pointer text-left"
+                      className="bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs px-3 py-2 rounded-xl transition-all shadow-xs flex items-center gap-1.5 cursor-pointer text-left"
                       title="Preenche automaticamente todos os dias de semana com os horários padrão da escala"
                     >
-                      <Sparkles size={14} className="text-amber-500 animate-pulse" /> Autopreencher Escala
+                      <Sparkles size={14} className="text-amber-500" /> Autopreencher Escala
                     </button>
 
                     <button
@@ -5335,54 +5335,54 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
 
                 {/* Summation Summary Cards Dashboard */}
                 <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 font-sans">
-                  <div className="bg-white border border-slate-200 p-3 rounded-xl shadow-2xs flex flex-col justify-between">
+                  <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3 rounded-xl shadow-2xs flex flex-col justify-between">
                     <span className="text-[10px] font-black uppercase text-slate-400">Dias Trabalhados</span>
                     <div className="flex items-baseline gap-1 mt-1">
-                      <span className="text-xl font-black text-slate-800">{spreadsheetSummary.totalTrabalhados}</span>
+                      <span className="text-xl font-black text-slate-800 dark:text-slate-100">{spreadsheetSummary.totalTrabalhados}</span>
                       <span className="text-[10px] text-slate-400 font-semibold">dias</span>
                     </div>
                   </div>
 
-                  <div className="bg-white border border-slate-200 p-3 rounded-xl shadow-2xs flex flex-col justify-between">
+                  <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3 rounded-xl shadow-2xs flex flex-col justify-between">
                     <span className="text-[10px] font-black uppercase text-rose-500">Total Faltas</span>
                     <div className="flex items-baseline gap-1 mt-1">
-                      <span className="text-xl font-black text-rose-600">{spreadsheetSummary.totalFaltas}</span>
+                      <span className="text-xl font-black text-rose-600 dark:text-rose-400">{spreadsheetSummary.totalFaltas}</span>
                       <span className="text-[10px] text-rose-400 font-semibold">faltas</span>
                     </div>
                   </div>
 
-                  <div className="bg-white border border-slate-200 p-3 rounded-xl shadow-2xs flex flex-col justify-between">
+                  <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3 rounded-xl shadow-2xs flex flex-col justify-between">
                     <span className="text-[10px] font-black uppercase text-blue-500">Atestados Médicos</span>
                     <div className="flex items-baseline gap-1 mt-1">
-                      <span className="text-xl font-black text-blue-600">{spreadsheetSummary.totalAtestados}</span>
+                      <span className="text-xl font-black text-blue-600 dark:text-blue-400">{spreadsheetSummary.totalAtestados}</span>
                       <span className="text-[10px] text-blue-400 font-semibold">abonos</span>
                     </div>
                   </div>
 
-                  <div className="bg-white border border-slate-200 p-3 rounded-xl shadow-2xs flex flex-col justify-between">
-                    <span className="text-[10px] font-black uppercase text-emerald-600">Total Horas Extras</span>
+                  <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3 rounded-xl shadow-2xs flex flex-col justify-between">
+                    <span className="text-[10px] font-black uppercase text-emerald-600 dark:text-emerald-400">Total Horas Extras</span>
                     <div className="flex items-baseline gap-1 mt-1">
-                      <span className="text-xl font-black text-emerald-600">+{spreadsheetSummary.totalExtras.toFixed(1)}</span>
+                      <span className="text-xl font-black text-emerald-600 dark:text-emerald-400">+{spreadsheetSummary.totalExtras.toFixed(1)}</span>
                       <span className="text-[10px] text-emerald-500 font-semibold font-sans">horas</span>
                     </div>
                   </div>
 
-                  <div className="bg-white border border-slate-200 p-3 rounded-xl shadow-2xs flex flex-col justify-between">
-                    <span className="text-[10px] font-black uppercase text-amber-600">Saldo Negativo</span>
+                  <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3 rounded-xl shadow-2xs flex flex-col justify-between">
+                    <span className="text-[10px] font-black uppercase text-amber-600 dark:text-amber-400">Saldo Negativo</span>
                     <div className="flex items-baseline gap-1 mt-1">
-                      <span className="text-xl font-black text-amber-600">-{spreadsheetSummary.totalNegativas.toFixed(1)}</span>
+                      <span className="text-xl font-black text-amber-600 dark:text-amber-400">-{spreadsheetSummary.totalNegativas.toFixed(1)}</span>
                       <span className="text-[10px] text-amber-500 font-semibold font-sans">horas</span>
                     </div>
                   </div>
                 </div>
 
                 {/* Direct Typing Worksheet Table */}
-                <div className="bg-white border border-slate-200 rounded-xl shadow-2xs overflow-hidden">
-                  <div className="p-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
-                    <h3 className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
-                      <FileSpreadsheet size={15} className="text-indigo-600" /> Folha de Apontamento Individual Rápido
+                <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-2xs overflow-hidden">
+                  <div className="p-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between bg-slate-50/50 dark:bg-slate-800/50">
+                    <h3 className="text-xs font-bold text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
+                      <FileSpreadsheet size={15} className="text-indigo-600 dark:text-indigo-400" /> Folha de Apontamento Individual Rápido
                     </h3>
-                    <p className="text-[10px] text-slate-500 font-semibold">
+                    <p className="text-[10px] text-slate-500 dark:text-slate-400 font-semibold">
                       Digite os horários diretamente na planilha. Linhas com cor diferente indicam finais de semana ou abonos.
                     </p>
                   </div>
@@ -5390,7 +5390,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                   <div className="overflow-x-auto">
                     <table className="w-full text-left border-collapse">
                       <thead>
-                        <tr className="bg-slate-100/70 border-b border-slate-150 text-[10px] font-black uppercase text-slate-500">
+                        <tr className="bg-slate-100/70 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-800 text-[10px] font-black uppercase text-slate-500 dark:text-slate-400">
                           <th className="py-2.5 px-3 w-28">Dia / Semana</th>
                           <th className="py-2.5 px-3 w-36">Tipo Registro</th>
                           <th className="py-2.5 px-3 text-center">Entrada</th>
@@ -5414,7 +5414,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                             // Format worked/extra hours
                             let workedHoursStr = '--:--';
                             let balanceStr = '0.0h';
-                            let balanceClass = 'text-slate-450';
+                            let balanceClass = 'text-slate-400 dark:text-slate-500';
                             
                             if (row.tipo_registro === 'trabalhado' || (row.entrada && row.saida)) {
                               const hrs = calculateRowWorkedHours(row);
@@ -5455,9 +5455,9 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                             else if (row.tipo_registro === 'atestado') rowBg = 'bg-blue-50/20 hover:bg-blue-50/40';
 
                             return (
-                              <tr key={dateStr} className={`border-b border-slate-100 text-xs transition-colors ${rowBg}`}>
-                                <td className="py-1 px-3 font-semibold text-slate-700">
-                                  <span className="font-extrabold bg-slate-100 border border-slate-200 px-1.5 py-0.5 rounded mr-1 text-[10px]">
+                              <tr key={dateStr} className={`border-b border-slate-100 dark:border-slate-800 text-xs transition-colors ${rowBg}`}>
+                                <td className="py-1 px-3 font-semibold text-slate-700 dark:text-slate-200">
+                                  <span className="font-extrabold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-800 px-1.5 py-0.5 rounded mr-1 text-[10px]">
                                     {d}
                                   </span>
                                   <span className="capitalize">{weekdayLabel}</span>
@@ -5467,7 +5467,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                                   <select
                                     value={row.tipo_registro}
                                     onChange={(e) => handleGridCellChange(dateStr, 'tipo_registro', e.target.value)}
-                                    className="bg-slate-50 border border-slate-200 rounded-md px-1.5 py-1 text-[11px] font-semibold w-full outline-none focus:bg-white cursor-pointer"
+                                    className="bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-md px-1.5 py-1 text-[11px] font-semibold w-full outline-none focus:bg-white cursor-pointer"
                                   >
                                     <option value="pendente">Não Batido/Vazio</option>
                                     <option value="trabalhado">Trabalhado (Regular)</option>
@@ -5483,7 +5483,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                                     value={row.entrada}
                                     disabled={row.tipo_registro === 'falta' || row.tipo_registro === 'atestado' || row.tipo_registro === 'folga'}
                                     onChange={(e) => handleGridCellChange(dateStr, 'entrada', e.target.value)}
-                                    className="bg-transparent border border-transparent hover:border-slate-350 focus:border-indigo-500 focus:bg-white rounded px-1 px-1.5 py-1 text-xs text-center outline-none w-20 font-semibold disabled:opacity-50"
+                                    className="bg-transparent border border-transparent hover:border-slate-300 dark:hover:border-slate-600 focus:border-indigo-500 focus:bg-white rounded px-1 px-1.5 py-1 text-xs text-center outline-none w-20 font-semibold disabled:opacity-50"
                                   />
                                 </td>
 
@@ -5517,7 +5517,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                                   />
                                 </td>
 
-                                <td className="py-1 px-2 text-center font-bold text-slate-750">
+                                <td className="py-1 px-2 text-center font-bold text-slate-700 dark:text-slate-200">
                                   {workedHoursStr}
                                 </td>
 
@@ -5536,7 +5536,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                                       row.tipo_registro === 'atestado' ? 'Nº do CID / Clinica...' : 
                                       'Anotação de atraso/compensação...'
                                     }
-                                    className="bg-transparent border-b border-transparent hover:border-slate-200 focus:border-indigo-500 focus:bg-white rounded px-2 py-0.5 text-xs outline-none w-full font-medium text-slate-600 disabled:opacity-50 placeholder:text-slate-350"
+                                    className="bg-transparent border-b border-transparent hover:border-slate-200 dark:hover:border-slate-600 focus:border-indigo-500 focus:bg-white rounded px-2 py-0.5 text-xs outline-none w-full font-medium text-slate-600 dark:text-slate-300 disabled:opacity-50 placeholder:text-slate-300"
                                   />
                                 </td>
                               </tr>
@@ -5546,9 +5546,9 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                     </table>
                   </div>
 
-                  <div className="p-4 border-t border-slate-100 flex flex-col sm:flex-row justify-between items-center bg-slate-50/50 gap-2">
-                    <span className="text-[10px] text-slate-450 font-semibold flex items-center gap-1.5">
-                      <ShieldAlert size={12} className="text-indigo-650" /> Transmissão direta para o portal de ponto consolidada e monitoramento de horas negativas ativo.
+                  <div className="p-4 border-t border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row justify-between items-center bg-slate-50/50 dark:bg-slate-800/50 gap-2">
+                    <span className="text-[10px] text-slate-400 font-semibold flex items-center gap-1.5">
+                      <ShieldAlert size={12} className="text-indigo-600 dark:text-indigo-400" /> Transmissão direta para o portal de ponto consolidada e monitoramento de horas negativas ativo.
                     </span>
                     <button
                       type="button"
@@ -5565,19 +5565,19 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
             {/* SUBTAB 2 - ESCALAS E FOLGAS */}
             {pontoSubTab === 'escalas' && (
               <div className="space-y-4">
-                <div className="bg-indigo-50/50 border border-indigo-150 p-4 rounded-xl flex items-start gap-3 text-left">
-                  <Info className="text-indigo-600 shrink-0 mt-0.5" size={16} />
+                <div className="bg-indigo-50/50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800/70 p-4 rounded-xl flex items-start gap-3 text-left">
+                  <Info className="text-indigo-600 dark:text-indigo-400 shrink-0 mt-0.5" size={16} />
                   <div>
-                    <h4 className="text-xs font-black text-indigo-900 uppercase">Configuração de Turnos Fiscais & Descanso Semanal Obrigatório</h4>
-                    <p className="text-[11px] text-indigo-705 leading-relaxed mt-0.5">
+                    <h4 className="text-xs font-black text-indigo-900 dark:text-indigo-200 uppercase">Configuração de Turnos Fiscais & Descanso Semanal Obrigatório</h4>
+                    <p className="text-[11px] text-indigo-700 dark:text-indigo-300 leading-relaxed mt-0.5">
                       Conforme determina a regulamentação brasileira das entidades eclesiásticas e terceiro setor, o GIPP impõe o controle preventivo para garantir no mínimo 1 folga semanal de 24 horas (Descanso Semanal Remunerado - DSR) para cada trabalhador contratado ou obreiro com jornada reconhecida.
                     </p>
                   </div>
                 </div>
 
-                <div className="border border-slate-200 rounded-xl overflow-hidden shadow-xs mt-4">
+                <div className="border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-xs mt-4">
                   <table className="w-full text-sm text-left">
-                    <thead className="bg-[#f8fafc] border-b border-slate-200 text-slate-600">
+                    <thead className="bg-[#f8fafc] border-b border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300">
                       <tr>
                         <th className="px-4 py-3 font-semibold text-xs uppercase tracking-wider">Colaborador</th>
                         <th className="px-4 py-3 font-semibold text-xs uppercase tracking-wider">Tipo de Escala</th>
@@ -5589,16 +5589,16 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                     </thead>
                     <tbody>
                       {pontoEscalas.map((esc) => (
-                        <tr key={esc.id} className="border-b border-slate-100 hover:bg-slate-50 transition-colors">
-                          <td className="px-4 py-3 text-xs font-bold text-slate-800">{esc.colaborador}</td>
-                          <td className="px-4 py-3 text-xs text-slate-600 font-semibold">
-                            <span className="bg-indigo-50 text-indigo-700 font-extrabold px-2 py-0.5 border border-indigo-150 rounded text-[10px]">
+                        <tr key={esc.id} className="border-b border-slate-100 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+                          <td className="px-4 py-3 text-xs font-bold text-slate-800 dark:text-slate-100">{esc.colaborador}</td>
+                          <td className="px-4 py-3 text-xs text-slate-600 dark:text-slate-300 font-semibold">
+                            <span className="bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 font-extrabold px-2 py-0.5 border border-indigo-200 dark:border-indigo-800/70 rounded text-[10px]">
                               {esc.tipo_escala}
                             </span>
                           </td>
-                          <td className="px-4 py-3 text-xs text-slate-500 font-mono font-bold">{esc.carga_horaria}</td>
-                          <td className="px-4 py-3 text-xs text-slate-500 font-mono font-bold">{esc.entrada} - {esc.saida}</td>
-                          <td className="px-4 py-3 text-xs text-emerald-700 font-bold">{esc.folga_semanal}</td>
+                          <td className="px-4 py-3 text-xs text-slate-500 dark:text-slate-400 font-mono font-bold">{esc.carga_horaria}</td>
+                          <td className="px-4 py-3 text-xs text-slate-500 dark:text-slate-400 font-mono font-bold">{esc.entrada} - {esc.saida}</td>
+                          <td className="px-4 py-3 text-xs text-emerald-700 dark:text-emerald-300 font-bold">{esc.folga_semanal}</td>
                           <td className="px-4 py-3 text-right">
                             <button 
                               onClick={() => {
@@ -5608,7 +5608,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                                   addToast('Escala de folga atualizada com sucesso!', 'success');
                                 }
                               }}
-                              className="px-2.5 py-1 text-[10px] bg-slate-100 border border-slate-200 text-slate-600 hover:text-indigo-600 hover:bg-slate-50 rounded-lg cursor-pointer transition-all font-bold"
+                              className="px-2.5 py-1 text-[10px] bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-300 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg cursor-pointer transition-all font-bold"
                             >
                               Alterar Escala
                             </button>
@@ -5627,21 +5627,21 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                   
                   {/* Left Column - Submit Justification Form */}
-                  <div className="md:col-span-1 bg-slate-50 p-5 rounded-2xl border border-slate-205 flex flex-col justify-between h-fit gap-4">
+                  <div className="md:col-span-1 bg-slate-50 dark:bg-slate-800/50 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 flex flex-col justify-between h-fit gap-4">
                     <div>
-                      <h4 className="text-xs font-black text-slate-700 uppercase tracking-wider mb-3 pb-2 border-b border-slate-200 flex items-center gap-1">
-                        <Upload size={14} className="text-indigo-600" /> Enviar Atestado / Abono
+                      <h4 className="text-xs font-black text-slate-700 dark:text-slate-200 uppercase tracking-wider mb-3 pb-2 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1">
+                        <Upload size={14} className="text-indigo-600 dark:text-indigo-400" /> Enviar Atestado / Abono
                       </h4>
-                      <p className="text-[10px] text-slate-500 leading-relaxed mb-4">
+                      <p className="text-[10px] text-slate-500 dark:text-slate-400 leading-relaxed mb-4">
                         Faça o lançamento preventivo de ausências por motivo de saúde ou representações missionárias. Após aprovação da gestão, as faltas correspondentes não gerarão descontos na folha de pagamento.
                       </p>
 
                       <div className="space-y-3">
                         <div className="space-y-1">
-                          <label className="block text-[9px] uppercase font-bold text-slate-500">Colaborador</label>
+                          <label className="block text-[9px] uppercase font-bold text-slate-500 dark:text-slate-400">Colaborador</label>
                           <select 
                             id="ponto_atestado_colab" 
-                            className="w-full bg-white border border-slate-200 p-2 rounded-lg text-xs"
+                            className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-2 rounded-lg text-xs"
                           >
                             <option value="">Selecione...</option>
                             {colaboradores.length > 0 ? (
@@ -5657,22 +5657,22 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                         </div>
 
                         <div className="space-y-1">
-                          <label className="block text-[9px] uppercase font-bold text-slate-500">Data de Ausência</label>
+                          <label className="block text-[9px] uppercase font-bold text-slate-500 dark:text-slate-400">Data de Ausência</label>
                           <input 
                             id="ponto_atestado_data" 
                             type="date" 
                             defaultValue={getTodayDate()}
-                            className="w-full bg-white border border-slate-200 p-2 rounded-lg text-xs font-semibold text-slate-700" 
+                            className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-2 rounded-lg text-xs font-semibold text-slate-700 dark:text-slate-200" 
                           />
                         </div>
 
                         <div className="space-y-1">
-                          <label className="block text-[9px] uppercase font-bold text-slate-500">Motivo do Afastamento</label>
+                          <label className="block text-[9px] uppercase font-bold text-slate-500 dark:text-slate-400">Motivo do Afastamento</label>
                           <input 
                             id="ponto_atestado_motivo" 
                             type="text" 
                             placeholder="Ex: Atestado de Gripe, Doação de Sangue"
-                            className="w-full bg-white border border-slate-200 p-2 rounded-lg text-xs font-semibold" 
+                            className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-2 rounded-lg text-xs font-semibold" 
                           />
                         </div>
 
@@ -5682,7 +5682,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                             id="ponto_atestado_file" 
                             type="file" 
                             title="Selecione o arquivo de atestado do obreiro"
-                            className="w-full text-[10px] text-slate-500 file:mr-2.5 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:text-[10px] file:font-bold file:bg-slate-200 file:text-slate-700 hover:file:bg-slate-300 cursor-pointer" 
+                            className="w-full text-[10px] text-slate-500 dark:text-slate-400 file:mr-2.5 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:text-[10px] file:font-bold file:bg-slate-200 file:text-slate-700 hover:file:bg-slate-300 cursor-pointer" 
                           />
                         </div>
                       </div>
@@ -5753,13 +5753,13 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
 
                   {/* Right Column - Atestados Table Grid */}
                   <div className="md:col-span-2 space-y-4">
-                    <h4 className="text-xs font-black text-[#1e293b] uppercase tracking-wider flex items-center gap-1.5 pb-2 border-b border-slate-100">
+                    <h4 className="text-xs font-black text-[#1e293b] uppercase tracking-wider flex items-center gap-1.5 pb-2 border-b border-slate-100 dark:border-slate-800">
                       Registro Histórico de Justificativas para Auditoria eSocial
                     </h4>
 
-                    <div className="border border-slate-200 rounded-xl overflow-hidden shadow-xs bg-white">
+                    <div className="border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-xs bg-white dark:bg-slate-900">
                       <table className="w-full text-sm text-left">
-                        <thead className="bg-[#f8fafc] border-b border-slate-200 text-slate-600">
+                        <thead className="bg-[#f8fafc] border-b border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300">
                           <tr>
                             <th className="px-4 py-2.5 font-semibold text-xs uppercase tracking-wider">Colaborador</th>
                             <th className="px-4 py-2.5 font-semibold text-xs uppercase tracking-wider">Ausência / Envio</th>
@@ -5778,21 +5778,21 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                             </tr>
                           ) : (
                             pontoAtestados.map((at) => (
-                              <tr key={at.id} className="border-b border-slate-100 font-sans text-xs">
-                                <td className="px-4 py-3 font-bold text-slate-800">{at.colaborador}</td>
-                                <td className="px-4 py-3 text-slate-650">
+                              <tr key={at.id} className="border-b border-slate-100 dark:border-slate-800 font-sans text-xs">
+                                <td className="px-4 py-3 font-bold text-slate-800 dark:text-slate-100">{at.colaborador}</td>
+                                <td className="px-4 py-3 text-slate-600 dark:text-slate-300">
                                   <span className="font-semibold block">{new Date(at.data_ausencia + 'T12:00:00').toLocaleDateString('pt-BR')}</span>
                                   <span className="text-[9px] text-slate-400 font-mono block">Enviado: {new Date(at.data_envio + 'T12:00:00').toLocaleDateString('pt-BR')}</span>
                                 </td>
-                                <td className="px-4 py-3 text-slate-600 font-semibold">{at.motivo}</td>
-                                <td className="px-4 py-3 font-mono text-[10px] text-indigo-600 font-bold max-w-[120px] truncate flex items-center gap-1 mt-1.5">
+                                <td className="px-4 py-3 text-slate-600 dark:text-slate-300 font-semibold">{at.motivo}</td>
+                                <td className="px-4 py-3 font-mono text-[10px] text-indigo-600 dark:text-indigo-400 font-bold max-w-[120px] truncate flex items-center gap-1 mt-1.5">
                                   <Paperclip size={10} /> {at.arquivo}
                                 </td>
                                 <td className="px-4 py-3">
                                   <span className={`text-[9px] font-black uppercase px-2 py-0.5 rounded border ${
-                                    at.status === 'Aprovado' ? 'bg-[#f0fdf4] text-emerald-800 border-emerald-250' : 
-                                    at.status === 'Rejeitado' ? 'bg-rose-50 text-rose-850 border-rose-200' : 
-                                    'bg-amber-50 text-amber-800 border-amber-200 animate-pulse'
+                                    at.status === 'Aprovado' ? 'bg-[#f0fdf4] text-emerald-800 dark:text-emerald-300 border-emerald-300 dark:border-emerald-800/70' : 
+                                    at.status === 'Rejeitado' ? 'bg-rose-50 dark:bg-rose-950/40 text-rose-800 dark:text-rose-300 border-rose-200 dark:border-rose-800/70' : 
+                                    'bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 border-amber-200 dark:border-amber-800/70'
                                   }`}>
                                     {at.status}
                                   </span>
@@ -5813,7 +5813,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
 
                                           addToast('Atestado odontológico/médico validado e aceito pelo RH com sucesso!', 'success');
                                         }}
-                                        className="p-1.5 text-emerald-600 hover:bg-emerald-50 rounded border border-emerald-200 cursor-pointer"
+                                        className="p-1.5 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/60 rounded border border-emerald-200 dark:border-emerald-800/70 cursor-pointer"
                                         title="Aprovar Comprovante"
                                       >
                                         <Check size={11} />
@@ -5831,7 +5831,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
 
                                           addToast('Envio rejeitado. Ausência será marcada como falta não justificada no contracheque.', 'warning');
                                         }}
-                                        className="p-1.5 text-rose-600 hover:bg-rose-50 rounded border border-rose-200 cursor-pointer"
+                                        className="p-1.5 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/60 rounded border border-rose-200 dark:border-rose-800/70 cursor-pointer"
                                         title="Rejeitar Comprovante"
                                       >
                                         <X size={11} />
@@ -5855,12 +5855,12 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
             {/* SUBTAB 4 - INTEGRAÇÃO COM FOLHA DE PAGAMENTO */}
             {pontoSubTab === 'integracao' && (
               <div className="space-y-4 text-left">
-                <div className="bg-emerald-50/55 border border-emerald-200 p-5 rounded-2xl flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                <div className="bg-emerald-50/55 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70 p-5 rounded-2xl flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
                   <div className="space-y-1">
-                    <h4 className="text-xs font-black text-emerald-900 uppercase flex items-center gap-1">
-                      <Sparkles size={14} className="text-emerald-600" /> Sincronização em Tempo Real de Horas e Descontos Ocupacionais
+                    <h4 className="text-xs font-black text-emerald-900 dark:text-emerald-200 uppercase flex items-center gap-1">
+                      <Sparkles size={14} className="text-emerald-600 dark:text-emerald-400" /> Sincronização em Tempo Real de Horas e Descontos Ocupacionais
                     </h4>
-                    <p className="text-[11px] text-emerald-705 leading-relaxed max-w-4xl">
+                    <p className="text-[11px] text-emerald-700 dark:text-emerald-300 leading-relaxed max-w-4xl">
                       Nosso núcleo contábil lê e faz a correspondência automática entre as marcações auditadas e a folha do mês de referência. Horas extras acima de 8h diárias são geradas (50% nos dias normais e 100% aos domingos/DSR). Faltas sem justificativas médicas devidamente validadas aplicam o desconto de 1 dia de salário base na competência atual.
                     </p>
                   </div>
@@ -5873,7 +5873,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                 </div>
 
                 <div className="mt-4">
-                  <h4 className="text-xs font-black text-slate-700 uppercase tracking-wider mb-3">
+                  <h4 className="text-xs font-black text-slate-700 dark:text-slate-200 uppercase tracking-wider mb-3">
                     Informativos Provisórios por Colaborador • Competência: {selectedMonth.split('-')[1]}/{selectedMonth.split('-')[0]}
                   </h4>
 
@@ -5909,27 +5909,27 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                       const hasSlip = (folhas || []).some((f: any) => f.colaborador_id === c.id && f.mes_referencia === selectedMonth);
 
                       return (
-                        <div key={c.id} className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs flex flex-col justify-between hover:border-indigo-200 transition-all">
+                        <div key={c.id} className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col justify-between hover:border-indigo-200 dark:hover:border-indigo-700 transition-all">
                           <div>
                             <div className="flex justify-between items-start mb-2.5">
                               <div>
-                                <h5 className="font-bold text-xs text-slate-800">{c.nome}</h5>
-                                <p className="text-[10px] text-slate-450 uppercase font-black">{c.cargo || 'Obreiro'} • Salário: {formatBRL(c.salario_base || 0)}</p>
+                                <h5 className="font-bold text-xs text-slate-800 dark:text-slate-100">{c.nome}</h5>
+                                <p className="text-[10px] text-slate-400 uppercase font-black">{c.cargo || 'Obreiro'} • Salário: {formatBRL(c.salario_base || 0)}</p>
                               </div>
-                              <span className={`text-[9px] font-black uppercase px-2 py-0.5 rounded border ${hasSlip ? 'bg-indigo-50 border-indigo-200 text-indigo-700' : 'bg-slate-100 border-slate-205 text-slate-500'}`}>
+                              <span className={`text-[9px] font-black uppercase px-2 py-0.5 rounded border ${hasSlip ? 'bg-indigo-50 dark:bg-indigo-950/40 border-indigo-200 dark:border-indigo-800/70 text-indigo-700 dark:text-indigo-300' : 'bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400'}`}>
                                 {hasSlip ? 'Contracheque Gerado' : 'Sem Contracheque'}
                               </span>
                             </div>
 
-                            <div className="grid grid-cols-3 gap-2 py-2 border-y border-dashed border-slate-200 mb-3 text-[11px] font-mono">
+                            <div className="grid grid-cols-3 gap-2 py-2 border-y border-dashed border-slate-200 dark:border-slate-800 mb-3 text-[11px] font-mono">
                               <div className="text-left">
                                 <span className="block text-[8px] uppercase font-bold text-slate-400">H. Extras 50%</span>
-                                <strong className="text-slate-700">{ex50.toFixed(1)}h</strong>
+                                <strong className="text-slate-700 dark:text-slate-200">{ex50.toFixed(1)}h</strong>
                                 <span className="block text-[9px] text-[#059669] font-semibold">+{formatBRL(valEx50)}</span>
                               </div>
                               <div className="text-left">
                                 <span className="block text-[8px] uppercase font-bold text-slate-400">H. Extras 100%</span>
-                                <strong className="text-slate-700">{ex100.toFixed(1)}h</strong>
+                                <strong className="text-slate-700 dark:text-slate-200">{ex100.toFixed(1)}h</strong>
                                 <span className="block text-[9px] text-[#059669] font-semibold">+{formatBRL(valEx100)}</span>
                               </div>
                               <div className="text-left">
@@ -5941,8 +5941,8 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                           </div>
 
                           <div className="flex justify-between items-center mt-1 text-[10px] font-semibold">
-                            <span className="text-slate-500">Saldo Líquido Adicional:</span>
-                            <span className={`font-black uppercase ${totalProventosPonto - valFaltas >= 0 ? 'text-[#059669]' : 'text-rose-600'}`}>
+                            <span className="text-slate-500 dark:text-slate-400">Saldo Líquido Adicional:</span>
+                            <span className={`font-black uppercase ${totalProventosPonto - valFaltas >= 0 ? 'text-[#059669]' : 'text-rose-600 dark:text-rose-400'}`}>
                               {totalProventosPonto - valFaltas >= 0 ? '+' : ''}{formatBRL(totalProventosPonto - valFaltas)}
                             </span>
                           </div>
@@ -5959,47 +5959,47 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
               <div className="space-y-6 text-left">
                 {/* Visual Widgets Row */}
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                  <div className="bg-slate-50 p-4 rounded-xl border border-slate-200">
-                    <span className="text-[10px] bg-indigo-100 text-indigo-700 px-2 py-0.5 rounded font-black uppercase text-xs">Extras 50%</span>
-                    <h5 className="text-2xl font-black text-slate-800 mt-2 font-mono">
+                  <div className="bg-slate-50 dark:bg-slate-800/50 p-4 rounded-xl border border-slate-200 dark:border-slate-800">
+                    <span className="text-[10px] bg-indigo-100 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 px-2 py-0.5 rounded font-black uppercase text-xs">Extras 50%</span>
+                    <h5 className="text-2xl font-black text-slate-800 dark:text-slate-100 mt-2 font-mono">
                       {pontoPunches.filter((p: any) => p.horas_extras > 0 && !(p.status?.includes('100%') || isSundayOrHoliday(p.data)) && p.data?.startsWith(selectedMonth)).reduce((acc, p) => acc + p.horas_extras, 0).toFixed(1)}h
                     </h5>
-                    <p className="text-[10px] text-slate-500 mt-1">Total de horas adicionais úteis no mês atual.</p>
+                    <p className="text-[10px] text-slate-500 dark:text-slate-400 mt-1">Total de horas adicionais úteis no mês atual.</p>
                   </div>
 
-                  <div className="bg-slate-50 p-4 rounded-xl border border-slate-200">
-                    <span className="text-[10px] bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded font-black uppercase text-xs">Extras DSR (100%)</span>
-                    <h5 className="text-2xl font-black text-slate-800 mt-2 font-mono">
+                  <div className="bg-slate-50 dark:bg-slate-800/50 p-4 rounded-xl border border-slate-200 dark:border-slate-800">
+                    <span className="text-[10px] bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 px-2 py-0.5 rounded font-black uppercase text-xs">Extras DSR (100%)</span>
+                    <h5 className="text-2xl font-black text-slate-800 dark:text-slate-100 mt-2 font-mono">
                       {pontoPunches.filter((p: any) => p.horas_extras > 0 && (p.status?.includes('100%') || isSundayOrHoliday(p.data)) && p.data?.startsWith(selectedMonth)).reduce((acc, p) => acc + p.horas_extras, 0).toFixed(1)}h
                     </h5>
-                    <p className="text-[10px] text-slate-500 mt-1">Total trabalhado aos domingos e feriados religiosos.</p>
+                    <p className="text-[10px] text-slate-500 dark:text-slate-400 mt-1">Total trabalhado aos domingos e feriados religiosos.</p>
                   </div>
 
-                  <div className="bg-slate-50 p-4 rounded-xl border border-slate-200">
-                    <span className="text-[10px] bg-rose-100 text-rose-700 px-2 py-0.5 rounded font-black uppercase text-xs">Faltas do Mês</span>
-                    <h5 className="text-2xl font-black text-rose-600 mt-2 font-mono">
+                  <div className="bg-slate-50 dark:bg-slate-800/50 p-4 rounded-xl border border-slate-200 dark:border-slate-800">
+                    <span className="text-[10px] bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 px-2 py-0.5 rounded font-black uppercase text-xs">Faltas do Mês</span>
+                    <h5 className="text-2xl font-black text-rose-600 dark:text-rose-400 mt-2 font-mono">
                       {pontoPunches.filter((p: any) => p.status === 'Falta' && !p.justificativa && p.data?.startsWith(selectedMonth)).length}
                     </h5>
-                    <p className="text-[10px] text-slate-500 mt-1">Dias de faltas sem justificativas regulamentadas.</p>
+                    <p className="text-[10px] text-slate-500 dark:text-slate-400 mt-1">Dias de faltas sem justificativas regulamentadas.</p>
                   </div>
 
-                  <div className="bg-slate-50 p-4 rounded-xl border border-slate-200">
-                    <span className="text-[10px] bg-blue-100 text-blue-700 px-2 py-0.5 rounded font-black uppercase text-xs">Atestados de Saúde</span>
-                    <h5 className="text-2xl font-black text-indigo-600 mt-2 font-mono">
+                  <div className="bg-slate-50 dark:bg-slate-800/50 p-4 rounded-xl border border-slate-200 dark:border-slate-800">
+                    <span className="text-[10px] bg-blue-100 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 px-2 py-0.5 rounded font-black uppercase text-xs">Atestados de Saúde</span>
+                    <h5 className="text-2xl font-black text-indigo-600 dark:text-indigo-400 mt-2 font-mono">
                       {pontoAtestados.filter(at => at.status === 'Aprovado' && at.data_ausencia?.startsWith(selectedMonth)).length}
                     </h5>
-                    <p className="text-[10px] text-slate-500 mt-1">Casos médicos abonados e salvaguardados pelo RH.</p>
+                    <p className="text-[10px] text-slate-500 dark:text-slate-400 mt-1">Casos médicos abonados e salvaguardados pelo RH.</p>
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                   {/* Graphical overview */}
-                  <div className="md:col-span-2 bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
-                    <h4 className="text-xs font-black text-slate-700 uppercase tracking-wider mb-4 flex justify-between items-center">
+                  <div className="md:col-span-2 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs">
+                    <h4 className="text-xs font-black text-slate-700 dark:text-slate-200 uppercase tracking-wider mb-4 flex justify-between items-center">
                       <span>Projeção de Horas Extras e Abscessos (Mês Atual)</span>
                       <button 
                         onClick={handleExportCSV}
-                        className="bg-indigo-50 border border-indigo-200 text-indigo-700 hover:bg-indigo-100 font-bold px-3 py-1.5 rounded-lg text-[10px] uppercase flex items-center gap-1 cursor-pointer transition-all"
+                        className="bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800/70 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-950/60 font-bold px-3 py-1.5 rounded-lg text-[10px] uppercase flex items-center gap-1 cursor-pointer transition-all"
                       >
                         <Download size={11} /> Exportar CSV Completo
                       </button>
@@ -6015,10 +6015,10 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                         return (
                           <div key={c.id} className="space-y-1">
                             <div className="flex justify-between items-center">
-                              <span className="font-bold text-slate-700">{c.nome}</span>
-                              <span className="font-mono text-[11px] font-extrabold text-slate-600">{totExtra.toFixed(1)} Horas Extras</span>
+                              <span className="font-bold text-slate-700 dark:text-slate-200">{c.nome}</span>
+                              <span className="font-mono text-[11px] font-extrabold text-slate-600 dark:text-slate-300">{totExtra.toFixed(1)} Horas Extras</span>
                             </div>
-                            <div className="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                            <div className="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
                               <div 
                                 style={{ width: `${percent}%` }}
                                 className={`h-full rounded-full ${totExtra > pontoConfigs.horasExtrasLimiteDiario * 10 ? 'bg-rose-500' : 'bg-indigo-600'}`}
@@ -6031,21 +6031,21 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                   </div>
 
                   {/* Active Inconsistency & Limit Alerts Panel */}
-                  <div className="md:col-span-1 bg-slate-50 p-5 rounded-2xl border border-slate-200">
+                  <div className="md:col-span-1 bg-slate-50 dark:bg-slate-800/50 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
                     <h4 className="text-xs font-black text-[#dc2626] uppercase tracking-wider mb-3 flex items-center gap-1.5">
                       <ShieldAlert size={14} className="text-[#dc2626]" /> Central de Inconsistências & Alertas
                     </h4>
-                    <p className="text-[10px] text-slate-500 mb-4 leading-relaxed">
+                    <p className="text-[10px] text-slate-500 dark:text-slate-400 mb-4 leading-relaxed">
                       A auditoria do GIPP detecta instantaneamente marcações suspeitas, batidas esquecidas ou horas extras que desrespeitam o teto limite recomendado pelo regulamento do terceiro setor.
                     </p>
 
                     <div className="space-y-2.5">
                       {pontoPunches.filter((p: any) => p.inconsistente && p.data?.startsWith(selectedMonth)).map((p: any) => (
-                        <div key={p.id} className="p-3 bg-amber-50 border border-amber-200 rounded-xl text-[11px] leading-relaxed flex items-start gap-2">
-                          <AlertCircle size={14} className="text-amber-600 shrink-0 mt-0.5" />
+                        <div key={p.id} className="p-3 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/70 rounded-xl text-[11px] leading-relaxed flex items-start gap-2">
+                          <AlertCircle size={14} className="text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
                           <div>
-                            <strong className="text-amber-850 block">{p.colaborador}</strong>
-                            <p className="text-amber-705 text-[10px] mt-0.5">{p.alerta}</p>
+                            <strong className="text-amber-800 dark:text-amber-300 block">{p.colaborador}</strong>
+                            <p className="text-amber-700 dark:text-amber-300 text-[10px] mt-0.5">{p.alerta}</p>
                             <span className="text-[9px] text-slate-400 block mt-1">Data correspondente: {new Date(p.data + 'T12:00:00').toLocaleDateString('pt-BR')}</span>
                           </div>
                         </div>
@@ -6057,11 +6057,11 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                         const highExtras = punches.filter((p: any) => p.horas_extras > pontoConfigs.horasExtrasLimiteDiario);
                         if (highExtras.length > 0) {
                           return (
-                            <div key={`alert_${c.id}`} className="p-3 bg-rose-50 border border-rose-200 rounded-xl text-[11px] leading-relaxed flex items-start gap-2">
-                              <ShieldAlert size={14} className="text-rose-600 shrink-0 mt-0.5" />
+                            <div key={`alert_${c.id}`} className="p-3 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/70 rounded-xl text-[11px] leading-relaxed flex items-start gap-2">
+                              <ShieldAlert size={14} className="text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />
                               <div>
-                                <strong className="text-rose-850 block">{c.nome}</strong>
-                                <p className="text-rose-705 text-[10px] mt-0.5">Jornada extra acima do limite regulamentar contábil/fiscal de {pontoConfigs.horasExtrasLimiteDiario}h por dia.</p>
+                                <strong className="text-rose-800 dark:text-rose-300 block">{c.nome}</strong>
+                                <p className="text-rose-700 dark:text-rose-300 text-[10px] mt-0.5">Jornada extra acima do limite regulamentar contábil/fiscal de {pontoConfigs.horasExtrasLimiteDiario}h por dia.</p>
                               </div>
                             </div>
                           );
@@ -6079,12 +6079,12 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                 </div>
 
                 {/* Printable Section Option */}
-                <div className="border border-indigo-150 p-6 rounded-2xl bg-[#faf5ff] border-indigo-200 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                <div className="border border-indigo-200 dark:border-indigo-800/70 p-6 rounded-2xl bg-[#faf5ff] flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
                   <div className="space-y-1">
-                    <h5 className="font-bold text-xs text-indigo-900 uppercase flex items-center gap-1.5">
-                      <Printer size={14} className="text-indigo-600" /> Folha de Ponto Ocupacional Pronta para Impressão Manual ou Assinatura
+                    <h5 className="font-bold text-xs text-indigo-900 dark:text-indigo-200 uppercase flex items-center gap-1.5">
+                      <Printer size={14} className="text-indigo-600 dark:text-indigo-400" /> Folha de Ponto Ocupacional Pronta para Impressão Manual ou Assinatura
                     </h5>
-                    <p className="text-[11px] text-indigo-705 max-w-4xl leading-relaxed">
+                    <p className="text-[11px] text-indigo-700 dark:text-indigo-300 max-w-4xl leading-relaxed">
                       Emita a folha de ponto mensal de qualquer trabalhador ativa em segundos! Você pode emitir a <strong>Folha Preenchida</strong> (com todos os registros e saldos automatizados) ou a <strong>Folha em Branco</strong> (para preenchimento de manuscrito e assinaturas holísticas para pregações avulsas nos cultos locais).
                     </p>
                   </div>
@@ -6186,13 +6186,13 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
       {/* 6. TAB FÉRIAS E LICENÇAS */}
       {activeTab === 'ferias' && (
         <div className="animate-in fade-in slide-in-from-bottom-2 duration-300">
-          <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-200/80">
+          <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-sm border border-slate-200/80 dark:border-slate-800">
             <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
               <div>
-                <h3 className="text-sm font-black text-slate-700 uppercase tracking-widest flex items-center gap-1 mb-1 border-b border-slate-100 pb-2">
-                  <Plane size={16} className="text-indigo-600" /> Férias e Afastamentos
+                <h3 className="text-sm font-black text-slate-700 dark:text-slate-200 uppercase tracking-widest flex items-center gap-1 mb-1 border-b border-slate-100 dark:border-slate-800 pb-2">
+                  <Plane size={16} className="text-indigo-600 dark:text-indigo-400" /> Férias e Afastamentos
                 </h3>
-                <p className="text-xs text-slate-500">Acompanhamento de períodos aquisitivos, programação e emissão de recibo de férias.</p>
+                <p className="text-xs text-slate-500 dark:text-slate-400">Acompanhamento de períodos aquisitivos, programação e emissão de recibo de férias.</p>
               </div>
               <Button onClick={() => addToast('O agendamento de férias será habilitado automaticamente ao completar o período aquisitivo de 12 meses', 'info')} variant="primary" size="sm" icon={Plus}>
                 Programar Férias
@@ -6200,38 +6200,38 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
             </div>
             
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-              <div className="bg-amber-50/50 border border-amber-100 p-4 rounded-xl flex items-center gap-4">
-                 <div className="bg-amber-100 p-3 rounded-lg text-amber-600">
+              <div className="bg-amber-50/50 dark:bg-amber-950/40 border border-amber-100 dark:border-amber-800/70 p-4 rounded-xl flex items-center gap-4">
+                 <div className="bg-amber-100 dark:bg-amber-950/60 p-3 rounded-lg text-amber-600 dark:text-amber-400">
                    <Calendar size={24} />
                  </div>
                  <div>
-                   <h4 className="font-semibold text-amber-800 text-[10px] uppercase tracking-wider mb-1">A Vencer / Vencidas</h4>
-                   <p className="font-black text-xl text-amber-600">0</p>
+                   <h4 className="font-semibold text-amber-800 dark:text-amber-300 text-[10px] uppercase tracking-wider mb-1">A Vencer / Vencidas</h4>
+                   <p className="font-black text-xl text-amber-600 dark:text-amber-400">0</p>
                  </div>
               </div>
-              <div className="bg-emerald-50/50 border border-emerald-100 p-4 rounded-xl flex items-center gap-4">
-                 <div className="bg-emerald-100 p-3 rounded-lg text-emerald-600">
+              <div className="bg-emerald-50/50 dark:bg-emerald-950/40 border border-emerald-100 dark:border-emerald-800/70 p-4 rounded-xl flex items-center gap-4">
+                 <div className="bg-emerald-100 dark:bg-emerald-950/60 p-3 rounded-lg text-emerald-600 dark:text-emerald-400">
                    <Plane size={24} />
                  </div>
                  <div>
-                   <h4 className="font-semibold text-emerald-800 text-[10px] uppercase tracking-wider mb-1">Em Gozo de Férias</h4>
-                   <p className="font-black text-xl text-emerald-600">0</p>
+                   <h4 className="font-semibold text-emerald-800 dark:text-emerald-300 text-[10px] uppercase tracking-wider mb-1">Em Gozo de Férias</h4>
+                   <p className="font-black text-xl text-emerald-600 dark:text-emerald-400">0</p>
                  </div>
               </div>
-              <div className="bg-blue-50/50 border border-blue-100 p-4 rounded-xl flex items-center gap-4">
-                 <div className="bg-blue-100 p-3 rounded-lg text-blue-600">
+              <div className="bg-blue-50/50 dark:bg-blue-950/40 border border-blue-100 dark:border-blue-800/70 p-4 rounded-xl flex items-center gap-4">
+                 <div className="bg-blue-100 dark:bg-blue-950/60 p-3 rounded-lg text-blue-600 dark:text-blue-400">
                    <Briefcase size={24} />
                  </div>
                  <div>
-                   <h4 className="font-semibold text-blue-800 text-[10px] uppercase tracking-wider mb-1">Licenças e Afastamentos</h4>
-                   <p className="font-black text-xl text-blue-600">0</p>
+                   <h4 className="font-semibold text-blue-800 dark:text-blue-300 text-[10px] uppercase tracking-wider mb-1">Licenças e Afastamentos</h4>
+                   <p className="font-black text-xl text-blue-600 dark:text-blue-400">0</p>
                  </div>
               </div>
             </div>
 
-            <div className="border border-slate-200 rounded-xl overflow-hidden mt-2 shadow-xs">
+            <div className="border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden mt-2 shadow-xs">
                <table className="w-full text-sm text-left">
-                 <thead className="bg-[#f8fafc] border-b border-slate-200 text-slate-600">
+                 <thead className="bg-[#f8fafc] border-b border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300">
                    <tr>
                      <th className="px-4 py-3 font-semibold text-xs uppercase tracking-wider">Colaborador</th>
                      <th className="px-4 py-3 font-semibold text-xs uppercase tracking-wider">Tipo</th>
@@ -6243,9 +6243,9 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                  </thead>
                  <tbody>
                     <tr>
-                      <td colSpan={6} className="px-4 py-12 text-center text-slate-500 bg-white">
+                      <td colSpan={6} className="px-4 py-12 text-center text-slate-500 dark:text-slate-400 bg-white dark:bg-slate-900">
                         <Plane size={32} className="mx-auto text-slate-300 mb-2" />
-                        <p className="font-semibold text-slate-600">Sem programações de férias ou afastamentos atuais</p>
+                        <p className="font-semibold text-slate-600 dark:text-slate-300">Sem programações de férias ou afastamentos atuais</p>
                       </td>
                     </tr>
                  </tbody>
@@ -6258,11 +6258,11 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
       {/* 7. TAB ESOCIAL E COMPLIANCE */}
       {activeTab === 'esocial' && (
         <div className="animate-in fade-in slide-in-from-bottom-2 duration-300">
-          <div className="bg-white p-6 rounded-2xl shadow-sm border border-emerald-200/80">
+          <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-sm border border-emerald-200/80 dark:border-emerald-800/70">
             <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
               <div>
-                <h3 className="text-sm font-black text-emerald-800 uppercase tracking-widest flex items-center gap-1 mb-1 border-b border-emerald-100 pb-2">
-                  <Shield size={16} className="text-emerald-600" /> Compliance e eSocial
+                <h3 className="text-sm font-black text-emerald-800 dark:text-emerald-300 uppercase tracking-widest flex items-center gap-1 mb-1 border-b border-emerald-100 dark:border-emerald-800/70 pb-2">
+                  <Shield size={16} className="text-emerald-600 dark:text-emerald-400" /> Compliance e eSocial
                 </h3>
                 <p className="text-xs text-emerald-600/80">Painel de mensageria e transmissão dos eventos e obrigações trabalhistas.</p>
               </div>
@@ -6272,40 +6272,40 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
             </div>
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-               <div className="border border-slate-200 p-5 rounded-2xl shadow-xs bg-slate-50/50">
-                  <h4 className="font-black text-xs text-slate-700 mb-4 border-b border-slate-200 pb-2 uppercase tracking-wide">Eventos Periódicos (Folha Mensal)</h4>
+               <div className="border border-slate-200 dark:border-slate-800 p-5 rounded-2xl shadow-xs bg-slate-50/50 dark:bg-slate-800/50">
+                  <h4 className="font-black text-xs text-slate-700 dark:text-slate-200 mb-4 border-b border-slate-200 dark:border-slate-800 pb-2 uppercase tracking-wide">Eventos Periódicos (Folha Mensal)</h4>
                   <div className="space-y-4">
                      <div className="flex items-center justify-between">
-                       <span className="text-xs font-semibold text-slate-600">S-1200 - Remuneração de Trabalhadores</span>
-                       <span className="text-[10px] bg-emerald-100 text-emerald-700 px-2 py-1 rounded-md font-black uppercase tracking-wider shadow-sm border border-emerald-200">Enviado</span>
+                       <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">S-1200 - Remuneração de Trabalhadores</span>
+                       <span className="text-[10px] bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 px-2 py-1 rounded-md font-black uppercase tracking-wider shadow-sm border border-emerald-200 dark:border-emerald-800/70">Enviado</span>
                      </div>
                      <div className="flex items-center justify-between">
-                       <span className="text-xs font-semibold text-slate-600">S-1210 - Pagamentos de Rendimentos</span>
-                       <span className="text-[10px] bg-emerald-100 text-emerald-700 px-2 py-1 rounded-md font-black uppercase tracking-wider shadow-sm border border-emerald-200">Enviado</span>
+                       <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">S-1210 - Pagamentos de Rendimentos</span>
+                       <span className="text-[10px] bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 px-2 py-1 rounded-md font-black uppercase tracking-wider shadow-sm border border-emerald-200 dark:border-emerald-800/70">Enviado</span>
                      </div>
                      <div className="flex items-center justify-between">
-                       <span className="text-xs font-semibold text-slate-600">S-1299 - Fechamento dos Eventos</span>
-                       <span className="text-[10px] bg-amber-100 text-amber-700 px-2 py-1 rounded-md font-black uppercase tracking-wider shadow-sm border border-amber-200">Pendente</span>
+                       <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">S-1299 - Fechamento dos Eventos</span>
+                       <span className="text-[10px] bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 px-2 py-1 rounded-md font-black uppercase tracking-wider shadow-sm border border-amber-200 dark:border-amber-800/70">Pendente</span>
                      </div>
                   </div>
                </div>
                
-               <div className="border border-slate-200 p-5 rounded-2xl shadow-xs bg-slate-50/50">
-                  <h4 className="font-black text-xs text-slate-700 mb-4 border-b border-slate-200 pb-2 uppercase tracking-wide">Integrações Oficiais (Guias/Encargos)</h4>
+               <div className="border border-slate-200 dark:border-slate-800 p-5 rounded-2xl shadow-xs bg-slate-50/50 dark:bg-slate-800/50">
+                  <h4 className="font-black text-xs text-slate-700 dark:text-slate-200 mb-4 border-b border-slate-200 dark:border-slate-800 pb-2 uppercase tracking-wide">Integrações Oficiais (Guias/Encargos)</h4>
                   <div className="space-y-4">
                      <div className="flex items-center justify-between">
-                       <span className="text-xs font-semibold text-slate-600 flex items-center gap-2"><Database size={14} className="text-blue-500" /> DCTFWeb</span>
-                       <button onClick={() => setShowDarfModal(true)} className="text-indigo-600 text-[10px] font-black uppercase tracking-wider hover:underline cursor-pointer">Emitir DARF</button>
+                       <span className="text-xs font-semibold text-slate-600 dark:text-slate-300 flex items-center gap-2"><Database size={14} className="text-blue-500" /> DCTFWeb</span>
+                       <button onClick={() => setShowDarfModal(true)} className="text-indigo-600 dark:text-indigo-400 text-[10px] font-black uppercase tracking-wider hover:underline cursor-pointer">Emitir DARF</button>
                      </div>
                      <div className="flex items-center justify-between">
-                       <span className="text-xs font-semibold text-slate-600 flex items-center gap-2"><Database size={14} className="text-orange-500" /> FGTS Digital</span>
-                       <button onClick={() => setShowFgtsModal(true)} className="text-indigo-600 text-[10px] font-black uppercase tracking-wider hover:underline cursor-pointer">Acessar Guia</button>
+                       <span className="text-xs font-semibold text-slate-600 dark:text-slate-300 flex items-center gap-2"><Database size={14} className="text-orange-500" /> FGTS Digital</span>
+                       <button onClick={() => setShowFgtsModal(true)} className="text-indigo-600 dark:text-indigo-400 text-[10px] font-black uppercase tracking-wider hover:underline cursor-pointer">Acessar Guia</button>
                      </div>
                      <div className="flex items-center justify-between">
-                       <span className="text-xs font-semibold text-slate-600 flex items-center gap-2"><Database size={14} className="text-emerald-500" /> DIRF Anual</span>
+                       <span className="text-xs font-semibold text-slate-600 dark:text-slate-300 flex items-center gap-2"><Database size={14} className="text-emerald-500" /> DIRF Anual</span>
                         <div className="flex items-center gap-2">
-                          <span className="text-[10px] bg-emerald-100 text-emerald-800 border border-emerald-300 px-2 py-0.5 rounded font-black uppercase tracking-wider">Substituída</span>
-                          <button onClick={() => setShowDirfModal(true)} className="text-indigo-600 text-[10px] font-black uppercase tracking-wider hover:underline cursor-pointer">Acessar Comprovante</button>
+                          <span className="text-[10px] bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800/70 px-2 py-0.5 rounded font-black uppercase tracking-wider">Substituída</span>
+                          <button onClick={() => setShowDirfModal(true)} className="text-indigo-600 dark:text-indigo-400 text-[10px] font-black uppercase tracking-wider hover:underline cursor-pointer">Acessar Comprovante</button>
                         </div>
                      </div>
                   </div>
@@ -6313,13 +6313,13 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
             </div>
 
             {/* eSocial Fase 4 - Segurança e Saúde do Trabalho (SST) */}
-            <div className="mt-6 border border-emerald-250 rounded-2xl p-6 bg-emerald-50/20">
-              <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b border-emerald-100 pb-3 mb-4 gap-3">
+            <div className="mt-6 border border-emerald-300 dark:border-emerald-800/70 rounded-2xl p-6 bg-emerald-50/20 dark:bg-emerald-950/40">
+              <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b border-emerald-100 dark:border-emerald-800/70 pb-3 mb-4 gap-3">
                 <div>
                   <h4 className="font-extrabold text-sm text-emerald-950 flex items-center gap-2">
-                    <ShieldAlert size={16} className="text-emerald-600" /> eSocial Fase 4: SST (Saúde & Segurança do Trabalho)
+                    <ShieldAlert size={16} className="text-emerald-600 dark:text-emerald-400" /> eSocial Fase 4: SST (Saúde & Segurança do Trabalho)
                   </h4>
-                  <p className="text-xs text-emerald-700 font-semibold mt-0.5">
+                  <p className="text-xs text-emerald-700 dark:text-emerald-300 font-semibold mt-0.5">
                     Controle obrigatório de exames ocupacionais (ASO), Riscos Ambientais (LTCAT) e comunicação de acidentes (CAT).
                   </p>
                 </div>
@@ -6348,11 +6348,11 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
                 {/* Event descriptions */}
                 <div className="lg:col-span-5 space-y-3">
-                  <div className="p-3 bg-white border border-slate-200 rounded-xl">
-                    <h5 className="text-xs font-bold text-slate-800 flex items-center gap-1.5 mb-1">
-                      <span className="bg-indigo-100 text-indigo-700 text-[9px] px-1.5 py-0.5 rounded font-black font-mono">S-2210</span> Comunicação de Acidente de Trabalho (CAT)
+                  <div className="p-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl">
+                    <h5 className="text-xs font-bold text-slate-800 dark:text-slate-100 flex items-center gap-1.5 mb-1">
+                      <span className="bg-indigo-100 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 text-[9px] px-1.5 py-0.5 rounded font-black font-mono">S-2210</span> Comunicação de Acidente de Trabalho (CAT)
                     </h5>
-                    <p className="text-[10px] text-slate-500 leading-relaxed font-semibold">
+                    <p className="text-[10px] text-slate-500 dark:text-slate-400 leading-relaxed font-semibold">
                       Deve ser enviado em até 1 dia útil após o acidente. Em caso de óbito, o envio deve ser imediato.
                     </p>
                     <button
@@ -6368,17 +6368,17 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                         });
                         setShowSstModal(true);
                       }}
-                      className="mt-2 text-[9px] font-black uppercase text-indigo-650 hover:underline cursor-pointer"
+                      className="mt-2 text-[9px] font-black uppercase text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer"
                     >
                       Registrar CAT →
                     </button>
                   </div>
 
-                  <div className="p-3 bg-white border border-slate-200 rounded-xl">
-                    <h5 className="text-xs font-bold text-slate-800 flex items-center gap-1.5 mb-1">
-                      <span className="bg-indigo-100 text-indigo-700 text-[9px] px-1.5 py-0.5 rounded font-black font-mono">S-2220</span> Monitoramento da Saúde do Trabalhador
+                  <div className="p-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl">
+                    <h5 className="text-xs font-bold text-slate-800 dark:text-slate-100 flex items-center gap-1.5 mb-1">
+                      <span className="bg-indigo-100 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 text-[9px] px-1.5 py-0.5 rounded font-black font-mono">S-2220</span> Monitoramento da Saúde do Trabalhador
                     </h5>
-                    <p className="text-[10px] text-slate-500 leading-relaxed font-semibold">
+                    <p className="text-[10px] text-slate-500 dark:text-slate-400 leading-relaxed font-semibold">
                       Envio de exames Admissionais, Periódicos, Demissionais, Mudança de Função e Retorno ao Trabalho.
                     </p>
                     <button
@@ -6394,17 +6394,17 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                         });
                         setShowSstModal(true);
                       }}
-                      className="mt-2 text-[9px] font-black uppercase text-indigo-650 hover:underline cursor-pointer"
+                      className="mt-2 text-[9px] font-black uppercase text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer"
                     >
                       Registrar ASO / Exame →
                     </button>
                   </div>
 
-                  <div className="p-3 bg-white border border-slate-200 rounded-xl">
-                    <h5 className="text-xs font-bold text-slate-800 flex items-center gap-1.5 mb-1">
-                      <span className="bg-indigo-100 text-indigo-700 text-[9px] px-1.5 py-0.5 rounded font-black font-mono">S-2240</span> Condições Ambientais do Trabalho (LTCAT)
+                  <div className="p-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl">
+                    <h5 className="text-xs font-bold text-slate-800 dark:text-slate-100 flex items-center gap-1.5 mb-1">
+                      <span className="bg-indigo-100 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 text-[9px] px-1.5 py-0.5 rounded font-black font-mono">S-2240</span> Condições Ambientais do Trabalho (LTCAT)
                     </h5>
-                    <p className="text-[10px] text-slate-500 leading-relaxed font-semibold">
+                    <p className="text-[10px] text-slate-500 dark:text-slate-400 leading-relaxed font-semibold">
                       Informa a exposição a agentes nocivos químicos, físicos, biológicos ou associação de agentes.
                     </p>
                     <button
@@ -6420,7 +6420,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                         });
                         setShowSstModal(true);
                       }}
-                      className="mt-2 text-[9px] font-black uppercase text-indigo-650 hover:underline cursor-pointer"
+                      className="mt-2 text-[9px] font-black uppercase text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer"
                     >
                       Atualizar Agentes Nocivos →
                     </button>
@@ -6428,14 +6428,14 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                 </div>
 
                 {/* History of exams/SST events sent */}
-                <div className="lg:col-span-7 bg-white border border-slate-200/80 rounded-2xl p-4 flex flex-col justify-between">
+                <div className="lg:col-span-7 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 flex flex-col justify-between">
                   <div>
-                    <h5 className="font-extrabold text-xs text-slate-700 uppercase tracking-wider mb-3 border-b border-slate-100 pb-2">
+                    <h5 className="font-extrabold text-xs text-slate-700 dark:text-slate-200 uppercase tracking-wider mb-3 border-b border-slate-100 dark:border-slate-800 pb-2">
                       Eventos e Exames SST Transmitidos ao eSocial
                     </h5>
                     <div className="overflow-x-auto">
                       <table className="w-full text-sm text-left col-span-12">
-                        <thead className="bg-[#f8fafc] border-b border-slate-250 text-slate-600">
+                        <thead className="bg-[#f8fafc] border-b border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300">
                           <tr>
                             <th className="px-3 py-2 font-bold text-[10px] uppercase tracking-wider">Colaborador</th>
                             <th className="px-3 py-2 font-bold text-[10px] uppercase tracking-wider">Tipo / Evento</th>
@@ -6445,7 +6445,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                             <th className="px-3 py-2 font-bold text-[10px] uppercase tracking-wider text-center">Ações</th>
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-slate-100">
+                        <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                           {sstExames.length === 0 ? (
                             <tr>
                               <td colSpan={6} className="px-3 py-8 text-center text-slate-400 italic text-[11px]">
@@ -6454,24 +6454,24 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                             </tr>
                           ) : (
                             sstExames.map((item) => (
-                              <tr key={item.id} className="hover:bg-slate-50/50 transition-colors">
+                              <tr key={item.id} className="hover:bg-slate-50/50 dark:hover:bg-slate-800 transition-colors">
                                 <td className="px-3 py-2 max-w-[150px] truncate">
-                                  <div className="font-bold text-slate-800 text-xs">{item.colaborador || 'Funcionário Geral'}</div>
+                                  <div className="font-bold text-slate-800 dark:text-slate-100 text-xs">{item.colaborador || 'Funcionário Geral'}</div>
                                 </td>
                                 <td className="px-3 py-2">
-                                  <div className="flex items-center gap-1 text-slate-650 font-semibold text-[11px]">
-                                    <span className="bg-slate-100 text-slate-600 text-[8px] px-1 py-0.5 rounded font-black font-mono">{item.evento}</span>
+                                  <div className="flex items-center gap-1 text-slate-600 dark:text-slate-300 font-semibold text-[11px]">
+                                    <span className="bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[8px] px-1 py-0.5 rounded font-black font-mono">{item.evento}</span>
                                     {item.tipo}
                                   </div>
                                 </td>
-                                <td className="px-3 py-2 text-xs text-slate-500 font-medium">
+                                <td className="px-3 py-2 text-xs text-slate-500 dark:text-slate-400 font-medium">
                                   {item.data ? new Date(item.data + 'T12:00:00').toLocaleDateString('pt-BR') : '-'}
                                 </td>
-                                <td className="px-3 py-2 text-center text-xs font-black text-slate-705">
+                                <td className="px-3 py-2 text-center text-xs font-black text-slate-700 dark:text-slate-200">
                                   {item.resultado}
                                 </td>
                                 <td className="px-3 py-2 text-center">
-                                  <span className={`text-[9px] px-2 py-0.5 rounded font-black uppercase ${item.status === 'transmitido' ? 'bg-emerald-50 text-emerald-700 border border-emerald-105' : 'bg-amber-50 text-amber-700'}`}>
+                                  <span className={`text-[9px] px-2 py-0.5 rounded font-black uppercase ${item.status === 'transmitido' ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-105' : 'bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300'}`}>
                                     {item.status === 'transmitido' ? 'Transmitido' : 'Pendente'}
                                   </span>
                                 </td>
@@ -6482,7 +6482,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                                         setSstExames(prev => prev.map(x => x.id === item.id ? { ...x, status: 'transmitido' } : x));
                                         addToast(`Evento ${item.evento} de SST transmitido com sucesso assinado por A1!`, 'success');
                                       }}
-                                      className="px-2 py-0.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[9px] rounded-md uppercase tracking-wider cursor-pointer transition-colors border-0 animate-pulse"
+                                      className="px-2 py-0.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[9px] rounded-md uppercase tracking-wider cursor-pointer transition-colors border-0"
                                     >
                                       Transmitir
                                     </button>
@@ -6506,17 +6506,17 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                     </div>
                   </div>
 
-                  <div className="mt-3 p-3 bg-slate-50 border border-slate-150 rounded-xl flex items-center justify-between col-span-12 w-full">
-                    <span className="text-[10px] text-slate-500 font-bold uppercase">Consórcio de SST ativo com Clínicas Conveniadas</span>
-                    <span className="text-[9px] bg-indigo-100 text-indigo-700 px-2 py-0.5 rounded font-black uppercase">XML automático via API</span>
+                  <div className="mt-3 p-3 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-xl flex items-center justify-between col-span-12 w-full">
+                    <span className="text-[10px] text-slate-500 dark:text-slate-400 font-bold uppercase">Consórcio de SST ativo com Clínicas Conveniadas</span>
+                    <span className="text-[9px] bg-indigo-100 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 px-2 py-0.5 rounded font-black uppercase">XML automático via API</span>
                   </div>
                 </div>
               </div>
             </div>
             
-            <div className="mt-6 flex bg-blue-50 border border-blue-100 p-4 rounded-xl gap-3">
+            <div className="mt-6 flex bg-blue-50 dark:bg-blue-950/40 border border-blue-100 dark:border-blue-800/70 p-4 rounded-xl gap-3">
               <Info className="text-blue-500 shrink-0" size={20} />
-              <p className="text-xs text-blue-800 leading-relaxed font-semibold">
+              <p className="text-xs text-blue-800 dark:text-blue-300 leading-relaxed font-semibold">
                 O envio do eSocial deve ocorrer até o dia 15 do mês subsequente (folha), enquanto a DCTFWeb para emissão da DARF Previdenciária também vence no dia 15. A transmissão efetiva em ambiente de produção requer que o certificado digital modelo A1 esteja corretamente atrelado na área de <strong className="font-black hover:underline cursor-pointer">Configurações Gerais</strong> do sistema.
               </p>
             </div>
@@ -6528,39 +6528,39 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
       {/* 8. TAB RH */}
       {activeTab === 'rh' && (
         <div className="animate-in fade-in slide-in-from-bottom-2 duration-300">
-          <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-200/80">
+          <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-sm border border-slate-200/80 dark:border-slate-800">
             <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
               <div>
-                <h3 className="text-sm font-black text-slate-700 uppercase tracking-widest flex items-center gap-1 mb-1 border-b border-slate-100 pb-2">
-                  <UserPlus size={16} className="text-indigo-600" /> Desenvolvimento Humano / RH
+                <h3 className="text-sm font-black text-slate-700 dark:text-slate-200 uppercase tracking-widest flex items-center gap-1 mb-1 border-b border-slate-100 dark:border-slate-800 pb-2">
+                  <UserPlus size={16} className="text-indigo-600 dark:text-indigo-400" /> Desenvolvimento Humano / RH
                 </h3>
-                <p className="text-xs text-slate-500">Recrutamento, avaliações de desempenho, onboarding e treinamentos.</p>
+                <p className="text-xs text-slate-500 dark:text-slate-400">Recrutamento, avaliações de desempenho, onboarding e treinamentos.</p>
               </div>
             </div>
             
             {/* Inner Tabs for RH */}
-            <div className="flex border-b border-slate-200 mb-6 space-x-6 overflow-x-auto hide-scrollbar">
+            <div className="flex border-b border-slate-200 dark:border-slate-800 mb-6 space-x-6 overflow-x-auto hide-scrollbar">
                <button 
                  onClick={() => setRhActiveTab('recrutamento')}
-                 className={`pb-3 text-xs font-black uppercase tracking-wider transition-all border-b-2 whitespace-nowrap ${rhActiveTab === 'recrutamento' ? 'border-indigo-600 text-indigo-700' : 'border-transparent text-slate-400 hover:text-slate-600'}`}
+                 className={`pb-3 text-xs font-black uppercase tracking-wider transition-all border-b-2 whitespace-nowrap ${rhActiveTab === 'recrutamento' ? 'border-indigo-600 text-indigo-700 dark:text-indigo-300' : 'border-transparent text-slate-400 hover:text-slate-600'}`}
                >
                  Recrutamento
                </button>
                <button 
                  onClick={() => setRhActiveTab('onboarding')}
-                 className={`pb-3 text-xs font-black uppercase tracking-wider transition-all border-b-2 whitespace-nowrap ${rhActiveTab === 'onboarding' ? 'border-indigo-600 text-indigo-700' : 'border-transparent text-slate-400 hover:text-slate-600'}`}
+                 className={`pb-3 text-xs font-black uppercase tracking-wider transition-all border-b-2 whitespace-nowrap ${rhActiveTab === 'onboarding' ? 'border-indigo-600 text-indigo-700 dark:text-indigo-300' : 'border-transparent text-slate-400 hover:text-slate-600'}`}
                >
                  Onboarding
                </button>
                <button 
                  onClick={() => setRhActiveTab('treinamento')}
-                 className={`pb-3 text-xs font-black uppercase tracking-wider transition-all border-b-2 whitespace-nowrap ${rhActiveTab === 'treinamento' ? 'border-indigo-600 text-indigo-700' : 'border-transparent text-slate-400 hover:text-slate-600'}`}
+                 className={`pb-3 text-xs font-black uppercase tracking-wider transition-all border-b-2 whitespace-nowrap ${rhActiveTab === 'treinamento' ? 'border-indigo-600 text-indigo-700 dark:text-indigo-300' : 'border-transparent text-slate-400 hover:text-slate-600'}`}
                >
                  Treinamentos
                </button>
                <button 
                  onClick={() => setRhActiveTab('desempenho')}
-                 className={`pb-3 text-xs font-black uppercase tracking-wider transition-all border-b-2 whitespace-nowrap ${rhActiveTab === 'desempenho' ? 'border-indigo-600 text-indigo-700' : 'border-transparent text-slate-400 hover:text-slate-600'}`}
+                 className={`pb-3 text-xs font-black uppercase tracking-wider transition-all border-b-2 whitespace-nowrap ${rhActiveTab === 'desempenho' ? 'border-indigo-600 text-indigo-700 dark:text-indigo-300' : 'border-transparent text-slate-400 hover:text-slate-600'}`}
                >
                  Desempenho
                </button>
@@ -6568,10 +6568,10 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
 
             {rhActiveTab === 'recrutamento' && (
               <div className="animate-in fade-in space-y-6">
-                <div className="flex justify-between items-center bg-slate-50 p-4 rounded-xl border border-slate-200">
+                <div className="flex justify-between items-center bg-slate-50 dark:bg-slate-800/50 p-4 rounded-xl border border-slate-200 dark:border-slate-800">
                   <div>
-                    <h4 className="text-sm font-black text-slate-800">Vagas Abertas</h4>
-                    <p className="text-xs text-slate-500 mt-1">Gerencie processos seletivos, pipeline e triagem de candidatos.</p>
+                    <h4 className="text-sm font-black text-slate-800 dark:text-slate-100">Vagas Abertas</h4>
+                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Gerencie processos seletivos, pipeline e triagem de candidatos.</p>
                   </div>
                   <Button 
                     variant="primary" 
@@ -6598,21 +6598,21 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                   {vagas.map((v: any) => {
                     const cCount = candidatos.filter(c => c.vagaId === v.id).length;
                     return (
-                      <div key={v.id} className="border border-slate-200 rounded-xl p-4 bg-white shadow-xs flex flex-col justify-between hover:border-indigo-200 transition-colors">
+                      <div key={v.id} className="border border-slate-200 dark:border-slate-800 rounded-xl p-4 bg-white dark:bg-slate-900 shadow-xs flex flex-col justify-between hover:border-indigo-200 dark:hover:border-indigo-700 transition-colors">
                         <div>
                           <div className="flex justify-between items-start mb-3">
-                            <span className={`text-[10px] px-2 py-1 rounded font-black uppercase tracking-wider ${v.status === 'ativa' ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-500'}`}>
+                            <span className={`text-[10px] px-2 py-1 rounded font-black uppercase tracking-wider ${v.status === 'ativa' ? 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300' : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400'}`}>
                               {v.status === 'ativa' ? 'Ativa' : 'Pausada'}
                             </span>
                             <span className="text-xs text-slate-400 font-semibold">Cód: {v.codigo}</span>
                           </div>
-                          <h5 className="font-bold text-slate-800 text-sm mb-1">{v.titulo}</h5>
+                          <h5 className="font-bold text-slate-800 dark:text-slate-100 text-sm mb-1">{v.titulo}</h5>
                           <p className="text-xs text-slate-400 font-semibold mb-2">{v.depto}</p>
-                          <p className="text-xs text-slate-500 mb-4 line-clamp-2">{v.descricao || 'Atividade geral e operacional'}</p>
+                          <p className="text-xs text-slate-500 dark:text-slate-400 mb-4 line-clamp-2">{v.descricao || 'Atividade geral e operacional'}</p>
                         </div>
-                        <div className="flex justify-between items-center border-t border-slate-100 pt-3 mt-2">
-                          <span className="text-xs font-semibold text-slate-600">
-                            <Users size={14} className="inline mr-1 text-slate-450" /> {cCount} Candidatos
+                        <div className="flex justify-between items-center border-t border-slate-100 dark:border-slate-800 pt-3 mt-2">
+                          <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">
+                            <Users size={14} className="inline mr-1 text-slate-400" /> {cCount} Candidatos
                           </span>
                           <div className="flex gap-2">
                             <button 
@@ -6627,14 +6627,14 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                                 });
                                 setShowVagaModal(true);
                               }}
-                              className="text-xs font-bold text-slate-400 hover:text-indigo-600 transition-colors cursor-pointer"
+                              className="text-xs font-bold text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-300 transition-colors cursor-pointer"
                             >
                               Editar
                             </button>
                             <span className="text-slate-300">|</span>
                             <button 
                               onClick={() => setSelectedVagaFunil(v)}
-                              className="text-indigo-600 text-xs font-black hover:underline cursor-pointer"
+                              className="text-indigo-600 dark:text-indigo-400 text-xs font-black hover:underline cursor-pointer"
                             >
                               Ver Funil
                             </button>
@@ -6649,9 +6649,9 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
 
             {rhActiveTab === 'onboarding' && (
               <div className="animate-in fade-in space-y-6">
-                <div className="flex justify-between items-center bg-blue-50/50 p-4 rounded-xl border border-blue-100">
+                <div className="flex justify-between items-center bg-blue-50/50 dark:bg-blue-950/40 p-4 rounded-xl border border-blue-100 dark:border-blue-800/70">
                   <div>
-                    <h4 className="text-sm font-black text-blue-900">Integração de Novos Colaboradores</h4>
+                    <h4 className="text-sm font-black text-blue-900 dark:text-blue-200">Integração de Novos Colaboradores</h4>
                     <p className="text-xs text-blue-700/80 mt-1">Acompanhe as trilhas administrativas, contratuais, teológicas e técnicas em andamento.</p>
                   </div>
                   <Button 
@@ -6672,9 +6672,9 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                     Adicionar Onboarding
                   </Button>
                 </div>
-                <div className="border border-slate-200 rounded-xl overflow-hidden shadow-xs bg-white">
+                <div className="border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-xs bg-white dark:bg-slate-900">
                   <table className="w-full text-sm text-left">
-                    <thead className="bg-[#f8fafc] border-b border-slate-200 text-slate-600">
+                    <thead className="bg-[#f8fafc] border-b border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300">
                       <tr>
                         <th className="px-4 py-3 font-semibold text-xs uppercase tracking-wider">Colaborador</th>
                         <th className="px-4 py-3 font-semibold text-xs uppercase tracking-wider">Cargo Previsto</th>
@@ -6686,23 +6686,23 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                     <tbody>
                       {onboardings.length === 0 ? (
                         <tr>
-                          <td colSpan={5} className="px-4 py-8 text-center text-slate-500">
+                          <td colSpan={5} className="px-4 py-8 text-center text-slate-500 dark:text-slate-400">
                             <UserPlus size={24} className="mx-auto text-slate-300 mb-2" />
-                            <p className="font-semibold text-slate-600">Nenhum onboarding em andamento.</p>
+                            <p className="font-semibold text-slate-600 dark:text-slate-300">Nenhum onboarding em andamento.</p>
                           </td>
                         </tr>
                       ) : (
                         onboardings.map((o: any) => (
-                          <tr key={o.id} className="border-b border-slate-100 hover:bg-slate-50 transition-colors">
-                            <td className="px-4 py-3 text-xs font-bold text-slate-700">{o.colaboradorNome}</td>
-                            <td className="px-4 py-3 text-xs text-slate-600">{o.cargoOriginal}</td>
-                            <td className="px-4 py-3 text-xs text-slate-500 font-mono">{o.dataInicio}</td>
+                          <tr key={o.id} className="border-b border-slate-100 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+                            <td className="px-4 py-3 text-xs font-bold text-slate-700 dark:text-slate-200">{o.colaboradorNome}</td>
+                            <td className="px-4 py-3 text-xs text-slate-600 dark:text-slate-300">{o.cargoOriginal}</td>
+                            <td className="px-4 py-3 text-xs text-slate-500 dark:text-slate-400 font-mono">{o.dataInicio}</td>
                             <td className="px-4 py-3">
                               <div className="flex items-center gap-2 font-mono">
-                                <span className="text-[10px] font-bold text-slate-500 w-8">{o.progresso}%</span>
-                                <div className="w-24 bg-slate-100 rounded-full h-1.5 overflow-hidden">
+                                <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 w-8">{o.progresso}%</span>
+                                <div className="w-24 bg-slate-100 dark:bg-slate-800 rounded-full h-1.5 overflow-hidden">
                                   <div 
-                                    className={`h-1.5 rounded-full transition-all duration-305 ${o.progresso === 100 ? 'bg-emerald-500' : 'bg-indigo-650'}`}
+                                    className={`h-1.5 rounded-full transition-all duration-300 ${o.progresso === 100 ? 'bg-emerald-500' : 'bg-indigo-600'}`}
                                     style={{ width: `${o.progresso}%` }}
                                   ></div>
                                 </div>
@@ -6711,7 +6711,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                             <td className="px-4 py-3 text-xs flex gap-3">
                               <button 
                                 onClick={() => setSelectedOnboardingDetail(o)}
-                                className="text-indigo-650 font-black hover:underline cursor-pointer"
+                                className="text-indigo-600 dark:text-indigo-400 font-black hover:underline cursor-pointer"
                               >
                                 {o.progresso === 100 ? 'Efetivar Admitido' : 'Ver Checklist'}
                               </button>
@@ -6733,10 +6733,10 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
 
             {rhActiveTab === 'treinamento' && (
               <div className="animate-in fade-in space-y-6">
-                <div className="flex justify-between items-center bg-slate-50 p-4 rounded-xl border border-slate-200">
+                <div className="flex justify-between items-center bg-slate-50 dark:bg-slate-800/50 p-4 rounded-xl border border-slate-200 dark:border-slate-800">
                   <div>
-                    <h4 className="text-sm font-black text-slate-800">Catálogo de Treinamentos</h4>
-                    <p className="text-xs text-slate-500 mt-1">Capacitação institucional legal e de desenvolvimento corporativo.</p>
+                    <h4 className="text-sm font-black text-slate-800 dark:text-slate-100">Catálogo de Treinamentos</h4>
+                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Capacitação institucional legal e de desenvolvimento corporativo.</p>
                   </div>
                   <Button 
                     variant="primary" 
@@ -6761,35 +6761,35 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {treinamentos.map((tr: any) => (
-                    <div key={tr.id} className="border border-slate-200 p-4 bg-white rounded-xl shadow-xs flex flex-col justify-between hover:border-slate-350 transition-colors">
+                    <div key={tr.id} className="border border-slate-200 dark:border-slate-800 p-4 bg-white dark:bg-slate-900 rounded-xl shadow-xs flex flex-col justify-between hover:border-slate-300 dark:hover:border-slate-600 transition-colors">
                       <div className="flex items-start gap-4">
-                        <div className={`p-3 rounded-xl ${tr.status === 'Ativo' ? 'bg-indigo-100 text-indigo-600' : 'bg-slate-100 text-slate-505'}`}>
+                        <div className={`p-3 rounded-xl ${tr.status === 'Ativo' ? 'bg-indigo-100 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400' : 'bg-slate-100 dark:bg-slate-800 text-slate-505'}`}>
                           <BookOpen size={24} />
                         </div>
                         <div className="flex-1 min-w-0">
                           <div className="flex justify-between items-start">
-                            <span className={`text-[9px] font-black uppercase px-2 py-0.5 rounded tracking-wide ${tr.status === 'Ativo' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}`}>
+                            <span className={`text-[9px] font-black uppercase px-2 py-0.5 rounded tracking-wide ${tr.status === 'Ativo' ? 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300' : 'bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300'}`}>
                               {tr.status}
                             </span>
                             <span className="text-[10px] text-slate-400 font-mono font-semibold">{tr.cargaHoraria}h C.Horária</span>
                           </div>
-                          <h5 className="font-bold text-sm text-slate-800 mt-1 truncate">{tr.titulo}</h5>
-                          <p className="text-xs text-slate-500 mt-1 line-clamp-2">{tr.descricao || 'Nenhuma descrição fornecida.'}</p>
-                          <p className="text-[10px] font-bold text-slate-400 mt-1">Instrutor: <span className="text-slate-600">{tr.instrutor}</span></p>
+                          <h5 className="font-bold text-sm text-slate-800 dark:text-slate-100 mt-1 truncate">{tr.titulo}</h5>
+                          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">{tr.descricao || 'Nenhuma descrição fornecida.'}</p>
+                          <p className="text-[10px] font-bold text-slate-400 mt-1">Instrutor: <span className="text-slate-600 dark:text-slate-300">{tr.instrutor}</span></p>
                           
                           <div className="mt-4">
                             <div className="flex justify-between items-center text-[10px] text-slate-400 font-semibold mb-1">
                               <span>Progresso / Participação</span>
-                              <span className="text-slate-700">{tr.progresso}%</span>
+                              <span className="text-slate-700 dark:text-slate-200">{tr.progresso}%</span>
                             </div>
-                            <div className="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden">
+                            <div className="w-full bg-slate-100 dark:bg-slate-800 rounded-full h-1.5 overflow-hidden">
                               <div className="bg-indigo-600 h-1.5 transition-all duration-300" style={{ width: `${tr.progresso}%` }}></div>
                             </div>
                           </div>
                         </div>
                       </div>
                       
-                      <div className="flex justify-end gap-2 border-t border-slate-100 pt-2.5 mt-4">
+                      <div className="flex justify-end gap-2 border-t border-slate-100 dark:border-slate-800 pt-2.5 mt-4">
                         <button 
                           onClick={() => {
                             setEditingTreinamento(tr);
@@ -6803,7 +6803,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                             });
                             setShowTreinamentoModal(true);
                           }}
-                          className="text-xs font-bold text-indigo-600 hover:underline cursor-pointer"
+                          className="text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer"
                         >
                           Editar Curso
                         </button>
@@ -6823,13 +6823,13 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
 
             {rhActiveTab === 'desempenho' && (
               <div className="animate-in fade-in space-y-6">
-                <div className="bg-emerald-50/50 p-5 rounded-xl border border-emerald-100 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div className="bg-emerald-50/50 dark:bg-emerald-950/40 p-5 rounded-xl border border-emerald-100 dark:border-emerald-800/70 flex flex-col md:flex-row md:items-center justify-between gap-4">
                   <div className="flex items-start gap-3">
                     <div className="p-3 bg-emerald-600 text-white rounded-xl shadow-md shrink-0">
                       <TrendingUp size={20} />
                     </div>
                     <div>
-                      <h4 className="text-sm font-black text-emerald-900">Integração RH ↔ DP Ativa</h4>
+                      <h4 className="text-sm font-black text-emerald-900 dark:text-emerald-200">Integração RH ↔ DP Ativa</h4>
                       <p className="text-xs text-emerald-700/85 mt-1">
                         Os resultados dos ciclos de avaliação já podem gerar sugestões automáticas de reajuste salarial ou promoção diretamente para a aprovação na folha do Departamento Pessoal.
                       </p>
@@ -6857,9 +6857,9 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                   </Button>
                 </div>
                 
-                <div className="border border-slate-200 rounded-xl overflow-hidden shadow-xs bg-white">
+                <div className="border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-xs bg-white dark:bg-slate-900">
                   <table className="w-full text-sm text-left">
-                    <thead className="bg-[#f8fafc] border-b border-slate-200 text-slate-600">
+                    <thead className="bg-[#f8fafc] border-b border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300">
                       <tr>
                         <th className="px-4 py-3 font-semibold text-xs uppercase tracking-wider">Ciclo</th>
                         <th className="px-4 py-3 font-semibold text-xs uppercase tracking-wider">Período</th>
@@ -6871,18 +6871,18 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                     </thead>
                     <tbody>
                       {desempenhoCiclos.map((d: any) => (
-                        <tr key={d.id} className="border-b border-slate-100 hover:bg-slate-50 transition-colors">
-                          <td className="px-4 py-3 font-medium text-slate-800 text-xs">{d.ciclo}</td>
-                          <td className="px-4 py-3 text-slate-600 text-xs font-semibold">{d.periodo}</td>
+                        <tr key={d.id} className="border-b border-slate-100 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+                          <td className="px-4 py-3 font-medium text-slate-800 dark:text-slate-100 text-xs">{d.ciclo}</td>
+                          <td className="px-4 py-3 text-slate-600 dark:text-slate-300 text-xs font-semibold">{d.periodo}</td>
                           <td className="px-4 py-3 text-xs text-slate-505 font-mono">
                             {d.avaliadosCount > 0 ? `${d.taxaParticipacao}% (${d.avaliadosCount} avaliados)` : 'Sem respostas'}
                           </td>
                           <td className="px-4 py-3">
-                            <span className={`text-[10px] px-2 py-1 rounded font-black uppercase tracking-wider ${d.status === 'Concluído' ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-600'}`}>
+                            <span className={`text-[10px] px-2 py-1 rounded font-black uppercase tracking-wider ${d.status === 'Concluído' ? 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}`}>
                               {d.status}
                             </span>
                           </td>
-                          <td className="px-4 py-3 text-xs text-slate-500 max-w-xs truncate">{d.resumo || 'Sem observações'}</td>
+                          <td className="px-4 py-3 text-xs text-slate-500 dark:text-slate-400 max-w-xs truncate">{d.resumo || 'Sem observações'}</td>
                           <td className="px-4 py-3 text-xs text-right space-x-3">
                             <button 
                               onClick={() => {
@@ -6897,7 +6897,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                                 });
                                 setShowDesempenhoModal(true);
                               }}
-                              className="text-indigo-600 font-black hover:underline cursor-pointer"
+                              className="text-indigo-600 dark:text-indigo-400 font-black hover:underline cursor-pointer"
                             >
                               Editar
                             </button>
@@ -6924,56 +6924,56 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
       {/* 9. JURÍDICO & COMPLIANCE TAB */}
       {activeTab === 'juridico' && (
         <div className="space-y-6 animate-entrance">
-          <div className="bg-white p-6 rounded-2.5xl border border-slate-200/80 shadow-xs">
-            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-slate-100 pb-5 mb-6">
+          <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs">
+            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-slate-100 dark:border-slate-800 pb-5 mb-6">
               <div>
-                <span className="text-[10px] bg-indigo-100/70 border border-indigo-200 text-indigo-700 font-extrabold px-2.5 py-1 rounded-full uppercase tracking-wider">
+                <span className="text-[10px] bg-indigo-100/70 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800/70 text-indigo-700 dark:text-indigo-300 font-extrabold px-2.5 py-1 rounded-full uppercase tracking-wider">
                   Compliance & Jurídico
                 </span>
-                <h3 className="text-lg font-black text-slate-800 flex items-center gap-2 mt-2">
-                  <Scale className="text-indigo-600" size={22} /> Controle de Contratos & Contencioso Trabalhista
+                <h3 className="text-lg font-black text-slate-800 dark:text-slate-100 flex items-center gap-2 mt-2">
+                  <Scale className="text-indigo-600 dark:text-indigo-400" size={22} /> Controle de Contratos & Contencioso Trabalhista
                 </h3>
-                <p className="text-xs text-slate-500 mt-1">
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
                   Gerenciamento preventivo e estratégico de contratos de trabalho, termos de voluntariado, termos clericais e acompanhamento de processos judiciais de RH.
                 </p>
               </div>
 
               {/* Quick statistics for Juridico */}
               <div className="flex gap-4">
-                <div className="bg-slate-50 p-2.5 px-4 rounded-xl border border-slate-150">
+                <div className="bg-slate-50 dark:bg-slate-800/50 p-2.5 px-4 rounded-xl border border-slate-200 dark:border-slate-800">
                   <span className="text-[9px] text-slate-400 font-bold uppercase block">Contratos Vigentes</span>
-                  <span className="text-sm font-black text-slate-700">{contratos.filter(c => c.status === 'ativo').length} ativos</span>
+                  <span className="text-sm font-black text-slate-700 dark:text-slate-200">{contratos.filter(c => c.status === 'ativo').length} ativos</span>
                 </div>
-                <div className="bg-amber-50 p-2.5 px-4 rounded-xl border border-amber-150">
+                <div className="bg-amber-50 dark:bg-amber-950/40 p-2.5 px-4 rounded-xl border border-amber-200 dark:border-amber-800/70">
                   <span className="text-[9px] text-amber-500 font-bold uppercase block">Processos Ativos</span>
-                  <span className="text-sm font-black text-amber-700">{processos.filter(p => p.status === 'andamento').length} em curso</span>
+                  <span className="text-sm font-black text-amber-700 dark:text-amber-300">{processos.filter(p => p.status === 'andamento').length} em curso</span>
                 </div>
               </div>
             </div>
 
             {/* Inner Subtabs */}
-            <div className="flex border-b border-slate-200 mb-6 space-x-6 overflow-x-auto hide-scrollbar">
+            <div className="flex border-b border-slate-200 dark:border-slate-800 mb-6 space-x-6 overflow-x-auto hide-scrollbar">
               <button 
                 onClick={() => setJuridicoActiveTab('contratos')}
-                className={`pb-3 text-xs font-black uppercase tracking-wider transition-all border-b-2 whitespace-nowrap cursor-pointer ${juridicoActiveTab === 'contratos' ? 'border-indigo-600 text-indigo-700' : 'border-transparent text-slate-400 hover:text-slate-600'}`}
+                className={`pb-3 text-xs font-black uppercase tracking-wider transition-all border-b-2 whitespace-nowrap cursor-pointer ${juridicoActiveTab === 'contratos' ? 'border-indigo-600 text-indigo-700 dark:text-indigo-300' : 'border-transparent text-slate-400 hover:text-slate-600'}`}
               >
                 Contratos & Termos Aditivos
               </button>
               <button 
                 onClick={() => setJuridicoActiveTab('processos')}
-                className={`pb-3 text-xs font-black uppercase tracking-wider transition-all border-b-2 whitespace-nowrap cursor-pointer ${juridicoActiveTab === 'processos' ? 'border-indigo-600 text-indigo-700' : 'border-transparent text-slate-400 hover:text-slate-600'}`}
+                className={`pb-3 text-xs font-black uppercase tracking-wider transition-all border-b-2 whitespace-nowrap cursor-pointer ${juridicoActiveTab === 'processos' ? 'border-indigo-600 text-indigo-700 dark:text-indigo-300' : 'border-transparent text-slate-400 hover:text-slate-600'}`}
               >
                 Processos & Demandas Judiciais
               </button>
               <button 
                 onClick={() => setJuridicoActiveTab('rescisao_simulador')}
-                className={`pb-3 text-xs font-black uppercase tracking-wider transition-all border-b-2 whitespace-nowrap cursor-pointer flex items-center gap-1.5 ${juridicoActiveTab === 'rescisao_simulador' ? 'border-indigo-600 text-indigo-700' : 'border-transparent text-slate-400 hover:text-slate-600'}`}
+                className={`pb-3 text-xs font-black uppercase tracking-wider transition-all border-b-2 whitespace-nowrap cursor-pointer flex items-center gap-1.5 ${juridicoActiveTab === 'rescisao_simulador' ? 'border-indigo-600 text-indigo-700 dark:text-indigo-300' : 'border-transparent text-slate-400 hover:text-slate-600'}`}
               >
                 <Calculator size={14} /> Simulador de Rescisão (TRCT)
               </button>
               <button 
                 onClick={() => setJuridicoActiveTab('base_juridica')}
-                className={`pb-3 text-xs font-black uppercase tracking-wider transition-all border-b-2 whitespace-nowrap cursor-pointer ${juridicoActiveTab === 'base_juridica' ? 'border-indigo-600 text-indigo-700' : 'border-transparent text-slate-400 hover:text-slate-600'}`}
+                className={`pb-3 text-xs font-black uppercase tracking-wider transition-all border-b-2 whitespace-nowrap cursor-pointer ${juridicoActiveTab === 'base_juridica' ? 'border-indigo-600 text-indigo-700 dark:text-indigo-300' : 'border-transparent text-slate-400 hover:text-slate-600'}`}
               >
                 Base de Apoio Jurídico & Prevenção
               </button>
@@ -6982,7 +6982,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
             {/* 9a. SUBTAB CONTRATOS & TERMOS */}
             {juridicoActiveTab === 'contratos' && (
               <div className="space-y-4 animate-in fade-in duration-300">
-                <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 bg-slate-50 p-4 rounded-xl border border-slate-150">
+                <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 bg-slate-50 dark:bg-slate-800/50 p-4 rounded-xl border border-slate-200 dark:border-slate-800">
                   <div className="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
                     <div className="relative w-full sm:w-64">
                       <Search className="absolute left-2.5 top-2.5 text-slate-400" size={14} />
@@ -6991,13 +6991,13 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                         placeholder="Buscar contrato ou colaborador..."
                         value={contratoSearch}
                         onChange={(e) => setContratoSearch(e.target.value)}
-                        className="w-full bg-white border border-slate-200 rounded-lg pl-8 pr-3 py-1.5 text-xs text-slate-700 outline-hidden"
+                        className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg pl-8 pr-3 py-1.5 text-xs text-slate-700 dark:text-slate-200 outline-hidden"
                       />
                     </div>
                     <select
                       value={contratoStatusFilter}
                       onChange={(e: any) => setContratoStatusFilter(e.target.value)}
-                      className="bg-white border border-slate-205 rounded-lg px-2.5 py-1.5 text-xs text-slate-600 font-semibold cursor-pointer outline-hidden"
+                      className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-slate-600 dark:text-slate-300 font-semibold cursor-pointer outline-hidden"
                     >
                       <option value="todos">Todos os Status</option>
                       <option value="ativo">Vigente / Ativo</option>
@@ -7028,10 +7028,10 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                   </button>
                 </div>
 
-                <div className="border border-slate-200 rounded-xl overflow-hidden shadow-xs bg-white">
+                <div className="border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-xs bg-white dark:bg-slate-900">
                   <div className="overflow-x-auto">
                     <table className="w-full text-sm text-left">
-                      <thead className="bg-[#f8fafc] border-b border-slate-200 text-slate-600">
+                      <thead className="bg-[#f8fafc] border-b border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300">
                         <tr>
                           <th className="px-4 py-3 font-semibold text-xs uppercase tracking-wider">Título do Termo</th>
                           <th className="px-4 py-3 font-semibold text-xs uppercase tracking-wider">Tipo</th>
@@ -7056,42 +7056,42 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                           .map((c) => {
                             const linkedColab = colaboradores.find(col => col.id === c.colaborador_id);
                             return (
-                              <tr key={c.id} className="border-b border-slate-100 hover:bg-slate-50 transition-colors">
-                                <td className="px-4 py-3 font-bold text-slate-800 text-xs">
+                              <tr key={c.id} className="border-b border-slate-100 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+                                <td className="px-4 py-3 font-bold text-slate-800 dark:text-slate-100 text-xs">
                                   {c.titulo}
                                 </td>
-                                <td className="px-4 py-3 text-slate-650 text-xs font-semibold">
+                                <td className="px-4 py-3 text-slate-600 dark:text-slate-300 text-xs font-semibold">
                                   {c.tipo}
                                 </td>
                                 <td className="px-4 py-3 text-xs">
                                   {linkedColab ? (
                                     <div className="flex flex-col">
-                                      <span className="font-bold text-indigo-650">{linkedColab.nome}</span>
-                                      <span className="text-[10px] text-slate-450 uppercase">{linkedColab.cargo || 'Funcionário'}</span>
+                                      <span className="font-bold text-indigo-600 dark:text-indigo-400">{linkedColab.nome}</span>
+                                      <span className="text-[10px] text-slate-400 uppercase">{linkedColab.cargo || 'Funcionário'}</span>
                                     </div>
                                   ) : (
                                     <span className="text-slate-400 italic">Termo Geral / Coletivo</span>
                                   )}
                                 </td>
-                                <td className="px-4 py-3 text-slate-600 text-xs font-mono">
+                                <td className="px-4 py-3 text-slate-600 dark:text-slate-300 text-xs font-mono">
                                   {c.data_inicio ? new Date(c.data_inicio).toLocaleDateString('pt-BR') : '-'}
                                   {c.data_fim && ` até ${new Date(c.data_fim).toLocaleDateString('pt-BR')}`}
                                 </td>
-                                <td className="px-4 py-3 text-right text-slate-700 font-mono text-xs font-black">
-                                  {c.valor > 0 ? formatBRL(c.valor) : <span className="text-slate-400 px-2 py-0.5 bg-slate-50 border border-slate-150 rounded text-[9px]">ISENTO</span>}
+                                <td className="px-4 py-3 text-right text-slate-700 dark:text-slate-200 font-mono text-xs font-black">
+                                  {c.valor > 0 ? formatBRL(c.valor) : <span className="text-slate-400 px-2 py-0.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded text-[9px]">ISENTO</span>}
                                 </td>
                                 <td className="px-4 py-3 text-center">
                                   <span className={`text-[9px] px-2 py-1 rounded-full font-black uppercase tracking-wider ${
-                                    c.status === 'ativo' ? 'bg-emerald-50 text-emerald-700 border border-emerald-250/50' : 
-                                    c.status === 'rascunho' ? 'bg-amber-50 text-amber-700 border border-amber-200' : 
-                                    'bg-rose-50 text-rose-700 border border-rose-200'
+                                    c.status === 'ativo' ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-300/50 dark:border-emerald-800/70' : 
+                                    c.status === 'rascunho' ? 'bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800/70' : 
+                                    'bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800/70'
                                   }`}>
                                     {c.status === 'ativo' ? 'Vigente' : c.status === 'rascunho' ? 'Rascunho' : 'Expirado'}
                                   </span>
                                 </td>
                                 <td className="px-4 py-3 text-center">
                                   {c.assinado_digital ? (
-                                    <span className="text-xs text-emerald-605 font-bold flex items-center justify-center gap-1">
+                                    <span className="text-xs text-emerald-600 dark:text-emerald-400 font-bold flex items-center justify-center gap-1">
                                       <CheckCircle size={12} /> Assinado por Token ICP
                                     </span>
                                   ) : (
@@ -7119,7 +7119,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                                           setPreviewOpen(true);
                                         }}
                                         title="Imprimir Termo Oficial de Voluntariado (Lei 9.608/98)"
-                                        className="p-1 px-2 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-700 font-bold text-[10px] rounded cursor-pointer transition-colors flex items-center gap-1"
+                                        className="p-1 px-2 bg-emerald-50 dark:bg-emerald-950/40 hover:bg-emerald-100 dark:hover:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800/70 text-emerald-700 dark:text-emerald-300 font-bold text-[10px] rounded cursor-pointer transition-colors flex items-center gap-1"
                                       >
                                         <Printer size={11} /> Termo Lei 9.608
                                       </button>
@@ -7130,7 +7130,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                                         setContratoForm({ ...c });
                                         setShowContratoModal(true);
                                       }}
-                                      className="p-1 px-2.5 bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-600 font-black text-[10px] rounded cursor-pointer transition-colors"
+                                      className="p-1 px-2.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 font-black text-[10px] rounded cursor-pointer transition-colors"
                                     >
                                       Editar
                                     </button>
@@ -7142,7 +7142,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                                           addToast('Contrato excluído com sucesso!', 'warning');
                                         }
                                       }}
-                                      className="p-1 text-rose-600 hover:bg-rose-50 rounded cursor-pointer transition-colors"
+                                      className="p-1 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/60 rounded cursor-pointer transition-colors"
                                     >
                                       <Trash2 size={13} />
                                     </button>
@@ -7171,11 +7171,11 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
               <div className="space-y-4 animate-in fade-in duration-300">
                 {/* Visual Alert Banner for upcoming Hearings */}
                 {processos.filter(p => p.status === 'andamento' && p.proxima_audiencia).length > 0 && (
-                  <div className="bg-amber-50/70 border border-amber-200/80 rounded-xl p-4 flex items-start gap-3">
+                  <div className="bg-amber-50/70 dark:bg-amber-950/40 border border-amber-200/80 dark:border-amber-800/70 rounded-xl p-4 flex items-start gap-3">
                     <ShieldAlert className="text-amber-500 shrink-0 mt-0.5" size={20} />
                     <div className="flex-1">
-                      <h4 className="text-xs font-black text-amber-900 uppercase tracking-wide">Agenda de Audiências Trabalhistas</h4>
-                      <p className="text-xs text-slate-650 mt-1">
+                      <h4 className="text-xs font-black text-amber-900 dark:text-amber-200 uppercase tracking-wide">Agenda de Audiências Trabalhistas</h4>
+                      <p className="text-xs text-slate-600 dark:text-slate-300 mt-1">
                         Há audiências agendadas na Justiça do Trabalho. Mantenha os prepostos instruídos e os documentos de contra-cheque, folha de ponto e Admissão arquivados e disponíveis.
                       </p>
                       
@@ -7183,8 +7183,8 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                         {processos
                           .filter(p => p.status === 'andamento' && p.proxima_audiencia)
                           .map((p, ix) => (
-                            <span key={p.id || ix} className="text-[10px] bg-white border border-amber-250 text-slate-700 px-3 py-1 rounded-md font-bold">
-                              🔍 Proc. {p.numero} - Audiência de Instrução: <b className="text-amber-700">{p.proxima_audiencia}</b>
+                            <span key={p.id || ix} className="text-[10px] bg-white dark:bg-slate-900 border border-amber-300 dark:border-amber-800/70 text-slate-700 dark:text-slate-200 px-3 py-1 rounded-md font-bold">
+                              🔍 Proc. {p.numero} - Audiência de Instrução: <b className="text-amber-700 dark:text-amber-300">{p.proxima_audiencia}</b>
                             </span>
                           ))
                         }
@@ -7193,7 +7193,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                   </div>
                 )}
 
-                <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 bg-slate-50 p-4 rounded-xl border border-slate-150">
+                <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 bg-slate-50 dark:bg-slate-800/50 p-4 rounded-xl border border-slate-200 dark:border-slate-800">
                   <div className="relative w-full sm:w-80">
                     <Search className="absolute left-2.5 top-2.5 text-slate-400" size={14} />
                     <input 
@@ -7201,7 +7201,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                       placeholder="Filtrar processos por número ou autor..."
                       value={processoSearch}
                       onChange={(e) => setProcessoSearch(e.target.value)}
-                      className="w-full bg-white border border-slate-200 rounded-lg pl-8 pr-3 py-1.5 text-xs text-slate-700 outline-hidden"
+                      className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg pl-8 pr-3 py-1.5 text-xs text-slate-700 dark:text-slate-200 outline-hidden"
                     />
                   </div>
 
@@ -7224,16 +7224,16 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                       });
                       setShowProcessoModal(true);
                     }}
-                    className="w-full sm:w-auto px-4 py-2 bg-indigo-650 hover:bg-indigo-700 text-white text-xs font-black rounded-lg cursor-pointer flex items-center justify-center gap-2 shadow-sm border border-indigo-550 transition-colors"
+                    className="w-full sm:w-auto px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-black rounded-lg cursor-pointer flex items-center justify-center gap-2 shadow-sm border border-indigo-500 transition-colors"
                   >
                     <Plus size={14} /> Cadastrar Processo Trabalhista / Cível
                   </button>
                 </div>
 
-                <div className="border border-slate-200 rounded-xl overflow-hidden shadow-xs bg-white">
+                <div className="border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-xs bg-white dark:bg-slate-900">
                   <div className="overflow-x-auto">
                     <table className="w-full text-sm text-left">
-                      <thead className="bg-[#f8fafc] border-b border-slate-200 text-slate-600">
+                      <thead className="bg-[#f8fafc] border-b border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300">
                         <tr>
                           <th className="px-4 py-3 font-semibold text-xs uppercase tracking-wider">ID / Número Processo CNJ</th>
                           <th className="px-4 py-3 font-semibold text-xs uppercase tracking-wider">Tipo/Objeto</th>
@@ -7253,32 +7253,32 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                           })
                           .map((p) => {
                             return (
-                              <tr key={p.id} className="border-b border-slate-100 hover:bg-slate-50 transition-colors">
-                                <td className="px-4 py-3 text-xs font-black text-slate-800 font-mono">
+                              <tr key={p.id} className="border-b border-slate-100 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+                                <td className="px-4 py-3 text-xs font-black text-slate-800 dark:text-slate-100 font-mono">
                                   {p.numero}
                                 </td>
                                 <td className="px-4 py-3 text-xs">
-                                  <div className="font-bold text-slate-705">{p.titulo}</div>
+                                  <div className="font-bold text-slate-700 dark:text-slate-200">{p.titulo}</div>
                                   <div className="text-[10px] text-slate-400 uppercase font-semibold">{p.tipo === 'trabalhista' ? 'Trabalhista' : p.tipo === 'civel' ? 'Cível' : 'Outros'}</div>
                                 </td>
-                                <td className="px-4 py-3 text-xs font-semibold text-indigo-900">
+                                <td className="px-4 py-3 text-xs font-semibold text-indigo-900 dark:text-indigo-200">
                                   {p.autor}
                                 </td>
-                                <td className="px-4 py-3 text-slate-500 text-xs font-medium">
+                                <td className="px-4 py-3 text-slate-500 dark:text-slate-400 text-xs font-medium">
                                   {p.data_entrada ? new Date(p.data_entrada).toLocaleDateString('pt-BR') : '-'}
                                 </td>
-                                <td className="px-4 py-3 text-slate-600 text-xs">
-                                  <div className="line-clamp-1 italic text-slate-550 font-medium">"{p.ultima_movimentacao || 'Lançado no sistema'}"</div>
-                                  {p.proxima_audiencia && <div className="text-[10px] text-amber-600 font-black mt-0.5">Audiência: {p.proxima_audiencia}</div>}
+                                <td className="px-4 py-3 text-slate-600 dark:text-slate-300 text-xs">
+                                  <div className="line-clamp-1 italic text-slate-500 dark:text-slate-400 font-medium">"{p.ultima_movimentacao || 'Lançado no sistema'}"</div>
+                                  {p.proxima_audiencia && <div className="text-[10px] text-amber-600 dark:text-amber-400 font-black mt-0.5">Audiência: {p.proxima_audiencia}</div>}
                                 </td>
-                                <td className="px-4 py-3 text-right font-mono text-xs font-semibold text-slate-705">
+                                <td className="px-4 py-3 text-right font-mono text-xs font-semibold text-slate-700 dark:text-slate-200">
                                   {formatBRL(p.valor_causa)}
                                 </td>
                                 <td className="px-4 py-3 text-center">
                                   <span className={`text-[9px] px-2.5 py-1 rounded-full font-black uppercase tracking-wider ${
-                                    p.status === 'andamento' ? 'bg-amber-50 text-amber-700 border border-amber-250/65' : 
-                                    p.status === 'acordo' ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 
-                                    'bg-indigo-50 text-indigo-700 border border-indigo-200'
+                                    p.status === 'andamento' ? 'bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border border-amber-300/65 dark:border-amber-800/70' : 
+                                    p.status === 'acordo' ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/70' : 
+                                    'bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800/70'
                                   }`}>
                                     {p.status === 'andamento' ? 'Instrução' : p.status === 'acordo' ? 'Conciliado' : 'Arquivado'}
                                   </span>
@@ -7291,14 +7291,14 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                                         setProcessoForm({ ...p });
                                         setShowProcessoModal(true);
                                       }}
-                                      className="p-1 px-2.5 bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-600 font-black text-[10px] rounded cursor-pointer transition-colors"
+                                      className="p-1 px-2.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 font-black text-[10px] rounded cursor-pointer transition-colors"
                                     >
                                       Editar
                                     </button>
                                     <button
                                       onClick={() => handleConsultarProcessoIA(p)}
                                       disabled={isSearchingProcessoId === p.id}
-                                      className="p-1 px-2 flex items-center justify-center bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-600 font-black text-[10px] rounded cursor-pointer transition-colors disabled:opacity-50"
+                                      className="p-1 px-2 flex items-center justify-center bg-indigo-50 dark:bg-indigo-950/40 hover:bg-indigo-100 dark:hover:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800/70 text-indigo-600 dark:text-indigo-400 font-black text-[10px] rounded cursor-pointer transition-colors disabled:opacity-50"
                                     >
                                       {isSearchingProcessoId === p.id ? <Sparkles className="animate-spin" size={13} /> : <Search size={13} className="mr-0.5" />} Jusbrasil IA
                                     </button>
@@ -7310,7 +7310,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                                           addToast('Ficha processual excluída!', 'info');
                                         }
                                       }}
-                                      className="p-1 text-rose-600 hover:bg-rose-50 rounded cursor-pointer transition-colors"
+                                      className="p-1 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/60 rounded cursor-pointer transition-colors"
                                     >
                                       <Trash2 size={13} />
                                     </button>
@@ -7339,55 +7339,55 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
               <div className="space-y-6 animate-in fade-in duration-300">
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                   
-                  <div className="bg-slate-50 border border-slate-200 p-5 rounded-2xl hover:shadow-md transition-all">
-                    <span className="p-2.5 bg-blue-50 text-blue-600 rounded-xl inline-block mb-3 border border-blue-150">
+                  <div className="bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 p-5 rounded-2xl hover:shadow-md transition-all">
+                    <span className="p-2.5 bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 rounded-xl inline-block mb-3 border border-blue-200 dark:border-blue-800/70">
                       <BookOpen size={18} />
                     </span>
-                    <h4 className="text-xs font-black text-slate-800 uppercase tracking-widest">Contratos Admissão CLT</h4>
-                    <p className="text-[11px] text-slate-500 mt-2 leading-relaxed">
+                    <h4 className="text-xs font-black text-slate-800 dark:text-slate-100 uppercase tracking-widest">Contratos Admissão CLT</h4>
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-2 leading-relaxed">
                       A admissão sob regime CLT exige a assinatura da Carteira de Trabalho Digital até o dia anterior ao início do serviço. Sempre verifique as convenções coletivas de salários mínimos profissionais e pisos locais.
                     </p>
-                    <div className="mt-4 pt-3.5 border-t border-slate-200/80 flex justify-between items-center text-[10px] text-indigo-600 font-extrabold uppercase">
+                    <div className="mt-4 pt-3.5 border-t border-slate-200/80 dark:border-slate-800 flex justify-between items-center text-[10px] text-indigo-600 dark:text-indigo-400 font-extrabold uppercase">
                       <span>Art. 29 CLT Compliance</span>
-                      <span className="text-slate-450 text-[9px] font-semibold">Atualizado eSocial</span>
+                      <span className="text-slate-400 text-[9px] font-semibold">Atualizado eSocial</span>
                     </div>
                   </div>
 
-                  <div className="bg-slate-50 border border-slate-200 p-5 rounded-2xl hover:shadow-md transition-all">
-                    <span className="p-2.5 bg-emerald-50 text-emerald-600 rounded-xl inline-block mb-3 border border-emerald-150">
+                  <div className="bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 p-5 rounded-2xl hover:shadow-md transition-all">
+                    <span className="p-2.5 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 rounded-xl inline-block mb-3 border border-emerald-200 dark:border-emerald-800/70">
                       <UserCheck size={18} />
                     </span>
-                    <h4 className="text-xs font-black text-slate-800 uppercase tracking-widest">Lei do Trabalho Voluntário</h4>
-                    <p className="text-[11px] text-slate-500 mt-2 leading-relaxed">
+                    <h4 className="text-xs font-black text-slate-800 dark:text-slate-100 uppercase tracking-widest">Lei do Trabalho Voluntário</h4>
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-2 leading-relaxed">
                       Conforme a Lei nº 9.608/98, o trabalho voluntário eclesiástico deve possuir um Termo de Adesão assinado com regras rígidas, sob pena de restar caracterizado vínculo de trabalho de emprego convencional com multas severas.
                     </p>
-                    <div className="mt-4 pt-3.5 border-t border-slate-200/80 flex justify-between items-center text-[10px] text-emerald-600 font-extrabold uppercase">
+                    <div className="mt-4 pt-3.5 border-t border-slate-200/80 dark:border-slate-800 flex justify-between items-center text-[10px] text-emerald-600 dark:text-emerald-400 font-extrabold uppercase">
                       <span>Lei Geral 9.608/1998</span>
-                      <span className="text-slate-450 text-[9px] font-semibold">Modelo Voluntariado</span>
+                      <span className="text-slate-400 text-[9px] font-semibold">Modelo Voluntariado</span>
                     </div>
                   </div>
 
-                  <div className="bg-slate-50 border border-slate-200 p-5 rounded-2xl hover:shadow-md transition-all col-span-1 md:col-span-2 lg:col-span-1">
-                    <span className="p-2.5 bg-pink-50 text-pink-600 rounded-xl inline-block mb-3 border border-pink-150">
+                  <div className="bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 p-5 rounded-2xl hover:shadow-md transition-all col-span-1 md:col-span-2 lg:col-span-1">
+                    <span className="p-2.5 bg-pink-50 dark:bg-pink-950/40 text-pink-600 dark:text-pink-400 rounded-xl inline-block mb-3 border border-pink-200 dark:border-pink-800/70">
                       <Shield size={18} />
                     </span>
-                    <h4 className="text-xs font-black text-slate-800 uppercase tracking-widest">Imunidades do Clero / eSocial</h4>
-                    <p className="text-[11px] text-slate-500 mt-2 leading-relaxed">
+                    <h4 className="text-xs font-black text-slate-800 dark:text-slate-100 uppercase tracking-widest">Imunidades do Clero / eSocial</h4>
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-2 leading-relaxed">
                       O ministro de confissão religiosa (pastores, padres, clérigos) é segurado obrigatório da Previdência Social mas é isento de encargos patronais previdenciários e cota de 20%, desde que a atividade seja estritamente sacerdotal.
                     </p>
-                    <div className="mt-4 pt-3.5 border-t border-slate-200/80 flex justify-between items-center text-[10px] text-pink-600 font-extrabold uppercase">
+                    <div className="mt-4 pt-3.5 border-t border-slate-200/80 dark:border-slate-800 flex justify-between items-center text-[10px] text-pink-600 dark:text-pink-400 font-extrabold uppercase">
                       <span>eSocial Categoria Código 701</span>
-                      <span className="text-slate-450 text-[9px] font-semibold">Clero & Estatutos</span>
+                      <span className="text-slate-400 text-[9px] font-semibold">Clero & Estatutos</span>
                     </div>
                   </div>
 
                 </div>
 
-                <div className="bg-indigo-50/55 border border-indigo-150 rounded-xl p-5">
-                  <h4 className="text-xs font-black text-slate-800 uppercase tracking-wide flex items-center gap-1.5 mb-2">
-                    <Info size={16} className="text-indigo-600" /> Diretriz de Boas Práticas Preventivas GIPP
+                <div className="bg-indigo-50/55 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800/70 rounded-xl p-5">
+                  <h4 className="text-xs font-black text-slate-800 dark:text-slate-100 uppercase tracking-wide flex items-center gap-1.5 mb-2">
+                    <Info size={16} className="text-indigo-600 dark:text-indigo-400" /> Diretriz de Boas Práticas Preventivas GIPP
                   </h4>
-                  <ul className="text-[11px] text-slate-600 space-y-2 list-disc pl-4 leading-relaxed font-medium">
+                  <ul className="text-[11px] text-slate-600 dark:text-slate-300 space-y-2 list-disc pl-4 leading-relaxed font-medium">
                     <li>Sempre colha a folha de ponto mensalmente por canais biométricos, folha física assinada ou sistema digital autorizado pelo MTE (Portaria 671).</li>
                     <li>O controle integrado de pagamento no DP exporta e cruza dados das horas trabalhadas, protegendo o patrimônio corporativo contra questionamentos em 100% de precisão jurídica.</li>
                     <li>Acordos judiciais amigáveis e homologações devem ser arquivados em conjunto com a ficha cadastral do eSocial do colaborador correspondente para consolidação na DCTFWeb.</li>
@@ -7415,9 +7415,9 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
 
               return (
                 <div className="space-y-6 animate-in fade-in duration-300">
-                  <div className="bg-amber-50/60 border border-amber-200/80 p-4 rounded-xl flex items-start gap-3">
-                    <AlertCircle size={20} className="text-amber-600 shrink-0 mt-0.5" />
-                    <div className="text-xs text-amber-900">
+                  <div className="bg-amber-50/60 dark:bg-amber-950/40 border border-amber-200/80 dark:border-amber-800/70 p-4 rounded-xl flex items-start gap-3">
+                    <AlertCircle size={20} className="text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
+                    <div className="text-xs text-amber-900 dark:text-amber-200">
                       <span className="font-black uppercase tracking-wider block mb-0.5">
                         Simulador Oficial de TRCT (Termo de Rescisão de Contrato de Trabalho)
                       </span>
@@ -7427,13 +7427,13 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
 
                   <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                     {/* PARÂMETROS DO CÁLCULO */}
-                    <div className="lg:col-span-1 bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-4">
-                      <h4 className="text-xs font-black text-slate-800 uppercase tracking-wider flex items-center gap-1.5 pb-2 border-b border-slate-200">
-                        <Calculator size={15} className="text-indigo-600" /> Parâmetros da Demissão
+                    <div className="lg:col-span-1 bg-slate-50 dark:bg-slate-800/50 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-4">
+                      <h4 className="text-xs font-black text-slate-800 dark:text-slate-100 uppercase tracking-wider flex items-center gap-1.5 pb-2 border-b border-slate-200 dark:border-slate-800">
+                        <Calculator size={15} className="text-indigo-600 dark:text-indigo-400" /> Parâmetros da Demissão
                       </h4>
 
                       <div>
-                        <label className="block text-[11px] font-bold text-slate-600 mb-1">Selecionar Funcionário CLT</label>
+                        <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">Selecionar Funcionário CLT</label>
                         <select
                           value={selectedColab?.id || ''}
                           onChange={(e) => {
@@ -7444,7 +7444,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                               setRescisaoForm(prev => ({ ...prev, dataAdmissao: found.admissao }));
                             }
                           }}
-                          className="w-full bg-white border border-slate-300 rounded-lg p-2 text-xs font-semibold text-slate-700 outline-hidden cursor-pointer"
+                          className="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg p-2 text-xs font-semibold text-slate-700 dark:text-slate-200 outline-hidden cursor-pointer"
                         >
                           {cltColabs.map((c: any) => (
                             <option key={c.id} value={c.id}>
@@ -7459,31 +7459,31 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
 
                       <div className="grid grid-cols-2 gap-3">
                         <div>
-                          <label className="block text-[10px] font-bold text-slate-500 mb-1 uppercase">Data de Admissão</label>
+                          <label className="block text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-1 uppercase">Data de Admissão</label>
                           <input 
                             type="date"
                             value={dtAdm}
                             onChange={(e) => setRescisaoForm({ ...rescisaoForm, dataAdmissao: e.target.value })}
-                            className="w-full bg-white border border-slate-300 rounded-lg p-2 text-xs font-mono text-slate-700 outline-hidden"
+                            className="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg p-2 text-xs font-mono text-slate-700 dark:text-slate-200 outline-hidden"
                           />
                         </div>
                         <div>
-                          <label className="block text-[10px] font-bold text-slate-500 mb-1 uppercase">Data de Demissão</label>
+                          <label className="block text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-1 uppercase">Data de Demissão</label>
                           <input 
                             type="date"
                             value={rescisaoForm.dataDemissao}
                             onChange={(e) => setRescisaoForm({ ...rescisaoForm, dataDemissao: e.target.value })}
-                            className="w-full bg-white border border-slate-300 rounded-lg p-2 text-xs font-mono text-slate-700 outline-hidden"
+                            className="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg p-2 text-xs font-mono text-slate-700 dark:text-slate-200 outline-hidden"
                           />
                         </div>
                       </div>
 
                       <div>
-                        <label className="block text-[11px] font-bold text-slate-600 mb-1">Motivo do Desligamento</label>
+                        <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">Motivo do Desligamento</label>
                         <select
                           value={rescisaoForm.motivo}
                           onChange={(e: any) => setRescisaoForm({ ...rescisaoForm, motivo: e.target.value })}
-                          className="w-full bg-white border border-slate-300 rounded-lg p-2 text-xs font-semibold text-slate-700 outline-hidden cursor-pointer"
+                          className="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg p-2 text-xs font-semibold text-slate-700 dark:text-slate-200 outline-hidden cursor-pointer"
                         >
                           <option value="sem_justa_causa">Dispensa Sem Justa Causa (Iniciativa da Igreja)</option>
                           <option value="pedido_demissao">Pedido de Demissão (Iniciativa do Empregado)</option>
@@ -7493,11 +7493,11 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                       </div>
 
                       <div>
-                        <label className="block text-[11px] font-bold text-slate-600 mb-1">Modalidade do Aviso Prévio</label>
+                        <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">Modalidade do Aviso Prévio</label>
                         <select
                           value={rescisaoForm.avisoPrevio}
                           onChange={(e: any) => setRescisaoForm({ ...rescisaoForm, avisoPrevio: e.target.value })}
-                          className="w-full bg-white border border-slate-300 rounded-lg p-2 text-xs font-semibold text-slate-700 outline-hidden cursor-pointer"
+                          className="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg p-2 text-xs font-semibold text-slate-700 dark:text-slate-200 outline-hidden cursor-pointer"
                         >
                           <option value="indenizado">Aviso Prévio Indenizado (Pago na rescisão)</option>
                           <option value="trabalhado">Aviso Prévio Trabalhado (Cumprido em serviço)</option>
@@ -7506,14 +7506,14 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                       </div>
 
                       <div>
-                        <label className="block text-[11px] font-bold text-slate-600 mb-1">Saldo de FGTS para Multa Rescisória (R$)</label>
+                        <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">Saldo de FGTS para Multa Rescisória (R$)</label>
                         <input 
                           type="number"
                           step="0.01"
                           value={rescisaoForm.saldoFgtsAcumulado}
                           onChange={(e) => setRescisaoForm({ ...rescisaoForm, saldoFgtsAcumulado: parseFloat(e.target.value) || 0 })}
                           placeholder="Saldo extrato conectividade social"
-                          className="w-full bg-white border border-slate-300 rounded-lg p-2 text-xs font-semibold text-slate-700 outline-hidden"
+                          className="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg p-2 text-xs font-semibold text-slate-700 dark:text-slate-200 outline-hidden"
                         />
                       </div>
 
@@ -7523,9 +7523,9 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                             type="checkbox"
                             checked={rescisaoForm.feriasVencidas}
                             onChange={(e) => setRescisaoForm({ ...rescisaoForm, feriasVencidas: e.target.checked })}
-                            className="rounded border-slate-300 text-indigo-600 w-4 h-4 cursor-pointer"
+                            className="rounded border-slate-300 dark:border-slate-700 text-indigo-600 dark:text-indigo-400 w-4 h-4 cursor-pointer"
                           />
-                          <span className="text-xs font-bold text-slate-700">Possui 1 período de Férias Vencidas completo</span>
+                          <span className="text-xs font-bold text-slate-700 dark:text-slate-200">Possui 1 período de Férias Vencidas completo</span>
                         </label>
                       </div>
 
@@ -7556,103 +7556,103 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                     <div className="lg:col-span-2 space-y-4">
                       {/* CARD RESUMO RÁPIDO */}
                       <div className="grid grid-cols-3 gap-3">
-                        <div className="bg-emerald-50 border border-emerald-200 p-4 rounded-xl">
-                          <span className="text-[10px] font-bold text-emerald-600 uppercase block">Total de Proventos</span>
-                          <span className="text-lg font-black text-emerald-700">{formatBRL(resultado.totalProventos)}</span>
-                          <span className="text-[10px] text-emerald-600 block mt-0.5">Saldo, férias, 13º e aviso</span>
+                        <div className="bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70 p-4 rounded-xl">
+                          <span className="text-[10px] font-bold text-emerald-600 dark:text-emerald-400 uppercase block">Total de Proventos</span>
+                          <span className="text-lg font-black text-emerald-700 dark:text-emerald-300">{formatBRL(resultado.totalProventos)}</span>
+                          <span className="text-[10px] text-emerald-600 dark:text-emerald-400 block mt-0.5">Saldo, férias, 13º e aviso</span>
                         </div>
-                        <div className="bg-rose-50 border border-rose-200 p-4 rounded-xl">
-                          <span className="text-[10px] font-bold text-rose-600 uppercase block">Total de Descontos</span>
-                          <span className="text-lg font-black text-rose-700">{formatBRL(resultado.totalDescontos)}</span>
-                          <span className="text-[10px] text-rose-600 block mt-0.5">INSS rescisório oficial</span>
+                        <div className="bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/70 p-4 rounded-xl">
+                          <span className="text-[10px] font-bold text-rose-600 dark:text-rose-400 uppercase block">Total de Descontos</span>
+                          <span className="text-lg font-black text-rose-700 dark:text-rose-300">{formatBRL(resultado.totalDescontos)}</span>
+                          <span className="text-[10px] text-rose-600 dark:text-rose-400 block mt-0.5">INSS rescisório oficial</span>
                         </div>
-                        <div className="bg-indigo-50 border border-indigo-200 p-4 rounded-xl">
-                          <span className="text-[10px] font-bold text-indigo-600 uppercase block">Líquido a Pagar (TRCT)</span>
-                          <span className="text-lg font-black text-indigo-800">{formatBRL(resultado.valorLiquidoRescisao)}</span>
-                          <span className="text-[10px] text-indigo-600 block mt-0.5">Prazo de 10 dias corridos</span>
+                        <div className="bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800/70 p-4 rounded-xl">
+                          <span className="text-[10px] font-bold text-indigo-600 dark:text-indigo-400 uppercase block">Líquido a Pagar (TRCT)</span>
+                          <span className="text-lg font-black text-indigo-800 dark:text-indigo-300">{formatBRL(resultado.valorLiquidoRescisao)}</span>
+                          <span className="text-[10px] text-indigo-600 dark:text-indigo-400 block mt-0.5">Prazo de 10 dias corridos</span>
                         </div>
                       </div>
 
                       {/* TABELA DISCRIMINADA */}
-                      <div className="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-xs">
-                        <div className="p-3 bg-slate-50 border-b border-slate-200 flex justify-between items-center">
-                          <span className="text-xs font-black text-slate-700 uppercase tracking-wider">
+                      <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-xs">
+                        <div className="p-3 bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-800 flex justify-between items-center">
+                          <span className="text-xs font-black text-slate-700 dark:text-slate-200 uppercase tracking-wider">
                             Discriminação das Verbas Rescisórias (Art. 477 CLT)
                           </span>
-                          <span className="text-[10px] font-bold text-slate-500">
+                          <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400">
                             Dias de Aviso Lei 12.506: <b>{resultado.diasAvisoIndenizado} dias</b>
                           </span>
                         </div>
 
-                        <div className="divide-y divide-slate-100 text-xs">
-                          <div className="p-3 flex justify-between items-center hover:bg-slate-50">
+                        <div className="divide-y divide-slate-100 dark:divide-slate-800 text-xs">
+                          <div className="p-3 flex justify-between items-center hover:bg-slate-50 dark:hover:bg-slate-800">
                             <div>
-                              <span className="font-bold text-slate-800">Saldo de Salário</span>
+                              <span className="font-bold text-slate-800 dark:text-slate-100">Saldo de Salário</span>
                               <span className="text-[10px] text-slate-400 block">{resultado.diasTrabalhadosMes} dias proporcionais no mês do desligamento</span>
                             </div>
-                            <span className="font-mono font-bold text-slate-700">{formatBRL(resultado.saldoSalario)}</span>
+                            <span className="font-mono font-bold text-slate-700 dark:text-slate-200">{formatBRL(resultado.saldoSalario)}</span>
                           </div>
 
                           {resultado.avisoPrevioIndenizadoValor > 0 && (
-                            <div className="p-3 flex justify-between items-center hover:bg-slate-50">
+                            <div className="p-3 flex justify-between items-center hover:bg-slate-50 dark:hover:bg-slate-800">
                               <div>
-                                <span className="font-bold text-slate-800">Aviso Prévio Indenizado</span>
+                                <span className="font-bold text-slate-800 dark:text-slate-100">Aviso Prévio Indenizado</span>
                                 <span className="text-[10px] text-slate-400 block">Proporcionalidade Lei nº 12.506/2011 ({resultado.diasAvisoIndenizado} dias apurados)</span>
                               </div>
-                              <span className="font-mono font-bold text-slate-700">{formatBRL(resultado.avisoPrevioIndenizadoValor)}</span>
+                              <span className="font-mono font-bold text-slate-700 dark:text-slate-200">{formatBRL(resultado.avisoPrevioIndenizadoValor)}</span>
                             </div>
                           )}
 
-                          <div className="p-3 flex justify-between items-center hover:bg-slate-50">
+                          <div className="p-3 flex justify-between items-center hover:bg-slate-50 dark:hover:bg-slate-800">
                             <div>
-                              <span className="font-bold text-slate-800">13º Salário Proporcional Rescisório</span>
+                              <span className="font-bold text-slate-800 dark:text-slate-100">13º Salário Proporcional Rescisório</span>
                               <span className="text-[10px] text-slate-400 block">{resultado.mesesDecimoTerceiro}/12 avos de direito</span>
                             </div>
-                            <span className="font-mono font-bold text-slate-700">{formatBRL(resultado.decimoTerceiroProporcional)}</span>
+                            <span className="font-mono font-bold text-slate-700 dark:text-slate-200">{formatBRL(resultado.decimoTerceiroProporcional)}</span>
                           </div>
 
-                          <div className="p-3 flex justify-between items-center hover:bg-slate-50">
+                          <div className="p-3 flex justify-between items-center hover:bg-slate-50 dark:hover:bg-slate-800">
                             <div>
-                              <span className="font-bold text-slate-800">Férias Proporcionais + 1/3 Constitucional</span>
+                              <span className="font-bold text-slate-800 dark:text-slate-100">Férias Proporcionais + 1/3 Constitucional</span>
                               <span className="text-[10px] text-slate-400 block">{resultado.mesesFerias}/12 avos: {formatBRL(resultado.feriasProporcionais)} + 1/3 ({formatBRL(resultado.tercoFeriasProporcionais)})</span>
                             </div>
-                            <span className="font-mono font-bold text-slate-700">
+                            <span className="font-mono font-bold text-slate-700 dark:text-slate-200">
                               {formatBRL(resultado.feriasProporcionais + resultado.tercoFeriasProporcionais)}
                             </span>
                           </div>
 
                           {resultado.feriasVencidasValor > 0 && (
-                            <div className="p-3 flex justify-between items-center hover:bg-slate-50 bg-amber-50/30">
+                            <div className="p-3 flex justify-between items-center hover:bg-slate-50 dark:hover:bg-slate-800 bg-amber-50/30 dark:bg-amber-950/40">
                               <div>
-                                <span className="font-bold text-amber-900">Férias Vencidas + 1/3 Constitucional</span>
-                                <span className="text-[10px] text-amber-700 block">Período aquisitivo completo não gozado</span>
+                                <span className="font-bold text-amber-900 dark:text-amber-200">Férias Vencidas + 1/3 Constitucional</span>
+                                <span className="text-[10px] text-amber-700 dark:text-amber-300 block">Período aquisitivo completo não gozado</span>
                               </div>
-                              <span className="font-mono font-bold text-amber-900">
+                              <span className="font-mono font-bold text-amber-900 dark:text-amber-200">
                                 {formatBRL(resultado.feriasVencidasValor + resultado.tercoFeriasVencidas)}
                               </span>
                             </div>
                           )}
 
                           {resultado.inssRescisao > 0 && (
-                            <div className="p-3 flex justify-between items-center hover:bg-slate-50 bg-rose-50/30">
+                            <div className="p-3 flex justify-between items-center hover:bg-slate-50 dark:hover:bg-slate-800 bg-rose-50/30 dark:bg-rose-950/40">
                               <div>
-                                <span className="font-bold text-rose-800">Dedução INSS Rescisório</span>
-                                <span className="text-[10px] text-rose-600 block">Retenção previdenciária oficial sobre saldo e 13º</span>
+                                <span className="font-bold text-rose-800 dark:text-rose-300">Dedução INSS Rescisório</span>
+                                <span className="text-[10px] text-rose-600 dark:text-rose-400 block">Retenção previdenciária oficial sobre saldo e 13º</span>
                               </div>
-                              <span className="font-mono font-bold text-rose-700">- {formatBRL(resultado.inssRescisao)}</span>
+                              <span className="font-mono font-bold text-rose-700 dark:text-rose-300">- {formatBRL(resultado.inssRescisao)}</span>
                             </div>
                           )}
 
-                          <div className="p-3 flex justify-between items-center bg-indigo-50/50">
+                          <div className="p-3 flex justify-between items-center bg-indigo-50/50 dark:bg-indigo-950/40">
                             <div>
-                              <span className="font-bold text-indigo-900">Multa Rescisória de FGTS (Guia GRRF)</span>
-                              <span className="text-[10px] text-indigo-700 block">
+                              <span className="font-bold text-indigo-900 dark:text-indigo-200">Multa Rescisória de FGTS (Guia GRRF)</span>
+                              <span className="text-[10px] text-indigo-700 dark:text-indigo-300 block">
                                 {rescisaoForm.motivo === 'sem_justa_causa' ? '40% recolhido na CEF para saque pelo colaborador' : 
                                  rescisaoForm.motivo === 'acordo_mutuo' ? '20% de multa no acordo mútuo (Art. 484-A CLT)' : 
                                  'Isento de multa rescisória'}
                               </span>
                             </div>
-                            <span className="font-mono font-bold text-indigo-900">{formatBRL(resultado.multaFgtsValor)}</span>
+                            <span className="font-mono font-bold text-indigo-900 dark:text-indigo-200">{formatBRL(resultado.multaFgtsValor)}</span>
                           </div>
                         </div>
                       </div>
@@ -7686,7 +7686,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                 <Button 
                   variant="ghost" 
                   onClick={() => setShowColabModal(false)}
-                  className="border border-white/60 bg-white/40 hover:bg-white cursor-pointer text-xs"
+                  className="border border-white/60 dark:border-slate-800 bg-white/40 dark:bg-slate-900 hover:bg-white dark:hover:bg-slate-800 cursor-pointer text-xs"
                 >
                   Cancelar
                 </Button>
@@ -7702,14 +7702,14 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
           }
         >
           {/* Modal Tab Headers */}
-          <div className="flex border-b border-slate-200/80 mb-5 pb-0.5 overflow-x-auto gap-1 select-none scrollbar-none">
+          <div className="flex border-b border-slate-200/80 dark:border-slate-800 mb-5 pb-0.5 overflow-x-auto gap-1 select-none scrollbar-none">
             <button
               type="button"
               onClick={() => setModalSubTab('contrato')}
               className={`px-4 py-2 text-xs font-black uppercase tracking-wider border-b-2 transition-all flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
                 modalSubTab === 'contrato'
-                  ? 'border-indigo-650 text-indigo-650'
-                  : 'border-transparent text-slate-500 hover:text-slate-800'
+                  ? 'border-indigo-600 text-indigo-600 dark:text-indigo-400'
+                  : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-100'
               }`}
             >
               <Briefcase size={14} /> Contrato & Pessoal
@@ -7719,8 +7719,8 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
               onClick={() => setModalSubTab('banco')}
               className={`px-4 py-2 text-xs font-black uppercase tracking-wider border-b-2 transition-all flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
                 modalSubTab === 'banco'
-                  ? 'border-indigo-650 text-indigo-650'
-                  : 'border-transparent text-slate-500 hover:text-slate-800'
+                  ? 'border-indigo-600 text-indigo-600 dark:text-indigo-400'
+                  : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-100'
               }`}
             >
               <CreditCard size={14} /> Bancos & Impostos
@@ -7730,8 +7730,8 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
               onClick={() => setModalSubTab('igreja')}
               className={`px-4 py-2 text-xs font-black uppercase tracking-wider border-b-2 transition-all flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
                 modalSubTab === 'igreja'
-                  ? 'border-indigo-650 text-indigo-650'
-                  : 'border-transparent text-slate-500 hover:text-slate-800'
+                  ? 'border-indigo-600 text-indigo-600 dark:text-indigo-400'
+                  : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-100'
               }`}
             >
               <Building2 size={14} /> Aspectos Eclesiásticos
@@ -7741,8 +7741,8 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
               onClick={() => setModalSubTab('documentos')}
               className={`px-4 py-2 text-xs font-black uppercase tracking-wider border-b-2 transition-all flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
                 modalSubTab === 'documentos'
-                  ? 'border-indigo-650 text-indigo-650'
-                  : 'border-transparent text-slate-500 hover:text-slate-800'
+                  ? 'border-indigo-600 text-indigo-600 dark:text-indigo-400'
+                  : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-100'
               }`}
             >
               <Paperclip size={14} /> Anexos ({(colabForm.documentos || []).length})
@@ -7752,8 +7752,8 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
               onClick={() => setModalSubTab('beneficios')}
               className={`px-4 py-2 text-xs font-black uppercase tracking-wider border-b-2 transition-all flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
                 modalSubTab === 'beneficios'
-                  ? 'border-indigo-650 text-indigo-650'
-                  : 'border-transparent text-slate-500 hover:text-slate-800'
+                  ? 'border-indigo-600 text-indigo-600 dark:text-indigo-400'
+                  : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-100'
               }`}
             >
               <Sparkles size={14} className="text-amber-500" /> Benefícios Recorrentes
@@ -7763,8 +7763,8 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
               onClick={() => setModalSubTab('ferias')}
               className={`px-4 py-2 text-xs font-black uppercase tracking-wider border-b-2 transition-all flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
                 modalSubTab === 'ferias'
-                  ? 'border-indigo-650 text-indigo-650'
-                  : 'border-transparent text-slate-500 hover:text-slate-800'
+                  ? 'border-indigo-600 text-indigo-600 dark:text-indigo-400'
+                  : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-100'
               }`}
             >
               <Calendar size={14} className="text-emerald-500" /> Férias & Afastamentos
@@ -7774,8 +7774,8 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
               onClick={() => setModalSubTab('historico_salarial')}
               className={`px-4 py-2 text-xs font-black uppercase tracking-wider border-b-2 transition-all flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
                 modalSubTab === 'historico_salarial'
-                  ? 'border-indigo-650 text-indigo-650'
-                  : 'border-transparent text-slate-500 hover:text-slate-800'
+                  ? 'border-indigo-600 text-indigo-600 dark:text-indigo-400'
+                  : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-100'
               }`}
             >
               <TrendingUp size={14} className="text-indigo-500" /> Auditoria Salarial
@@ -7822,10 +7822,10 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
 
                 {/* Dynamic Regime Badge & Legal Guidance */}
                 <div className={`p-3 rounded-xl border text-xs flex items-start gap-2.5 ${
-                  colabForm.tipo === 'funcionario' ? 'bg-blue-50/70 border-blue-200 text-blue-900' :
-                  colabForm.tipo === 'pastor' ? 'bg-amber-50/70 border-amber-200 text-amber-900' :
-                  colabForm.tipo === 'colaborador' ? 'bg-emerald-50/70 border-emerald-200 text-emerald-900' :
-                  'bg-purple-50/70 border-purple-200 text-purple-900'
+                  colabForm.tipo === 'funcionario' ? 'bg-blue-50/70 dark:bg-blue-950/40 border-blue-200 dark:border-blue-800/70 text-blue-900 dark:text-blue-200' :
+                  colabForm.tipo === 'pastor' ? 'bg-amber-50/70 dark:bg-amber-950/40 border-amber-200 dark:border-amber-800/70 text-amber-900 dark:text-amber-200' :
+                  colabForm.tipo === 'colaborador' ? 'bg-emerald-50/70 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800/70 text-emerald-900 dark:text-emerald-200' :
+                  'bg-purple-50/70 dark:bg-purple-950/40 border-purple-200 dark:border-purple-800/70 text-purple-900 dark:text-purple-200'
                 }`}>
                   <ShieldCheck size={18} className="shrink-0 mt-0.5" />
                   <div>
@@ -7924,9 +7924,9 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
             {/* SUB-TAB 2: BANCO & RECOLHIMENTOS */}
             {modalSubTab === 'banco' && (
               <div className="space-y-4 animate-entrance">
-                <div className="p-4 bg-slate-50/50 rounded-2xl border border-slate-200/60 space-y-4">
-                  <p className="text-[10px] font-black text-slate-700 uppercase tracking-widest flex items-center gap-1.5">
-                    <CreditCard size={14} className="text-slate-500" /> Detalhes de Pagamento Bancário
+                <div className="p-4 bg-slate-50/50 dark:bg-slate-800/50 rounded-2xl border border-slate-200/60 dark:border-slate-800 space-y-4">
+                  <p className="text-[10px] font-black text-slate-700 dark:text-slate-200 uppercase tracking-widest flex items-center gap-1.5">
+                    <CreditCard size={14} className="text-slate-500 dark:text-slate-400" /> Detalhes de Pagamento Bancário
                   </p>
                   <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
                     <FormInput 
@@ -7960,8 +7960,8 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                   </div>
                 </div>
 
-                <div className="p-4 bg-indigo-50/30 rounded-2xl border border-indigo-100/50 space-y-3">
-                  <p className="text-[10px] font-black text-indigo-700 uppercase tracking-widest flex items-center gap-1.5">
+                <div className="p-4 bg-indigo-50/30 dark:bg-indigo-950/40 rounded-2xl border border-indigo-100/50 dark:border-indigo-800/70 space-y-3">
+                  <p className="text-[10px] font-black text-indigo-700 dark:text-indigo-300 uppercase tracking-widest flex items-center gap-1.5">
                     <CheckCircle size={14} /> Regime e Isenções Contábeis
                   </p>
                   
@@ -7972,9 +7972,9 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                         id="chk_inss" 
                         checked={colabForm.inss} 
                         onChange={(e) => setColabForm({...colabForm, inss: e.target.checked})}
-                        className="w-4 h-4 text-indigo-600 rounded-lg border-slate-300 focus:ring-indigo-500/20 cursor-pointer"
+                        className="w-4 h-4 text-indigo-600 dark:text-indigo-400 rounded-lg border-slate-300 dark:border-slate-700 focus:ring-indigo-500/20 cursor-pointer"
                       />
-                      <span className="text-xs font-bold text-slate-650 group-hover/chk:text-indigo-600 transition-colors">
+                      <span className="text-xs font-bold text-slate-600 dark:text-slate-300 group-hover/chk:text-indigo-600 transition-colors">
                         Reter recolhimento previdenciário (INSS) na Folha
                       </span>
                     </label>
@@ -7985,9 +7985,9 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                         id="chk_irpf" 
                         checked={colabForm.irpf} 
                         onChange={(e) => setColabForm({...colabForm, irpf: e.target.checked})}
-                        className="w-4 h-4 text-indigo-600 rounded-lg border-slate-300 focus:ring-indigo-500/20 cursor-pointer"
+                        className="w-4 h-4 text-indigo-600 dark:text-indigo-400 rounded-lg border-slate-300 dark:border-slate-700 focus:ring-indigo-500/20 cursor-pointer"
                       />
-                      <span className="text-xs font-bold text-slate-650 group-hover/chk:text-indigo-600 transition-colors">
+                      <span className="text-xs font-bold text-slate-600 dark:text-slate-300 group-hover/chk:text-indigo-600 transition-colors">
                         Sujeito à retenção de imposto na fonte (IRRF / CLT)
                       </span>
                     </label>
@@ -7995,13 +7995,13 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider ml-1">Observações Gerais de Vínculo</label>
+                  <label className="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider ml-1">Observações Gerais de Vínculo</label>
                   <textarea 
                     rows={2}
                     value={colabForm.observacao} 
                     onChange={(e) => setColabForm({...colabForm, observacao: e.target.value})}
                     placeholder="Instruções de contratação, acordos de bônus, convênios..."
-                    className="input-futuristic w-full rounded-2xl p-3 text-xs font-bold text-slate-700 outline-hidden focus:border-indigo-500"
+                    className="input-futuristic w-full rounded-2xl p-3 text-xs font-bold text-slate-700 dark:text-slate-200 outline-hidden focus:border-indigo-500"
                   />
                 </div>
               </div>
@@ -8010,8 +8010,8 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
             {/* SUB-TAB 3: ASPECTOS ECLESIÁSTICOS */}
             {modalSubTab === 'igreja' && (
               <div className="space-y-4 animate-entrance">
-                <div className="bg-amber-50/40 p-4 border border-amber-200/50 rounded-2xl">
-                  <p className="text-[11px] text-amber-800 font-bold leading-relaxed">
+                <div className="bg-amber-50/40 dark:bg-amber-950/40 p-4 border border-amber-200/50 dark:border-amber-800/70 rounded-2xl">
+                  <p className="text-[11px] text-amber-800 dark:text-amber-300 font-bold leading-relaxed">
                     📝 <strong>Ficha Eclesiástica Complementar:</strong> Para pastores, clérigos e voluntários com funções ministeriais na igreja, registre as informações de origem e status ministerial local de acordo com governança do ministério de capelania.
                   </p>
                 </div>
@@ -8053,13 +8053,13 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider ml-1">Histórico de Funções Eclesiásticas Anteriores</label>
+                  <label className="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider ml-1">Histórico de Funções Eclesiásticas Anteriores</label>
                   <textarea 
                     rows={3}
                     value={colabForm.funcoes_anteriores} 
                     onChange={(e) => setColabForm({...colabForm, funcoes_anteriores: e.target.value})}
                     placeholder="Liderança de mocidade, diaconato, ministração de salas teológicas, pastoreio de filiais anteriores..."
-                    className="input-futuristic w-full rounded-2xl p-3 text-xs font-bold text-slate-700 outline-hidden focus:border-indigo-500"
+                    className="input-futuristic w-full rounded-2xl p-3 text-xs font-bold text-slate-700 dark:text-slate-200 outline-hidden focus:border-indigo-500"
                   />
                 </div>
               </div>
@@ -8070,9 +8070,9 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
               <div className="space-y-5 animate-entrance">
                 
                 {/* PERFIL DE ACESSO */}
-                <div className="p-4 bg-slate-50 border border-slate-200 rounded-2xl">
-                  <label className="block text-xs font-black text-slate-700 uppercase tracking-wider mb-2 flex items-center gap-1.5">
-                    <Shield size={14} className="text-indigo-600" /> Perfil de Acesso no Sistema Corporativo
+                <div className="p-4 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-2xl">
+                  <label className="block text-xs font-black text-slate-700 dark:text-slate-200 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                    <Shield size={14} className="text-indigo-600 dark:text-indigo-400" /> Perfil de Acesso no Sistema Corporativo
                   </label>
                   <FormSelect 
                     label="Nível / Perfil de Autenticação" 
@@ -8088,13 +8088,13 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
 
                 {/* ANEXOS / DOCUMENTOS */}
                 <div className="space-y-3.5">
-                  <h4 className="text-[11px] font-black text-indigo-800 uppercase tracking-widest flex items-center gap-1.5 border-b border-indigo-100 pb-2">
+                  <h4 className="text-[11px] font-black text-indigo-800 dark:text-indigo-300 uppercase tracking-widest flex items-center gap-1.5 border-b border-indigo-100 dark:border-indigo-800/70 pb-2">
                     <Paperclip size={14} /> Anexar Contratos, recomendação e identificações
                   </h4>
 
                   {/* Attachment Form */}
-                  <div className="p-4 bg-indigo-50/20 border border-indigo-100/50 rounded-2xl space-y-3">
-                    <p className="text-[10px] text-slate-500 font-bold">
+                  <div className="p-4 bg-indigo-50/20 dark:bg-indigo-950/40 border border-indigo-100/50 dark:border-indigo-800/70 rounded-2xl space-y-3">
+                    <p className="text-[10px] text-slate-500 dark:text-slate-400 font-bold">
                       Selecione arquivos ou digite a referência oficial do arquivo físico guardado na secretaria:
                     </p>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 items-end">
@@ -8111,7 +8111,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                           <select
                             value={tempDocType}
                             onChange={(e) => setTempDocType(e.target.value)}
-                            className="w-full bg-white border border-slate-250 rounded-xl p-2.5 text-xs font-bold text-slate-700 outline-hidden focus:border-indigo-500"
+                            className="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl p-2.5 text-xs font-bold text-slate-700 dark:text-slate-200 outline-hidden focus:border-indigo-500"
                           >
                             <option value="Contrato de Trabalho">Contrato de Trabalho</option>
                             <option value="Carta de Recomendação">Carta de Recomendação</option>
@@ -8154,17 +8154,17 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                   <div className="space-y-2">
                     <label className="block text-[10px] font-black text-slate-400 uppercase tracking-wider">Documentos Arquivados ({(colabForm.documentos || []).length})</label>
                     {(colabForm.documentos || []).length === 0 ? (
-                      <div className="text-center p-6 border border-dashed border-slate-200 rounded-2xl bg-slate-50/50">
+                      <div className="text-center p-6 border border-dashed border-slate-200 dark:border-slate-800 rounded-2xl bg-slate-50/50 dark:bg-slate-800/50">
                         <p className="text-[11px] text-slate-405 font-bold">Nenhum documento anexado a este colaborador ainda.</p>
                       </div>
                     ) : (
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-[160px] overflow-y-auto pr-1">
                         {(colabForm.documentos || []).map((docFile: any) => (
-                          <div key={docFile.id} className="flex items-center justify-between p-3 bg-white border border-slate-200 rounded-xl hover:border-indigo-200 transition-colors">
+                          <div key={docFile.id} className="flex items-center justify-between p-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl hover:border-indigo-200 dark:hover:border-indigo-700 transition-colors">
                             <div className="flex items-center gap-2 overflow-hidden">
-                              <FileText size={16} className="text-indigo-600 shrink-0" />
+                              <FileText size={16} className="text-indigo-600 dark:text-indigo-400 shrink-0" />
                               <div className="overflow-hidden">
-                                <p className="text-xs font-black text-slate-700 truncate">{docFile.nome}</p>
+                                <p className="text-xs font-black text-slate-700 dark:text-slate-200 truncate">{docFile.nome}</p>
                                 <p className="text-[10px] text-slate-400 font-bold">{docFile.tipo} • {docFile.data}</p>
                               </div>
                             </div>
@@ -8177,7 +8177,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                                 });
                                 addToast('Anexo removido.', 'info');
                               }}
-                              className="p-1.5 text-rose-500 hover:bg-rose-55 hover:text-rose-600 rounded-lg transition-colors cursor-pointer"
+                              className="p-1.5 text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/60 hover:text-rose-600 dark:hover:text-rose-300 rounded-lg transition-colors cursor-pointer"
                               title="Remover Anexo"
                             >
                               <Trash2 size={13} />
@@ -8194,22 +8194,22 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
             {/* SUB-TAB 5: BENEFÍCIOS RECORRENTES */}
             {modalSubTab === 'beneficios' && (
               <div className="space-y-4 animate-entrance">
-                <div className="p-4 bg-amber-50/40 border border-amber-200/50 rounded-2xl flex items-start gap-3">
-                  <div className="p-2.5 bg-amber-500/10 border border-amber-200 rounded-xl text-amber-650 shrink-0 select-none">
+                <div className="p-4 bg-amber-50/40 dark:bg-amber-950/40 border border-amber-200/50 dark:border-amber-800/70 rounded-2xl flex items-start gap-3">
+                  <div className="p-2.5 bg-amber-500/10 border border-amber-200 dark:border-amber-800/70 rounded-xl text-amber-600 shrink-0 select-none">
                     <Sparkles size={16} />
                   </div>
                   <div>
-                    <h4 className="text-xs font-black text-amber-800 uppercase tracking-wider mb-1">
+                    <h4 className="text-xs font-black text-amber-800 dark:text-amber-300 uppercase tracking-wider mb-1">
                       Gestão de Benefícios Recorrentes
                     </h4>
-                    <p className="text-[11px] text-slate-600 font-bold leading-relaxed">
+                    <p className="text-[11px] text-slate-600 dark:text-slate-300 font-bold leading-relaxed">
                       Os valores fixados aqui serão ativados e adicionados como <strong>proventos adicionais automáticos</strong> toda vez que você gerar a folha de pagamento de um mês para este colaborador.
                     </p>
                   </div>
                 </div>
 
-                <div className="bg-slate-50 border border-slate-200 p-5 rounded-2.5xl space-y-4">
-                  <div className="border-b border-slate-205 pb-2 mb-2">
+                <div className="bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 p-5 rounded-2xl space-y-4">
+                  <div className="border-b border-slate-200 dark:border-slate-800 pb-2 mb-2">
                     <h5 className="text-[10px] font-black text-slate-400 shortcut-label uppercase tracking-widest">Plano Mensal de Adições & Benefícios</h5>
                   </div>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-x-4 gap-y-1">
@@ -8253,23 +8253,23 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
             {/* SUB-TAB 6: FÉRIAS & AFASTAMENTOS */}
             {modalSubTab === 'ferias' && (
               <div className="space-y-4 animate-entrance">
-                <div className="p-4 bg-emerald-50/40 border border-emerald-200/55 rounded-2xl flex items-start gap-3">
-                  <div className="p-2.5 bg-emerald-500/10 border border-emerald-200 rounded-xl text-emerald-650 shrink-0 select-none">
+                <div className="p-4 bg-emerald-50/40 dark:bg-emerald-950/40 border border-emerald-200/55 dark:border-emerald-800/70 rounded-2xl flex items-start gap-3">
+                  <div className="p-2.5 bg-emerald-500/10 border border-emerald-200 dark:border-emerald-800/70 rounded-xl text-emerald-600 shrink-0 select-none">
                     <Calendar size={16} />
                   </div>
                   <div>
-                    <h4 className="text-xs font-black text-emerald-800 uppercase tracking-wider mb-1">
+                    <h4 className="text-xs font-black text-emerald-800 dark:text-emerald-300 uppercase tracking-wider mb-1">
                       Escalas de Férias e Licenças
                     </h4>
-                    <p className="text-[11px] text-slate-600 font-bold leading-relaxed">
+                    <p className="text-[11px] text-slate-600 dark:text-slate-300 font-bold leading-relaxed">
                       Gerencie e agende os períodos de recesso e afastamento remunerado ou especial. Colaboradores ativamente afastados exibirão um status visual na listagem principal.
                     </p>
                   </div>
                 </div>
 
                 {/* Form to insert quick holiday/leave */}
-                <div className="p-4 bg-white border border-slate-205 rounded-2xl space-y-3 shadow-inner bg-slate-50/10">
-                  <h5 className="text-[10px] font-black text-slate-400 uppercase tracking-widest border-b border-slate-100 pb-1 flex justify-between items-center">
+                <div className="p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl space-y-3 shadow-inner bg-slate-50/10 dark:bg-slate-800/50">
+                  <h5 className="text-[10px] font-black text-slate-400 uppercase tracking-widest border-b border-slate-100 dark:border-slate-800 pb-1 flex justify-between items-center">
                     <span>Agendar Nova Vigência</span>
                   </h5>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -8279,7 +8279,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                         type="date" 
                         value={tempVacationStart}
                         onChange={(e) => setTempVacationStart(e.target.value)}
-                        className="w-full bg-slate-50 border border-slate-200 rounded-xl p-2 md:p-2.5 text-xs font-bold text-slate-700 outline-hidden focus:border-indigo-500"
+                        className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-xl p-2 md:p-2.5 text-xs font-bold text-slate-700 dark:text-slate-200 outline-hidden focus:border-indigo-500"
                       />
                     </div>
                     <div>
@@ -8288,7 +8288,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                         type="date" 
                         value={tempVacationEnd}
                         onChange={(e) => setTempVacationEnd(e.target.value)}
-                        className="w-full bg-slate-50 border border-slate-200 rounded-xl p-2 md:p-2.5 text-xs font-bold text-slate-700 outline-hidden focus:border-indigo-500"
+                        className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-xl p-2 md:p-2.5 text-xs font-bold text-slate-700 dark:text-slate-200 outline-hidden focus:border-indigo-500"
                       />
                     </div>
                     <div>
@@ -8296,7 +8296,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                       <select
                         value={tempVacationType}
                         onChange={(e) => setTempVacationType(e.target.value)}
-                        className="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs font-bold text-slate-705 outline-hidden focus:border-indigo-500 cursor-pointer"
+                        className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-xl p-2.5 text-xs font-bold text-slate-700 dark:text-slate-200 outline-hidden focus:border-indigo-500 cursor-pointer"
                       >
                         <option value="Férias Regulares">Férias Regulares</option>
                         <option value="Recesso Pastoral">Recesso Pastoral</option>
@@ -8346,7 +8346,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                 <div className="space-y-2">
                   <label className="block text-[10px] font-black text-slate-400 uppercase tracking-wider">Períodos na Ficha ({(colabForm.ferias_lista || []).length})</label>
                   {(colabForm.ferias_lista || []).length === 0 ? (
-                    <div className="text-center p-6 border border-dashed border-slate-205 rounded-2xl bg-slate-50/40">
+                    <div className="text-center p-6 border border-dashed border-slate-200 dark:border-slate-800 rounded-2xl bg-slate-50/40 dark:bg-slate-800/50">
                       <p className="text-[11px] text-slate-400 font-bold">Nenhum recesso ou afastamento agendado para o colaborador.</p>
                     </div>
                   ) : (
@@ -8356,16 +8356,16 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                         const isActive = todayStr >= vac.inicio && todayStr <= vac.fim;
                         const isPast = todayStr > vac.fim;
                         return (
-                          <div key={vac.id} className="flex items-center justify-between p-3 bg-white border border-slate-200 rounded-xl">
+                          <div key={vac.id} className="flex items-center justify-between p-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl">
                             <div className="flex items-center gap-3 overflow-hidden">
-                              <div className={`p-2.5 rounded-xl ${isActive ? 'bg-emerald-50 text-emerald-700 font-extrabold border border-emerald-100 animate-pulse' : isPast ? 'bg-slate-100 text-slate-400' : 'bg-indigo-50/60 text-indigo-700'}`}>
+                              <div className={`p-2.5 rounded-xl ${isActive ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 font-extrabold border border-emerald-100 dark:border-emerald-800/70' : isPast ? 'bg-slate-100 dark:bg-slate-800 text-slate-400' : 'bg-indigo-50/60 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300'}`}>
                                 <Calendar size={14} />
                               </div>
                               <div className="overflow-hidden">
-                                <span className={`inline-block text-[8px] font-black px-1.5 py-0.2 rounded uppercase mb-0.5 ${isActive ? 'bg-emerald-100 text-emerald-800' : isPast ? 'bg-slate-200 text-slate-500' : 'bg-indigo-50 text-indigo-700'}`}>
+                                <span className={`inline-block text-[8px] font-black px-1.5 py-0.2 rounded uppercase mb-0.5 ${isActive ? 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300' : isPast ? 'bg-slate-200 dark:bg-slate-700 text-slate-500 dark:text-slate-400' : 'bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300'}`}>
                                   {isActive ? '🌴 Ativo Agora' : isPast ? 'Arquivado / Passado' : 'Agendado'}
                                 </span>
-                                <p className="text-xs font-black text-slate-700 truncate">{vac.tipo}</p>
+                                <p className="text-xs font-black text-slate-700 dark:text-slate-200 truncate">{vac.tipo}</p>
                                 <p className="text-[10px] text-slate-400 font-black">
                                   {new Date(vac.inicio + 'T12:00:00').toLocaleDateString('pt-BR')} &rarr; {new Date(vac.fim + 'T12:00:00').toLocaleDateString('pt-BR')}
                                 </p>
@@ -8380,7 +8380,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                                 });
                                 addToast('Vigência deletada da ficha.', 'info');
                               }}
-                              className="p-1 px-2 text-rose-500 hover:bg-rose-50 hover:text-rose-600 rounded-lg transition-colors cursor-pointer"
+                              className="p-1 px-2 text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/60 hover:text-rose-600 dark:hover:text-rose-300 rounded-lg transition-colors cursor-pointer"
                               title="Remover Período"
                             >
                               <Trash2 size={13} />
@@ -8397,15 +8397,15 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
             {/* SUB-TAB 7: HISTÓRICO SALARIAL / AUDITORIA */}
             {modalSubTab === 'historico_salarial' && (
               <div className="space-y-4 animate-entrance">
-                <div className="p-4 bg-indigo-50/40 border border-indigo-200/50 rounded-2xl flex items-start gap-3">
-                  <div className="p-2.5 bg-indigo-500/10 border border-indigo-200 rounded-xl text-indigo-650 shrink-0 select-none">
+                <div className="p-4 bg-indigo-50/40 dark:bg-indigo-950/40 border border-indigo-200/50 dark:border-indigo-800/70 rounded-2xl flex items-start gap-3">
+                  <div className="p-2.5 bg-indigo-500/10 border border-indigo-200 dark:border-indigo-800/70 rounded-xl text-indigo-600 shrink-0 select-none">
                     <TrendingUp size={16} />
                   </div>
                   <div>
-                    <h4 className="text-xs font-black text-slate-800 uppercase tracking-wider mb-1">
+                    <h4 className="text-xs font-black text-slate-800 dark:text-slate-100 uppercase tracking-wider mb-1">
                       Linha do Tempo de Revisão Salarial (Auditoria)
                     </h4>
-                    <p className="text-[11px] text-slate-600 font-bold leading-relaxed">
+                    <p className="text-[11px] text-slate-600 dark:text-slate-300 font-bold leading-relaxed">
                       Painel automatizado de conformidade. Registros automáticos e transparentes são gerados para auditoria fiscal sempre que a base salarial sofrer alteração na ficha principal.
                     </p>
                   </div>
@@ -8414,37 +8414,37 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                 <div className="space-y-2">
                   <label className="block text-[10px] font-black text-slate-400 uppercase tracking-wider">Histórico de Alterações de Salário ({(colabForm.historico_salarial || []).length})</label>
                   {(colabForm.historico_salarial || []).length === 0 ? (
-                    <div className="text-center p-6 border border-dashed border-slate-200 rounded-2xl bg-slate-50/50 animate-entrance">
+                    <div className="text-center p-6 border border-dashed border-slate-200 dark:border-slate-800 rounded-2xl bg-slate-50/50 dark:bg-slate-800/50 animate-entrance">
                       <p className="text-[11px] text-slate-400 font-bold">Nenhum evento de reajuste detectado. O salário atual representa o valor de contratação.</p>
                     </div>
                   ) : (
-                    <div className="border border-slate-200 rounded-2xl bg-white divide-y divide-slate-100 max-h-[220px] overflow-y-auto pr-1">
+                    <div className="border border-slate-200 dark:border-slate-800 rounded-2xl bg-white dark:bg-slate-900 divide-y divide-slate-100 dark:divide-slate-800 max-h-[220px] overflow-y-auto pr-1">
                       {[...(colabForm.historico_salarial || [])].reverse().map((hist: any, index: number) => {
                         const percent = hist.anterior > 0 ? ((hist.novo - hist.anterior) / hist.anterior) * 100 : 0;
                         return (
-                          <div key={hist.id || index} className="p-3.5 hover:bg-slate-50/40 transition-colors flex items-center justify-between">
+                          <div key={hist.id || index} className="p-3.5 hover:bg-slate-50/40 dark:hover:bg-slate-800 transition-colors flex items-center justify-between">
                             <div>
-                              <p className="text-[10px] text-indigo-650 font-black font-mono">
+                              <p className="text-[10px] text-indigo-600 dark:text-indigo-400 font-black font-mono">
                                 {hist.data ? new Date(hist.data + 'T12:00:00').toLocaleDateString('pt-BR') : '-'}
                               </p>
-                              <p className="text-xs font-black text-slate-700 mt-0.5">{hist.motivo}</p>
-                              <div className="flex items-center gap-1.5 text-[10px] text-slate-500 font-bold mt-1">
+                              <p className="text-xs font-black text-slate-700 dark:text-slate-200 mt-0.5">{hist.motivo}</p>
+                              <div className="flex items-center gap-1.5 text-[10px] text-slate-500 dark:text-slate-400 font-bold mt-1">
                                 <span>De: {formatBRL(hist.anterior)}</span>
-                                <span className="text-slate-350">&rarr;</span>
-                                <span className="text-emerald-600 font-extrabold">Para: {formatBRL(hist.novo)}</span>
+                                <span className="text-slate-300">&rarr;</span>
+                                <span className="text-emerald-600 dark:text-emerald-400 font-extrabold">Para: {formatBRL(hist.novo)}</span>
                               </div>
                             </div>
                             <div className="text-right">
                               {percent > 0 ? (
-                                <span className="inline-block text-[10px] font-black bg-emerald-50 border border-emerald-250 text-emerald-700 px-2.5 py-0.5 rounded-lg">
+                                <span className="inline-block text-[10px] font-black bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-300 dark:border-emerald-800/70 text-emerald-700 dark:text-emerald-300 px-2.5 py-0.5 rounded-lg">
                                   +{percent.toFixed(1)}% Ajuste
                                 </span>
                               ) : percent < 0 ? (
-                                <span className="inline-block text-[10px] font-black bg-rose-50 border border-rose-220 text-rose-700 px-2.5 py-0.5 rounded-lg">
+                                <span className="inline-block text-[10px] font-black bg-rose-50 dark:bg-rose-950/40 border border-rose-220 text-rose-700 dark:text-rose-300 px-2.5 py-0.5 rounded-lg">
                                   {percent.toFixed(1)}% Redução
                                 </span>
                               ) : (
-                                <span className="inline-block text-[10px] font-black bg-slate-50 border border-slate-200 text-slate-500 px-2.5 py-0.5 rounded-lg">
+                                <span className="inline-block text-[10px] font-black bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 px-2.5 py-0.5 rounded-lg">
                                   Registrado
                                 </span>
                               )}
@@ -8467,7 +8467,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
       {/* --- INTEGRADO IMPORT FROM REGISTERED MEMBERS MODAL --- */}
       {showImportModal && (
         <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center z-50 p-4 animate-entrance">
-          <div className="bg-white rounded-3xl border border-slate-250 shadow-2xl w-full max-w-lg overflow-hidden flex flex-col max-h-[85vh]">
+          <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-300 dark:border-slate-700 shadow-2xl w-full max-w-lg overflow-hidden flex flex-col max-h-[85vh]">
             
             <div className="bg-indigo-600 p-5 text-white flex justify-between items-center shrink-0">
               <div className="flex items-center gap-1.5">
@@ -8476,25 +8476,25 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
               </div>
               <button 
                 onClick={() => setShowImportModal(false)}
-                className="p-1 hover:bg-white/10 rounded-lg text-white"
+                className="p-1 hover:bg-white/10 dark:hover:bg-slate-800 rounded-lg text-white"
               >
                 <X size={18} />
               </button>
             </div>
 
-            <div className="p-4 bg-indigo-50 border-b border-indigo-100 text-xs text-indigo-700 leading-relaxed shrink-0">
+            <div className="p-4 bg-indigo-50 dark:bg-indigo-950/40 border-b border-indigo-100 dark:border-indigo-800/70 text-xs text-indigo-700 dark:text-indigo-300 leading-relaxed shrink-0">
               Esta aba lista membros batizados da igreja ou cargos eclesiásticos que ainda não são cooperadores no Departamento Pessoal. Clique em qualquer registro para carregar seus dados no formulário automaticamente.
             </div>
 
-            <div className="p-4 border-b border-slate-100 shrink-0">
-              <div className="flex items-center gap-2 bg-slate-50 px-3 py-2 rounded-xl border border-slate-200">
+            <div className="p-4 border-b border-slate-100 dark:border-slate-800 shrink-0">
+              <div className="flex items-center gap-2 bg-slate-50 dark:bg-slate-800/50 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800">
                 <Search size={14} className="text-slate-400" />
                 <input 
                   type="text" 
                   placeholder="Pesquisar por nome ou cargo do membro geral..." 
                   value={importSearch}
                   onChange={(e) => setImportSearch(e.target.value)}
-                  className="w-full text-xs font-medium text-slate-800 bg-transparent outline-hidden"
+                  className="w-full text-xs font-medium text-slate-800 dark:text-slate-100 bg-transparent outline-hidden"
                 />
               </div>
             </div>
@@ -8509,15 +8509,15 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                   <div 
                     key={m.id} 
                     onClick={() => handleImportMember(m)}
-                    className="p-3 bg-slate-50 hover:bg-slate-100 border border-slate-200/70 rounded-xl cursor-pointer flex justify-between items-center transition-colors group"
+                    className="p-3 bg-slate-50 dark:bg-slate-800/50 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200/70 dark:border-slate-800 rounded-xl cursor-pointer flex justify-between items-center transition-colors group"
                   >
                     <div>
-                      <h4 className="text-xs font-black text-slate-700 group-hover:text-indigo-600 transition-colors">{m.nome}</h4>
+                      <h4 className="text-xs font-black text-slate-700 dark:text-slate-200 group-hover:text-indigo-600 transition-colors">{m.nome}</h4>
                       <p className="text-[10px] text-slate-400 uppercase mt-0.5 font-bold">
                         {m.cargo || 'Membro Comum'} • CPF: {safeText(m.cpf, 'Sem CPF')}
                       </p>
                     </div>
-                    <span className="text-[10px] bg-white border border-slate-200 group-hover:bg-indigo-600 group-hover:text-white transition-all text-slate-500 font-extrabold px-3 py-1 rounded-lg">
+                    <span className="text-[10px] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 group-hover:bg-indigo-600 group-hover:text-white transition-all text-slate-500 dark:text-slate-400 font-extrabold px-3 py-1 rounded-lg">
                       Importar
                     </span>
                   </div>
@@ -8525,10 +8525,10 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
               )}
             </div>
 
-            <div className="p-4 border-t border-slate-100 bg-slate-50 text-right shrink-0">
+            <div className="p-4 border-t border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 text-right shrink-0">
               <button 
                 onClick={() => setShowImportModal(false)}
-                className="px-4 py-2 bg-slate-205 hover:bg-slate-300 text-xs text-slate-700 font-bold rounded-xl cursor-pointer"
+                className="px-4 py-2 bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 text-xs text-slate-700 dark:text-slate-200 font-bold rounded-xl cursor-pointer"
               >
                 Fechar Painel
               </button>
@@ -8542,7 +8542,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
       {/* --- CONFIRM DELETE COLABORADOR / ENVIAR HISTÓRICO PARA LIXEIRA --- */}
       {colabToDelete && (
         <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center z-[60] p-4 animate-entrance">
-          <div className="bg-white rounded-3xl border border-slate-250 shadow-2xl w-full max-w-sm overflow-hidden flex flex-col">
+          <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-300 dark:border-slate-700 shadow-2xl w-full max-w-sm overflow-hidden flex flex-col">
             <div className="bg-rose-600 p-5 text-white flex justify-between items-center shrink-0">
               <div className="flex items-center gap-1.5">
                 <Trash2 size={18} />
@@ -8551,32 +8551,32 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
               <button 
                 type="button"
                 onClick={() => setColabToDelete(null)}
-                className="p-1 hover:bg-white/10 rounded-lg text-white cursor-pointer"
+                className="p-1 hover:bg-white/10 dark:hover:bg-slate-800 rounded-lg text-white cursor-pointer"
               >
                 <X size={18} />
               </button>
             </div>
             
             <div className="p-6 space-y-4 text-center">
-              <div className="w-12 h-12 bg-rose-50 border border-rose-100 rounded-full flex items-center justify-center mx-auto text-rose-500">
+              <div className="w-12 h-12 bg-rose-50 dark:bg-rose-950/40 border border-rose-100 dark:border-rose-800/70 rounded-full flex items-center justify-center mx-auto text-rose-500">
                 <AlertCircle size={24} />
               </div>
               <div className="space-y-1.5">
-                <h4 className="text-sm font-black text-slate-800">Enviar para a Lixeira?</h4>
-                <p className="text-xs text-slate-500 leading-relaxed font-semibold">
-                  Deseja realmente mover o colaborador <strong className="text-rose-600 font-black">{colabToDelete.nome}</strong> para a lixeira?
+                <h4 className="text-sm font-black text-slate-800 dark:text-slate-100">Enviar para a Lixeira?</h4>
+                <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed font-semibold">
+                  Deseja realmente mover o colaborador <strong className="text-rose-600 dark:text-rose-400 font-black">{colabToDelete.nome}</strong> para a lixeira?
                 </p>
-                <p className="text-[10px] text-slate-400 font-bold bg-slate-50/70 py-1.5 px-3 rounded-lg border border-slate-100">
+                <p className="text-[10px] text-slate-400 font-bold bg-slate-50/70 dark:bg-slate-800/50 py-1.5 px-3 rounded-lg border border-slate-100 dark:border-slate-800">
                   Esta ação desativará o colaborador e o ocultará do painel principal, mas você poderá restaurá-lo a qualquer momento aplicando o filtro de Lixeira.
                 </p>
               </div>
             </div>
 
-            <div className="p-4 bg-slate-50 border-t border-slate-100 flex gap-2 justify-end">
+            <div className="p-4 bg-slate-50 dark:bg-slate-800/50 border-t border-slate-100 dark:border-slate-800 flex gap-2 justify-end">
               <button 
                 type="button"
                 onClick={() => setColabToDelete(null)}
-                className="px-4 py-2 bg-white border border-slate-250 hover:bg-slate-50 text-xs text-slate-600 font-bold rounded-xl cursor-pointer"
+                className="px-4 py-2 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs text-slate-600 dark:text-slate-300 font-bold rounded-xl cursor-pointer"
               >
                 Cancelar
               </button>
@@ -8600,7 +8600,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
           subtitle="Compliance Geral e Regulamento Trabalhista CLT & Voluntariado"
           onClose={() => setShowContratoModal(false)}
           icon={Scale}
-          headerBg="from-indigo-650 via-indigo-700 to-indigo-850"
+          headerBg="from-indigo-600 via-indigo-700 to-indigo-800"
           defaultWidth={700}
           defaultHeight={620}
           footer={
@@ -8612,7 +8612,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                 <Button 
                   variant="ghost" 
                   onClick={() => setShowContratoModal(false)}
-                  className="border border-slate-200 bg-white cursor-pointer text-xs"
+                  className="border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 cursor-pointer text-xs"
                 >
                   Cancelar
                 </Button>
@@ -8650,7 +8650,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                   placeholder="Ex: Contrato Admissão CLT, Prorrogação de Horas..."
                   value={contratoForm.titulo}
                   onChange={(e) => setContratoForm({ ...contratoForm, titulo: e.target.value })}
-                  className="w-full bg-slate-50 border border-slate-205 rounded-lg p-2.5 text-xs text-slate-700 outline-hidden font-bold"
+                  className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-lg p-2.5 text-xs text-slate-700 dark:text-slate-200 outline-hidden font-bold"
                 />
               </div>
 
@@ -8659,7 +8659,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                 <select
                   value={contratoForm.tipo}
                   onChange={(e) => setContratoForm({ ...contratoForm, tipo: e.target.value })}
-                  className="w-full bg-slate-50 border border-slate-205 rounded-lg p-2.5 text-xs text-slate-650 font-semibold cursor-pointer outline-hidden"
+                  className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-lg p-2.5 text-xs text-slate-600 dark:text-slate-300 font-semibold cursor-pointer outline-hidden"
                 >
                   <option value="Contrato de Trabalho CLT">Contrato de Trabalho CLT</option>
                   <option value="Contrato de Prestação de Serviço">Contrato de Prestação de Serviço</option>
@@ -8677,7 +8677,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                 <select
                   value={contratoForm.colaborador_id}
                   onChange={(e) => setContratoForm({ ...contratoForm, colaborador_id: e.target.value })}
-                  className="w-full bg-slate-50 border border-slate-205 rounded-lg p-2.5 text-xs text-slate-650 font-semibold cursor-pointer outline-hidden"
+                  className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-lg p-2.5 text-xs text-slate-600 dark:text-slate-300 font-semibold cursor-pointer outline-hidden"
                 >
                   <option value="">--- Nenhum (Termo Geral / Coletivo) ---</option>
                   {colaboradores.map((col: any) => (
@@ -8693,7 +8693,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                   placeholder="0.00"
                   value={contratoForm.valor || ''}
                   onChange={(e) => setContratoForm({ ...contratoForm, valor: parseFloat(e.target.value) || 0 })}
-                  className="w-full bg-slate-50 border border-slate-205 rounded-lg p-2.5 text-xs text-slate-705 font-mono outline-hidden"
+                  className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-lg p-2.5 text-xs text-slate-700 dark:text-slate-200 font-mono outline-hidden"
                 />
               </div>
             </div>
@@ -8705,7 +8705,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                   type="date"
                   value={contratoForm.data_inicio}
                   onChange={(e) => setContratoForm({ ...contratoForm, data_inicio: e.target.value })}
-                  className="w-full bg-slate-50 border border-slate-205 rounded-lg p-2 text-xs text-slate-700 outline-hidden font-medium"
+                  className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-lg p-2 text-xs text-slate-700 dark:text-slate-200 outline-hidden font-medium"
                 />
               </div>
 
@@ -8715,7 +8715,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                   type="date"
                   value={contratoForm.data_fim || ''}
                   onChange={(e) => setContratoForm({ ...contratoForm, data_fim: e.target.value })}
-                  className="w-full bg-slate-50 border border-slate-205 rounded-lg p-2 text-xs text-slate-700 outline-hidden font-medium"
+                  className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-lg p-2 text-xs text-slate-700 dark:text-slate-200 outline-hidden font-medium"
                 />
               </div>
 
@@ -8724,7 +8724,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                 <select
                   value={contratoForm.status}
                   onChange={(e) => setContratoForm({ ...contratoForm, status: e.target.value })}
-                  className="w-full bg-slate-50 border border-slate-205 rounded-lg p-2 text-xs text-slate-650 font-bold cursor-pointer outline-hidden"
+                  className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-lg p-2 text-xs text-slate-600 dark:text-slate-300 font-bold cursor-pointer outline-hidden"
                 >
                   <option value="ativo">Vigente / Ativo</option>
                   <option value="rascunho">Minuta / Rascunho</option>
@@ -8739,9 +8739,9 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                 id="check_assinado_digital"
                 checked={contratoForm.assinado_digital}
                 onChange={(e) => setContratoForm({ ...contratoForm, assinado_digital: e.target.checked })}
-                className="w-4 h-4 text-indigo-600 border-slate-305 rounded focus:ring-indigo-500 cursor-pointer"
+                className="w-4 h-4 text-indigo-600 dark:text-indigo-400 border-slate-305 rounded focus:ring-indigo-500 cursor-pointer"
               />
-              <label htmlFor="check_assinado_digital" className="text-xs font-semibold text-slate-600 outline-hidden cursor-pointer select-none">
+              <label htmlFor="check_assinado_digital" className="text-xs font-semibold text-slate-600 dark:text-slate-300 outline-hidden cursor-pointer select-none">
                 Este contrato foi assinado digitalmente por Token ICP / Assinatura Web?
               </label>
             </div>
@@ -8752,7 +8752,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                 rows={4}
                 value={contratoForm.clausulas}
                 onChange={(e) => setContratoForm({ ...contratoForm, clausulas: e.target.value })}
-                className="w-full bg-slate-50 border border-slate-205 rounded-lg p-2 text-xs text-slate-700 outline-hidden font-mono leading-relaxed"
+                className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-lg p-2 text-xs text-slate-700 dark:text-slate-200 outline-hidden font-mono leading-relaxed"
                 placeholder="Insira as cláusulas contratuais correspondentes de amparo..."
               />
             </div>
@@ -8769,7 +8769,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
           subtitle="Controle Integrado de Demandas Judiciais e Prevenção de Passivos"
           onClose={() => setShowProcessoModal(false)}
           icon={Scale}
-          headerBg="from-rose-650 via-rose-700 to-rose-850"
+          headerBg="from-rose-600 via-rose-700 to-rose-800"
           defaultWidth={700}
           defaultHeight={620}
           footer={
@@ -8781,7 +8781,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                 <Button 
                   variant="ghost" 
                   onClick={() => setShowProcessoModal(false)}
-                  className="border border-slate-200 bg-white cursor-pointer text-xs"
+                  className="border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 cursor-pointer text-xs"
                 >
                   Cancelar
                 </Button>
@@ -8819,7 +8819,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                   placeholder="Ex: 0010245-89.2026.5.02.0001"
                   value={processoForm.numero}
                   onChange={(e) => setProcessoForm({ ...processoForm, numero: e.target.value })}
-                  className="w-full bg-slate-50 border border-slate-205 rounded-lg p-2.5 text-xs text-slate-700 outline-hidden font-mono font-bold"
+                  className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-lg p-2.5 text-xs text-slate-700 dark:text-slate-200 outline-hidden font-mono font-bold"
                 />
               </div>
 
@@ -8830,7 +8830,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                   placeholder="Ex: Horas Extras, Equiparação Salarial..."
                   value={processoForm.titulo}
                   onChange={(e) => setProcessoForm({ ...processoForm, titulo: e.target.value })}
-                  className="w-full bg-slate-50 border border-slate-205 rounded-lg p-2.5 text-xs text-slate-700 outline-hidden font-bold"
+                  className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-lg p-2.5 text-xs text-slate-700 dark:text-slate-200 outline-hidden font-bold"
                 />
               </div>
             </div>
@@ -8843,7 +8843,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                   placeholder="Ex: Nome do Funcionário ou Orgão Fiscal"
                   value={processoForm.autor}
                   onChange={(e) => setProcessoForm({ ...processoForm, autor: e.target.value })}
-                  className="w-full bg-slate-50 border border-slate-205 rounded-lg p-2.5 text-xs text-indigo-900 outline-hidden font-bold"
+                  className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-lg p-2.5 text-xs text-indigo-900 dark:text-indigo-200 outline-hidden font-bold"
                 />
               </div>
 
@@ -8854,7 +8854,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                   placeholder="Ex: Instituição Sede / Matriz"
                   value={processoForm.reu}
                   onChange={(e) => setProcessoForm({ ...processoForm, reu: e.target.value })}
-                  className="w-full bg-slate-50 border border-slate-205 rounded-lg p-2.5 text-xs text-slate-700 outline-hidden font-medium"
+                  className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-lg p-2.5 text-xs text-slate-700 dark:text-slate-200 outline-hidden font-medium"
                 />
               </div>
             </div>
@@ -8865,7 +8865,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                 <select
                   value={processoForm.tipo}
                   onChange={(e) => setProcessoForm({ ...processoForm, tipo: e.target.value })}
-                  className="w-full bg-slate-50 border border-slate-205 rounded-lg p-2 text-xs text-slate-650 font-semibold cursor-pointer outline-hidden"
+                  className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-lg p-2 text-xs text-slate-600 dark:text-slate-300 font-semibold cursor-pointer outline-hidden"
                 >
                   <option value="trabalhista">Justiça do Trabalho</option>
                   <option value="civel">Justiça Comum / Cível</option>
@@ -8881,7 +8881,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                   placeholder="0.00"
                   value={processoForm.valor_causa || ''}
                   onChange={(e) => setProcessoForm({ ...processoForm, valor_causa: parseFloat(e.target.value) || 0 })}
-                  className="w-full bg-slate-50 border border-slate-205 rounded-lg p-2.5 text-xs text-slate-705 font-mono outline-hidden font-semibold"
+                  className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-lg p-2.5 text-xs text-slate-700 dark:text-slate-200 font-mono outline-hidden font-semibold"
                 />
               </div>
 
@@ -8890,7 +8890,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                 <select
                   value={processoForm.status}
                   onChange={(e) => setProcessoForm({ ...processoForm, status: e.target.value })}
-                  className="w-full bg-slate-50 border border-slate-205 rounded-lg p-2 text-xs text-slate-650 font-bold cursor-pointer outline-hidden"
+                  className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-lg p-2 text-xs text-slate-600 dark:text-slate-300 font-bold cursor-pointer outline-hidden"
                 >
                   <option value="andamento">Fase de Instrução / Em Curso</option>
                   <option value="acordo">Fechado em Acordo / Conciliação</option>
@@ -8906,7 +8906,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                   type="date"
                   value={processoForm.data_entrada}
                   onChange={(e) => setProcessoForm({ ...processoForm, data_entrada: e.target.value })}
-                  className="w-full bg-slate-50 border border-slate-205 rounded-lg p-2 text-xs text-slate-700 outline-hidden font-medium"
+                  className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-lg p-2 text-xs text-slate-700 dark:text-slate-200 outline-hidden font-medium"
                 />
               </div>
 
@@ -8917,7 +8917,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                   placeholder="Ex: 15/09/2026 13:30 (Opcional)"
                   value={processoForm.proxima_audiencia}
                   onChange={(e) => setProcessoForm({ ...processoForm, proxima_audiencia: e.target.value })}
-                  className="w-full bg-slate-50 border border-slate-205 rounded-lg p-2.5 text-xs text-amber-700 outline-hidden font-bold"
+                  className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-lg p-2.5 text-xs text-amber-700 dark:text-amber-300 outline-hidden font-bold"
                 />
               </div>
             </div>
@@ -8929,7 +8929,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                 placeholder="Ex: Audiência de instrução designada para..."
                 value={processoForm.ultima_movimentacao}
                 onChange={(e) => setProcessoForm({ ...processoForm, ultima_movimentacao: e.target.value })}
-                className="w-full bg-slate-50 border border-slate-205 rounded-lg p-2.5 text-xs text-slate-700 outline-hidden font-semibold"
+                className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-lg p-2.5 text-xs text-slate-700 dark:text-slate-200 outline-hidden font-semibold"
               />
             </div>
 
@@ -8939,7 +8939,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                 rows={3}
                 value={processoForm.descricao}
                 onChange={(e) => setProcessoForm({ ...processoForm, descricao: e.target.value })}
-                className="w-full bg-slate-50 border border-slate-205 rounded-lg p-2 text-xs text-slate-700 outline-hidden font-semibold leading-relaxed"
+                className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-lg p-2 text-xs text-slate-700 dark:text-slate-200 outline-hidden font-semibold leading-relaxed"
                 placeholder="Insira detalhes adicionais do andamento processual, prepostos ou advogados..."
               />
             </div>
@@ -8982,7 +8982,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                   placeholder="Ex: 1.1.01.002"
                   value={contaForm.codigo}
                   onChange={(e) => setContaForm({ ...contaForm, codigo: e.target.value })}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-xs text-slate-705 font-mono outline-hidden font-black"
+                  className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-lg p-2.5 text-xs text-slate-700 dark:text-slate-200 font-mono outline-hidden font-black"
                 />
               </div>
 
@@ -8991,7 +8991,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                 <select
                   value={contaForm.grupo}
                   onChange={(e) => setContaForm({ ...contaForm, grupo: e.target.value })}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2 text-xs text-slate-650 font-bold cursor-pointer outline-hidden"
+                  className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-lg p-2 text-xs text-slate-600 dark:text-slate-300 font-bold cursor-pointer outline-hidden"
                 >
                   <option value="Ativo Circulante">Ativo Circulante</option>
                   <option value="Ativo Não Circulante">Ativo Não Circulante</option>
@@ -9010,7 +9010,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                 placeholder="Ex: Caixa Geral da Sede / Dízimos e Ofertas"
                 value={contaForm.nome}
                 onChange={(e) => setContaForm({ ...contaForm, nome: e.target.value })}
-                className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-xs text-slate-755 font-bold outline-hidden"
+                className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-lg p-2.5 text-xs text-slate-755 font-bold outline-hidden"
               />
             </div>
 
@@ -9020,7 +9020,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                 <select
                   value={contaForm.tipo}
                   onChange={(e) => setContaForm({ ...contaForm, tipo: e.target.value })}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2 text-xs text-slate-650 font-semibold cursor-pointer outline-hidden"
+                  className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-lg p-2 text-xs text-slate-600 dark:text-slate-300 font-semibold cursor-pointer outline-hidden"
                 >
                   <option value="Devedora">Devedora</option>
                   <option value="Credora">Credora</option>
@@ -9034,7 +9034,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                   placeholder="0.00"
                   value={contaForm.saldo || ''}
                   onChange={(e) => setContaForm({ ...contaForm, saldo: parseFloat(e.target.value) || 0 })}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-xs text-slate-705 font-mono outline-hidden font-black"
+                  className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-lg p-2.5 text-xs text-slate-700 dark:text-slate-200 font-mono outline-hidden font-black"
                 />
               </div>
 
@@ -9043,7 +9043,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                 <select
                   value={contaForm.status}
                   onChange={(e) => setContaForm({ ...contaForm, status: e.target.value })}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2 text-xs text-slate-650 font-bold cursor-pointer outline-hidden"
+                  className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-lg p-2 text-xs text-slate-600 dark:text-slate-300 font-bold cursor-pointer outline-hidden"
                 >
                   <option value="ativo">Conta Ativa (Disponível)</option>
                   <option value="inativo">Conta Inativa (Ocultar)</option>
@@ -9084,7 +9084,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                 placeholder="Ex: Pastor Marcos Silva ou 'Consolidado da Sede'"
                 value={sstForm.colaborador}
                 onChange={(e) => setSstForm({ ...sstForm, colaborador: e.target.value })}
-                className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-xs text-slate-755 font-bold outline-hidden"
+                className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-lg p-2.5 text-xs text-slate-755 font-bold outline-hidden"
               />
             </div>
 
@@ -9101,7 +9101,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                     else if (val.includes('LTCAT')) { ev = 'S-2240'; r = 'Fatores de risco detalhados no LTCAT'; }
                     setSstForm({ ...sstForm, tipo: val, evento: ev, riscos: r });
                   }}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2 text-xs text-slate-650 font-bold cursor-pointer outline-hidden"
+                  className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-lg p-2 text-xs text-slate-600 dark:text-slate-300 font-bold cursor-pointer outline-hidden"
                 >
                   <option value="Admissional">Exame Admissional (ASO)</option>
                   <option value="Periódico">Exame Periódico (ASO)</option>
@@ -9119,7 +9119,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                   readOnly
                   disabled
                   value={sstForm.evento}
-                  className="w-full bg-slate-100 border border-slate-200 rounded-lg p-2.5 text-xs text-slate-500 font-bold font-mono outline-hidden select-none"
+                  className="w-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-800 rounded-lg p-2.5 text-xs text-slate-500 dark:text-slate-400 font-bold font-mono outline-hidden select-none"
                 />
               </div>
 
@@ -9129,7 +9129,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                   type="date"
                   value={sstForm.data}
                   onChange={(e) => setSstForm({ ...sstForm, data: e.target.value })}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2 text-xs text-slate-700 outline-hidden font-semibold"
+                  className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-lg p-2 text-xs text-slate-700 dark:text-slate-200 outline-hidden font-semibold"
                 />
               </div>
             </div>
@@ -9140,7 +9140,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                 <select
                   value={sstForm.resultado}
                   onChange={(e) => setSstForm({ ...sstForm, resultado: e.target.value })}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2 text-xs text-slate-650 font-bold cursor-pointer outline-hidden"
+                  className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-lg p-2 text-xs text-slate-600 dark:text-slate-300 font-bold cursor-pointer outline-hidden"
                 >
                   <option value="Apto">Apto (Saúde Ocupacional OK)</option>
                   <option value="Inapto">Inapto (Restrições Detectadas)</option>
@@ -9156,7 +9156,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                   placeholder="Ex: Dr. Roberto Cruz - CRM/SP 123456"
                   value={sstForm.medico}
                   onChange={(e) => setSstForm({ ...sstForm, medico: e.target.value })}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-xs text-slate-755 font-bold outline-hidden"
+                  className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-lg p-2.5 text-xs text-slate-755 font-bold outline-hidden"
                 />
               </div>
             </div>
@@ -9167,7 +9167,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                 rows={2}
                 value={sstForm.riscos}
                 onChange={(e) => setSstForm({ ...sstForm, riscos: e.target.value })}
-                className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2 text-xs text-slate-700 outline-hidden font-medium leading-relaxed"
+                className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-lg p-2 text-xs text-slate-700 dark:text-slate-200 outline-hidden font-medium leading-relaxed"
                 placeholder="Insira os agentes identificados (químicos, físicos, biológicos) ou causa do acidente..."
               />
             </div>
@@ -9181,7 +9181,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
         <div className="fixed inset-0 bg-slate-900/60 z-[9999] flex items-center justify-center p-4 backdrop-blur-md">
           <div className="absolute inset-0 z-0" onClick={() => setShowPontoModal(false)}></div>
           
-          <div className="bg-white rounded-3xl shadow-2xl w-full max-w-2xl overflow-hidden border border-slate-205 z-10 animate-in zoom-in-95 duration-150 flex flex-col max-h-[90vh]">
+          <div className="bg-white dark:bg-slate-900 rounded-3xl shadow-2xl w-full max-w-2xl overflow-hidden border border-slate-200 dark:border-slate-800 z-10 animate-in zoom-in-95 duration-150 flex flex-col max-h-[90vh]">
             {/* Header */}
             <div className="px-6 py-4 bg-gradient-to-br from-indigo-700 via-indigo-800 to-indigo-900 text-white flex justify-between items-center relative">
               <div>
@@ -9190,7 +9190,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
               </div>
               <button 
                 onClick={() => setShowPontoModal(false)} 
-                className="bg-white/10 hover:bg-rose-600 transition-colors p-1.5 rounded-lg cursor-pointer"
+                className="bg-white/10 dark:bg-slate-900 hover:bg-rose-600 transition-colors p-1.5 rounded-lg cursor-pointer"
               >
                 <X size={16} />
               </button>
@@ -9204,7 +9204,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                   <select 
                     value={pontoForm.tipo_registro}
                     onChange={(e) => setPontoForm({ ...pontoForm, tipo_registro: e.target.value })}
-                    className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-xs text-slate-755 font-bold outline-hidden cursor-pointer"
+                    className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-lg p-2.5 text-xs text-slate-755 font-bold outline-hidden cursor-pointer"
                   >
                     <option value="trabalhado">Jornada Trabalhada (Com Batidas)</option>
                     <option value="falta">Falta Sem Justificativa</option>
@@ -9225,7 +9225,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                         colaborador: matched ? matched.nome : e.target.value
                       });
                     }}
-                    className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-xs text-slate-755 font-bold outline-hidden cursor-pointer"
+                    className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-lg p-2.5 text-xs text-slate-755 font-bold outline-hidden cursor-pointer"
                   >
                     <option value="">Selecione...</option>
                     {colaboradores.filter((c:any) => !c.deleted).map((c: any) => (
@@ -9244,7 +9244,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                     placeholder="Ex: Pastor Roberto de Oliveira"
                     value={pontoForm.colaborador}
                     onChange={(e) => setPontoForm({ ...pontoForm, colaborador: e.target.value })}
-                    className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-xs text-slate-755 font-bold outline-hidden"
+                    className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-lg p-2.5 text-xs text-slate-755 font-bold outline-hidden"
                   />
                 </div>
               )}
@@ -9255,50 +9255,50 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                   type="date"
                   value={pontoForm.data}
                   onChange={(e) => setPontoForm({ ...pontoForm, data: e.target.value })}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-xs text-slate-700 outline-hidden font-semibold"
+                  className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-lg p-2.5 text-xs text-slate-700 dark:text-slate-200 outline-hidden font-semibold"
                 />
               </div>
 
               {pontoForm.tipo_registro === 'trabalhado' ? (
                 <div className="space-y-4">
-                  <div className="grid grid-cols-2 md:grid-cols-4 gap-4 p-4 bg-slate-50 rounded-2xl border border-slate-150">
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-4 p-4 bg-slate-50 dark:bg-slate-800/50 rounded-2xl border border-slate-200 dark:border-slate-800">
                     <div className="space-y-1">
-                      <label className="block text-[9px] text-slate-500 font-black uppercase">1. Entrada</label>
+                      <label className="block text-[9px] text-slate-500 dark:text-slate-400 font-black uppercase">1. Entrada</label>
                       <input 
                         type="time"
                         value={pontoForm.entrada}
                         onChange={(e) => setPontoForm({ ...pontoForm, entrada: e.target.value })}
-                        className="w-full bg-white border border-slate-200 rounded-lg p-2 text-xs text-slate-755 font-mono font-bold outline-hidden"
+                        className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-2 text-xs text-slate-755 font-mono font-bold outline-hidden"
                       />
                     </div>
 
                     <div className="space-y-1">
-                      <label className="block text-[9px] text-slate-500 font-black uppercase flex items-center gap-0.5">2. Alm. Saída</label>
+                      <label className="block text-[9px] text-slate-500 dark:text-slate-400 font-black uppercase flex items-center gap-0.5">2. Alm. Saída</label>
                       <input 
                         type="time"
                         value={pontoForm.alm_saida}
                         onChange={(e) => setPontoForm({ ...pontoForm, alm_saida: e.target.value })}
-                        className="w-full bg-white border border-slate-200 rounded-lg p-2 text-xs text-slate-755 font-mono font-bold outline-hidden"
+                        className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-2 text-xs text-slate-755 font-mono font-bold outline-hidden"
                       />
                     </div>
 
                     <div className="space-y-1">
-                      <label className="block text-[9px] text-slate-500 font-black uppercase flex items-center gap-0.5">3. Alm. Retorno</label>
+                      <label className="block text-[9px] text-slate-500 dark:text-slate-400 font-black uppercase flex items-center gap-0.5">3. Alm. Retorno</label>
                       <input 
                         type="time"
                         value={pontoForm.alm_retorno}
                         onChange={(e) => setPontoForm({ ...pontoForm, alm_retorno: e.target.value })}
-                        className="w-full bg-white border border-slate-200 rounded-lg p-2 text-xs text-slate-755 font-mono font-bold outline-hidden"
+                        className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-2 text-xs text-slate-755 font-mono font-bold outline-hidden"
                       />
                     </div>
 
                     <div className="space-y-1">
-                      <label className="block text-[9px] text-slate-555 font-black uppercase font-bold text-slate-800">4. Saída Final</label>
+                      <label className="block text-[9px] text-slate-555 font-black uppercase font-bold text-slate-800 dark:text-slate-100">4. Saída Final</label>
                       <input 
                         type="time"
                         value={pontoForm.saida}
                         onChange={(e) => setPontoForm({ ...pontoForm, saida: e.target.value })}
-                        className="w-full bg-white border border-slate-200 rounded-lg p-2 text-xs text-slate-700 font-mono font-bold outline-hidden"
+                        className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-2 text-xs text-slate-700 dark:text-slate-200 font-mono font-bold outline-hidden"
                       />
                     </div>
                   </div>
@@ -9309,7 +9309,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                       <select 
                         value={pontoForm.banco_ou_folha}
                         onChange={(e) => setPontoForm({ ...pontoForm, banco_ou_folha: e.target.value })}
-                        className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-xs text-slate-755 font-bold outline-hidden cursor-pointer"
+                        className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-lg p-2.5 text-xs text-slate-755 font-bold outline-hidden cursor-pointer"
                       >
                         <option value="folha">Pagar em Folha de Pagamento</option>
                         <option value="banco">Acumular no Banco de Horas</option>
@@ -9323,15 +9323,15 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                         placeholder="Ex: Esquecimento de almoço registrado em papel"
                         value={pontoForm.justificativa}
                         onChange={(e) => setPontoForm({ ...pontoForm, justificativa: e.target.value })}
-                        className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-xs text-slate-700 outline-hidden font-semibold"
+                        className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-lg p-2.5 text-xs text-slate-700 dark:text-slate-200 outline-hidden font-semibold"
                       />
                     </div>
                   </div>
                 </div>
               ) : (
-                <div className="space-y-3 p-4 bg-[#f8fafc] border border-slate-200 rounded-2xl">
+                <div className="space-y-3 p-4 bg-[#f8fafc] border border-slate-200 dark:border-slate-800 rounded-2xl">
                   <div className="space-y-1.5">
-                    <label className="block text-[10px] text-slate-500 font-bold uppercase">Histórico / Descrição da Justificativa</label>
+                    <label className="block text-[10px] text-slate-500 dark:text-slate-400 font-bold uppercase">Histórico / Descrição da Justificativa</label>
                     <input 
                       type="text"
                       placeholder={
@@ -9341,36 +9341,36 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                       }
                       value={pontoForm.justificativa}
                       onChange={(e) => setPontoForm({ ...pontoForm, justificativa: e.target.value })}
-                      className="w-full bg-white border border-slate-200 rounded-lg p-2.5 text-xs text-slate-700 outline-hidden font-semibold"
+                      className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-2.5 text-xs text-slate-700 dark:text-slate-200 outline-hidden font-semibold"
                     />
                   </div>
 
                   {(pontoForm.tipo_registro === 'atestado' || pontoForm.tipo_registro === 'abono') && (
                     <div className="space-y-1.5">
-                      <label className="block text-[10px] text-slate-550 font-bold uppercase">Nome do PDF de Comprovação</label>
+                      <label className="block text-[10px] text-slate-500 dark:text-slate-400 font-bold uppercase">Nome do PDF de Comprovação</label>
                       <input 
                         type="text"
                         placeholder="Ex: atestado_folha_marcos.pdf"
                         value={pontoForm.atestado_anexo || 'atestado_marcos.pdf'}
                         onChange={(e) => setPontoForm({ ...pontoForm, atestado_anexo: e.target.value })}
-                        className="w-full bg-white border border-slate-205 rounded-lg p-2.5 text-xs text-slate-705 outline-hidden font-mono"
+                        className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-2.5 text-xs text-slate-700 dark:text-slate-200 outline-hidden font-mono"
                       />
                     </div>
                   )}
                 </div>
               )}
 
-              <div className="p-3 bg-slate-50 rounded-xl border border-slate-150 text-[11px] text-slate-550 leading-relaxed">
-                <strong className="text-slate-700 block mb-0.5">Auditoria e eSocial Fase 4:</strong>
+              <div className="p-3 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-slate-800 text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+                <strong className="text-slate-700 dark:text-slate-200 block mb-0.5">Auditoria e eSocial Fase 4:</strong>
                 As horas salvas serão submetidas ao robô contábil para processamento automático.
               </div>
             </div>
             
             {/* Footer */}
-            <div className="px-6 py-4 bg-slate-50 border-t border-slate-150 flex justify-end gap-3.5">
+            <div className="px-6 py-4 bg-slate-50 dark:bg-slate-800/50 border-t border-slate-200 dark:border-slate-800 flex justify-end gap-3.5">
               <button 
                 onClick={() => setShowPontoModal(false)}
-                className="bg-white border border-slate-250 text-slate-600 hover:bg-slate-100 font-black text-xs px-4 py-2.5 rounded-xl cursor-pointer transition-colors"
+                className="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 font-black text-xs px-4 py-2.5 rounded-xl cursor-pointer transition-colors"
               >
                 Cancelar
               </button>
@@ -9545,13 +9545,13 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
       {showVagaModal && createPortal(
         <div className="fixed inset-0 bg-slate-900/60 z-[9999] flex items-center justify-center p-4 backdrop-blur-md">
           <div className="absolute inset-0 z-0" onClick={() => setShowVagaModal(false)}></div>
-          <div className="bg-white rounded-3xl shadow-2xl w-full max-w-lg overflow-hidden border border-slate-200 z-10 animate-in zoom-in-95 duration-150 flex flex-col max-h-[90vh]">
+          <div className="bg-white dark:bg-slate-900 rounded-3xl shadow-2xl w-full max-w-lg overflow-hidden border border-slate-200 dark:border-slate-800 z-10 animate-in zoom-in-95 duration-150 flex flex-col max-h-[90vh]">
             <div className="px-6 py-4 bg-gradient-to-br from-indigo-700 via-indigo-800 to-indigo-900 text-white flex justify-between items-center">
               <div>
                 <span className="text-[9px] font-black uppercase text-indigo-200 tracking-wider">Recrutamento e Seleção</span>
                 <h4 className="font-extrabold text-base font-[Outfit]">{editingVaga ? 'Editar Vaga Cadastrada' : 'Anunciar Nova Vaga de Trabalho'}</h4>
               </div>
-              <button onClick={() => setShowVagaModal(false)} className="bg-white/10 hover:bg-rose-600 transition-colors p-1.5 rounded-lg cursor-pointer text-white">
+              <button onClick={() => setShowVagaModal(false)} className="bg-white/10 dark:bg-slate-900 hover:bg-rose-600 transition-colors p-1.5 rounded-lg cursor-pointer text-white">
                 <X size={16} />
               </button>
             </div>
@@ -9563,7 +9563,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                   value={vagaForm.titulo} 
                   onChange={(e) => setVagaForm({ ...vagaForm, titulo: e.target.value })}
                   placeholder="Ex: Auxiliar de Comunicação" 
-                  className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-xs font-semibold outline-none"
+                  className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-lg p-2.5 text-xs font-semibold outline-none"
                 />
               </div>
               <div className="grid grid-cols-2 gap-4">
@@ -9574,7 +9574,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                     value={vagaForm.codigo} 
                     onChange={(e) => setVagaForm({ ...vagaForm, codigo: e.target.value })}
                     placeholder="Ex: V-106" 
-                    className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-xs font-semibold font-mono"
+                    className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-lg p-2.5 text-xs font-semibold font-mono"
                   />
                 </div>
                 <div className="space-y-1">
@@ -9582,7 +9582,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                   <select 
                     value={vagaForm.depto} 
                     onChange={(e) => setVagaForm({ ...vagaForm, depto: e.target.value })}
-                    className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-xs font-semibold"
+                    className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-lg p-2.5 text-xs font-semibold"
                   >
                     <option value="Administração">Administração</option>
                     <option value="Serviços Gerais">Serviços Gerais</option>
@@ -9597,7 +9597,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                 <select 
                   value={vagaForm.status} 
                   onChange={(e) => setVagaForm({ ...vagaForm, status: e.target.value })}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-xs font-semibold"
+                  className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-lg p-2.5 text-xs font-semibold"
                 >
                   <option value="ativa">Ativa (Recebendo Candidatos)</option>
                   <option value="pausada">Pausada (Triagem Interna)</option>
@@ -9610,12 +9610,12 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                   onChange={(e) => setVagaForm({ ...vagaForm, descricao: e.target.value })}
                   placeholder="Descreva as qualificações, carga horária e salário simulado..." 
                   rows={4}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-xs font-semibold outline-none resize-none"
+                  className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-lg p-2.5 text-xs font-semibold outline-none resize-none"
                 />
               </div>
             </div>
-            <div className="px-6 py-4 bg-slate-50 border-t border-slate-150 flex justify-end gap-3">
-              <button onClick={() => setShowVagaModal(false)} className="bg-white border border-slate-250 text-slate-650 hover:bg-slate-100 font-black text-xs px-4 py-2.5 rounded-xl cursor-pointer">
+            <div className="px-6 py-4 bg-slate-50 dark:bg-slate-800/50 border-t border-slate-200 dark:border-slate-800 flex justify-end gap-3">
+              <button onClick={() => setShowVagaModal(false)} className="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 font-black text-xs px-4 py-2.5 rounded-xl cursor-pointer">
                 Cancelar
               </button>
               <button onClick={handleSaveVaga} className="bg-indigo-600 hover:bg-indigo-700 text-white font-black text-xs px-5 py-2.5 rounded-xl cursor-pointer">
@@ -9631,7 +9631,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
       {selectedVagaFunil && createPortal(
         <div className="fixed inset-0 bg-slate-900/60 z-[9999] flex items-center justify-center p-4 backdrop-blur-md">
           <div className="absolute inset-0 z-0" onClick={() => setSelectedVagaFunil(null)}></div>
-          <div className="bg-white rounded-3xl shadow-2xl w-full max-w-4xl overflow-hidden border border-slate-205 z-10 animate-in zoom-in-95 duration-150 flex flex-col max-h-[85vh]">
+          <div className="bg-white dark:bg-slate-900 rounded-3xl shadow-2xl w-full max-w-4xl overflow-hidden border border-slate-200 dark:border-slate-800 z-10 animate-in zoom-in-95 duration-150 flex flex-col max-h-[85vh]">
             <div className="px-6 py-4 bg-gradient-to-br from-indigo-800 via-indigo-900 to-slate-900 text-white flex justify-between items-center shrink-0">
               <div>
                 <span className="text-[9px] font-black uppercase text-indigo-300 tracking-wider">Visualizador de Funil de Recrutamento</span>
@@ -9653,7 +9653,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                 >
                   <Plus size={14} /> Novo Candidato
                 </button>
-                <button onClick={() => setSelectedVagaFunil(null)} className="bg-white/10 hover:bg-rose-600 transition-colors p-1.5 rounded-lg cursor-pointer text-white">
+                <button onClick={() => setSelectedVagaFunil(null)} className="bg-white/10 dark:bg-slate-900 hover:bg-rose-600 transition-colors p-1.5 rounded-lg cursor-pointer text-white">
                   <X size={16} />
                 </button>
               </div>
@@ -9663,10 +9663,10 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                 {['Triagem', 'Entrevista', 'Aprovado', 'Dispensado'].map((colStatus) => {
                   const filteredCands = candidatos.filter(c => c.vagaId === selectedVagaFunil.id && c.status === colStatus);
                   return (
-                    <div key={colStatus} className="bg-slate-50 border border-slate-200 rounded-2xl p-3 flex flex-col gap-2 min-h-[350px]">
-                      <div className="flex justify-between items-center border-b border-slate-200 pb-2 mb-1">
-                        <span className="text-[10px] font-black uppercase text-slate-500 tracking-wider">{colStatus}</span>
-                        <span className="text-[10px] bg-slate-200 font-bold px-2 py-0.5 rounded-full text-slate-600 font-mono">
+                    <div key={colStatus} className="bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-2xl p-3 flex flex-col gap-2 min-h-[350px]">
+                      <div className="flex justify-between items-center border-b border-slate-200 dark:border-slate-800 pb-2 mb-1">
+                        <span className="text-[10px] font-black uppercase text-slate-500 dark:text-slate-400 tracking-wider">{colStatus}</span>
+                        <span className="text-[10px] bg-slate-200 dark:bg-slate-700 font-bold px-2 py-0.5 rounded-full text-slate-600 dark:text-slate-300 font-mono">
                           {filteredCands.length}
                         </span>
                       </div>
@@ -9676,16 +9676,16 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                           <div className="text-center font-semibold text-[10px] text-slate-400 py-10">Vazio</div>
                         ) : (
                           filteredCands.map((cand: any) => (
-                            <div key={cand.id} className="bg-white border border-slate-200 rounded-xl p-3 shadow-xs hover:border-indigo-300 transition-all">
-                              <h6 className="font-extrabold text-slate-800 text-xs truncate">{cand.nome}</h6>
-                              <p className="text-[10px] text-slate-450 mt-0.5 font-semibold truncate font-mono">{cand.email}</p>
+                            <div key={cand.id} className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-3 shadow-xs hover:border-indigo-300 dark:hover:border-indigo-700 transition-all">
+                              <h6 className="font-extrabold text-slate-800 dark:text-slate-100 text-xs truncate">{cand.nome}</h6>
+                              <p className="text-[10px] text-slate-400 mt-0.5 font-semibold truncate font-mono">{cand.email}</p>
                               {cand.qualificacao && (
-                                <p className="text-[10px] text-slate-500 mt-1.5 leading-relaxed bg-slate-50 p-1.5 rounded border border-slate-100 italic">
+                                <p className="text-[10px] text-slate-500 dark:text-slate-400 mt-1.5 leading-relaxed bg-slate-50 dark:bg-slate-800/50 p-1.5 rounded border border-slate-100 dark:border-slate-800 italic">
                                   "{cand.qualificacao}"
                                 </p>
                               )}
                               
-                              <div className="flex flex-col gap-1.5 mt-3 border-t border-slate-100 pt-2 shrink-0">
+                              <div className="flex flex-col gap-1.5 mt-3 border-t border-slate-100 dark:border-slate-800 pt-2 shrink-0">
                                 <label className="text-[9px] font-mono text-slate-400 font-bold block">Mudar Status:</label>
                                 <div className="flex flex-wrap gap-1">
                                   {['Triagem', 'Entrevista', 'Aprovado', 'Dispensado'].filter(s => s !== colStatus).map((targetStatus) => (
@@ -9695,7 +9695,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                                         setCandidatos(prev => prev.map(c => c.id === cand.id ? { ...c, status: targetStatus } : c));
                                         addToast(`Candidato "${cand.nome}" movido para ${targetStatus}!`, 'info');
                                       }}
-                                      className="text-[8px] font-bold bg-slate-100 border border-slate-200 py-0.5 px-1.5 rounded hover:bg-slate-200 hover:text-slate-700 transition-colors"
+                                      className="text-[8px] font-bold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-800 py-0.5 px-1.5 rounded hover:bg-slate-200 dark:hover:bg-slate-700 hover:text-slate-700 transition-colors"
                                     >
                                       {targetStatus}
                                     </button>
@@ -9712,7 +9712,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                                 </button>
                               )}
 
-                              <div className="flex justify-between items-center mt-3 pt-2 border-t border-slate-100 text-[9px] font-semibold text-slate-450 font-mono">
+                              <div className="flex justify-between items-center mt-3 pt-2 border-t border-slate-100 dark:border-slate-800 text-[9px] font-semibold text-slate-400 font-mono">
                                 <span>Inscrito: {cand.dataInscricao}</span>
                                 <button 
                                   onClick={() => handleDeleteCandidato(cand.id)}
@@ -9730,9 +9730,9 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                 })}
               </div>
             </div>
-            <div className="px-6 py-4 bg-slate-50 border-t border-slate-200 flex justify-between items-center shrink-0">
+            <div className="px-6 py-4 bg-slate-50 dark:bg-slate-800/50 border-t border-slate-200 dark:border-slate-800 flex justify-between items-center shrink-0">
               <p className="text-[10px] text-slate-400 font-bold">Aprovando um candidato, o botão para lançar o Onboarding e integrá-lo será liberado.</p>
-              <button onClick={() => setSelectedVagaFunil(null)} className="bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-xs px-5 py-2 rounded-xl cursor-pointer">
+              <button onClick={() => setSelectedVagaFunil(null)} className="bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 text-slate-700 dark:text-slate-200 font-bold text-xs px-5 py-2 rounded-xl cursor-pointer">
                 Fechar Pipeline
               </button>
             </div>
@@ -9745,10 +9745,10 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
       {showCandidatoModal && createPortal(
         <div className="fixed inset-0 bg-slate-900/60 z-[99999] flex items-center justify-center p-4 backdrop-blur-md">
           <div className="absolute inset-0 z-0" onClick={() => setShowCandidatoModal(false)}></div>
-          <div className="bg-white rounded-3xl shadow-2xl w-full max-w-md overflow-hidden border border-slate-200 z-10 animate-in zoom-in-95 duration-150 flex flex-col">
-            <div className="px-5 py-3.5 bg-slate-100 border-b border-light-200 flex justify-between items-center">
-              <h5 className="font-extrabold text-sm text-slate-800">Novo Candidato</h5>
-              <button onClick={() => setShowCandidatoModal(false)} className="bg-slate-205 hover:bg-rose-100 transition-colors p-1 rounded-lg">
+          <div className="bg-white dark:bg-slate-900 rounded-3xl shadow-2xl w-full max-w-md overflow-hidden border border-slate-200 dark:border-slate-800 z-10 animate-in zoom-in-95 duration-150 flex flex-col">
+            <div className="px-5 py-3.5 bg-slate-100 dark:bg-slate-800 border-b border-light-200 flex justify-between items-center">
+              <h5 className="font-extrabold text-sm text-slate-800 dark:text-slate-100">Novo Candidato</h5>
+              <button onClick={() => setShowCandidatoModal(false)} className="bg-slate-200 dark:bg-slate-700 hover:bg-rose-100 dark:hover:bg-rose-950/60 transition-colors p-1 rounded-lg">
                 <X size={14} />
               </button>
             </div>
@@ -9760,7 +9760,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                   value={candidatoForm.nome} 
                   onChange={(e) => setCandidatoForm({ ...candidatoForm, nome: e.target.value })}
                   placeholder="Ex: Amanda Ferreira" 
-                  className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2 text-xs font-semibold"
+                  className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-lg p-2 text-xs font-semibold"
                 />
               </div>
               <div className="space-y-1">
@@ -9770,7 +9770,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                   value={candidatoForm.email} 
                   onChange={(e) => setCandidatoForm({ ...candidatoForm, email: e.target.value })}
                   placeholder="Ex: amanda@gmail.com" 
-                  className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2 text-xs font-semibold"
+                  className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-lg p-2 text-xs font-semibold"
                 />
               </div>
               <div className="space-y-1">
@@ -9780,12 +9780,12 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                   onChange={(e) => setCandidatoForm({ ...candidatoForm, qualificacao: e.target.value })}
                   placeholder="Ex: Graduação em RH, ótimas referências ministeriais..." 
                   rows={3}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2 text-xs font-semibold outline-none resize-none"
+                  className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-lg p-2 text-xs font-semibold outline-none resize-none"
                 />
               </div>
             </div>
-            <div className="px-5 py-3 bg-slate-50 border-t border-slate-150 flex justify-end gap-2.5">
-              <button onClick={() => setShowCandidatoModal(false)} className="bg-white border border-slate-250 text-slate-650 px-4 py-2 rounded-xl text-xs font-bold">
+            <div className="px-5 py-3 bg-slate-50 dark:bg-slate-800/50 border-t border-slate-200 dark:border-slate-800 flex justify-end gap-2.5">
+              <button onClick={() => setShowCandidatoModal(false)} className="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 px-4 py-2 rounded-xl text-xs font-bold">
                 Cancelar
               </button>
               <button onClick={handleSaveCandidato} className="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold px-4 py-2 rounded-xl text-xs">
@@ -9801,13 +9801,13 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
       {showOnboardingModal && createPortal(
         <div className="fixed inset-0 bg-slate-900/60 z-[9999] flex items-center justify-center p-4 backdrop-blur-md">
           <div className="absolute inset-0 z-0" onClick={() => setShowOnboardingModal(false)}></div>
-          <div className="bg-white rounded-3xl shadow-2xl w-full max-w-lg overflow-hidden border border-slate-200 z-10 flex flex-col max-h-[90vh]">
+          <div className="bg-white dark:bg-slate-900 rounded-3xl shadow-2xl w-full max-w-lg overflow-hidden border border-slate-200 dark:border-slate-800 z-10 flex flex-col max-h-[90vh]">
             <div className="px-6 py-4 bg-gradient-to-br from-indigo-700 via-indigo-800 to-indigo-900 text-white flex justify-between items-center">
               <div>
                 <span className="text-[9px] font-black uppercase text-indigo-200 tracking-wider">Onboarding Manual</span>
                 <h4 className="font-extrabold text-base">Criar Nova Trilha de Onboarding</h4>
               </div>
-              <button onClick={() => setShowOnboardingModal(false)} className="bg-white/10 hover:bg-rose-600 p-1.5 rounded-lg text-white">
+              <button onClick={() => setShowOnboardingModal(false)} className="bg-white/10 dark:bg-slate-900 hover:bg-rose-600 p-1.5 rounded-lg text-white">
                 <X size={16} />
               </button>
             </div>
@@ -9819,7 +9819,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                   value={onboardingForm.colaboradorNome} 
                   onChange={(e) => setOnboardingForm({ ...onboardingForm, colaboradorNome: e.target.value })}
                   placeholder="Ex: Fernando Souza de Oliveira" 
-                  className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-xs font-semibold"
+                  className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-lg p-2.5 text-xs font-semibold"
                 />
               </div>
               <div className="space-y-1">
@@ -9829,7 +9829,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                   value={onboardingForm.cargoOriginal} 
                   onChange={(e) => setOnboardingForm({ ...onboardingForm, cargoOriginal: e.target.value })}
                   placeholder="Ex: Zelador Geral Sede" 
-                  className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-xs font-semibold"
+                  className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-lg p-2.5 text-xs font-semibold"
                 />
               </div>
               <div className="space-y-1">
@@ -9838,12 +9838,12 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                   value={onboardingForm.tarefasCustom} 
                   onChange={(e) => setOnboardingForm({ ...onboardingForm, tarefasCustom: e.target.value })}
                   rows={5}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-xs font-mono outline-none"
+                  className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-lg p-2.5 text-xs font-mono outline-none"
                 />
               </div>
             </div>
-            <div className="px-6 py-4 bg-slate-50 border-t border-slate-150 flex justify-end gap-3">
-              <button onClick={() => setShowOnboardingModal(false)} className="bg-white border text-xs text-slate-600 font-bold px-4 py-2.5 rounded-xl cursor-pointer">
+            <div className="px-6 py-4 bg-slate-50 dark:bg-slate-800/50 border-t border-slate-200 dark:border-slate-800 flex justify-end gap-3">
+              <button onClick={() => setShowOnboardingModal(false)} className="bg-white dark:bg-slate-900 border text-xs text-slate-600 dark:text-slate-300 font-bold px-4 py-2.5 rounded-xl cursor-pointer">
                 Cancelar
               </button>
               <button onClick={handleSaveOnboarding} className="bg-indigo-600 hover:bg-indigo-700 text-white font-black text-xs px-5 py-2.5 rounded-xl cursor-pointer">
@@ -9859,29 +9859,29 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
       {selectedOnboardingDetail && createPortal(
         <div className="fixed inset-0 bg-slate-900/60 z-[9999] flex items-center justify-center p-4 backdrop-blur-md">
           <div className="absolute inset-0 z-0" onClick={() => setSelectedOnboardingDetail(null)}></div>
-          <div className="bg-white rounded-3xl shadow-2xl w-full max-w-lg overflow-hidden border border-slate-200 z-10 flex flex-col">
+          <div className="bg-white dark:bg-slate-900 rounded-3xl shadow-2xl w-full max-w-lg overflow-hidden border border-slate-200 dark:border-slate-800 z-10 flex flex-col">
             <div className="px-6 py-4 bg-[#1e293b] text-white flex justify-between items-center">
               <div>
                 <span className="text-[9px] font-black uppercase text-indigo-300 tracking-wider">Mapeamento de Integração Individual</span>
                 <h4 className="font-extrabold text-base truncate font-[Outfit]">{selectedOnboardingDetail.colaboradorNome}</h4>
               </div>
-              <button onClick={() => setSelectedOnboardingDetail(null)} className="bg-white/10 hover:bg-rose-600 p-1.5 rounded-lg text-white">
+              <button onClick={() => setSelectedOnboardingDetail(null)} className="bg-white/10 dark:bg-slate-900 hover:bg-rose-600 p-1.5 rounded-lg text-white">
                 <X size={16} />
               </button>
             </div>
             <div className="p-6 space-y-4 text-left">
-              <div className="bg-slate-50 p-4 rounded-xl border border-slate-200">
+              <div className="bg-slate-50 dark:bg-slate-800/50 p-4 rounded-xl border border-slate-200 dark:border-slate-800">
                 <span className="text-[10px] font-bold text-slate-400 block uppercase">Cargo em Processo de Admissão</span>
-                <span className="text-sm font-black text-slate-700">{selectedOnboardingDetail.cargoOriginal}</span>
-                <span className="text-[10px] text-slate-500 font-semibold block mt-1 font-mono">Iniciado em: {selectedOnboardingDetail.dataInicio}</span>
+                <span className="text-sm font-black text-slate-700 dark:text-slate-200">{selectedOnboardingDetail.cargoOriginal}</span>
+                <span className="text-[10px] text-slate-500 dark:text-slate-400 font-semibold block mt-1 font-mono">Iniciado em: {selectedOnboardingDetail.dataInicio}</span>
                 
                 <div className="mt-3.5">
                   <div className="flex justify-between items-center text-[10px] text-slate-400 font-bold mb-1 uppercase font-mono">
                     <span>Progresso global</span>
                     <span>{selectedOnboardingDetail.progresso}%</span>
                   </div>
-                  <div className="w-full bg-slate-200 rounded-full h-2 overflow-hidden">
-                    <div className="bg-indigo-650 h-2 transition-all duration-300" style={{ width: `${selectedOnboardingDetail.progresso}%` }}></div>
+                  <div className="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-2 overflow-hidden">
+                    <div className="bg-indigo-600 h-2 transition-all duration-300" style={{ width: `${selectedOnboardingDetail.progresso}%` }}></div>
                   </div>
                 </div>
               </div>
@@ -9893,12 +9893,12 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                     <div 
                       key={t.id} 
                       onClick={() => handleToggleTarefaOnboarding(selectedOnboardingDetail.id, t.id)}
-                      className="flex items-center gap-3 p-3 bg-slate-50 border border-slate-200 hover:border-slate-300 rounded-xl cursor-pointer select-none"
+                      className="flex items-center gap-3 p-3 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-600 rounded-xl cursor-pointer select-none"
                     >
-                      <div className={`p-1 rounded-md border ${t.concluida ? 'bg-indigo-600 border-indigo-600 text-white' : 'border-slate-300 bg-white'}`}>
+                      <div className={`p-1 rounded-md border ${t.concluida ? 'bg-indigo-600 border-indigo-600 text-white' : 'border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900'}`}>
                         {t.concluida ? <Check size={12} strokeWidth={4} /> : <div className="w-3 h-3"></div>}
                       </div>
-                      <span className={`text-xs ${t.concluida ? 'line-through text-slate-400 font-medium' : 'text-slate-700 font-semibold'}`}>
+                      <span className={`text-xs ${t.concluida ? 'line-through text-slate-400 font-medium' : 'text-slate-700 dark:text-slate-200 font-semibold'}`}>
                         {t.titulo}
                       </span>
                     </div>
@@ -9907,11 +9907,11 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
               </div>
 
               {selectedOnboardingDetail.progresso === 100 && (
-                <div className="bg-emerald-50 border border-emerald-100 p-4 rounded-xl mt-4 animate-in fade-in">
-                  <h6 className="text-xs font-black text-emerald-800 flex items-center gap-1.5 uppercase tracking-wide">
+                <div className="bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-100 dark:border-emerald-800/70 p-4 rounded-xl mt-4 animate-in fade-in">
+                  <h6 className="text-xs font-black text-emerald-800 dark:text-emerald-300 flex items-center gap-1.5 uppercase tracking-wide">
                     <CheckCircle size={14} /> Integração 100% Concluída
                   </h6>
-                  <p className="text-[10px] text-emerald-700 leading-relaxed mt-1">
+                  <p className="text-[10px] text-emerald-700 dark:text-emerald-300 leading-relaxed mt-1">
                     Todos os pré-requisitos, termos e treinamentos do eSocial foram cumpridos. Você já pode efetivar o colaborador na base ativa de funcionários ordinários.
                   </p>
                   <button 
@@ -9923,9 +9923,9 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                 </div>
               )}
             </div>
-            <div className="px-6 py-4 bg-slate-50 border-t border-slate-150 flex justify-between items-center text-[10px] text-slate-405 font-bold">
+            <div className="px-6 py-4 bg-slate-50 dark:bg-slate-800/50 border-t border-slate-200 dark:border-slate-800 flex justify-between items-center text-[10px] text-slate-405 font-bold">
               <span>Clique em uma tarefa para marcar como concluída/pendente.</span>
-              <button onClick={() => setSelectedOnboardingDetail(null)} className="bg-white border rounded px-4 py-2 font-black text-slate-600 cursor-pointer text-xs">Fechar</button>
+              <button onClick={() => setSelectedOnboardingDetail(null)} className="bg-white dark:bg-slate-900 border rounded px-4 py-2 font-black text-slate-600 dark:text-slate-300 cursor-pointer text-xs">Fechar</button>
             </div>
           </div>
         </div>,
@@ -9936,13 +9936,13 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
       {showTreinamentoModal && createPortal(
         <div className="fixed inset-0 bg-slate-900/60 z-[9999] flex items-center justify-center p-4 backdrop-blur-md">
           <div className="absolute inset-0 z-0" onClick={() => setShowTreinamentoModal(false)}></div>
-          <div className="bg-white rounded-3xl shadow-2xl w-full max-w-lg overflow-hidden border border-slate-200 z-10 flex flex-col">
+          <div className="bg-white dark:bg-slate-900 rounded-3xl shadow-2xl w-full max-w-lg overflow-hidden border border-slate-200 dark:border-slate-800 z-10 flex flex-col">
             <div className="px-6 py-4 bg-gradient-to-br from-indigo-700 to-indigo-900 text-white flex justify-between items-center">
               <div>
                 <span className="text-[9px] font-black uppercase text-indigo-300 tracking-wider">Cursos Corporativos & Normas do eSocial</span>
                 <h4 className="font-extrabold text-base">{editingTreinamento ? 'Editar Treinamento' : 'Novo Curso no Catálogo'}</h4>
               </div>
-              <button onClick={() => setShowTreinamentoModal(false)} className="bg-white/10 hover:bg-rose-600 p-1.5 rounded-lg text-white">
+              <button onClick={() => setShowTreinamentoModal(false)} className="bg-white/10 dark:bg-slate-900 hover:bg-rose-600 p-1.5 rounded-lg text-white">
                 <X size={16} />
               </button>
             </div>
@@ -9954,7 +9954,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                   value={treinamentoForm.titulo} 
                   onChange={(e) => setTreinamentoForm({ ...treinamentoForm, titulo: e.target.value })}
                   placeholder="Ex: Direção defensiva no translado de membros" 
-                  className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-xs font-semibold"
+                  className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-lg p-2.5 text-xs font-semibold"
                 />
               </div>
               <div className="grid grid-cols-2 gap-4">
@@ -9965,7 +9965,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                     value={treinamentoForm.instrutor} 
                     onChange={(e) => setTreinamentoForm({ ...treinamentoForm, instrutor: e.target.value })}
                     placeholder="Ex: Dra. Amanda Souza" 
-                    className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-xs font-semibold"
+                    className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-lg p-2.5 text-xs font-semibold"
                   />
                 </div>
                 <div className="space-y-1">
@@ -9975,7 +9975,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                     value={treinamentoForm.cargaHoraria} 
                     onChange={(e) => setTreinamentoForm({ ...treinamentoForm, cargaHoraria: e.target.value })}
                     placeholder="Ex: 8" 
-                    className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-xs font-semibold"
+                    className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-lg p-2.5 text-xs font-semibold"
                   />
                 </div>
               </div>
@@ -9988,7 +9988,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                     onChange={(e) => setTreinamentoForm({ ...treinamentoForm, progresso: e.target.value })}
                     placeholder="Ex: 50" 
                     max={100}
-                    className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-xs font-semibold"
+                    className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-lg p-2.5 text-xs font-semibold"
                   />
                 </div>
                 <div className="space-y-1">
@@ -9996,7 +9996,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                   <select 
                     value={treinamentoForm.status} 
                     onChange={(e) => setTreinamentoForm({ ...treinamentoForm, status: e.target.value })}
-                    className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-xs font-semibold cursor-pointer"
+                    className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-lg p-2.5 text-xs font-semibold cursor-pointer"
                   >
                     <option value="Ativo">Ativo (Em Curso)</option>
                     <option value="Planejado">Planejado (Futuro)</option>
@@ -10010,12 +10010,12 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                   onChange={(e) => setTreinamentoForm({ ...treinamentoForm, descricao: e.target.value })}
                   placeholder="Finalidade do treinamento e certificação válida..." 
                   rows={2}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-xs font-semibold outline-none resize-none font-mono"
+                  className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-lg p-2.5 text-xs font-semibold outline-none resize-none font-mono"
                 />
               </div>
             </div>
-            <div className="px-6 py-4 bg-slate-50 border-t border-slate-150 flex justify-end gap-3">
-              <button onClick={() => setShowTreinamentoModal(false)} className="bg-white border rounded px-4 py-2.5 font-bold text-xs text-slate-655 cursor-pointer">Cancelar</button>
+            <div className="px-6 py-4 bg-slate-50 dark:bg-slate-800/50 border-t border-slate-200 dark:border-slate-800 flex justify-end gap-3">
+              <button onClick={() => setShowTreinamentoModal(false)} className="bg-white dark:bg-slate-900 border rounded px-4 py-2.5 font-bold text-xs text-slate-655 cursor-pointer">Cancelar</button>
               <button onClick={handleSaveTreinamento} className="bg-indigo-600 text-white px-5 py-2.5 font-black text-xs rounded-xl cursor-pointer">Salvar Curso</button>
             </div>
           </div>
@@ -10027,13 +10027,13 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
       {showDesempenhoModal && createPortal(
         <div className="fixed inset-0 bg-slate-900/60 z-[9999] flex items-center justify-center p-4 backdrop-blur-md">
           <div className="absolute inset-0 z-0" onClick={() => setShowDesempenhoModal(false)}></div>
-          <div className="bg-white rounded-3xl shadow-2xl w-full max-w-lg overflow-hidden border border-slate-200 z-10 flex flex-col">
+          <div className="bg-white dark:bg-slate-900 rounded-3xl shadow-2xl w-full max-w-lg overflow-hidden border border-slate-200 dark:border-slate-800 z-10 flex flex-col">
             <div className="px-6 py-4 bg-gradient-to-br from-indigo-700 to-indigo-900 text-white flex justify-between items-center">
               <div>
                 <span className="text-[9px] font-black uppercase text-indigo-305 tracking-wider">Avaliação do Clima e Liderança</span>
                 <h4 className="font-extrabold text-base">{editingDesempenho ? 'Editar Ciclo Desempenho' : 'Novo Ciclo de Avaliações'}</h4>
               </div>
-              <button onClick={() => setShowDesempenhoModal(false)} className="bg-white/10 hover:bg-rose-600 p-1.5 rounded-lg text-white">
+              <button onClick={() => setShowDesempenhoModal(false)} className="bg-white/10 dark:bg-slate-900 hover:bg-rose-600 p-1.5 rounded-lg text-white">
                 <X size={16} />
               </button>
             </div>
@@ -10045,7 +10045,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                   value={desempenhoForm.ciclo} 
                   onChange={(e) => setDesempenhoForm({ ...desempenhoForm, ciclo: e.target.value })}
                   placeholder="Ex: Avaliação de Clima Organizacional 2026/02" 
-                  className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-xs font-semibold"
+                  className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-lg p-2.5 text-xs font-semibold"
                 />
               </div>
               <div className="grid grid-cols-2 gap-4">
@@ -10056,7 +10056,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                     value={desempenhoForm.periodo} 
                     onChange={(e) => setDesempenhoForm({ ...desempenhoForm, periodo: e.target.value })}
                     placeholder="Ex: Nov 2026" 
-                    className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-xs font-semibold"
+                    className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-lg p-2.5 text-xs font-semibold"
                   />
                 </div>
                 <div className="space-y-1">
@@ -10064,7 +10064,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                   <select 
                     value={desempenhoForm.status} 
                     onChange={(e) => setDesempenhoForm({ ...desempenhoForm, status: e.target.value })}
-                    className="w-full bg-slate-50 border border-slate-205 rounded-lg p-2.5 text-xs font-semibold cursor-pointer"
+                    className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-lg p-2.5 text-xs font-semibold cursor-pointer"
                   >
                     <option value="Planejamento">Planejamento</option>
                     <option value="Em Andamento">Em Andamento</option>
@@ -10080,7 +10080,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                     value={desempenhoForm.avaliadosCount} 
                     onChange={(e) => setDesempenhoForm({ ...desempenhoForm, avaliadosCount: e.target.value })}
                     placeholder="Ex: 5" 
-                    className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-xs font-semibold"
+                    className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-lg p-2.5 text-xs font-semibold"
                   />
                 </div>
                 <div className="space-y-1">
@@ -10091,7 +10091,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                     onChange={(e) => setDesempenhoForm({ ...desempenhoForm, taxaParticipacao: e.target.value })}
                     placeholder="Ex: 85" 
                     max={100}
-                    className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-xs font-semibold"
+                    className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-lg p-2.5 text-xs font-semibold"
                   />
                 </div>
               </div>
@@ -10102,12 +10102,12 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                   onChange={(e) => setDesempenhoForm({ ...desempenhoForm, resumo: e.target.value })}
                   placeholder="Escrita da finalidade e das áreas a serem avaliadas..." 
                   rows={2}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-xs font-semibold outline-none resize-none font-mono"
+                  className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-lg p-2.5 text-xs font-semibold outline-none resize-none font-mono"
                 />
               </div>
             </div>
-            <div className="px-6 py-4 bg-slate-50 border-t border-slate-150 flex justify-end gap-3">
-              <button onClick={() => setShowDesempenhoModal(false)} className="bg-white border rounded px-4 py-2.5 font-bold text-xs text-slate-600 cursor-pointer">Cancelar</button>
+            <div className="px-6 py-4 bg-slate-50 dark:bg-slate-800/50 border-t border-slate-200 dark:border-slate-800 flex justify-end gap-3">
+              <button onClick={() => setShowDesempenhoModal(false)} className="bg-white dark:bg-slate-900 border rounded px-4 py-2.5 font-bold text-xs text-slate-600 dark:text-slate-300 cursor-pointer">Cancelar</button>
               <button onClick={handleSaveDesempenho} className="bg-indigo-600 text-white px-5 py-2.5 font-black text-xs rounded-xl cursor-pointer">Salvar Ciclo</button>
             </div>
           </div>
@@ -10119,17 +10119,17 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
       {showDarfModal && createPortal(
         <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 z-50 animate-in fade-in duration-200">
           <div className="absolute inset-0" onClick={() => setShowDarfModal(false)}></div>
-          <div className="bg-white rounded-3xl shadow-2xl border border-slate-200 w-full max-w-5xl h-[90vh] flex flex-col relative z-10 animate-in zoom-in-95 duration-200">
-            <div className="p-6 border-b border-slate-100 flex items-center justify-between bg-slate-50 rounded-t-3xl text-slate-700">
+          <div className="bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 w-full max-w-5xl h-[90vh] flex flex-col relative z-10 animate-in zoom-in-95 duration-200">
+            <div className="p-6 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between bg-slate-50 dark:bg-slate-800/50 rounded-t-3xl text-slate-700 dark:text-slate-200">
               <div>
-                <h3 className="text-base font-black text-slate-800 uppercase tracking-wider flex items-center gap-2">
-                  <FileText className="text-emerald-600" size={18} /> Geração e Emissão - DARF Previdenciária
+                <h3 className="text-base font-black text-slate-800 dark:text-slate-100 uppercase tracking-wider flex items-center gap-2">
+                  <FileText className="text-emerald-600 dark:text-emerald-400" size={18} /> Geração e Emissão - DARF Previdenciária
                 </h3>
-                <p className="text-xs text-slate-500 mt-0.5">Ajuste os valores, guias e simule o pagamento ou envie para impressão.</p>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Ajuste os valores, guias e simule o pagamento ou envie para impressão.</p>
               </div>
               <button 
                 onClick={() => setShowDarfModal(false)}
-                className="bg-slate-200/60 hover:bg-rose-500 hover:text-white p-2 rounded-full text-slate-600 transition-colors cursor-pointer"
+                className="bg-slate-200/60 dark:bg-slate-700 hover:bg-rose-500 hover:text-white p-2 rounded-full text-slate-600 dark:text-slate-300 transition-colors cursor-pointer"
               >
                 <X size={16} />
               </button>
@@ -10138,8 +10138,8 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
             <div className="flex-1 overflow-y-auto p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
               
               {/* Painel Ajuste de Variáveis (Left col) */}
-              <div className="lg:col-span-4 space-y-4 border-r border-slate-100 pr-0 lg:pr-6">
-                <h4 className="font-bold text-xs text-slate-700 uppercase tracking-widest border-b pb-1">Ajuste de Parâmetros</h4>
+              <div className="lg:col-span-4 space-y-4 border-r border-slate-100 dark:border-slate-800 pr-0 lg:pr-6">
+                <h4 className="font-bold text-xs text-slate-700 dark:text-slate-200 uppercase tracking-widest border-b pb-1">Ajuste de Parâmetros</h4>
                 
                 <div className="space-y-1.5">
                   <label className="text-[10px] font-black text-slate-400 uppercase">Razão Social do Templo</label>
@@ -10147,7 +10147,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                     type="text" 
                     value={darfForm.razaoSocial}
                     onChange={(e) => setDarfForm({ ...darfForm, razaoSocial: e.target.value })}
-                    className="w-full bg-slate-50 border border-slate-200 p-2.5 rounded-xl text-xs text-slate-800 font-bold outline-hidden font-sans"
+                    className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 p-2.5 rounded-xl text-xs text-slate-800 dark:text-slate-100 font-bold outline-hidden font-sans"
                   />
                 </div>
 
@@ -10158,7 +10158,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                       type="text" 
                       value={darfForm.periodoApuracao}
                       onChange={(e) => setDarfForm({ ...darfForm, periodoApuracao: e.target.value })}
-                      className="w-full bg-slate-50 border border-slate-200 p-2 text-xs text-slate-800 font-bold outline-hidden font-mono"
+                      className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 p-2 text-xs text-slate-800 dark:text-slate-100 font-bold outline-hidden font-mono"
                     />
                   </div>
                   <div className="space-y-1.5">
@@ -10167,7 +10167,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                       type="text" 
                       value={darfForm.vencimento}
                       onChange={(e) => setDarfForm({ ...darfForm, vencimento: e.target.value })}
-                      className="w-full bg-slate-50 border border-slate-200 p-2 text-xs text-slate-800 font-bold outline-hidden font-mono"
+                      className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 p-2 text-xs text-slate-800 dark:text-slate-100 font-bold outline-hidden font-mono"
                     />
                   </div>
                 </div>
@@ -10179,7 +10179,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                       type="text" 
                       value={darfForm.codigoReceita}
                       onChange={(e) => setDarfForm({ ...darfForm, codigoReceita: e.target.value })}
-                      className="w-full bg-slate-50 border border-slate-200 p-2 text-xs text-slate-800 font-bold outline-hidden font-mono"
+                      className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 p-2 text-xs text-slate-800 dark:text-slate-100 font-bold outline-hidden font-mono"
                     />
                   </div>
                   <div className="space-y-1.5">
@@ -10188,7 +10188,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                       type="text" 
                       value={darfForm.cnpj}
                       onChange={(e) => setDarfForm({ ...darfForm, cnpj: e.target.value })}
-                      className="w-full bg-slate-50 border border-slate-200 p-2 text-xs text-slate-800 font-bold outline-hidden font-mono"
+                      className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 p-2 text-xs text-slate-800 dark:text-slate-100 font-bold outline-hidden font-mono"
                     />
                   </div>
                 </div>
@@ -10203,7 +10203,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                         const val = parseFloat(e.target.value) || 0;
                         setDarfForm({ ...darfForm, valorPrincipal: val, totais: val + darfForm.multa + darfForm.juros });
                       }}
-                      className="w-full bg-slate-50 border border-slate-200 p-2.5 rounded-xl text-xs text-indigo-700 font-black outline-hidden font-sans"
+                      className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 p-2.5 rounded-xl text-xs text-indigo-700 dark:text-indigo-300 font-black outline-hidden font-sans"
                     />
                   </div>
                   <div className="grid grid-cols-2 gap-3">
@@ -10216,7 +10216,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                           const val = parseFloat(e.target.value) || 0;
                           setDarfForm({ ...darfForm, multa: val, totais: darfForm.valorPrincipal + val + darfForm.juros });
                         }}
-                        className="w-full bg-slate-50 border border-slate-200 p-2 text-xs text-slate-850 font-bold outline-hidden font-sans"
+                        className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 p-2 text-xs text-slate-800 dark:text-slate-100 font-bold outline-hidden font-sans"
                       />
                     </div>
                     <div className="space-y-1.5">
@@ -10228,23 +10228,23 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                           const val = parseFloat(e.target.value) || 0;
                           setDarfForm({ ...darfForm, juros: val, totais: darfForm.valorPrincipal + darfForm.multa + val });
                         }}
-                        className="w-full bg-slate-50 border border-slate-200 p-2 text-xs text-slate-850 font-bold outline-hidden font-sans"
+                        className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 p-2 text-xs text-slate-800 dark:text-slate-100 font-bold outline-hidden font-sans"
                       />
                     </div>
                   </div>
                 </div>
 
                 <div className="pt-4 space-y-3">
-                  <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-805 text-xs">
+                  <div className="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/70 text-amber-800 dark:text-amber-300 text-xs">
                     <div className="flex gap-2 items-start">
-                      <AlertCircle size={16} className="text-amber-600 shrink-0 mt-0.5" />
+                      <AlertCircle size={16} className="text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
                       <div>
                         <strong>Geração SINCRE Ativa:</strong> Esta DARF engloba contribuições previdenciárias apuradas na folha de pagamento do eSocial. Devedor primário cadastrado no CNPJ mencionado.
                       </div>
                     </div>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-indigo-50 border border-indigo-200 text-indigo-805 text-xs">
+                  <div className="p-4 rounded-2xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800/70 text-indigo-800 dark:text-indigo-300 text-xs">
                     <label className="block text-[10px] font-black text-indigo-500 uppercase">Status do Documento</label>
                     <div className="flex items-center gap-2 mt-1">
                       <span className={`w-2.5 h-2.5 rounded-full ${darfForm.status === 'Pago' ? 'bg-emerald-500' : 'bg-amber-500 anim-pulse'}`}></span>
@@ -10255,8 +10255,8 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
               </div>
 
               {/* Visualização de Visual Realística (Right col) */}
-              <div className="lg:col-span-8 bg-slate-100 p-6 rounded-2xl flex flex-col justify-center overflow-x-auto min-w-[550px]">
-                <div className="bg-white border-2 border-black p-5 shadow-lg max-w-2xl mx-auto w-full text-[10px] text-black">
+              <div className="lg:col-span-8 bg-slate-100 dark:bg-slate-800 p-6 rounded-2xl flex flex-col justify-center overflow-x-auto min-w-[550px]">
+                <div className="bg-white dark:bg-slate-900 border-2 border-black p-5 shadow-lg max-w-2xl mx-auto w-full text-[10px] text-black">
                   
                   {/* Cabeçalho */}
                   <div className="flex justify-between border-b-2 border-black pb-3 mb-3">
@@ -10267,8 +10267,8 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                       </div>
                       <div>
                         <h4 className="font-extrabold text-[11px] uppercase leading-tight">Ministério da Fazenda</h4>
-                        <p className="font-bold text-[9px] text-gray-700 leading-tight">Secretaria da Receita Federal do Brasil</p>
-                        <p className="text-[8px] text-gray-500 font-mono">Documento de Arrecadação de Receitas Federais</p>
+                        <p className="font-bold text-[9px] text-gray-700 dark:text-slate-200 leading-tight">Secretaria da Receita Federal do Brasil</p>
+                        <p className="text-[8px] text-gray-500 dark:text-slate-400 font-mono">Documento de Arrecadação de Receitas Federais</p>
                       </div>
                     </div>
                     <div className="text-right border-l pl-3 flex flex-col justify-center">
@@ -10280,13 +10280,13 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                   {/* Detalhes Identificação e Valores */}
                   <div className="grid grid-cols-12 gap-2 mb-3">
                     <div className="col-span-8 border border-black p-2 font-mono">
-                      <label className="block text-[7px] font-bold text-gray-500 uppercase">01. Razão Social Fontes Pagadoras</label>
+                      <label className="block text-[7px] font-bold text-gray-500 dark:text-slate-400 uppercase">01. Razão Social Fontes Pagadoras</label>
                       <div className="font-black text-xs text-gray-950 uppercase leading-tight">{darfForm.razaoSocial}</div>
                       <div className="text-[7.5px] text-gray-505 mt-1.5 font-sans leading-none">
                         Guia Única de Contribuição Previdenciária Integrada GIPP Sede
                       </div>
                     </div>
-                    <div className="col-span-4 grid grid-rows-4 gap-1.5 font-mono text-slate-700">
+                    <div className="col-span-4 grid grid-rows-4 gap-1.5 font-mono text-slate-700 dark:text-slate-200">
                       <div className="border border-black p-1">
                         <label className="block text-[6px] font-bold text-gray-400">02. PERÍODO APURAÇÃO</label>
                         <div className="font-extrabold text-xs text-right leading-none">{darfForm.periodoApuracao}</div>
@@ -10310,16 +10310,16 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                   <div className="grid grid-cols-12 gap-2 mb-3">
                     <div className="col-span-8 border border-black p-3 space-y-2 flex flex-col justify-between">
                       <div>
-                        <h5 className="font-black text-[8px] text-green-800 uppercase tracking-wider mb-1 leading-none">Instruções para Liquidação Automática:</h5>
+                        <h5 className="font-black text-[8px] text-green-800 dark:text-green-300 uppercase tracking-wider mb-1 leading-none">Instruções para Liquidação Automática:</h5>
                         <p className="text-[7.5px] leading-snug text-gray-505 font-sans">
                           Efetue o pagamento através do QR Code PIX abaixo. A Receita Federal fará a baixa de forma automática, dispensando o envio de comprovantes ao departamento pessoal ou contabilidade do Ministério.
                         </p>
                       </div>
-                      <div className="bg-gray-50 px-2 py-1.5 rounded border border-dashed text-[7px] text-gray-600 font-mono leading-none">
+                      <div className="bg-gray-50 dark:bg-slate-800/50 px-2 py-1.5 rounded border border-dashed text-[7px] text-gray-600 dark:text-slate-300 font-mono leading-none">
                         Assinatura Digital de Autenticidade: GIPP-SINCRE-2026-A1FF-924
                       </div>
                     </div>
-                    <div className="col-span-4 grid grid-rows-5 gap-1 font-mono text-slate-700">
+                    <div className="col-span-4 grid grid-rows-5 gap-1 font-mono text-slate-700 dark:text-slate-200">
                       <div className="border border-black p-1">
                         <label className="block text-[6px] font-bold text-gray-400">06. DATA VENCIMENTO</label>
                         <div className="font-extrabold text-[11px] text-right text-red-655 leading-none">{darfForm.vencimento}</div>
@@ -10336,25 +10336,25 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                         <label className="block text-[6px] font-bold text-gray-400">09. JUROS DE MORA</label>
                         <div className="font-semibold text-xs text-right leading-none">{new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(darfForm.juros)}</div>
                       </div>
-                      <div className="border border-black p-1 bg-green-50">
-                        <label className="block text-[6px] font-black text-green-900">10. VALOR TOTAL</label>
+                      <div className="border border-black p-1 bg-green-50 dark:bg-green-950/40">
+                        <label className="block text-[6px] font-black text-green-900 dark:text-green-200">10. VALOR TOTAL</label>
                         <div className="font-black text-xs text-right text-green-950 leading-none">{new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(darfForm.totais)}</div>
                       </div>
                     </div>
                   </div>
 
                   {/* QR Code Pix e Chave Copia e Cola */}
-                  <div className="border border-black p-3 bg-slate-50 flex items-center justify-between gap-4">
+                  <div className="border border-black p-3 bg-slate-50 dark:bg-slate-800/50 flex items-center justify-between gap-4">
                     <div className="flex-1">
-                      <div className="text-[8.5px] font-black text-green-800 leading-none mb-1">⚡ PAGAMENTO EXCLUSIVO VIA PIX</div>
-                      <p className="text-[7.5px] text-gray-650 leading-tight">
+                      <div className="text-[8.5px] font-black text-green-800 dark:text-green-300 leading-none mb-1">⚡ PAGAMENTO EXCLUSIVO VIA PIX</div>
+                      <p className="text-[7.5px] text-gray-600 dark:text-slate-300 leading-tight">
                         Seu banco confirmará a adimplência em tempo real e registrará a quitação do eSocial. Rápido e imune a fraudes.
                       </p>
-                      <div className="mt-1 text-[7px] font-mono select-all bg-white p-1 rounded border overflow-x-auto text-gray-500 whitespace-nowrap leading-none">
+                      <div className="mt-1 text-[7px] font-mono select-all bg-white dark:bg-slate-900 p-1 rounded border overflow-x-auto text-gray-500 dark:text-slate-400 whitespace-nowrap leading-none">
                         00020101021226850014br.gov.bcb.pix2563receitafederal.gov.br/darf/esocial?txid=12543-982026053560abc
                       </div>
                     </div>
-                    <div className="w-16 h-16 bg-white border p-0.5 flex shrink-0">
+                    <div className="w-16 h-16 bg-white dark:bg-slate-900 border p-0.5 flex shrink-0">
                       <svg viewBox="0 0 100 100" className="w-full h-full text-black">
                         <rect width="100" height="100" fill="white" />
                         <rect x="5" y="5" width="25" height="25" fill="black" />
@@ -10383,7 +10383,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                     <div className="font-mono text-center text-[8px] tracking-widest font-black leading-none mb-1">
                       856400000355 600002102026 062012543981 123456780007
                     </div>
-                    <div className="flex items-center justify-center bg-white p-1 border border-black w-full max-w-sm">
+                    <div className="flex items-center justify-center bg-white dark:bg-slate-900 p-1 border border-black w-full max-w-sm">
                       <svg viewBox="0 0 400 20" className="w-full h-4">
                         <rect width="400" height="20" fill="white" />
                         <g fill="black">
@@ -10449,7 +10449,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
 
             </div>
 
-            <div className="px-6 py-4 bg-slate-50 border-t border-slate-100 flex justify-between gap-3 rounded-b-3xl">
+            <div className="px-6 py-4 bg-slate-50 dark:bg-slate-800/50 border-t border-slate-100 dark:border-slate-800 flex justify-between gap-3 rounded-b-3xl">
               <div>
                 {darfForm.status !== 'Pago' && (
                   <Button 
@@ -10490,17 +10490,17 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
       {showFgtsModal && createPortal(
         <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 z-50 animate-in fade-in duration-200">
           <div className="absolute inset-0" onClick={() => setShowFgtsModal(false)}></div>
-          <div className="bg-white rounded-3xl shadow-2xl border border-slate-200 w-full max-w-5xl h-[90vh] flex flex-col relative z-10 animate-in zoom-in-95 duration-200">
-            <div className="p-6 border-b border-slate-100 flex items-center justify-between bg-slate-50 rounded-t-3xl text-slate-700">
+          <div className="bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 w-full max-w-5xl h-[90vh] flex flex-col relative z-10 animate-in zoom-in-95 duration-200">
+            <div className="p-6 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between bg-slate-50 dark:bg-slate-800/50 rounded-t-3xl text-slate-700 dark:text-slate-200">
               <div>
-                <h3 className="text-base font-black text-slate-800 uppercase tracking-wider flex items-center gap-2">
-                  <FileText className="text-orange-600" size={18} /> Geração e Emissão - Guia do FGTS Digital (GFD)
+                <h3 className="text-base font-black text-slate-800 dark:text-slate-100 uppercase tracking-wider flex items-center gap-2">
+                  <FileText className="text-orange-600 dark:text-orange-400" size={18} /> Geração e Emissão - Guia do FGTS Digital (GFD)
                 </h3>
-                <p className="text-xs text-slate-500 mt-0.5">Configure os encargos de recolhimento mensal e emita a guia Pix unificada.</p>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Configure os encargos de recolhimento mensal e emita a guia Pix unificada.</p>
               </div>
               <button 
                 onClick={() => setShowFgtsModal(false)}
-                className="bg-slate-200/60 hover:bg-rose-500 hover:text-white p-2 rounded-full text-slate-600 transition-colors cursor-pointer"
+                className="bg-slate-200/60 dark:bg-slate-700 hover:bg-rose-500 hover:text-white p-2 rounded-full text-slate-600 dark:text-slate-300 transition-colors cursor-pointer"
               >
                 <X size={16} />
               </button>
@@ -10509,8 +10509,8 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
             <div className="flex-1 overflow-y-auto p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
               
               {/* Painel Edição de Variáveis (Left col) */}
-              <div className="lg:col-span-4 space-y-4 border-r border-slate-100 pr-0 lg:pr-6">
-                <h4 className="font-bold text-xs text-slate-700 uppercase tracking-widest border-b pb-1">Ajuste de Parâmetros</h4>
+              <div className="lg:col-span-4 space-y-4 border-r border-slate-100 dark:border-slate-800 pr-0 lg:pr-6">
+                <h4 className="font-bold text-xs text-slate-700 dark:text-slate-200 uppercase tracking-widest border-b pb-1">Ajuste de Parâmetros</h4>
                 
                 <div className="space-y-1.5">
                   <label className="text-[10px] font-black text-slate-400 uppercase">Razão Social do Empregador</label>
@@ -10518,7 +10518,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                     type="text" 
                     value={fgtsForm.razaoSocial}
                     onChange={(e) => setFgtsForm({ ...fgtsForm, razaoSocial: e.target.value })}
-                    className="w-full bg-slate-50 border border-slate-200 p-2.5 rounded-xl text-xs text-slate-800 font-bold outline-hidden font-sans"
+                    className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 p-2.5 rounded-xl text-xs text-slate-800 dark:text-slate-100 font-bold outline-hidden font-sans"
                   />
                 </div>
 
@@ -10529,7 +10529,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                       type="text" 
                       value={fgtsForm.competencia}
                       onChange={(e) => setFgtsForm({ ...fgtsForm, competencia: e.target.value })}
-                      className="w-full bg-slate-50 border border-slate-200 p-2 text-xs text-slate-800 font-bold outline-hidden font-mono"
+                      className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 p-2 text-xs text-slate-800 dark:text-slate-100 font-bold outline-hidden font-mono"
                     />
                   </div>
                   <div className="space-y-1.5">
@@ -10538,7 +10538,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                       type="text" 
                       value={fgtsForm.vencimento}
                       onChange={(e) => setFgtsForm({ ...fgtsForm, vencimento: e.target.value })}
-                      className="w-full bg-slate-50 border border-slate-200 p-2 text-xs text-slate-800 font-bold outline-hidden font-mono"
+                      className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 p-2 text-xs text-slate-800 dark:text-slate-100 font-bold outline-hidden font-mono"
                     />
                   </div>
                 </div>
@@ -10550,7 +10550,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                       type="number" 
                       value={fgtsForm.qtdTrabalhadores}
                       onChange={(e) => setFgtsForm({ ...fgtsForm, qtdTrabalhadores: parseInt(e.target.value) || 0 })}
-                      className="w-full bg-slate-50 border border-slate-200 p-2 text-xs text-slate-800 font-bold outline-hidden font-sans"
+                      className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 p-2 text-xs text-slate-800 dark:text-slate-100 font-bold outline-hidden font-sans"
                     />
                   </div>
                   <div className="space-y-1.5">
@@ -10559,7 +10559,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                       type="text" 
                       value={fgtsForm.cnpj}
                       onChange={(e) => setFgtsForm({ ...fgtsForm, cnpj: e.target.value })}
-                      className="w-full bg-slate-50 border border-slate-200 p-2 text-xs text-slate-800 font-bold outline-hidden font-mono"
+                      className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 p-2 text-xs text-slate-800 dark:text-slate-100 font-bold outline-hidden font-mono"
                     />
                   </div>
                 </div>
@@ -10574,7 +10574,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                         const val = parseFloat(e.target.value) || 0;
                         setFgtsForm({ ...fgtsForm, valorFGTS: val, totais: val + fgtsForm.encargos });
                       }}
-                      className="w-full bg-slate-50 border border-slate-200 p-2.5 rounded-xl text-xs text-orange-700 font-black outline-hidden font-sans"
+                      className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 p-2.5 rounded-xl text-xs text-orange-700 dark:text-orange-300 font-black outline-hidden font-sans"
                     />
                   </div>
                   <div className="space-y-1.5">
@@ -10586,22 +10586,22 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                         const val = parseFloat(e.target.value) || 0;
                         setFgtsForm({ ...fgtsForm, encargos: val, totais: fgtsForm.valorFGTS + val });
                       }}
-                      className="w-full bg-slate-50 border border-slate-200 p-2 text-xs text-slate-850 font-bold outline-hidden font-sans"
+                      className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 p-2 text-xs text-slate-800 dark:text-slate-100 font-bold outline-hidden font-sans"
                     />
                   </div>
                 </div>
 
                 <div className="pt-4 space-y-3">
-                  <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-805 text-xs">
+                  <div className="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/70 text-amber-800 dark:text-amber-300 text-xs">
                     <div className="flex gap-2 items-start">
-                      <AlertCircle size={16} className="text-amber-600 shrink-0 mt-0.5" />
+                      <AlertCircle size={16} className="text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
                       <div>
                         <strong>Novo FGTS Digital:</strong> Vigente a partir de 01/03/2024. O pagamento é realizado exclusivamente via Pix. O vencimento deslocou para o dia 20 do mês subsequente por lei, reforce prazos.
                       </div>
                     </div>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-orange-50 border border-orange-200 text-orange-805 text-xs">
+                  <div className="p-4 rounded-2xl bg-orange-50 dark:bg-orange-950/40 border border-orange-200 dark:border-orange-800/70 text-orange-800 dark:text-orange-300 text-xs">
                     <label className="block text-[10px] font-black text-orange-500 uppercase">Status do Documento</label>
                     <div className="flex items-center gap-2 mt-1">
                       <span className={`w-2.5 h-2.5 rounded-full ${fgtsForm.status === 'Pago' ? 'bg-emerald-500' : 'bg-amber-500 anim-pulse'}`}></span>
@@ -10612,47 +10612,47 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
               </div>
 
               {/* Visualização de Visual Realística (Right col) */}
-              <div className="lg:col-span-8 bg-slate-100 p-6 rounded-2xl flex flex-col justify-center overflow-x-auto min-w-[550px]">
-                <div className="bg-white border-2 border-orange-500 p-5 shadow-lg max-w-2xl mx-auto w-full text-[10px] text-black">
+              <div className="lg:col-span-8 bg-slate-100 dark:bg-slate-800 p-6 rounded-2xl flex flex-col justify-center overflow-x-auto min-w-[550px]">
+                <div className="bg-white dark:bg-slate-900 border-2 border-orange-500 p-5 shadow-lg max-w-2xl mx-auto w-full text-[10px] text-black">
                   
                   {/* Cabeçalho */}
                   <div className="flex justify-between border-b-2 border-orange-500 pb-3 mb-3">
                     <div className="flex items-center gap-3">
                       <div className="w-10 h-10 bg-orange-600 rounded-full flex flex-col items-center justify-center text-white font-black text-[6px] text-center border">
                         <span className="leading-none select-none">FGTS</span>
-                        <span className="leading-none select-none uppercase text-orange-205 font-bold">DIGITAL</span>
+                        <span className="leading-none select-none uppercase text-orange-200 font-bold">DIGITAL</span>
                       </div>
                       <div>
                         <h4 className="font-extrabold text-[11px] uppercase leading-tight text-orange-950">Ministério do Trabalho e Emprego</h4>
-                        <p className="font-bold text-[9px] text-gray-700 leading-tight">Fundo de Garantia de Tempo de Serviço</p>
-                        <p className="text-[8px] text-gray-500 font-mono">GFD - Guia de Recolhimento do FGTS Digital</p>
+                        <p className="font-bold text-[9px] text-gray-700 dark:text-slate-200 leading-tight">Fundo de Garantia de Tempo de Serviço</p>
+                        <p className="text-[8px] text-gray-500 dark:text-slate-400 font-mono">GFD - Guia de Recolhimento do FGTS Digital</p>
                       </div>
                     </div>
                     <div className="text-right border-l pl-3 flex flex-col justify-center">
-                      <span className="font-black text-xl uppercase tracking-widest text-orange-600 font-mono">GFD</span>
-                      <span className="text-[7px] text-gray-500 font-bold uppercase">Competência {fgtsForm.competencia}</span>
+                      <span className="font-black text-xl uppercase tracking-widest text-orange-600 dark:text-orange-400 font-mono">GFD</span>
+                      <span className="text-[7px] text-gray-500 dark:text-slate-400 font-bold uppercase">Competência {fgtsForm.competencia}</span>
                     </div>
                   </div>
 
                   {/* Detalhes Identificação e Valores */}
                   <div className="grid grid-cols-12 gap-2 mb-3">
-                    <div className="col-span-8 border border-gray-300 p-2 font-mono">
-                      <label className="block text-[7px] font-bold text-gray-500 uppercase">Razão Social do Empregador GIPP Sede</label>
+                    <div className="col-span-8 border border-gray-300 dark:border-slate-700 p-2 font-mono">
+                      <label className="block text-[7px] font-bold text-gray-500 dark:text-slate-400 uppercase">Razão Social do Empregador GIPP Sede</label>
                       <div className="font-black text-xs text-gray-950 uppercase leading-tight">{fgtsForm.razaoSocial}</div>
                       <div className="text-[7.5px] text-gray-505 mt-1.5 font-sans leading-none flex items-center">
                         Cadastro Geral de Obreiros e Funcionários CLT do Ministério
                       </div>
                     </div>
-                    <div className="col-span-4 grid grid-rows-3 gap-1.5 font-mono text-slate-700">
-                      <div className="border border-gray-300 p-1">
+                    <div className="col-span-4 grid grid-rows-3 gap-1.5 font-mono text-slate-700 dark:text-slate-200">
+                      <div className="border border-gray-300 dark:border-slate-700 p-1">
                         <label className="block text-[6px] font-bold text-gray-400">COMPETÊNCIA DE APURAÇÃO</label>
                         <div className="font-extrabold text-xs text-right leading-none">{fgtsForm.competencia}</div>
                       </div>
-                      <div className="border border-gray-300 p-1">
+                      <div className="border border-gray-300 dark:border-slate-700 p-1">
                         <label className="block text-[6px] font-bold text-gray-400">LIMITE DE VENCIMENTO</label>
-                        <div className="font-extrabold text-xs text-right leading-none text-red-600">{fgtsForm.vencimento}</div>
+                        <div className="font-extrabold text-xs text-right leading-none text-red-600 dark:text-red-400">{fgtsForm.vencimento}</div>
                       </div>
-                      <div className="border border-gray-300 p-1">
+                      <div className="border border-gray-300 dark:border-slate-700 p-1">
                         <label className="block text-[6px] font-bold text-gray-400">QTD TRABALHADORES</label>
                         <div className="font-extrabold text-xs text-right leading-none">{fgtsForm.qtdTrabalhadores}</div>
                       </div>
@@ -10661,45 +10661,45 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
 
                   {/* Linha 2 de Detalhes */}
                   <div className="grid grid-cols-12 gap-2 mb-3">
-                    <div className="col-span-8 border border-gray-300 p-3 space-y-2 flex flex-col justify-between">
+                    <div className="col-span-8 border border-gray-300 dark:border-slate-700 p-3 space-y-2 flex flex-col justify-between">
                       <div>
-                        <h5 className="font-black text-[8px] text-orange-700 uppercase tracking-wider mb-1 leading-none">Instruções para Quitação Unificada:</h5>
+                        <h5 className="font-black text-[8px] text-orange-700 dark:text-orange-300 uppercase tracking-wider mb-1 leading-none">Instruções para Quitação Unificada:</h5>
                         <p className="text-[7.5px] leading-snug text-gray-505 font-sans">
                           Utilize o QR Code PIX disponibilizado pelas integrações oficiais do MTE. A conciliação individual de cada trabalhador na Caixa é instantânea.
                         </p>
                       </div>
-                      <div className="bg-orange-50 px-2 py-1.5 rounded border border-dashed text-[7px] text-orange-850 font-mono leading-none border-orange-200">
+                      <div className="bg-orange-50 dark:bg-orange-950/40 px-2 py-1.5 rounded border border-dashed text-[7px] text-orange-800 dark:text-orange-300 font-mono leading-none border-orange-200 dark:border-orange-800/70">
                         Código Identificador eSocial: FGTSD-LOTE982-S1200-S1299
                       </div>
                     </div>
-                    <div className="col-span-4 grid grid-rows-3 gap-1 font-mono text-slate-700">
-                      <div className="border border-gray-300 p-1">
+                    <div className="col-span-4 grid grid-rows-3 gap-1 font-mono text-slate-700 dark:text-slate-200">
+                      <div className="border border-gray-300 dark:border-slate-700 p-1">
                         <label className="block text-[6px] font-bold text-gray-400">VALOR DO FGTS RECOLHIDO</label>
                         <div className="font-semibold text-xs text-right leading-none">{new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(fgtsForm.valorFGTS)}</div>
                       </div>
-                      <div className="border border-gray-300 p-1">
+                      <div className="border border-gray-300 dark:border-slate-700 p-1">
                         <label className="block text-[6px] font-bold text-gray-400">MULTAS E ACRÉSCIMOS</label>
                         <div className="font-semibold text-xs text-right leading-none">{new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(fgtsForm.encargos)}</div>
                       </div>
-                      <div className="border border-orange-400 p-1 bg-orange-50 flex flex-col justify-center">
-                        <label className="block text-[6px] font-black text-orange-800">TOTAL FINAL A RECOLHER</label>
+                      <div className="border border-orange-400 p-1 bg-orange-50 dark:bg-orange-950/40 flex flex-col justify-center">
+                        <label className="block text-[6px] font-black text-orange-800 dark:text-orange-300">TOTAL FINAL A RECOLHER</label>
                         <div className="font-black text-xs text-right text-orange-950 leading-none">{new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(fgtsForm.totais)}</div>
                       </div>
                     </div>
                   </div>
 
                   {/* QR Code Pix e Chave Copia e Cola */}
-                  <div className="border border-orange-200 p-3 bg-orange-50/20 flex items-center justify-between gap-4">
+                  <div className="border border-orange-200 dark:border-orange-800/70 p-3 bg-orange-50/20 dark:bg-orange-950/40 flex items-center justify-between gap-4">
                     <div className="flex-1">
-                      <div className="text-[8.5px] font-black text-orange-850 leading-none mb-1">⚡ PIX COBRANÇA DO FGTS DIGITAL (RECOLHIMENTO IMEDIATO)</div>
-                      <p className="text-[7.5px] text-gray-600 leading-tight">
+                      <div className="text-[8.5px] font-black text-orange-800 dark:text-orange-300 leading-none mb-1">⚡ PIX COBRANÇA DO FGTS DIGITAL (RECOLHIMENTO IMEDIATO)</div>
+                      <p className="text-[7.5px] text-gray-600 dark:text-slate-300 leading-tight">
                         A compensação e individualização nas contas dos trabalhadores acontecem em tempo real. Muito mais ágil do que o antigo boleto GRF.
                       </p>
-                      <div className="mt-1 text-[7px] font-mono select-all bg-white p-1 rounded border border-orange-200 overflow-x-auto text-gray-500 whitespace-nowrap leading-none">
+                      <div className="mt-1 text-[7px] font-mono select-all bg-white dark:bg-slate-900 p-1 rounded border border-orange-200 dark:border-orange-800/70 overflow-x-auto text-gray-500 dark:text-slate-400 whitespace-nowrap leading-none">
                         00020101021226850014br.gov.bcb.fgtsdigital.gov.br/receita/fgtspix?txid=fgtslote9823600abc
                       </div>
                     </div>
-                    <div className="w-16 h-16 bg-white border border-orange-200 p-0.5 flex shrink-0">
+                    <div className="w-16 h-16 bg-white dark:bg-slate-900 border border-orange-200 dark:border-orange-800/70 p-0.5 flex shrink-0">
                       <svg viewBox="0 0 100 100" className="w-full h-full text-black">
                         <rect width="100" height="100" fill="white" />
                         <rect x="5" y="5" width="25" height="25" fill="black" />
@@ -10728,7 +10728,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                     <div className="font-mono text-center text-[8px] tracking-widest font-black leading-none mb-1">
                       858200000360 000002102026 052012543981 982360012345
                     </div>
-                    <div className="flex items-center justify-center bg-white p-1 border border-orange-500 w-full max-w-sm">
+                    <div className="flex items-center justify-center bg-white dark:bg-slate-900 p-1 border border-orange-500 w-full max-w-sm">
                       <svg viewBox="0 0 400 20" className="w-full h-4">
                         <rect width="400" height="20" fill="white" />
                         <g fill="black">
@@ -10796,7 +10796,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
 
             </div>
 
-            <div className="px-6 py-4 bg-slate-50 border-t border-slate-100 flex justify-between gap-3 rounded-b-3xl">
+            <div className="px-6 py-4 bg-slate-50 dark:bg-slate-800/50 border-t border-slate-100 dark:border-slate-800 flex justify-between gap-3 rounded-b-3xl">
               <div>
                 {fgtsForm.status !== 'Pago' && (
                   <Button 
@@ -10836,80 +10836,80 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
       {showDirfModal && createPortal(
         <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 z-50 animate-in fade-in duration-200">
           <div className="absolute inset-0" onClick={() => setShowDirfModal(false)}></div>
-          <div className="bg-white rounded-3xl shadow-2xl border border-slate-200 w-full max-w-4xl h-[85vh] flex flex-col relative z-10 animate-in zoom-in-95 duration-200">
-            <div className="p-6 border-b border-slate-100 flex items-center justify-between bg-slate-50 rounded-t-3xl text-slate-700">
+          <div className="bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 w-full max-w-4xl h-[85vh] flex flex-col relative z-10 animate-in zoom-in-95 duration-200">
+            <div className="p-6 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between bg-slate-50 dark:bg-slate-800/50 rounded-t-3xl text-slate-700 dark:text-slate-200">
               <div>
-                <h3 className="text-base font-black text-slate-800 uppercase tracking-wider flex items-center gap-2">
-                  <ShieldCheck className="text-emerald-600" size={18} /> Certidão Tempestiva - Substituição DIRF Anual
+                <h3 className="text-base font-black text-slate-800 dark:text-slate-100 uppercase tracking-wider flex items-center gap-2">
+                  <ShieldCheck className="text-emerald-600 dark:text-emerald-400" size={18} /> Certidão Tempestiva - Substituição DIRF Anual
                 </h3>
-                <p className="text-xs text-slate-500 mt-0.5">Certificado eletrônico de conformidade com as diretivas eSocial e Receita Federal do Brasil.</p>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Certificado eletrônico de conformidade com as diretivas eSocial e Receita Federal do Brasil.</p>
               </div>
               <button 
                 onClick={() => setShowDirfModal(false)}
-                className="bg-slate-200/60 hover:bg-rose-500 hover:text-white p-2 rounded-full text-slate-600 transition-colors cursor-pointer"
+                className="bg-slate-200/60 dark:bg-slate-700 hover:bg-rose-500 hover:text-white p-2 rounded-full text-slate-600 dark:text-slate-300 transition-colors cursor-pointer"
               >
                 <X size={16} />
               </button>
             </div>
 
             <div className="flex-1 overflow-y-auto p-8 font-sans">
-              <div className="border border-emerald-600 border-2 bg-white rounded-2xl p-8 relative max-w-2xl mx-auto shadow-sm">
+              <div className="border border-emerald-600 border-2 bg-white dark:bg-slate-900 rounded-2xl p-8 relative max-w-2xl mx-auto shadow-sm">
                 <div className="absolute top-4 right-4 text-right">
-                  <span className="text-[8px] bg-emerald-50 text-emerald-800 border border-emerald-300 font-extrabold px-2.5 py-0.5 rounded uppercase tracking-wider">
+                  <span className="text-[8px] bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800/70 font-extrabold px-2.5 py-0.5 rounded uppercase tracking-wider">
                     Certidão Online Ativa
                   </span>
                 </div>
 
-                <div className="flex items-center gap-4 border-b border-emerald-100 pb-4 mb-6">
+                <div className="flex items-center gap-4 border-b border-emerald-100 dark:border-emerald-800/70 pb-4 mb-6">
                   <div className="w-12 h-12 bg-emerald-700 text-white rounded-full flex items-center justify-center font-extrabold text-[12px]">
                     RFB
                   </div>
                   <div>
                     <h4 className="text-xs font-black uppercase tracking-wide text-emerald-950">MINISTÉRIO DA FAZENDA</h4>
-                    <p className="text-[10px] uppercase font-bold text-slate-600 leading-none mr-2">Secretaria Especial da Receita Federal do Brasil</p>
+                    <p className="text-[10px] uppercase font-bold text-slate-600 dark:text-slate-300 leading-none mr-2">Secretaria Especial da Receita Federal do Brasil</p>
                     <p className="text-[9px] text-slate-400 mt-0.5 leading-none">Comprovante de Regularidade de Rendimentos na Fonte (DIRF)</p>
                   </div>
                 </div>
 
-                <div className="text-center bg-emerald-50/50 rounded-xl p-3 border border-emerald-200 mb-6">
-                  <h5 className="text-xs font-black text-emerald-900 uppercase tracking-widest leading-none mb-1">DECLARAÇÃO DE DISPENSA E SUBSTITUIÇÃO</h5>
-                  <p className="text-[9px] text-emerald-750 font-mono font-semibold">Instrução Normativa RFB nº 2.043/2021 e nº 2.181/2024</p>
+                <div className="text-center bg-emerald-50/50 dark:bg-emerald-950/40 rounded-xl p-3 border border-emerald-200 dark:border-emerald-800/70 mb-6">
+                  <h5 className="text-xs font-black text-emerald-900 dark:text-emerald-200 uppercase tracking-widest leading-none mb-1">DECLARAÇÃO DE DISPENSA E SUBSTITUIÇÃO</h5>
+                  <p className="text-[9px] text-emerald-700 dark:text-emerald-300 font-mono font-semibold">Instrução Normativa RFB nº 2.043/2021 e nº 2.181/2024</p>
                 </div>
 
-                <div className="space-y-4 text-xs text-slate-700 leading-relaxed font-sans">
+                <div className="space-y-4 text-xs text-slate-700 dark:text-slate-200 leading-relaxed font-sans">
                   <p className="text-[11px]">
                     A <strong>Secretaria Especial da Receita Federal do Brasil</strong>, através do seu sistema consular integrado, CERTIFICA que para o ano-calendário correspondente, a entidade identificada abaixo cumpriu com as obrigações e encontra-se <strong>DISPENSADA</strong> de declaração física DIRF.
                   </p>
 
-                  <div className="border rounded-xl p-4 bg-slate-50/50 font-mono text-[10px] space-y-2">
+                  <div className="border rounded-xl p-4 bg-slate-50/50 dark:bg-slate-800/50 font-mono text-[10px] space-y-2">
                     <div>
                       <span className="text-[8px] font-bold text-slate-400 block">NOME DA INSTITUIÇÃO / TEMPLO</span>
-                      <strong className="text-slate-800 text-xs">INSTITUIÇÃO SEDE / MATRIZ GIPP</strong>
+                      <strong className="text-slate-800 dark:text-slate-100 text-xs">INSTITUIÇÃO SEDE / MATRIZ GIPP</strong>
                     </div>
                     <div className="grid grid-cols-2 gap-4">
                       <div>
                         <span className="text-[8px] font-bold text-slate-400 block">CNPJ VALIDADOR</span>
-                        <strong className="text-slate-800">12.345.678/0001-99</strong>
+                        <strong className="text-slate-800 dark:text-slate-100">12.345.678/0001-99</strong>
                       </div>
                       <div>
                         <span className="text-[8px] font-bold text-slate-400 block">ENQUADRAMENTO FISCAL</span>
-                        <strong className="text-slate-800">Organização Religiosa / Filantrópica</strong>
+                        <strong className="text-slate-800 dark:text-slate-100">Organização Religiosa / Filantrópica</strong>
                       </div>
                     </div>
                     <div className="grid grid-cols-2 gap-4">
                       <div>
                         <span className="text-[8px] font-bold text-slate-400 block">REGIME DA DIRF ANUAL</span>
-                        <span className="bg-emerald-100 text-emerald-850 px-1.5 py-0.5 rounded font-black text-[9px] border border-emerald-200">TOTALMENTE SUBSTITUÍDA</span>
+                        <span className="bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 px-1.5 py-0.5 rounded font-black text-[9px] border border-emerald-200 dark:border-emerald-800/70">TOTALMENTE SUBSTITUÍDA</span>
                       </div>
                       <div>
                         <span className="text-[8px] font-bold text-slate-400 block">CÓDIGO DE AUTORIZAÇÃO</span>
-                        <strong className="text-emerald-800">RFB-DIRFSUB-2026-9173A</strong>
+                        <strong className="text-emerald-800 dark:text-emerald-300">RFB-DIRFSUB-2026-9173A</strong>
                       </div>
                     </div>
                   </div>
 
-                  <div className="text-[10px] space-y-2 pt-2 text-slate-600 font-medium">
-                    <h6 className="font-extrabold text-[11px] text-slate-800 uppercase tracking-wider mb-1">Dispositivos Constitucionais e Transmissão Ordinária:</h6>
+                  <div className="text-[10px] space-y-2 pt-2 text-slate-600 dark:text-slate-300 font-medium">
+                    <h6 className="font-extrabold text-[11px] text-slate-800 dark:text-slate-100 uppercase tracking-wider mb-1">Dispositivos Constitucionais e Transmissão Ordinária:</h6>
                     <p className="leading-snug">
                       1. As informações de retenções na fonte relativas ao imposto de renda e as contribuições previdenciárias sobre os rendimentos do trabalho da folha clerical foram consolidadas integralmente por meio dos periódicos eSocial <strong>S-1200 / S-1210</strong>.
                     </p>
@@ -10921,10 +10921,10 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                     </p>
                   </div>
 
-                  <div className="border-t border-slate-100 pt-4 flex flex-col sm:flex-row justify-between items-center gap-3">
+                  <div className="border-t border-slate-100 dark:border-slate-800 pt-4 flex flex-col sm:flex-row justify-between items-center gap-3">
                     <div className="text-center sm:text-left">
                       <span className="text-[8px] font-bold text-slate-400 block">CHAVE ELETRÔNICA ICP-BRASIL</span>
-                      <strong className="text-emerald-700 font-mono text-[10px]">✓ VALIDADA COM CERTIFICADO DIGITAL A1</strong>
+                      <strong className="text-emerald-700 dark:text-emerald-300 font-mono text-[10px]">✓ VALIDADA COM CERTIFICADO DIGITAL A1</strong>
                     </div>
                     <div className="text-[9px] text-slate-400 text-center sm:text-right font-mono font-bold">
                       Data Homologação: 14/06/2026
@@ -10934,7 +10934,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
               </div>
             </div>
 
-            <div className="px-6 py-4 bg-slate-50 border-t border-slate-100 flex justify-between gap-3 rounded-b-3xl">
+            <div className="px-6 py-4 bg-slate-50 dark:bg-slate-800/50 border-t border-slate-100 dark:border-slate-800 flex justify-between gap-3 rounded-b-3xl">
               <Button onClick={() => setShowDirfModal(false)} variant="secondary">Fechar</Button>
               <Button 
                 onClick={handlePrintDirf} 
@@ -10952,20 +10952,20 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
 
       {showProcessoAiModal && processoAiResult && createPortal(
         <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="bg-white rounded-3xl w-full max-w-2xl max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
-            <div className="px-6 py-5 border-b border-slate-100 flex justify-between items-center bg-slate-50/50">
+          <div className="bg-white dark:bg-slate-900 rounded-3xl w-full max-w-2xl max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+            <div className="px-6 py-5 border-b border-slate-100 dark:border-slate-800 flex justify-between items-center bg-slate-50/50 dark:bg-slate-800/50">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-600">
+                <div className="w-10 h-10 rounded-full bg-indigo-100 dark:bg-indigo-950/60 flex items-center justify-center text-indigo-600 dark:text-indigo-400">
                   <Scale size={20} />
                 </div>
                 <div>
-                  <h3 className="font-extrabold text-slate-800 text-lg">Consulta Processual IA</h3>
-                  <p className="text-[10px] uppercase tracking-wider text-slate-500 font-bold">Resumo Analítico Jusbrasil e Tribunais Off-Shore</p>
+                  <h3 className="font-extrabold text-slate-800 dark:text-slate-100 text-lg">Consulta Processual IA</h3>
+                  <p className="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-bold">Resumo Analítico Jusbrasil e Tribunais Off-Shore</p>
                 </div>
               </div>
               <button 
                 onClick={() => setShowProcessoAiModal(false)}
-                className="text-slate-400 hover:text-slate-600 p-2 hover:bg-slate-100 rounded-full cursor-pointer transition-colors"
+                className="text-slate-400 hover:text-slate-600 p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full cursor-pointer transition-colors"
               >
                 <X size={20} />
               </button>
@@ -10981,26 +10981,26 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                 </div>
               </div>
 
-              <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-                <div className="flex items-center gap-2 mb-4 pb-3 border-b border-slate-100">
-                  <Sparkles size={16} className="text-indigo-600" />
-                  <h4 className="font-extrabold text-sm text-slate-800 tracking-wide">Relatório Gerado por IA</h4>
+              <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+                <div className="flex items-center gap-2 mb-4 pb-3 border-b border-slate-100 dark:border-slate-800">
+                  <Sparkles size={16} className="text-indigo-600 dark:text-indigo-400" />
+                  <h4 className="font-extrabold text-sm text-slate-800 dark:text-slate-100 tracking-wide">Relatório Gerado por IA</h4>
                 </div>
                 
-                <div className="whitespace-pre-wrap text-[11px] text-slate-700 leading-relaxed font-medium">
+                <div className="whitespace-pre-wrap text-[11px] text-slate-700 dark:text-slate-200 leading-relaxed font-medium">
                   {processoAiResult.result}
                 </div>
               </div>
               
-              <div className="mt-6 flex gap-3 text-[10px] text-slate-500 bg-amber-50/60 p-3 border border-amber-100 rounded-xl">
-                <AlertCircle size={16} className="text-amber-600 shrink-0 mt-0.5" />
+              <div className="mt-6 flex gap-3 text-[10px] text-slate-500 dark:text-slate-400 bg-amber-50/60 dark:bg-amber-950/40 p-3 border border-amber-100 dark:border-amber-800/70 rounded-xl">
+                <AlertCircle size={16} className="text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
                 <p>
-                  <strong className="text-amber-800">Atenção:</strong> Esta é uma averiguação automatizada utilizando inteligência artificial a partir de bases públicas de tribunais, Jusbrasil e Diários Oficiais. Os dados podem não estar em tempo real ou possuir bloqueio de segredo de justiça. Confirme os despachos no sistema E-Proc/PJe correspondente.
+                  <strong className="text-amber-800 dark:text-amber-300">Atenção:</strong> Esta é uma averiguação automatizada utilizando inteligência artificial a partir de bases públicas de tribunais, Jusbrasil e Diários Oficiais. Os dados podem não estar em tempo real ou possuir bloqueio de segredo de justiça. Confirme os despachos no sistema E-Proc/PJe correspondente.
                 </p>
               </div>
             </div>
 
-            <div className="px-6 py-4 bg-slate-50 border-t border-slate-100 flex justify-end">
+            <div className="px-6 py-4 bg-slate-50 dark:bg-slate-800/50 border-t border-slate-100 dark:border-slate-800 flex justify-end">
               <Button onClick={() => setShowProcessoAiModal(false)} variant="secondary" className="px-6">Fechar Relatório</Button>
             </div>
           </div>

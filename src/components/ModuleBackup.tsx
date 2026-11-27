@@ -385,42 +385,42 @@ const ModuleBackup = () => {
     };
 
     return (
-        <div className="h-full flex flex-col space-y-6 animate-entrance">
-            <div className="flex justify-between items-center pb-4 border-b border-slate-100">
-                <div className="flex items-center gap-3">
-                    <div className="p-3 bg-indigo-50 rounded-2xl text-indigo-600 shadow-sm">
-                        <Database size={28}/>
+        <div className="h-full flex flex-col space-y-5 animate-entrance">
+            <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-wrap justify-between items-center gap-4">
+                <div className="flex items-center gap-3.5">
+                    <div className="w-12 h-12 rounded-xl bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 border border-indigo-100 dark:border-indigo-500/20 flex items-center justify-center shrink-0">
+                        <Database size={24} />
                     </div>
                     <div>
-                        <h2 className="text-3xl font-black text-slate-800 text-gradient">Central de Backups GIPP</h2>
-                        <p className="text-sm text-slate-500 font-medium">Garanta a integridade, segurança absoluta e restore simplificado da sua igreja.</p>
+                        <h2 className="text-2xl font-bold text-slate-900 dark:text-slate-100 tracking-tight">Central de Backups GIPP</h2>
+                        <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Garanta a integridade, segurança e restauração simplificada da sua igreja.</p>
                     </div>
                 </div>
-                <Button variant="ghost" onClick={fetchCloudBackups} className="bg-white border border-slate-200">
-                    <RefreshCw size={16} className={`mr-2 ${loading ? 'animate-spin' : ''}`} /> Sincronizar
+                <Button variant="ghost" onClick={fetchCloudBackups} className="bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 cursor-pointer">
+                    <RefreshCw size={15} className={`mr-2 ${loading ? 'animate-spin' : ''}`} /> Sincronizar
                 </Button>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
                 
                 {/* 1. Backup Local */}
-                <div className="bg-white/70 p-6 md:p-8 rounded-[2rem] border border-slate-100 shadow-xs flex flex-col justify-between">
+                <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col justify-between">
                     <div>
-                        <div className="p-3 bg-blue-50 text-blue-600 rounded-2xl w-fit mb-4">
-                            <DownloadCloud size={24}/>
+                        <div className="w-11 h-11 bg-sky-50 dark:bg-sky-500/15 text-sky-600 dark:text-sky-400 border border-sky-100 dark:border-sky-500/20 rounded-xl flex items-center justify-center mb-4">
+                            <DownloadCloud size={22} />
                         </div>
-                        <h3 className="text-lg font-black text-slate-800 mb-1">Backup Local (Ficheiro JSON)</h3>
-                        <p className="text-xs text-slate-500 leading-relaxed font-medium mb-6">
-                            Gere e faça download imediato de uma cópia em texto estruturado criptograficamente seguro diretamente para o seu computador ou smartphone. Ideal para segurança offline extra rápida.
+                        <h3 className="text-base font-bold text-slate-900 dark:text-slate-100 mb-1.5">Backup Local (Ficheiro JSON)</h3>
+                        <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mb-6">
+                            Gere e faça download imediato de uma cópia em texto estruturado diretamente para o seu computador ou smartphone. Ideal para segurança offline extra rápida.
                         </p>
                     </div>
-                    <div className="flex flex-col gap-2 pt-4 border-t border-slate-100">
+                    <div className="flex flex-col gap-2 pt-4 border-t border-slate-100 dark:border-slate-800">
                         <div className="flex flex-col sm:flex-row gap-2">
-                            <Button className="flex-1 justify-center items-center gap-2" variant="primary" onClick={startExport}>
-                                <DownloadCloud size={16}/> Exportar Completo
+                            <Button className="flex-1 justify-center items-center gap-2 cursor-pointer" variant="primary" onClick={startExport}>
+                                <DownloadCloud size={15} /> Exportar Completo
                             </Button>
                             <Button 
-                                className="flex-1 justify-center items-center gap-2 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200" 
+                                className="flex-1 justify-center items-center gap-2 bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-500/25 border border-emerald-200 dark:border-emerald-500/30 cursor-pointer" 
                                 variant="ghost" 
                                 onClick={() => {
                                     const leanDb = JSON.parse(JSON.stringify(db));
@@ -448,56 +448,56 @@ const ModuleBackup = () => {
                                     addToast("Backup Compactado gerado com sucesso!", "success");
                                 }}
                             >
-                                <Zap size={14}/> Backup Compacto
+                                <Zap size={14} /> Backup Compacto
                             </Button>
                         </div>
-                        <Button className="w-full justify-center items-center gap-2 bg-slate-50 hover:bg-slate-100 border border-slate-200" variant="ghost" onClick={handleImportRequest}>
-                            <UploadCloud size={16}/> Importar Ficheiro Local
+                        <Button className="w-full justify-center items-center gap-2 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 cursor-pointer" variant="ghost" onClick={handleImportRequest}>
+                            <UploadCloud size={15} /> Importar Ficheiro Local
                         </Button>
                     </div>
                 </div>
 
                 {/* 2. Backup Inteligente (Automático) */}
-                <div className="bg-white/70 p-6 md:p-8 rounded-[2rem] border border-slate-100 shadow-xs flex flex-col justify-between col-span-1 lg:col-span-2">
+                <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col justify-between col-span-1 lg:col-span-2">
                     <div>
-                        <div className="flex justify-between items-start">
-                            <div className="p-3 bg-violet-50 text-violet-600 rounded-2xl w-fit mb-4">
-                                <Clock size={24}/>
+                        <div className="flex flex-wrap justify-between items-start gap-3 mb-4">
+                            <div className="w-11 h-11 bg-violet-50 dark:bg-violet-500/15 text-violet-600 dark:text-violet-400 border border-violet-100 dark:border-violet-500/20 rounded-xl flex items-center justify-center">
+                                <Clock size={22} />
                             </div>
                             <div className="flex items-center gap-2">
-                                <span className="text-xs font-bold text-slate-600 font-medium">Status do Agendador:</span>
-                                <span className={`px-2 py-1 text-[10px] font-black rounded-full uppercase tracking-wider ${autoHabilitado ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-500'}`}>
+                                <span className="text-xs font-medium text-slate-500 dark:text-slate-400">Status do Agendador:</span>
+                                <span className={`px-2.5 py-0.5 text-[11px] font-semibold rounded-md border ${autoHabilitado ? 'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-200/80 dark:border-emerald-500/25' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-700'}`}>
                                     {autoHabilitado ? 'Ativado e Ativo' : 'Pausado'}
                                 </span>
                             </div>
                         </div>
                         
-                        <h3 className="text-lg font-black text-slate-800 mb-1">Backup Automático Silencioso</h3>
-                        <p className="text-xs text-slate-500 leading-relaxed font-medium mb-6 flex items-start">
-                            O GIPP executa backups silenciados de forma autônoma em background na nuvem, sem interferir na usabilidade do operador. Defina a periodicidade abaixo:
+                        <h3 className="text-base font-bold text-slate-900 dark:text-slate-100 mb-1.5">Backup Automático Silencioso</h3>
+                        <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mb-5">
+                            O GIPP executa backups silenciosos de forma autônoma em background na nuvem, sem interferir na usabilidade do operador. Defina a periodicidade abaixo:
                         </p>
 
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-4 bg-slate-50 p-4 rounded-2xl border border-slate-200/55">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-4 bg-slate-50/80 dark:bg-slate-800/50 p-4 rounded-xl border border-slate-200/80 dark:border-slate-700/80">
                             <div>
-                                <label className="block text-[10px] font-black uppercase text-slate-500 tracking-wider mb-2">Habilitar Rotina</label>
+                                <label className="block text-[11px] font-semibold uppercase text-slate-500 dark:text-slate-400 tracking-wider mb-2">Habilitar Rotina</label>
                                 <div className="flex items-center gap-3">
                                     <input 
                                         type="checkbox" 
                                         id="toggle_auto" 
                                         checked={autoHabilitado} 
                                         onChange={(e) => handleToggleAutoBackup(e.target.checked)}
-                                        className="w-10 h-5 bg-slate-200 rounded-full appearance-none cursor-pointer relative checked:bg-indigo-600 transition-colors duration-200 before:content-[''] before:absolute before:w-4 before:h-4 before:bg-white before:rounded-full before:top-0.5 before:left-0.5 checked:before:translate-x-5 before:transition-transform before:duration-205 shadow-inner" 
+                                        className="w-10 h-5 bg-slate-200 dark:bg-slate-700 rounded-full appearance-none cursor-pointer relative checked:bg-indigo-600 transition-colors duration-200 before:content-[''] before:absolute before:w-4 before:h-4 before:bg-white before:rounded-full before:top-0.5 before:left-0.5 checked:before:translate-x-5 before:transition-transform before:duration-200 shadow-inner" 
                                     />
-                                    <span className="text-xs font-bold text-slate-705">{autoHabilitado ? 'Rotina Autônoma Ativada' : 'Rotina Autônoma Desativada'}</span>
+                                    <span className="text-xs font-semibold text-slate-700 dark:text-slate-200">{autoHabilitado ? 'Rotina Autônoma Ativada' : 'Rotina Autônoma Desativada'}</span>
                                 </div>
                             </div>
                             <div>
-                                <label className="block text-[10px] font-black uppercase text-slate-500 tracking-wider mb-2">Frequência de Backup</label>
+                                <label className="block text-[11px] font-semibold uppercase text-slate-500 dark:text-slate-400 tracking-wider mb-2">Frequência de Backup</label>
                                 <select 
                                     value={autoFrequencia} 
                                     onChange={(e) => handleUpdateAutoFreq(e.target.value)}
                                     disabled={!autoHabilitado}
-                                    className="bg-white border border-slate-200 rounded-xl px-3 py-1.5 text-xs font-bold text-slate-700 outline-none w-full shadow-xs focus:ring-2 focus:ring-indigo-500"
+                                    className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs font-semibold text-slate-800 dark:text-slate-100 outline-none w-full focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 disabled:opacity-50"
                                 >
                                     <option value="diario">Diário (A cada 24 Horas)</option>
                                     <option value="semanal">Semanal (A cada 7 Dias)</option>
@@ -507,9 +507,9 @@ const ModuleBackup = () => {
                         </div>
                     </div>
 
-                    <div className="pt-4 border-t border-slate-100 flex justify-between items-center text-xs font-bold text-slate-500">
-                        <span>Último backup silencioso:</span>
-                        <span className="text-slate-800 bg-slate-100 px-2.5 py-1 rounded-lg">
+                    <div className="pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap justify-between items-center gap-2 text-xs">
+                        <span className="font-medium text-slate-500 dark:text-slate-400">Último backup silencioso:</span>
+                        <span className="text-slate-800 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 px-2.5 py-1 rounded-lg font-semibold tabular-nums">
                             {ultimoAuto ? new Date(ultimoAuto).toLocaleString('pt-BR') : 'Sem registros na nuvem.'}
                         </span>
                     </div>
@@ -517,17 +517,19 @@ const ModuleBackup = () => {
 
             </div>
 
-            <div className="bg-white/70 p-6 md:p-8 rounded-[2.5rem] border border-slate-100 shadow-xs">
-                <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-4 border-b border-slate-100 pb-4">
+            <div className="bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs">
+                <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-5 gap-4 border-b border-slate-100 dark:border-slate-800 pb-4">
                     <div>
-                        <h3 className="text-lg font-black text-slate-800 flex items-center gap-2"><Cloud className="text-indigo-600" size={20}/> Pontos de Restauração em Nuvem</h3>
-                        <p className="text-xs text-slate-500 font-medium">Pontos guardados com segurança mútua no Cloud Firestore e passíveis de reconstituição com 1 clique.</p>
+                        <h3 className="text-base font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
+                            <Cloud className="text-indigo-600 dark:text-indigo-400" size={19} /> Pontos de Restauração em Nuvem
+                        </h3>
+                        <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Pontos guardados com segurança no Cloud Firestore e passíveis de reconstituição com 1 clique.</p>
                     </div>
                     <Button 
                         onClick={handleCreateCloudBackup} 
                         disabled={creating}
                         variant="primary" 
-                        className="bg-indigo-600 hover:bg-indigo-700 text-white shadow-md shadow-indigo-600/20 py-2 px-5 text-xs font-black rounded-xl"
+                        className="py-2.5 px-4 text-xs font-semibold rounded-xl cursor-pointer shrink-0"
                     >
                         {creating ? <Loader2 size={14} className="animate-spin mr-2"/> : <Sparkles size={14} className="mr-2"/>}
                         Criar Ponto de Restauração
@@ -535,59 +537,63 @@ const ModuleBackup = () => {
                 </div>
 
                 <div className="overflow-x-auto min-h-[150px]">
-                    <table className="w-full text-left text-xs border-collapse font-medium">
+                    <table className="w-full text-left text-xs border-collapse">
                         <thead>
-                            <tr className="border-b border-slate-200 text-[10px] uppercase font-black tracking-widest text-slate-400">
-                                <th className="pb-3 text-left">Data</th>
-                                <th className="pb-3 text-left">Tipo</th>
-                                <th className="pb-3 text-left">Criado Por</th>
-                                <th className="pb-3 text-right">Peso (KB)</th>
+                            <tr className="border-b border-slate-200/80 dark:border-slate-800 text-[11px] uppercase font-semibold tracking-wider text-slate-500 dark:text-slate-400">
+                                <th className="pb-3 pr-4 text-left">Data</th>
+                                <th className="pb-3 pr-4 text-left">Tipo</th>
+                                <th className="pb-3 pr-4 text-left">Criado Por</th>
+                                <th className="pb-3 pr-4 text-right">Peso (KB)</th>
                                 <th className="pb-3 text-center w-40">Ações de Recuperação</th>
                             </tr>
                         </thead>
-                        <tbody className="divide-y divide-slate-100">
+                        <tbody className="divide-y divide-slate-100 dark:divide-slate-800/80">
                             {cloudBackups.map((bc: any) => (
-                                <tr key={bc.id} className="hover:bg-slate-50/50">
-                                    <td className="py-3 font-bold text-slate-800 font-mono text-[11px]">
+                                <tr key={bc.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition-colors">
+                                    <td className="py-3 pr-4 font-semibold text-slate-900 dark:text-slate-100 tabular-nums">
                                         {new Date(bc.data_criacao).toLocaleString('pt-BR')}
                                     </td>
-                                    <td className="py-3">
-                                        <span className={`px-2 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider font-mono ${bc.tipo === 'agendado' ? 'bg-violet-100 text-violet-800' : 'bg-indigo-100 text-indigo-800'}`}>
+                                    <td className="py-3 pr-4">
+                                        <span className={`px-2 py-0.5 rounded-md text-[11px] font-semibold border ${bc.tipo === 'agendado' ? 'bg-violet-50 dark:bg-violet-500/15 text-violet-700 dark:text-violet-300 border-violet-200/80 dark:border-violet-500/25' : 'bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border-indigo-200/80 dark:border-indigo-500/25'}`}>
                                             {bc.tipo === 'agendado' ? 'Silencioso' : 'Manual'}
                                         </span>
                                     </td>
-                                    <td className="py-3 text-slate-700 font-bold uppercase text-[10px]">
+                                    <td className="py-3 pr-4 text-slate-700 dark:text-slate-300 font-medium">
                                         {bc.responsavel}
                                     </td>
-                                    <td className="py-3 text-right font-mono font-bold text-slate-600">
+                                    <td className="py-3 pr-4 text-right font-mono font-semibold text-slate-600 dark:text-slate-400 tabular-nums">
                                         {bc.tamanho_kb} KB
                                     </td>
-                                    <td className="py-3 text-center flex justify-center gap-2">
-                                        <button 
-                                            onClick={() => handleRestoreCloudBackup(bc)}
-                                            className="bg-emerald-50 hover:bg-emerald-100 text-emerald-750 font-black px-2.5 py-1.5 rounded-lg border border-emerald-200/50 transition-all text-[10px] uppercase tracking-wider flex items-center gap-1 cursor-pointer"
-                                        >
-                                            <RefreshCw size={11}/> Restaurar
-                                        </button>
-                                        <button 
-                                            onClick={() => bc.id && handleDeleteCloudBackup(bc.id)}
-                                            className="bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold p-1.5 rounded-lg border border-rose-200/50 transition-all cursor-pointer"
-                                            title="Excluir ponto"
-                                        >
-                                            <Trash2 size={13}/>
-                                        </button>
+                                    <td className="py-3 text-center">
+                                        <div className="flex justify-center items-center gap-1.5">
+                                            <button 
+                                                onClick={() => handleRestoreCloudBackup(bc)}
+                                                className="bg-emerald-50 dark:bg-emerald-500/15 hover:bg-emerald-100 dark:hover:bg-emerald-500/25 text-emerald-700 dark:text-emerald-300 font-semibold px-2.5 py-1.5 rounded-lg border border-emerald-200/80 dark:border-emerald-500/30 transition-colors text-[11px] flex items-center gap-1.5 cursor-pointer"
+                                            >
+                                                <RefreshCw size={12}/> Restaurar
+                                            </button>
+                                            <button 
+                                                onClick={() => bc.id && handleDeleteCloudBackup(bc.id)}
+                                                className="bg-rose-50 dark:bg-rose-500/15 hover:bg-rose-600 hover:text-white text-rose-600 dark:text-rose-400 p-1.5 rounded-lg border border-rose-200/80 dark:border-rose-500/30 transition-colors cursor-pointer"
+                                                title="Excluir ponto"
+                                            >
+                                                <Trash2 size={13}/>
+                                            </button>
+                                        </div>
                                     </td>
                                 </tr>
                             ))}
                             {cloudBackups.length === 0 && !loading && (
                                 <tr>
-                                    <td colSpan={5} className="py-8 text-center italic text-slate-400 font-medium">Nenhum ponto de restauração em nuvem encontrado.</td>
+                                    <td colSpan={5} className="py-8 text-center text-slate-500 dark:text-slate-400 font-medium">Nenhum ponto de restauração em nuvem encontrado.</td>
                                 </tr>
                             )}
                             {loading && (
                                 <tr>
-                                    <td colSpan={5} className="py-8 text-center text-slate-400 flex items-center justify-center gap-2">
-                                        <Loader2 size={16} className="animate-spin text-slate-400"/> Sincronizando pontos...
+                                    <td colSpan={5} className="py-8 text-center text-slate-500 dark:text-slate-400">
+                                        <div className="inline-flex items-center justify-center gap-2">
+                                            <Loader2 size={16} className="animate-spin text-indigo-500"/> Sincronizando pontos...
+                                        </div>
                                     </td>
                                 </tr>
                             )}
@@ -597,40 +603,40 @@ const ModuleBackup = () => {
             </div>
 
             {restoring && createPortal(
-                <div className="fixed inset-0 bg-slate-900/90 z-[11000] flex flex-col items-center justify-center p-6 backdrop-blur-md">
-                    <div className="w-full max-w-lg bg-white rounded-[2.5rem] p-8 shadow-2xl flex flex-col max-h-[90vh] animate-entrance">
-                        <div className="text-center overflow-y-auto flex-1 pb-4">
-                            <div className="relative mx-auto w-20 h-20 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center shadow-lg mb-6">
-                                <Database className="text-emerald-500" size={40}/>
+                <div className="fixed inset-0 bg-slate-950/85 z-[11000] flex flex-col items-center justify-center p-6 backdrop-blur-xs">
+                    <div className="w-full max-w-lg bg-white dark:bg-slate-900 rounded-2xl p-6 sm:p-7 border border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col max-h-[90vh] animate-entrance">
+                        <div className="text-center overflow-y-auto flex-1 pb-4 custom-scrollbar">
+                            <div className="relative mx-auto w-16 h-16 bg-emerald-50 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-200/80 dark:border-emerald-500/30 rounded-2xl flex items-center justify-center mb-4">
+                                <Database size={32}/>
                             </div>
                             <div>
-                                <h3 className="text-2xl font-black text-slate-800 uppercase tracking-wide">
+                                <h3 className="text-xl font-bold text-slate-900 dark:text-slate-100">
                                     {restoreStage === 'finished' ? 'Restauração Concluída' : 'Gravando em Lotes'}
                                 </h3>
-                                <p className="text-xs text-slate-500 font-medium mt-1 leading-relaxed">
+                                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
                                     {restoreStage === 'finished' ? 'A base de dados foi restaurada com êxito!' : 'Não feche nem atualize esta aba. Sobrescrevendo tabelas estruturais de forma segura...'}
                                 </p>
                             </div>
 
                             {/* Checklist display */}
                             {processedLogs && processedLogs.length > 0 && (
-                                <div className="border border-slate-200/60 rounded-2xl overflow-hidden bg-slate-50/50 my-6 text-left">
-                                    <div className="bg-slate-100/80 px-4 py-2 border-b border-slate-200/60 flex justify-between items-center">
-                                        <span className="text-[10px] font-black uppercase text-slate-500 tracking-wider">Módulo / Tabela do Sistema</span>
-                                        <span className="text-[10px] font-black uppercase text-slate-500 tracking-wider">Status / Registros</span>
+                                <div className="border border-slate-200/80 dark:border-slate-800 rounded-xl overflow-hidden bg-slate-50/70 dark:bg-slate-800/40 my-5 text-left">
+                                    <div className="bg-slate-100/80 dark:bg-slate-800 px-4 py-2 border-b border-slate-200/80 dark:border-slate-700 flex justify-between items-center">
+                                        <span className="text-[11px] font-semibold uppercase text-slate-500 dark:text-slate-400 tracking-wider">Módulo / Tabela do Sistema</span>
+                                        <span className="text-[11px] font-semibold uppercase text-slate-500 dark:text-slate-400 tracking-wider">Status / Registros</span>
                                     </div>
-                                    <div className="max-h-52 overflow-y-auto divide-y divide-slate-100 font-sans text-xs">
+                                    <div className="max-h-52 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800 font-sans text-xs custom-scrollbar">
                                         {processedLogs.map((log, idx) => (
-                                            <div key={idx} className={`px-4 py-2 flex items-center justify-between transition-colors ${log.status === 'processing' ? 'bg-emerald-50/50' : ''}`}>
-                                                <div className="flex items-center gap-2">
-                                                    {log.status === 'success' && <Check className="text-emerald-500 font-black" size={14}/>}
-                                                    {log.status === 'processing' && <Loader2 className="text-emerald-500 animate-spin" size={14}/>}
-                                                    {log.status === 'pending' && <div className="w-3.5 h-3.5 rounded-full border border-slate-300"></div>}
-                                                    <span className={`font-bold ${log.status === 'success' ? 'text-slate-700' : log.status === 'processing' ? 'text-emerald-600 font-extrabold' : 'text-slate-400'}`}>
+                                            <div key={idx} className={`px-4 py-2 flex items-center justify-between transition-colors ${log.status === 'processing' ? 'bg-emerald-50/60 dark:bg-emerald-500/10' : ''}`}>
+                                                <div className="flex items-center gap-2 min-w-0">
+                                                    {log.status === 'success' && <Check className="text-emerald-500 shrink-0" size={14}/>}
+                                                    {log.status === 'processing' && <Loader2 className="text-emerald-500 animate-spin shrink-0" size={14}/>}
+                                                    {log.status === 'pending' && <div className="w-3.5 h-3.5 rounded-full border border-slate-300 dark:border-slate-600 shrink-0"></div>}
+                                                    <span className={`font-medium truncate ${log.status === 'success' ? 'text-slate-800 dark:text-slate-200' : log.status === 'processing' ? 'text-emerald-600 dark:text-emerald-400 font-semibold' : 'text-slate-400 dark:text-slate-500'}`}>
                                                         {log.label}
                                                     </span>
                                                 </div>
-                                                <span className={`font-mono font-bold ${log.status === 'success' ? 'text-emerald-600' : log.status === 'processing' ? 'text-emerald-600 font-bold' : 'text-slate-400'}`}>
+                                                <span className={`font-mono font-semibold tabular-nums shrink-0 ml-2 ${log.status === 'success' ? 'text-emerald-600 dark:text-emerald-400' : log.status === 'processing' ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400 dark:text-slate-500'}`}>
                                                     {log.status === 'success' ? `${log.count} reg.` : log.status === 'processing' ? 'gravando...' : 'aguardando'}
                                                 </span>
                                             </div>
@@ -640,24 +646,24 @@ const ModuleBackup = () => {
                             )}
 
                             {restoreStage === 'processing' && currentStepText && (
-                                <p className="text-xs font-mono font-black text-emerald-600 bg-emerald-50 py-1.5 px-4 rounded-xl inline-block mt-2">
-                                    <Loader2 size={12} className="animate-spin inline mr-1" /> {currentStepText}
+                                <p className="text-xs font-mono font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200/70 dark:border-emerald-500/25 py-1.5 px-3.5 rounded-xl inline-block mt-1">
+                                    <Loader2 size={12} className="animate-spin inline mr-1.5" /> {currentStepText}
                                 </p>
                             )}
                         </div>
 
-                        <div className="space-y-4 pt-4 border-t border-slate-100">
+                        <div className="space-y-4 pt-4 border-t border-slate-200/80 dark:border-slate-800">
                             {restoreStage === 'processing' && (
                                 <div className="space-y-2">
-                                    <div className="w-full bg-slate-100 rounded-full h-4 relative overflow-hidden border border-slate-200 shadow-inner">
-                                        <div className="bg-gradient-to-r from-emerald-500 to-teal-600 h-full rounded-full transition-all duration-300" style={{ width: `${restoreProgress}%` }}></div>
+                                    <div className="w-full bg-slate-100 dark:bg-slate-800 rounded-full h-3 relative overflow-hidden border border-slate-200 dark:border-slate-700">
+                                        <div className="bg-emerald-600 h-full rounded-full transition-all duration-300" style={{ width: `${restoreProgress}%` }}></div>
                                     </div>
-                                    <p className="text-center text-xs font-black text-emerald-600">{restoreProgress}% Processado</p>
+                                    <p className="text-center text-xs font-bold text-emerald-600 dark:text-emerald-400 tabular-nums">{restoreProgress}% Processado</p>
                                 </div>
                             )}
 
                             {restoreStage === 'finished' && (
-                                <Button variant="success" onClick={() => { setRestoring(false); }} className="w-full py-3 rounded-2xl text-sm font-black uppercase">
+                                <Button variant="success" onClick={() => { setRestoring(false); }} className="w-full py-3 rounded-xl text-xs font-bold uppercase cursor-pointer">
                                     Concluir e Fechar Janela
                                 </Button>
                             )}

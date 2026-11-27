@@ -240,7 +240,7 @@ Gere uma resposta de suporte operacional muito educada, curta (máximo de 2 par�
     return (
         <div className="fixed bottom-20 md:bottom-6 right-4 md:right-6 z-[9999]" style={{ transform: `translate(${offset.x}px, ${offset.y}px)` }}>
             {isOpen && (
-                <div className="bg-white border text-slate-800 shadow-2xl rounded-3xl w-[360px] h-[520px] flex flex-col mb-4 overflow-hidden animate-entrance right-0 origin-bottom-right">
+                <div className="bg-white dark:bg-slate-900 border text-slate-800 dark:text-slate-100 shadow-2xl rounded-3xl w-[360px] h-[520px] flex flex-col mb-4 overflow-hidden animate-entrance right-0 origin-bottom-right">
                     {/* Header estilo telecomunicações */}
                     <div 
                         className="bg-gradient-to-r from-indigo-700 via-indigo-600 to-indigo-800 text-white p-4 flex items-center justify-between shadow-md cursor-grab active:cursor-grabbing select-none touch-none"
@@ -277,7 +277,7 @@ Gere uma resposta de suporte operacional muito educada, curta (máximo de 2 par�
                             <div className="flex items-center gap-1">
                                 <span className="text-[9px] font-bold text-slate-400 uppercase tracking-widest">{botName}</span>
                             </div>
-                            <div className="bg-white border rounded-2xl rounded-tl-none p-3 shadow-sm text-slate-700 font-medium whitespace-pre-wrap leading-relaxed">
+                            <div className="bg-white dark:bg-slate-900 border rounded-2xl rounded-tl-none p-3 shadow-sm text-slate-700 dark:text-slate-200 font-medium whitespace-pre-wrap leading-relaxed">
                                 {botWelcome}
                             </div>
                         </div>
@@ -285,7 +285,7 @@ Gere uma resposta de suporte operacional muito educada, curta (máximo de 2 par�
                         {messages.map((m: any, i: number) => (
                             <div key={m.id || i} className={`flex flex-col gap-1 ${m.sender_type === 'user' ? 'items-end' : 'items-start'}`}>
                                 <div className="text-[9px] font-bold text-slate-400 px-1">{m.sender_type === 'user' ? 'Você' : m.sender_name}</div>
-                                <div className={`px-4 py-2.5 rounded-2xl max-w-[85%] shadow-sm ${m.sender_type === 'user' ? 'bg-indigo-600 text-white rounded-tr-none' : 'bg-white border text-slate-700 rounded-tl-none font-medium'}`}>
+                                <div className={`px-4 py-2.5 rounded-2xl max-w-[85%] shadow-sm ${m.sender_type === 'user' ? 'bg-indigo-600 text-white rounded-tr-none' : 'bg-white dark:bg-slate-900 border text-slate-700 dark:text-slate-200 rounded-tl-none font-medium'}`}>
                                     <div className="whitespace-pre-wrap leading-relaxed text-xs md:text-sm">{m.text}</div>
                                 </div>
                                 <span className="text-[9px] text-slate-400 px-1 font-medium">{new Date(m.timestamp).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</span>
@@ -293,21 +293,21 @@ Gere uma resposta de suporte operacional muito educada, curta (máximo de 2 par�
                         ))}
 
                         {loading && (
-                            <div className="flex gap-1.5 text-indigo-600 px-3 py-1 bg-white rounded-full border shadow-sm w-fit items-center animate-pulse">
+                            <div className="flex gap-1.5 text-indigo-600 dark:text-indigo-400 px-3 py-1 bg-white dark:bg-slate-900 rounded-full border shadow-sm w-fit items-center">
                                 <span className="text-[10px] font-black uppercase tracking-wider">Digitando</span>
-                                <span className="animate-bounce">●</span>
-                                <span className="animate-bounce" style={{animationDelay:'0.2s'}}>●</span>
-                                <span className="animate-bounce" style={{animationDelay:'0.4s'}}>●</span>
+                                <span className="">●</span>
+                                <span className="" style={{animationDelay:'0.2s'}}>●</span>
+                                <span className="" style={{animationDelay:'0.4s'}}>●</span>
                             </div>
                         )}
                         <div ref={bottomRef}></div>
                     </div>
                     
                     {/* Message input */}
-                    <div className="p-3 bg-white border-t flex gap-2 items-center">
+                    <div className="p-3 bg-white dark:bg-slate-900 border-t flex gap-2 items-center">
                         <input 
                             type="text" 
-                            className="flex-1 border-0 bg-slate-100 rounded-xl py-3 px-4 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500/50 transition-shadow text-slate-800 placeholder-slate-400"
+                            className="flex-1 border-0 bg-slate-100 dark:bg-slate-800 rounded-xl py-3 px-4 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500/50 transition-shadow text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500"
                             placeholder="Escreva sua dúvida ou mensagem de suporte..."
                             value={text}
                             onChange={(e) => setText(e.target.value)}
@@ -344,7 +344,7 @@ Gere uma resposta de suporte operacional muito educada, curta (máximo de 2 par�
             >
                 {isOpen ? <X size={24}/> : <MessageCircle size={28}/>}
                 {!isOpen && hasUnread && (
-                    <span className="absolute -top-1 -right-1 w-5 h-5 bg-rose-500 rounded-full border-2 border-white animate-pulse text-[10px] font-black text-white flex items-center justify-center shadow-lg">!</span>
+                    <span className="absolute -top-1 -right-1 w-5 h-5 bg-rose-500 rounded-full border-2 border-white text-[10px] font-black text-white flex items-center justify-center shadow-lg">!</span>
                 )}
             </button>
         </div>

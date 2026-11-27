@@ -355,65 +355,72 @@ export default function ModuleGestaoCursos() {
     <div className="space-y-6 animate-entrance pb-12 print:p-0 print:border-none">
       
       {/* Header */}
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-slate-200 pb-5 print:hidden">
-        <div>
-          <h2 className="text-2xl font-black text-slate-800 flex items-center gap-2.5">
-            <GraduationCap className="text-indigo-600" size={28} /> EAD Cursos de Capacitação
-          </h2>
-          <p className="text-slate-500 text-sm mt-1">Estatísticas, controle de progresso e incentivos com emoticons para estudantes de e-learning.</p>
+      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs p-5 sm:p-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 print:hidden">
+        <div className="flex items-center gap-4">
+          <div className="w-12 h-12 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200/70 dark:border-indigo-800/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+            <GraduationCap size={24} />
+          </div>
+          <div>
+            <h2 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">
+              EAD Cursos de Capacitação
+            </h2>
+            <p className="text-slate-500 dark:text-slate-400 text-xs sm:text-sm mt-0.5">
+              Estatísticas, controle de progresso e incentivos pastorais para estudantes de e-learning.
+            </p>
+          </div>
         </div>
       </div>
 
       {/* Stats Cards Dashboard */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 print:hidden">
-        <div className="bg-white rounded-3xl p-5 border border-slate-200/80 shadow-xs flex items-center gap-4">
-          <div className="p-3.5 bg-indigo-50 text-indigo-600 rounded-2xl">
-            <Users size={22} />
+        <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-xs flex items-center gap-4">
+          <div className="w-11 h-11 bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200/60 dark:border-indigo-800/50 text-indigo-600 dark:text-indigo-400 rounded-xl flex items-center justify-center shrink-0">
+            <Users size={20} />
           </div>
           <div>
-            <p className="text-xs font-black text-slate-400 uppercase tracking-widest">Total de Alunos</p>
-            <h3 className="text-2xl font-black text-slate-800 mt-0.5">{stats.totalStudents}</h3>
+            <p className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Total de Alunos</p>
+            <h3 className="text-2xl font-black text-slate-900 dark:text-white mt-0.5 tabular-nums">{stats.totalStudents}</h3>
           </div>
         </div>
 
-        <div className="bg-white rounded-3xl p-5 border border-slate-200/80 shadow-xs flex items-center gap-4">
-          <div className="p-3.5 bg-emerald-50 text-emerald-600 rounded-2xl">
-            <Flame size={22} className="animate-pulse" />
+        <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-xs flex items-center gap-4">
+          <div className="w-11 h-11 bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200/60 dark:border-emerald-800/50 text-emerald-600 dark:text-emerald-400 rounded-xl flex items-center justify-center shrink-0">
+            <Flame size={20} />
           </div>
           <div>
-            <p className="text-xs font-black text-slate-400 uppercase tracking-widest">Ativos (Últ. 7 dias)</p>
-            <h3 className="text-2xl font-black text-slate-800 mt-0.5 text-emerald-600">{stats.ativos}</h3>
+            <p className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Ativos (Últ. 7 dias)</p>
+            <h3 className="text-2xl font-black text-emerald-600 dark:text-emerald-400 mt-0.5 tabular-nums">{stats.ativos}</h3>
           </div>
         </div>
 
-        <div className="bg-white rounded-3xl p-5 border border-slate-200/80 shadow-xs flex items-center gap-4">
-          <div className="p-3.5 bg-rose-50 text-rose-600 rounded-2xl">
-            <Clock size={22} />
+        <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-xs flex items-center gap-4">
+          <div className="w-11 h-11 bg-rose-50 dark:bg-rose-950/60 border border-rose-200/60 dark:border-rose-800/50 text-rose-600 dark:text-rose-400 rounded-xl flex items-center justify-center shrink-0">
+            <Clock size={20} />
           </div>
           <div>
-            <p className="text-xs font-black text-slate-400 uppercase tracking-widest">Inativos (Pausados)</p>
-            <h3 className="text-2xl font-black text-slate-800 mt-0.5 text-rose-600">{stats.pausados}</h3>
+            <p className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Inativos (Pausados)</p>
+            <h3 className="text-2xl font-black text-rose-600 dark:text-rose-400 mt-0.5 tabular-nums">{stats.pausados}</h3>
           </div>
         </div>
 
-        <div className="bg-white rounded-3xl p-5 border border-slate-200/80 shadow-xs flex items-center gap-4">
-          <div className="p-3.5 bg-amber-50 text-amber-600 rounded-2xl">
-            <Award size={22} />
+        <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-xs flex items-center gap-4">
+          <div className="w-11 h-11 bg-amber-50 dark:bg-amber-950/60 border border-amber-200/60 dark:border-amber-800/50 text-amber-600 dark:text-amber-400 rounded-xl flex items-center justify-center shrink-0">
+            <Award size={20} />
           </div>
           <div>
-            <p className="text-xs font-black text-slate-400 uppercase tracking-widest">Completados</p>
-            <h3 className="text-2xl font-black text-slate-800 mt-0.5 text-amber-600">{stats.concluidos}</h3>
+            <p className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Completados</p>
+            <h3 className="text-2xl font-black text-amber-600 dark:text-amber-400 mt-0.5 tabular-nums">{stats.concluidos}</h3>
           </div>
         </div>
       </div>
 
       {/* Filters and List */}
-      <div className="bg-white rounded-3xl border border-slate-200/80 shadow-xs overflow-hidden print:hidden">
+      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs overflow-hidden print:hidden">
         
         {/* Filters Header */}
-        <div className="p-6 border-b border-slate-100 flex flex-col md:flex-row gap-4 justify-between items-center bg-slate-50/50">
+        <div className="p-5 border-b border-slate-200/80 dark:border-slate-800 flex flex-col md:flex-row gap-3 justify-between items-center bg-slate-50/70 dark:bg-slate-900/60">
           <div className="relative w-full md:w-80">
-            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
+            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 z-10 pointer-events-none" size={16} />
             <FormInput
               label=""
               type="text"
@@ -426,7 +433,7 @@ export default function ModuleGestaoCursos() {
           </div>
 
           <div className="flex flex-wrap w-full md:w-auto items-center gap-3">
-            <div className="w-1/2 md:w-44">
+            <div className="flex-1 md:flex-none md:w-52">
               <FormSelect
                 label=""
                 value={selectedCourse}
@@ -437,7 +444,7 @@ export default function ModuleGestaoCursos() {
                 ]}
               />
             </div>
-            <div className="w-[45%] md:w-36">
+            <div className="flex-1 md:flex-none md:w-40">
               <FormSelect
                 label=""
                 value={selectedStatus}
@@ -455,79 +462,81 @@ export default function ModuleGestaoCursos() {
 
         {/* Table Content */}
         {filteredStudents.length === 0 ? (
-          <div className="p-12 text-center text-slate-400 flex flex-col items-center justify-center">
-            <BadgeInfo size={40} className="text-slate-300 mb-2" />
-            <p className="font-bold">Nenhum aluno encontrado.</p>
-            <p className="text-xs text-slate-400 max-w-sm mt-1">Nenhum membro iniciou ou concluiu os cursos que correspondem aos filtros especificados.</p>
+          <div className="p-12 text-center text-slate-500 dark:text-slate-400 flex flex-col items-center justify-center">
+            <div className="w-12 h-12 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center mb-3 text-slate-400">
+              <BadgeInfo size={24} />
+            </div>
+            <p className="font-bold text-slate-700 dark:text-slate-200">Nenhum aluno encontrado.</p>
+            <p className="text-xs text-slate-500 dark:text-slate-400 max-w-sm mt-1">Nenhum membro iniciou ou concluiu os cursos que correspondem aos filtros especificados.</p>
           </div>
         ) : (
-          <div className="overflow-x-auto">
+          <div className="overflow-x-auto custom-scrollbar">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-slate-100 bg-slate-50 text-[10px] font-black uppercase text-slate-400 tracking-wider">
-                  <th className="p-4 px-6">Aluno</th>
-                  <th className="p-4">Cursos em Andamento</th>
-                  <th className="p-4">Última Atividade</th>
-                  <th className="p-4">Inatividade</th>
-                  <th className="p-4 text-right px-6">Ações pedagógicas</th>
+                <tr className="border-b border-slate-200/80 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-800/50 text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400 tracking-wider">
+                  <th className="py-3.5 px-6">Aluno</th>
+                  <th className="py-3.5 px-4">Cursos em Andamento</th>
+                  <th className="py-3.5 px-4">Última Atividade</th>
+                  <th className="py-3.5 px-4">Inatividade</th>
+                  <th className="py-3.5 px-6 text-right">Ações pedagógicas</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-slate-100 dark:divide-slate-800/80">
                 {filteredStudents.map((student: any) => {
                   const isFullyCompleted = student.activeCoursesProgress.length > 0 && student.activeCoursesProgress.every((c: any) => c.isCompleted);
                   const isInactive = student.daysInactive > 7;
 
                   return (
-                    <tr key={student.id} className="hover:bg-slate-50/50 transition-colors">
-                      <td className="p-4 px-6">
+                    <tr key={student.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition-colors">
+                      <td className="py-4 px-6">
                         <div className="flex items-center gap-3">
-                          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-indigo-600 flex items-center justify-center text-white font-bold shadow-xs whitespace-nowrap">
+                          <div className="w-10 h-10 rounded-xl bg-indigo-600 dark:bg-indigo-500 flex items-center justify-center text-white font-bold shadow-xs shrink-0">
                             {safeText(student.nome).charAt(0)}
                           </div>
                           <div>
-                            <p className="font-black text-slate-800 text-sm">{student.nome}</p>
-                            <p className="text-[10px] leading-3 uppercase font-black text-slate-400 tracking-wider mt-0.5">{student.cargo || 'Membro'}</p>
-                            <div className="flex items-center gap-2 mt-1">
+                            <p className="font-bold text-slate-900 dark:text-slate-100 text-sm">{student.nome}</p>
+                            <p className="text-[10px] leading-3 uppercase font-bold text-slate-500 dark:text-slate-400 tracking-wider mt-0.5">{student.cargo || 'Membro'}</p>
+                            <div className="flex flex-wrap items-center gap-2.5 mt-1">
                               {student.whatsapp && (
                                 <a 
                                   href={`https://wa.me/55${student.whatsapp.replace(/\D/g, '')}`}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="text-[11px] text-emerald-600 hover:underline flex items-center gap-0.5"
+                                  className="text-[11px] text-emerald-600 dark:text-emerald-400 hover:underline flex items-center gap-1 font-medium"
                                 >
-                                  <Phone size={10} /> WhatsApp
+                                  <Phone size={11} /> WhatsApp
                                 </a>
                               )}
                               {student.email && (
-                                <span className="text-[11px] text-slate-400 flex items-center gap-0.5">
-                                  <Mail size={10} /> {student.email}
+                                <span className="text-[11px] text-slate-500 dark:text-slate-400 flex items-center gap-1">
+                                  <Mail size={11} /> {student.email}
                                 </span>
                               )}
                             </div>
                           </div>
                         </div>
                       </td>
-                      <td className="p-4 py-5 max-w-[280px]">
+                      <td className="p-4 max-w-[300px]">
                         <div className="space-y-3">
                           {student.activeCoursesProgress.map((course: any) => {
                             const isFinished = course.isCompleted;
                             return (
                               <div key={course.id} className="space-y-1">
-                                <div className="flex justify-between text-xs">
-                                  <span className="font-bold text-slate-700 truncate max-w-[190px]" title={course.title}>
+                                <div className="flex justify-between items-center gap-2 text-xs">
+                                  <span className="font-semibold text-slate-700 dark:text-slate-200 truncate max-w-[200px]" title={course.title}>
                                     {course.title}
                                   </span>
-                                  <span className={`font-black tracking-wide ${isFinished ? 'text-emerald-600' : 'text-indigo-600'}`}>
+                                  <span className={`font-bold tabular-nums ${isFinished ? 'text-emerald-600 dark:text-emerald-400' : 'text-indigo-600 dark:text-indigo-400'}`}>
                                     {course.percentage}%
                                   </span>
                                 </div>
-                                <div className="w-full bg-slate-100 h-2 rounded-full overflow-hidden flex">
+                                <div className="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full overflow-hidden flex">
                                   <div 
                                     className={`h-full rounded-full transition-all duration-500 ${isFinished ? 'bg-emerald-500' : 'bg-indigo-500'}`}
                                     style={{ width: `${course.percentage}%` }}
                                   />
                                 </div>
-                                <p className="text-[10px] text-slate-400">
+                                <p className="text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
                                   Módulos concluídos: {course.completedCount} de {course.totalCount}
                                 </p>
                               </div>
@@ -536,41 +545,40 @@ export default function ModuleGestaoCursos() {
                         </div>
                       </td>
                       <td className="p-4">
-                        <div className="flex items-center gap-1.5 text-slate-600">
-                          <Calendar size={14} className="text-slate-400" />
-                          <span className="text-xs font-bold">{student.formattedLastActivity}</span>
+                        <div className="flex items-center gap-1.5 text-slate-600 dark:text-slate-300">
+                          <Calendar size={14} className="text-slate-400 shrink-0" />
+                          <span className="text-xs font-semibold tabular-nums">{student.formattedLastActivity}</span>
                         </div>
                       </td>
                       <td className="p-4">
                         {isFullyCompleted ? (
-                          <span className="bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-black uppercase px-2.5 py-1 rounded-full flex items-center w-fit gap-1">
-                            <CheckCircle size={10} /> Concluiu Tudo
+                          <span className="bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/70 text-[10px] font-bold uppercase px-2.5 py-1 rounded-md inline-flex items-center gap-1">
+                            <CheckCircle size={11} /> Concluiu Tudo
                           </span>
                         ) : isInactive ? (
-                          <div className="space-y-0.5">
-                            <span className="bg-rose-50 text-rose-700 border border-rose-100 text-[10px] font-black uppercase px-2.5 py-1 rounded-full flex items-center w-fit gap-1">
-                              <AlertCircle size={10} /> Pausado
+                          <div className="space-y-1">
+                            <span className="bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800/70 text-[10px] font-bold uppercase px-2.5 py-1 rounded-md inline-flex items-center gap-1">
+                              <AlertCircle size={11} /> Pausado
                             </span>
-                            <p className="text-[10px] text-slate-400 font-bold pl-1">{student.daysInactive} dias sem progresso</p>
+                            <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium tabular-nums">{student.daysInactive} dias sem progresso</p>
                           </div>
                         ) : (
-                          <div className="space-y-0.5">
-                            <span className="bg-emerald-50 text-emerald-700 border border-emerald-100 text-[10px] font-black uppercase px-2.5 py-1 rounded-full flex items-center w-fit gap-1 animate-pulse">
-                              <Flame size={10} /> Ativo
+                          <div className="space-y-1">
+                            <span className="bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/70 text-[10px] font-bold uppercase px-2.5 py-1 rounded-md inline-flex items-center gap-1">
+                              <Flame size={11} /> Ativo
                             </span>
-                            <p className="text-[10px] text-slate-400 pl-1 font-bold">Ativo há {student.daysInactive === 0 ? 'poucas horas' : `${student.daysInactive} dias`}</p>
+                            <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium tabular-nums">Ativo há {student.daysInactive === 0 ? 'poucas horas' : `${student.daysInactive} dias`}</p>
                           </div>
                         )}
                       </td>
-                      <td className="p-4 px-6 text-right whitespace-nowrap">
+                      <td className="py-4 px-6 text-right whitespace-nowrap">
                         <div className="flex justify-end gap-2">
                           <Button 
                             variant="secondary" 
-                            className="py-1.5 px-3.5 text-xs font-bold gap-1.5 border border-slate-200/80 shadow-xs hover:border-indigo-200 hover:bg-indigo-50/20 hover:text-indigo-600 cursor-pointer"
+                            className="py-1.5 px-3 text-xs font-bold gap-1.5 border border-slate-200 dark:border-slate-700 shadow-xs hover:border-indigo-300 dark:hover:border-indigo-600 hover:text-indigo-600 dark:hover:text-indigo-400 cursor-pointer"
                             onClick={() => {
                               playMenuSound();
                               setIncentiveModal(student);
-                              // Auto setup template first
                               setMessageSubject('');
                               setMessageBody('');
                             }}
@@ -584,7 +592,7 @@ export default function ModuleGestaoCursos() {
                                 <Button 
                                   key={course.id}
                                   variant="primary" 
-                                  className="py-1.5 px-3.5 text-xs font-bold gap-1.5 bg-gradient-to-r from-amber-500 to-yellow-600 hover:from-amber-600 hover:to-yellow-700 shadow-md shadow-amber-500/10 cursor-pointer text-white"
+                                  className="py-1.5 px-3 text-xs font-bold gap-1.5 bg-amber-600 hover:bg-amber-700 shadow-xs cursor-pointer text-white"
                                   onClick={() => {
                                     playNotificationSound();
                                     setCertificateModal({ student, course });
@@ -609,81 +617,78 @@ export default function ModuleGestaoCursos() {
 
       {/* MODAL 1: MANDAR MENSAGENS E EMOTICONS DE INCENTIVAR ALUNO */}
       {incentiveModal && createPortal(
-        <div className="fixed inset-0 z-[11000] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-lg animate-entrance print:hidden">
-          <div className="glass-modern rounded-[2.5rem] shadow-2xl max-w-2xl w-full overflow-hidden flex flex-col max-h-[90vh] ring-1 ring-white/40 border-0">
+        <div className="fixed inset-0 z-[11000] flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm animate-entrance print:hidden">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl max-w-2xl w-full overflow-hidden flex flex-col max-h-[90vh] border border-slate-200/80 dark:border-slate-800">
             
-            {/* Modal Header inside gradient wrapper */}
-            <div className="p-6 sm:p-8 flex justify-between items-start relative overflow-hidden shrink-0 shadow-lg border-b border-white/20">
-              <div className="absolute inset-0 bg-gradient-to-br from-indigo-600 via-blue-600 to-indigo-800 bg-[length:200%_200%] animate-pulse-glow"></div>
-              <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-[0.15] mix-blend-overlay pointer-events-none"></div>
-              <div className="absolute top-[-50%] left-[-50%] w-[200%] h-[200%] bg-[conic-gradient(from_90deg_at_50%_50%,rgba(0,0,0,0)_50%,rgba(255,255,255,0.15)_100%)] animate-spin mix-blend-overlay pointer-events-none" style={{ animationDuration: '10s' }}></div>
-              <div className="absolute bottom-0 left-0 w-full h-2/3 bg-gradient-to-t from-black/50 to-transparent pointer-events-none"></div>
-              <div className="relative z-10 flex items-center gap-4 sm:gap-6 w-full">
-                <div className="w-16 h-16 sm:w-20 sm:h-20 bg-white/10 backdrop-blur-xl rounded-[1.2rem] shadow-[0_0_25px_rgba(255,255,255,0.15)] border-y border-white/40 border-x border-white/10 flex items-center justify-center text-white transform -rotate-6 hover:rotate-0 transition-all duration-500 hover:scale-110 shrink-0 group relative">
-                  <div className="absolute inset-0 rounded-[1.2rem] bg-gradient-to-tr from-white/0 to-white/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
-                  <MessageSquare size={36} className="drop-shadow-[0_4px_4px_rgba(0,0,0,0.5)] relative z-10 sm:w-10 sm:h-10 text-white"/>
+            {/* Modal Header */}
+            <div className="px-6 py-5 flex justify-between items-center relative overflow-hidden shrink-0 bg-gradient-to-r from-indigo-600 to-indigo-800 text-white">
+              <div className="flex items-center gap-3.5 min-w-0">
+                <div className="w-11 h-11 bg-white/15 rounded-xl border border-white/20 flex items-center justify-center text-white shrink-0">
+                  <MessageSquare size={22} />
                 </div>
-                <div className="min-w-0 flex-1">
-                  <p className="text-[9px] sm:text-[10px] font-black text-white/80 uppercase tracking-[0.4em] mb-1.5 drop-shadow-md">
-                    Incentivar Estudante • <span className="text-white/60">E-learning EAD</span>
+                <div className="min-w-0">
+                  <p className="text-[10px] font-bold text-indigo-200 uppercase tracking-widest mb-0.5">
+                    Incentivar Estudante • E-learning EAD
                   </p>
-                  <h3 className="font-extrabold text-2xl sm:text-3xl tracking-tight leading-none drop-shadow-2xl font-['Outfit'] text-white">
+                  <h3 className="font-black text-lg sm:text-xl tracking-tight leading-tight font-['Outfit'] text-white truncate">
                     Mensagem para {incentiveModal.nome}
                   </h3>
                 </div>
               </div>
               <button 
+                type="button"
                 onClick={() => setIncentiveModal(null)} 
-                className="bg-black/30 hover:bg-rose-500 backdrop-blur-md p-2.5 sm:p-3 rounded-2xl text-white/70 hover:text-white transition-all duration-300 shadow-lg border border-white/10 relative z-10 group shrink-0 ml-3 hover:scale-110 cursor-pointer"
+                className="bg-white/10 hover:bg-rose-500 p-2 rounded-xl text-white/85 hover:text-white transition-all border border-white/15 shrink-0 ml-3 cursor-pointer"
               >
-                <X size={20} className="group-hover:rotate-90 transition-transform duration-300"/>
+                <X size={18} />
               </button>
             </div>
 
-            {/* Modal Scroll Content wrapped with custom bg */}
-            <div className="flex-1 overflow-y-auto p-6 space-y-6 bg-white/40 backdrop-blur-md custom-scrollbar">
+            {/* Modal Scroll Content */}
+            <div className="flex-1 overflow-y-auto p-6 space-y-5 bg-slate-50/50 dark:bg-slate-950/40 custom-scrollbar">
               
-              {/* Profile Card Summary - Standardised with member form cards */}
-              <div className="bg-slate-50/50 p-4 rounded-2xl border border-slate-200">
-                <h4 className="text-xs font-black text-slate-500 uppercase tracking-widest mb-3 flex items-center gap-2">
-                  <GraduationCap size={16} className="text-indigo-500" /> Resumo de Cursos & Progresso
+              {/* Profile Card Summary */}
+              <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-xs">
+                <h4 className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-3 flex items-center gap-2">
+                  <GraduationCap size={15} className="text-indigo-500" /> Resumo de Cursos & Progresso
                 </h4>
-                <div className="space-y-2.5 mt-2">
+                <div className="space-y-2 mt-2">
                   {incentiveModal.activeCoursesProgress.map((cp: any) => (
-                    <div key={cp.id} className="flex justify-between items-center text-xs bg-white p-3 rounded-xl border border-slate-100 shadow-xs">
-                      <span className="font-bold text-slate-700">{cp.title}</span>
-                      <span className="bg-indigo-50 text-indigo-700 border border-indigo-100/40 px-2.5 py-1 rounded-lg font-black">{cp.percentage}% ({cp.completedCount}/{cp.totalCount})</span>
+                    <div key={cp.id} className="flex justify-between items-center text-xs bg-slate-50 dark:bg-slate-800/70 p-3 rounded-xl border border-slate-200/70 dark:border-slate-700/70">
+                      <span className="font-semibold text-slate-800 dark:text-slate-100">{cp.title}</span>
+                      <span className="bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800/60 px-2.5 py-0.5 rounded-md font-bold tabular-nums">{cp.percentage}% ({cp.completedCount}/{cp.totalCount})</span>
                     </div>
                   ))}
-                  <p className="text-[10px] text-slate-400 font-bold mt-1.5 uppercase tracking-wider pl-1 font-mono">Inativo há {incentiveModal.daysInactive} dias (Última atividade: {incentiveModal.formattedLastActivity})</p>
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400 font-semibold mt-1.5 uppercase tracking-wider pl-1 font-mono tabular-nums">Inativo há {incentiveModal.daysInactive} dias (Última atividade: {incentiveModal.formattedLastActivity})</p>
                 </div>
               </div>
 
-              {/* Templates Selector - Standardised */}
-              <div className="bg-slate-50/50 p-4 rounded-2xl border border-slate-200">
-                <h4 className="text-xs font-black text-slate-500 uppercase tracking-widest mb-3 flex items-center gap-2">
-                  <MessageSquare size={16} className="text-indigo-500" /> Escolha um Modelo Pastoral de Incentivo
+              {/* Templates Selector */}
+              <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-xs">
+                <h4 className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-3 flex items-center gap-2">
+                  <MessageSquare size={15} className="text-indigo-500" /> Escolha um Modelo Pastoral de Incentivo
                 </h4>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mt-2">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 mt-2">
                   {templates.map((tpl, idx) => (
                     <button
                       key={idx}
+                      type="button"
                       onClick={() => handleSelectTemplate(tpl, incentiveModal)}
-                      className="p-3 text-left bg-white border border-slate-200 rounded-xl hover:border-indigo-400 hover:bg-indigo-50/20 transition-all cursor-pointer group shadow-xs animate-fade-in"
+                      className="p-3 text-left bg-slate-50/70 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl hover:border-indigo-400 dark:hover:border-indigo-500 hover:bg-indigo-50/40 dark:hover:bg-indigo-950/30 transition-all cursor-pointer group"
                     >
-                      <h4 className="font-extrabold text-xs text-slate-800 group-hover:text-indigo-600 flex items-center gap-1.5">
+                      <h4 className="font-bold text-xs text-slate-800 dark:text-slate-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 flex items-center gap-1.5">
                         {tpl.label}
                       </h4>
-                      <p className="text-[10px] text-slate-400 truncate mt-1">Assunto: {tpl.subject}</p>
+                      <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-1">Assunto: {tpl.subject}</p>
                     </button>
                   ))}
                 </div>
               </div>
 
-              {/* Form Fields - Styled exactly like member forms */}
-              <div className="bg-slate-50/50 p-4 rounded-2xl border border-slate-200 space-y-4">
-                <h4 className="text-xs font-black text-slate-500 uppercase tracking-widest mb-3 flex items-center gap-2">
-                  <Edit size={16} className="text-indigo-500" /> Detalhes Práticos do E-mail
+              {/* Form Fields */}
+              <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-4">
+                <h4 className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2 flex items-center gap-2">
+                  <Edit size={15} className="text-indigo-500" /> Detalhes Práticos do E-mail
                 </h4>
                 
                 <FormInput
@@ -698,15 +703,15 @@ export default function ModuleGestaoCursos() {
                 />
 
                 <div>
-                  <div className="flex justify-between items-center mb-2 px-1">
-                    <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider transition-colors group-focus-within:text-indigo-600">Mensagem (Com emoticons pastorais 😊✨🙏🚀)</label>
+                  <div className="flex flex-wrap justify-between items-center gap-2 mb-2 px-0.5">
+                    <label className="block text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Mensagem (Com emoticons pastorais)</label>
                     <div className="flex flex-wrap gap-1">
                       {['😊', '✨', '🙏', '📚', '🚀', '🔥', '🏆', '👏', '🌟', '💪', '📖'].map(emo => (
                         <button
                           key={emo}
                           type="button"
                           onClick={() => setMessageBody(p => p + emo)}
-                          className="px-2 py-0.5 border border-slate-200 rounded-lg bg-white hover:bg-indigo-50 hover:border-indigo-300 text-xs transition-colors cursor-pointer shadow-xs active:scale-95"
+                          className="px-2 py-0.5 border border-slate-200 dark:border-slate-700 rounded-lg bg-slate-50 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 hover:border-indigo-300 dark:hover:border-indigo-700 text-xs transition-colors cursor-pointer"
                         >
                           {emo}
                         </button>
@@ -719,7 +724,7 @@ export default function ModuleGestaoCursos() {
                     placeholder="Escreva a mensagem personalizada com consolo e incentivos..."
                     value={messageBody}
                     onChange={(e) => setMessageBody(e.target.value)}
-                    className="w-full text-sm border border-slate-200 rounded-2xl p-4 bg-white focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 outline-none transition-all resize-none font-medium text-slate-700 shadow-sm"
+                    className="w-full text-sm border border-slate-200 dark:border-slate-700 rounded-xl p-3.5 bg-slate-50/70 dark:bg-slate-800/70 focus:bg-white dark:focus:bg-slate-800 focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 outline-none transition-all resize-none font-medium text-slate-800 dark:text-slate-100"
                   />
                 </div>
               </div>
@@ -727,12 +732,12 @@ export default function ModuleGestaoCursos() {
             </div>
 
             {/* Modal Footer */}
-            <div className="p-6 border-t border-white/30 bg-white/60 backdrop-blur-md flex justify-end gap-3 rounded-b-[2.5rem] relative shrink-0">
-              <Button onClick={() => setIncentiveModal(null)} variant="ghost" className="border border-white/60 bg-white/40 hover:bg-white cursor-pointer">Cancelar</Button>
+            <div className="px-6 py-4 border-t border-slate-200/80 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/90 flex justify-end gap-3 shrink-0">
+              <Button onClick={() => setIncentiveModal(null)} variant="ghost" className="border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 cursor-pointer">Cancelar</Button>
               <Button 
                 onClick={handleSendIncentive} 
                 variant="primary" 
-                className="gap-2 bg-indigo-600 shadow-md shadow-indigo-500/25 cursor-pointer"
+                className="gap-2 bg-indigo-600 hover:bg-indigo-700 shadow-xs cursor-pointer"
                 disabled={isSendingMessage}
               >
                 {isSendingMessage ? (
@@ -752,40 +757,36 @@ export default function ModuleGestaoCursos() {
 
       {/* MODAL 2: CERTIFICADO DE CONCLUSÃO OFICIAL EM ALTA RESOLUÇÃO */}
       {certificateModal && createPortal(
-        <div className="fixed inset-0 z-[11000] flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-lg animate-entrance select-none overflow-y-auto no-print">
-          <div className="glass-modern rounded-[2.5rem] border-0 shadow-2xl max-w-4xl w-full flex flex-col max-h-[95vh] ring-1 ring-white/40 overflow-hidden relative print:p-0 print:m-0 print:bg-white print:shadow-none print:max-h-none print:ring-0 print:rounded-none">
+        <div className="fixed inset-0 z-[11000] flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm animate-entrance select-none overflow-y-auto no-print">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-2xl max-w-4xl w-full flex flex-col max-h-[95vh] overflow-hidden relative print:p-0 print:m-0 print:bg-white print:shadow-none print:max-h-none print:border-0 print:rounded-none">
             
-            {/* Modal Title Actions inside gradient header */}
-            <div className="p-6 sm:p-8 flex justify-between items-start relative overflow-hidden shrink-0 shadow-lg border-b border-white/20 print:hidden">
-              <div className="absolute inset-0 bg-gradient-to-br from-amber-500 via-yellow-500 to-orange-600 bg-[length:200%_200%] animate-pulse-glow"></div>
-              <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-[0.15] mix-blend-overlay pointer-events-none"></div>
-              <div className="absolute top-[-50%] left-[-50%] w-[200%] h-[200%] bg-[conic-gradient(from_90deg_at_50%_50%,rgba(0,0,0,0)_50%,rgba(255,255,255,0.15)_100%)] animate-spin mix-blend-overlay pointer-events-none" style={{ animationDuration: '10s' }}></div>
-              <div className="absolute bottom-0 left-0 w-full h-2/3 bg-gradient-to-t from-black/50 to-transparent pointer-events-none"></div>
-              <div className="relative z-10 flex items-center gap-4 sm:gap-6 w-full">
-                <div className="w-16 h-16 sm:w-20 sm:h-20 bg-white/10 backdrop-blur-xl rounded-[1.2rem] shadow-[0_0_25px_rgba(255,255,255,0.15)] border-y border-white/40 border-x border-white/10 flex items-center justify-center text-white transform -rotate-6 hover:rotate-0 transition-all duration-500 hover:scale-110 shrink-0 group relative">
-                  <div className="absolute inset-0 rounded-[1.2rem] bg-gradient-to-tr from-white/0 to-white/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
-                  <Award size={36} className="drop-shadow-[0_4px_4px_rgba(0,0,0,0.5)] relative z-10 sm:w-10 sm:h-10 text-white"/>
+            {/* Modal Header */}
+            <div className="px-6 py-5 flex justify-between items-center relative overflow-hidden shrink-0 bg-gradient-to-r from-amber-600 via-amber-500 to-orange-600 text-white print:hidden">
+              <div className="flex items-center gap-3.5 min-w-0">
+                <div className="w-11 h-11 bg-white/15 rounded-xl border border-white/25 flex items-center justify-center text-white shrink-0">
+                  <Award size={22} />
                 </div>
-                <div className="min-w-0 flex-1">
-                  <p className="text-[9px] sm:text-[10px] font-black text-white/80 uppercase tracking-[0.4em] mb-1.5 drop-shadow-md">
-                    Homologar Formatura • <span className="text-white/60">Emissão de Certificados</span>
+                <div className="min-w-0">
+                  <p className="text-[10px] font-bold text-amber-100 uppercase tracking-widest mb-0.5">
+                    Homologar Formatura • Emissão de Certificados
                   </p>
-                  <h3 className="font-extrabold text-2xl sm:text-3xl tracking-tight leading-none drop-shadow-2xl font-['Outfit'] text-white">
+                  <h3 className="font-black text-lg sm:text-xl tracking-tight leading-tight font-['Outfit'] text-white">
                     Certificado de Conclusão EAD
                   </h3>
                 </div>
               </div>
               
               <button 
+                type="button"
                 onClick={() => setCertificateModal(null)} 
-                className="bg-black/30 hover:bg-rose-500 backdrop-blur-md p-2.5 sm:p-3 rounded-2xl text-white/70 hover:text-white transition-all duration-300 shadow-lg border border-white/10 relative z-10 group shrink-0 ml-3 hover:scale-110 cursor-pointer"
+                className="bg-white/15 hover:bg-rose-500 p-2 rounded-xl text-white/90 hover:text-white transition-all border border-white/20 shrink-0 ml-3 cursor-pointer"
               >
-                <X size={20} className="group-hover:rotate-90 transition-transform duration-300"/>
+                <X size={18} />
               </button>
             </div>
  
             {/* Scrollable workspace for certificate template page */}
-            <div className="p-6 sm:p-8 overflow-y-auto custom-scrollbar flex-1 bg-slate-900/10 backdrop-blur-xs print:p-0 print:bg-white print:overflow-visible text-center bg-slate-900/20">
+            <div className="p-6 sm:p-8 overflow-y-auto custom-scrollbar flex-1 bg-slate-100/90 dark:bg-slate-950/80 print:p-0 print:bg-white print:overflow-visible text-center">
               
               {/* Print Area - Diploma Layout */}
               <div className="bg-white p-12 py-16 border-12 border-double border-amber-600 rounded-2xl flex flex-col items-center justify-between shadow-2xl relative select-none w-full max-w-[800px] mx-auto min-h-[560px] text-slate-900 border-spacing-4 print:shadow-none print:border-amber-600 text-left">
@@ -862,20 +863,20 @@ export default function ModuleGestaoCursos() {
               </div>
 
               {/* Disclaimer when viewing on screen */}
-              <p className="text-slate-400 text-[10px] text-center mt-4 print:hidden">
+              <p className="text-slate-500 dark:text-slate-400 text-[11px] text-center mt-4 print:hidden">
                 Dica: A impressão do certificado em folhas do tipo couchê ou vergê destaca o padrão estético dourado de formatura.
               </p>
             </div>
 
             {/* Modal Actions Footer */}
-            <div className="p-6 border-t border-white/30 bg-white/60 backdrop-blur-md flex justify-end gap-3 rounded-b-[2.5rem] print:hidden relative shrink-0">
-              <Button onClick={() => setCertificateModal(null)} variant="ghost" className="border border-white/60 bg-white/40 hover:bg-white cursor-pointer w-32">Fechar</Button>
+            <div className="px-6 py-4 border-t border-slate-200/80 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/90 flex flex-wrap justify-end gap-3 print:hidden shrink-0">
+              <Button onClick={() => setCertificateModal(null)} variant="ghost" className="border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 cursor-pointer px-5">Fechar</Button>
               <Button 
                 onClick={handlePrintCertificate}
                 variant="secondary"
-                className="gap-1.5 bg-white border border-slate-200 cursor-pointer text-slate-700 hover:bg-slate-50 w-36"
+                className="gap-1.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 cursor-pointer text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 px-5"
               >
-                <Printer size={16} /> Imprimir A4
+                <Printer size={15} /> Imprimir A4
               </Button>
               <Button 
                 onClick={async () => {
@@ -883,9 +884,9 @@ export default function ModuleGestaoCursos() {
                   await handleSendCertificateEmail(certificateModal.student, certificateModal.course);
                 }}
                 variant="success"
-                className="gap-1.5 bg-gradient-to-r from-emerald-500 to-teal-500 shadow-md shadow-emerald-500/25 cursor-pointer text-white w-48"
+                className="gap-1.5 bg-emerald-600 hover:bg-emerald-700 shadow-xs cursor-pointer text-white px-5"
               >
-                <Send size={16} /> Enviar p/ Webmail
+                <Send size={15} /> Enviar p/ Webmail
               </Button>
             </div>
 

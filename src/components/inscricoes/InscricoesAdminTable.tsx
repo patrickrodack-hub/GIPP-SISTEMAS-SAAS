@@ -266,7 +266,7 @@ export const InscricoesAdminTable: React.FC<InscricoesAdminTableProps> = ({
   return (
     <div className="space-y-6">
       {/* Top Controls */}
-      <div className="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
+      <div className="bg-white dark:bg-slate-900 p-4 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
         {/* Search & Filters */}
         <div className="flex-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           <div className="relative">
@@ -276,7 +276,7 @@ export const InscricoesAdminTable: React.FC<InscricoesAdminTableProps> = ({
               placeholder="Buscar por nome, email, tel..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-9 pr-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500"
+              className="w-full pl-9 pr-3 py-2 text-xs bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 rounded-xl focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500"
             />
           </div>
 
@@ -284,7 +284,7 @@ export const InscricoesAdminTable: React.FC<InscricoesAdminTableProps> = ({
           <select
             value={selectedEventoFilter || 'todos'}
             onChange={(e) => onSelectEventoFilter(e.target.value)}
-            className="text-xs bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-700 focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500 truncate"
+            className="text-xs bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-slate-700 dark:text-slate-200 focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500 truncate"
           >
             <option value="todos">Todos os Eventos ({eventos.length})</option>
             {eventos.map((evt) => (
@@ -298,7 +298,7 @@ export const InscricoesAdminTable: React.FC<InscricoesAdminTableProps> = ({
           <select
             value={pagamentoFilter}
             onChange={(e) => setPagamentoFilter(e.target.value)}
-            className="text-xs bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-700 focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500"
+            className="text-xs bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-slate-700 dark:text-slate-200 focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500"
           >
             <option value="todos">Todos os Pagamentos</option>
             <option value="pago">Pago</option>
@@ -310,7 +310,7 @@ export const InscricoesAdminTable: React.FC<InscricoesAdminTableProps> = ({
           <select
             value={presencaFilter}
             onChange={(e) => setPresencaFilter(e.target.value)}
-            className="text-xs bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-700 focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500"
+            className="text-xs bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-slate-700 dark:text-slate-200 focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500"
           >
             <option value="todos">Todas as Presenças</option>
             <option value="presente">Apenas Presentes</option>
@@ -322,7 +322,7 @@ export const InscricoesAdminTable: React.FC<InscricoesAdminTableProps> = ({
         <div className="flex items-center gap-2 shrink-0">
           <button
             onClick={handleExportCSV}
-            className="p-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-colors"
+            className="p-2.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-colors"
             title="Exportar para Excel / Planilha CSV"
           >
             <FileSpreadsheet size={16} />
@@ -331,7 +331,7 @@ export const InscricoesAdminTable: React.FC<InscricoesAdminTableProps> = ({
 
           <button
             onClick={handlePrintPDF}
-            className="p-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-colors"
+            className="p-2.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-colors"
             title="Imprimir ou Salvar em PDF"
           >
             <Printer size={16} />
@@ -350,59 +350,59 @@ export const InscricoesAdminTable: React.FC<InscricoesAdminTableProps> = ({
 
       {/* Summary KPI Pills */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <div className="bg-white p-3.5 rounded-2xl border border-slate-200 flex items-center justify-between">
+        <div className="bg-white dark:bg-slate-900 p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 flex items-center justify-between">
           <div>
             <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Inscritos Totais</p>
-            <p className="text-xl font-black text-slate-800">{filteredInscricoes.length}</p>
+            <p className="text-xl font-black text-slate-800 dark:text-slate-100">{filteredInscricoes.length}</p>
           </div>
-          <div className="w-9 h-9 rounded-xl bg-violet-50 text-violet-600 flex items-center justify-center font-bold">
+          <div className="w-9 h-9 rounded-xl bg-violet-50 dark:bg-violet-950/40 text-violet-600 dark:text-violet-400 flex items-center justify-center font-bold">
             <Users size={18} />
           </div>
         </div>
 
-        <div className="bg-white p-3.5 rounded-2xl border border-slate-200 flex items-center justify-between">
+        <div className="bg-white dark:bg-slate-900 p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 flex items-center justify-between">
           <div>
             <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Presentes (Check-in)</p>
-            <p className="text-xl font-black text-emerald-600">
+            <p className="text-xl font-black text-emerald-600 dark:text-emerald-400">
               {filteredInscricoes.filter((i) => i.presente).length}
             </p>
           </div>
-          <div className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold">
+          <div className="w-9 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold">
             <CheckCircle size={18} />
           </div>
         </div>
 
-        <div className="bg-white p-3.5 rounded-2xl border border-slate-200 flex items-center justify-between">
+        <div className="bg-white dark:bg-slate-900 p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 flex items-center justify-between">
           <div>
             <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Pagamentos Confirmados</p>
-            <p className="text-xl font-black text-indigo-600">
+            <p className="text-xl font-black text-indigo-600 dark:text-indigo-400">
               {filteredInscricoes.filter((i) => i.statusPagamento === 'pago' || i.statusPagamento === 'isento').length}
             </p>
           </div>
-          <div className="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold">
+          <div className="w-9 h-9 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400 flex items-center justify-center font-bold">
             <DollarSign size={18} />
           </div>
         </div>
 
-        <div className="bg-white p-3.5 rounded-2xl border border-slate-200 flex items-center justify-between">
+        <div className="bg-white dark:bg-slate-900 p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 flex items-center justify-between">
           <div>
             <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Aguardando Pagamento</p>
-            <p className="text-xl font-black text-amber-600">
+            <p className="text-xl font-black text-amber-600 dark:text-amber-400">
               {filteredInscricoes.filter((i) => i.statusPagamento === 'nao_pago').length}
             </p>
           </div>
-          <div className="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center font-bold">
+          <div className="w-9 h-9 rounded-xl bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 flex items-center justify-center font-bold">
             <Clock size={18} />
           </div>
         </div>
       </div>
 
       {/* Table of Registrations */}
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs">
             <thead>
-              <tr className="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase tracking-wider font-bold">
+              <tr className="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 uppercase tracking-wider font-bold">
                 <th className="py-3 px-4">Participante / Membro</th>
                 <th className="py-3 px-4">Evento</th>
                 <th className="py-3 px-4">Contato (WhatsApp / E-mail)</th>
@@ -412,7 +412,7 @@ export const InscricoesAdminTable: React.FC<InscricoesAdminTableProps> = ({
                 <th className="py-3 px-4 text-right">Ações</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
               {filteredInscricoes.length === 0 ? (
                 <tr>
                   <td colSpan={7} className="py-12 text-center text-slate-400">
@@ -423,15 +423,15 @@ export const InscricoesAdminTable: React.FC<InscricoesAdminTableProps> = ({
                 filteredInscricoes.map((ins) => {
                   const evt = eventos.find((e) => e.id === ins.eventoId);
                   return (
-                    <tr key={ins.id} className="hover:bg-slate-50/70 transition-colors">
+                    <tr key={ins.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/70 transition-colors">
                       {/* Nome */}
-                      <td className="py-3 px-4 font-semibold text-slate-800">
+                      <td className="py-3 px-4 font-semibold text-slate-800 dark:text-slate-100">
                         <div className="flex items-center gap-2.5">
-                          <div className="w-8 h-8 rounded-full bg-violet-100 text-violet-700 flex items-center justify-center font-bold uppercase text-xs shrink-0">
+                          <div className="w-8 h-8 rounded-full bg-violet-100 dark:bg-violet-900/40 text-violet-700 dark:text-violet-300 flex items-center justify-center font-bold uppercase text-xs shrink-0">
                             {ins.nome.slice(0, 2)}
                           </div>
                           <div>
-                            <span className="block font-bold text-slate-800">{ins.nome}</span>
+                            <span className="block font-bold text-slate-800 dark:text-slate-100">{ins.nome}</span>
                             <div className="flex items-center gap-2 mt-0.5 text-[10px] text-slate-400">
                               <span className="uppercase">{ins.tipoParticipante}</span>
                               {ins.cpf && <span>• CPF: {ins.cpf}</span>}
@@ -441,7 +441,7 @@ export const InscricoesAdminTable: React.FC<InscricoesAdminTableProps> = ({
                       </td>
 
                       {/* Evento */}
-                      <td className="py-3 px-4 text-slate-600 font-medium">
+                      <td className="py-3 px-4 text-slate-600 dark:text-slate-300 font-medium">
                         <span className="line-clamp-1 max-w-[200px]" title={evt?.nome}>
                           {evt?.nome || 'Evento'}
                         </span>
@@ -451,16 +451,16 @@ export const InscricoesAdminTable: React.FC<InscricoesAdminTableProps> = ({
                       </td>
 
                       {/* Contato */}
-                      <td className="py-3 px-4 text-slate-600">
+                      <td className="py-3 px-4 text-slate-600 dark:text-slate-300">
                         <div className="space-y-0.5">
                           {ins.telefone && (
-                            <div className="flex items-center gap-1.5 font-medium text-slate-700">
+                            <div className="flex items-center gap-1.5 font-medium text-slate-700 dark:text-slate-200">
                               <Phone size={12} className="text-emerald-500 shrink-0" />
                               <span>{ins.telefone}</span>
                             </div>
                           )}
                           {ins.email && (
-                            <div className="flex items-center gap-1.5 text-[11px] text-slate-500">
+                            <div className="flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400">
                               <Mail size={12} className="text-blue-500 shrink-0" />
                               <span className="truncate max-w-[160px]">{ins.email}</span>
                             </div>
@@ -545,7 +545,7 @@ export const InscricoesAdminTable: React.FC<InscricoesAdminTableProps> = ({
                         <div className="flex items-center justify-end gap-1">
                           <button
                             onClick={() => onOpenQrModal(ins)}
-                            className="p-1.5 text-slate-500 hover:text-violet-600 hover:bg-violet-50 rounded-lg transition-colors"
+                            className="p-1.5 text-slate-500 dark:text-slate-400 hover:text-violet-600 dark:hover:text-violet-300 hover:bg-violet-50 dark:hover:bg-violet-950/60 rounded-lg transition-colors"
                             title="Ver Credencial / QR Code"
                           >
                             <QrCode size={16} />
@@ -553,7 +553,7 @@ export const InscricoesAdminTable: React.FC<InscricoesAdminTableProps> = ({
 
                           <button
                             onClick={() => openEditModal(ins)}
-                            className="p-1.5 text-slate-500 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors"
+                            className="p-1.5 text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-300 hover:bg-blue-50 dark:hover:bg-blue-950/60 rounded-lg transition-colors"
                             title="Editar dados"
                           >
                             <Edit3 size={16} />
@@ -561,7 +561,7 @@ export const InscricoesAdminTable: React.FC<InscricoesAdminTableProps> = ({
 
                           <button
                             onClick={() => onDeleteInscricao(ins.id)}
-                            className="p-1.5 text-slate-500 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors"
+                            className="p-1.5 text-slate-500 dark:text-slate-400 hover:text-rose-600 dark:hover:text-rose-300 hover:bg-rose-50 dark:hover:bg-rose-950/60 rounded-lg transition-colors"
                             title="Excluir inscrição"
                           >
                             <Trash2 size={16} />
@@ -580,24 +580,24 @@ export const InscricoesAdminTable: React.FC<InscricoesAdminTableProps> = ({
       {/* Modal Nova / Editar Inscrição */}
       {modalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm overflow-y-auto">
-          <div className="bg-white rounded-3xl max-w-2xl w-full p-6 shadow-2xl border border-slate-100 my-8">
-            <div className="flex items-center justify-between pb-4 border-b border-slate-100">
+          <div className="bg-white dark:bg-slate-900 rounded-3xl max-w-2xl w-full p-6 shadow-2xl border border-slate-100 dark:border-slate-800 my-8">
+            <div className="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-2xl bg-violet-100 text-violet-700 flex items-center justify-center font-bold">
+                <div className="w-10 h-10 rounded-2xl bg-violet-100 dark:bg-violet-900/40 text-violet-700 dark:text-violet-300 flex items-center justify-center font-bold">
                   <Users size={20} />
                 </div>
                 <div>
-                  <h3 className="text-lg font-bold text-slate-800">
+                  <h3 className="text-lg font-bold text-slate-800 dark:text-slate-100">
                     {editingInscricao ? 'Editar Inscrição' : 'Cadastrar Inscrição Manual'}
                   </h3>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
                     Inscreva um membro já cadastrado ou registre um participante avulso.
                   </p>
                 </div>
               </div>
               <button
                 onClick={() => setModalOpen(false)}
-                className="p-2 text-slate-400 hover:text-slate-600 rounded-full hover:bg-slate-100"
+                className="p-2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800"
               >
                 <X size={20} />
               </button>
@@ -606,14 +606,14 @@ export const InscricoesAdminTable: React.FC<InscricoesAdminTableProps> = ({
             <form onSubmit={handleSave} className="mt-6 space-y-4">
               {/* Evento */}
               <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 uppercase tracking-wider mb-1.5">
                   Evento Alvo *
                 </label>
                 <select
                   required
                   value={eventoId}
                   onChange={(e) => setEventoId(e.target.value)}
-                  className="w-full text-sm px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500"
+                  className="w-full text-sm px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 rounded-xl focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500"
                 >
                   {eventos.map((evt) => (
                     <option key={evt.id} value={evt.id}>
@@ -625,13 +625,13 @@ export const InscricoesAdminTable: React.FC<InscricoesAdminTableProps> = ({
 
               {/* Puxar do Cadastro de Membros */}
               <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 uppercase tracking-wider mb-1.5">
                   Importar do Cadastro de Membros (Opcional)
                 </label>
                 <select
                   value={membroId}
                   onChange={(e) => handleSelectMembro(e.target.value)}
-                  className="w-full text-sm px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500"
+                  className="w-full text-sm px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 rounded-xl focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500"
                 >
                   <option value="">-- Selecionar Membro Cadastrado --</option>
                   {membros.map((m) => (
@@ -645,7 +645,7 @@ export const InscricoesAdminTable: React.FC<InscricoesAdminTableProps> = ({
               {/* Nome & Tipo */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div className="sm:col-span-2">
-                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 uppercase tracking-wider mb-1.5">
                     Nome Completo *
                   </label>
                   <input
@@ -654,17 +654,17 @@ export const InscricoesAdminTable: React.FC<InscricoesAdminTableProps> = ({
                     value={nome}
                     onChange={(e) => setNome(e.target.value)}
                     placeholder="Nome do participante"
-                    className="w-full text-sm px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500"
+                    className="w-full text-sm px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 rounded-xl focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 uppercase tracking-wider mb-1.5">
                     Tipo
                   </label>
                   <select
                     value={tipoParticipante}
                     onChange={(e) => setTipoParticipante(e.target.value as any)}
-                    className="w-full text-sm px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500"
+                    className="w-full text-sm px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 rounded-xl focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500"
                   >
                     <option value="membro">Membro</option>
                     <option value="visitante">Visitante</option>
@@ -676,7 +676,7 @@ export const InscricoesAdminTable: React.FC<InscricoesAdminTableProps> = ({
               {/* Contatos */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 uppercase tracking-wider mb-1.5">
                     WhatsApp / Telefone
                   </label>
                   <input
@@ -684,11 +684,11 @@ export const InscricoesAdminTable: React.FC<InscricoesAdminTableProps> = ({
                     value={telefone}
                     onChange={(e) => setTelefone(e.target.value)}
                     placeholder="(11) 90000-0000"
-                    className="w-full text-sm px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500"
+                    className="w-full text-sm px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 rounded-xl focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 uppercase tracking-wider mb-1.5">
                     E-mail
                   </label>
                   <input
@@ -696,11 +696,11 @@ export const InscricoesAdminTable: React.FC<InscricoesAdminTableProps> = ({
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="email@exemplo.com"
-                    className="w-full text-sm px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500"
+                    className="w-full text-sm px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 rounded-xl focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 uppercase tracking-wider mb-1.5">
                     CPF
                   </label>
                   <input
@@ -708,7 +708,7 @@ export const InscricoesAdminTable: React.FC<InscricoesAdminTableProps> = ({
                     value={cpf}
                     onChange={(e) => setCpf(e.target.value)}
                     placeholder="000.000.000-00"
-                    className="w-full text-sm px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500"
+                    className="w-full text-sm px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 rounded-xl focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500"
                   />
                 </div>
               </div>
@@ -716,13 +716,13 @@ export const InscricoesAdminTable: React.FC<InscricoesAdminTableProps> = ({
               {/* Pagamento e Status */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 uppercase tracking-wider mb-1.5">
                     Status da Inscrição
                   </label>
                   <select
                     value={status}
                     onChange={(e) => setStatus(e.target.value as StatusInscricao)}
-                    className="w-full text-sm px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl"
+                    className="w-full text-sm px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 rounded-xl"
                   >
                     <option value="confirmado">Confirmado</option>
                     <option value="pendente">Pendente</option>
@@ -731,13 +731,13 @@ export const InscricoesAdminTable: React.FC<InscricoesAdminTableProps> = ({
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 uppercase tracking-wider mb-1.5">
                     Pagamento
                   </label>
                   <select
                     value={statusPagamento}
                     onChange={(e) => setStatusPagamento(e.target.value as StatusPagamento)}
-                    className="w-full text-sm px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl"
+                    className="w-full text-sm px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 rounded-xl"
                   >
                     <option value="pago">Pago</option>
                     <option value="nao_pago">Não Pago</option>
@@ -745,7 +745,7 @@ export const InscricoesAdminTable: React.FC<InscricoesAdminTableProps> = ({
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 uppercase tracking-wider mb-1.5">
                     Valor Pago (R$)
                   </label>
                   <input
@@ -754,17 +754,17 @@ export const InscricoesAdminTable: React.FC<InscricoesAdminTableProps> = ({
                     min={0}
                     value={valorPago}
                     onChange={(e) => setValorPago(Number(e.target.value))}
-                    className="w-full text-sm px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl"
+                    className="w-full text-sm px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 rounded-xl"
                   />
                 </div>
               </div>
 
               {/* Botões do Modal */}
-              <div className="pt-4 border-t border-slate-100 flex items-center justify-end gap-3">
+              <div className="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-end gap-3">
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="px-5 py-2.5 rounded-xl border border-slate-200 text-slate-600 text-sm font-semibold hover:bg-slate-50"
+                  className="px-5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-sm font-semibold hover:bg-slate-50 dark:hover:bg-slate-800/70"
                 >
                   Cancelar
                 </button>

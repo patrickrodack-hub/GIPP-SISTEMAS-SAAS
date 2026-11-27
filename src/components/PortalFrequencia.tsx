@@ -154,95 +154,95 @@ const PortalFrequencia = ({ user, db }) => {
   }, [calendarDays]);
 
   return (
-    <div className="h-full flex flex-col space-y-6 animate-entrance">
+    <div className="h-full flex flex-col space-y-6 animate-entrance pb-8">
       {/* TITLE BAR */}
-      <div className="flex flex-wrap gap-4 justify-between items-center bg-white/40 p-4 rounded-2xl border border-white/50 shadow-sm">
-        <div className="flex items-center gap-4">
-          <div className="p-3 bg-teal-50 text-teal-600 rounded-2xl shadow-sm border border-teal-100">
-            <UserCheck size={28} />
+      <div className="flex flex-wrap gap-4 justify-between items-center bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs">
+        <div className="flex items-center gap-3.5">
+          <div className="p-2.5 bg-teal-50 dark:bg-teal-500/15 text-teal-600 dark:text-teal-400 rounded-xl">
+            <UserCheck size={24} />
           </div>
           <div>
-            <h2 className="text-3xl font-black text-slate-800 tracking-tight">Frequência Semanal</h2>
-            <p className="text-xs text-slate-500 font-bold mt-1 uppercase tracking-wider">
+            <h2 className="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">Frequência Semanal</h2>
+            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium mt-0.5">
               Histórico consolidado de comparecimento na Escola Bíblica (EBD), Células e Cultos
             </p>
           </div>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
         {/* MONTH STATS CARD */}
-        <div className="space-y-6">
-          <div className="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm">
-            <h3 className="font-black text-lg text-slate-800 mb-4 border-b border-slate-100 pb-3 flex items-center gap-2">
-              <Award className="text-teal-600" /> Resumo de Presenças
+        <div className="space-y-5">
+          <div className="bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs">
+            <h3 className="font-bold text-base sm:text-lg text-slate-900 dark:text-white mb-4 border-b border-slate-100 dark:border-slate-800 pb-3 flex items-center gap-2">
+              <Award size={19} className="text-teal-600 dark:text-teal-400" /> Resumo de Presenças
             </h3>
             
-            <div className="space-y-4">
-              <div className="p-4 rounded-2xl bg-teal-50 border border-teal-100 flex items-center justify-between">
+            <div className="space-y-3.5">
+              <div className="p-4 rounded-xl bg-teal-50/70 dark:bg-teal-500/10 border border-teal-200/60 dark:border-teal-500/25 flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="p-2.5 bg-white text-teal-600 rounded-xl shadow-sm"><Users size={18} /></div>
+                  <div className="p-2.5 bg-white dark:bg-slate-900 text-teal-600 dark:text-teal-400 rounded-xl border border-teal-100 dark:border-teal-500/20"><Users size={18} /></div>
                   <div>
-                    <span className="text-xs font-bold text-slate-500 uppercase block">Reunião de Célula</span>
-                    <span className="text-slate-400 text-[10px]">No mês atual</span>
+                    <span className="text-xs font-bold text-slate-700 dark:text-slate-200 block">Reunião de Célula</span>
+                    <span className="text-slate-500 dark:text-slate-400 text-[11px]">No mês atual</span>
                   </div>
                 </div>
                 <div className="text-right">
-                  <span className="text-2xl font-black text-teal-700 block">{currentMonthStats.cellsCount}</span>
+                  <span className="text-2xl font-extrabold text-teal-700 dark:text-teal-300 block tabular-nums">{currentMonthStats.cellsCount}</span>
                 </div>
               </div>
 
-              <div className="p-4 rounded-2xl bg-blue-50 border border-blue-100 flex items-center justify-between">
+              <div className="p-4 rounded-xl bg-blue-50/70 dark:bg-blue-500/10 border border-blue-200/60 dark:border-blue-500/25 flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="p-2.5 bg-white text-blue-600 rounded-xl shadow-sm"><BookOpen size={18} /></div>
+                  <div className="p-2.5 bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 rounded-xl border border-blue-100 dark:border-blue-500/20"><BookOpen size={18} /></div>
                   <div>
-                    <span className="text-xs font-bold text-slate-500 uppercase block">Estudos da EBD</span>
-                    <span className="text-slate-400 text-[10px]">No mês atual</span>
+                    <span className="text-xs font-bold text-slate-700 dark:text-slate-200 block">Estudos da EBD</span>
+                    <span className="text-slate-500 dark:text-slate-400 text-[11px]">No mês atual</span>
                   </div>
                 </div>
                 <div className="text-right">
-                  <span className="text-2xl font-black text-blue-700 block">{currentMonthStats.ebdCount}</span>
+                  <span className="text-2xl font-extrabold text-blue-700 dark:text-blue-300 block tabular-nums">{currentMonthStats.ebdCount}</span>
                 </div>
               </div>
 
-              <div className="p-4 rounded-2xl bg-rose-50 border border-rose-100 flex items-center justify-between">
+              <div className="p-4 rounded-xl bg-rose-50/70 dark:bg-rose-500/10 border border-rose-200/60 dark:border-rose-500/25 flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="p-2.5 bg-white text-rose-500 rounded-xl shadow-sm"><Baby size={18} /></div>
+                  <div className="p-2.5 bg-white dark:bg-slate-900 text-rose-600 dark:text-rose-400 rounded-xl border border-rose-100 dark:border-rose-500/20"><Baby size={18} /></div>
                   <div>
-                    <span className="text-xs font-bold text-slate-500 uppercase block">Salinha Kids (Filhos)</span>
-                    <span className="text-slate-400 text-[10px]">Comparecimentos no mês</span>
+                    <span className="text-xs font-bold text-slate-700 dark:text-slate-200 block">Salinha Kids (Filhos)</span>
+                    <span className="text-slate-500 dark:text-slate-400 text-[11px]">Comparecimentos no mês</span>
                   </div>
                 </div>
                 <div className="text-right">
-                  <span className="text-2xl font-black text-rose-700 block">{currentMonthStats.kidsCount}</span>
+                  <span className="text-2xl font-extrabold text-rose-700 dark:text-rose-300 block tabular-nums">{currentMonthStats.kidsCount}</span>
                 </div>
               </div>
             </div>
 
-            <p className="text-[10px] text-slate-400 font-bold text-center mt-5 leading-relaxed uppercase tracking-wider">
+            <p className="text-xs text-slate-500 dark:text-slate-400 text-center mt-5 leading-relaxed">
               As presenças são obtidas em tempo real dos relatórios oficiais arquivados no banco de dados.
             </p>
           </div>
         </div>
 
         {/* INTERACTIVE CALENDAR CONTAINER */}
-        <div className="lg:col-span-2 bg-white p-6 rounded-3xl border border-slate-200 shadow-sm flex flex-col">
+        <div className="lg:col-span-2 bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col">
           {/* MONTH CONTROLS */}
-          <div className="flex justify-between items-center pb-4 border-b border-slate-100 mb-6">
-            <h3 className="font-extrabold text-lg text-slate-800">
+          <div className="flex justify-between items-center pb-4 border-b border-slate-100 dark:border-slate-800 mb-5">
+            <h3 className="font-extrabold text-lg text-slate-900 dark:text-white tabular-nums">
               {monthNames[month]} de {year}
             </h3>
             <div className="flex gap-2">
               <button 
                 onClick={handlePrevMonth} 
-                className="p-2 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-xl transition-colors"
+                className="p-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 rounded-xl transition-colors cursor-pointer"
                 title="Mês Anterior"
               >
                 <ChevronLeft size={18} />
               </button>
               <button 
                 onClick={handleNextMonth} 
-                className="p-2 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-xl transition-colors"
+                className="p-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 rounded-xl transition-colors cursor-pointer"
                 title="Próximo Mês"
               >
                 <ChevronRight size={18} />
@@ -253,20 +253,20 @@ const PortalFrequencia = ({ user, db }) => {
           {/* CALENDAR GRID */}
           <div className="flex-1">
             {/* WEEKDAY LABELS */}
-            <div className="grid grid-cols-7 text-center font-black text-[10px] text-slate-400 uppercase tracking-widest mb-3">
+            <div className="grid grid-cols-7 text-center font-bold text-xs text-slate-500 dark:text-slate-400 mb-3">
               <div>Dom</div>
               <div>Seg</div>
               <div>Ter</div>
-              <div>Ter</div>
+              <div>Qua</div>
               <div>Qui</div>
               <div>Sex</div>
               <div>Sáb</div>
             </div>
 
-            <div className="grid grid-cols-7 gap-3 min-h-[300px]">
+            <div className="grid grid-cols-7 gap-2 sm:gap-2.5 min-h-[300px]">
               {calendarDays.map((dayObj, index) => {
                 if (!dayObj) {
-                  return <div key={`empty-${index}`} className="bg-slate-50/50 rounded-xl border border-transparent"></div>;
+                  return <div key={`empty-${index}`} className="bg-slate-50/50 dark:bg-slate-800/30 rounded-xl border border-transparent"></div>;
                 }
 
                 const hasAnyEvent = dayObj.cell || dayObj.ebd || (dayObj.kids && dayObj.kids.length > 0);
@@ -274,9 +274,9 @@ const PortalFrequencia = ({ user, db }) => {
                 return (
                   <div 
                     key={`day-${dayObj.day}`} 
-                    className={`p-2.5 rounded-2xl border flex flex-col justify-between min-h-[75px] transition-all hover:bg-slate-50/50 ${hasAnyEvent ? 'bg-teal-50/20 border-teal-100' : 'bg-slate-50 border-slate-150'}`}
+                    className={`p-2 rounded-xl border flex flex-col justify-between min-h-[75px] transition-colors ${hasAnyEvent ? 'bg-teal-50/40 dark:bg-teal-500/10 border-teal-200/70 dark:border-teal-500/30' : 'bg-slate-50/70 dark:bg-slate-800/40 border-slate-200/70 dark:border-slate-800 hover:bg-slate-100/60 dark:hover:bg-slate-800/70'}`}
                   >
-                    <span className="font-black text-xs text-slate-400 block pb-1">
+                    <span className="font-bold text-xs text-slate-600 dark:text-slate-400 block pb-1 tabular-nums">
                       {dayObj.day}
                     </span>
 
@@ -285,20 +285,20 @@ const PortalFrequencia = ({ user, db }) => {
                       {/* Cell presence indicator */}
                       {dayObj.cell && (
                         <div 
-                          className={`flex items-center gap-1 p-1 rounded text-[8px] font-black uppercase tracking-wide leading-none ${dayObj.cell.status === 'presente' ? 'bg-teal-100 text-teal-800' : 'bg-rose-100 text-rose-800'}`}
+                          className={`flex items-center gap-1 px-1.5 py-1 rounded-md text-[9px] font-bold leading-none ${dayObj.cell.status === 'presente' ? 'bg-teal-100 dark:bg-teal-500/20 text-teal-800 dark:text-teal-300' : 'bg-rose-100 dark:bg-rose-500/20 text-rose-800 dark:text-rose-300'}`}
                           title={`Célula: ${dayObj.cell.celName}`}
                         >
-                          <Home size={10} /> <span>Célula</span>
+                          <Home size={10} className="shrink-0" /> <span className="truncate">Célula</span>
                         </div>
                       )}
 
                       {/* EBD presence indicator */}
                       {dayObj.ebd && (
                         <div 
-                          className={`flex items-center gap-1 p-1 rounded text-[8px] font-black uppercase tracking-wide leading-none ${dayObj.ebd.status === 'presente' ? 'bg-blue-100 text-blue-800' : 'bg-rose-100 text-rose-800'}`}
+                          className={`flex items-center gap-1 px-1.5 py-1 rounded-md text-[9px] font-bold leading-none ${dayObj.ebd.status === 'presente' ? 'bg-blue-100 dark:bg-blue-500/20 text-blue-800 dark:text-blue-300' : 'bg-rose-100 dark:bg-rose-500/20 text-rose-800 dark:text-rose-300'}`}
                           title={`EBD: ${dayObj.ebd.turmaName}`}
                         >
-                          <BookOpen size={10} /> <span>EBD</span>
+                          <BookOpen size={10} className="shrink-0" /> <span className="truncate">EBD</span>
                         </div>
                       )}
 
@@ -306,10 +306,10 @@ const PortalFrequencia = ({ user, db }) => {
                       {dayObj.kids.map((kObj: any, kIdx: number) => (
                         <div 
                           key={kIdx}
-                          className={`flex items-center gap-1 p-1 rounded text-[7px] font-bold uppercase tracking-tight leading-none truncate ${kObj.status === 'presente' ? 'bg-rose-100 text-rose-800' : 'bg-slate-200 text-slate-600'}`}
+                          className={`flex items-center gap-1 px-1.5 py-1 rounded-md text-[9px] font-bold leading-none truncate ${kObj.status === 'presente' ? 'bg-rose-100 dark:bg-rose-500/20 text-rose-800 dark:text-rose-300' : 'bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300'}`}
                           title={`Kids: ${kObj.kidName}`}
                         >
-                          <Baby size={8} /> <span className="truncate">{kObj.kidName.split(' ')[0]}</span>
+                          <Baby size={9} className="shrink-0" /> <span className="truncate">{kObj.kidName.split(' ')[0]}</span>
                         </div>
                       ))}
                     </div>

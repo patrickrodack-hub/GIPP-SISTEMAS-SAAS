@@ -197,27 +197,27 @@ export const CheckinScannerModal: React.FC<CheckinScannerModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md overflow-y-auto">
-      <div className="bg-white rounded-3xl max-w-4xl w-full p-6 shadow-2xl border border-slate-100 my-6 flex flex-col max-h-[92vh]">
+      <div className="bg-white dark:bg-slate-900 rounded-3xl max-w-4xl w-full p-6 shadow-2xl border border-slate-100 dark:border-slate-800 my-6 flex flex-col max-h-[92vh]">
         {/* Modal Top Bar */}
-        <div className="flex items-center justify-between pb-4 border-b border-slate-100">
+        <div className="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800">
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold shadow-inner">
+            <div className="w-12 h-12 rounded-2xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 flex items-center justify-center font-bold shadow-inner">
               <QrCode size={24} />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-[11px] font-black uppercase tracking-wider text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full">
+                <span className="text-[11px] font-black uppercase tracking-wider text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 px-2 py-0.5 rounded-full">
                   Terminal de Portaria
                 </span>
                 <span className="text-xs text-slate-400">• Check-in Express</span>
               </div>
-              <h3 className="text-lg font-black text-slate-800">{evento.nome}</h3>
+              <h3 className="text-lg font-black text-slate-800 dark:text-slate-100">{evento.nome}</h3>
             </div>
           </div>
 
           <button
             onClick={onClose}
-            className="p-2 text-slate-400 hover:text-slate-700 rounded-full hover:bg-slate-100 transition-colors"
+            className="p-2 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
           >
             <X size={22} />
           </button>
@@ -225,19 +225,19 @@ export const CheckinScannerModal: React.FC<CheckinScannerModalProps> = ({
 
         {/* Real-time Status Badges */}
         <div className="grid grid-cols-3 gap-3 my-4">
-          <div className="bg-slate-50 p-3 rounded-2xl border border-slate-100 text-center">
+          <div className="bg-slate-50 dark:bg-slate-800/60 p-3 rounded-2xl border border-slate-100 dark:border-slate-800 text-center">
             <p className="text-[11px] font-bold text-slate-400 uppercase">Inscritos</p>
-            <p className="text-xl font-black text-slate-800">{eventoInscricoes.length}</p>
+            <p className="text-xl font-black text-slate-800 dark:text-slate-100">{eventoInscricoes.length}</p>
           </div>
 
-          <div className="bg-emerald-50 p-3 rounded-2xl border border-emerald-100 text-center">
-            <p className="text-[11px] font-bold text-emerald-600 uppercase">Presentes ({pctPresenca}%)</p>
-            <p className="text-xl font-black text-emerald-700">{presentesCount}</p>
+          <div className="bg-emerald-50 dark:bg-emerald-950/40 p-3 rounded-2xl border border-emerald-100 dark:border-emerald-800/60 text-center">
+            <p className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 uppercase">Presentes ({pctPresenca}%)</p>
+            <p className="text-xl font-black text-emerald-700 dark:text-emerald-300">{presentesCount}</p>
           </div>
 
-          <div className="bg-amber-50 p-3 rounded-2xl border border-amber-100 text-center">
-            <p className="text-[11px] font-bold text-amber-600 uppercase">Ausentes</p>
-            <p className="text-xl font-black text-amber-700">{ausentesCount}</p>
+          <div className="bg-amber-50 dark:bg-amber-950/40 p-3 rounded-2xl border border-amber-100 dark:border-amber-800/60 text-center">
+            <p className="text-[11px] font-bold text-amber-600 dark:text-amber-400 uppercase">Ausentes</p>
+            <p className="text-xl font-black text-amber-700 dark:text-amber-300">{ausentesCount}</p>
           </div>
         </div>
 
@@ -273,9 +273,9 @@ export const CheckinScannerModal: React.FC<CheckinScannerModalProps> = ({
 
               {!isCameraActive ? (
                 <div className="text-center p-6 text-slate-400">
-                  <Camera size={40} className="mx-auto mb-2 text-slate-500 opacity-60" />
+                  <Camera size={40} className="mx-auto mb-2 text-slate-500 dark:text-slate-400 opacity-60" />
                   <p className="text-xs font-semibold text-slate-300">Câmera de Leitura QR Code</p>
-                  <p className="text-[11px] text-slate-500 mt-1 max-w-xs">
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 max-w-xs">
                     Ative a câmera para escanear a credencial digital dos participantes instantaneamente.
                   </p>
                   <button
@@ -314,7 +314,7 @@ export const CheckinScannerModal: React.FC<CheckinScannerModalProps> = ({
               }}
               className="space-y-2"
             >
-              <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider">
+              <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 uppercase tracking-wider">
                 Leitura Manual por Código de Inscrição / QR Code
               </label>
               <div className="flex gap-2">
@@ -323,7 +323,7 @@ export const CheckinScannerModal: React.FC<CheckinScannerModalProps> = ({
                   placeholder="Ex: EVT-1-INS-101-78901 ou CPF"
                   value={manualCode}
                   onChange={(e) => setManualCode(e.target.value)}
-                  className="flex-1 text-sm font-mono px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
+                  className="flex-1 text-sm font-mono px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 rounded-xl focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
                 />
                 <button
                   type="submit"
@@ -336,13 +336,13 @@ export const CheckinScannerModal: React.FC<CheckinScannerModalProps> = ({
 
             {/* Last Validated Card */}
             {lastCheckin && (
-              <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center gap-3 animate-fadeIn">
+              <div className="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70 flex items-center gap-3 animate-fadeIn">
                 <div className="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold shrink-0">
                   <CheckCircle2 size={20} />
                 </div>
                 <div className="flex-1 truncate">
-                  <p className="text-xs text-emerald-800 font-black truncate">{lastCheckin.nome}</p>
-                  <p className="text-[11px] text-emerald-600">
+                  <p className="text-xs text-emerald-800 dark:text-emerald-200 font-black truncate">{lastCheckin.nome}</p>
+                  <p className="text-[11px] text-emerald-600 dark:text-emerald-400">
                     Check-in confirmado às {lastCheckin.checkInEm ? new Date(lastCheckin.checkInEm).toLocaleTimeString('pt-BR') : ''}
                   </p>
                 </div>
@@ -351,12 +351,12 @@ export const CheckinScannerModal: React.FC<CheckinScannerModalProps> = ({
           </div>
 
           {/* Right Column: Fast Search List */}
-          <div className="flex flex-col space-y-3 bg-slate-50 p-4 rounded-3xl border border-slate-200">
+          <div className="flex flex-col space-y-3 bg-slate-50 dark:bg-slate-800/60 p-4 rounded-3xl border border-slate-200 dark:border-slate-800">
             <div className="flex items-center justify-between">
-              <h4 className="text-xs font-bold text-slate-700 uppercase tracking-wider">
+              <h4 className="text-xs font-bold text-slate-700 dark:text-slate-200 uppercase tracking-wider">
                 Busca Rápida de Presença por Nome
               </h4>
-              <span className="text-[11px] text-slate-500">{eventoInscricoes.length} participantes</span>
+              <span className="text-[11px] text-slate-500 dark:text-slate-400">{eventoInscricoes.length} participantes</span>
             </div>
 
             <div className="relative">
@@ -366,7 +366,7 @@ export const CheckinScannerModal: React.FC<CheckinScannerModalProps> = ({
                 placeholder="Digitar nome ou CPF do inscrito..."
                 value={searchMember}
                 onChange={(e) => setSearchMember(e.target.value)}
-                className="w-full pl-9 pr-3 py-2 text-xs bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500/20"
+                className="w-full pl-9 pr-3 py-2 text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl focus:ring-2 focus:ring-emerald-500/20"
               />
             </div>
 
@@ -375,10 +375,10 @@ export const CheckinScannerModal: React.FC<CheckinScannerModalProps> = ({
               {rapidSearchResults.map((ins) => (
                 <div
                   key={ins.id}
-                  className="bg-white p-3 rounded-2xl border border-slate-200/80 flex items-center justify-between gap-3 shadow-xs hover:border-slate-300 transition-all"
+                  className="bg-white dark:bg-slate-900 p-3 rounded-2xl border border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-3 shadow-xs hover:border-slate-300 transition-all"
                 >
                   <div className="truncate">
-                    <p className="text-xs font-bold text-slate-800 truncate">{ins.nome}</p>
+                    <p className="text-xs font-bold text-slate-800 dark:text-slate-100 truncate">{ins.nome}</p>
                     <div className="flex items-center gap-2 mt-0.5 text-[10px] text-slate-400">
                       <span>{ins.telefone || ins.email || 'Sem contato'}</span>
                       {ins.checkInEm && <span>• {new Date(ins.checkInEm).toLocaleTimeString('pt-BR')}</span>}

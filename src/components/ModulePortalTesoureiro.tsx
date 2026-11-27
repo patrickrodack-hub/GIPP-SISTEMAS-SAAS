@@ -283,130 +283,136 @@ const ModulePortalTesoureiro = () => {
 
     return (
         <div id="portal_tesoureiro" className="space-y-6 animate-entrance pb-10">
-            <div className="flex flex-col md:flex-row md:items-center justify-between bg-white/40 p-6 rounded-[2rem] border border-white/50 shadow-sm gap-4">
-                <div className="flex items-center gap-4">
-                    <div className="p-3 bg-emerald-50 text-emerald-600 rounded-2xl shadow-sm border border-emerald-100"><Landmark size={28}/></div>
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs gap-4">
+                <div className="flex items-center gap-3.5">
+                    <div className="w-11 h-11 rounded-xl bg-emerald-50 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-200/70 dark:border-emerald-500/30 flex items-center justify-center shrink-0">
+                        <Landmark size={22}/>
+                    </div>
                     <div>
-                        <h2 className="text-2xl font-black text-slate-800 tracking-tight leading-tight">Portal da Tesouraria</h2>
-                        <p className="text-xs text-slate-500 font-bold mt-1 uppercase tracking-wider">Gestão financeira descentralizada e lançamentos rápidos</p>
+                        <h2 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight leading-tight">Portal da Tesouraria</h2>
+                        <p className="text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5">Gestão financeira descentralizada e lançamentos rápidos</p>
                     </div>
                 </div>
-                <div className="flex flex-wrap gap-2">
-                    <button onClick={() => setActiveTab('lancamento')} className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${activeTab === 'lancamento' ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/10' : 'bg-white/60 hover:bg-white text-slate-600 border border-slate-200'}`}>Lançamento Rápido</button>
-                    <button onClick={() => setActiveTab('ultimos')} className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${activeTab === 'ultimos' ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/10' : 'bg-white/60 hover:bg-white text-slate-600 border border-slate-200'}`}>Últimos Registros</button>
-                    <button onClick={() => setActiveTab('conciliacao')} className={`px-4 py-2 rounded-xl text-xs font-bold transition-all relative ${activeTab === 'conciliacao' ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/10' : 'bg-white/60 hover:bg-white text-slate-600 border border-slate-200'}`}>
-                        Conciliação PIX
-                        {stats.pendingPix > 0 && <span className="absolute -top-1.5 -right-1.5 bg-rose-500 text-white min-w-4 h-4 text-[9px] font-black rounded-full flex items-center justify-center px-1 animate-pulse">{stats.pendingPix}</span>}
+                <div className="flex flex-wrap gap-1.5 bg-slate-100 dark:bg-slate-800/80 p-1 rounded-xl border border-slate-200/80 dark:border-slate-700">
+                    <button onClick={() => setActiveTab('lancamento')} className={`px-3.5 py-2 rounded-lg text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${activeTab === 'lancamento' ? 'bg-white dark:bg-slate-900 text-emerald-700 dark:text-emerald-400 shadow-xs border border-slate-200/80 dark:border-slate-700' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white border border-transparent'}`}>Lançamento Rápido</button>
+                    <button onClick={() => setActiveTab('ultimos')} className={`px-3.5 py-2 rounded-lg text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${activeTab === 'ultimos' ? 'bg-white dark:bg-slate-900 text-emerald-700 dark:text-emerald-400 shadow-xs border border-slate-200/80 dark:border-slate-700' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white border border-transparent'}`}>Últimos Registros</button>
+                    <button onClick={() => setActiveTab('conciliacao')} className={`px-3.5 py-2 rounded-lg text-xs font-bold transition-all whitespace-nowrap relative flex items-center gap-1.5 cursor-pointer ${activeTab === 'conciliacao' ? 'bg-white dark:bg-slate-900 text-emerald-700 dark:text-emerald-400 shadow-xs border border-slate-200/80 dark:border-slate-700' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white border border-transparent'}`}>
+                        <span>Conciliação PIX</span>
+                        {stats.pendingPix > 0 && <span className="bg-rose-500 text-white min-w-4 h-4 text-[10px] font-black rounded-full flex items-center justify-center px-1 tabular-nums">{stats.pendingPix}</span>}
                     </button>
-                    <button onClick={() => setActiveTab('remessas')} className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${activeTab === 'remessas' ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/10' : 'bg-white/60 hover:bg-white text-slate-600 border border-slate-200'}`}>
+                    <button onClick={() => setActiveTab('remessas')} className={`px-3.5 py-2 rounded-lg text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${activeTab === 'remessas' ? 'bg-white dark:bg-slate-900 text-emerald-700 dark:text-emerald-400 shadow-xs border border-slate-200/80 dark:border-slate-700' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white border border-transparent'}`}>
                         Remessas & Cotas
                     </button>
-                    <button onClick={() => setActiveTab('irpf')} className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${activeTab === 'irpf' ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/10' : 'bg-white/60 hover:bg-white text-slate-600 border border-slate-200'}`}>
+                    <button onClick={() => setActiveTab('irpf')} className={`px-3.5 py-2 rounded-lg text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${activeTab === 'irpf' ? 'bg-white dark:bg-slate-900 text-emerald-700 dark:text-emerald-400 shadow-xs border border-slate-200/80 dark:border-slate-700' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white border border-transparent'}`}>
                         Informe IRPF
                     </button>
                 </div>
             </div>
 
             {/* Metrics cards */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="p-6 rounded-3xl bg-white border border-slate-100 shadow-[0_4px_6px_-1px_rgba(0,0,0,0.1),0_2px_4px_-2px_rgba(0,0,0,0.1)] hover:shadow-[0_10px_15px_-3px_rgba(0,0,0,0.2)] hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-between">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div className="p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs flex items-center justify-between">
                     <div>
-                        <p className="text-slate-400 text-[10px] font-bold uppercase tracking-widest mb-1">Receita Confirmada (Este Mês)</p>
-                        <h3 className="text-2xl font-black text-emerald-600">R$ {stats.totalEntries.toFixed(2)}</h3>
+                        <p className="text-slate-500 dark:text-slate-400 text-[11px] font-bold uppercase tracking-wider mb-1">Receita Confirmada (Este Mês)</p>
+                        <h3 className="text-2xl sm:text-3xl font-black text-emerald-600 dark:text-emerald-400 tabular-nums tracking-tight">R$ {stats.totalEntries.toFixed(2)}</h3>
                     </div>
-                    <div className="p-3 bg-emerald-50 text-emerald-600 rounded-xl"><TrendingUp size={20}/></div>
+                    <div className="p-3 bg-emerald-50 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-200/70 dark:border-emerald-500/30 rounded-xl"><TrendingUp size={20}/></div>
                 </div>
-                <div className="p-6 rounded-3xl bg-white border border-slate-100 shadow-[0_4px_6px_-1px_rgba(0,0,0,0.1),0_2px_4px_-2px_rgba(0,0,0,0.1)] hover:shadow-[0_10px_15px_-3px_rgba(0,0,0,0.2)] hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-between">
+                <div className="p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs flex items-center justify-between">
                     <div>
-                        <p className="text-slate-400 text-[10px] font-bold uppercase tracking-widest mb-1">PIX Pendentes de Validação</p>
-                        <h3 className="text-2xl font-black text-amber-600">{stats.pendingPix} transações</h3>
+                        <p className="text-slate-500 dark:text-slate-400 text-[11px] font-bold uppercase tracking-wider mb-1">PIX Pendentes de Validação</p>
+                        <h3 className="text-2xl sm:text-3xl font-black text-amber-600 dark:text-amber-400 tabular-nums tracking-tight">{stats.pendingPix} transações</h3>
                     </div>
-                    <div className="p-3 bg-amber-50 text-amber-600 rounded-xl"><Zap size={20}/></div>
+                    <div className="p-3 bg-amber-50 dark:bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-200/70 dark:border-amber-500/30 rounded-xl"><Zap size={20}/></div>
                 </div>
             </div>
 
             {/* Comparativo de Entradas e Saídas (Despesas) - Últimos 12 Meses */}
-            <div className="bg-white rounded-[2rem] border border-slate-100 shadow-[0_4px_6px_-1px_rgba(0,0,0,0.1)] p-6 space-y-4">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
-                    <div className="flex items-center gap-2">
-                        <FileBarChart className="text-emerald-600" size={24} />
+            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs p-5 sm:p-6 space-y-4">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-4">
+                    <div className="flex items-center gap-3">
+                        <div className="p-2.5 bg-emerald-50 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-200/60 dark:border-emerald-500/30 rounded-xl">
+                            <FileBarChart size={20} />
+                        </div>
                         <div>
-                            <h3 className="font-extrabold text-slate-800 text-sm uppercase tracking-wider">
+                            <h3 className="font-extrabold text-slate-900 dark:text-white text-sm sm:text-base">
                                 Balanço de Fluxo de Caixa (Últimos 12 Meses)
                             </h3>
-                            <p className="text-[10px] text-slate-400 font-bold uppercase mt-0.5">
+                            <p className="text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5">
                                 Comparativo mensal de receitas confirmadas versus despesas confirmadas
                             </p>
                         </div>
                     </div>
-                    <div className="flex items-center gap-4 text-[10px] font-black uppercase tracking-wider">
-                        <span className="flex items-center gap-1.5 text-emerald-600">
+                    <div className="flex items-center gap-4 text-[11px] font-bold uppercase tracking-wider">
+                        <span className="flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400">
                             <span className="w-2.5 h-2.5 bg-emerald-500 rounded-sm"></span> Receitas
                         </span>
-                        <span className="flex items-center gap-1.5 text-rose-500">
+                        <span className="flex items-center gap-1.5 text-rose-600 dark:text-rose-400">
                             <span className="w-2.5 h-2.5 bg-rose-500 rounded-sm"></span> Despesas
                         </span>
                     </div>
                 </div>
 
-                <div className="h-72 w-full mt-4">
+                <div className="h-72 w-full mt-2">
                     <ResponsiveContainer width="100%" height="100%">
                         <BarChart
                             data={chartData}
-                            margin={{ top: 10, right: 10, left: -20, bottom: 5 }}
+                            margin={{ top: 10, right: 10, left: -12, bottom: 5 }}
                         >
-                            <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f5f9" />
+                            <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#94a3b8" strokeOpacity={0.2} />
                             <XAxis 
                                 dataKey="label" 
-                                tick={{ fill: '#64748b', fontSize: 10, fontWeight: '700' }} 
+                                tick={{ fill: '#64748b', fontSize: 11, fontWeight: '600' }} 
                                 axisLine={false} 
                                 tickLine={false}
                             />
                             <YAxis 
                                 tickFormatter={(v) => `R$ ${v}`}
-                                tick={{ fill: '#64748b', fontSize: 10, fontWeight: '700' }} 
+                                tick={{ fill: '#64748b', fontSize: 11, fontWeight: '600' }} 
                                 axisLine={false} 
                                 tickLine={false}
                             />
                             <RechartsTooltip 
                                 formatter={(value) => [`R$ ${parseFloat(value as string).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`, '']}
-                                labelStyle={{ fontWeight: 'bold', fontSize: 11, color: '#1e293b' }}
-                                itemStyle={{ fontSize: 11, fontWeight: 'bold' }}
-                                contentStyle={{ borderRadius: '12px', border: '1px solid #f1f5f9', boxShadow: '0 4px 6px -1px rgba(0,0,0,0.05)' }}
+                                labelStyle={{ fontWeight: '700', fontSize: 12, color: '#f8fafc', marginBottom: 4 }}
+                                itemStyle={{ fontSize: 12, fontWeight: '600' }}
+                                contentStyle={{ borderRadius: '12px', border: '1px solid #334155', backgroundColor: '#0f172a', color: '#f8fafc', boxShadow: '0 10px 25px -5px rgba(0,0,0,0.3)' }}
                             />
-                            <Bar dataKey="receitas" fill="#10b981" radius={[4, 4, 0, 0]} name="Receitas" />
-                            <Bar dataKey="despesas" fill="#f43f5e" radius={[4, 4, 0, 0]} name="Despesas" />
+                            <Bar dataKey="receitas" fill="#10b981" radius={[6, 6, 0, 0]} name="Receitas" />
+                            <Bar dataKey="despesas" fill="#f43f5e" radius={[6, 6, 0, 0]} name="Despesas" />
                         </BarChart>
                     </ResponsiveContainer>
                 </div>
             </div>
 
             {activeTab === 'lancamento' && (
-                <div className="bg-white rounded-[2rem] border border-slate-100 shadow-[0_4px_6px_-1px_rgba(0,0,0,0.1),0_2px_4px_-2px_rgba(0,0,0,0.1)] p-8">
-                    <div className="mb-6 flex items-center gap-3">
-                        <Plus className="text-emerald-500" size={24}/>
+                <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs p-5 sm:p-7">
+                    <div className="mb-6 flex items-center gap-3 pb-4 border-b border-slate-100 dark:border-slate-800">
+                        <div className="p-2.5 bg-emerald-50 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-200/60 dark:border-emerald-500/30 rounded-xl">
+                            <Plus size={20}/>
+                        </div>
                         <div>
-                            <h3 className="font-black text-slate-800 text-lg">Novo Lançamento Expresso</h3>
-                            <p className="text-xs text-slate-400 font-medium">As movimentações lançadas aqui entram diretamente no fluxo financeiro principal da igreja.</p>
+                            <h3 className="font-extrabold text-slate-900 dark:text-white text-base sm:text-lg">Novo Lançamento Expresso</h3>
+                            <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">As movimentações lançadas aqui entram diretamente no fluxo financeiro principal da igreja.</p>
                         </div>
                     </div>
 
-                    <form onSubmit={handleSubmit} className="space-y-6">
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <form onSubmit={handleSubmit} className="space-y-5">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                             <div>
-                                <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Tipo de Fluxo</label>
-                                <div className="grid grid-cols-2 gap-3">
+                                <label className="block text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">Tipo de Fluxo</label>
+                                <div className="grid grid-cols-2 gap-2.5">
                                     <button
                                         type="button"
                                         onClick={() => setForm(prev => ({ ...prev, tipo: 'entrada', categoria: 'Dízimo' }))}
-                                        className={`py-3 rounded-xl text-xs font-black tracking-wide border transition-all ${form.tipo === 'entrada' ? 'bg-emerald-600 text-white border-emerald-600 shadow-md shadow-emerald-600/10' : 'bg-slate-50 text-slate-600 hover:bg-slate-100 border-slate-200'}`}
+                                        className={`py-2.5 rounded-xl text-xs font-bold tracking-wide border transition-colors cursor-pointer ${form.tipo === 'entrada' ? 'bg-emerald-600 text-white border-emerald-600 shadow-xs' : 'bg-slate-50 dark:bg-slate-800/70 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 border-slate-200 dark:border-slate-700'}`}
                                     >
                                         Receita (Entrada)
                                     </button>
                                     <button
                                         type="button"
                                         onClick={() => setForm(prev => ({ ...prev, tipo: 'saida', categoria: 'Ministério' }))}
-                                        className={`py-3 rounded-xl text-xs font-black tracking-wide border transition-all ${form.tipo === 'saida' ? 'bg-rose-600 text-white border-rose-600 shadow-md shadow-rose-600/10' : 'bg-slate-50 text-slate-600 hover:bg-slate-100 border-slate-200'}`}
+                                        className={`py-2.5 rounded-xl text-xs font-bold tracking-wide border transition-colors cursor-pointer ${form.tipo === 'saida' ? 'bg-rose-600 text-white border-rose-600 shadow-xs' : 'bg-slate-50 dark:bg-slate-800/70 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 border-slate-200 dark:border-slate-700'}`}
                                     >
                                         Despesa (Saída)
                                     </button>
@@ -414,9 +420,9 @@ const ModulePortalTesoureiro = () => {
                             </div>
 
                             <div>
-                                <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Valor (R$)</label>
+                                <label className="block text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">Valor (R$)</label>
                                 <div className="relative">
-                                    <span className="absolute left-4 top-1/2 -translate-y-1/2 text-sm font-black text-slate-400">R$</span>
+                                    <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-black text-slate-400">R$</span>
                                     <input
                                         type="number"
                                         step="0.01"
@@ -425,19 +431,19 @@ const ModulePortalTesoureiro = () => {
                                         placeholder="0,00"
                                         value={form.valor}
                                         onChange={e => setForm(prev => ({ ...prev, valor: e.target.value }))}
-                                        className="w-full h-11 pl-11 pr-4 rounded-xl border border-slate-200 focus:border-emerald-500 outline-none text-sm font-bold text-slate-700 bg-white"
+                                        className="w-full h-11 pl-10 pr-4 rounded-xl border border-slate-200 dark:border-slate-700 focus:border-emerald-500 outline-none text-sm font-bold text-slate-900 dark:text-slate-100 bg-slate-50/70 dark:bg-slate-800/80 focus:bg-white dark:focus:bg-slate-800 tabular-nums transition-colors"
                                     />
                                 </div>
                             </div>
                         </div>
 
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                             <div>
-                                <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Categoria</label>
+                                <label className="block text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">Categoria</label>
                                 <select
                                     value={form.categoria}
                                     onChange={e => setForm(prev => ({ ...prev, categoria: e.target.value }))}
-                                    className="w-full h-11 px-4 rounded-xl border border-slate-200 focus:border-emerald-500 outline-none text-sm font-bold text-slate-700 bg-white"
+                                    className="w-full h-11 px-3.5 rounded-xl border border-slate-200 dark:border-slate-700 focus:border-emerald-500 outline-none text-sm font-semibold text-slate-900 dark:text-slate-100 bg-slate-50/70 dark:bg-slate-800/80 focus:bg-white dark:focus:bg-slate-800 transition-colors"
                                 >
                                     {form.tipo === 'entrada' ? (
                                         <>
@@ -462,11 +468,11 @@ const ModulePortalTesoureiro = () => {
                             </div>
 
                             <div>
-                                <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Forma de Pagamento</label>
+                                <label className="block text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">Forma de Pagamento</label>
                                 <select
                                     value={form.forma_pagamento}
                                     onChange={e => setForm(prev => ({ ...prev, forma_pagamento: e.target.value }))}
-                                    className="w-full h-11 px-4 rounded-xl border border-slate-200 focus:border-emerald-500 outline-none text-sm font-bold text-slate-700 bg-white"
+                                    className="w-full h-11 px-3.5 rounded-xl border border-slate-200 dark:border-slate-700 focus:border-emerald-500 outline-none text-sm font-semibold text-slate-900 dark:text-slate-100 bg-slate-50/70 dark:bg-slate-800/80 focus:bg-white dark:focus:bg-slate-800 transition-colors"
                                 >
                                     <option value="PIX">PIX (Instantâneo)</option>
                                     <option value="Dinheiro">Dinheiro (Em Mãos)</option>
@@ -481,9 +487,9 @@ const ModulePortalTesoureiro = () => {
 
                         {form.tipo === 'entrada' && (form.categoria === 'Dízimo' || form.categoria === 'Oferta') && (
                             <div className="relative">
-                                <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Associar Membro Contribuinte</label>
+                                <label className="block text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">Associar Membro Contribuinte</label>
                                 <div className="relative">
-                                    <span className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"><Users size={16} /></span>
+                                    <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"><Users size={15} /></span>
                                     <input
                                         type="text"
                                         placeholder="Pesquisar por nome do membro..."
@@ -493,7 +499,7 @@ const ModulePortalTesoureiro = () => {
                                             setMembroDropdownOpen(true);
                                         }}
                                         onFocus={() => setMembroDropdownOpen(true)}
-                                        className="w-full h-11 pl-11 pr-4 rounded-xl border border-slate-200 focus:border-emerald-500 outline-none text-sm font-semibold text-slate-700 bg-white"
+                                        className="w-full h-11 pl-10 pr-20 rounded-xl border border-slate-200 dark:border-slate-700 focus:border-emerald-500 outline-none text-sm font-semibold text-slate-900 dark:text-slate-100 bg-slate-50/70 dark:bg-slate-800/80 focus:bg-white dark:focus:bg-slate-800 transition-colors"
                                     />
                                     {selectedMembro && (
                                         <button
@@ -502,7 +508,7 @@ const ModulePortalTesoureiro = () => {
                                                 setSelectedMembro(null);
                                                 setSearchMembro('');
                                             }}
-                                            className="absolute right-3 top-1/2 -translate-y-1/2 text-xs bg-slate-100 hover:bg-slate-200 text-slate-500 px-2 py-1 rounded"
+                                            className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-slate-600 dark:text-slate-200 px-2.5 py-1 rounded-lg cursor-pointer"
                                         >
                                             Limpar
                                         </button>
@@ -511,7 +517,7 @@ const ModulePortalTesoureiro = () => {
                                 {membroDropdownOpen && (
                                     <>
                                         <div className="fixed inset-0 z-30" onClick={() => setMembroDropdownOpen(false)}></div>
-                                        <div className="absolute left-0 right-0 mt-1 max-h-48 overflow-y-auto bg-white border border-slate-200 rounded-xl shadow-lg z-40 custom-scrollbar animate-entrance">
+                                        <div className="absolute left-0 right-0 mt-1 max-h-48 overflow-y-auto bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl shadow-lg z-40 custom-scrollbar animate-entrance">
                                             {filteredMembros.length > 0 ? (
                                                 filteredMembros.map(m => (
                                                     <button
@@ -522,7 +528,7 @@ const ModulePortalTesoureiro = () => {
                                                             setSearchMembro(m.nome);
                                                             setMembroDropdownOpen(false);
                                                         }}
-                                                        className="w-full text-left px-4 py-2.5 hover:bg-slate-50 text-xs font-medium text-slate-700 border-b border-slate-50 last:border-none flex items-center justify-between"
+                                                        className="w-full text-left px-4 py-2.5 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-semibold text-slate-800 dark:text-slate-200 border-b border-slate-100 dark:border-slate-800 last:border-none flex items-center justify-between cursor-pointer"
                                                     >
                                                         <span>{m.nome}</span>
                                                         <span className="text-[10px] text-slate-400 uppercase">{m.cargo || 'Membro'}</span>
@@ -537,36 +543,36 @@ const ModulePortalTesoureiro = () => {
                             </div>
                         )}
 
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                             <div>
-                                <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Descrição / Observações</label>
+                                <label className="block text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">Descrição / Observações</label>
                                 <input
                                     type="text"
                                     required
                                     placeholder="Ex: Dízimo referente ao mês de Maio ou Aluguel do Templo"
                                     value={form.descricao}
                                     onChange={e => setForm(prev => ({ ...prev, descricao: e.target.value.toUpperCase() }))}
-                                    className="w-full h-11 px-4 rounded-xl border border-slate-200 focus:border-emerald-500 outline-none text-sm font-semibold text-slate-700 bg-white uppercase"
+                                    className="w-full h-11 px-3.5 rounded-xl border border-slate-200 dark:border-slate-700 focus:border-emerald-500 outline-none text-sm font-semibold text-slate-900 dark:text-slate-100 bg-slate-50/70 dark:bg-slate-800/80 focus:bg-white dark:focus:bg-slate-800 uppercase transition-colors"
                                 />
                             </div>
 
-                            <div className="grid grid-cols-2 gap-4">
+                            <div className="grid grid-cols-2 gap-3.5">
                                 <div>
-                                    <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Data Entrada</label>
+                                    <label className="block text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">Data Entrada</label>
                                     <input
                                         type="date"
                                         required
                                         value={form.data_competencia}
                                         onChange={e => setForm(prev => ({ ...prev, data_competencia: e.target.value }))}
-                                        className="w-full h-11 px-4 rounded-xl border border-slate-200 focus:border-emerald-500 outline-none text-sm font-bold text-slate-700 bg-white"
+                                        className="w-full h-11 px-3 rounded-xl border border-slate-200 dark:border-slate-700 focus:border-emerald-500 outline-none text-sm font-semibold text-slate-900 dark:text-slate-100 bg-slate-50/70 dark:bg-slate-800/80 focus:bg-white dark:focus:bg-slate-800 tabular-nums transition-colors"
                                     />
                                 </div>
                                 <div>
-                                    <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Estado</label>
+                                    <label className="block text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">Estado</label>
                                     <select
                                         value={form.status}
                                         onChange={e => setForm(prev => ({ ...prev, status: e.target.value }))}
-                                        className="w-full h-11 px-4 rounded-xl border border-slate-200 focus:border-emerald-500 outline-none text-sm font-bold text-slate-700 bg-white"
+                                        className="w-full h-11 px-3 rounded-xl border border-slate-200 dark:border-slate-700 focus:border-emerald-500 outline-none text-sm font-semibold text-slate-900 dark:text-slate-100 bg-slate-50/70 dark:bg-slate-800/80 focus:bg-white dark:focus:bg-slate-800 transition-colors"
                                     >
                                         <option value="pago">Confirmado / Pago</option>
                                         <option value="pendente">Aguardando / Pendente</option>
@@ -575,11 +581,11 @@ const ModulePortalTesoureiro = () => {
                             </div>
                         </div>
 
-                        <div className="pt-4">
+                        <div className="pt-2">
                             <button
                                 type="submit"
                                 disabled={isSaving}
-                                className="w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 disabled:bg-emerald-450 text-white font-black text-sm rounded-xl transition-all shadow-lg shadow-emerald-500/20 active:scale-[0.99] flex items-center justify-center gap-2"
+                                className="w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 text-white font-bold text-sm rounded-xl transition-colors shadow-xs flex items-center justify-center gap-2 cursor-pointer"
                             >
                                 {isSaving ? 'A registrar movimentação...' : 'Salvar e Lançar no Sistema'}
                             </button>
@@ -589,58 +595,58 @@ const ModulePortalTesoureiro = () => {
             )}
 
             {activeTab === 'ultimos' && (
-                <div className="bg-white rounded-[2rem] border border-slate-100 shadow-[0_4px_6px_-1px_rgba(0,0,0,0.1),0_2px_4px_-2px_rgba(0,0,0,0.1)] p-8">
-                    <div className="mb-6 flex justify-between items-center bg-slate-50 p-4 rounded-2xl border border-slate-100">
+                <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs p-5 sm:p-6">
+                    <div className="mb-5 flex flex-wrap justify-between items-center gap-3 bg-slate-50/80 dark:bg-slate-800/50 p-4 rounded-xl border border-slate-200/70 dark:border-slate-800">
                         <div>
-                            <h3 className="font-black text-slate-800 text-base">Atividade Financeira Recente</h3>
-                            <p className="text-xs text-slate-400">Listagem das últimas 10 transações adicionadas à conta geral da igreja.</p>
+                            <h3 className="font-extrabold text-slate-900 dark:text-white text-base">Atividade Financeira Recente</h3>
+                            <p className="text-xs text-slate-500 dark:text-slate-400">Listagem das últimas 10 transações adicionadas à conta geral da igreja.</p>
                         </div>
-                        <span className="text-[10px] font-black uppercase text-emerald-600 tracking-wider">Histórico Realtime</span>
+                        <span className="text-[10px] font-bold uppercase text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200/70 dark:border-emerald-500/30 px-2.5 py-1 rounded-md tracking-wider">Histórico Realtime</span>
                     </div>
 
                     {recentFinances.length > 0 ? (
                         <div className="overflow-x-auto">
                             <table className="gipp-table w-full text-left text-xs border-collapse">
                                 <thead>
-                                    <tr className="text-slate-400 uppercase tracking-wider font-bold border-b border-slate-100 pb-3 block md:table-row">
-                                        <th className="pb-3 font-extrabold pr-4 text-left">Data</th>
-                                        <th className="pb-3 font-extrabold pr-4 text-left">Tipo / Fluxo</th>
-                                        <th className="pb-3 font-extrabold pr-4 text-left">Descritivo</th>
-                                        <th className="pb-3 font-extrabold pr-4 text-left">Categoria/Método</th>
-                                        <th className="pb-3 font-extrabold text-right">Valor</th>
-                                        <th className="pb-3 font-extrabold text-center">Ações</th>
+                                    <tr className="text-slate-400 dark:text-slate-500 uppercase tracking-wider font-bold border-b border-slate-200/80 dark:border-slate-800">
+                                        <th className="pb-3 font-bold pr-4 text-left">Data</th>
+                                        <th className="pb-3 font-bold pr-4 text-left">Tipo / Fluxo</th>
+                                        <th className="pb-3 font-bold pr-4 text-left">Descritivo</th>
+                                        <th className="pb-3 font-bold pr-4 text-left">Categoria/Método</th>
+                                        <th className="pb-3 font-bold text-right pr-4">Valor</th>
+                                        <th className="pb-3 font-bold text-center">Ações</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     {recentFinances.map(item => (
-                                        <tr key={item.id} className="border-b border-slate-50 last:border-none hover:bg-slate-50/50 transition-colors">
-                                            <td className="py-4 font-bold text-slate-500 pr-4">{item.data_competencia ? item.data_competencia.split('-').reverse().join('/') : '-'}</td>
-                                            <td className="py-4 pr-4">
+                                        <tr key={item.id} className="border-b border-slate-100 dark:border-slate-800/80 last:border-none hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
+                                            <td className="py-3.5 font-semibold text-slate-600 dark:text-slate-300 pr-4 tabular-nums whitespace-nowrap">{item.data_competencia ? item.data_competencia.split('-').reverse().join('/') : '-'}</td>
+                                            <td className="py-3.5 pr-4 whitespace-nowrap">
                                                 {item.tipo === 'entrada' ? (
-                                                    <span className="inline-flex items-center gap-1 text-[10px] font-black text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-md uppercase">
+                                                    <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200/70 dark:border-emerald-500/30 px-2 py-0.5 rounded-md uppercase">
                                                         <ArrowUpCircle size={12}/> Entrada
                                                     </span>
                                                 ) : (
-                                                    <span className="inline-flex items-center gap-1 text-[10px] font-black text-rose-600 bg-rose-50 px-2 py-0.5 rounded-md uppercase">
+                                                    <span className="inline-flex items-center gap-1 text-[10px] font-bold text-rose-700 dark:text-rose-400 bg-rose-50 dark:bg-rose-500/15 border border-rose-200/70 dark:border-rose-500/30 px-2 py-0.5 rounded-md uppercase">
                                                         <ArrowDownCircle size={12}/> Saída
                                                     </span>
                                                 )}
                                             </td>
-                                            <td className="py-4 text-slate-700 font-bold pr-4 max-w-[200px] truncate uppercase">
+                                            <td className="py-3.5 text-slate-800 dark:text-slate-100 font-bold pr-4 max-w-[220px] truncate uppercase">
                                                 {item.descricao}
-                                                {item.membro_nome && <div className="text-[10px] text-slate-400 font-bold mt-0.5">Contribuinte: {item.membro_nome}</div>}
+                                                {item.membro_nome && <div className="text-[10px] text-slate-500 dark:text-slate-400 font-medium mt-0.5 normal-case">Contribuinte: {item.membro_nome}</div>}
                                             </td>
-                                            <td className="py-4 text-slate-500 pr-4">
+                                            <td className="py-3.5 text-slate-600 dark:text-slate-300 pr-4">
                                                 <div className="font-bold">{item.categoria}</div>
-                                                <div className="text-[9px] text-slate-400 font-black tracking-widest">{item.forma_pagamento} • {item.status === 'pago' ? 'PAGO' : 'PENDENTE'}</div>
+                                                <div className="text-[10px] text-slate-400 dark:text-slate-500 font-semibold tracking-wider">{item.forma_pagamento} · {item.status === 'pago' ? 'PAGO' : 'PENDENTE'}</div>
                                             </td>
-                                            <td className={`py-4 text-right font-black pr-4 ${item.tipo === 'entrada' ? 'text-emerald-600' : 'text-slate-800'}`}>
+                                            <td className={`py-3.5 text-right font-black pr-4 tabular-nums whitespace-nowrap ${item.tipo === 'entrada' ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-900 dark:text-white'}`}>
                                                 R$ {parseFloat(item.valor || 0).toFixed(2)}
                                             </td>
-                                            <td className="py-4 text-center">
+                                            <td className="py-3.5 text-center">
                                                 <button
                                                     onClick={() => handleDeleteRecent(item.id, item.tipo, item.valor)}
-                                                    className="p-1.5 text-rose-500 hover:text-rose-700 hover:bg-rose-50 rounded-lg transition-all"
+                                                    className="p-1.5 text-rose-500 hover:text-rose-700 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-500/15 rounded-lg transition-colors cursor-pointer"
                                                     title="Remover transação"
                                                 >
                                                     <Trash2 size={15}/>
@@ -652,43 +658,43 @@ const ModulePortalTesoureiro = () => {
                             </table>
                         </div>
                     ) : (
-                        <div className="py-12 text-center text-slate-400">Nenhum lançamento financeiro registrado até o momento.</div>
+                        <div className="py-12 text-center text-slate-400 dark:text-slate-500 text-sm font-medium">Nenhum lançamento financeiro registrado até o momento.</div>
                     )}
                 </div>
             )}
 
             {activeTab === 'conciliacao' && (
-                <div className="bg-white rounded-[2rem] border border-slate-100 shadow-[0_4px_6px_-1px_rgba(0,0,0,0.1),0_2px_4px_-2px_rgba(0,0,0,0.1)] p-8">
-                    <div className="flex flex-col md:flex-row gap-6 md:items-center justify-between pb-6 border-b border-slate-100 mb-6">
+                <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs p-5 sm:p-7">
+                    <div className="flex flex-col md:flex-row gap-4 md:items-center justify-between pb-5 border-b border-slate-100 dark:border-slate-800 mb-6">
                         <div>
-                            <h3 className="font-black text-slate-800 text-lg">Conciliador Eletrônico de PIX</h3>
-                            <p className="text-xs text-slate-400 font-medium">Bata instantaneamente notificações de depósito bancário PIX enviadas por membros com o extrato real.</p>
+                            <h3 className="font-extrabold text-slate-900 dark:text-white text-base sm:text-lg">Conciliador Eletrônico de PIX</h3>
+                            <p className="text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5">Bata instantaneamente notificações de depósito bancário PIX enviadas por membros com o extrato real.</p>
                         </div>
                         <button
                             disabled={autoPixScanning}
                             onClick={handleAutoValidatePix}
-                            className="px-5 py-3 bg-emerald-600 hover:bg-emerald-700 disabled:bg-emerald-400 text-white font-black text-xs rounded-xl shadow-md shadow-emerald-500/15 transition-all flex items-center justify-center gap-2"
+                            className="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 text-white font-bold text-xs rounded-xl shadow-xs transition-colors flex items-center justify-center gap-2 cursor-pointer shrink-0"
                         >
                             {autoPixScanning ? 'Varrendo rede...' : 'Iniciar Sincronização Bancária'}
                         </button>
                     </div>
 
                     {autoPixScanning || autoPixLogs.length > 0 ? (
-                        <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 font-mono text-xs text-emerald-400 shadow-inner max-h-72 overflow-y-auto space-y-2 custom-scrollbar">
+                        <div className="bg-slate-950 border border-slate-800 rounded-xl p-5 font-mono text-xs text-emerald-400 max-h-72 overflow-y-auto space-y-2 custom-scrollbar">
                             {autoPixLogs.map((log, lIdx) => (
                                 <div key={lIdx} className="leading-relaxed animate-fade-in">{log}</div>
                             ))}
                             {autoPixScanning && (
-                                <div className="flex items-center gap-2 text-white/50 pt-1 animate-pulse">
-                                    <div className="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-bounce"></div> Varrendo gateway eletrônico...
+                                <div className="flex items-center gap-2 text-slate-400 pt-1">
+                                    <Loader2 size={13} className="animate-spin text-emerald-400" /> Varrendo gateway eletrônico...
                                 </div>
                             )}
                         </div>
                     ) : (
-                        <div className="text-center py-12 bg-slate-50 border border-dashed border-slate-200 rounded-2xl text-slate-400">
-                            <Zap size={40} className="mx-auto text-slate-300 mb-3 animate-pulse"/>
-                            <h4 className="font-bold text-slate-600 mb-1">Pronto para Varredura</h4>
-                            <p className="text-xs text-slate-500 max-w-sm mx-auto leading-relaxed">Clique no botão superior para realizar uma busca automatizada por notificações enviadas de dízimos/ofertas em PIX e conciliá-las.</p>
+                        <div className="text-center py-12 bg-slate-50/70 dark:bg-slate-800/40 border border-dashed border-slate-200 dark:border-slate-700 rounded-xl text-slate-400">
+                            <Zap size={36} className="mx-auto text-slate-300 dark:text-slate-600 mb-3"/>
+                            <h4 className="font-bold text-slate-700 dark:text-slate-200 mb-1">Pronto para Varredura</h4>
+                            <p className="text-xs text-slate-500 dark:text-slate-400 max-w-sm mx-auto leading-relaxed">Clique no botão superior para realizar uma busca automatizada por notificações enviadas de dízimos/ofertas em PIX e conciliá-las.</p>
                         </div>
                     )}
                 </div>
@@ -699,7 +705,7 @@ const ModulePortalTesoureiro = () => {
             )}
 
             {activeTab === 'irpf' && (
-                <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm">
+                <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 border border-slate-200/80 dark:border-slate-800 shadow-xs">
                     <InformeRendimentosIRPF />
                 </div>
             )}

@@ -177,33 +177,49 @@ const ModuleConfigVisual = () => {
     };
 
     return (
-        <div className="h-full flex flex-col space-y-8 animate-entrance font-sans text-slate-800 pb-12">
-            {/* Header decorativo */}
-            <div className="flex justify-between items-center bg-white/70 backdrop-blur-xl p-6 rounded-[2rem] border border-white/80 shadow-xs">
+        <div className="h-full flex flex-col space-y-6 animate-entrance font-sans text-slate-800 dark:text-slate-100 pb-12">
+            {/* Cabeçalho */}
+            <div className="bg-white dark:bg-slate-900 p-5 md:p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                 <div className="flex items-center gap-4">
-                    <div className="p-4 bg-gradient-to-tr from-indigo-500 to-purple-500 rounded-2xl text-white shadow-md shadow-indigo-200">
-                        <Palette size={32}/>
+                    <div className="w-12 h-12 bg-indigo-600 rounded-xl flex items-center justify-center text-white shadow-xs shrink-0">
+                        <Palette size={24} />
                     </div>
                     <div>
-                        <h2 className="text-3xl font-black text-slate-800 tracking-tight">Experiência Visual & Temas</h2>
-                        <p className="text-sm text-slate-500 font-medium">Personalize a atmosfera visual do sistema com papéis de parede e estilos de animação.</p>
+                        <h2 className="text-xl md:text-2xl font-bold text-slate-900 dark:text-white tracking-tight">
+                            Experiência Visual & Temas
+                        </h2>
+                        <p className="text-xs md:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
+                            Personalize a atmosfera visual do sistema com temas de sistema, papéis de parede, ícones e animações.
+                        </p>
                     </div>
                 </div>
+                {saving && (
+                    <span className="inline-flex items-center gap-1.5 text-xs font-medium text-indigo-600 dark:text-indigo-400 whitespace-nowrap shrink-0">
+                        <Loader2 size={14} className="animate-spin" />
+                        Salvando preferências...
+                    </span>
+                )}
             </div>
 
             {/* SEÇÃO: SELETOR DE TEMAS COM PRÉ-VISUALIZAÇÃO */}
-            <div className="bg-white p-6 md:p-8 rounded-[2.5rem] border border-slate-100 shadow-sm flex flex-col space-y-6">
-                <div className="flex items-center gap-3 pb-4 border-b border-slate-100">
-                    <MonitorPlay className="text-indigo-600" size={24}/>
+            <div className="bg-white dark:bg-slate-900 p-5 md:p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col space-y-6">
+                <div className="flex items-center gap-3 pb-4 border-b border-slate-100 dark:border-slate-800">
+                    <div className="p-2 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 shrink-0">
+                        <MonitorPlay size={20} />
+                    </div>
                     <div>
-                        <h3 className="text-xl font-black text-slate-800">Seletor de Temas do Sistema (OS Themes)</h3>
-                        <p className="text-xs text-slate-500 font-semibold">Escolha um dos sistemas operacionais retrô ou modernos abaixo e veja como a interface GIPP ficará antes de salvar.</p>
+                        <h3 className="text-base md:text-lg font-bold text-slate-900 dark:text-white">
+                            Seletor de Temas do Sistema (OS Themes)
+                        </h3>
+                        <p className="text-xs text-slate-500 dark:text-slate-400">
+                            Escolha um dos sistemas operacionais retrô ou modernos abaixo e veja a prévia antes de aplicar.
+                        </p>
                     </div>
                 </div>
 
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
                     {/* Lista de Temas */}
-                    <div className="lg:col-span-5 flex flex-col space-y-2.5 max-h-[460px] overflow-y-auto pr-2 custom-scrollbar">
+                    <div className="lg:col-span-5 flex flex-col space-y-2 max-h-[460px] overflow-y-auto pr-1.5 custom-scrollbar">
                         {[
                             { id: 'default', name: 'GIPP Padrão (Moderno)', label: 'Default', desc: 'Interface moderna com cantos arredondados, gradientes e estética minimalista.' },
                             { id: 'gipp_cpp', name: 'GIPP - C++ (Win32 & MDI Enterprise)', label: 'GIPP - C++', desc: 'Interface corporativa clássica inspirada no C++ Builder e Win32 MFC, com barra de título azul clássica, menus completos, barra de ferramentas colorida com busca rápida e parede metálica com logo 3D esculpido em alto relevo cromado.' },
@@ -226,25 +242,29 @@ const ModuleConfigVisual = () => {
                                     key={t.id}
                                     type="button"
                                     onClick={() => setPreviewTheme(t.id)}
-                                    className={`w-full text-left p-3.5 rounded-2xl border-2 transition-all flex justify-between items-center group cursor-pointer ${
-                                        isSelected 
-                                            ? 'border-indigo-600 bg-indigo-50/25 shadow-sm' 
-                                            : 'border-slate-100 hover:border-slate-200 hover:bg-slate-50/30'
+                                    className={`w-full text-left p-3.5 rounded-xl border transition-all flex justify-between items-center gap-3 cursor-pointer ${
+                                        isSelected
+                                            ? 'border-indigo-500 bg-indigo-50/70 dark:bg-indigo-950/40 shadow-xs'
+                                            : 'border-slate-200/80 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 hover:bg-slate-50/70 dark:hover:bg-slate-800/50'
                                     }`}
                                 >
-                                    <div className="flex-1 min-w-0 pr-3">
-                                        <div className="flex items-center gap-2">
-                                            <span className="font-black text-slate-800 text-sm leading-none">{t.name}</span>
+                                    <div className="flex-1 min-w-0">
+                                        <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                                            <span className="font-semibold text-slate-900 dark:text-slate-100 text-xs sm:text-sm leading-snug">
+                                                {t.name}
+                                            </span>
                                             {isActive && (
-                                                <span className="bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded text-[8px] font-black uppercase tracking-wider leading-none">
-                                                    Em Uso
+                                                <span className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">
+                                                    · Em uso
                                                 </span>
                                             )}
                                         </div>
-                                        <p className="text-[10.5px] text-slate-500 font-semibold leading-relaxed mt-1">{t.desc}</p>
+                                        <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed mt-1 line-clamp-2">
+                                            {t.desc}
+                                        </p>
                                     </div>
                                     <div className={`w-4 h-4 rounded-full border flex items-center justify-center shrink-0 ${
-                                        isSelected ? 'border-indigo-600 bg-indigo-600 text-white' : 'border-slate-300'
+                                        isSelected ? 'border-indigo-600 bg-indigo-600 text-white' : 'border-slate-300 dark:border-slate-600'
                                     }`}>
                                         {isSelected && <div className="w-1.5 h-1.5 bg-white rounded-full" />}
                                     </div>
@@ -255,11 +275,18 @@ const ModuleConfigVisual = () => {
 
                     {/* Janela de Pré-visualização Viva */}
                     <div className="lg:col-span-7 flex flex-col space-y-4">
-                        <div className="text-xs font-black text-slate-500 uppercase tracking-widest px-1">Prévia Interativa de Interface</div>
-                        
-                        {/* Desktop Simulador */}
-                        <div 
-                          className={`w-full h-[330px] rounded-[1.5rem] overflow-hidden relative flex flex-col p-4 shadow-inner border border-slate-200/60 transition-all duration-300 ${
+                        <div className="flex items-center justify-between px-0.5">
+                            <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">
+                                Prévia interativa de interface
+                            </span>
+                            <span className="text-xs text-slate-400 dark:text-slate-500 font-mono">
+                                {previewTheme}
+                            </span>
+                        </div>
+
+                        {/* Desktop Simulador (Preserva fidelidade visual autêntica de cada OS) */}
+                        <div
+                          className={`w-full h-[330px] rounded-2xl overflow-hidden relative flex flex-col p-4 shadow-inner border border-slate-200 dark:border-slate-700 transition-all duration-300 ${
                             previewTheme === 'default' ? 'bg-[#0f172a]' :
                             previewTheme === 'gipp_cpp' ? 'bg-[#8a8f96]' :
                             previewTheme === 'new_gipp' ? 'bg-[#08151c] bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-teal-400/25 via-[#0a1e27] to-[#040e14]' :
@@ -280,7 +307,7 @@ const ModuleConfigVisual = () => {
                           }}
                         >
                             {/* Janela simulada */}
-                            <div 
+                            <div
                               className={`w-full max-w-md mx-auto mt-6 relative flex flex-col transition-all duration-300 z-10 ${
                                 previewTheme === 'gipp_cpp' ? 'bg-[#f0f0f0] border border-[#005a9e] rounded-xs shadow-2xl text-slate-900 p-0.5' :
                                 previewTheme === 'new_gipp' ? 'bg-[#f8fafc] rounded-2xl border border-teal-500/40 p-1.5 shadow-[0_16px_40px_rgba(13,148,136,0.3)] text-slate-800' :
@@ -294,17 +321,17 @@ const ModuleConfigVisual = () => {
                                 previewTheme === 'linux' ? 'bg-[#221820] rounded-2xl border border-white/10 p-1 shadow-2xl text-slate-100' :
                                 previewTheme === 'premium_black' ? 'bg-[#0a0a0a] border border-[#D4AF37] p-2 text-slate-100' :
                                 previewTheme === 'futuristic' ? 'bg-black/90 border border-[#00f0ff] p-2 text-slate-100 shadow-[0_0_15px_rgba(0,240,255,0.25)]' :
-                                'bg-white/95 rounded-3xl border border-slate-100 p-3 shadow-xl text-slate-800'
+                                'bg-white/95 rounded-2xl border border-slate-100 p-3 shadow-xl text-slate-800'
                               }`}
-                              style={{ 
+                              style={{
                                 fontFamily: previewTheme === 'gipp_cpp' ? "'Segoe UI', 'Tahoma', sans-serif" :
                                              previewTheme === 'gipp_retro' ? "'Segoe UI', 'Tahoma', sans-serif" :
-                                             previewTheme === 'win95' ? "'Tahoma', sans-serif" : 
+                                             previewTheme === 'win95' ? "'Tahoma', sans-serif" :
                                              previewTheme === 'gipp_clipper' ? "'Consolas', 'Lucida Console', 'Courier New', monospace" : "inherit"
                               }}
                             >
                                 {/* Barra de título simulada */}
-                                <div 
+                                <div
                                   className={`flex items-center justify-between px-2 py-1 select-none ${
                                     previewTheme === 'gipp_cpp' ? 'bg-gradient-to-r from-[#005a9e] via-[#0078d7] to-[#0063b1] text-white font-bold p-1 shadow-xs' :
                                     previewTheme === 'new_gipp' ? 'bg-gradient-to-r from-slate-900 via-[#0d222c] to-slate-900 rounded-xl p-2 border-b border-teal-500/30 text-teal-300 font-bold' :
@@ -318,12 +345,12 @@ const ModuleConfigVisual = () => {
                                     previewTheme === 'linux' ? 'bg-[#1b1118] rounded-t-xl p-2 border-b border-white/5 text-white font-bold' :
                                     previewTheme === 'premium_black' ? 'bg-gradient-to-r from-[#111] to-[#222] border-b border-[#D4AF37]/40 pb-1 mb-2 text-[#D4AF37] font-bold' :
                                     previewTheme === 'futuristic' ? 'bg-gradient-to-r from-[#03001e] to-[#120012] border-b border-[#00f0ff]/40 pb-1 mb-2 text-[#00f0ff] font-bold shadow-[0_0_8px_rgba(0,240,255,0.2)]' :
-                                    'bg-slate-50/80 p-2 rounded-2xl text-slate-800 font-bold'
+                                    'bg-slate-50/80 p-2 rounded-xl text-slate-800 font-bold'
                                   }`}
                                 >
                                     <span className="text-[11px] truncate uppercase tracking-wider font-bold">
                                         {previewTheme === 'gipp_cpp' ? 'COMERCIAL - Reunidos [GIPP C++]' :
-                                         previewTheme === 'gipp_clipper' ? '╔═ GIPP.EXE (CLIPPER 5.3) ═════════════════════════╗' : 
+                                         previewTheme === 'gipp_clipper' ? '╔═ GIPP.EXE (CLIPPER 5.3) ═════════════════════════╗' :
                                          previewTheme === 'new_gipp' ? '⚡ New GIPP Studio • Desktop' :
                                          previewTheme === 'gipp_cristal' ? '💎 GIPP -CRISTAL (Aero Glass & Acrílico)' :
                                          previewTheme === 'gipp_retro' ? 'FormMembros: TForm (Delphi 13 Florence)' : 'GIPP - Visual Preview'}
@@ -405,7 +432,7 @@ const ModuleConfigVisual = () => {
                                     <div className="text-[11px] font-extrabold flex items-center justify-between">
                                         <span className={previewTheme === 'gipp_cpp' ? 'text-[#005a9e] font-bold' : previewTheme === 'gipp_retro' ? 'text-[#004E98] font-black' : previewTheme === 'gipp_cristal' ? 'text-cyan-300 font-bold' : previewTheme === 'new_gipp' ? 'text-teal-700 font-bold' : ''}>Secretaria GIPP (Demonstração)</span>
                                     </div>
-                                    
+
                                     {/* Campo de input simulado */}
                                     <div className="flex flex-col space-y-1">
                                         <span className="text-[10px] font-bold opacity-85">Nome do Membro (TDBEdit):</span>
@@ -464,9 +491,9 @@ const ModuleConfigVisual = () => {
                         </div>
 
                         {/* Botão para aplicar o tema */}
-                        <div className="flex items-center justify-end gap-3 pt-2">
-                            <span className="text-[11px] text-slate-500 font-bold">
-                                {previewTheme === osTheme ? 'Este tema já está ativo no seu navegador.' : 'Modificações não salvas ainda.'}
+                        <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+                            <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">
+                                {previewTheme === osTheme ? 'Este tema já está ativo no seu navegador.' : 'Modificações pendentes de aplicação.'}
                             </span>
                             <button
                                 type="button"
@@ -477,7 +504,7 @@ const ModuleConfigVisual = () => {
                                     }
                                     addToast(`Tema do sistema alterado para: ${previewTheme.toUpperCase()}`, "success");
                                 }}
-                                className="px-6 py-3 bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 text-white rounded-2xl font-black text-xs hover:-translate-y-0.5 hover:shadow-lg transition-all flex items-center gap-2 cursor-pointer shadow-md"
+                                className="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-semibold text-xs transition-colors flex items-center gap-2 cursor-pointer shadow-xs whitespace-nowrap shrink-0"
                             >
                                 <Save size={14} /> Aplicar Tema do Sistema
                             </button>
@@ -486,18 +513,22 @@ const ModuleConfigVisual = () => {
                 </div>
 
                 {/* PAINEL ESPECIAL: VARIAÇÕES DO TEMA DELPHI 13 FLORENCE */}
-                <div className="mt-4 pt-6 border-t border-slate-100 flex flex-col space-y-4">
-                    <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-2.5">
-                            <div className="p-2 bg-sky-100 text-sky-800 rounded-xl">
+                <div className="pt-6 border-t border-slate-100 dark:border-slate-800 flex flex-col space-y-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="flex items-center gap-3">
+                            <div className="p-2 bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-400 rounded-lg border border-sky-200/70 dark:border-sky-800/50">
                                 <Code size={18} />
                             </div>
                             <div>
-                                <h4 className="text-sm font-black text-slate-800">Variações do Tema Delphi 13 Florence</h4>
-                                <p className="text-[11px] text-slate-550 font-medium">Personalize a paleta de cores VCL, relevos 3D e contraste para a experiência Delphi 13.</p>
+                                <h4 className="text-sm font-bold text-slate-900 dark:text-white">
+                                    Variações do Tema Delphi 13 Florence
+                                </h4>
+                                <p className="text-xs text-slate-500 dark:text-slate-400">
+                                    Personalize a paleta de cores VCL, relevos 3D e contraste para a experiência Delphi 13.
+                                </p>
                             </div>
                         </div>
-                        <span className="text-[10px] font-mono bg-sky-50 text-sky-800 px-2 py-0.5 rounded-full font-bold border border-sky-200">
+                        <span className="text-xs font-mono text-slate-500 dark:text-slate-400">
                             VCL Florence 64-bit
                         </span>
                     </div>
@@ -529,16 +560,18 @@ const ModuleConfigVisual = () => {
                                     key={v.id}
                                     type="button"
                                     onClick={() => handleDelphiSubThemeChange(v.id as any)}
-                                    className={`p-3.5 rounded-2xl border-2 text-left transition-all flex flex-col justify-between gap-2.5 cursor-pointer ${
-                                        isSelected 
-                                            ? 'border-sky-600 bg-sky-50/40 shadow-sm ring-2 ring-sky-300' 
-                                            : 'border-slate-100 hover:border-slate-200 hover:bg-slate-50/50'
+                                    className={`p-3.5 rounded-xl border text-left transition-all flex flex-col justify-between gap-2.5 cursor-pointer ${
+                                        isSelected
+                                            ? 'border-sky-500 bg-sky-50/70 dark:bg-sky-950/40 shadow-xs'
+                                            : 'border-slate-200/80 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 hover:bg-slate-50/60 dark:hover:bg-slate-800/50'
                                     }`}
                                 >
-                                    <div className="flex items-center justify-between">
-                                        <span className="text-xs font-black text-slate-850">{v.name}</span>
+                                    <div className="flex items-center justify-between gap-2">
+                                        <span className="text-xs font-semibold text-slate-900 dark:text-slate-100">
+                                            {v.name}
+                                        </span>
                                         {isSelected && (
-                                            <span className="bg-sky-600 text-white px-1.5 py-0.5 rounded text-[8px] font-black uppercase">
+                                            <span className="text-[11px] font-semibold text-sky-600 dark:text-sky-400 shrink-0">
                                                 Ativo
                                             </span>
                                         )}
@@ -546,7 +579,7 @@ const ModuleConfigVisual = () => {
                                     <div className={`w-full py-1.5 px-2.5 rounded-xs text-[10px] font-bold text-center ${v.previewBg}`}>
                                         TFormPreview [3D Bevel]
                                     </div>
-                                    <p className="text-[10px] text-slate-500 font-medium leading-relaxed">{v.desc}</p>
+                                    <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">{v.desc}</p>
                                 </button>
                             );
                         })}
@@ -554,53 +587,67 @@ const ModuleConfigVisual = () => {
                 </div>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
                 {/* Quadrante 1: Papel de Parede */}
-                <div className="lg:col-span-12 xl:col-span-7 bg-white p-6 md:p-8 rounded-[2.5rem] border border-slate-100 shadow-sm flex flex-col space-y-6">
-                    <div className="flex items-center gap-2 pb-4 border-b border-slate-100">
-                        <ImageIcon className="text-indigo-600" size={24}/>
+                <div className="lg:col-span-12 xl:col-span-7 bg-white dark:bg-slate-900 p-5 md:p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col space-y-6">
+                    <div className="flex items-center gap-3 pb-4 border-b border-slate-100 dark:border-slate-800">
+                        <div className="p-2 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 shrink-0">
+                            <ImageIcon size={20} />
+                        </div>
                         <div>
-                            <h3 className="text-lg font-black text-slate-800">1. Papel de Parede do Portal</h3>
-                            <p className="text-xs text-slate-550 font-medium">Selecione uma imagem para cobrir os fundos das páginas do sistema.</p>
+                            <h3 className="text-base md:text-lg font-bold text-slate-900 dark:text-white">
+                                1. Papel de Parede do Portal
+                            </h3>
+                            <p className="text-xs text-slate-500 dark:text-slate-400">
+                                Selecione uma imagem para cobrir os fundos das páginas do sistema.
+                            </p>
                         </div>
                     </div>
 
-                    {/* Previa e Controles de Contraste */}
-                    <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center bg-slate-50/50 p-5 rounded-3xl border border-slate-100">
-                        <div className="md:col-span-5 relative h-36 w-full rounded-2xl overflow-hidden shadow-inner border border-slate-200/60 bg-slate-200 flex items-center justify-center">
+                    {/* Prévia e Controles de Contraste */}
+                    <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-center bg-slate-50 dark:bg-slate-950/60 p-4 rounded-xl border border-slate-200/80 dark:border-slate-800">
+                        <div className="md:col-span-5 relative h-36 w-full rounded-xl overflow-hidden shadow-inner border border-slate-200 dark:border-slate-700 bg-slate-200 dark:bg-slate-800 flex items-center justify-center">
                             {selectedWall ? (
                                 <>
                                     <div className="absolute inset-0 bg-cover bg-center transition-all duration-300" style={{ backgroundImage: `url(${selectedWall})` }} />
                                     {opacityFilter > 0 && <div className="absolute inset-0 bg-black transition-all duration-300" style={{ opacity: opacityFilter / 100 }} />}
-                                    <span className="relative z-10 px-3 py-1.5 rounded-full bg-slate-900/80 text-white text-[10px] font-black uppercase tracking-widest leading-none">Live Prévia</span>
+                                    <span className="relative z-10 px-2.5 py-1 rounded-md bg-slate-900/80 text-white text-[10px] font-semibold tracking-wide">
+                                        Prévia ao vivo
+                                    </span>
                                 </>
                             ) : (
-                                <div className="text-center text-slate-400 p-4">
-                                    <ImageIcon className="mx-auto mb-2 opacity-40" size={28}/>
-                                    <span className="text-[11px] font-bold">Fundo Padrão Sólido</span>
+                                <div className="text-center text-slate-400 dark:text-slate-500 p-4">
+                                    <ImageIcon className="mx-auto mb-1.5 opacity-60" size={24} />
+                                    <span className="text-xs font-medium">Fundo padrão sólido</span>
                                 </div>
                             )}
                         </div>
 
                         <div className="md:col-span-7 flex flex-col space-y-4">
                             <div>
-                                <label className="text-xs font-black text-slate-700 block mb-1">Película de Contraste (Opacidade Escura)</label>
-                                <p className="text-[11px] text-slate-450 leading-relaxed mb-3">Escurece o papel de parede para garantir que os textos do menu e os cards fiquem perfeitamente visíveis.</p>
-                                <div className="flex items-center gap-4">
-                                    <input 
-                                        type="range" 
-                                        min="0" 
-                                        max="90" 
-                                        step="10" 
-                                        value={opacityFilter} 
+                                <label className="text-xs font-semibold text-slate-800 dark:text-slate-200 block mb-1">
+                                    Película de Contraste (Opacidade Escura)
+                                </label>
+                                <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mb-3">
+                                    Escurece o papel de parede para garantir legibilidade dos menus e cartões.
+                                </p>
+                                <div className="flex items-center gap-3">
+                                    <input
+                                        type="range"
+                                        min="0"
+                                        max="90"
+                                        step="10"
+                                        value={opacityFilter}
                                         onChange={(e) => {
                                             const val = Number(e.target.value);
                                             setOpacityFilter(val);
                                             handleSaveConfig(selectedWall, selectedAnim, val);
                                         }}
-                                        className="flex-1 h-2 bg-slate-250 rounded-lg appearance-none cursor-pointer accent-indigo-600 focus:outline-none"
+                                        className="flex-1 h-2 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-indigo-600 focus:outline-none"
                                     />
-                                    <span className="text-xs font-black bg-indigo-50 text-indigo-700 px-3 py-1.5 rounded-xl border border-indigo-100 font-mono w-12 text-center">{opacityFilter}%</span>
+                                    <span className="text-xs font-semibold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 px-2.5 py-1 rounded-lg border border-indigo-200/70 dark:border-indigo-800/50 font-mono tabular-nums w-12 text-center">
+                                        {opacityFilter}%
+                                    </span>
                                 </div>
                             </div>
 
@@ -610,9 +657,9 @@ const ModuleConfigVisual = () => {
                                     <button
                                         type="button"
                                         onClick={handleResetWallpaper}
-                                        className="px-4 py-2 bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 hover:text-rose-800 rounded-2xl font-black text-xs transition-all flex items-center gap-2 cursor-pointer shadow-xs active:scale-95"
+                                        className="px-3.5 py-2 bg-rose-50 dark:bg-rose-950/50 hover:bg-rose-100 dark:hover:bg-rose-900/50 border border-rose-200 dark:border-rose-800/60 text-rose-700 dark:text-rose-300 rounded-xl font-semibold text-xs transition-colors flex items-center gap-2 cursor-pointer"
                                     >
-                                        <RotateCcw size={14} /> Redefinir Imagem de Fundo (Restaurar Padrão)
+                                        <RotateCcw size={14} /> Redefinir imagem de fundo
                                     </button>
                                 </div>
                             )}
@@ -621,26 +668,35 @@ const ModuleConfigVisual = () => {
 
                     {/* Galeria de presets */}
                     <div>
-                        <h4 className="text-xs font-black text-slate-550 uppercase tracking-wider mb-3">Galeria de Fundos de Alta Qualidade</h4>
-                        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+                        <h4 className="text-xs font-semibold text-slate-600 dark:text-slate-300 mb-3">
+                            Galeria de fundos de alta qualidade
+                        </h4>
+                        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
                             {GALLERY_WALLPAPERS.map((item, idx) => {
                                 const isSelected = selectedWall === item.value;
                                 return (
-                                    <button 
-                                        key={idx} 
+                                    <button
+                                        key={idx}
+                                        type="button"
                                         onClick={() => {
                                             setSelectedWall(item.value);
                                             handleSaveConfig(item.value, selectedAnim, opacityFilter);
                                         }}
-                                        className={`group relative flex flex-col h-24 rounded-2xl overflow-hidden border-2 text-left transition-all ${isSelected ? 'border-indigo-600 shadow-md shadow-indigo-100 ring-2 ring-indigo-600/20' : 'border-slate-100 hover:border-slate-300'}`}
+                                        className={`group relative flex flex-col h-24 rounded-xl overflow-hidden border-2 text-left transition-all cursor-pointer ${
+                                            isSelected
+                                                ? 'border-indigo-600 ring-2 ring-indigo-500/20'
+                                                : 'border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-600'
+                                        }`}
                                     >
-                                        <div className="absolute inset-0 bg-cover bg-center bg-slate-100 group-hover:scale-105 transition-transform duration-300" style={{ backgroundImage: `url(${item.thumb})` }} />
-                                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex items-end p-2.5">
-                                            <span className="text-[10px] font-bold text-white leading-tight truncate w-full">{item.name}</span>
+                                        <div className="absolute inset-0 bg-cover bg-center bg-slate-100 dark:bg-slate-800 group-hover:scale-105 transition-transform duration-200" style={{ backgroundImage: `url(${item.thumb})` }} />
+                                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent flex items-end p-2">
+                                            <span className="text-[11px] font-medium text-white leading-tight truncate w-full">
+                                                {item.name}
+                                            </span>
                                         </div>
                                         {isSelected && (
-                                            <div className="absolute top-2 right-2 bg-indigo-600 text-white rounded-full p-1 shadow-md">
-                                                <CheckCircle size={12} className="fill-white text-indigo-600"/>
+                                            <div className="absolute top-2 right-2 bg-indigo-600 text-white rounded-full p-0.5 shadow-sm">
+                                                <CheckCircle size={13} />
                                             </div>
                                         )}
                                     </button>
@@ -650,81 +706,114 @@ const ModuleConfigVisual = () => {
                     </div>
 
                     {/* Envios personalizados */}
-                    <div className="pt-4 border-t border-slate-100 grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="pt-4 border-t border-slate-100 dark:border-slate-800 grid grid-cols-1 md:grid-cols-2 gap-5">
                         <div>
-                            <span className="text-xs font-black text-slate-700 block mb-2">Upload de Imagem Própria</span>
-                            <div 
+                            <span className="text-xs font-semibold text-slate-800 dark:text-slate-200 block mb-2">
+                                Upload de imagem própria
+                            </span>
+                            <div
                                 onDragOver={handleDragOver}
                                 onDragLeave={handleDragLeave}
                                 onDrop={handleDrop}
-                                className={`flex flex-col items-center justify-center p-4 border-2 border-dashed rounded-2xl cursor-pointer transition-all text-center min-h-[120px] ${
-                                    isDragging 
-                                        ? 'border-indigo-600 bg-indigo-50/40 scale-102 shadow-md' 
-                                        : 'border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/10'
+                                className={`flex flex-col items-center justify-center p-4 border-2 border-dashed rounded-xl cursor-pointer transition-all text-center min-h-[120px] ${
+                                    isDragging
+                                        ? 'border-indigo-500 bg-indigo-50/50 dark:bg-indigo-950/40 scale-[1.01]'
+                                        : 'border-slate-200 dark:border-slate-700 hover:border-indigo-400 dark:hover:border-indigo-500 hover:bg-slate-50/60 dark:hover:bg-slate-800/40'
                                 }`}
                             >
                                 <label className="w-full h-full flex flex-col items-center justify-center cursor-pointer">
-                                    <Upload className={`mb-2 transition-transform ${isDragging ? 'text-indigo-600 scale-110 animate-bounce' : 'text-indigo-500'}`} size={24}/>
-                                    <span className="text-xs font-black text-slate-700">
-                                        {isDragging ? 'Solte a imagem aqui!' : 'Arraste uma imagem ou clique para selecionar'}
+                                    <Upload className={`mb-2 transition-transform ${isDragging ? 'text-indigo-600 dark:text-indigo-400 scale-110' : 'text-indigo-500 dark:text-indigo-400'}`} size={22} />
+                                    <span className="text-xs font-semibold text-slate-700 dark:text-slate-200">
+                                        {isDragging ? 'Solte a imagem aqui' : 'Arraste uma imagem ou clique para selecionar'}
                                     </span>
-                                    <span className="text-[10px] text-slate-400 mt-1">PNG, JPG, JPEG (Otimização automática ativada)</span>
-                                    <input type="file" accept="image/*" onChange={handleFileUpload} className="hidden"/>
+                                    <span className="text-[11px] text-slate-400 dark:text-slate-500 mt-1">
+                                        PNG, JPG ou JPEG (otimização automática)
+                                    </span>
+                                    <input type="file" accept="image/*" onChange={handleFileUpload} className="hidden" />
                                 </label>
                             </div>
                         </div>
 
                         <div>
-                            <span className="text-xs font-black text-slate-700 block mb-2">Endereço de Imagem Web (URL)</span>
-                            <form onSubmit={handleUrlSubmit} className="flex flex-col space-y-2">
-                                <input 
-                                    type="text" 
-                                    placeholder="https://exemplo.com/imagem.jpg" 
-                                    value={customUrl} 
-                                    onChange={(e) => setCustomUrl((e.target.value || "").toUpperCase())}
-                                    className="w-full text-xs px-4 py-3.5 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-500/20 border border-slate-200 rounded-2xl outline-none font-medium transition-all"
+                            <span className="text-xs font-semibold text-slate-800 dark:text-slate-200 block mb-2">
+                                Endereço de imagem web (URL)
+                            </span>
+                            <form onSubmit={handleUrlSubmit} className="flex flex-col space-y-2.5">
+                                <input
+                                    type="text"
+                                    placeholder="https://exemplo.com/imagem.jpg"
+                                    value={customUrl}
+                                    onChange={(e) => setCustomUrl(e.target.value)}
+                                    className="w-full text-xs px-3.5 py-3 bg-slate-50 dark:bg-slate-950 focus:bg-white dark:focus:bg-slate-950 focus:ring-2 focus:ring-indigo-500/20 border border-slate-200 dark:border-slate-800 focus:border-indigo-500 rounded-xl outline-none font-medium text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 transition-all"
                                 />
-                                <Button type="submit" variant="ghost" className="border border-slate-200 py-3 text-xs flex justify-center items-center gap-2 hover:bg-slate-50 font-bold">
-                                    <ImagePlus size={16}/> Configurar via Link URL
+                                <Button
+                                    type="submit"
+                                    variant="ghost"
+                                    className="border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 py-2.5 text-xs flex justify-center items-center gap-2 font-semibold rounded-xl cursor-pointer"
+                                >
+                                    <ImagePlus size={15} /> Configurar via link URL
                                 </Button>
                             </form>
                         </div>
                     </div>
                 </div>
 
-                {/* Coluna da Direita: Estilos de Animação & Tema do Sistema */}
-                <div className="lg:col-span-12 xl:col-span-5 flex flex-col gap-8">
+                {/* Coluna da Direita: Estilos de Animação, Ícones & Tema Claro/Escuro */}
+                <div className="lg:col-span-12 xl:col-span-5 flex flex-col gap-6">
                     {/* Quadrante 2: Efeito de Animação de Fundo */}
-                    <div className="bg-white p-6 md:p-8 rounded-[2.5rem] border border-slate-100 shadow-sm flex flex-col space-y-6">
-                        <div className="flex items-center gap-2 pb-4 border-b border-slate-100">
-                            <Sparkles className="text-indigo-600" size={24}/>
+                    <div className="bg-white dark:bg-slate-900 p-5 md:p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col space-y-5">
+                        <div className="flex items-center gap-3 pb-4 border-b border-slate-100 dark:border-slate-800">
+                            <div className="p-2 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 shrink-0">
+                                <Sparkles size={20} />
+                            </div>
                             <div>
-                                <h3 className="text-lg font-black text-slate-800">2. Estilos de Animação</h3>
-                                <p className="text-xs text-slate-550 font-medium">Decida quais efeitos visuais flutuarão sobre o fundo escolhido.</p>
+                                <h3 className="text-base md:text-lg font-bold text-slate-900 dark:text-white">
+                                    2. Estilos de Animação
+                                </h3>
+                                <p className="text-xs text-slate-500 dark:text-slate-400">
+                                    Decida quais efeitos visuais flutuarão sobre o fundo escolhido.
+                                </p>
                             </div>
                         </div>
 
-                        <div className="flex flex-col space-y-3 max-h-[320px] overflow-y-auto pr-1.5 custom-scrollbar">
+                        <div className="flex flex-col space-y-2.5 max-h-[320px] overflow-y-auto pr-1.5 custom-scrollbar">
                             {ANIMATION_OPTIONS.map((opt) => {
                                 const isSelected = selectedAnim === opt.id;
                                 return (
                                     <button
                                         key={opt.id}
+                                        type="button"
                                         onClick={() => {
                                             setSelectedAnim(opt.id);
                                             handleSaveConfig(selectedWall, opt.id, opacityFilter);
                                         }}
-                                        className={`flex items-start gap-4 p-4 rounded-3xl border-2 text-left transition-all ${isSelected ? 'border-indigo-600 bg-indigo-50/20 shadow-xs' : 'border-slate-100 bg-slate-50/20 hover:border-slate-200'}`}
+                                        className={`flex items-start gap-3.5 p-3.5 rounded-xl border text-left transition-all cursor-pointer ${
+                                            isSelected
+                                                ? 'border-indigo-500 bg-indigo-50/70 dark:bg-indigo-950/40 shadow-xs'
+                                                : 'border-slate-200/80 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-950/40 hover:border-slate-300 dark:hover:border-slate-700'
+                                        }`}
                                     >
-                                        <div className={`p-2.5 rounded-xl ${isSelected ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-500'}`}>
-                                            <opt.icon size={20}/>
+                                        <div className={`p-2 rounded-lg shrink-0 ${
+                                            isSelected
+                                                ? 'bg-indigo-600 text-white'
+                                                : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400'
+                                        }`}>
+                                            <opt.icon size={18} />
                                         </div>
-                                        <div className="flex-1">
-                                            <div className="flex justify-between items-center">
-                                                <span className="text-xs sm:text-sm font-black text-slate-800 leading-none">{opt.name}</span>
-                                                {isSelected && <span className="text-[9px] font-black uppercase text-indigo-700 bg-indigo-100 px-2 py-0.5 rounded-md leading-none tracking-wider">Ativo</span>}
+                                        <div className="flex-1 min-w-0">
+                                            <div className="flex justify-between items-center gap-2">
+                                                <span className="text-xs sm:text-sm font-semibold text-slate-900 dark:text-slate-100 leading-snug">
+                                                    {opt.name}
+                                                </span>
+                                                {isSelected && (
+                                                    <span className="text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 shrink-0">
+                                                        Ativo
+                                                    </span>
+                                                )}
                                             </div>
-                                            <p className="text-[11px] text-slate-555 leading-relaxed mt-1.5 font-medium">{opt.desc}</p>
+                                            <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed mt-1">
+                                                {opt.desc}
+                                            </p>
                                         </div>
                                     </button>
                                 );
@@ -733,21 +822,27 @@ const ModuleConfigVisual = () => {
                     </div>
 
                     {/* Quadrante 3: Pacote de Ícones do Sistema */}
-                    <div className="bg-white p-6 md:p-8 rounded-[2.5rem] border border-slate-100 shadow-sm flex flex-col space-y-6">
-                        <div className="flex items-center gap-2 pb-4 border-b border-slate-100">
-                            <Sliders className="text-indigo-600" size={24}/>
+                    <div className="bg-white dark:bg-slate-900 p-5 md:p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col space-y-5">
+                        <div className="flex items-center gap-3 pb-4 border-b border-slate-100 dark:border-slate-800">
+                            <div className="p-2 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 shrink-0">
+                                <Sliders size={20} />
+                            </div>
                             <div>
-                                <h3 className="text-lg font-black text-slate-800">3. Pacote de Ícones do Sistema</h3>
-                                <p className="text-xs text-slate-550 font-medium">Escolha a identidade visual dos ícones do menu e botões do portal.</p>
+                                <h3 className="text-base md:text-lg font-bold text-slate-900 dark:text-white">
+                                    3. Pacote de Ícones do Sistema
+                                </h3>
+                                <p className="text-xs text-slate-500 dark:text-slate-400">
+                                    Escolha a identidade visual dos ícones do menu e botões do portal.
+                                </p>
                             </div>
                         </div>
 
-                        <div className="flex flex-col space-y-4">
+                        <div className="flex flex-col space-y-3">
                             {[
                                 {
                                     id: '3d',
                                     name: 'GIPP 3D Esférico (Claymorphism)',
-                                    desc: 'Ícones volumétricos com profundidade de camadas, brilho de vidro e sombra de base tátil simulada que saltam aos olhos.',
+                                    desc: 'Ícones volumétricos com profundidade de camadas, brilho de vidro e sombra de base tátil simulada.',
                                     previewStyle: (
                                         <div className="flex gap-2 items-center">
                                             <div className="w-8 h-8 rounded-xl bg-blue-500 text-white flex items-center justify-center shadow-[0_3px_0_#1d4ed8,0_6px_12px_rgba(29,78,216,0.3)] border-t border-white/30"><Calendar size={14} strokeWidth={2.5} className="drop-shadow-[0_1.5px_2px_rgba(0,0,0,0.3)]"/></div>
@@ -759,7 +854,7 @@ const ModuleConfigVisual = () => {
                                 {
                                     id: 'gipp',
                                     name: 'GIPP Tecnológico (Padrão)',
-                                    desc: 'Ícones cibernéticos de alta precisão, realces em neon dinâmico e contornos radiantes que se adaptam inteligentemente às cores de cada departamento do portal.',
+                                    desc: 'Ícones de alta precisão com contornos iluminados que se adaptam às cores de cada departamento.',
                                     previewStyle: (
                                         <div className="flex gap-2 items-center">
                                             <div className="p-1.5 rounded-[10px] border border-blue-500/20 bg-slate-900 text-blue-400 shadow-[0_0_8px_rgba(59,130,246,0.35)]"><Calendar size={14} strokeWidth={2.0}/></div>
@@ -771,31 +866,31 @@ const ModuleConfigVisual = () => {
                                 {
                                     id: 'windows11',
                                     name: 'Windows 11 (Fluent Design)',
-                                    desc: 'Linhas finas e modernas com grid minimalista, leves contornos e cantos levemente suavizados no estilo Segoe Fluent.',
+                                    desc: 'Linhas finas e modernas com grid minimalista, leves contornos e cantos suavizados no estilo Segoe Fluent.',
                                     previewStyle: (
                                         <div className="flex gap-2 items-center">
-                                            <div className="p-1.5 rounded-[8px] bg-slate-50 border border-slate-200 text-slate-600"><Calendar size={16} strokeWidth={1.45}/></div>
-                                            <div className="p-1.5 rounded-[8px] bg-slate-50 border border-slate-200 text-slate-600"><Users size={16} strokeWidth={1.45}/></div>
-                                            <div className="p-1.5 rounded-[8px] bg-slate-50 border border-slate-200 text-slate-600"><CreditCard size={16} strokeWidth={1.45}/></div>
+                                            <div className="p-1.5 rounded-[8px] bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300"><Calendar size={16} strokeWidth={1.45}/></div>
+                                            <div className="p-1.5 rounded-[8px] bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300"><Users size={16} strokeWidth={1.45}/></div>
+                                            <div className="p-1.5 rounded-[8px] bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300"><CreditCard size={16} strokeWidth={1.45}/></div>
                                         </div>
                                     )
                                 },
                                 {
                                     id: 'android',
                                     name: 'Android 14 (Material Design You)',
-                                    desc: 'Linhas encorpadas, formas circulares amigáveis e descontraídas com realces pastéis dinâmicos do Google.',
+                                    desc: 'Linhas encorpadas, formas circulares amigáveis e realces pastéis dinâmicos.',
                                     previewStyle: (
                                         <div className="flex gap-2 items-center">
-                                            <div className="w-8 h-8 rounded-full bg-blue-500/10 text-blue-600 flex items-center justify-center"><Calendar size={16} strokeWidth={2.4}/></div>
-                                            <div className="w-8 h-8 rounded-full bg-indigo-500/10 text-indigo-600 flex items-center justify-center"><Users size={16} strokeWidth={2.4}/></div>
-                                            <div className="w-8 h-8 rounded-full bg-emerald-500/10 text-emerald-600 flex items-center justify-center"><CreditCard size={16} strokeWidth={2.4}/></div>
+                                            <div className="w-8 h-8 rounded-full bg-blue-500/15 text-blue-600 dark:text-blue-400 flex items-center justify-center"><Calendar size={16} strokeWidth={2.4}/></div>
+                                            <div className="w-8 h-8 rounded-full bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center"><Users size={16} strokeWidth={2.4}/></div>
+                                            <div className="w-8 h-8 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center"><CreditCard size={16} strokeWidth={2.4}/></div>
                                         </div>
                                     )
                                 },
                                 {
                                     id: 'ios',
                                     name: 'iOS 17 (Apple SF Symbols)',
-                                    desc: 'Ícones vibrantes de alta resolução em blocos contínuos "Squircle", com cores contrastantes e ricas no clássico sistema Apple.',
+                                    desc: 'Ícones vibrantes em blocos contínuos Squircle com alto contraste.',
                                     previewStyle: (
                                         <div className="flex gap-2 items-center">
                                             <div className="w-8 h-8 rounded-[10px] bg-blue-500 text-white flex items-center justify-center shadow-xs"><Calendar size={14} strokeWidth={2.0}/></div>
@@ -814,16 +909,28 @@ const ModuleConfigVisual = () => {
                                             setSelectedIconPack(pack.id);
                                             handleSaveConfig(selectedWall, selectedAnim, opacityFilter, pack.id);
                                         }}
-                                        className={`flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 p-4 rounded-3xl border-2 text-left transition-all ${isSelected ? 'border-indigo-600 bg-indigo-55/15 shadow-xs' : 'border-slate-100 bg-slate-50/20 hover:border-slate-200'}`}
+                                        className={`flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 p-3.5 rounded-xl border text-left transition-all cursor-pointer ${
+                                            isSelected
+                                                ? 'border-indigo-500 bg-indigo-50/70 dark:bg-indigo-950/40 shadow-xs'
+                                                : 'border-slate-200/80 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-950/40 hover:border-slate-300 dark:hover:border-slate-700'
+                                        }`}
                                     >
-                                        <div className="flex-1">
+                                        <div className="flex-1 min-w-0">
                                             <div className="flex items-center gap-2">
-                                                <span className="text-xs sm:text-sm font-black text-slate-800 leading-none">{pack.name}</span>
-                                                {isSelected && <span className="text-[9px] font-black uppercase text-indigo-700 bg-indigo-100 px-2 py-0.5 rounded-md leading-none tracking-wider">Ativo</span>}
+                                                <span className="text-xs sm:text-sm font-semibold text-slate-900 dark:text-slate-100 leading-snug">
+                                                    {pack.name}
+                                                </span>
+                                                {isSelected && (
+                                                    <span className="text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 shrink-0">
+                                                        · Ativo
+                                                    </span>
+                                                )}
                                             </div>
-                                            <p className="text-[11px] text-slate-500 leading-relaxed mt-1.5 font-semibold pr-2">{pack.desc}</p>
+                                            <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed mt-1">
+                                                {pack.desc}
+                                            </p>
                                         </div>
-                                        <div className="shrink-0 bg-white/70 dark:bg-slate-900/40 p-2 rounded-2xl border border-slate-100/50 flex items-center justify-center">
+                                        <div className="shrink-0 bg-white dark:bg-slate-900 p-2 rounded-xl border border-slate-200/70 dark:border-slate-800 flex items-center justify-center">
                                             {pack.previewStyle}
                                         </div>
                                     </button>
@@ -833,30 +940,48 @@ const ModuleConfigVisual = () => {
                     </div>
 
                     {/* Quadrante 4: Tema do Sistema (Claro / Escuro) */}
-                    <div className="bg-white p-6 md:p-8 rounded-[2.5rem] border border-slate-100 shadow-sm flex flex-col space-y-6">
-                        <div className="flex items-center gap-2 pb-4 border-b border-slate-100">
-                            {theme === 'dark' ? <Moon className="text-indigo-600" size={24}/> : <Sun className="text-indigo-600" size={24}/>}
+                    <div className="bg-white dark:bg-slate-900 p-5 md:p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col space-y-5">
+                        <div className="flex items-center gap-3 pb-4 border-b border-slate-100 dark:border-slate-800">
+                            <div className="p-2 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 shrink-0">
+                                {theme === 'dark' ? <Moon size={20} /> : <Sun size={20} />}
+                            </div>
                             <div>
-                                <h3 className="text-lg font-black text-slate-800">4. Tema do Sistema</h3>
-                                <p className="text-xs text-slate-550 font-medium">Selecione o estilo visual padrão para a sua navegação permanente.</p>
+                                <h3 className="text-base md:text-lg font-bold text-slate-900 dark:text-white">
+                                    4. Tema do Sistema
+                                </h3>
+                                <p className="text-xs text-slate-500 dark:text-slate-400">
+                                    Selecione o modo de aparência padrão para a sua navegação.
+                                </p>
                             </div>
                         </div>
 
-                        <div className="grid grid-cols-2 gap-4">
+                        <div className="grid grid-cols-2 gap-3.5">
                             <button
                                 type="button"
                                 onClick={() => {
                                     setTheme('light');
                                     addToast("Modo Claro ativado permanente!", "success");
                                 }}
-                                className={`flex flex-col items-center justify-center p-6 rounded-3xl border-2 transition-all space-y-3 ${theme === 'light' ? 'border-indigo-600 bg-indigo-50/20 shadow-xs' : 'border-slate-100 bg-slate-50/20 hover:border-indigo-100 hover:bg-slate-50/50'}`}
+                                className={`flex flex-col items-center justify-center p-5 rounded-xl border transition-all space-y-2.5 cursor-pointer ${
+                                    theme === 'light'
+                                        ? 'border-indigo-500 bg-indigo-50/70 dark:bg-indigo-950/40 shadow-xs'
+                                        : 'border-slate-200/80 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-950/40 hover:border-slate-300 dark:hover:border-slate-700'
+                                }`}
                             >
-                                <div className={`p-3 rounded-2xl ${theme === 'light' ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-500'}`}>
-                                    <Sun size={24}/>
+                                <div className={`p-3 rounded-xl ${
+                                    theme === 'light'
+                                        ? 'bg-indigo-600 text-white'
+                                        : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400'
+                                }`}>
+                                    <Sun size={22} />
                                 </div>
                                 <div className="text-center">
-                                    <span className="block text-xs sm:text-sm font-black text-slate-800">Modo Claro</span>
-                                    <span className="text-[10px] text-slate-400 font-medium">Design nítido e limpo</span>
+                                    <span className="block text-xs sm:text-sm font-semibold text-slate-900 dark:text-slate-100">
+                                        Modo Claro
+                                    </span>
+                                    <span className="text-[11px] text-slate-500 dark:text-slate-400">
+                                        Design nítido e limpo
+                                    </span>
                                 </div>
                             </button>
 
@@ -866,14 +991,26 @@ const ModuleConfigVisual = () => {
                                     setTheme('dark');
                                     addToast("Modo Escuro ativado permanente!", "success");
                                 }}
-                                className={`flex flex-col items-center justify-center p-6 rounded-3xl border-2 transition-all space-y-3 ${theme === 'dark' ? 'border-indigo-600 bg-indigo-50/20 shadow-xs' : 'border-slate-100 bg-slate-50/20 hover:border-indigo-100 hover:bg-slate-50/50'}`}
+                                className={`flex flex-col items-center justify-center p-5 rounded-xl border transition-all space-y-2.5 cursor-pointer ${
+                                    theme === 'dark'
+                                        ? 'border-indigo-500 bg-indigo-50/70 dark:bg-indigo-950/40 shadow-xs'
+                                        : 'border-slate-200/80 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-950/40 hover:border-slate-300 dark:hover:border-slate-700'
+                                }`}
                             >
-                                <div className={`p-3 rounded-2xl ${theme === 'dark' ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-500'}`}>
-                                    <Moon size={24}/>
+                                <div className={`p-3 rounded-xl ${
+                                    theme === 'dark'
+                                        ? 'bg-indigo-600 text-white'
+                                        : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400'
+                                }`}>
+                                    <Moon size={22} />
                                 </div>
                                 <div className="text-center">
-                                    <span className="block text-xs sm:text-sm font-black text-slate-800">Modo Escuro</span>
-                                    <span className="text-[10px] text-slate-400 font-medium">Atmosfera elegante e noturna</span>
+                                    <span className="block text-xs sm:text-sm font-semibold text-slate-900 dark:text-slate-100">
+                                        Modo Escuro
+                                    </span>
+                                    <span className="text-[11px] text-slate-500 dark:text-slate-400">
+                                        Atmosfera confortável à noite
+                                    </span>
                                 </div>
                             </button>
                         </div>

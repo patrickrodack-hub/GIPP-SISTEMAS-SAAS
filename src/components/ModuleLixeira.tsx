@@ -60,9 +60,50 @@ const ModuleLixeira = () => {
     const handleHardDelete = (item) => { setConfirmDialog({ isOpen: true, title: "Exclusão Permanente", message: "Ação irreversível.", confirmText: "Apagar", onConfirm: async () => { try { await deleteDoc(doc(dbFirestore, 'artifacts', appId, 'public', 'data', item._collection_key, item.id)); logAction('EXCLUSÃO_PERMANENTE', `Apagou definitivamente da lixeira: ${item.nome || item.titulo || item.descricao || 'Registro'}`, item._collection_key, item.id); addToast("Apagado.", "success"); } catch(e) { addToast("Erro.", "error"); } } }); };
 
     return (
-        <div className="h-full flex flex-col space-y-6 animate-entrance">
-            <h2 className="text-3xl font-black text-slate-800 text-gradient flex items-center gap-3"><Trash2 size={32} className="text-rose-500"/> Lixeira</h2>
-            <div className="flex-1 overflow-hidden"><GenericTable title="" type="lixeira" data={trashItems} showDeleted={true} columns={[{header:'Tipo', key:'_type_label'}, {header:'Nome', key:'nome', render: i => i.nome || i.titulo || i.descricao || 'Item'}]} customActions={(item) => (<><button onClick={() => handleRestore(item)} className="p-2.5 text-emerald-500 rounded-xl" title="Restaurar"><RestoreIcon size={18}/></button><button onClick={() => handleHardDelete(item)} className="p-2.5 text-rose-500 rounded-xl" title="Apagar"><X size={18}/></button></>)} /></div>
+        <div className="h-full flex flex-col space-y-5 animate-entrance">
+            <div className="flex flex-wrap justify-between items-center gap-4 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs">
+                <div className="flex items-center gap-3.5">
+                    <div className="w-12 h-12 rounded-xl bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 border border-rose-200/60 dark:border-rose-800/60 flex items-center justify-center shrink-0">
+                        <Trash2 size={24}/>
+                    </div>
+                    <div>
+                        <h2 className="text-2xl font-bold text-slate-900 dark:text-slate-100 tracking-tight">Lixeira</h2>
+                        <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 tabular-nums">
+                            Registros removidos disponíveis para restauração · {trashItems.length} {trashItems.length === 1 ? 'item' : 'itens'}
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div className="flex-1 overflow-hidden">
+                <GenericTable
+                    title=""
+                    type="lixeira"
+                    data={trashItems}
+                    showDeleted={true}
+                    columns={[
+                        {header:'Tipo', key:'_type_label', render: i => <span className="text-xs font-medium text-slate-600 dark:text-slate-400 capitalize">{i._type_label}</span>},
+                        {header:'Nome', key:'nome', render: i => <span className="font-semibold text-slate-900 dark:text-slate-100">{i.nome || i.titulo || i.descricao || 'Item'}</span>}
+                    ]}
+                    customActions={(item) => (
+                        <div className="flex items-center gap-1.5">
+                            <button
+                                onClick={() => handleRestore(item)}
+                                className="p-2 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/60 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 transition-colors cursor-pointer"
+                                title="Restaurar"
+                            >
+                                <RestoreIcon size={16}/>
+                            </button>
+                            <button
+                                onClick={() => handleHardDelete(item)}
+                                className="p-2 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/60 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 transition-colors cursor-pointer"
+                                title="Apagar Permanentemente"
+                            >
+                                <X size={16}/>
+                            </button>
+                        </div>
+                    )}
+                />
+            </div>
         </div>
     );
 };

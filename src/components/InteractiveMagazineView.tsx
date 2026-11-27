@@ -1700,7 +1700,7 @@ export const InteractiveMagazineView: React.FC<InteractiveMagazineViewProps> = (
                   : 'bg-white/80 hover:bg-white text-slate-800 border border-slate-300/70'
               }`}
             >
-              <Volume2 size={12} className={isPlayingThis ? 'animate-bounce' : ''} />
+              <Volume2 size={12} className={isPlayingThis ? '' : ''} />
               <span>{isPlayingThis ? 'Ouvindo...' : 'Ouvir Quadro'}</span>
             </button>
           )}
@@ -1738,13 +1738,13 @@ export const InteractiveMagazineView: React.FC<InteractiveMagazineViewProps> = (
     return (
       <div id="interactive_magazine_loader" className="flex flex-col items-center justify-center min-h-[500px] w-full bg-slate-50/50 p-8 text-center animate-fadeIn font-sans">
         <div className="relative mb-6">
-          <div className="absolute inset-0 rounded-full border-4 border-emerald-100/50 animate-ping opacity-75"></div>
+          <div className="absolute inset-0 rounded-full border-4 border-emerald-100/50 opacity-75"></div>
           <div className="w-16 h-16 border-4 border-emerald-100 border-t-emerald-600 rounded-full animate-spin relative z-10"></div>
           <div className="absolute inset-0 flex items-center justify-center z-20">
-            <Sparkles className="text-emerald-500 animate-pulse" size={20} />
+            <Sparkles className="text-emerald-500" size={20} />
           </div>
         </div>
-        <h4 className="font-['Outfit'] font-extrabold text-lg text-slate-800 tracking-tight mb-2 animate-pulse">
+        <h4 className="font-['Outfit'] font-extrabold text-lg text-slate-800 tracking-tight mb-2">
           Diagramando Páginas da Revista de Estudo Bíblico
         </h4>
         <p className="text-xs font-semibold text-slate-500 max-w-md leading-relaxed mx-auto">
@@ -1760,7 +1760,7 @@ export const InteractiveMagazineView: React.FC<InteractiveMagazineViewProps> = (
       {/* 1. CAPA OFICIAL DA REVISTA INTERATIVA */}
       <div
         id="ebd-section-header"
-        className={`relative rounded-[2.5rem] overflow-hidden bg-gradient-to-br from-slate-900 via-emerald-950 to-slate-950 text-white shadow-2xl border transition-all ${
+        className={`relative rounded-2xl overflow-hidden bg-gradient-to-br from-slate-900 via-emerald-950 to-slate-950 text-white shadow-2xl border transition-all ${
           activeAudioSectionId === 'section-header'
             ? 'border-emerald-400 ring-4 ring-emerald-400/40'
             : 'border-white/10'
@@ -1888,7 +1888,7 @@ export const InteractiveMagazineView: React.FC<InteractiveMagazineViewProps> = (
       </div>
 
       {/* 2. SUMÁRIO INTERATIVO DAS PÁGINAS DA REVISTA */}
-      <div className="bg-white rounded-[2rem] border border-slate-200/90 p-6 sm:p-8 shadow-xs space-y-5">
+      <div className="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-8 shadow-xs space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
           <div className="flex items-center gap-2.5">
             <span className="p-2 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200">
@@ -1958,7 +1958,7 @@ export const InteractiveMagazineView: React.FC<InteractiveMagazineViewProps> = (
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div
           id="ebd-section-golden"
-          className={`bg-gradient-to-br from-amber-50 to-amber-100/50 p-7 sm:p-8 rounded-[2rem] border shadow-sm relative overflow-hidden transition-all ${
+          className={`bg-gradient-to-br from-amber-50 to-amber-100/50 p-7 sm:p-8 rounded-2xl border shadow-sm relative overflow-hidden transition-all ${
             activeAudioSectionId === 'section-golden'
               ? 'border-amber-500 ring-4 ring-amber-400/50'
               : 'border-amber-200/80'
@@ -1997,7 +1997,7 @@ export const InteractiveMagazineView: React.FC<InteractiveMagazineViewProps> = (
 
         <div
           id="ebd-section-truth"
-          className={`bg-gradient-to-br from-emerald-50 to-teal-50/60 p-7 sm:p-8 rounded-[2rem] border shadow-sm relative overflow-hidden transition-all ${
+          className={`bg-gradient-to-br from-emerald-50 to-teal-50/60 p-7 sm:p-8 rounded-2xl border shadow-sm relative overflow-hidden transition-all ${
             activeAudioSectionId === 'section-truth'
               ? 'border-emerald-500 ring-4 ring-emerald-400/50'
               : 'border-emerald-200/80'
@@ -2102,7 +2102,7 @@ export const InteractiveMagazineView: React.FC<InteractiveMagazineViewProps> = (
       {/* LEITURA BÍBLICA EM CLASSE */}
       <div
         id="ebd-section-bible"
-        className={`bg-[#FAF5ED] rounded-[2.5rem] border p-7 md:p-9 shadow-inner relative transition-all ${
+        className={`bg-[#FAF5ED] rounded-2xl border p-7 md:p-9 shadow-inner relative transition-all ${
           activeAudioSectionId === 'section-bible'
             ? 'border-amber-600 ring-4 ring-amber-500/40'
             : 'border-[#E3DAC9]'
@@ -2141,7 +2141,7 @@ export const InteractiveMagazineView: React.FC<InteractiveMagazineViewProps> = (
       {/* INTRODUÇÃO COMPLETA DA LIÇÃO */}
       <div
         id="ebd-section-intro"
-        className={`space-y-4 bg-white p-7 md:p-10 rounded-[2.5rem] border shadow-xs transition-all ${
+        className={`space-y-4 bg-white p-7 md:p-10 rounded-2xl border shadow-xs transition-all ${
           activeAudioSectionId === 'section-intro'
             ? 'border-emerald-500 ring-4 ring-emerald-400/40'
             : 'border-slate-200/90'
@@ -2177,7 +2177,7 @@ export const InteractiveMagazineView: React.FC<InteractiveMagazineViewProps> = (
       {/* FUNDAMENTAÇÃO DOUTRINÁRIA CGADB / CPAD */}
       <div
         id="ebd-section-doctrinal"
-        className={`bg-gradient-to-br from-indigo-950 via-slate-900 to-indigo-950 text-white p-7 md:p-9 rounded-[2.5rem] shadow-xl border space-y-4 transition-all ${
+        className={`bg-gradient-to-br from-indigo-950 via-slate-900 to-indigo-950 text-white p-7 md:p-9 rounded-2xl shadow-xl border space-y-4 transition-all ${
           activeAudioSectionId === 'section-doctrinal'
             ? 'border-amber-400 ring-4 ring-amber-400/40'
             : 'border-indigo-800/60'
@@ -2257,7 +2257,7 @@ export const InteractiveMagazineView: React.FC<InteractiveMagazineViewProps> = (
         {/* Corpo Principal do Tópico */}
         <div
           id={`ebd-section-topic-${topicIndex}`}
-          className={`bg-white p-7 sm:p-9 md:p-11 rounded-[2.5rem] border shadow-xs space-y-7 relative overflow-hidden transition-all ${
+          className={`bg-white p-7 sm:p-9 md:p-11 rounded-2xl border shadow-xs space-y-7 relative overflow-hidden transition-all ${
             activeAudioSectionId === `section-topic-${topicIndex}`
               ? 'border-emerald-500 ring-4 ring-emerald-400/40'
               : 'border-slate-200/90'
@@ -2505,7 +2505,7 @@ export const InteractiveMagazineView: React.FC<InteractiveMagazineViewProps> = (
       {parsedMagazine.application.length > 0 && (
         <div
           id="ebd-section-application"
-          className={`bg-white p-7 md:p-10 rounded-[2.5rem] border shadow-xs space-y-5 transition-all ${
+          className={`bg-white p-7 md:p-10 rounded-2xl border shadow-xs space-y-5 transition-all ${
             activeAudioSectionId === 'section-application'
               ? 'border-emerald-500 ring-4 ring-emerald-400/40'
               : 'border-emerald-200/80'
@@ -2541,7 +2541,7 @@ export const InteractiveMagazineView: React.FC<InteractiveMagazineViewProps> = (
       {/* CONCLUSÃO PASTORAL */}
       <div
         id="ebd-section-conclusion"
-        className={`bg-gradient-to-br from-emerald-900 to-emerald-950 text-white p-8 md:p-11 rounded-[2.5rem] shadow-xl border relative transition-all ${
+        className={`bg-gradient-to-br from-emerald-900 to-emerald-950 text-white p-8 md:p-11 rounded-2xl shadow-xl border relative transition-all ${
           activeAudioSectionId === 'section-conclusion'
             ? 'border-emerald-300 ring-4 ring-emerald-400/50'
             : 'border-emerald-800'
@@ -2571,7 +2571,7 @@ export const InteractiveMagazineView: React.FC<InteractiveMagazineViewProps> = (
 
       {/* QUESTIONÁRIO / HORA DA REVISÃO */}
       {parsedMagazine.quiz.length > 0 && (
-        <div className="bg-white rounded-[2.5rem] border border-indigo-200/80 p-7 md:p-10 shadow-xs space-y-6">
+        <div className="bg-white rounded-2xl border border-indigo-200/80 p-7 md:p-10 shadow-xs space-y-6">
           <div>
             <span className="text-xs font-black uppercase tracking-widest text-indigo-700 flex items-center gap-1.5 mb-1">
               <HelpCircle size={14} /> Hora da Revisão & Fixação Pedagógica
@@ -2614,7 +2614,7 @@ export const InteractiveMagazineView: React.FC<InteractiveMagazineViewProps> = (
       )}
 
       {/* DIÁRIO DE ANOTAÇÕES DO PROFESSOR / ALUNO */}
-      <div className="bg-white rounded-[2.5rem] border border-slate-200/80 p-7 md:p-10 shadow-xs space-y-4">
+      <div className="bg-white rounded-2xl border border-slate-200/80 p-7 md:p-10 shadow-xs space-y-4">
         <h4 className="text-base font-black text-slate-800 flex items-center gap-2">
           <BookOpenText size={20} className="text-emerald-600" /> Diário de Estudo & Apontamentos da Aula
         </h4>
@@ -2687,7 +2687,7 @@ export const InteractiveMagazineView: React.FC<InteractiveMagazineViewProps> = (
                 onClick={handleToggleInlineVerseAudio}
                 className={`p-2 rounded-xl transition cursor-pointer ${
                   inlineVerseAudioPlaying
-                    ? 'bg-amber-400 text-slate-950 font-black animate-pulse'
+                    ? 'bg-amber-400 text-slate-950 font-black'
                     : 'bg-white/10 hover:bg-white/20 text-white'
                 }`}
                 title="Ouvir versículo"
@@ -2859,7 +2859,7 @@ export const InteractiveMagazineView: React.FC<InteractiveMagazineViewProps> = (
                   : 'bg-white/10 hover:bg-white/20 text-white border-white/10'
               }`}
             >
-              <Headphones size={14} className={audioNarration.isPlaying ? 'animate-bounce' : 'text-amber-400'} />
+              <Headphones size={14} className={audioNarration.isPlaying ? '' : 'text-amber-400'} />
               <span className="hidden sm:inline">{audioNarration.isPlaying ? 'Ouvindo...' : 'Ouvir Áudio'}</span>
             </button>
 
@@ -3586,7 +3586,7 @@ export const InteractiveMagazineView: React.FC<InteractiveMagazineViewProps> = (
                 : 'bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border-emerald-200'
             }`}
           >
-            <Headphones size={13} className={audioNarration.isPlaying ? 'animate-bounce text-white' : 'text-emerald-700'} />
+            <Headphones size={13} className={audioNarration.isPlaying ? 'text-white' : 'text-emerald-700'} />
             <span>{audioNarration.isPlaying ? 'Ouvindo Revista...' : 'Ouvir em Áudio'}</span>
           </button>
 
@@ -3648,7 +3648,7 @@ export const InteractiveMagazineView: React.FC<InteractiveMagazineViewProps> = (
           <div className="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-3">
             <div className="flex items-center gap-3 w-full md:w-auto">
               <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white font-black shrink-0 shadow-md">
-                <Headphones size={20} className={audioNarration.isPlaying ? 'animate-pulse' : ''} />
+                <Headphones size={20} className={audioNarration.isPlaying ? '' : ''} />
               </div>
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2 flex-wrap">
@@ -3863,7 +3863,7 @@ export const InteractiveMagazineView: React.FC<InteractiveMagazineViewProps> = (
       <div ref={magazineScrollRef} className="flex-1 overflow-y-auto relative">
         {activeTab === 'custom_input' ? (
           <div className="max-w-4xl mx-auto px-4 py-8 sm:px-6 md:py-10 space-y-6">
-            <div className="bg-gradient-to-br from-indigo-950 via-slate-900 to-indigo-900 text-white rounded-[2rem] p-6 sm:p-8 md:p-10 shadow-xl border border-indigo-700/50 space-y-4">
+            <div className="bg-gradient-to-br from-indigo-950 via-slate-900 to-indigo-900 text-white rounded-2xl p-6 sm:p-8 md:p-10 shadow-xl border border-indigo-700/50 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <span className="text-xs font-black uppercase tracking-wider text-indigo-300 flex items-center gap-2">
                   <FileEdit size={15} /> Gerador Editorial de Revista Interativa (100% do Conteúdo)
@@ -3885,7 +3885,7 @@ export const InteractiveMagazineView: React.FC<InteractiveMagazineViewProps> = (
               </div>
             </div>
 
-            <div className="bg-white rounded-[2rem] border border-slate-200 shadow-sm p-6 sm:p-8 space-y-4">
+            <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100">
                 <div className="flex items-center gap-2">
                   <FileText size={18} className="text-indigo-600" />
@@ -3978,7 +3978,7 @@ export const InteractiveMagazineView: React.FC<InteractiveMagazineViewProps> = (
         ) : activeTab === 'online_source' ? (
           <div className="max-w-5xl mx-auto px-4 py-6 sm:px-6 md:py-8 space-y-6">
             {/* Banner do Portal https://escolabiblicadominical.org */}
-            <div className="bg-gradient-to-br from-amber-950 via-slate-900 to-emerald-950 text-white rounded-[2rem] p-6 sm:p-8 shadow-xl border border-amber-500/30 space-y-4">
+            <div className="bg-gradient-to-br from-amber-950 via-slate-900 to-emerald-950 text-white rounded-2xl p-6 sm:p-8 shadow-xl border border-amber-500/30 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5">
                   <span className="p-2.5 rounded-xl bg-amber-500/20 text-amber-300 border border-amber-400/30">

@@ -1891,7 +1891,7 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                 </div>
                 <div className="flex items-center gap-2">
                     <span className="bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-3.5 py-1.5 rounded-2xl text-xs font-extrabold flex items-center gap-1.5">
-                        <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
                         SaaS Ativo
                     </span>
                 </div>
@@ -1927,23 +1927,23 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                 </div>
             </div>
 
-            <div className="glass-modern p-6 md:p-10 rounded-[2.5rem] flex-1 overflow-y-auto custom-scrollbar border border-slate-200/80 shadow-md relative bg-white/70 backdrop-blur-md">
+            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 md:p-10 rounded-2xl flex-1 overflow-y-auto custom-scrollbar shadow-md relative">
                 
                 {/* === ABA: DASHBOARD === */}
                 {tab === 'dashboard' && (
                     <div className="space-y-8 animate-fadeIn">
                         <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-                            <div className="bg-white p-6 rounded-3xl shadow-sm border border-slate-200 border-l-4 border-l-blue-500">
-                                <h3 className="text-4xl font-black text-slate-800">{totalClientes}</h3>
-                                <p className="text-xs font-bold text-slate-500 uppercase tracking-widest mt-1">Igrejas Registadas</p>
+                            <div className="bg-white dark:bg-slate-900 p-6 rounded-3xl shadow-sm border border-slate-200 dark:border-slate-800 border-l-4 border-l-blue-500">
+                                <h3 className="text-4xl font-black text-slate-800 dark:text-slate-100">{totalClientes}</h3>
+                                <p className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mt-1">Igrejas Registadas</p>
                             </div>
-                            <div className="bg-white p-6 rounded-3xl shadow-sm border border-slate-200 border-l-4 border-l-emerald-500">
-                                <h3 className="text-4xl font-black text-emerald-600">{clientesAtivos}</h3>
-                                <p className="text-xs font-bold text-slate-500 uppercase tracking-widest mt-1">Ativas / Em Dia</p>
+                            <div className="bg-white dark:bg-slate-900 p-6 rounded-3xl shadow-sm border border-slate-200 dark:border-slate-800 border-l-4 border-l-emerald-500">
+                                <h3 className="text-4xl font-black text-emerald-600 dark:text-emerald-400">{clientesAtivos}</h3>
+                                <p className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mt-1">Ativas / Em Dia</p>
                             </div>
-                            <div className="bg-white p-6 rounded-3xl shadow-sm border border-slate-200 border-l-4 border-l-rose-500">
-                                <h3 className="text-4xl font-black text-rose-600">{clientesBloqueados}</h3>
-                                <p className="text-xs font-bold text-slate-500 uppercase tracking-widest mt-1">Bloqueadas (Inadimplentes)</p>
+                            <div className="bg-white dark:bg-slate-900 p-6 rounded-3xl shadow-sm border border-slate-200 dark:border-slate-800 border-l-4 border-l-rose-500">
+                                <h3 className="text-4xl font-black text-rose-600 dark:text-rose-400">{clientesBloqueados}</h3>
+                                <p className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mt-1">Bloqueadas (Inadimplentes)</p>
                             </div>
                             <div className="bg-gradient-to-br from-indigo-600 to-purple-700 p-6 rounded-3xl shadow-lg shadow-indigo-500/20 text-white relative overflow-hidden">
                                 <DollarSign className="absolute right-[-10px] bottom-[-10px] opacity-20 transform scale-150" size={100}/>
@@ -1952,11 +1952,11 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                             </div>
                         </div>
 
-                        <div className="bg-white rounded-3xl border border-slate-200 shadow-sm p-6">
-                            <h3 className="font-bold text-lg text-slate-800 flex items-center gap-2 mb-6"><Activity size={20} className="text-indigo-500"/> Status Operacional das Instâncias</h3>
+                        <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm p-6">
+                            <h3 className="font-bold text-lg text-slate-800 dark:text-slate-100 flex items-center gap-2 mb-6"><Activity size={20} className="text-indigo-500"/> Status Operacional das Instâncias</h3>
                             <div className="overflow-x-auto">
                                 <table className="w-full text-left text-sm">
-                                    <thead className="bg-slate-50 text-[10px] uppercase font-bold text-slate-500 tracking-wider">
+                                    <thead className="bg-slate-50 dark:bg-slate-800/50 text-[10px] uppercase font-bold text-slate-500 dark:text-slate-400 tracking-wider">
                                         <tr>
                                             <th className="p-3 rounded-tl-xl">Igreja (App ID)</th>
                                             <th className="p-3">Plano Atual</th>
@@ -1964,22 +1964,22 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                                             <th className="p-3 rounded-tr-xl">Liberado Por</th>
                                         </tr>
                                     </thead>
-                                    <tbody className="divide-y divide-slate-100">
+                                    <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                                         {tenants.map(t => (
-                                            <tr key={t.id} className="hover:bg-slate-50">
+                                            <tr key={t.id} className="hover:bg-slate-50 dark:hover:bg-slate-800">
                                                 <td className="p-3">
-                                                    <span className="font-bold text-slate-800 block">{t.nome}</span>
+                                                    <span className="font-bold text-slate-800 dark:text-slate-100 block">{t.nome}</span>
                                                     <span className="text-[10px] text-slate-400 font-mono">{t.id}</span>
                                                 </td>
                                                 <td className="p-3">
-                                                    <span className="bg-slate-100 text-slate-600 px-2 py-1 rounded text-[10px] font-black uppercase tracking-wider">{(t.plano || 'avancado').toUpperCase()}</span>
+                                                    <span className="bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 px-2 py-1 rounded text-[10px] font-black uppercase tracking-wider">{(t.plano || 'avancado').toUpperCase()}</span>
                                                 </td>
                                                 <td className="p-3">
-                                                    <span className={`px-2 py-1 rounded text-[10px] font-black uppercase tracking-wider ${t.licenca_status === 'bloqueado' ? 'bg-rose-100 text-rose-600' : 'bg-emerald-100 text-emerald-600'}`}>
+                                                    <span className={`px-2 py-1 rounded text-[10px] font-black uppercase tracking-wider ${t.licenca_status === 'bloqueado' ? 'bg-rose-100 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400' : 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400'}`}>
                                                         {t.licenca_status === 'bloqueado' ? 'Bloqueado' : 'Ativo'}
                                                     </span>
                                                 </td>
-                                                <td className="p-3 text-xs font-bold text-slate-600 flex items-center gap-2">
+                                                <td className="p-3 text-xs font-bold text-slate-600 dark:text-slate-300 flex items-center gap-2">
                                                     {t.licenca_status === 'bloqueado' ? '-' : (
                                                         t.liberado_por === 'sistema_pix' 
                                                             ? <><Zap size={14} className="text-amber-500"/> Auto (PIX)</>
@@ -1994,23 +1994,23 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                         </div>
 
                         {/* === NOVA VISUALIZAÇÃO: MATRIZ DE MÓDULOS DOS PLANOS === */}
-                        <div className="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 mt-6">
-                            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 border-b border-slate-100 pb-4">
+                        <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 mt-6">
+                            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 border-b border-slate-100 dark:border-slate-800 pb-4">
                                 <div>
-                                    <h3 className="font-bold text-lg text-slate-800 flex items-center gap-2 font-black tracking-tight">
-                                        <Layers size={20} className="text-indigo-600"/>
+                                    <h3 className="font-bold text-lg text-slate-800 dark:text-slate-100 flex items-center gap-2 font-black tracking-tight">
+                                        <Layers size={20} className="text-indigo-600 dark:text-indigo-400"/>
                                         Matriz de Ativação de Módulos (SaaS)
                                     </h3>
                                     <p className="text-slate-400 text-xs mt-1 font-semibold">Visão panorâmica da liberação de recursos de acordo com a categoria de plano assinada.</p>
                                 </div>
-                                <div className="text-xs font-bold text-slate-500 bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5">
-                                    Total de Módulos Cadastrados: <span className="text-indigo-600 font-extrabold">{allModulesList.length}</span>
+                                <div className="text-xs font-bold text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-xl px-4 py-2.5">
+                                    Total de Módulos Cadastrados: <span className="text-indigo-600 dark:text-indigo-400 font-extrabold">{allModulesList.length}</span>
                                 </div>
                             </div>
 
                             <div className="overflow-x-auto">
                                 <table className="w-full text-left text-sm">
-                                    <thead className="bg-slate-50 text-[10px] uppercase font-bold text-slate-500 tracking-wider">
+                                    <thead className="bg-slate-50 dark:bg-slate-800/50 text-[10px] uppercase font-bold text-slate-500 dark:text-slate-400 tracking-wider">
                                         <tr>
                                             <th className="p-3.5 rounded-tl-xl w-1/2">Funcionalidade / Módulo</th>
                                             <th className="p-3.5 text-center">Plano BÁSICO</th>
@@ -2018,47 +2018,47 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                                             <th className="p-3.5 text-center rounded-tr-xl">Plano AVANÇADO</th>
                                         </tr>
                                     </thead>
-                                    <tbody className="divide-y divide-slate-100">
+                                    <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                                         {allModulesList.map(mod => {
                                             const hasBasico = planosConfig.basico?.includes(mod.id);
                                             const hasStandard = planosConfig.standard?.includes(mod.id);
                                             const hasAvancado = planosConfig.avancado?.includes(mod.id);
 
                                             return (
-                                                <tr key={mod.id} className="hover:bg-slate-50/50 transition-colors">
+                                                <tr key={mod.id} className="hover:bg-slate-50/50 dark:hover:bg-slate-800 transition-colors">
                                                     <td className="p-3.5">
-                                                        <span className="font-extrabold text-slate-800 block">{mod.label}</span>
+                                                        <span className="font-extrabold text-slate-800 dark:text-slate-100 block">{mod.label}</span>
                                                         <span className="text-[10px] text-slate-400 font-mono">id: {mod.id}</span>
                                                     </td>
                                                     <td className="p-3.5 text-center">
                                                         {hasBasico ? (
-                                                            <span className="inline-flex items-center justify-center bg-emerald-50 text-emerald-600 p-1.5 rounded-full border border-emerald-200 shadow-xs">
+                                                            <span className="inline-flex items-center justify-center bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 p-1.5 rounded-full border border-emerald-200 dark:border-emerald-800/70 shadow-xs">
                                                                 <Check size={14} strokeWidth={3}/>
                                                             </span>
                                                         ) : (
-                                                            <span className="inline-flex items-center justify-center bg-slate-50 text-slate-300 p-1.5 rounded-full border border-slate-100">
+                                                            <span className="inline-flex items-center justify-center bg-slate-50 dark:bg-slate-800/50 text-slate-300 p-1.5 rounded-full border border-slate-100 dark:border-slate-800">
                                                                 <X size={12} strokeWidth={3}/>
                                                             </span>
                                                         )}
                                                     </td>
                                                     <td className="p-3.5 text-center">
                                                         {hasStandard ? (
-                                                            <span className="inline-flex items-center justify-center bg-emerald-50 text-emerald-600 p-1.5 rounded-full border border-emerald-200 shadow-xs">
+                                                            <span className="inline-flex items-center justify-center bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 p-1.5 rounded-full border border-emerald-200 dark:border-emerald-800/70 shadow-xs">
                                                                 <Check size={14} strokeWidth={3}/>
                                                             </span>
                                                         ) : (
-                                                            <span className="inline-flex items-center justify-center bg-slate-50 text-slate-300 p-1.5 rounded-full border border-slate-100">
+                                                            <span className="inline-flex items-center justify-center bg-slate-50 dark:bg-slate-800/50 text-slate-300 p-1.5 rounded-full border border-slate-100 dark:border-slate-800">
                                                                 <X size={12} strokeWidth={3}/>
                                                             </span>
                                                         )}
                                                     </td>
                                                     <td className="p-3.5 text-center">
                                                         {hasAvancado ? (
-                                                            <span className="inline-flex items-center justify-center bg-emerald-50 text-emerald-600 p-1.5 rounded-full border border-emerald-200 shadow-xs">
+                                                            <span className="inline-flex items-center justify-center bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 p-1.5 rounded-full border border-emerald-200 dark:border-emerald-800/70 shadow-xs">
                                                                 <Check size={14} strokeWidth={3}/>
                                                             </span>
                                                         ) : (
-                                                            <span className="inline-flex items-center justify-center bg-slate-50 text-slate-300 p-1.5 rounded-full border border-slate-100">
+                                                            <span className="inline-flex items-center justify-center bg-slate-50 dark:bg-slate-800/50 text-slate-300 p-1.5 rounded-full border border-slate-100 dark:border-slate-800">
                                                                 <X size={12} strokeWidth={3}/>
                                                             </span>
                                                         )}
@@ -2078,15 +2078,15 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                     <div className="space-y-6 animate-fadeIn">
                         {/* BANNER DE DIAGNÓSTICO DE NUVEM GOOGLE / RESILIÊNCIA */}
                         {cloudDiagnosis?.isSuspended && (
-                            <div className="bg-gradient-to-r from-amber-500/10 via-amber-50 to-orange-50 p-6 rounded-3xl border-2 border-amber-300 shadow-sm space-y-3">
+                            <div className="bg-gradient-to-r from-amber-500/10 via-amber-50 to-orange-50 p-6 rounded-3xl border-2 border-amber-300 dark:border-amber-800/70 shadow-sm space-y-3">
                                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                                     <div className="flex items-center gap-3">
                                         <div className="p-2.5 bg-amber-500 text-white rounded-2xl shadow-sm">
                                             <AlertTriangle size={24}/>
                                         </div>
                                         <div>
-                                            <h4 className="font-black text-amber-900 text-sm sm:text-base tracking-tight">Status da Nuvem: Projeto Google Cloud Suspenso (CONSUMER_SUSPENDED)</h4>
-                                            <p className="text-xs text-amber-800 font-medium mt-0.5">Seus dados NÃO foram perdidos: eles estão resguardados na nuvem e no cache do servidor local.</p>
+                                            <h4 className="font-black text-amber-900 dark:text-amber-200 text-sm sm:text-base tracking-tight">Status da Nuvem: Projeto Google Cloud Suspenso (CONSUMER_SUSPENDED)</h4>
+                                            <p className="text-xs text-amber-800 dark:text-amber-300 font-medium mt-0.5">Seus dados NÃO foram perdidos: eles estão resguardados na nuvem e no cache do servidor local.</p>
                                         </div>
                                     </div>
                                     <button
@@ -2098,9 +2098,9 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                                         {isRecheckingCloud ? "Verificando..." : "Reverificar Nuvem"}
                                     </button>
                                 </div>
-                                <div className="bg-white/80 backdrop-blur-xs p-4 rounded-2xl border border-amber-200 text-xs text-amber-900 space-y-2 leading-relaxed">
+                                <div className="bg-white/80 dark:bg-slate-900 backdrop-blur-xs p-4 rounded-2xl border border-amber-200 dark:border-amber-800/70 text-xs text-amber-900 dark:text-amber-200 space-y-2 leading-relaxed">
                                     <p>
-                                        <strong>Motivo Técnico:</strong> A API Google Firestore retornou <code className="bg-amber-100 px-1.5 py-0.5 rounded font-mono text-[11px]">Permission denied: Consumer 'projects/gipp-sistemas' has been suspended</code>. Isso ocorre quando a conta faturada no Google Cloud / Firebase atinge limite de teste ou necessita de confirmação cadastral no console.
+                                        <strong>Motivo Técnico:</strong> A API Google Firestore retornou <code className="bg-amber-100 dark:bg-amber-950/60 px-1.5 py-0.5 rounded font-mono text-[11px]">Permission denied: Consumer 'projects/gipp-sistemas' has been suspended</code>. Isso ocorre quando a conta faturada no Google Cloud / Firebase atinge limite de teste ou necessita de confirmação cadastral no console.
                                     </p>
                                     <p>
                                         <strong>Proteção de Contingência Ativada:</strong> O GIPP acionou a camada de persistência local contínua no servidor. Todas as igrejas cadastradas continuam acessíveis abaixo e você pode alternar livremente entre os bancos de dados.
@@ -2109,12 +2109,12 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                             </div>
                         )}
 
-                        <div className="bg-indigo-50 p-6 rounded-3xl border border-indigo-100 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                        <div className="bg-indigo-50 dark:bg-indigo-950/40 p-6 rounded-3xl border border-indigo-100 dark:border-indigo-800/70 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                             <div className="flex items-start gap-3">
                                 <Info size={24} className="text-indigo-500 mt-1 shrink-0"/>
                                 <div>
-                                    <h4 className="font-black text-indigo-800 text-sm uppercase tracking-widest mb-1">Controle de Módulos e Bancos Separados</h4>
-                                    <p className="text-xs text-indigo-700 leading-relaxed font-medium">Cada igreja cadastrada possui banco de dados particionado pelo seu App ID. Use o botão <strong>"Acessar Banco"</strong> para entrar diretamente no sistema da congregação desejada.</p>
+                                    <h4 className="font-black text-indigo-800 dark:text-indigo-300 text-sm uppercase tracking-widest mb-1">Controle de Módulos e Bancos Separados</h4>
+                                    <p className="text-xs text-indigo-700 dark:text-indigo-300 leading-relaxed font-medium">Cada igreja cadastrada possui banco de dados particionado pelo seu App ID. Use o botão <strong>"Acessar Banco"</strong> para entrar diretamente no sistema da congregação desejada.</p>
                                 </div>
                             </div>
                             <div className="flex flex-wrap items-center gap-2 shrink-0">
@@ -2126,14 +2126,14 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                                 </button>
                                 <button
                                     onClick={handleExportAllTenantsBackup}
-                                    className="px-4 py-2.5 bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 rounded-2xl text-xs font-bold shadow-xs transition-all flex items-center gap-2 cursor-pointer"
+                                    className="px-4 py-2.5 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-800 rounded-2xl text-xs font-bold shadow-xs transition-all flex items-center gap-2 cursor-pointer"
                                     title="Exportar arquivo JSON com os dados e identificadores de todas as igrejas"
                                 >
                                     <Download size={16}/> Backup Geral JSON
                                 </button>
                                 <button
                                     onClick={checkCloudAndFetchTenants}
-                                    className="p-2.5 bg-white hover:bg-slate-100 text-slate-600 border border-slate-200 rounded-2xl shadow-xs transition-all cursor-pointer"
+                                    className="p-2.5 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-xs transition-all cursor-pointer"
                                     title="Recarregar Lista de Igrejas"
                                 >
                                     <RefreshCw size={16}/>
@@ -2141,7 +2141,7 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                             </div>
                         </div>
 
-                        <div className="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
+                        <div className="bg-white dark:bg-slate-900 rounded-3xl shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden">
                             <table className="w-full text-left text-sm">
                                 <thead className="bg-slate-900 text-slate-400 font-bold uppercase text-[10px] tracking-wider">
                                     <tr>
@@ -2152,31 +2152,31 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                                         <th className="p-4 text-center">Ações e Acesso ao Banco</th>
                                     </tr>
                                 </thead>
-                                <tbody className="divide-y divide-slate-100">
+                                <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                                     {tenants.map(t => {
                                         const isCurrentActive = (appId === t.id);
                                         return (
-                                            <tr key={t.id} className={`transition-colors ${isCurrentActive ? 'bg-indigo-50/50 hover:bg-indigo-50' : 'hover:bg-slate-50'}`}>
+                                            <tr key={t.id} className={`transition-colors ${isCurrentActive ? 'bg-indigo-50/50 dark:bg-indigo-950/40 hover:bg-indigo-50 dark:hover:bg-indigo-950/60' : 'hover:bg-slate-50 dark:hover:bg-slate-800'}`}>
                                                 <td className="p-4 font-mono text-xs">
                                                     <div className="flex items-center gap-2">
-                                                        <span className="font-bold text-indigo-700">{t.id}</span>
+                                                        <span className="font-bold text-indigo-700 dark:text-indigo-300">{t.id}</span>
                                                         {isCurrentActive && (
-                                                            <span className="px-2 py-0.5 bg-emerald-100 text-emerald-800 text-[10px] font-black rounded-full uppercase tracking-wider">
+                                                            <span className="px-2 py-0.5 bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 text-[10px] font-black rounded-full uppercase tracking-wider">
                                                                 Ativa Agora
                                                             </span>
                                                         )}
                                                     </div>
                                                 </td>
                                                 <td className="p-4">
-                                                    <span className="font-bold block text-slate-800">{t.nome}</span>
-                                                    <span className="text-[10px] text-slate-500 uppercase font-bold tracking-wider">{t.cidade} {t.uf && `- ${t.uf}`}</span>
+                                                    <span className="font-bold block text-slate-800 dark:text-slate-100">{t.nome}</span>
+                                                    <span className="text-[10px] text-slate-500 dark:text-slate-400 uppercase font-bold tracking-wider">{t.cidade} {t.uf && `- ${t.uf}`}</span>
                                                 </td>
-                                                <td className="p-4 text-slate-600 text-xs font-medium">{t.telefone || '-'}<br/>{t.pastor && <span className="text-[9px] text-slate-400 font-bold uppercase tracking-wider">{t.pastor}</span>}</td>
+                                                <td className="p-4 text-slate-600 dark:text-slate-300 text-xs font-medium">{t.telefone || '-'}<br/>{t.pastor && <span className="text-[9px] text-slate-400 font-bold uppercase tracking-wider">{t.pastor}</span>}</td>
                                                 <td className="p-4 text-center">
                                                     <select 
                                                         value={(t.plano || 'avancado').toLowerCase()}
                                                         onChange={(e) => handleChangePlan(t, e.target.value.toLowerCase())}
-                                                        className="bg-slate-100 border border-slate-200 text-slate-700 text-xs font-bold rounded-lg px-3 py-1.5 outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer shadow-sm"
+                                                        className="bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold rounded-lg px-3 py-1.5 outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer shadow-sm"
                                                     >
                                                         <option value="basico">Básico (R$ {valoresAtuais.basico})</option>
                                                         <option value="standard">Standard (R$ {valoresAtuais.standard})</option>
@@ -2201,19 +2201,19 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                                                     <button onClick={() => handleToggleBlockTenant(t)} className={`p-2 rounded-xl text-white transition-colors shadow-sm flex items-center gap-1 text-xs font-bold px-3 ${t.licenca_status === 'bloqueado' ? 'bg-emerald-600 hover:bg-emerald-500' : 'bg-rose-600 hover:bg-rose-500'}`} title={t.licenca_status === 'bloqueado' ? 'Desbloquear Igreja' : 'Bloquear Sistema da Igreja'}>
                                                         {t.licenca_status === 'bloqueado' ? <><CheckCircle size={14}/> Liberar</> : <><Ban size={14}/> Bloquear</>}
                                                     </button>
-                                                    <a href={`?id=${t.id}`} target="_blank" className="inline-flex items-center justify-center p-2 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-xl transition-colors shadow-sm" title="Acessar Painel em Nova Aba">
+                                                    <a href={`?id=${t.id}`} target="_blank" className="inline-flex items-center justify-center p-2 bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 text-slate-700 dark:text-slate-200 rounded-xl transition-colors shadow-sm" title="Acessar Painel em Nova Aba">
                                                         <ExternalLink size={16}/>
                                                     </a>
                                                     <button 
                                                         onClick={() => handleEmitirContrato(t)} 
-                                                        className="p-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-600 rounded-xl transition-colors shadow-sm cursor-pointer" 
+                                                        className="p-2 bg-indigo-50 dark:bg-indigo-950/40 hover:bg-indigo-100 dark:hover:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 rounded-xl transition-colors shadow-sm cursor-pointer" 
                                                         title="Emitir Contrato SaaS da Igreja"
                                                     >
                                                         <FileSignature size={16}/>
                                                     </button>
                                                     <button 
                                                         onClick={() => setTenantToDelete(t)} 
-                                                        className="p-2 bg-rose-50 hover:bg-rose-100 text-rose-600 hover:text-rose-800 border border-rose-100 rounded-xl transition-colors shadow-sm cursor-pointer" 
+                                                        className="p-2 bg-rose-50 dark:bg-rose-950/40 hover:bg-rose-100 dark:hover:bg-rose-950/60 text-rose-600 dark:text-rose-400 hover:text-rose-800 border border-rose-100 dark:border-rose-800/70 rounded-xl transition-colors shadow-sm cursor-pointer" 
                                                         title="Excluir Igreja permanentemente"
                                                     >
                                                         <Trash2 size={16}/>
@@ -2224,10 +2224,10 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                                     })}
                                     {tenants.length === 0 && (
                                         <tr>
-                                            <td colSpan="5" className="p-8 text-center text-slate-500">
+                                            <td colSpan="5" className="p-8 text-center text-slate-500 dark:text-slate-400">
                                                 <div className="flex flex-col items-center justify-center gap-2">
                                                     <Database size={32} className="text-slate-300"/>
-                                                    <p className="font-bold text-slate-700">Nenhuma igreja encontrada na lista local.</p>
+                                                    <p className="font-bold text-slate-700 dark:text-slate-200">Nenhuma igreja encontrada na lista local.</p>
                                                     <p className="text-xs text-slate-400">Clique em "Conectar por App ID" acima para vincular o identificador do seu banco de dados.</p>
                                                 </div>
                                             </td>
@@ -2244,12 +2244,12 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                 {/* === ABA: PERMISSÕES DOS PLANOS (NOVA) === */}
                 {tab === 'planos' && (
                     <div className="space-y-6 animate-fadeIn">
-                        <div className="bg-indigo-50 p-6 rounded-3xl border border-indigo-100 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                        <div className="bg-indigo-50 dark:bg-indigo-950/40 p-6 rounded-3xl border border-indigo-100 dark:border-indigo-800/70 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
                             <div className="flex items-start gap-4">
                                 <Layers size={32} className="text-indigo-500 mt-1 shrink-0"/>
                                 <div>
-                                    <h4 className="font-black text-indigo-800 text-lg uppercase tracking-widest mb-1">Configuração Manual de Planos</h4>
-                                    <p className="text-xs text-indigo-700 leading-relaxed font-medium max-w-3xl">
+                                    <h4 className="font-black text-indigo-800 dark:text-indigo-300 text-lg uppercase tracking-widest mb-1">Configuração Manual de Planos</h4>
+                                    <p className="text-xs text-indigo-700 dark:text-indigo-300 leading-relaxed font-medium max-w-3xl">
                                         Selecione quais módulos e funcionalidades estarão disponíveis em cada pacote de assinatura. 
                                         Ao salvar, as restrições de menu serão aplicadas <b>instantaneamente</b> para todos os clientes da sua base.
                                     </p>
@@ -2263,16 +2263,16 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
 
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                             {['basico', 'standard', 'avancado'].map(planKey => (
-                                <div key={planKey} className="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden flex flex-col h-[650px] relative">
-                                    <div className={`p-5 border-b text-center shrink-0 shadow-sm ${planKey === 'basico' ? 'bg-slate-100 border-slate-200 text-slate-800' : planKey === 'standard' ? 'bg-blue-100 border-blue-200 text-blue-800' : 'bg-emerald-100 border-emerald-200 text-emerald-800'}`}>
+                                <div key={planKey} className="bg-white dark:bg-slate-900 rounded-3xl shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col h-[650px] relative">
+                                    <div className={`p-5 border-b text-center shrink-0 shadow-sm ${planKey === 'basico' ? 'bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-100' : planKey === 'standard' ? 'bg-blue-100 dark:bg-blue-950/60 border-blue-200 dark:border-blue-800/70 text-blue-800 dark:text-blue-300' : 'bg-emerald-100 dark:bg-emerald-950/60 border-emerald-200 dark:border-emerald-800/70 text-emerald-800 dark:text-emerald-300'}`}>
                                         <h3 className="font-black uppercase tracking-widest text-xl">{planKey}</h3>
                                         <p className="text-xs font-bold opacity-70 uppercase mt-1">
                                             {planosConfig[planKey]?.length || 0} módulos ativados
                                         </p>
                                     </div>
                                     
-                                    <div className="px-4 py-3 bg-white border-b border-slate-100 flex items-center justify-between shrink-0">
-                                        <span className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Mensalidade (R$)</span>
+                                    <div className="px-4 py-3 bg-white dark:bg-slate-900 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between shrink-0">
+                                        <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest">Mensalidade (R$)</span>
                                         <input 
                                             type="number"
                                             min="0.01"
@@ -2282,20 +2282,20 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                                                 const val = parseFloat(e.target.value);
                                                 setPlanosValores({...planosValores, [planKey]: isNaN(val) ? "" : val});
                                             }}
-                                            className={`w-28 border rounded-lg p-1.5 text-xs font-bold text-right focus:ring-1 outline-none transition-all ${(!planosValores[planKey] || Number(planosValores[planKey]) <= 0) ? 'border-rose-300 text-rose-600 bg-rose-50/50 focus:border-rose-500 focus:ring-rose-500' : 'border-slate-200 text-slate-800 focus:border-indigo-500 focus:ring-indigo-500'}`}
+                                            className={`w-28 border rounded-lg p-1.5 text-xs font-bold text-right focus:ring-1 outline-none transition-all ${(!planosValores[planKey] || Number(planosValores[planKey]) <= 0) ? 'border-rose-300 dark:border-rose-800/70 text-rose-600 dark:text-rose-400 bg-rose-50/50 dark:bg-rose-950/40 focus:border-rose-500 focus:ring-rose-500' : 'border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-100 focus:border-indigo-500 focus:ring-indigo-500'}`}
                                             placeholder="Ex: 97.00"
                                         />
                                     </div>
 
-                                    <div className="p-3 flex gap-2 border-b border-slate-100 bg-slate-50 shrink-0">
-                                        <button onClick={() => setPlanosConfig({...planosConfig, [planKey]: allModulesList.map(m=>m.id)})} className="flex-1 py-2 text-[10px] font-bold text-indigo-600 bg-indigo-50 hover:bg-indigo-100 rounded-lg transition-colors border border-indigo-100 shadow-sm">Selecionar Tudo</button>
-                                        <button onClick={() => setPlanosConfig({...planosConfig, [planKey]: []})} className="flex-1 py-2 text-[10px] font-bold text-rose-600 bg-rose-50 hover:bg-rose-100 rounded-lg transition-colors border border-rose-100 shadow-sm">Limpar</button>
+                                    <div className="p-3 flex gap-2 border-b border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 shrink-0">
+                                        <button onClick={() => setPlanosConfig({...planosConfig, [planKey]: allModulesList.map(m=>m.id)})} className="flex-1 py-2 text-[10px] font-bold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/40 hover:bg-indigo-100 dark:hover:bg-indigo-950/60 rounded-lg transition-colors border border-indigo-100 dark:border-indigo-800/70 shadow-sm">Selecionar Tudo</button>
+                                        <button onClick={() => setPlanosConfig({...planosConfig, [planKey]: []})} className="flex-1 py-2 text-[10px] font-bold text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/40 hover:bg-rose-100 dark:hover:bg-rose-950/60 rounded-lg transition-colors border border-rose-100 dark:border-rose-800/70 shadow-sm">Limpar</button>
                                     </div>
                                     
-                                    <div className="flex-1 overflow-y-auto custom-scrollbar p-4 space-y-1.5 bg-white pb-6">
+                                    <div className="flex-1 overflow-y-auto custom-scrollbar p-4 space-y-1.5 bg-white dark:bg-slate-900 pb-6">
                                         {allModulesList.map(mod => (
-                                            <label key={mod.id} className={`flex items-center gap-3 p-3.5 rounded-2xl cursor-pointer transition-all border ${planosConfig[planKey]?.includes(mod.id) ? 'bg-slate-50 border-slate-200 hover:border-slate-300' : 'bg-white border-transparent hover:bg-slate-50'}`}>
-                                                <div className={`w-5 h-5 rounded-md border flex items-center justify-center shrink-0 transition-colors shadow-sm ${planosConfig[planKey]?.includes(mod.id) ? 'bg-indigo-500 border-indigo-500 text-white' : 'bg-white border-slate-300'}`}>
+                                            <label key={mod.id} className={`flex items-center gap-3 p-3.5 rounded-2xl cursor-pointer transition-all border ${planosConfig[planKey]?.includes(mod.id) ? 'bg-slate-50 dark:bg-slate-800/50 border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-600' : 'bg-white dark:bg-slate-900 border-transparent hover:bg-slate-50 dark:hover:bg-slate-800'}`}>
+                                                <div className={`w-5 h-5 rounded-md border flex items-center justify-center shrink-0 transition-colors shadow-sm ${planosConfig[planKey]?.includes(mod.id) ? 'bg-indigo-500 border-indigo-500 text-white' : 'bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700'}`}>
                                                     {planosConfig[planKey]?.includes(mod.id) && <Check size={14} strokeWidth={3}/>}
                                                 </div>
                                                 <input 
@@ -2308,7 +2308,7 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                                                         setPlanosConfig({...planosConfig, [planKey]: updated});
                                                     }}
                                                 />
-                                                <span className={`text-xs font-bold leading-tight ${planosConfig[planKey]?.includes(mod.id) ? 'text-slate-800' : 'text-slate-400'}`}>{mod.label}</span>
+                                                <span className={`text-xs font-bold leading-tight ${planosConfig[planKey]?.includes(mod.id) ? 'text-slate-800 dark:text-slate-100' : 'text-slate-400'}`}>{mod.label}</span>
                                             </label>
                                         ))}
                                     </div>
@@ -2320,31 +2320,31 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
 
                 {/* === ABA: APARELHOS CONECTADOS === */}
                 {tab === 'dispositivos' && (
-                    <div className="space-y-6 animate-fadeIn text-slate-900">
+                    <div className="space-y-6 animate-fadeIn text-slate-900 dark:text-slate-100">
                         {/* Banner Informativo */}
-                        <div className="bg-gradient-to-r from-blue-600/10 via-indigo-600/10 to-emerald-600/10 p-6 rounded-3xl border border-indigo-200/60 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 shadow-xs">
+                        <div className="bg-gradient-to-r from-blue-600/10 via-indigo-600/10 to-emerald-600/10 p-6 rounded-3xl border border-indigo-200/60 dark:border-indigo-800/70 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 shadow-xs">
                             <div className="flex gap-4 items-start">
                                 <div className="p-3.5 bg-gradient-to-br from-indigo-600 to-indigo-800 text-white rounded-2xl shrink-0 shadow-lg shadow-indigo-500/25">
                                     <Smartphone size={26}/>
                                 </div>
                                 <div>
                                     <div className="flex items-center gap-2.5 flex-wrap">
-                                        <h3 className="font-extrabold text-slate-800 text-lg leading-tight">Auditoria e Aparelhos SaaS Conectados</h3>
-                                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-emerald-100 text-emerald-800 border border-emerald-300">
-                                            <ShieldCheck size={12} className="text-emerald-700" />
+                                        <h3 className="font-extrabold text-slate-800 dark:text-slate-100 text-lg leading-tight">Auditoria e Aparelhos SaaS Conectados</h3>
+                                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800/70">
+                                            <ShieldCheck size={12} className="text-emerald-700 dark:text-emerald-300" />
                                             100% Real • Sem Simulações
                                         </span>
                                     </div>
-                                    <p className="text-xs text-slate-600 leading-relaxed font-semibold mt-1">
+                                    <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-semibold mt-1">
                                         Telemetria de conexões reais e hardware em tempo real. Monitora smartphones, tablets e computadores autenticados via Firestore, Web Push Criptografado e PWA.
                                     </p>
                                 </div>
                             </div>
                             <div className="flex items-center gap-3 shrink-0 flex-wrap">
-                                <div className="bg-white border border-indigo-150 px-4 py-2.5 rounded-2xl shrink-0 flex items-center gap-2.5 shadow-xs">
-                                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                                    <span className="text-[10px] font-black uppercase tracking-wider text-slate-500">
-                                        Aparelhos Ativos: <span className="text-indigo-600 font-black">{filteredDevices.length}</span>
+                                <div className="bg-white dark:bg-slate-900 border border-indigo-200 dark:border-indigo-800/70 px-4 py-2.5 rounded-2xl shrink-0 flex items-center gap-2.5 shadow-xs">
+                                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                                    <span className="text-[10px] font-black uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                                        Aparelhos Ativos: <span className="text-indigo-600 dark:text-indigo-400 font-black">{filteredDevices.length}</span>
                                     </span>
                                 </div>
                                 <button
@@ -2359,32 +2359,32 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                         {/* Modal para Conectar Novo Aparelho / PWA */}
                         {showConnectModal && (
                             <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
-                                <div className="bg-white rounded-3xl max-w-lg w-full p-6 border border-slate-200 shadow-2xl space-y-5 animate-scaleUp">
-                                    <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+                                <div className="bg-white dark:bg-slate-900 rounded-3xl max-w-lg w-full p-6 border border-slate-200 dark:border-slate-800 shadow-2xl space-y-5 animate-scaleUp">
+                                    <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
                                         <div className="flex items-center gap-2.5">
-                                            <div className="p-2 bg-indigo-50 text-indigo-600 rounded-xl">
+                                            <div className="p-2 bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400 rounded-xl">
                                                 <QrCode size={20}/>
                                             </div>
                                             <div>
-                                                <h4 className="font-extrabold text-slate-800 text-sm">Conectar Novo Smartphone ou Tablet</h4>
-                                                <p className="text-[11px] text-slate-500 font-semibold">Instale o GIPP como aplicativo PWA ou abra no navegador</p>
+                                                <h4 className="font-extrabold text-slate-800 dark:text-slate-100 text-sm">Conectar Novo Smartphone ou Tablet</h4>
+                                                <p className="text-[11px] text-slate-500 dark:text-slate-400 font-semibold">Instale o GIPP como aplicativo PWA ou abra no navegador</p>
                                             </div>
                                         </div>
                                         <button 
                                             onClick={() => setShowConnectModal(false)}
-                                            className="p-1.5 text-slate-400 hover:text-slate-600 rounded-lg hover:bg-slate-100 transition-colors"
+                                            className="p-1.5 text-slate-400 hover:text-slate-600 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
                                         >
                                             <X size={18}/>
                                         </button>
                                     </div>
 
                                     <div className="space-y-4">
-                                        <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-xs space-y-3">
-                                            <div className="font-bold text-slate-700 flex items-center gap-2">
-                                                <Smartphone size={16} className="text-indigo-600"/>
+                                        <div className="bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 text-xs space-y-3">
+                                            <div className="font-bold text-slate-700 dark:text-slate-200 flex items-center gap-2">
+                                                <Smartphone size={16} className="text-indigo-600 dark:text-indigo-400"/>
                                                 Como parear um novo dispositivo:
                                             </div>
-                                            <ol className="list-decimal list-inside space-y-1.5 text-slate-600 font-medium pl-1 leading-relaxed">
+                                            <ol className="list-decimal list-inside space-y-1.5 text-slate-600 dark:text-slate-300 font-medium pl-1 leading-relaxed">
                                                 <li>Abra o navegador da câmera ou Safari/Chrome no seu smartphone.</li>
                                                 <li>Acesse a URL do sistema abaixo ou envie o link por WhatsApp.</li>
                                                 <li>Clique em <strong>"Adicionar à Tela de Início"</strong> (Instalar PWA).</li>
@@ -2399,7 +2399,7 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                                                     type="text" 
                                                     readOnly 
                                                     value={typeof window !== 'undefined' ? window.location.origin : ''} 
-                                                    className="w-full bg-slate-100 border border-slate-200 rounded-xl px-3 py-2 text-xs font-mono text-slate-700 select-all"
+                                                    className="w-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs font-mono text-slate-700 dark:text-slate-200 select-all"
                                                 />
                                                 <button
                                                     onClick={() => {
@@ -2408,7 +2408,7 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                                                             addToast("Link copiado para a área de transferência!", "success");
                                                         }
                                                     }}
-                                                    className="px-3 py-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold rounded-xl border border-indigo-200 transition-colors shrink-0"
+                                                    className="px-3 py-2 bg-indigo-50 dark:bg-indigo-950/40 hover:bg-indigo-100 dark:hover:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 text-xs font-bold rounded-xl border border-indigo-200 dark:border-indigo-800/70 transition-colors shrink-0"
                                                 >
                                                     Copiar
                                                 </button>
@@ -2426,7 +2426,7 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                         )}
 
                         {/* Barra de Filtro e Busca */}
-                        <div className="flex justify-between items-center bg-white p-4 rounded-2xl border border-slate-200 shadow-xs gap-4 flex-wrap">
+                        <div className="flex justify-between items-center bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs gap-4 flex-wrap">
                             <div className="relative flex-1 min-w-[240px] max-w-md">
                                 <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" size={18}/>
                                 <input 
@@ -2434,7 +2434,7 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                                     value={deviceSearch}
                                     onChange={e => setDeviceSearch(e.target.value)}
                                     placeholder="Buscar por usuário, IP real, dispositivo, OS ou cidade..."
-                                    className="w-full pl-11 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/25 transition-all text-slate-800 font-medium placeholder-slate-400"
+                                    className="w-full pl-11 pr-4 py-2.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/25 transition-all text-slate-800 dark:text-slate-100 font-medium placeholder-slate-400 dark:placeholder-slate-500"
                                 />
                             </div>
                             <div className="flex items-center gap-2">
@@ -2464,9 +2464,9 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                                         setTimeout(() => setManualSyncing(false), 800);
                                     }} 
                                     variant="ghost" 
-                                    className="border border-slate-300 hover:bg-slate-50 text-xs shrink-0 flex items-center gap-2 py-2 cursor-pointer font-bold text-slate-700"
+                                    className="border border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs shrink-0 flex items-center gap-2 py-2 cursor-pointer font-bold text-slate-700 dark:text-slate-200"
                                 >
-                                    <RefreshCw size={14} className={manualSyncing || loadingDevices ? 'animate-spin text-indigo-600' : ''} />
+                                    <RefreshCw size={14} className={manualSyncing || loadingDevices ? 'animate-spin text-indigo-600 dark:text-indigo-400' : ''} />
                                     Sincronizar Agora
                                 </Button>
                             </div>
@@ -2474,14 +2474,14 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
 
                         {/* Lista de Cards */}
                         {loadingDevices ? (
-                            <div className="text-center py-16 bg-white border border-slate-200 rounded-[2rem] shadow-xs flex flex-col items-center justify-center space-y-4">
-                                <Loader2 className="animate-spin text-indigo-600" size={36}/>
-                                <p className="text-slate-500 text-sm font-bold">Auditando conexões físicas e lógicas em tempo real...</p>
+                            <div className="text-center py-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-xs flex flex-col items-center justify-center space-y-4">
+                                <Loader2 className="animate-spin text-indigo-600 dark:text-indigo-400" size={36}/>
+                                <p className="text-slate-500 dark:text-slate-400 text-sm font-bold">Auditando conexões físicas e lógicas em tempo real...</p>
                             </div>
                         ) : filteredDevices.length === 0 ? (
-                            <div className="text-center py-16 bg-white border border-slate-200 rounded-[2rem] shadow-xs flex flex-col items-center justify-center space-y-3">
+                            <div className="text-center py-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-xs flex flex-col items-center justify-center space-y-3">
                                 <AlertTriangle className="text-slate-400" size={48}/>
-                                <h4 className="font-extrabold text-slate-700">Nenhum aparelho encontrado</h4>
+                                <h4 className="font-extrabold text-slate-700 dark:text-slate-200">Nenhum aparelho encontrado</h4>
                                 <p className="text-slate-400 text-xs max-w-xs font-semibold">Tente refinar sua busca por outro termo ou certifique-se de que existem dispositivos cadastrados.</p>
                             </div>
                         ) : (
@@ -2495,7 +2495,7 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                                         : (device.userTipo === 'secretaria' ? 'bg-amber-100 text-amber-700' : 'bg-indigo-100 text-indigo-700');
                                         
                                     return (
-                                        <div key={device.id} className={`bg-white border rounded-[2rem] p-6 transition-all duration-200 flex flex-col justify-between space-y-5 ${device.isCurrentDevice ? 'border-emerald-300 shadow-md ring-2 ring-emerald-500/20' : 'border-slate-200 hover:border-slate-350 hover:shadow-md'}`}>
+                                        <div key={device.id} className={`bg-white dark:bg-slate-900 border rounded-2xl p-6 transition-all duration-200 flex flex-col justify-between space-y-5 ${device.isCurrentDevice ? 'border-emerald-300 dark:border-emerald-800/70 shadow-md ring-2 ring-emerald-500/20' : 'border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-600 hover:shadow-md'}`}>
                                             {/* Header do Card */}
                                             <div className="flex items-start justify-between gap-3">
                                                 <div className="flex gap-3 items-center min-w-0">
@@ -2503,13 +2503,13 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                                                         <OSDeviceIcon size={20}/>
                                                     </div>
                                                     <div className="min-w-0">
-                                                        <h4 className="font-extrabold text-slate-800 text-sm leading-tight truncate">{device.userNome}</h4>
+                                                        <h4 className="font-extrabold text-slate-800 dark:text-slate-100 text-sm leading-tight truncate">{device.userNome}</h4>
                                                         <div className="flex items-center gap-1.5 mt-0.5 flex-wrap">
                                                             <span className={`text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md inline-block ${userBadgeColor}`}>
                                                                 {device.userTipo}
                                                             </span>
                                                             {device.isCurrentDevice && (
-                                                                <span className="text-[8px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded-md bg-emerald-100 text-emerald-800 border border-emerald-300">
+                                                                <span className="text-[8px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded-md bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800/70">
                                                                     Este Aparelho
                                                                 </span>
                                                             )}
@@ -2517,59 +2517,59 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                                                     </div>
                                                 </div>
                                                 {device.isCurrentDevice ? (
-                                                    <span className="text-[9px] px-2.5 py-1 rounded-full font-black uppercase tracking-wider bg-emerald-50 text-emerald-700 border border-emerald-300 flex items-center gap-1.5 shrink-0 shadow-2xs">
-                                                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                                                    <span className="text-[9px] px-2.5 py-1 rounded-full font-black uppercase tracking-wider bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800/70 flex items-center gap-1.5 shrink-0 shadow-2xs">
+                                                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
                                                         Online Agora
                                                     </span>
                                                 ) : (
-                                                    <span className="text-[9px] px-2.5 py-1 rounded-full font-black uppercase tracking-wider bg-slate-50 text-slate-600 border border-slate-200 flex items-center gap-1.5 shrink-0">
-                                                        <ShieldCheck size={11} className="text-emerald-600"/>
+                                                    <span className="text-[9px] px-2.5 py-1 rounded-full font-black uppercase tracking-wider bg-slate-50 dark:bg-slate-800/50 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 flex items-center gap-1.5 shrink-0">
+                                                        <ShieldCheck size={11} className="text-emerald-600 dark:text-emerald-400"/>
                                                         Autêntico
                                                     </span>
                                                 )}
                                             </div>
 
                                             {/* Informações de Conexão */}
-                                            <div className="space-y-3 pt-2 text-xs border-t border-slate-100">
+                                            <div className="space-y-3 pt-2 text-xs border-t border-slate-100 dark:border-slate-800">
                                                 <div className="flex justify-between items-center">
                                                     <span className="text-slate-400 font-bold uppercase tracking-wider text-[9px]">Plataforma:</span>
-                                                    <span className="text-slate-700 font-black">{os}</span>
+                                                    <span className="text-slate-700 dark:text-slate-200 font-black">{os}</span>
                                                 </div>
                                                 <div className="flex justify-between items-center">
                                                     <span className="text-slate-400 font-bold uppercase tracking-wider text-[9px]">Navegador:</span>
-                                                    <span className="text-slate-700 font-extrabold">{browser}</span>
+                                                    <span className="text-slate-700 dark:text-slate-200 font-extrabold">{browser}</span>
                                                 </div>
                                                 <div className="flex justify-between items-center">
                                                     <span className="text-slate-400 font-bold uppercase tracking-wider text-[9px]">Endereço IP:</span>
-                                                    <span className="text-indigo-650 font-mono font-bold bg-indigo-50/50 px-2 py-0.5 rounded-md border border-indigo-100/50">{device.ip}</span>
+                                                    <span className="text-indigo-600 dark:text-indigo-400 font-mono font-bold bg-indigo-50/50 dark:bg-indigo-950/40 px-2 py-0.5 rounded-md border border-indigo-100/50 dark:border-indigo-800/70">{device.ip}</span>
                                                 </div>
                                                 <div className="flex justify-between items-center">
                                                     <span className="text-slate-400 font-bold uppercase tracking-wider text-[9px]">Localização:</span>
-                                                    <span className="text-slate-700 font-bold flex items-center gap-1 truncate max-w-[170px]">
+                                                    <span className="text-slate-700 dark:text-slate-200 font-bold flex items-center gap-1 truncate max-w-[170px]">
                                                         <MapPin size={11} className="text-rose-500 shrink-0"/> {device.location}
                                                     </span>
                                                 </div>
                                                 <div className="flex justify-between items-center">
                                                     <span className="text-slate-400 font-bold uppercase tracking-wider text-[9px]">Canal:</span>
-                                                    <span className="bg-slate-100 text-slate-700 text-[10px] px-2 py-0.5 rounded-md font-extrabold">{device.type}</span>
+                                                    <span className="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-[10px] px-2 py-0.5 rounded-md font-extrabold">{device.type}</span>
                                                 </div>
                                                 <div className="flex justify-between items-center">
                                                     <span className="text-slate-400 font-bold uppercase tracking-wider text-[9px]">Última Sinc:</span>
-                                                    <span className="text-slate-500 font-semibold">{formatDateLocal(device.updatedAt)} • {device.updatedAt.split('T')[1]?.substring(0, 5) || ''}</span>
+                                                    <span className="text-slate-500 dark:text-slate-400 font-semibold">{formatDateLocal(device.updatedAt)} • {device.updatedAt.split('T')[1]?.substring(0, 5) || ''}</span>
                                                 </div>
                                             </div>
 
                                             {/* Ações do Card */}
-                                            <div className="grid grid-cols-2 gap-3 pt-3 border-t border-slate-100">
+                                            <div className="grid grid-cols-2 gap-3 pt-3 border-t border-slate-100 dark:border-slate-800">
                                                 <button 
                                                     onClick={() => handleSendTestPushLocal(device)}
-                                                    className="py-2.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 rounded-xl border border-indigo-150 transition-colors font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer"
+                                                    className="py-2.5 bg-indigo-50 dark:bg-indigo-950/40 hover:bg-indigo-100 dark:hover:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 rounded-xl border border-indigo-200 dark:border-indigo-800/70 transition-colors font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer"
                                                 >
                                                     <Bell size={14}/> Testar Canal
                                                 </button>
                                                 <button 
                                                     onClick={() => handleDisconnectDeviceLocal(device)}
-                                                    className="py-2.5 bg-slate-50 hover:bg-rose-50 text-slate-500 hover:text-rose-600 rounded-xl border border-slate-200 hover:border-rose-200 transition-colors font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer"
+                                                    className="py-2.5 bg-slate-50 dark:bg-slate-800/50 hover:bg-rose-50 dark:hover:bg-rose-950/60 text-slate-500 dark:text-slate-400 hover:text-rose-600 dark:hover:text-rose-300 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-rose-200 dark:hover:border-rose-700 transition-colors font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer"
                                                 >
                                                     <Trash2 size={14}/> Revogar
                                                 </button>
@@ -2585,11 +2585,11 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                 {/* === ABA: CONTROLE FINANCEIRO E PAGAMENTOS === */}
                 {tab === 'pagamentos' && (
                     <div className="space-y-6 animate-fadeIn">
-                        <div className="bg-amber-50 p-6 rounded-3xl border border-amber-200 flex items-start gap-4">
+                        <div className="bg-amber-50 dark:bg-amber-950/40 p-6 rounded-3xl border border-amber-200 dark:border-amber-800/70 flex items-start gap-4">
                             <DollarSign size={24} className="text-amber-500 mt-1 shrink-0"/>
                             <div>
-                                <h4 className="font-black text-amber-800 text-sm uppercase tracking-widest mb-1">Tesouraria SaaS</h4>
-                                <p className="text-xs text-amber-700 leading-relaxed font-medium">Se um cliente pagou por fora do sistema (depósito na boca do caixa, dinheiro vivo), utilize o botão "Confirmar Recebimento" para dar baixa. O sistema deles será renovado automaticamente por +30 dias. Para enviar faturação, clique em "Emitir Nota".</p>
+                                <h4 className="font-black text-amber-800 dark:text-amber-300 text-sm uppercase tracking-widest mb-1">Tesouraria SaaS</h4>
+                                <p className="text-xs text-amber-700 dark:text-amber-300 leading-relaxed font-medium">Se um cliente pagou por fora do sistema (depósito na boca do caixa, dinheiro vivo), utilize o botão "Confirmar Recebimento" para dar baixa. O sistema deles será renovado automaticamente por +30 dias. Para enviar faturação, clique em "Emitir Nota".</p>
                             </div>
                         </div>
 
@@ -2597,13 +2597,13 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                             {tenants.map(t => {
                                 const statusPagto = calcularAtraso(t.licenca_vencimento);
                                 return (
-                                    <div key={t.id} className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+                                    <div key={t.id} className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
                                         <div className="flex-1">
                                             <div className="flex items-center gap-3 mb-1">
-                                                <h4 className="font-bold text-slate-800 text-lg leading-none">{t.nome}</h4>
-                                                <span className="bg-slate-100 text-slate-500 px-2 py-0.5 rounded text-[9px] font-black uppercase tracking-widest">{(t.plano || 'avancado').toUpperCase()}</span>
+                                                <h4 className="font-bold text-slate-800 dark:text-slate-100 text-lg leading-none">{t.nome}</h4>
+                                                <span className="bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 px-2 py-0.5 rounded text-[9px] font-black uppercase tracking-widest">{(t.plano || 'avancado').toUpperCase()}</span>
                                             </div>
-                                            <p className="text-xs text-slate-500 font-mono">Vencimento Atual: {t.licenca_vencimento ? formatDateLocal(t.licenca_vencimento) : 'Em Branco'}</p>
+                                            <p className="text-xs text-slate-500 dark:text-slate-400 font-mono">Vencimento Atual: {t.licenca_vencimento ? formatDateLocal(t.licenca_vencimento) : 'Em Branco'}</p>
                                         </div>
                                         
                                         <div className="flex items-center flex-wrap md:flex-nowrap gap-3">
@@ -2613,10 +2613,10 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                                                     {statusPagto.text}
                                                 </span>
                                             </div>
-                                            <Button onClick={() => handleEmitirNota(t)} variant="secondary" className="whitespace-nowrap px-4 py-2.5 text-xs bg-slate-50 hover:bg-slate-100 border-slate-200 text-slate-600 shadow-sm flex-1 md:flex-none">
+                                            <Button onClick={() => handleEmitirNota(t)} variant="secondary" className="whitespace-nowrap px-4 py-2.5 text-xs bg-slate-50 dark:bg-slate-800/50 hover:bg-slate-100 dark:hover:bg-slate-800 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 shadow-sm flex-1 md:flex-none">
                                                 <Receipt size={16}/> Emitir Nota
                                             </Button>
-                                            <Button onClick={() => handleEmitirContrato(t)} variant="secondary" className="whitespace-nowrap px-4 py-2.5 text-xs bg-indigo-50 hover:bg-indigo-100 border-indigo-200 text-indigo-700 font-bold shadow-sm flex-1 md:flex-none">
+                                            <Button onClick={() => handleEmitirContrato(t)} variant="secondary" className="whitespace-nowrap px-4 py-2.5 text-xs bg-indigo-50 dark:bg-indigo-950/40 hover:bg-indigo-100 dark:hover:bg-indigo-950/60 border-indigo-200 dark:border-indigo-800/70 text-indigo-700 dark:text-indigo-300 font-bold shadow-sm flex-1 md:flex-none">
                                                 <FileSignature size={16}/> Emitir Contrato
                                             </Button>
                                             <Button onClick={() => handleConfirmPayment(t)} variant="success" className="shadow-emerald-500/20 whitespace-nowrap px-4 py-2.5 text-xs flex-1 md:flex-none">
@@ -2633,11 +2633,11 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                 {/* === ABA: ASSISTENTE VIRTUAL (IA) === */}
                 {tab === 'assistente' && (
                     <div className="space-y-8 animate-fadeIn">
-                        <div className="bg-gradient-to-r from-indigo-50 to-purple-50 p-6 rounded-3xl border border-indigo-100 flex items-start gap-4">
-                            <MessageSquare size={24} className="text-indigo-600 mt-1 shrink-0"/>
+                        <div className="bg-gradient-to-r from-indigo-50 dark:from-indigo-950/40 to-purple-50 dark:to-purple-950/30 p-6 rounded-3xl border border-indigo-100 dark:border-indigo-800/70 flex items-start gap-4">
+                            <MessageSquare size={24} className="text-indigo-600 dark:text-indigo-400 mt-1 shrink-0"/>
                             <div>
                                 <h4 className="font-black text-indigo-950 text-base uppercase tracking-widest mb-1">Assistência Técnica e Suporte Virtual</h4>
-                                <p className="text-xs text-indigo-800 leading-relaxed font-semibold">
+                                <p className="text-xs text-indigo-800 dark:text-indigo-300 leading-relaxed font-semibold">
                                     Módulo SaaS Global para configuração do Chatbot de Inteligência Artificial do sistema. Todas as edições feitas aqui são aplicadas para todos os operadores do sistema.
                                 </p>
                             </div>
@@ -2645,8 +2645,8 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
 
                         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
                             {/* Card 1: Identidade e Aparência */}
-                            <div className="space-y-6 bg-white p-6 rounded-3xl border border-slate-200 shadow-sm">
-                                <h3 className="font-black text-lg text-indigo-900 uppercase tracking-widest flex items-center gap-2 mb-2 pb-2 border-b"><Smile size={20}/> Perfil do Assistente</h3>
+                            <div className="space-y-6 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                                <h3 className="font-black text-lg text-indigo-900 dark:text-indigo-200 uppercase tracking-widest flex items-center gap-2 mb-2 pb-2 border-b"><Smile size={20}/> Perfil do Assistente</h3>
                                 
                                 <FormInput 
                                     label="Nome da Assistente Virtual" 
@@ -2657,8 +2657,8 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                                 />
 
                                 <div className="space-y-3">
-                                    <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Foto da Assistente (Avatar)</label>
-                                    <div className="flex flex-col sm:flex-row items-center gap-4 bg-slate-50 p-4 rounded-2xl border border-slate-100">
+                                    <label className="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">Foto da Assistente (Avatar)</label>
+                                    <div className="flex flex-col sm:flex-row items-center gap-4 bg-slate-50 dark:bg-slate-800/50 p-4 rounded-2xl border border-slate-100 dark:border-slate-800">
                                         <div className="relative group overflow-hidden rounded-full w-20 h-20 border-2 border-indigo-600 shrink-0 shadow-md">
                                             <img 
                                                 src={data.bot_avatar || "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&q=80&w=200"} 
@@ -2701,9 +2701,9 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                                             </label>
                                         </div>
                                         <div className="flex-1 text-center sm:text-left">
-                                            <span className="text-xs font-black text-slate-700 block mb-0.5">Avatar Único do Sistema</span>
+                                            <span className="text-xs font-black text-slate-700 dark:text-slate-200 block mb-0.5">Avatar Único do Sistema</span>
                                             <p className="text-[10px] text-slate-400 font-medium font-semibold">Faça upload de uma imagem quadrada para personalizar a identidade visual do assistente virtual.</p>
-                                            <label className="mt-2 inline-flex items-center gap-1 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 px-3 py-1.5 rounded-xl text-[10px] font-extrabold cursor-pointer transition-all">
+                                            <label className="mt-2 inline-flex items-center gap-1 bg-indigo-50 dark:bg-indigo-950/40 hover:bg-indigo-100 dark:hover:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 px-3 py-1.5 rounded-xl text-[10px] font-extrabold cursor-pointer transition-all">
                                                 <UploadCloud size={12}/> Carregar Nova Imagem
                                                 <input 
                                                     type="file" 
@@ -2741,21 +2741,21 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                                 </div>
 
                                 <div className="space-y-2 pt-2">
-                                    <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Mensagem Inicial de Boas-vindas</label>
+                                    <label className="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">Mensagem Inicial de Boas-vindas</label>
                                     <textarea 
                                         value={data.bot_welcome || ''} 
                                         onChange={e=>setData({...data, bot_welcome: e.target.value})}
-                                        className="w-full text-slate-700 bg-white border border-slate-200 rounded-2xl p-4 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500 shadow-sm h-20"
+                                        className="w-full text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500 shadow-sm h-20"
                                         placeholder="Ex: Olá! Sou o assistente virtual..."
                                     />
                                 </div>
 
                                 <div className="space-y-2 pt-2">
-                                    <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Instruções Customizadas da IA (System Prompt)</label>
+                                    <label className="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">Instruções Customizadas da IA (System Prompt)</label>
                                     <textarea 
                                         value={data.bot_instructions || ''} 
                                         onChange={e=>setData({...data, bot_instructions: e.target.value})}
-                                        className="w-full text-slate-700 bg-white border border-slate-200 rounded-2xl p-4 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500 shadow-sm h-28"
+                                        className="w-full text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500 shadow-sm h-28"
                                         placeholder="Instruções de como o assistente deve responder e regras a seguir."
                                     />
                                     <p className="text-[10px] text-slate-400 font-medium">Forneca o contexto de base para alimentar a Inteligência Artificial Gemini (Pastoral/Suporte).</p>
@@ -2763,10 +2763,10 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                             </div>
 
                             {/* Card 2: Base de Conhecimento e FAQ */}
-                            <div className="space-y-6 bg-white p-6 rounded-3xl border border-slate-200 shadow-sm flex flex-col h-full">
-                                <h3 className="font-black text-lg text-indigo-900 uppercase tracking-widest flex items-center gap-2 mb-2 pb-2 border-b"><BookOpen size={20}/> Base de Conhecimento (FAQ)</h3>
+                            <div className="space-y-6 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col h-full">
+                                <h3 className="font-black text-lg text-indigo-900 dark:text-indigo-200 uppercase tracking-widest flex items-center gap-2 mb-2 pb-2 border-b"><BookOpen size={20}/> Base de Conhecimento (FAQ)</h3>
                                 
-                                <div className="space-y-4 bg-slate-50 p-5 rounded-2xl border border-slate-250">
+                                <div className="space-y-4 bg-slate-50 dark:bg-slate-800/50 p-5 rounded-2xl border border-slate-300 dark:border-slate-700">
                                     <span className="text-xs font-bold text-indigo-950 uppercase tracking-wider block">Adicionar Regra Automática</span>
                                     <FormInput 
                                         label="Palavras-chave (Separadas por vírgula)" 
@@ -2776,12 +2776,12 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                                         className="!mb-3 text-xs"
                                     />
                                     <div className="space-y-1">
-                                        <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Resposta Automatizada Instantânea</label>
+                                        <label className="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">Resposta Automatizada Instantânea</label>
                                         <textarea
                                             value={newResponse}
                                             onChange={e=>setNewResponse(e.target.value)}
                                             rows={3}
-                                            className="w-full text-slate-700 bg-white border border-slate-200 rounded-xl p-3 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                                            className="w-full text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-3 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500"
                                             placeholder="Descreve o que responder quando as palavras forem digitadas."
                                         />
                                     </div>
@@ -2794,27 +2794,27 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                                     <span className="text-xs font-black text-slate-400 tracking-wider block uppercase mb-1">Regras FAQ Ativas</span>
                                     
                                     {(!data.bot_faq || data.bot_faq.length === 0) ? (
-                                        <div className="text-center py-8 text-slate-400 bg-slate-50 border border-dashed rounded-2xl flex flex-col items-center">
+                                        <div className="text-center py-8 text-slate-400 bg-slate-50 dark:bg-slate-800/50 border border-dashed rounded-2xl flex flex-col items-center">
                                             <MessageSquare size={32} className="mb-2 opacity-30"/>
                                             <span className="text-xs font-medium">Nenhuma regra cadastrada. O chatbot usará apenas inteligência artificial pura.</span>
                                         </div>
                                     ) : (
                                         data.bot_faq.map((rule: any) => (
-                                            <div key={rule.id} className="bg-white border text-slate-700 rounded-2xl p-4 shadow-sm flex justify-between items-start gap-4 animate-entrance">
+                                            <div key={rule.id} className="bg-white dark:bg-slate-900 border text-slate-700 dark:text-slate-200 rounded-2xl p-4 shadow-sm flex justify-between items-start gap-4 animate-entrance">
                                                 <div className="space-y-1 flex-1">
                                                     <div className="flex flex-wrap gap-1">
                                                         {(rule.keywords || '').split(',').map((kw: string, idx: number) => (
-                                                            <span key={idx} className="bg-indigo-50 text-indigo-700 text-[9px] font-bold px-2 py-0.5 rounded-md uppercase tracking-wider">
+                                                            <span key={idx} className="bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 text-[9px] font-bold px-2 py-0.5 rounded-md uppercase tracking-wider">
                                                                 {kw.trim()}
                                                             </span>
                                                         ))}
                                                     </div>
-                                                    <p className="text-xs text-slate-600 font-medium leading-relaxed pt-1 whitespace-pre-wrap">{rule.response}</p>
+                                                    <p className="text-xs text-slate-600 dark:text-slate-300 font-medium leading-relaxed pt-1 whitespace-pre-wrap">{rule.response}</p>
                                                 </div>
                                                 <button 
                                                     type="button" 
                                                     onClick={() => handleRemoveFaq(rule.id)}
-                                                    className="p-1.5 text-rose-500 hover:text-white hover:bg-rose-500 hover:scale-105 rounded-lg border border-rose-200 hover:border-transparent transition-all shrink-0"
+                                                    className="p-1.5 text-rose-500 hover:text-white hover:bg-rose-500 hover:scale-105 rounded-lg border border-rose-200 dark:border-rose-800/70 hover:border-transparent transition-all shrink-0"
                                                     title="Excluir Regra"
                                                 >
                                                     <Trash size={14}/>
@@ -2839,8 +2839,8 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                 {tab === 'config' && (
                     <div className="space-y-8 animate-fadeIn">
                         <div>
-                            <h3 className="font-black text-lg text-indigo-800 uppercase tracking-widest mb-4 flex items-center gap-2"><Palette size={20}/> Estilização do Sistema Atual</h3>
-                            <div className="flex flex-col md:flex-row items-center gap-6 bg-white p-6 rounded-3xl shadow-sm border border-slate-200">
+                            <h3 className="font-black text-lg text-indigo-800 dark:text-indigo-300 uppercase tracking-widest mb-4 flex items-center gap-2"><Palette size={20}/> Estilização do Sistema Atual</h3>
+                            <div className="flex flex-col md:flex-row items-center gap-6 bg-white dark:bg-slate-900 p-6 rounded-3xl shadow-sm border border-slate-200 dark:border-slate-800">
                                 <input 
                                     type="color" 
                                     value={data.cor_tema || '#6366f1'} 
@@ -2849,44 +2849,44 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                                     title="Clique para escolher a cor"
                                 />
                                 <div className="flex-1 text-center md:text-left">
-                                    <p className="text-base font-bold text-slate-800">Cor Principal (Brand Color)</p>
-                                    <p className="text-xs text-slate-500 font-medium leading-relaxed mt-1">Aplica-se ao painel atual visualizado. Para mudar o de um cliente específico, você precisa estar acessando via o link dele.</p>
+                                    <p className="text-base font-bold text-slate-800 dark:text-slate-100">Cor Principal (Brand Color)</p>
+                                    <p className="text-xs text-slate-500 dark:text-slate-400 font-medium leading-relaxed mt-1">Aplica-se ao painel atual visualizado. Para mudar o de um cliente específico, você precisa estar acessando via o link dele.</p>
                                 </div>
                                 <Button onClick={handleSaveConfig} variant="primary" className="shadow-lg w-full md:w-auto"><Save size={18}/> Aplicar Cor</Button>
                             </div>
                         </div>
 
                         <div>
-                            <h3 className="font-black text-lg text-indigo-800 uppercase tracking-widest mb-4 flex items-center gap-2"><Smartphone size={20}/> PWA & Ícones</h3>
-                            <div className="flex flex-col md:flex-row items-center gap-6 bg-white p-6 rounded-3xl border border-slate-200 shadow-sm">
-                                <label className="w-24 h-24 rounded-2xl border-2 border-dashed border-indigo-400 flex flex-col items-center justify-center bg-indigo-50 hover:bg-indigo-100 transition-colors cursor-pointer relative overflow-hidden group shrink-0 shadow-md">
+                            <h3 className="font-black text-lg text-indigo-800 dark:text-indigo-300 uppercase tracking-widest mb-4 flex items-center gap-2"><Smartphone size={20}/> PWA & Ícones</h3>
+                            <div className="flex flex-col md:flex-row items-center gap-6 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                                <label className="w-24 h-24 rounded-2xl border-2 border-dashed border-indigo-400 flex flex-col items-center justify-center bg-indigo-50 dark:bg-indigo-950/40 hover:bg-indigo-100 dark:hover:bg-indigo-950/60 transition-colors cursor-pointer relative overflow-hidden group shrink-0 shadow-md">
                                     {data.icone_sistema ? <img src={data.icone_sistema} className="w-full h-full object-contain p-2" /> : <div className="text-center text-indigo-400"><ImageIcon size={28} className="mx-auto mb-1"/><span className="text-[10px] font-bold">App Icon</span></div>}
                                     <input type="file" className="hidden" accept="image/*" onChange={handleIconeSistemaUpload}/>
                                     <div className="absolute inset-0 bg-indigo-900/80 backdrop-blur-sm flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity text-white text-[10px] font-black text-center leading-tight p-2 uppercase tracking-widest">Alterar App Icon</div>
                                 </label>
                                 <div className="flex-1 text-center md:text-left">
-                                    <p className="text-base font-bold text-slate-800 mb-1">Ícone de Instalação (PWA) e Navegador</p>
-                                    <p className="text-xs text-slate-500 font-medium leading-relaxed">Define a imagem de atalho no ecrã inicial do telemóvel e o favicon no navegador. O upload salva automaticamente na base Mestre atual.</p>
+                                    <p className="text-base font-bold text-slate-800 dark:text-slate-100 mb-1">Ícone de Instalação (PWA) e Navegador</p>
+                                    <p className="text-xs text-slate-500 dark:text-slate-400 font-medium leading-relaxed">Define a imagem de atalho no ecrã inicial do telemóvel e o favicon no navegador. O upload salva automaticamente na base Mestre atual.</p>
                                 </div>
                             </div>
                         </div>
 
                         <div>
-                            <h3 className="font-black text-lg text-indigo-800 uppercase tracking-widest mb-4 flex items-center gap-2 mt-10"><ImagePlus size={20}/> Papel de Parede do Aplicativo</h3>
-                            <div className="flex flex-col md:flex-row items-center gap-6 bg-white p-6 rounded-3xl border border-slate-200 shadow-sm animate-fadeIn">
-                                <label className="w-24 h-24 rounded-2xl border-2 border-dashed border-indigo-400 flex flex-col items-center justify-center bg-indigo-50 hover:bg-indigo-100 transition-colors cursor-pointer relative overflow-hidden group shrink-0 shadow-md">
+                            <h3 className="font-black text-lg text-indigo-800 dark:text-indigo-300 uppercase tracking-widest mb-4 flex items-center gap-2 mt-10"><ImagePlus size={20}/> Papel de Parede do Aplicativo</h3>
+                            <div className="flex flex-col md:flex-row items-center gap-6 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm animate-fadeIn">
+                                <label className="w-24 h-24 rounded-2xl border-2 border-dashed border-indigo-400 flex flex-col items-center justify-center bg-indigo-50 dark:bg-indigo-950/40 hover:bg-indigo-100 dark:hover:bg-indigo-950/60 transition-colors cursor-pointer relative overflow-hidden group shrink-0 shadow-md">
                                     {data.papel_parede ? <img src={data.papel_parede} className="w-full h-full object-cover p-1 rounded-xl" /> : <div className="text-center text-indigo-400"><ImagePlus size={28} className="mx-auto mb-1"/><span className="text-[10px] font-bold">Upload BG</span></div>}
                                     <input type="file" className="hidden" accept="image/*" onChange={handlePapelParedeUpload}/>
                                     <div className="absolute inset-0 bg-indigo-900/80 backdrop-blur-sm flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity text-white text-[10px] font-black text-center leading-tight p-2 uppercase tracking-widest">Alterar Fundo</div>
                                 </label>
                                 <div className="flex-1 text-center md:text-left">
-                                    <p className="text-base font-bold text-slate-800 mb-1">Papel de Parede do Aplicativo</p>
-                                    <p className="text-xs text-slate-500 font-medium leading-relaxed">Você pode importar uma imagem oficial para ser o papel de parede personalizado da congregação. Se a animação do fundo estiver desativada (nas opções do topo da tela), o papel de parede assumirá automaticamente o plano de fundo do sistema.</p>
+                                    <p className="text-base font-bold text-slate-800 dark:text-slate-100 mb-1">Papel de Parede do Aplicativo</p>
+                                    <p className="text-xs text-slate-500 dark:text-slate-400 font-medium leading-relaxed">Você pode importar uma imagem oficial para ser o papel de parede personalizado da congregação. Se a animação do fundo estiver desativada (nas opções do topo da tela), o papel de parede assumirá automaticamente o plano de fundo do sistema.</p>
                                     {data.papel_parede && (
                                         <button 
                                             type="button" 
                                             onClick={handleRemovePapelParede}
-                                            className="mt-2 text-xs text-rose-600 hover:text-rose-800 font-bold flex items-center gap-1 transition-colors"
+                                            className="mt-2 text-xs text-rose-600 dark:text-rose-400 hover:text-rose-800 font-bold flex items-center gap-1 transition-colors"
                                         >
                                             <Trash2 size={12}/> Remover Papel de Parede
                                         </button>
@@ -2896,9 +2896,9 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                         </div>
 
                         <div>
-                            <h3 className="font-black text-lg text-indigo-800 uppercase tracking-widest mb-4 flex items-center gap-2 mt-10"><Building2 size={20}/> Dados do Prestador (NFS-e)</h3>
-                            <div className="flex flex-col gap-6 bg-white p-6 rounded-3xl border border-slate-200 shadow-sm">
-                                <p className="text-xs text-slate-500 font-medium leading-relaxed">Estes dados serão utilizados no cabeçalho emissor das Notas Fiscais e Recibos de Licenciamento de Software enviados aos clientes.</p>
+                            <h3 className="font-black text-lg text-indigo-800 dark:text-indigo-300 uppercase tracking-widest mb-4 flex items-center gap-2 mt-10"><Building2 size={20}/> Dados do Prestador (NFS-e)</h3>
+                            <div className="flex flex-col gap-6 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                                <p className="text-xs text-slate-500 dark:text-slate-400 font-medium leading-relaxed">Estes dados serão utilizados no cabeçalho emissor das Notas Fiscais e Recibos de Licenciamento de Software enviados aos clientes.</p>
                                 
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                     <FormInput label="Razão Social / Nome da Empresa" value={data.prestador_servico?.nome} onChange={v => setData({...data, prestador_servico: {...(data.prestador_servico || {}), nome: v}})} placeholder="Ex: GIPP TECNOLOGIA LTDA" className="!mb-0" />
@@ -2913,26 +2913,26 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                                     <FormInput label="E-mail Financeiro" value={data.prestador_servico?.email} onChange={v => setData({...data, prestador_servico: {...(data.prestador_servico || {}), email: v}})} placeholder="financeiro@gipp.com" className="!mb-0" />
                                 </div>
 
-                                <div className="flex justify-end pt-4 border-t border-slate-100">
+                                <div className="flex justify-end pt-4 border-t border-slate-100 dark:border-slate-800">
                                     <Button onClick={handleSaveConfig} variant="primary" className="shadow-lg w-full md:w-auto"><Save size={18}/> Salvar Dados Fiscais</Button>
                                 </div>
                             </div>
                         </div>
 
                         <div>
-                            <h3 className="font-black text-lg text-indigo-800 uppercase tracking-widest mb-4 flex items-center gap-2 mt-10"><Sliders size={20}/> Informações Gerais do SaaS GIPP (Base do Sistema)</h3>
-                            <div className="flex flex-col gap-6 bg-white p-6 rounded-3xl border border-slate-200 shadow-sm animate-fadeIn">
-                                <p className="text-xs text-slate-500 font-medium leading-relaxed">Estes parâmetros definem de forma global e centralizada todas as informações estáticas do aplicativo e do suporte que abastecem as demais telas do GIPP.</p>
+                            <h3 className="font-black text-lg text-indigo-800 dark:text-indigo-300 uppercase tracking-widest mb-4 flex items-center gap-2 mt-10"><Sliders size={20}/> Informações Gerais do SaaS GIPP (Base do Sistema)</h3>
+                            <div className="flex flex-col gap-6 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm animate-fadeIn">
+                                <p className="text-xs text-slate-500 dark:text-slate-400 font-medium leading-relaxed">Estes parâmetros definem de forma global e centralizada todas as informações estáticas do aplicativo e do suporte que abastecem as demais telas do GIPP.</p>
                                 
-                                <div className="flex flex-col md:flex-row items-center gap-6 bg-indigo-50/50 p-6 rounded-2xl border border-indigo-100/50">
-                                    <label className="w-24 h-24 rounded-2xl border-2 border-dashed border-indigo-400 flex flex-col items-center justify-center bg-indigo-50 hover:bg-indigo-100 transition-colors cursor-pointer relative overflow-hidden group shrink-0 shadow-md">
+                                <div className="flex flex-col md:flex-row items-center gap-6 bg-indigo-50/50 dark:bg-indigo-950/40 p-6 rounded-2xl border border-indigo-100/50 dark:border-indigo-800/70">
+                                    <label className="w-24 h-24 rounded-2xl border-2 border-dashed border-indigo-400 flex flex-col items-center justify-center bg-indigo-50 dark:bg-indigo-950/40 hover:bg-indigo-100 dark:hover:bg-indigo-950/60 transition-colors cursor-pointer relative overflow-hidden group shrink-0 shadow-md">
                                         {data.saas_dev_imagem ? <img src={data.saas_dev_imagem} className="w-full h-full object-cover" alt="Foto do Desenvolvedor" /> : <div className="text-center text-indigo-400"><UserCheck size={28} className="mx-auto mb-1"/><span className="text-[10px] font-bold">Foto Dev</span></div>}
                                         <input type="file" className="hidden" accept="image/*" onChange={handleSaasDevImagemUpload}/>
                                         <div className="absolute inset-0 bg-indigo-900/80 backdrop-blur-sm flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity text-white text-[10px] font-black text-center leading-tight p-2 uppercase tracking-widest">Alterar Foto</div>
                                     </label>
                                     <div className="flex-1 text-center md:text-left">
-                                        <h4 className="font-bold text-slate-800 text-sm">Imagem do Desenvolvedor</h4>
-                                        <p className="text-xs text-slate-500 font-medium leading-relaxed mt-1">Carregue a foto oficial do criador do sistema. Esta foto será exibida dinamicamente no módulo "Sobre", contatos e outras áreas integradas.</p>
+                                        <h4 className="font-bold text-slate-800 dark:text-slate-100 text-sm">Imagem do Desenvolvedor</h4>
+                                        <p className="text-xs text-slate-500 dark:text-slate-400 font-medium leading-relaxed mt-1">Carregue a foto oficial do criador do sistema. Esta foto será exibida dinamicamente no módulo "Sobre", contatos e outras áreas integradas.</p>
                                         {data.saas_dev_imagem && (
                                             <button 
                                                 type="button" 
@@ -2944,7 +2944,7 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                                                     } catch (err) {}
                                                     addToast("Foto do desenvolvedor removida!", "info");
                                                 }}
-                                                className="mt-2 text-xs text-rose-600 hover:text-rose-800 font-bold flex items-center gap-1 transition-colors mx-auto md:mx-0"
+                                                className="mt-2 text-xs text-rose-600 dark:text-rose-400 hover:text-rose-800 font-bold flex items-center gap-1 transition-colors mx-auto md:mx-0"
                                             >
                                                 <Trash2 size={12}/> Remover Foto
                                             </button>
@@ -2977,30 +2977,30 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                                 </div>
 
                                 <div className="space-y-1.5">
-                                    <label className="text-xs font-black uppercase text-slate-500 tracking-wider">Descrição / Bio Geral do GIPP</label>
+                                    <label className="text-xs font-black uppercase text-slate-500 dark:text-slate-400 tracking-wider">Descrição / Bio Geral do GIPP</label>
                                     <textarea 
                                         rows={3}
-                                        className="w-full border-2 border-slate-200 focus:border-indigo-500/60 bg-slate-50/30 p-3 rounded-2xl text-xs font-semibold text-slate-700 placeholder-slate-400 outline-none transition-all leading-relaxed"
+                                        className="w-full border-2 border-slate-200 dark:border-slate-800 focus:border-indigo-500/60 bg-slate-50/30 dark:bg-slate-800/50 p-3 rounded-2xl text-xs font-semibold text-slate-700 dark:text-slate-200 placeholder-slate-400 dark:placeholder-slate-500 outline-none transition-all leading-relaxed"
                                         placeholder="Descreva o propósito do aplicativo para as páginas institucionais..."
                                         value={data.saas_descricao_sistema || ''}
                                         onChange={(e) => setData({...data, saas_descricao_sistema: e.target.value})}
                                     />
                                 </div>
 
-                                <div className="flex justify-end pt-4 border-t border-slate-100">
+                                <div className="flex justify-end pt-4 border-t border-slate-100 dark:border-slate-800">
                                     <Button onClick={handleSaveConfig} variant="primary" className="shadow-lg w-full md:w-auto bg-indigo-600 hover:bg-indigo-700 text-white"><Save size={18}/> Salvar Estilo e Dados do SaaS</Button>
                                 </div>
                             </div>
                         </div>
 
                         {/* ZONA DE PERIGO */}
-                        <div className="bg-rose-50 p-8 rounded-3xl border-2 border-rose-300 shadow-sm mt-10 relative overflow-hidden">
+                        <div className="bg-rose-50 dark:bg-rose-950/40 p-8 rounded-3xl border-2 border-rose-300 dark:border-rose-800/70 shadow-sm mt-10 relative overflow-hidden">
                             <div className="absolute -right-4 -bottom-4 text-rose-500/10 pointer-events-none transform scale-150"><Trash2 size={120}/></div>
                             <div className="relative z-10">
-                                <h3 className="font-black text-xl text-rose-800 uppercase tracking-widest mb-2 flex items-center gap-2">
-                                    <AlertTriangle size={24} className="animate-pulse text-rose-600"/> Zona de Perigo (Hard Reset)
+                                <h3 className="font-black text-xl text-rose-800 dark:text-rose-300 uppercase tracking-widest mb-2 flex items-center gap-2">
+                                    <AlertTriangle size={24} className="text-rose-600 dark:text-rose-400"/> Zona de Perigo (Hard Reset)
                                 </h3>
-                                <p className="text-sm text-rose-700 font-medium leading-relaxed mb-6 max-w-2xl">
+                                <p className="text-sm text-rose-700 dark:text-rose-300 font-medium leading-relaxed mb-6 max-w-2xl">
                                     Atenção: Esta ação irá <b>formatar completamente</b> o banco de dados desta congregação. Todos os membros, relatórios financeiros e históricos serão apagados. Ação irreversível.
                                 </p>
                                 <Button onClick={() => setResetModalOpen(true)} variant="danger" className="shadow-lg shadow-rose-500/40 px-8 py-4 text-sm font-black uppercase tracking-widest">
@@ -3013,15 +3013,15 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
 
                 {/* === ABA: COMUNICADOS GLOBAIS === */}
                 {tab === 'avisos' && (
-                    <div className="space-y-6 animate-fadeIn text-slate-800">
-                        <div className="bg-gradient-to-r from-indigo-600/15 via-purple-600/10 to-indigo-600/5 p-6 rounded-3xl border border-indigo-200/50 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                    <div className="space-y-6 animate-fadeIn text-slate-800 dark:text-slate-100">
+                        <div className="bg-gradient-to-r from-indigo-600/15 via-purple-600/10 to-indigo-600/5 p-6 rounded-3xl border border-indigo-200/50 dark:border-indigo-800/70 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
                             <div className="flex gap-4 items-start">
                                 <span className="p-3 bg-indigo-600 text-white rounded-2xl shrink-0 shadow-lg shadow-indigo-500/25">
                                     <Megaphone size={24}/>
                                 </span>
                                 <div>
-                                    <h3 className="font-extrabold text-slate-850 text-lg leading-tight">Central de Comunicados Globais (Broadcast SaaS)</h3>
-                                    <p className="text-xs text-slate-500 leading-relaxed font-semibold mt-1">
+                                    <h3 className="font-extrabold text-slate-800 dark:text-slate-100 text-lg leading-tight">Central de Comunicados Globais (Broadcast SaaS)</h3>
+                                    <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed font-semibold mt-1">
                                         Publique avisos de manutenção, atualizações de sistema ou notas diretas que aparecerão imediatamente para todos os operadores ativos de todas as congregações.
                                     </p>
                                 </div>
@@ -3037,14 +3037,14 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
 
                         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
                             {/* Editor de Comunicados */}
-                            <div className="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-5">
-                                <h4 className="font-black text-indigo-900 text-sm uppercase tracking-widest pb-2 border-b flex items-center gap-2">
+                            <div className="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-5">
+                                <h4 className="font-black text-indigo-900 dark:text-indigo-200 text-sm uppercase tracking-widest pb-2 border-b flex items-center gap-2">
                                     <Settings size={18}/> Opções de Publicação
                                 </h4>
                                 
-                                <div className="flex items-center justify-between p-4 bg-slate-50 rounded-2xl border border-slate-100">
+                                <div className="flex items-center justify-between p-4 bg-slate-50 dark:bg-slate-800/50 rounded-2xl border border-slate-100 dark:border-slate-800">
                                     <div>
-                                        <span className="text-xs font-black text-slate-800 block mb-0.5">Status do Comunicado</span>
+                                        <span className="text-xs font-black text-slate-800 dark:text-slate-100 block mb-0.5">Status do Comunicado</span>
                                         <span className="text-[10px] text-slate-400 font-bold">Ativa ou desativa a exibição global do alerta.</span>
                                     </div>
                                     <label className="relative inline-flex items-center cursor-pointer select-none">
@@ -3054,7 +3054,7 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                                             onChange={e => setData({...data, saas_announcement_active: e.target.checked})}
                                             className="sr-only peer" 
                                         />
-                                        <div className="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-600"></div>
+                                        <div className="w-11 h-6 bg-slate-200 dark:bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-600"></div>
                                     </label>
                                 </div>
 
@@ -3069,11 +3069,11 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                                         />
                                     </div>
                                     <div>
-                                        <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5 font-sans">Tipo de Alerta (Visual)</label>
+                                        <label className="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5 font-sans">Tipo de Alerta (Visual)</label>
                                         <select 
                                             value={data.saas_announcement_type || 'info'}
                                             onChange={e => setData({...data, saas_announcement_type: e.target.value})}
-                                            className="w-full bg-white border-2 border-slate-250 focus:border-indigo-500 rounded-xl py-3 px-4 font-semibold text-xs text-slate-700 outline-none transition-colors"
+                                            className="w-full bg-white dark:bg-slate-900 border-2 border-slate-300 dark:border-slate-700 focus:border-indigo-500 rounded-xl py-3 px-4 font-semibold text-xs text-slate-700 dark:text-slate-200 outline-none transition-colors"
                                         >
                                             <option value="info">🔑 Informativo (Azul)</option>
                                             <option value="warning">⚠️ Perigo/Alerta (Amarelo)</option>
@@ -3084,41 +3084,41 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                                 </div>
 
                                 <div className="space-y-1.5">
-                                    <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider">Conteúdo do Comunicado</label>
+                                    <label className="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Conteúdo do Comunicado</label>
                                     <textarea 
                                         rows={4}
                                         value={data.saas_announcement_body || ''} 
                                         onChange={e => setData({...data, saas_announcement_body: e.target.value})}
                                         placeholder="Digite aqui os detalhes e links do comunicado público..."
-                                        className="w-full border-2 border-slate-200 focus:border-indigo-500/60 bg-slate-50/30 p-3.5 rounded-2xl text-xs font-semibold text-slate-700 outline-none transition-all leading-relaxed"
+                                        className="w-full border-2 border-slate-200 dark:border-slate-800 focus:border-indigo-500/60 bg-slate-50/30 dark:bg-slate-800/50 p-3.5 rounded-2xl text-xs font-semibold text-slate-700 dark:text-slate-200 outline-none transition-all leading-relaxed"
                                     />
                                 </div>
 
-                                <div className="p-4 bg-indigo-50/60 border border-indigo-100 rounded-2xl flex gap-3 items-start">
-                                    <Info className="text-indigo-600 mt-0.5 shrink-0" size={16}/>
-                                    <p className="text-[10px] text-indigo-800 font-bold leading-relaxed">
+                                <div className="p-4 bg-indigo-50/60 dark:bg-indigo-950/40 border border-indigo-100 dark:border-indigo-800/70 rounded-2xl flex gap-3 items-start">
+                                    <Info className="text-indigo-600 dark:text-indigo-400 mt-0.5 shrink-0" size={16}/>
+                                    <p className="text-[10px] text-indigo-800 dark:text-indigo-300 font-bold leading-relaxed">
                                         Os operadores logados no sistema verão este banner flutuante no topo de seus painéis. Você pode usar este recurso para avisar sobre dízimos anuais, atualizações offline, avisos de devolução ou instabilidade no Firebase.
                                     </p>
                                 </div>
                             </div>
 
                             {/* Simulador da Aparência no Sistema (Live Preview) */}
-                            <div className="bg-slate-50 p-6 rounded-3xl border border-slate-200/80 flex flex-col justify-between space-y-6">
+                            <div className="bg-slate-50 dark:bg-slate-800/50 p-6 rounded-3xl border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between space-y-6">
                                 <div className="space-y-1.5">
-                                    <h4 className="font-black text-slate-500 text-xs uppercase tracking-widest flex items-center gap-1.5">
+                                    <h4 className="font-black text-slate-500 dark:text-slate-400 text-xs uppercase tracking-widest flex items-center gap-1.5">
                                         <Activity size={14}/> Preview Visual em Tempo Real
                                     </h4>
                                     <p className="text-xs text-slate-400 font-medium">Assim é como o comunicado se comportará no topo da tela do usuário final:</p>
                                 </div>
 
                                 {/* Renderização dinâmica do Alerta de teste */}
-                                <div className="flex-1 flex items-center justify-center p-4 bg-white/70 rounded-2xl border border-slate-200 border-dashed min-h-[140px] animate-pulse">
+                                <div className="flex-1 flex items-center justify-center p-4 bg-white/70 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 border-dashed min-h-[140px]">
                                     {data.saas_announcement_active ? (
                                         <div className={`w-full p-4 rounded-2xl border shadow-sm flex items-start gap-3 transition-all duration-300 animate-entrance max-w-md ${
-                                            data.saas_announcement_type === 'info' ? 'bg-blue-50 border-blue-200 text-blue-950' :
-                                            data.saas_announcement_type === 'warning' ? 'bg-amber-50 border-amber-200 text-amber-955' :
-                                            data.saas_announcement_type === 'error' ? 'bg-rose-50 border-rose-200 text-rose-955' :
-                                            'bg-emerald-50 border-emerald-250 text-emerald-955'
+                                            data.saas_announcement_type === 'info' ? 'bg-blue-50 dark:bg-blue-950/40 border-blue-200 dark:border-blue-800/70 text-blue-950' :
+                                            data.saas_announcement_type === 'warning' ? 'bg-amber-50 dark:bg-amber-950/40 border-amber-200 dark:border-amber-800/70 text-amber-955' :
+                                            data.saas_announcement_type === 'error' ? 'bg-rose-50 dark:bg-rose-950/40 border-rose-200 dark:border-rose-800/70 text-rose-955' :
+                                            'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-300 dark:border-emerald-800/70 text-emerald-955'
                                         }`}>
                                             <span className="text-base shrink-0 mt-0.5">
                                                 {data.saas_announcement_type === 'info' ? 'ℹ️' :
@@ -3128,10 +3128,10 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                                             <div className="flex-1 space-y-0.5 text-left">
                                                 <div className="flex items-center gap-2">
                                                     <span className={`text-[8px] font-black uppercase tracking-widest px-2 py-0.5 rounded-md ${
-                                                        data.saas_announcement_type === 'info' ? 'bg-blue-200 text-blue-800' :
-                                                        data.saas_announcement_type === 'warning' ? 'bg-amber-200 text-amber-800' :
-                                                        data.saas_announcement_type === 'error' ? 'bg-rose-200 text-rose-800' :
-                                                        'bg-emerald-200 text-emerald-800'
+                                                        data.saas_announcement_type === 'info' ? 'bg-blue-200 text-blue-800 dark:text-blue-300' :
+                                                        data.saas_announcement_type === 'warning' ? 'bg-amber-200 text-amber-800 dark:text-amber-300' :
+                                                        data.saas_announcement_type === 'error' ? 'bg-rose-200 text-rose-800 dark:text-rose-300' :
+                                                        'bg-emerald-200 text-emerald-800 dark:text-emerald-300'
                                                     }`}>
                                                         {data.saas_announcement_title || 'VISÃO GERAL'}
                                                     </span>
@@ -3145,14 +3145,14 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                                         </div>
                                     ) : (
                                         <div className="text-center text-slate-400 space-y-2">
-                                            <Megaphone className="mx-auto opacity-30 animate-bounce" size={32}/>
+                                            <Megaphone className="mx-auto opacity-30" size={32}/>
                                             <span className="text-xs font-black uppercase tracking-widest block text-slate-400">Nenhum Comunicado Ativo</span>
                                             <p className="text-[10px] text-slate-400 max-w-[240px] leading-relaxed mx-auto font-semibold">O switch "Status do Comunicado" está inativo. Ligue-o para emitir e pré-visualizar alertas globais.</p>
                                         </div>
                                     )}
                                 </div>
 
-                                <div className="text-[10px] text-slate-500 font-medium font-semibold italic text-center">
+                                <div className="text-[10px] text-slate-500 dark:text-slate-400 font-medium font-semibold italic text-center">
                                     * Lembre-se de clicar em "Salvar Comunicado" para enviar este conteúdo para a nuvem.
                                 </div>
                             </div>
@@ -3275,23 +3275,23 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                     };
 
                     return (
-                        <div className="space-y-6 animate-fadeIn text-slate-800">
+                        <div className="space-y-6 animate-fadeIn text-slate-800 dark:text-slate-100">
                             {/* Heading Banner */}
-                            <div className="bg-gradient-to-r from-teal-600/15 via-indigo-650/5 to-teal-600/5 p-6 rounded-3xl border border-teal-200 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                            <div className="bg-gradient-to-r from-teal-600/15 via-indigo-600/5 to-teal-600/5 p-6 rounded-3xl border border-teal-200 dark:border-teal-800/70 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
                                 <div className="flex gap-4 items-start">
                                     <span className="p-3 bg-teal-600 text-white rounded-2xl shrink-0 shadow-lg shadow-teal-500/25">
                                         <Share2 size={24}/>
                                     </span>
                                     <div>
-                                        <h3 className="font-extrabold text-slate-850 text-lg leading-tight text-teal-950">Central de Divulgação de Módulos (SaaS Omnichannel)</h3>
-                                        <p className="text-xs text-slate-500 leading-relaxed font-semibold mt-1">
-                                            Apresente os <span className="text-teal-600 font-extrabold">41 módulos do GIPP</span> aos seus clientes de forma profissional. Envie campanhas integradas com WhatsApp, E-mails HTML elegantes e disparos rápidos de Push Notifications que alcançam qualquer computador, Android, iOS ou Windows.
+                                        <h3 className="font-extrabold text-slate-800 dark:text-slate-100 text-lg leading-tight text-teal-950">Central de Divulgação de Módulos (SaaS Omnichannel)</h3>
+                                        <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed font-semibold mt-1">
+                                            Apresente os <span className="text-teal-600 dark:text-teal-400 font-extrabold">41 módulos do GIPP</span> aos seus clientes de forma profissional. Envie campanhas integradas com WhatsApp, E-mails HTML elegantes e disparos rápidos de Push Notifications que alcançam qualquer computador, Android, iOS ou Windows.
                                         </p>
                                     </div>
                                 </div>
-                                <div className="px-4 py-2.5 bg-indigo-50 border border-indigo-150 rounded-2xl flex items-center gap-2">
-                                    <Sparkles size={16} className="text-indigo-600 animate-spin" style={{ animationDuration: '4s' }} />
-                                    <span className="text-xs font-black text-indigo-750 uppercase tracking-wider">
+                                <div className="px-4 py-2.5 bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800/70 rounded-2xl flex items-center gap-2">
+                                    <Sparkles size={16} className="text-indigo-600 dark:text-indigo-400 animate-spin" style={{ animationDuration: '4s' }} />
+                                    <span className="text-xs font-black text-indigo-700 dark:text-indigo-300 uppercase tracking-wider">
                                         41 Módulos Ativos de Mídia
                                     </span>
                                 </div>
@@ -3299,9 +3299,9 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
 
                             {/* Simulated Interactive Dynamic Top island iOS notification */}
                             {visualPushAlert && (
-                                <div className="fixed top-6 right-6 z-[60000] max-w-sm w-full bg-slate-900/95 backdrop-blur-xl border border-slate-750 text-white rounded-2xl shadow-2xl p-4 overflow-hidden animate-scaleUp flex gap-3 transition-all duration-300">
+                                <div className="fixed top-6 right-6 z-[60000] max-w-sm w-full bg-slate-900/95 backdrop-blur-xl border border-slate-700 text-white rounded-2xl shadow-2xl p-4 overflow-hidden animate-scaleUp flex gap-3 transition-all duration-300">
                                     <div className="p-2.5 bg-gradient-to-tr from-teal-500 to-indigo-600 rounded-xl flex items-center justify-center shrink-0 shadow-inner">
-                                        <Bell size={18} className="text-white animate-bounce" />
+                                        <Bell size={18} className="text-white" />
                                     </div>
                                     <div className="flex-1 text-left">
                                         <div className="flex justify-between items-center mb-0.5">
@@ -3322,9 +3322,9 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                             )}
 
                             {/* 1. Global SaaS Customizer Form */}
-                            <div className="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-4">
-                                <h4 className="font-extrabold text-slate-900 text-sm uppercase tracking-wider flex items-center gap-2 pb-2 border-b">
-                                    <Sliders size={18} className="text-teal-600"/> Personalização das Mensagens e Links do seu SaaS comercial
+                            <div className="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+                                <h4 className="font-extrabold text-slate-900 dark:text-slate-100 text-sm uppercase tracking-wider flex items-center gap-2 pb-2 border-b">
+                                    <Sliders size={18} className="text-teal-600 dark:text-teal-400"/> Personalização das Mensagens e Links do seu SaaS comercial
                                 </h4>
                                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
                                     <div>
@@ -3384,11 +3384,11 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
 
                             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
                                 {/* Left Directory Panel: list of 41 modules */}
-                                <div className="lg:col-span-5 bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-4">
+                                <div className="lg:col-span-5 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
                                     <div className="space-y-1.5 pb-2 border-b">
-                                        <h4 className="font-black text-slate-850 text-sm uppercase tracking-wider flex items-center justify-between">
+                                        <h4 className="font-black text-slate-800 dark:text-slate-100 text-sm uppercase tracking-wider flex items-center justify-between">
                                             <span>🗂️ Catálogo de Módulos</span>
-                                            <span className="text-xs bg-indigo-50 text-indigo-700 font-bold px-2.5 py-0.5 rounded-full">41 Módulos</span>
+                                            <span className="text-xs bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 font-bold px-2.5 py-0.5 rounded-full">41 Módulos</span>
                                         </h4>
                                         <p className="text-[10px] text-slate-400 font-semibold">Selecione para abrir e gerar o material de divulgação integrado correspondente.</p>
                                     </div>
@@ -3402,7 +3402,7 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                                                 placeholder="Buscar módulo..."
                                                 value={searchModuleQuery}
                                                 onChange={e => setSearchModuleQuery(e.target.value)}
-                                                className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border-2 border-slate-200 focus:border-teal-500 rounded-xl text-xs font-semibold outline-none transition-colors"
+                                                className="w-full pl-10 pr-4 py-2.5 bg-slate-50 dark:bg-slate-800/50 border-2 border-slate-200 dark:border-slate-800 focus:border-teal-500 rounded-xl text-xs font-semibold outline-none transition-colors"
                                             />
                                         </div>
 
@@ -3418,11 +3418,11 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                                                         className={`text-[9px] font-black uppercase tracking-wider px-2.5 py-1.5 rounded-lg border transition-all flex items-center gap-1.5 ${
                                                             isActive 
                                                                 ? 'bg-teal-600 text-white border-teal-600 shadow-sm font-extrabold' 
-                                                                : 'bg-slate-50 hover:bg-slate-150 text-slate-550 border-slate-200'
+                                                                : 'bg-slate-50 dark:bg-slate-800/50 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-400 border-slate-200 dark:border-slate-800'
                                                         }`}
                                                     >
                                                         <span>{cat}</span>
-                                                        <span className={`text-[8px] px-1.5 py-0.2 rounded-full ${isActive ? 'bg-white text-teal-700' : 'bg-slate-200 text-slate-600'}`}>{getCountForCategory(cat)}</span>
+                                                        <span className={`text-[8px] px-1.5 py-0.2 rounded-full ${isActive ? 'bg-white dark:bg-slate-900 text-teal-700 dark:text-teal-300' : 'bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300'}`}>{getCountForCategory(cat)}</span>
                                                     </button>
                                                 );
                                             })}
@@ -3443,10 +3443,10 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                                                         className={`w-full text-left p-3 rounded-2xl border transition-all cursor-pointer flex items-start gap-3 select-none ${
                                                             isSelected 
                                                                 ? 'bg-slate-900 border-slate-900 text-white shadow-md' 
-                                                                : 'bg-white hover:bg-slate-50 border-slate-250/70 text-slate-700 hover:-translate-y-0.5'
+                                                                : 'bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 border-slate-300/70 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:-translate-y-0.5'
                                                         }`}
                                                     >
-                                                        <span className={`p-2.5 rounded-xl shrink-0 ${isSelected ? 'bg-slate-800 text-white border border-slate-700' : 'bg-slate-50 border text-slate-500'}`}>
+                                                        <span className={`p-2.5 rounded-xl shrink-0 ${isSelected ? 'bg-slate-800 text-white border border-slate-700' : 'bg-slate-50 dark:bg-slate-800/50 border text-slate-500 dark:text-slate-400'}`}>
                                                             <IconComp size={16}/>
                                                         </span>
                                                         <div className="flex-1 space-y-1">
@@ -3467,7 +3467,7 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                                             })
                                         ) : (
                                             <div className="text-center py-8 text-slate-400 space-y-2">
-                                                <Search size={32} className="mx-auto opacity-30 animate-pulse" />
+                                                <Search size={32} className="mx-auto opacity-30" />
                                                 <span className="text-xs font-black block">Nenhum Módulo Encontrado</span>
                                                 <p className="text-[10px]">Modifique a busca ou troque a categoria para filtrar.</p>
                                             </div>
@@ -3477,7 +3477,7 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
 
                                 {/* Right Campaign Desk Panel: detailed preview of templates */}
                                 <div className="lg:col-span-7 space-y-6">
-                                    <div className="bg-slate-900 text-slate-100 p-6 rounded-[2rem] shadow-xl border border-slate-850 relative overflow-hidden flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                                    <div className="bg-slate-900 text-slate-100 p-6 rounded-2xl shadow-xl border border-slate-800 relative overflow-hidden flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
                                         <div className="flex gap-4 items-start z-10">
                                             <span className="p-3 bg-teal-500/10 text-teal-400 border border-teal-500/25 rounded-2xl shrink-0">
                                                 {(() => { const IconComp = getModuleIconComp(currentModule.iconName); return <IconComp size={24}/> })()}
@@ -3491,15 +3491,15 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                                     </div>
 
                                     {/* Navigation Channels Subtabs */}
-                                    <div className="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-6">
-                                        <div className="flex border-b border-slate-100 pb-2 overflow-x-auto custom-scrollbar">
+                                    <div className="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-6">
+                                        <div className="flex border-b border-slate-100 dark:border-slate-800 pb-2 overflow-x-auto custom-scrollbar">
                                             <div className="flex gap-2 min-w-max pb-1">
                                                 <button
                                                     onClick={() => { setSelectedChannel('whatsapp'); playMenuSound(); }}
                                                     className={`px-4 py-2 rounded-xl text-xs font-extrabold flex items-center gap-2 transition-all ${
                                                         selectedChannel === 'whatsapp' 
                                                             ? 'bg-emerald-500 text-white shadow-md shadow-emerald-500/15' 
-                                                            : 'text-slate-500 hover:text-slate-800 hover:bg-slate-50'
+                                                            : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800'
                                                     }`}
                                                 >
                                                     <MessageCircle size={15}/> Divulgação WhatsApp
@@ -3509,7 +3509,7 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                                                     className={`px-4 py-2 rounded-xl text-xs font-extrabold flex items-center gap-2 transition-all ${
                                                         selectedChannel === 'email' 
                                                             ? 'bg-indigo-600 text-white shadow-md shadow-indigo-500/15' 
-                                                            : 'text-slate-500 hover:text-slate-800 hover:bg-slate-50'
+                                                            : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800'
                                                     }`}
                                                 >
                                                     <Mail size={15}/> E-mail Marketing HTML
@@ -3519,7 +3519,7 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                                                     className={`px-4 py-2 rounded-xl text-xs font-extrabold flex items-center gap-2 transition-all ${
                                                         selectedChannel === 'push' 
                                                             ? 'bg-teal-600 text-white shadow-md shadow-teal-500/15' 
-                                                            : 'text-slate-500 hover:text-slate-800 hover:bg-slate-50'
+                                                            : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800'
                                                     }`}
                                                 >
                                                     <Smartphone size={15}/> Web Push Notificações
@@ -3532,7 +3532,7 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                                             <div className="space-y-4 animate-fadeIn text-left">
                                                 <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 pb-2 border-b">
                                                     <div>
-                                                        <h5 className="font-extrabold text-slate-850 text-xs uppercase tracking-wider">Mockup de Conversa no WhatsApp</h5>
+                                                        <h5 className="font-extrabold text-slate-800 dark:text-slate-100 text-xs uppercase tracking-wider">Mockup de Conversa no WhatsApp</h5>
                                                         <span className="text-[10px] text-slate-400 font-semibold">Visualização com emojis e quebra de linhas reais.</span>
                                                     </div>
                                                     <div className="flex gap-2 w-full sm:w-auto">
@@ -3556,7 +3556,7 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                                                 </div>
 
                                                 {/* Smart Phone Shell Container */}
-                                                <div className="bg-slate-100 p-4 rounded-3xl border border-slate-200 shadow-inner max-w-sm mx-auto relative">
+                                                <div className="bg-slate-100 dark:bg-slate-800 p-4 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-inner max-w-sm mx-auto relative">
                                                     <div className="bg-emerald-600 text-white rounded-t-2xl p-3 flex items-center justify-between shadow-sm">
                                                         <div className="flex items-center gap-2">
                                                             <div className="w-8 h-8 rounded-full bg-emerald-700/80 border border-emerald-500/10 flex items-center justify-center font-black text-xs text-white">
@@ -3564,21 +3564,21 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                                                             </div>
                                                             <div>
                                                                 <span className="text-[11px] font-black block tracking-wide">{divulgaNomeRevendedor}</span>
-                                                                <span className="text-[8px] text-emerald-150 block mt-0.5">Online via SaaS Master</span>
+                                                                <span className="text-[8px] text-emerald-200 block mt-0.5">Online via SaaS Master</span>
                                                             </div>
                                                         </div>
                                                         <div className="text-[10px] font-bold opacity-85 font-mono">20:26</div>
                                                     </div>
 
                                                     <div className="bg-[#efeae2] p-4 max-h-[350px] overflow-y-auto custom-scrollbar flex flex-col space-y-3 relative rounded-b-2xl shadow-inner text-[11px]">
-                                                        <div className="bg-white p-3.5 rounded-2xl rounded-tl-sm text-slate-800 text-left max-w-[85%] relative shadow-sm self-start leading-relaxed whitespace-pre-wrap font-medium">
+                                                        <div className="bg-white dark:bg-slate-900 p-3.5 rounded-2xl rounded-tl-sm text-slate-800 dark:text-slate-100 text-left max-w-[85%] relative shadow-sm self-start leading-relaxed whitespace-pre-wrap font-medium">
                                                             Olá! Seja bem-vindo à central do <strong>{divulgaNomeSistema}</strong>. Abaixo enviamos os detalhes do recurso solicitado! 🚀
                                                             <span className="text-[8px] text-slate-400 float-right font-black mt-2">20:26</span>
                                                         </div>
 
-                                                        <div className="bg-[#d9fdd3] p-3 rounded-2xl rounded-tr-sm text-slate-800 text-left max-w-[95%] relative shadow-sm self-end leading-relaxed whitespace-pre-wrap font-sans">
+                                                        <div className="bg-[#d9fdd3] p-3 rounded-2xl rounded-tr-sm text-slate-800 dark:text-slate-100 text-left max-w-[95%] relative shadow-sm self-end leading-relaxed whitespace-pre-wrap font-sans">
                                                             {mCampaigns.whatsapp}
-                                                            <span className="text-[8px] text-emerald-750 float-right font-black mt-2">20:26 ✓✓</span>
+                                                            <span className="text-[8px] text-emerald-700 dark:text-emerald-300 float-right font-black mt-2">20:26 ✓✓</span>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -3590,7 +3590,7 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                                             <div className="space-y-4 animate-fadeIn text-left">
                                                 <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 pb-2 border-b">
                                                     <div>
-                                                        <h5 className="font-extrabold text-slate-850 text-xs uppercase tracking-wider">Preview de Inbox & Campanhas de E-mail</h5>
+                                                        <h5 className="font-extrabold text-slate-800 dark:text-slate-100 text-xs uppercase tracking-wider">Preview de Inbox & Campanhas de E-mail</h5>
                                                         <span className="text-[10px] text-slate-400 font-semibold">Garante layouts harmônicos no Gmail, Outlook e outros correios.</span>
                                                     </div>
                                                     <div className="flex gap-2 w-full sm:w-auto">
@@ -3621,23 +3621,23 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                                                     </div>
                                                 </div>
 
-                                                <div className="bg-slate-50 rounded-2xl border border-slate-200 p-4 space-y-3">
-                                                    <div className="space-y-1.5 text-xs pb-3 border-b border-slate-200">
+                                                <div className="bg-slate-50 dark:bg-slate-800/50 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 space-y-3">
+                                                    <div className="space-y-1.5 text-xs pb-3 border-b border-slate-200 dark:border-slate-800">
                                                         <div className="flex items-center gap-1.5">
                                                             <span className="font-extrabold text-slate-400 w-16 text-right shrink-0">Assunto:</span>
-                                                            <span className="font-black text-slate-800 break-normal text-left">{mCampaigns.emailSubject}</span>
+                                                            <span className="font-black text-slate-800 dark:text-slate-100 break-normal text-left">{mCampaigns.emailSubject}</span>
                                                         </div>
                                                         <div className="flex items-center gap-1.5">
                                                             <span className="font-extrabold text-slate-400 w-16 text-right shrink-0">De:</span>
-                                                            <span className="font-semibold text-slate-700">{divulgaNomeRevendedor} &lt;{divulgaEmailSaaS}&gt;</span>
+                                                            <span className="font-semibold text-slate-700 dark:text-slate-200">{divulgaNomeRevendedor} &lt;{divulgaEmailSaaS}&gt;</span>
                                                         </div>
                                                         <div className="flex items-center gap-1.5">
                                                             <span className="font-extrabold text-slate-400 w-16 text-right shrink-0">Para:</span>
-                                                            <span className="font-semibold text-slate-500">lideranca@igrejaparceira.org</span>
+                                                            <span className="font-semibold text-slate-500 dark:text-slate-400">lideranca@igrejaparceira.org</span>
                                                         </div>
                                                     </div>
 
-                                                    <div className="bg-white rounded-xl border border-slate-200 max-h-[350px] overflow-y-auto custom-scrollbar p-1">
+                                                    <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 max-h-[350px] overflow-y-auto custom-scrollbar p-1">
                                                         <div dangerouslySetInnerHTML={{ __html: sanitizeHtml(mCampaigns.emailHtml) }} />
                                                     </div>
                                                 </div>
@@ -3649,7 +3649,7 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                                             <div className="space-y-6 animate-fadeIn text-left">
                                                 <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 pb-2 border-b">
                                                     <div>
-                                                        <h5 className="font-extrabold text-slate-850 text-xs uppercase tracking-wider">Disparador de Pushes Multiplataformas (Nativo e Simulador)</h5>
+                                                        <h5 className="font-extrabold text-slate-800 dark:text-slate-100 text-xs uppercase tracking-wider">Disparador de Pushes Multiplataformas (Nativo e Simulador)</h5>
                                                         <span className="text-[10px] text-slate-400 font-semibold">Os alertas dízimos alcançam PC Windows, Mac, Android, iOS e navegadores ativos.</span>
                                                     </div>
                                                     <Button 
@@ -3664,7 +3664,7 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
 
                                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
                                                     {/* Lockscreen smartphone template */}
-                                                    <div className="bg-slate-950 rounded-[2.5rem] border-8 border-slate-800 p-4 aspect-[4/5] relative flex flex-col justify-between overflow-hidden shadow-xl shadow-slate-950/40 w-full max-w-[280px] mx-auto">
+                                                    <div className="bg-slate-950 rounded-2xl border-8 border-slate-800 p-4 aspect-[4/5] relative flex flex-col justify-between overflow-hidden shadow-xl shadow-slate-950/40 w-full max-w-[280px] mx-auto">
                                                         <div className="absolute top-2 left-1/2 transform -translate-x-1/2 w-20 h-4 bg-black rounded-full z-10"></div>
                                                         
                                                         <div className="text-center font-sans mt-3 text-slate-100 space-y-1">
@@ -3673,7 +3673,7 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                                                             <div className="text-[8px] font-black uppercase text-teal-400 bg-teal-950/50 border border-teal-900 px-2.5 py-0.5 rounded-full inline-block mt-0.5">SaaS Live System</div>
                                                         </div>
 
-                                                        <div className="bg-slate-900/95 border border-slate-800 text-slate-150 backdrop-blur-md rounded-2xl p-3 shadow-lg flex items-start gap-2.5 animate-bounce" style={{ animationDuration: '4s' }}>
+                                                        <div className="bg-slate-900/95 border border-slate-800 text-slate-200 backdrop-blur-md rounded-2xl p-3 shadow-lg flex items-start gap-2.5" style={{ animationDuration: '4s' }}>
                                                             <div className="p-2 bg-indigo-600 rounded-lg text-white">
                                                                 {(() => { const IconComp = getModuleIconComp(currentModule.iconName); return <IconComp size={12}/> })()}
                                                             </div>
@@ -3693,18 +3693,18 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                                                     </div>
 
                                                     {/* Push transmission logs list */}
-                                                    <div className="bg-slate-50 p-4 rounded-3xl border border-slate-200/80 flex flex-col space-y-3 h-full justify-between">
+                                                    <div className="bg-slate-50 dark:bg-slate-800/50 p-4 rounded-3xl border border-slate-200/80 dark:border-slate-800 flex flex-col space-y-3 h-full justify-between">
                                                         <div className="space-y-1">
                                                             <span className="text-[9px] font-black text-slate-400 uppercase tracking-widest block">Logs de Disparos Recentes (Timeline)</span>
                                                             <div className="space-y-2 max-h-[180px] overflow-y-auto custom-scrollbar pr-1 pt-1">
                                                                 {customPushesDispatched.map(item => (
-                                                                    <div key={item.id} className="bg-white border border-slate-200 p-2.5 rounded-xl text-left space-y-1 shadow-sm">
+                                                                    <div key={item.id} className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-2.5 rounded-xl text-left space-y-1 shadow-sm">
                                                                         <div className="flex justify-between items-center gap-2">
-                                                                            <span className="font-extrabold text-[10px] text-slate-800 truncate leading-snug">{item.title}</span>
-                                                                            <span className="text-[8px] text-teal-600 font-bold bg-teal-50 px-1 py-0.2 rounded border border-teal-150 shrink-0">{item.timestamp}</span>
+                                                                            <span className="font-extrabold text-[10px] text-slate-800 dark:text-slate-100 truncate leading-snug">{item.title}</span>
+                                                                            <span className="text-[8px] text-teal-600 dark:text-teal-400 font-bold bg-teal-50 dark:bg-teal-950/40 px-1 py-0.2 rounded border border-teal-200 dark:border-teal-800/70 shrink-0">{item.timestamp}</span>
                                                                         </div>
-                                                                        <p className="text-[9px] text-slate-550 leading-relaxed font-semibold">{item.body}</p>
-                                                                        <div className="text-[7px] text-slate-450 font-bold">
+                                                                        <p className="text-[9px] text-slate-500 dark:text-slate-400 leading-relaxed font-semibold">{item.body}</p>
+                                                                        <div className="text-[7px] text-slate-400 font-bold">
                                                                             <span>Canal: PUSH SYSTEM &bull; Filtro: {item.target}</span>
                                                                         </div>
                                                                     </div>
@@ -3712,9 +3712,9 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                                                             </div>
                                                         </div>
 
-                                                        <div className="p-3 bg-teal-50/70 border border-teal-100 rounded-2xl flex gap-2.5 items-start text-left">
-                                                            <Info size={14} className="text-teal-600 mt-0.5 shrink-0" />
-                                                            <p className="text-[9px] text-teal-800 leading-relaxed font-semibold">
+                                                        <div className="p-3 bg-teal-50/70 dark:bg-teal-950/40 border border-teal-100 dark:border-teal-800/70 rounded-2xl flex gap-2.5 items-start text-left">
+                                                            <Info size={14} className="text-teal-600 dark:text-teal-400 mt-0.5 shrink-0" />
+                                                            <p className="text-[9px] text-teal-800 dark:text-teal-300 leading-relaxed font-semibold">
                                                                 Esta simulação interage em tempo real utilizando a API nativa do navegador para disparar pushes de demonstração diretamente em seu Sistema Operacional. Ative as permissões ao clicar para receber!
                                                             </p>
                                                         </div>
@@ -3775,32 +3775,32 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                     }
 
                     return (
-                        <div className="space-y-8 animate-fadeIn text-slate-800">
-                            <div className="bg-gradient-to-r from-emerald-600/10 to-teal-600/10 p-6 rounded-3xl border border-emerald-200/50 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                        <div className="space-y-8 animate-fadeIn text-slate-800 dark:text-slate-100">
+                            <div className="bg-gradient-to-r from-emerald-600/10 to-teal-600/10 p-6 rounded-3xl border border-emerald-200/50 dark:border-emerald-800/70 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
                                 <div className="flex gap-4 items-start">
                                     <span className="p-3 bg-emerald-600 text-white rounded-2xl shrink-0 shadow-lg shadow-emerald-500/25">
                                         <TrendingUp size={24}/>
                                     </span>
                                     <div>
-                                        <h3 className="font-extrabold text-slate-850 text-lg leading-tight">Painel de Prospecção Financeira & Simulador MRR</h3>
-                                        <p className="text-xs text-slate-500 leading-relaxed font-semibold mt-1">
+                                        <h3 className="font-extrabold text-slate-800 dark:text-slate-100 text-lg leading-tight">Painel de Prospecção Financeira & Simulador MRR</h3>
+                                        <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed font-semibold mt-1">
                                             Projete o faturamento recorrente (MRR), receitas líquidas anuais (ARR), custos de infraestrutura e previsões de churn baseados no volume de clientes.
                                         </p>
                                     </div>
                                 </div>
-                                <div className="bg-white/80 border border-emerald-150 px-4 py-2.5 rounded-2xl shrink-0 flex items-center gap-2">
-                                    <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                                    <span className="text-[10px] font-black uppercase tracking-wider text-slate-500">
-                                        ARPU Estimado: <span className="text-emerald-700 font-extrabold">R$ {arpu.toFixed(2)}</span>
+                                <div className="bg-white/80 dark:bg-slate-900 border border-emerald-200 dark:border-emerald-800/70 px-4 py-2.5 rounded-2xl shrink-0 flex items-center gap-2">
+                                    <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
+                                    <span className="text-[10px] font-black uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                                        ARPU Estimado: <span className="text-emerald-700 dark:text-emerald-300 font-extrabold">R$ {arpu.toFixed(2)}</span>
                                     </span>
                                 </div>
                             </div>
 
                             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                                <div className="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm relative overflow-hidden">
+                                <div className="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm relative overflow-hidden">
                                     <span className="text-[9px] font-black text-slate-400 uppercase tracking-widest block mb-1">Assinantes Ativos</span>
-                                    <h4 className="text-3xl font-black text-slate-800">{totalChurches} igrejas</h4>
-                                    <div className="text-[10px] text-slate-500 mt-2 font-bold uppercase tracking-wider flex justify-between">
+                                    <h4 className="text-3xl font-black text-slate-800 dark:text-slate-100">{totalChurches} igrejas</h4>
+                                    <div className="text-[10px] text-slate-500 dark:text-slate-400 mt-2 font-bold uppercase tracking-wider flex justify-between">
                                         <span>B:{simBasicCount}</span>
                                         <span>•</span>
                                         <span>S:{simStandardCount}</span>
@@ -3815,17 +3815,17 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                                     <p className="text-[9px] text-indigo-200 mt-3 font-semibold">ARR Anualizado: R$ {arrTotal.toLocaleString('pt-BR', { maximumFractionDigits: 0 })}</p>
                                 </div>
 
-                                <div className="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm relative overflow-hidden">
+                                <div className="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm relative overflow-hidden">
                                     <span className="text-[9px] font-black text-slate-400 uppercase tracking-widest block mb-1">EBITDA Líquido SaaS</span>
-                                    <h4 className="text-3xl font-black text-emerald-600">R$ {netProfit.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</h4>
-                                    <div className="text-[10px] text-slate-500 mt-2 font-black uppercase flex justify-between">
+                                    <h4 className="text-3xl font-black text-emerald-600 dark:text-emerald-400">R$ {netProfit.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</h4>
+                                    <div className="text-[10px] text-slate-500 dark:text-slate-400 mt-2 font-black uppercase flex justify-between">
                                         <span>Margem: {finalProfitMargin.toFixed(1)}%</span>
                                         <span className="text-neutral-400">Infra: -R$ {totalCost}</span>
                                     </div>
                                 </div>
 
                                 <div className={`p-6 rounded-3xl shadow-sm border relative overflow-hidden ${
-                                    ruleOf40Score >= 40 ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-amber-50 border-amber-200 text-amber-900'
+                                    ruleOf40Score >= 40 ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800/70 text-emerald-900 dark:text-emerald-200' : 'bg-amber-50 dark:bg-amber-950/40 border-amber-200 dark:border-amber-800/70 text-amber-900 dark:text-amber-200'
                                 }`}>
                                     <span className="text-[9px] font-black uppercase tracking-widest block mb-1">SaaS Score (Rule of 40)</span>
                                     <h4 className="text-3xl font-black">{ruleOf40Score.toFixed(0)} ({ruleOf40Score >= 40 ? 'Excepcional' : 'Saudável'})</h4>
@@ -3836,91 +3836,91 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                             </div>
 
                             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
-                                <div className="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-6 lg:col-span-1">
-                                    <h4 className="font-black text-slate-800 text-sm uppercase tracking-widest pb-2 border-b flex items-center gap-2">
-                                        <Sliders size={18} className="text-indigo-600"/> Ajustes do Modelo
+                                <div className="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-6 lg:col-span-1">
+                                    <h4 className="font-black text-slate-800 dark:text-slate-100 text-sm uppercase tracking-widest pb-2 border-b flex items-center gap-2">
+                                        <Sliders size={18} className="text-indigo-600 dark:text-indigo-400"/> Ajustes do Modelo
                                     </h4>
 
                                     <div className="space-y-4">
                                         <div>
                                             <div className="flex justify-between items-center mb-1">
-                                                <label className="text-[10px] font-black text-slate-500 uppercase tracking-wider">Igrejas BÁSICO (R$ {valBasico})</label>
-                                                <span className="text-xs font-black text-slate-800">{simBasicCount}</span>
+                                                <label className="text-[10px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-wider">Igrejas BÁSICO (R$ {valBasico})</label>
+                                                <span className="text-xs font-black text-slate-800 dark:text-slate-100">{simBasicCount}</span>
                                             </div>
                                             <input 
                                                 type="range" min="0" max="150" step="1" 
                                                 value={simBasicCount} onChange={e => setSimBasicCount(parseInt(e.target.value))}
-                                                className="w-full accent-indigo-600 h-1.5 bg-slate-100 rounded-lg appearance-none cursor-pointer"
+                                                className="w-full accent-indigo-600 h-1.5 bg-slate-100 dark:bg-slate-800 rounded-lg appearance-none cursor-pointer"
                                             />
                                         </div>
 
                                         <div>
                                             <div className="flex justify-between items-center mb-1">
-                                                <label className="text-[10px] font-black text-slate-500 uppercase tracking-wider">Igrejas STANDARD (R$ {valStandard})</label>
-                                                <span className="text-xs font-black text-slate-800">{simStandardCount}</span>
+                                                <label className="text-[10px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-wider">Igrejas STANDARD (R$ {valStandard})</label>
+                                                <span className="text-xs font-black text-slate-800 dark:text-slate-100">{simStandardCount}</span>
                                             </div>
                                             <input 
                                                 type="range" min="0" max="150" step="1" 
                                                 value={simStandardCount} onChange={e => setSimStandardCount(parseInt(e.target.value))}
-                                                className="w-full accent-indigo-650 h-1.5 bg-slate-100 rounded-lg appearance-none cursor-pointer"
+                                                className="w-full accent-indigo-600 h-1.5 bg-slate-100 dark:bg-slate-800 rounded-lg appearance-none cursor-pointer"
                                             />
                                         </div>
 
                                         <div>
                                             <div className="flex justify-between items-center mb-1">
-                                                <label className="text-[10px] font-black text-slate-550 uppercase tracking-wider">Igrejas AVANÇADO (R$ {valAvancado})</label>
-                                                <span className="text-xs font-black text-slate-800">{simAdvancedCount}</span>
+                                                <label className="text-[10px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-wider">Igrejas AVANÇADO (R$ {valAvancado})</label>
+                                                <span className="text-xs font-black text-slate-800 dark:text-slate-100">{simAdvancedCount}</span>
                                             </div>
                                             <input 
                                                 type="range" min="0" max="150" step="1" 
                                                 value={simAdvancedCount} onChange={e => setSimAdvancedCount(parseInt(e.target.value))}
-                                                className="w-full accent-indigo-700 h-1.5 bg-slate-100 rounded-lg appearance-none cursor-pointer"
+                                                className="w-full accent-indigo-700 h-1.5 bg-slate-100 dark:bg-slate-800 rounded-lg appearance-none cursor-pointer"
                                             />
                                         </div>
                                     </div>
 
-                                    <div className="space-y-4 pt-4 border-t border-slate-100">
+                                    <div className="space-y-4 pt-4 border-t border-slate-100 dark:border-slate-800">
                                         <div>
                                             <div className="flex justify-between items-center mb-1">
-                                                <label className="text-[10px] font-black text-slate-550 uppercase tracking-wider">Média de novas vendas / mês</label>
-                                                <span className="text-xs font-black text-slate-850">+{simMonthlyAdditions}</span>
+                                                <label className="text-[10px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-wider">Média de novas vendas / mês</label>
+                                                <span className="text-xs font-black text-slate-800 dark:text-slate-100">+{simMonthlyAdditions}</span>
                                             </div>
                                             <input 
                                                 type="range" min="0" max="25" step="1" 
                                                 value={simMonthlyAdditions} onChange={e => setSimMonthlyAdditions(parseInt(e.target.value))}
-                                                className="w-full accent-emerald-600 h-1.5 bg-slate-100 rounded-lg appearance-none cursor-pointer"
+                                                className="w-full accent-emerald-600 h-1.5 bg-slate-100 dark:bg-slate-800 rounded-lg appearance-none cursor-pointer"
                                             />
                                         </div>
 
                                         <div>
                                             <div className="flex justify-between items-center mb-1">
-                                                <label className="text-[10px] font-black text-slate-550 uppercase tracking-wider">Taxa de Churn mensal</label>
-                                                <span className="text-xs font-black text-rose-600">{simChurnRate}%</span>
+                                                <label className="text-[10px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-wider">Taxa de Churn mensal</label>
+                                                <span className="text-xs font-black text-rose-600 dark:text-rose-400">{simChurnRate}%</span>
                                             </div>
                                             <input 
                                                 type="range" min="0" max="15" step="0.5" 
                                                 value={simChurnRate} onChange={e => setSimChurnRate(parseFloat(e.target.value))}
-                                                className="w-full accent-rose-600 h-1.5 bg-slate-100 rounded-lg appearance-none cursor-pointer"
+                                                className="w-full accent-rose-600 h-1.5 bg-slate-100 dark:bg-slate-800 rounded-lg appearance-none cursor-pointer"
                                             />
                                         </div>
 
                                         <div>
                                             <div className="flex justify-between items-center mb-1">
-                                                <label className="text-[10px] font-black text-slate-550 uppercase tracking-wider">Custo operacional / igreja</label>
-                                                <span className="text-xs font-black text-slate-800">R$ {simInfraCost.toFixed(2)}</span>
+                                                <label className="text-[10px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-wider">Custo operacional / igreja</label>
+                                                <span className="text-xs font-black text-slate-800 dark:text-slate-100">R$ {simInfraCost.toFixed(2)}</span>
                                             </div>
                                             <input 
                                                 type="range" min="0" max="50" step="1" 
                                                 value={simInfraCost} onChange={e => setSimInfraCost(parseInt(e.target.value))}
-                                                className="w-full accent-indigo-400 h-1.5 bg-slate-100 rounded-lg appearance-none cursor-pointer"
+                                                className="w-full accent-indigo-400 h-1.5 bg-slate-100 dark:bg-slate-800 rounded-lg appearance-none cursor-pointer"
                                             />
                                         </div>
                                     </div>
                                 </div>
 
-                                <div className="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-6 lg:col-span-2 flex flex-col justify-between h-full">
+                                <div className="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-6 lg:col-span-2 flex flex-col justify-between h-full">
                                     <div className="space-y-1.5">
-                                        <h4 className="font-extrabold text-slate-800 text-sm flex items-center gap-2">
+                                        <h4 className="font-extrabold text-slate-800 dark:text-slate-100 text-sm flex items-center gap-2">
                                             <Activity size={18} className="text-emerald-500"/> Projeção de Crescimento Líquido a 12 Meses
                                         </h4>
                                         <p className="text-xs text-slate-400 font-medium">Gráfico analítico estimativo mostrando a evolução combinada da carteira em termos de receitas operacionais (MRR) de acordo com o Churn e Adições.</p>
@@ -3953,14 +3953,14 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                                         </ResponsiveContainer>
                                     </div>
 
-                                    <div className="grid grid-cols-2 gap-4 bg-slate-50 p-4 rounded-2xl border border-slate-100 text-xs text-slate-800">
+                                    <div className="grid grid-cols-2 gap-4 bg-slate-50 dark:bg-slate-800/50 p-4 rounded-2xl border border-slate-100 dark:border-slate-800 text-xs text-slate-800 dark:text-slate-100">
                                         <div className="space-y-0.5">
                                             <span className="text-slate-400 font-bold uppercase tracking-wider text-[8px]">Projeção de Lifetime Value (LTV):</span>
-                                            <p className="text-slate-800 font-extrabold text-sm">R$ {ltv.toLocaleString('pt-BR', { maximumFractionDigits: 2 })}</p>
+                                            <p className="text-slate-800 dark:text-slate-100 font-extrabold text-sm">R$ {ltv.toLocaleString('pt-BR', { maximumFractionDigits: 2 })}</p>
                                         </div>
                                         <div className="space-y-0.5">
                                             <span className="text-slate-400 font-bold uppercase tracking-wider text-[8px]">Perda de MRR por Churn (Mês):</span>
-                                            <p className="text-rose-600 font-extrabold text-sm">-R$ {churnImpactMonthly.toLocaleString('pt-BR', { maximumFractionDigits: 2 })}</p>
+                                            <p className="text-rose-600 dark:text-rose-400 font-extrabold text-sm">-R$ {churnImpactMonthly.toLocaleString('pt-BR', { maximumFractionDigits: 2 })}</p>
                                         </div>
                                     </div>
                                 </div>
@@ -3972,7 +3972,7 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                 {/* === ABA: CHAVES API E INTEGRAÇÕES === */}
                 {tab === 'chaves_api' && (
                     <div className="space-y-8 animate-fadeIn">
-                        <div className="bg-slate-900 p-8 rounded-[2rem] border-2 border-slate-800 shadow-xl relative overflow-hidden">
+                        <div className="bg-slate-900 p-8 rounded-2xl border-2 border-slate-800 shadow-xl relative overflow-hidden">
                             <div className="absolute top-0 right-0 p-8 opacity-10">
                                 <Key size={120} className="text-white" />
                             </div>
@@ -4000,11 +4000,11 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                         {loadingApiKeys ? (
                             <div className="flex flex-col items-center justify-center p-12 space-y-4">
                                 <Loader2 size={48} className="animate-spin text-indigo-500" />
-                                <p className="text-slate-500 font-bold uppercase tracking-widest text-sm">Carregando integrações...</p>
+                                <p className="text-slate-500 dark:text-slate-400 font-bold uppercase tracking-widest text-sm">Carregando integrações...</p>
                             </div>
                         ) : (
                             <div className="space-y-8">
-                                <div className="p-5 bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900 rounded-[2rem] flex items-start gap-3.5 shadow-sm">
+                                <div className="p-5 bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900 rounded-2xl flex items-start gap-3.5 shadow-sm">
                                     <Info size={20} className="text-amber-600 dark:text-amber-500 shrink-0 mt-0.5" />
                                     <div className="text-xs text-amber-900 dark:text-amber-200 font-medium space-y-1.5">
                                         <p className="font-extrabold uppercase tracking-wider text-[10px] text-amber-800 dark:text-amber-400">⚡ Modo de Integração Segura e Flexível Habilitado</p>
@@ -4072,7 +4072,7 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                                                             </div>
                                                             <div>
                                                                 <h4 className="text-base font-black text-slate-800 dark:text-slate-200">{api.name}</h4>
-                                                                <span className={`text-[10px] uppercase font-black px-2.5 py-0.5 rounded-full inline-block mt-1 tracking-wider ${api.enabled ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-600'}`}>
+                                                                <span className={`text-[10px] uppercase font-black px-2.5 py-0.5 rounded-full inline-block mt-1 tracking-wider ${api.enabled ? 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300' : 'bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300'}`}>
                                                                     {api.enabled ? '● Ativo & Operacional' : '○ Não Configurado'}
                                                                 </span>
                                                             </div>
@@ -4096,7 +4096,7 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                                                     <div className="flex justify-between items-center">
                                                         <span className="text-[9px] uppercase font-extrabold text-slate-400 tracking-wider">Criptografia Local / Variável</span>
                                                         {api.enabled && (
-                                                            <span className="px-2 py-0.5 bg-emerald-100 text-emerald-800 font-black text-[8px] rounded uppercase tracking-widest">Sincronizado</span>
+                                                            <span className="px-2 py-0.5 bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 font-black text-[8px] rounded uppercase tracking-widest">Sincronizado</span>
                                                         )}
                                                     </div>
 
@@ -4125,7 +4125,7 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                                                                     if (isWhatsApp) setClientWhatsAppToken(val);
                                                                     if (isMaps) setClientGoogleMapsKey(val);
                                                                 }}
-                                                                className="flex-1 pl-3 pr-8 py-2 text-xs font-mono bg-white dark:bg-slate-950 border border-slate-250 dark:border-slate-800 rounded-xl outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/10 font-bold"
+                                                                className="flex-1 pl-3 pr-8 py-2 text-xs font-mono bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-xl outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/10 font-bold"
                                                             />
                                                             <button 
                                                                 type="button"
@@ -4143,7 +4143,7 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                                                                     placeholder="Phone Number ID (ex: 104847253...)"
                                                                     value={clientWhatsAppPhoneId}
                                                                     onChange={(e) => setClientWhatsAppPhoneId(e.target.value)}
-                                                                    className="w-full px-3 py-2 text-xs font-mono bg-white dark:bg-slate-950 border border-slate-250 dark:border-slate-800 rounded-xl outline-none focus:border-indigo-500 font-bold"
+                                                                    className="w-full px-3 py-2 text-xs font-mono bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-xl outline-none focus:border-indigo-500 font-bold"
                                                                 />
                                                             </div>
                                                         )}
@@ -4170,7 +4170,7 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                                                             {api.enabled && (
                                                                 <button 
                                                                     onClick={() => handleClearClientKey(api.keyName)}
-                                                                    className="px-2 bg-rose-50 hover:bg-rose-100 text-rose-600 font-extrabold text-[10px] uppercase rounded-xl border border-rose-200 cursor-pointer"
+                                                                    className="px-2 bg-rose-50 dark:bg-rose-950/40 hover:bg-rose-100 dark:hover:bg-rose-950/60 text-rose-600 dark:text-rose-400 font-extrabold text-[10px] uppercase rounded-xl border border-rose-200 dark:border-rose-800/70 cursor-pointer"
                                                                 >
                                                                     Limpar
                                                                 </button>
@@ -4179,7 +4179,7 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                                                     </div>
 
                                                     {testResult && (
-                                                        <div className={`mt-3 p-3 rounded-xl border text-xs leading-relaxed flex flex-col gap-1 ${testResult.success ? 'bg-emerald-50 border-emerald-200 text-emerald-800' : 'bg-rose-50 border-rose-200 text-rose-800'}`}>
+                                                        <div className={`mt-3 p-3 rounded-xl border text-xs leading-relaxed flex flex-col gap-1 ${testResult.success ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800/70 text-emerald-800 dark:text-emerald-300' : 'bg-rose-50 dark:bg-rose-950/40 border-rose-200 dark:border-rose-800/70 text-rose-800 dark:text-rose-300'}`}>
                                                             <div className="flex items-center justify-between">
                                                                 <span className="font-extrabold uppercase text-[9px] tracking-widest">{testResult.success ? '✓ Sucesso' : '✗ Falha de Conexão'}</span>
                                                                 {testResult.latency !== undefined && (
@@ -4196,10 +4196,10 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                                 </div>
 
                                 {/* CONSOLE DE LOGS REAL-TIME */}
-                                <div className="bg-slate-950 rounded-[2rem] p-6 border-2 border-slate-900 shadow-xl overflow-hidden font-mono">
+                                <div className="bg-slate-950 rounded-2xl p-6 border-2 border-slate-900 shadow-xl overflow-hidden font-mono">
                                     <div className="flex justify-between items-center mb-4 pb-3 border-b border-slate-900">
                                         <div className="flex items-center gap-2">
-                                            <div className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
+                                            <div className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
                                             <h4 className="text-white text-xs font-bold uppercase tracking-wider">Console de Logs das APIs e Sinais Eletrônicos (Real-time)</h4>
                                         </div>
                                         <div className="flex gap-2">
@@ -4233,7 +4233,7 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
 
                                     <div className="max-h-[160px] overflow-y-auto space-y-1.5 text-[11px] leading-relaxed pr-2">
                                         {apiConsoleLogs.length === 0 ? (
-                                            <p className="text-slate-600 italic">Nenhum evento registrado no console.</p>
+                                            <p className="text-slate-600 dark:text-slate-300 italic">Nenhum evento registrado no console.</p>
                                         ) : (
                                             apiConsoleLogs.map((log: any) => {
                                                 let typeColor = 'text-slate-400';
@@ -4243,8 +4243,8 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
 
                                                 return (
                                                     <div key={log.id} className="flex gap-2 hover:bg-white/5 p-0.5 rounded transition-all">
-                                                        <span className="text-slate-600 font-bold">[{log.timestamp}]</span>
-                                                        <span className={`font-black tracking-widest text-[9px] px-1 py-0.5 bg-slate-900 rounded border border-slate-850 ${typeColor}`}>
+                                                        <span className="text-slate-600 dark:text-slate-300 font-bold">[{log.timestamp}]</span>
+                                                        <span className={`font-black tracking-widest text-[9px] px-1 py-0.5 bg-slate-900 rounded border border-slate-800 ${typeColor}`}>
                                                             {log.tag}
                                                         </span>
                                                         <span className="text-slate-300 font-semibold">{log.message}</span>
@@ -4263,7 +4263,7 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                 {tab === 'rotinas' && (
                     <div className="space-y-8 animate-fadeIn">
                         {/* GESTÃO DE DADOS DE TESTE DA LOJA VIRTUAL */}
-                        <div className="bg-slate-900 text-white p-8 rounded-[2rem] border-2 border-slate-800 shadow-xl relative overflow-hidden">
+                        <div className="bg-slate-900 text-white p-8 rounded-2xl border-2 border-slate-800 shadow-xl relative overflow-hidden">
                             <div className="absolute -right-4 -bottom-4 text-amber-500/10 pointer-events-none transform scale-150"><ShoppingBag size={120}/></div>
                             <div className="relative z-10 space-y-4">
                                 <div className="flex items-center gap-3">
@@ -4358,13 +4358,13 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                             </div>
                         </div>
 
-                        <div className="bg-amber-50 p-8 rounded-[2rem] border-2 border-amber-200 shadow-sm relative overflow-hidden">
+                        <div className="bg-amber-50 dark:bg-amber-950/40 p-8 rounded-2xl border-2 border-amber-200 dark:border-amber-800/70 shadow-sm relative overflow-hidden">
                             <div className="absolute -right-4 -bottom-4 text-amber-500/10 pointer-events-none transform scale-150"><Activity size={120}/></div>
                             <div className="relative z-10">
-                                <h3 className="font-black text-xl text-amber-800 uppercase tracking-widest mb-2 flex items-center gap-2">
-                                    <Type size={24} className="text-amber-600"/> Rotina de Padronização (MAIÚSCULAS)
+                                <h3 className="font-black text-xl text-amber-800 dark:text-amber-300 uppercase tracking-widest mb-2 flex items-center gap-2">
+                                    <Type size={24} className="text-amber-600 dark:text-amber-400"/> Rotina de Padronização (MAIÚSCULAS)
                                 </h3>
-                                <p className="text-sm text-amber-700 font-medium leading-relaxed mb-6 max-w-2xl">
+                                <p className="text-sm text-amber-700 dark:text-amber-300 font-medium leading-relaxed mb-6 max-w-2xl">
                                     Esta rotina examina todas as tabelas e registros da congregação atual e converte todos os campos de texto que estão em minúsculo para <b>MAIÚSCULAS</b>. Arquivos e URLs são ignorados por segurança.
                                 </p>
                                 <Button onClick={() => setUppercaseModalOpen(true)} variant="success" className="shadow-lg shadow-emerald-500/40 px-8 py-4 text-sm font-black uppercase tracking-widest">
@@ -4377,7 +4377,7 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
 
                 {/* === ABA: REDE / DIAGNÓSTICOS === */}
                 {tab === 'conexao' && (
-                    <div className="bg-white border border-slate-205 p-6 md:p-8 rounded-[2rem] shadow-xs animate-entrance">
+                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 md:p-8 rounded-2xl shadow-xs animate-entrance">
                         <DiagnosticsDashboard />
                     </div>
                 )}
@@ -4396,57 +4396,57 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                     return (
                         <div className="space-y-6 animate-entrance">
                             {/* Step-by-Step Guide card */}
-                            <div className="bg-white border rounded-3xl p-6 shadow-xs space-y-6">
+                            <div className="bg-white dark:bg-slate-900 border rounded-3xl p-6 shadow-xs space-y-6">
                                 <div className="flex items-center gap-3 border-b pb-4">
-                                    <div className="w-10 h-10 rounded-2xl bg-indigo-100 border border-indigo-200 flex items-center justify-center text-indigo-700">
+                                    <div className="w-10 h-10 rounded-2xl bg-indigo-100 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800/70 flex items-center justify-center text-indigo-700 dark:text-indigo-300">
                                         <Landmark size={20} />
                                     </div>
                                     <div>
-                                        <h3 className="font-extrabold text-base text-slate-850 font-[Outfit]">Como Registrar Seu Software Oficialmente no INPI</h3>
-                                        <p className="text-xs text-slate-500">O registro no INPI garante proteção em 170 países e dura 50 anos</p>
+                                        <h3 className="font-extrabold text-base text-slate-800 dark:text-slate-100 font-[Outfit]">Como Registrar Seu Software Oficialmente no INPI</h3>
+                                        <p className="text-xs text-slate-500 dark:text-slate-400">O registro no INPI garante proteção em 170 países e dura 50 anos</p>
                                     </div>
                                 </div>
 
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                    <div className="bg-slate-50 p-4 rounded-2xl border border-slate-150 space-y-3">
-                                        <h4 className="font-black text-xs text-indigo-900 uppercase tracking-wide flex items-center gap-2">
-                                            <span className="bg-indigo-200 text-indigo-800 w-5 h-5 rounded-full flex items-center justify-center text-[10px]">1</span>
+                                    <div className="bg-slate-50 dark:bg-slate-800/50 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-3">
+                                        <h4 className="font-black text-xs text-indigo-900 dark:text-indigo-200 uppercase tracking-wide flex items-center gap-2">
+                                            <span className="bg-indigo-200 text-indigo-800 dark:text-indigo-300 w-5 h-5 rounded-full flex items-center justify-center text-[10px]">1</span>
                                             Cadastrar no e-INPI
                                         </h4>
-                                        <p className="text-xs text-slate-650 leading-relaxed font-medium">
+                                        <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
                                             Acesse o portal oficial do INPI e crie um cadastro para a Igreja (CNPJ) ou para o desenvolvedor (CPF). Esse cadastro será o titular do ativo de software.
                                         </p>
-                                        <a href="https://www.gov.br/inpi" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-[10px] font-bold text-indigo-650 hover:underline">
+                                        <a href="https://www.gov.br/inpi" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-[10px] font-bold text-indigo-600 dark:text-indigo-400 hover:underline">
                                             Acessar Portal do INPI <ExternalLink size={10} />
                                         </a>
                                     </div>
 
-                                    <div className="bg-slate-50 p-4 rounded-2xl border border-slate-150 space-y-3">
-                                        <h4 className="font-black text-xs text-indigo-900 uppercase tracking-wide flex items-center gap-2">
-                                            <span className="bg-indigo-200 text-indigo-800 w-5 h-5 rounded-full flex items-center justify-center text-[10px]">2</span>
+                                    <div className="bg-slate-50 dark:bg-slate-800/50 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-3">
+                                        <h4 className="font-black text-xs text-indigo-900 dark:text-indigo-200 uppercase tracking-wide flex items-center gap-2">
+                                            <span className="bg-indigo-200 text-indigo-800 dark:text-indigo-300 w-5 h-5 rounded-full flex items-center justify-center text-[10px]">2</span>
                                             Emitir e Pagar a GRU
                                         </h4>
-                                        <p className="text-xs text-slate-650 leading-relaxed font-medium">
+                                        <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
                                             Gere a Guia de Recolhimento da União sob o código <strong className="text-indigo-950 font-extrabold">220 (Registro de Programa de Computador)</strong>. O valor é de R$ 185,00 para empresas comuns e reduzido para R$ 74,00 para entidades filantrópicas, igrejas ou pessoas físicas.
                                         </p>
                                     </div>
 
-                                    <div className="bg-slate-50 p-4 rounded-2xl border border-slate-150 space-y-3">
-                                        <h4 className="font-black text-xs text-indigo-900 uppercase tracking-wide flex items-center gap-2">
-                                            <span className="bg-indigo-200 text-indigo-800 w-5 h-5 rounded-full flex items-center justify-center text-[10px]">3</span>
+                                    <div className="bg-slate-50 dark:bg-slate-800/50 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-3">
+                                        <h4 className="font-black text-xs text-indigo-900 dark:text-indigo-200 uppercase tracking-wide flex items-center gap-2">
+                                            <span className="bg-indigo-200 text-indigo-800 dark:text-indigo-300 w-5 h-5 rounded-full flex items-center justify-center text-[10px]">3</span>
                                             Declarar o Resumo Digital (Hash SHA-256)
                                         </h4>
-                                        <p className="text-xs text-slate-650 leading-relaxed font-medium">
+                                        <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
                                             O INPI não exige o código-fonte por inteiro por motivos de segurança. Você deve fornecer apenas um **Hash SHA-256** exclusivo gerado a partir do código do software. Use nossa ferramenta de criptografia abaixo para gerar o seu de forma instantânea e segura.
                                         </p>
                                     </div>
 
-                                    <div className="bg-slate-50 p-4 rounded-2xl border border-slate-150 space-y-3">
-                                        <h4 className="font-black text-xs text-indigo-900 uppercase tracking-wide flex items-center gap-2">
-                                            <span className="bg-indigo-200 text-indigo-800 w-5 h-5 rounded-full flex items-center justify-center text-[10px]">4</span>
+                                    <div className="bg-slate-50 dark:bg-slate-800/50 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-3">
+                                        <h4 className="font-black text-xs text-indigo-900 dark:text-indigo-200 uppercase tracking-wide flex items-center gap-2">
+                                            <span className="bg-indigo-200 text-indigo-800 dark:text-indigo-300 w-5 h-5 rounded-full flex items-center justify-center text-[10px]">4</span>
                                             Preencher a Petição Online
                                         </h4>
-                                        <p className="text-xs text-slate-650 leading-relaxed font-medium">
+                                        <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
                                             Acesse o sistema eletrônico de peticionamento, informe os dados lógicos do software (Linguagem, Nome do Sistema GIPP, Versão), insira o Hash SHA-256 gerado e anexe a declaração de veracidade assinada. O registro é publicado em até 10 dias úteis.
                                         </p>
                                     </div>
@@ -4454,24 +4454,24 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                             </div>
 
                             {/* SHA-256 Cryptographic Tool */}
-                            <div className="bg-white border rounded-3xl p-6 shadow-xs space-y-6">
+                            <div className="bg-white dark:bg-slate-900 border rounded-3xl p-6 shadow-xs space-y-6">
                                 <div className="flex items-center gap-3 border-b pb-4">
-                                    <div className="w-10 h-10 rounded-2xl bg-amber-100 border border-amber-250 flex items-center justify-center text-amber-800">
+                                    <div className="w-10 h-10 rounded-2xl bg-amber-100 dark:bg-amber-950/60 border border-amber-300 dark:border-amber-800/70 flex items-center justify-center text-amber-800 dark:text-amber-300">
                                         <Fingerprint size={20} />
                                     </div>
                                     <div>
-                                        <h3 className="font-extrabold text-base text-slate-850 font-[Outfit]">Gerador de Resumo Digital (Hash SHA-256 para o INPI)</h3>
-                                        <p className="text-xs text-slate-500">Gere a chave criptográfica inviolável exigida pelo formulário oficial de depósito do INPI</p>
+                                        <h3 className="font-extrabold text-base text-slate-800 dark:text-slate-100 font-[Outfit]">Gerador de Resumo Digital (Hash SHA-256 para o INPI)</h3>
+                                        <p className="text-xs text-slate-500 dark:text-slate-400">Gere a chave criptográfica inviolável exigida pelo formulário oficial de depósito do INPI</p>
                                     </div>
                                 </div>
 
                                 <div className="space-y-4">
                                     <div className="flex justify-between items-center">
-                                        <label className="text-[10px] font-black uppercase tracking-wider text-slate-500">Código-Fonte ou Dossier do Software para Análise:</label>
+                                        <label className="text-[10px] font-black uppercase tracking-wider text-slate-500 dark:text-slate-400">Código-Fonte ou Dossier do Software para Análise:</label>
                                         <button 
                                             type="button"
                                             onClick={fillGippMetadata}
-                                            className="text-[10px] font-extrabold text-indigo-600 hover:text-indigo-800 flex items-center gap-1.5 transition-colors animate-pulse"
+                                            className="text-[10px] font-extrabold text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 flex items-center gap-1.5 transition-colors"
                                         >
                                             <Zap size={11} className="text-amber-500" /> Preencher com Metadados Oficiais GIPP
                                         </button>
@@ -4482,7 +4482,7 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                                         value={codeSnippet}
                                         onChange={(e) => setCodeSnippet(e.target.value)}
                                         placeholder="Cole aqui porções importantes do código-fonte, esquemas SQL de tabelas, ou utilize o botão acima para autogerar os metadados jurídicos do ecossistema GIPP de sua igreja..."
-                                        className="w-full bg-slate-50 border border-slate-200 rounded-2xl p-4 text-xs font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:bg-white transition-all resize-none custom-scrollbar"
+                                        className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 text-xs font-mono text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:bg-white transition-all resize-none custom-scrollbar"
                                     />
 
                                     <div className="flex gap-3">
@@ -4505,24 +4505,24 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                                     </div>
 
                                     {generatedHash && (
-                                        <div className="bg-emerald-50 border border-emerald-150 p-5 rounded-2xl space-y-3 animate-entrance">
+                                        <div className="bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70 p-5 rounded-2xl space-y-3 animate-entrance">
                                             <div className="flex justify-between items-center">
-                                                <span className="text-[10px] font-black uppercase tracking-wider text-emerald-800 flex items-center gap-1">
+                                                <span className="text-[10px] font-black uppercase tracking-wider text-emerald-800 dark:text-emerald-300 flex items-center gap-1">
                                                     <CheckCircle2 size={13} /> Resumo SHA-256 Gerado com Sucesso!
                                                 </span>
                                                 <button
                                                     type="button"
                                                     onClick={handleCopyHash}
-                                                    className="text-[10px] font-bold text-emerald-700 hover:text-emerald-900 flex items-center gap-1 transition-colors"
+                                                    className="text-[10px] font-bold text-emerald-700 dark:text-emerald-300 hover:text-emerald-900 flex items-center gap-1 transition-colors"
                                                 >
                                                     <Copy size={12} /> Copiar Chave
                                                 </button>
                                             </div>
-                                            <div className="bg-white border border-emerald-200 rounded-xl p-3.5 text-xs font-mono font-black text-emerald-950 break-all select-all shadow-inner tracking-wider">
+                                            <div className="bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-800/70 rounded-xl p-3.5 text-xs font-mono font-black text-emerald-950 break-all select-all shadow-inner tracking-wider">
                                                 {generatedHash}
                                             </div>
-                                            <p className="text-[10px] text-slate-600 font-semibold leading-relaxed">
-                                                <strong className="text-emerald-850">Atenção jurídica:</strong> Copie este Hash SHA-256 e insira-o no campo "Resumo Digital" do formulário de depósito eletrônico do INPI. Ele assegura a autenticidade integral de seu software contra qualquer plágio futuro.
+                                            <p className="text-[10px] text-slate-600 dark:text-slate-300 font-semibold leading-relaxed">
+                                                <strong className="text-emerald-800 dark:text-emerald-300">Atenção jurídica:</strong> Copie este Hash SHA-256 e insira-o no campo "Resumo Digital" do formulário de depósito eletrônico do INPI. Ele assegura a autenticidade integral de seu software contra qualquer plágio futuro.
                                             </p>
                                         </div>
                                     )}
@@ -4546,34 +4546,34 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                     return (
                         <div className="space-y-6 animate-entrance">
                             {/* Combating cybercrimes and software copy */}
-                            <div className="bg-gradient-to-br from-red-50 to-orange-50 border border-red-100 rounded-3xl p-6 shadow-xs space-y-4">
+                            <div className="bg-gradient-to-br from-red-50 dark:from-red-950/40 to-orange-50 dark:to-orange-950/30 border border-red-100 dark:border-red-800/70 rounded-3xl p-6 shadow-xs space-y-4">
                                 <div className="flex items-center gap-3">
-                                    <div className="w-10 h-10 rounded-2xl bg-red-150 border border-red-200 flex items-center justify-center text-red-700">
-                                        <ShieldAlert size={20} className="animate-bounce" />
+                                    <div className="w-10 h-10 rounded-2xl bg-red-200 border border-red-200 dark:border-red-800/70 flex items-center justify-center text-red-700 dark:text-red-300">
+                                        <ShieldAlert size={20} className="" />
                                     </div>
                                     <div>
                                         <h3 className="font-extrabold text-base text-red-950 font-[Outfit]">Blindagem Contra Crimes de Software e Cópias</h3>
-                                        <p className="text-xs text-red-800 font-semibold">Regulamento Penal e Proteção de Marcas da Assembleia de Deus no Brasil</p>
+                                        <p className="text-xs text-red-800 dark:text-red-300 font-semibold">Regulamento Penal e Proteção de Marcas da Assembleia de Deus no Brasil</p>
                                     </div>
                                 </div>
-                                <p className="text-xs text-slate-700 leading-relaxed font-semibold">
+                                <p className="text-xs text-slate-700 dark:text-slate-200 leading-relaxed font-semibold">
                                     O código-fonte, as regras de negócio teológicas, layouts, logomarcas, e bases do dízimo do sistema GIPP são protegidos criminalmente. Copiar, distribuir ou realizar engenharia reversa do software sem licença expressa constitui pirataria de software e violação de sigilo profissional, conforme detalhado no <strong className="text-red-950 font-black">Código Penal Brasileiro (Lei de Crimes Virtuais) e Lei nº 9.609/98</strong>.
                                 </p>
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
-                                    <div className="bg-white/80 p-3.5 rounded-xl border border-red-100/60 flex gap-3">
-                                        <AlertTriangle size={16} className="text-red-600 shrink-0 mt-0.5" />
+                                    <div className="bg-white/80 dark:bg-slate-900 p-3.5 rounded-xl border border-red-100/60 dark:border-red-800/70 flex gap-3">
+                                        <AlertTriangle size={16} className="text-red-600 dark:text-red-400 shrink-0 mt-0.5" />
                                         <div>
-                                            <span className="block text-[10px] font-black text-red-900 uppercase tracking-wider">Violação de Direitos (Crime):</span>
-                                            <span className="block text-[11px] text-slate-600 leading-relaxed font-semibold mt-0.5">
+                                            <span className="block text-[10px] font-black text-red-900 dark:text-red-200 uppercase tracking-wider">Violação de Direitos (Crime):</span>
+                                            <span className="block text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed font-semibold mt-0.5">
                                                 Pena de detenção de 6 meses a 2 anos, além de pesadas multas administrativas proporcionais ao número de cópias ilegais em circulação.
                                             </span>
                                         </div>
                                     </div>
-                                    <div className="bg-white/80 p-3.5 rounded-xl border border-red-100/60 flex gap-3">
-                                        <Lock size={16} className="text-red-600 shrink-0 mt-0.5" />
+                                    <div className="bg-white/80 dark:bg-slate-900 p-3.5 rounded-xl border border-red-100/60 dark:border-red-800/70 flex gap-3">
+                                        <Lock size={16} className="text-red-600 dark:text-red-400 shrink-0 mt-0.5" />
                                         <div>
-                                            <span className="block text-[10px] font-black text-red-900 uppercase tracking-wider">Ações Civis e Perdas:</span>
-                                            <span className="block text-[11px] text-slate-600 leading-relaxed font-semibold mt-0.5">
+                                            <span className="block text-[10px] font-black text-red-900 dark:text-red-200 uppercase tracking-wider">Ações Civis e Perdas:</span>
+                                            <span className="block text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed font-semibold mt-0.5">
                                                 Possibilidade de busca e apreensão de servidores e computadores, além de indenização por perdas e danos morais e materiais causados.
                                             </span>
                                         </div>
@@ -4582,46 +4582,46 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                             </div>
 
                             {/* Interactive Notificação Extrajudicial Generator */}
-                            <div className="bg-white border rounded-3xl p-6 shadow-xs space-y-6">
+                            <div className="bg-white dark:bg-slate-900 border rounded-3xl p-6 shadow-xs space-y-6">
                                 <div className="flex items-center gap-3 border-b pb-4">
-                                    <div className="w-10 h-10 rounded-2xl bg-amber-50 border border-amber-250 flex items-center justify-center text-amber-700">
+                                    <div className="w-10 h-10 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-800/70 flex items-center justify-center text-amber-700 dark:text-amber-300">
                                         <FileSignature size={20} />
                                     </div>
                                     <div>
-                                        <h3 className="font-extrabold text-base text-slate-850 font-[Outfit]">Gerador de Notificação Extrajudicial por Plágio ou Cópia</h3>
-                                        <p className="text-xs text-slate-500">Gere um documento jurídico para cessar o uso ilegal do sistema ou layout por parte de terceiros</p>
+                                        <h3 className="font-extrabold text-base text-slate-800 dark:text-slate-100 font-[Outfit]">Gerador de Notificação Extrajudicial por Plágio ou Cópia</h3>
+                                        <p className="text-xs text-slate-500 dark:text-slate-400">Gere um documento jurídico para cessar o uso ilegal do sistema ou layout por parte de terceiros</p>
                                     </div>
                                 </div>
 
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                     <div className="space-y-1.5">
-                                        <label className="text-[9px] font-black uppercase tracking-wider text-slate-500 block">Nome do Suspeito / Organização Infratora:</label>
+                                        <label className="text-[9px] font-black uppercase tracking-wider text-slate-500 dark:text-slate-400 block">Nome do Suspeito / Organização Infratora:</label>
                                         <input
                                             type="text"
                                             value={suspectName}
                                             onChange={(e) => setSuspectName(e.target.value)}
                                             placeholder="Ex: Igreja Exemplo ou Empresa Soluções Ltda"
-                                            className="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:bg-white transition-all"
+                                            className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-xl p-3 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:bg-white transition-all"
                                         />
                                     </div>
                                     <div className="space-y-1.5">
-                                        <label className="text-[9px] font-black uppercase tracking-wider text-slate-500 block">CNPJ ou CPF do Infrator (se conhecido):</label>
+                                        <label className="text-[9px] font-black uppercase tracking-wider text-slate-500 dark:text-slate-400 block">CNPJ ou CPF do Infrator (se conhecido):</label>
                                         <input
                                             type="text"
                                             value={suspectCnpj}
                                             onChange={(e) => setSuspectCnpj(e.target.value)}
                                             placeholder="Ex: 00.000.000/0001-00"
-                                            className="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:bg-white transition-all"
+                                            className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-xl p-3 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:bg-white transition-all"
                                         />
                                     </div>
                                     <div className="space-y-1.5 md:col-span-2">
-                                        <label className="text-[9px] font-black uppercase tracking-wider text-slate-500 block">Detalhes da Violação / Crimes de Cópia Identificados:</label>
+                                        <label className="text-[9px] font-black uppercase tracking-wider text-slate-500 dark:text-slate-400 block">Detalhes da Violação / Crimes de Cópia Identificados:</label>
                                         <textarea
                                             rows={3}
                                             value={unauthorizedDetails}
                                             onChange={(e) => setUnauthorizedDetails(e.target.value)}
                                             placeholder="Descreva onde e como a cópia foi localizada. Ex: Clonagem do código-fonte do GIPP com alteração de nomes e logomarcas para fins comerciais sem licença de uso ativa."
-                                            className="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:bg-white transition-all resize-none"
+                                            className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-xl p-3 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:bg-white transition-all resize-none"
                                         />
                                     </div>
                                 </div>
@@ -4629,7 +4629,7 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                                 <button
                                     type="button"
                                     onClick={handleGenerateNotification}
-                                    className="w-full bg-red-650 hover:bg-red-750 text-white text-xs font-black py-3 rounded-xl shadow-md flex items-center justify-center gap-2 transition-all"
+                                    className="w-full bg-red-600 hover:bg-red-700 text-white text-xs font-black py-3 rounded-xl shadow-md flex items-center justify-center gap-2 transition-all"
                                 >
                                     <FileSignature size={14} /> Redigir Notificação Extrajudicial Autoritativa
                                 </button>
@@ -4637,12 +4637,12 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                                 {generatedNotification && (
                                     <div className="space-y-4 animate-entrance pt-2 border-t">
                                         <div className="flex justify-between items-center">
-                                            <span className="text-[10px] font-black uppercase tracking-wider text-slate-650">Documento Gerado com Artigos de Lei:</span>
+                                            <span className="text-[10px] font-black uppercase tracking-wider text-slate-600 dark:text-slate-300">Documento Gerado com Artigos de Lei:</span>
                                             <div className="flex gap-2">
                                                 <button
                                                     type="button"
                                                     onClick={handleCopyNotification}
-                                                    className="bg-slate-100 hover:bg-slate-200 text-slate-700 text-[10px] font-extrabold px-3 py-1.5 rounded-lg border flex items-center gap-1 transition-all"
+                                                    className="bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-[10px] font-extrabold px-3 py-1.5 rounded-lg border flex items-center gap-1 transition-all"
                                                 >
                                                     <Copy size={11} /> Copiar Texto
                                                 </button>
@@ -4657,7 +4657,7 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                                                         doc.save(`NOTIFICACAO_VIOLACAO_SOFTWARE_\${suspectName.replace(/\\s+/g, '_').toUpperCase()}.pdf`);
                                                         addToast("Notificação em PDF baixada com sucesso!", "success");
                                                     }}
-                                                    className="bg-red-100 hover:bg-red-200 text-red-800 text-[10px] font-extrabold px-3 py-1.5 rounded-lg border border-red-200 flex items-center gap-1 transition-all"
+                                                    className="bg-red-100 dark:bg-red-950/60 hover:bg-red-200 text-red-800 dark:text-red-300 text-[10px] font-extrabold px-3 py-1.5 rounded-lg border border-red-200 dark:border-red-800/70 flex items-center gap-1 transition-all"
                                                 >
                                                     <Download size={11} /> Baixar PDF Notificação
                                                 </button>
@@ -4672,36 +4672,36 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                             </div>
 
                             {/* Custom EULA Draft (End User License Agreement) */}
-                            <div className="bg-white border rounded-3xl p-6 shadow-xs space-y-4">
+                            <div className="bg-white dark:bg-slate-900 border rounded-3xl p-6 shadow-xs space-y-4">
                                 <div className="flex items-center gap-3 border-b pb-4">
-                                    <div className="w-10 h-10 rounded-2xl bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-700">
+                                    <div className="w-10 h-10 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-700 dark:text-slate-200">
                                         <Scale size={20} />
                                     </div>
                                     <div>
-                                        <h3 className="font-extrabold text-base text-slate-850 font-[Outfit]">EULA — Termos de Licença de Uso do GIPP</h3>
-                                        <p className="text-xs text-slate-500">Contrato de adesão padrão para proteção civil e fiscal da congregação</p>
+                                        <h3 className="font-extrabold text-base text-slate-800 dark:text-slate-100 font-[Outfit]">EULA — Termos de Licença de Uso do GIPP</h3>
+                                        <p className="text-xs text-slate-500 dark:text-slate-400">Contrato de adesão padrão para proteção civil e fiscal da congregação</p>
                                     </div>
                                 </div>
 
-                                <div className="bg-slate-50 border p-5 rounded-2xl space-y-3 font-medium text-xs text-slate-650 leading-relaxed max-h-[300px] overflow-y-auto custom-scrollbar">
-                                    <h4 className="font-black text-center text-slate-900 uppercase">CONTRATO DE LICENÇA DE USO DE SOFTWARE E PRESTAÇÃO DE SERVIÇOS</h4>
-                                    <p className="text-center font-bold text-[10px] text-slate-500">VERSÃO 12.0.0 — PROTEÇÃO INTELLECTUAL ASSEMBLEIA DE DEUS GIPP</p>
+                                <div className="bg-slate-50 dark:bg-slate-800/50 border p-5 rounded-2xl space-y-3 font-medium text-xs text-slate-600 dark:text-slate-300 leading-relaxed max-h-[300px] overflow-y-auto custom-scrollbar">
+                                    <h4 className="font-black text-center text-slate-900 dark:text-slate-100 uppercase">CONTRATO DE LICENÇA DE USO DE SOFTWARE E PRESTAÇÃO DE SERVIÇOS</h4>
+                                    <p className="text-center font-bold text-[10px] text-slate-500 dark:text-slate-400">VERSÃO 12.0.0 — PROTEÇÃO INTELLECTUAL ASSEMBLEIA DE DEUS GIPP</p>
                                     <p>
-                                        Este Contrato de Licença de Usuário Final ("EULA") é um acordo legal entre o Licenciado, operando sob o CNPJ <strong className="text-slate-900">{igrejaData.cnpj}</strong>, e a desenvolvedora eclesiástica titular do ecossistema GIPP.
+                                        Este Contrato de Licença de Usuário Final ("EULA") é um acordo legal entre o Licenciado, operando sob o CNPJ <strong className="text-slate-900 dark:text-slate-100">{igrejaData.cnpj}</strong>, e a desenvolvedora eclesiástica titular do ecossistema GIPP.
                                     </p>
-                                    <h5 className="font-black text-slate-800 uppercase mt-4">1. Concessão da Licença</h5>
+                                    <h5 className="font-black text-slate-800 dark:text-slate-100 uppercase mt-4">1. Concessão da Licença</h5>
                                     <p>
                                         A licença outorgada é de caráter temporário, revogável, não exclusiva, intransferível e destinada unicamente para a gestão ministerial, de membros, dízimos, ofertas pastorais e escola bíblica dominical, sob as regras da CGADB.
                                     </p>
-                                    <h5 className="font-black text-slate-800 uppercase mt-4">2. Limitações de Uso e Crimes Virtuais</h5>
+                                    <h5 className="font-black text-slate-800 dark:text-slate-100 uppercase mt-4">2. Limitações de Uso e Crimes Virtuais</h5>
                                     <p>
                                         Fica expressamente proibido ao Licenciado: (a) copiar, modificar, adaptar ou traduzir o software; (b) realizar engenharia reversa, descompilar ou tentar acessar o código-fonte; (c) repassar chaves ou acessos criptográficos do banco de dados para congregações não listadas formalmente na convenção; (d) violar a privacidade de dízimos de membros de acordo com as leis de sigilo pastoral.
                                     </p>
-                                    <h5 className="font-black text-slate-800 uppercase mt-4">3. Da Criptografia e Armazenamento em Nuvem</h5>
+                                    <h5 className="font-black text-slate-800 dark:text-slate-100 uppercase mt-4">3. Da Criptografia e Armazenamento em Nuvem</h5>
                                     <p>
                                         A desenvolvedora assegura o sigilo tecnológico completo de dados. O armazenamento obedece às normas da LGPD (Lei nº 13.709/2018), com backups automatizados diários criptografados e controle de privilégios e logs de auditoria invioláveis.
                                     </p>
-                                    <h5 className="font-black text-slate-800 uppercase mt-4">4. Foro de Eleição</h5>
+                                    <h5 className="font-black text-slate-800 dark:text-slate-100 uppercase mt-4">4. Foro de Eleição</h5>
                                     <p>
                                         Para dirimir quaisquer controvérsias decorrentes deste contrato, as partes elegem o foro da comarca da sede administrativa da congregação {igrejaData.cidade}/{igrejaData.uf}.
                                     </p>
@@ -4715,7 +4715,7 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                                             navigator.clipboard.writeText(eulaText);
                                             addToast("Termo de EULA copiado para a área de transferência!", "success");
                                         }}
-                                        className="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs py-2.5 rounded-xl border flex items-center justify-center gap-1.5 transition-all"
+                                        className="flex-1 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 font-bold text-xs py-2.5 rounded-xl border flex items-center justify-center gap-1.5 transition-all"
                                     >
                                         <Copy size={13} /> Copiar Termos EULA
                                     </button>
@@ -4898,7 +4898,7 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                     return (
                         <div className="space-y-8 animate-fadeIn">
                             {/* Top Banner with Official Certification Feel */}
-                            <div className="bg-slate-900 text-white rounded-[2rem] p-8 border border-slate-800 shadow-xl relative overflow-hidden">
+                            <div className="bg-slate-900 text-white rounded-2xl p-8 border border-slate-800 shadow-xl relative overflow-hidden">
                                 <div className="absolute -right-10 -bottom-10 text-indigo-500/10 pointer-events-none transform scale-150">
                                     <Scale size={200} />
                                 </div>
@@ -4933,68 +4933,68 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
 
                             {/* Dashboard Valuation Cards */}
                             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                                <div className="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm flex items-center gap-4">
-                                    <div className="p-4 bg-indigo-50 rounded-2xl text-indigo-600"><DollarSign size={24}/></div>
+                                <div className="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-100 dark:border-slate-800 shadow-sm flex items-center gap-4">
+                                    <div className="p-4 bg-indigo-50 dark:bg-indigo-950/40 rounded-2xl text-indigo-600 dark:text-indigo-400"><DollarSign size={24}/></div>
                                     <div>
                                         <p className="text-[10px] font-black uppercase tracking-wider text-slate-400">Valuation de Ativo</p>
-                                        <h4 className="text-lg font-black text-slate-800">R$ 1.200.000,00</h4>
-                                        <p className="text-[10px] text-emerald-600 font-bold">Projeção Comercial SaaS</p>
+                                        <h4 className="text-lg font-black text-slate-800 dark:text-slate-100">R$ 1.200.000,00</h4>
+                                        <p className="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold">Projeção Comercial SaaS</p>
                                     </div>
                                 </div>
-                                <div className="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm flex items-center gap-4">
-                                    <div className="p-4 bg-emerald-50 rounded-2xl text-emerald-600"><Code size={24}/></div>
+                                <div className="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-100 dark:border-slate-800 shadow-sm flex items-center gap-4">
+                                    <div className="p-4 bg-emerald-50 dark:bg-emerald-950/40 rounded-2xl text-emerald-600 dark:text-emerald-400"><Code size={24}/></div>
                                     <div>
                                         <p className="text-[10px] font-black uppercase tracking-wider text-slate-400">Volume de Código</p>
-                                        <h4 className="text-lg font-black text-slate-800">55.000+ Linhas</h4>
-                                        <p className="text-[10px] text-slate-500 font-bold">100% TypeScript Limpo</p>
+                                        <h4 className="text-lg font-black text-slate-800 dark:text-slate-100">55.000+ Linhas</h4>
+                                        <p className="text-[10px] text-slate-500 dark:text-slate-400 font-bold">100% TypeScript Limpo</p>
                                     </div>
                                 </div>
-                                <div className="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm flex items-center gap-4">
-                                    <div className="p-4 bg-amber-50 rounded-2xl text-amber-600"><Cpu size={24}/></div>
+                                <div className="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-100 dark:border-slate-800 shadow-sm flex items-center gap-4">
+                                    <div className="p-4 bg-amber-50 dark:bg-amber-950/40 rounded-2xl text-amber-600 dark:text-amber-400"><Cpu size={24}/></div>
                                     <div>
                                         <p className="text-[10px] font-black uppercase tracking-wider text-slate-400">Módulos Integrados</p>
-                                        <h4 className="text-lg font-black text-slate-800">42 Módulos Ativos</h4>
-                                        <p className="text-[10px] text-amber-600 font-bold">Sem Simulações/Mocks</p>
+                                        <h4 className="text-lg font-black text-slate-800 dark:text-slate-100">42 Módulos Ativos</h4>
+                                        <p className="text-[10px] text-amber-600 dark:text-amber-400 font-bold">Sem Simulações/Mocks</p>
                                     </div>
                                 </div>
-                                <div className="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm flex items-center gap-4">
-                                    <div className="p-4 bg-purple-50 rounded-2xl text-purple-600"><Activity size={24}/></div>
+                                <div className="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-100 dark:border-slate-800 shadow-sm flex items-center gap-4">
+                                    <div className="p-4 bg-purple-50 dark:bg-purple-950/40 rounded-2xl text-purple-600 dark:text-purple-400"><Activity size={24}/></div>
                                     <div>
                                         <p className="text-[10px] font-black uppercase tracking-wider text-slate-400">Eficiência de Cache</p>
-                                        <h4 className="text-lg font-black text-slate-800">Dual-Sync 100%</h4>
-                                        <p className="text-[10px] text-indigo-600 font-bold">Offline-First IndexedDB</p>
+                                        <h4 className="text-lg font-black text-slate-800 dark:text-slate-100">Dual-Sync 100%</h4>
+                                        <p className="text-[10px] text-indigo-600 dark:text-indigo-400 font-bold">Offline-First IndexedDB</p>
                                     </div>
                                 </div>
                             </div>
 
                             {/* Two Column Layout for Official Content */}
                             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                                <div className="lg:col-span-2 space-y-8 bg-white p-8 rounded-[2.5rem] border border-slate-100 shadow-sm">
+                                <div className="lg:col-span-2 space-y-8 bg-white dark:bg-slate-900 p-8 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm">
                                     <div>
-                                        <h4 className="text-lg font-black text-slate-800 uppercase tracking-widest mb-1 flex items-center gap-2">
-                                            <FileText className="text-indigo-600" size={20} /> Relatório de Auditoria e Conformidade
+                                        <h4 className="text-lg font-black text-slate-800 dark:text-slate-100 uppercase tracking-widest mb-1 flex items-center gap-2">
+                                            <FileText className="text-indigo-600 dark:text-indigo-400" size={20} /> Relatório de Auditoria e Conformidade
                                         </h4>
-                                        <p className="text-xs text-slate-500 font-medium">Análise estrutural e de estabilidade realizada automaticamente pela inteligência do sistema.</p>
+                                        <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">Análise estrutural e de estabilidade realizada automaticamente pela inteligência do sistema.</p>
                                     </div>
 
                                     <div className="space-y-6">
                                         <div className="border-l-4 border-indigo-600 pl-4 space-y-1">
-                                            <h5 className="text-xs font-black uppercase tracking-widest text-slate-800">Arquitetura de Execução Híbrida</h5>
-                                            <p className="text-xs text-slate-600 leading-relaxed font-medium">
+                                            <h5 className="text-xs font-black uppercase tracking-widest text-slate-800 dark:text-slate-100">Arquitetura de Execução Híbrida</h5>
+                                            <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
                                                 O GIPP foi arquitetado com base no princípio da redundância dupla: ele executa de forma hospedada na nuvem (Google Cloud Run) e, ao mesmo tempo, foi otimizado para execução local no computador do usuário. Isso é viabilizado por uma camada reativa no front-end que gerencia os dados localmente usando caches persistentes IndexedDB e faz a conciliação assíncrona inteligente com o Firebase Firestore NoSQL assim que houver conexão. Isso garante que a perda momentânea de sinal de internet não interrompa os fluxos administrativos.
                                             </p>
                                         </div>
 
                                         <div className="border-l-4 border-emerald-500 pl-4 space-y-1">
-                                            <h5 className="text-xs font-black uppercase tracking-widest text-slate-800">Conformidade com os Padrões Google Cloud</h5>
-                                            <p className="text-xs text-slate-600 leading-relaxed font-medium">
-                                                A aplicação consome a API oficial do Google Gemini utilizando o novíssimo SDK <code className="font-mono bg-slate-100 text-indigo-600 px-1 rounded">@google/genai</code> para gerenciar inteligência pastoral, redação exegética e quizzes teológicos. A infraestrutura de back-end opera em containeres isolados de alta segurança (SSL/TLS ponta-a-ponta), impedindo qualquer injeção maliciosa e mitigando latências. A recente otimização do Splash Screen eliminou tempos artificially programados de espera, garantindo o início do sistema em milissegundos.
+                                            <h5 className="text-xs font-black uppercase tracking-widest text-slate-800 dark:text-slate-100">Conformidade com os Padrões Google Cloud</h5>
+                                            <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
+                                                A aplicação consome a API oficial do Google Gemini utilizando o novíssimo SDK <code className="font-mono bg-slate-100 dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 px-1 rounded">@google/genai</code> para gerenciar inteligência pastoral, redação exegética e quizzes teológicos. A infraestrutura de back-end opera em containeres isolados de alta segurança (SSL/TLS ponta-a-ponta), impedindo qualquer injeção maliciosa e mitigando latências. A recente otimização do Splash Screen eliminou tempos artificially programados de espera, garantindo o início do sistema em milissegundos.
                                             </p>
                                         </div>
 
                                         <div className="border-l-4 border-amber-500 pl-4 space-y-1">
-                                            <h5 className="text-xs font-black uppercase tracking-widest text-slate-800">Fidelidade Doutrinária e Eclesiológica (CGADB / CPAD)</h5>
-                                            <p className="text-xs text-slate-600 leading-relaxed font-medium">
+                                            <h5 className="text-xs font-black uppercase tracking-widest text-slate-800 dark:text-slate-100">Fidelidade Doutrinária e Eclesiológica (CGADB / CPAD)</h5>
+                                            <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
                                                 Em total harmonia com a Declaração de Fé oficial das Assembleias de Deus no Brasil, os dados de cursos, lições dominicais (EBD) e questionários da Universidade Teológica foram projetados para seguir estritamente as decisões dos 24 capítulos dogmáticos, agregando valor ético, teológico e legal aos ativos intangíveis do sistema.
                                             </p>
                                         </div>
@@ -5003,7 +5003,7 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
 
                                 <div className="space-y-8">
                                     {/* Evaluation Summary Visual Box */}
-                                    <div className="bg-gradient-to-br from-indigo-900 to-slate-900 text-white rounded-[2.5rem] p-8 border border-slate-800 shadow-xl space-y-6">
+                                    <div className="bg-gradient-to-br from-indigo-900 to-slate-900 text-white rounded-2xl p-8 border border-slate-800 shadow-xl space-y-6">
                                         <div>
                                             <span className="text-[9px] font-black bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 px-2.5 py-1 rounded-lg uppercase tracking-widest">
                                                 SUMÁRIO DE VALUATION
@@ -5038,13 +5038,13 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                                     </div>
 
                                     {/* PDF Download Visual Trigger */}
-                                    <div className="bg-slate-50 rounded-[2.5rem] p-6 border border-slate-200/60 shadow-inner space-y-4 text-center">
-                                        <div className="w-12 h-12 bg-indigo-50 text-indigo-600 rounded-2xl flex items-center justify-center mx-auto shadow-sm">
+                                    <div className="bg-slate-50 dark:bg-slate-800/50 rounded-2xl p-6 border border-slate-200/60 dark:border-slate-800 shadow-inner space-y-4 text-center">
+                                        <div className="w-12 h-12 bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400 rounded-2xl flex items-center justify-center mx-auto shadow-sm">
                                             <Award size={24} />
                                         </div>
                                         <div className="space-y-1">
-                                            <h5 className="text-xs font-black text-slate-800 uppercase tracking-wider">Laudo Técnico Homologado</h5>
-                                            <p className="text-[10px] text-slate-500 font-semibold leading-normal">
+                                            <h5 className="text-xs font-black text-slate-800 dark:text-slate-100 uppercase tracking-wider">Laudo Técnico Homologado</h5>
+                                            <p className="text-[10px] text-slate-500 dark:text-slate-400 font-semibold leading-normal">
                                                 Clique no botão abaixo para exportar o laudo corporativo com carimbo, hash SHA-256 e selo de conformidade Google Cloud.
                                             </p>
                                         </div>
@@ -5566,7 +5566,7 @@ Agende uma demonstração gratuita agora mesmo!
                         <div className="space-y-8 animate-fadeIn">
                             
                             {/* Top Commercial Banner */}
-                            <div className="bg-slate-900 text-white rounded-[2.5rem] p-8 border border-slate-800 shadow-2xl relative overflow-hidden">
+                            <div className="bg-slate-900 text-white rounded-2xl p-8 border border-slate-800 shadow-2xl relative overflow-hidden">
                                 <div className="absolute -right-12 -bottom-12 text-emerald-500/10 pointer-events-none transform scale-150">
                                     <FileBarChart size={240} />
                                 </div>
@@ -5609,53 +5609,53 @@ Agende uma demonstração gratuita agora mesmo!
 
                             {/* Sales Highlights Metric Cards */}
                             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                                <div className="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-sm flex items-center gap-4">
-                                    <div className="p-4 bg-emerald-50 rounded-2xl text-emerald-600 border border-emerald-100">
+                                <div className="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-sm flex items-center gap-4">
+                                    <div className="p-4 bg-emerald-50 dark:bg-emerald-950/40 rounded-2xl text-emerald-600 dark:text-emerald-400 border border-emerald-100 dark:border-emerald-800/70">
                                         <DollarSign size={24} />
                                     </div>
                                     <div>
                                         <p className="text-[10px] font-black uppercase tracking-wider text-slate-400">MRR Sugerido por Igreja</p>
-                                        <h4 className="text-lg font-black text-slate-800">R$ 149 - R$ 490</h4>
-                                        <p className="text-[10px] text-emerald-600 font-bold">Assinatura Mensal Recorrente</p>
+                                        <h4 className="text-lg font-black text-slate-800 dark:text-slate-100">R$ 149 - R$ 490</h4>
+                                        <p className="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold">Assinatura Mensal Recorrente</p>
                                     </div>
                                 </div>
 
-                                <div className="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-sm flex items-center gap-4">
-                                    <div className="p-4 bg-blue-50 rounded-2xl text-blue-600 border border-blue-100">
+                                <div className="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-sm flex items-center gap-4">
+                                    <div className="p-4 bg-blue-50 dark:bg-blue-950/40 rounded-2xl text-blue-600 dark:text-blue-400 border border-blue-100 dark:border-blue-800/70">
                                         <TrendingDown size={24} />
                                     </div>
                                     <div>
                                         <p className="text-[10px] font-black uppercase tracking-wider text-slate-400">Economia para a Igreja</p>
-                                        <h4 className="text-lg font-black text-slate-800">R$ 840,00 / mês</h4>
-                                        <p className="text-[10px] text-blue-600 font-bold">Cancelando Ferramentas Soltas</p>
+                                        <h4 className="text-lg font-black text-slate-800 dark:text-slate-100">R$ 840,00 / mês</h4>
+                                        <p className="text-[10px] text-blue-600 dark:text-blue-400 font-bold">Cancelando Ferramentas Soltas</p>
                                     </div>
                                 </div>
 
-                                <div className="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-sm flex items-center gap-4">
-                                    <div className="p-4 bg-purple-50 rounded-2xl text-purple-600 border border-purple-100">
+                                <div className="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-sm flex items-center gap-4">
+                                    <div className="p-4 bg-purple-50 dark:bg-purple-950/40 rounded-2xl text-purple-600 dark:text-purple-400 border border-purple-100 dark:border-purple-800/70">
                                         <Cloud size={24} />
                                     </div>
                                     <div>
                                         <p className="text-[10px] font-black uppercase tracking-wider text-slate-400">Diferencial Exclusivo</p>
-                                        <h4 className="text-lg font-black text-slate-800">Dual-Sync Offline</h4>
-                                        <p className="text-[10px] text-purple-600 font-bold">Ininterrupto com ou sem Internet</p>
+                                        <h4 className="text-lg font-black text-slate-800 dark:text-slate-100">Dual-Sync Offline</h4>
+                                        <p className="text-[10px] text-purple-600 dark:text-purple-400 font-bold">Ininterrupto com ou sem Internet</p>
                                     </div>
                                 </div>
 
-                                <div className="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-sm flex items-center gap-4">
-                                    <div className="p-4 bg-amber-50 rounded-2xl text-amber-600 border border-amber-100">
+                                <div className="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-sm flex items-center gap-4">
+                                    <div className="p-4 bg-amber-50 dark:bg-amber-950/40 rounded-2xl text-amber-600 dark:text-amber-400 border border-amber-100 dark:border-amber-800/70">
                                         <Award size={24} />
                                     </div>
                                     <div>
                                         <p className="text-[10px] font-black uppercase tracking-wider text-slate-400">Teologia & Doutrina</p>
-                                        <h4 className="text-lg font-black text-slate-800">24 Caps CGADB</h4>
-                                        <p className="text-[10px] text-amber-600 font-bold">100% Fiel à Declaração de Fé</p>
+                                        <h4 className="text-lg font-black text-slate-800 dark:text-slate-100">24 Caps CGADB</h4>
+                                        <p className="text-[10px] text-amber-600 dark:text-amber-400 font-bold">100% Fiel à Declaração de Fé</p>
                                     </div>
                                 </div>
                             </div>
 
                             {/* ROI & Price Comparison Table */}
-                            <div className="bg-gradient-to-br from-slate-900 to-indigo-950 text-white p-8 rounded-[2.5rem] border border-slate-800 shadow-xl space-y-6">
+                            <div className="bg-gradient-to-br from-slate-900 to-indigo-950 text-white p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
                                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                                     <div>
                                         <span className="text-[10px] font-black bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-3 py-1 rounded-full uppercase tracking-widest">
@@ -5738,13 +5738,13 @@ Agende uma demonstração gratuita agora mesmo!
                             </div>
 
                             {/* Search and Category Filter Controls */}
-                            <div className="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-sm space-y-4">
+                            <div className="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4">
                                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                                     <div>
-                                        <h4 className="text-lg font-black text-slate-800 uppercase tracking-tight font-[Outfit] flex items-center gap-2">
-                                            <Layers className="text-emerald-600" size={20} /> Mapeamento Analítico dos Módulos ({modulosFiltrados.length})
+                                        <h4 className="text-lg font-black text-slate-800 dark:text-slate-100 uppercase tracking-tight font-[Outfit] flex items-center gap-2">
+                                            <Layers className="text-emerald-600 dark:text-emerald-400" size={20} /> Mapeamento Analítico dos Módulos ({modulosFiltrados.length})
                                         </h4>
-                                        <p className="text-xs text-slate-500 font-medium">Filtre por categoria ou pesquise o nome da funcionalidade para ver o pitch de vendas correspondente.</p>
+                                        <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">Filtre por categoria ou pesquise o nome da funcionalidade para ver o pitch de vendas correspondente.</p>
                                     </div>
 
                                     <div className="relative w-full md:w-80">
@@ -5754,13 +5754,13 @@ Agende uma demonstração gratuita agora mesmo!
                                             value={dossieBuscaModulo}
                                             onChange={(e) => setDossieBuscaModulo(e.target.value)}
                                             placeholder="Buscar módulo ou funcionalidade..."
-                                            className="w-full pl-9 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-2xl text-xs font-bold text-slate-800 outline-none focus:border-emerald-500 focus:bg-white transition-all"
+                                            className="w-full pl-9 pr-4 py-2.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-2xl text-xs font-bold text-slate-800 dark:text-slate-100 outline-none focus:border-emerald-500 focus:bg-white transition-all"
                                         />
                                     </div>
                                 </div>
 
                                 {/* Category Pills */}
-                                <div className="flex flex-wrap gap-2 pt-2 border-t border-slate-100">
+                                <div className="flex flex-wrap gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
                                     {categoriasDisponiveis.map(cat => (
                                         <button
                                             key={cat}
@@ -5769,7 +5769,7 @@ Agende uma demonstração gratuita agora mesmo!
                                             className={`px-4 py-2 rounded-2xl font-black text-xs transition-all ${
                                                 dossieCategoriaAtiva === cat 
                                                     ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/20' 
-                                                    : 'bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900'
+                                                    : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 hover:text-slate-900 dark:hover:text-slate-100'
                                             }`}
                                         >
                                             {cat}
@@ -5785,34 +5785,34 @@ Agende uma demonstração gratuita agora mesmo!
                                     return (
                                         <div 
                                             key={mod.id}
-                                            className="bg-white p-6 rounded-[2rem] border border-slate-200/80 shadow-sm hover:shadow-md transition-all flex flex-col justify-between space-y-4 group hover:border-emerald-300"
+                                            className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-md transition-all flex flex-col justify-between space-y-4 group hover:border-emerald-300 dark:hover:border-emerald-700"
                                         >
                                             <div className="space-y-3">
                                                 <div className="flex items-start justify-between gap-3">
                                                     <div className="flex items-center gap-3">
-                                                        <div className="p-3 bg-emerald-50 text-emerald-700 rounded-2xl border border-emerald-100 group-hover:bg-emerald-600 group-hover:text-white transition-colors">
+                                                        <div className="p-3 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 rounded-2xl border border-emerald-100 dark:border-emerald-800/70 group-hover:bg-emerald-600 group-hover:text-white transition-colors">
                                                             <IconComponent size={22} />
                                                         </div>
                                                         <div>
-                                                            <h5 className="font-black text-slate-800 text-sm leading-snug">{mod.nome}</h5>
+                                                            <h5 className="font-black text-slate-800 dark:text-slate-100 text-sm leading-snug">{mod.nome}</h5>
                                                             <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">{mod.categoria}</span>
                                                         </div>
                                                     </div>
-                                                    <span className="bg-emerald-100 text-emerald-800 font-extrabold text-[10px] px-2.5 py-1 rounded-full whitespace-nowrap shrink-0">
+                                                    <span className="bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 font-extrabold text-[10px] px-2.5 py-1 rounded-full whitespace-nowrap shrink-0">
                                                         {mod.economiEstimada}
                                                     </span>
                                                 </div>
 
                                                 {/* Pitch de Vendas Box */}
-                                                <div className="bg-slate-50 p-3.5 rounded-2xl border border-slate-200/60 text-xs text-slate-700 space-y-1">
-                                                    <span className="text-[9px] font-black uppercase text-indigo-600 tracking-wider block">💬 Argumento de Venda para o Pastor / Tesoureiro:</span>
-                                                    <p className="font-semibold leading-relaxed text-slate-800">{mod.pitchVendas}</p>
+                                                <div className="bg-slate-50 dark:bg-slate-800/50 p-3.5 rounded-2xl border border-slate-200/60 dark:border-slate-800 text-xs text-slate-700 dark:text-slate-200 space-y-1">
+                                                    <span className="text-[9px] font-black uppercase text-indigo-600 dark:text-indigo-400 tracking-wider block">💬 Argumento de Venda para o Pastor / Tesoureiro:</span>
+                                                    <p className="font-semibold leading-relaxed text-slate-800 dark:text-slate-100">{mod.pitchVendas}</p>
                                                 </div>
 
                                                 {/* Key Highlights Bullet Points */}
                                                 <div className="space-y-1.5 pt-1">
                                                     <span className="text-[10px] font-black uppercase text-slate-400 tracking-wider">Recursos de Alto Impacto:</span>
-                                                    <ul className="space-y-1 text-xs text-slate-600 font-medium">
+                                                    <ul className="space-y-1 text-xs text-slate-600 dark:text-slate-300 font-medium">
                                                         {mod.recursos.map((rec, i) => (
                                                             <li key={i} className="flex items-start gap-1.5">
                                                                 <Check size={14} className="text-emerald-500 shrink-0 mt-0.5" />
@@ -5823,11 +5823,11 @@ Agende uma demonstração gratuita agora mesmo!
                                                 </div>
                                             </div>
 
-                                            <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] font-bold text-slate-500">
-                                                <span className="flex items-center gap-1 text-emerald-600">
+                                            <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] font-bold text-slate-500 dark:text-slate-400">
+                                                <span className="flex items-center gap-1 text-emerald-600 dark:text-emerald-400">
                                                     <ShieldCheck size={14} /> 100% Funcional no Sistema
                                                 </span>
-                                                <span className="text-indigo-600 group-hover:underline cursor-pointer" onClick={handleCopySalesScript}>
+                                                <span className="text-indigo-600 dark:text-indigo-400 group-hover:underline cursor-pointer" onClick={handleCopySalesScript}>
                                                     Usar em Proposta →
                                                 </span>
                                             </div>
@@ -5837,47 +5837,47 @@ Agende uma demonstração gratuita agora mesmo!
                             </div>
 
                             {/* Sales Objections & Closing Guide */}
-                            <div className="bg-white p-8 rounded-[2.5rem] border border-slate-200/80 shadow-sm space-y-6">
+                            <div className="bg-white dark:bg-slate-900 p-8 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-6">
                                 <div>
-                                    <h4 className="text-lg font-black text-slate-800 uppercase tracking-tight font-[Outfit] flex items-center gap-2">
-                                        <MessageSquare className="text-indigo-600" size={20} /> Guia de Quebra de Objeções Reais do Cliente
+                                    <h4 className="text-lg font-black text-slate-800 dark:text-slate-100 uppercase tracking-tight font-[Outfit] flex items-center gap-2">
+                                        <MessageSquare className="text-indigo-600 dark:text-indigo-400" size={20} /> Guia de Quebra de Objeções Reais do Cliente
                                     </h4>
-                                    <p className="text-xs text-slate-500 font-medium">Como responder às principais dúvidas de pastores e tesoureiros durante o fechamento comercial.</p>
+                                    <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">Como responder às principais dúvidas de pastores e tesoureiros durante o fechamento comercial.</p>
                                 </div>
 
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                    <div className="p-5 bg-slate-50 rounded-2xl border border-slate-200/60 space-y-2">
-                                        <h5 className="font-bold text-xs text-rose-600 flex items-center gap-1.5">
+                                    <div className="p-5 bg-slate-50 dark:bg-slate-800/50 rounded-2xl border border-slate-200/60 dark:border-slate-800 space-y-2">
+                                        <h5 className="font-bold text-xs text-rose-600 dark:text-rose-400 flex items-center gap-1.5">
                                             ❌ Objeção: "Já usamos planilhas de Excel gratuitas para o controle."
                                         </h5>
-                                        <p className="text-xs text-slate-700 font-medium leading-relaxed">
+                                        <p className="text-xs text-slate-700 dark:text-slate-200 font-medium leading-relaxed">
                                             <b>Resposta GIPP:</b> "Compreendo, Pastor! O problema do Excel é que uma célula apagada acidentalmente destrói o histórico de dízimos. Além disso, o Excel não emite recibos térmicos no balcão, não faz chamado por QR Code na EBD e não tem Inteligência Artificial Pastoral. No GIPP o senhor tem inclusive um editor estilo Excel com fórmulas, mas com total segurança de banco de dados."
                                         </p>
                                     </div>
 
-                                    <div className="p-5 bg-slate-50 rounded-2xl border border-slate-200/60 space-y-2">
-                                        <h5 className="font-bold text-xs text-rose-600 flex items-center gap-1.5">
+                                    <div className="p-5 bg-slate-50 dark:bg-slate-800/50 rounded-2xl border border-slate-200/60 dark:border-slate-800 space-y-2">
+                                        <h5 className="font-bold text-xs text-rose-600 dark:text-rose-400 flex items-center gap-1.5">
                                             ❌ Objeção: "A internet da nossa igreja cai direto nos dias de culto."
                                         </h5>
-                                        <p className="text-xs text-slate-700 font-medium leading-relaxed">
+                                        <p className="text-xs text-slate-700 dark:text-slate-200 font-medium leading-relaxed">
                                             <b>Resposta GIPP:</b> "Essa é a maior vantagem do GIPP! Ele foi construído com tecnologia <i>Dual-Sync Offline-First</i>. O tesoureiro lança dízimos e o secretário emite carteirinhas mesmo se o cabo de internet for cortado. O sistema grava no computador local e sincroniza na nuvem assim que a internet voltar."
                                         </p>
                                     </div>
 
-                                    <div className="p-5 bg-slate-50 rounded-2xl border border-slate-200/60 space-y-2">
-                                        <h5 className="font-bold text-xs text-rose-600 flex items-center gap-1.5">
+                                    <div className="p-5 bg-slate-50 dark:bg-slate-800/50 rounded-2xl border border-slate-200/60 dark:border-slate-800 space-y-2">
+                                        <h5 className="font-bold text-xs text-rose-600 dark:text-rose-400 flex items-center gap-1.5">
                                             ❌ Objeção: "A diretoria da nossa igreja é idosa e não entende de tecnologia."
                                         </h5>
-                                        <p className="text-xs text-slate-700 font-medium leading-relaxed">
+                                        <p className="text-xs text-slate-700 dark:text-slate-200 font-medium leading-relaxed">
                                             <b>Resposta GIPP:</b> "Pensamos exatamente nisso ao desenhar a interface! Os botões do GIPP são grandes, coloridos e contêm ícones intuitivos. O Portal do Tesoureiro Express permite lançar a oferta digitando apenas o número de rol do membro e o valor. Em 5 minutos qualquer obreiro aprende a mexer."
                                         </p>
                                     </div>
 
-                                    <div className="p-5 bg-slate-50 rounded-2xl border border-slate-200/60 space-y-2">
-                                        <h5 className="font-bold text-xs text-rose-600 flex items-center gap-1.5">
+                                    <div className="p-5 bg-slate-50 dark:bg-slate-800/50 rounded-2xl border border-slate-200/60 dark:border-slate-800 space-y-2">
+                                        <h5 className="font-bold text-xs text-rose-600 dark:text-rose-400 flex items-center gap-1.5">
                                             ❌ Objeção: "Temos receio quanto à segurança e vazamento de dízimos."
                                         </h5>
-                                        <p className="text-xs text-slate-700 font-medium leading-relaxed">
+                                        <p className="text-xs text-slate-700 dark:text-slate-200 font-medium leading-relaxed">
                                             <b>Resposta GIPP:</b> "O GIPP utiliza os servidores do Google Cloud com criptografia SSL idêntica à dos grandes bancos. Além disso, cada igreja possui um ambiente isolado (Tenant Isolation). O pastor tem controle total sobre quem da tesouraria pode visualizar relatórios financeiros."
                                         </p>
                                     </div>
@@ -5893,37 +5893,37 @@ Agende uma demonstração gratuita agora mesmo!
 
             {resetModalOpen && createPortal(
                 <div className="fixed inset-0 bg-slate-900/90 z-[12000] flex items-center justify-center p-4 backdrop-blur-md animate-entrance">
-                    <div className="bg-white rounded-[2.5rem] shadow-2xl w-full max-w-md overflow-hidden relative border border-rose-200 p-8 text-center">
+                    <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl w-full max-w-md overflow-hidden relative border border-rose-200 dark:border-rose-800/70 p-8 text-center">
                         {!isResetting ? (
                             <div className="animate-scale-in">
-                                <div className="w-20 h-20 bg-rose-100 text-rose-600 rounded-full flex items-center justify-center mx-auto mb-6 shadow-inner border-4 border-white">
-                                    <AlertTriangle size={40} className="animate-pulse" />
+                                <div className="w-20 h-20 bg-rose-100 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 rounded-full flex items-center justify-center mx-auto mb-6 shadow-inner border-4 border-white dark:border-slate-800">
+                                    <AlertTriangle size={40} className="" />
                                 </div>
-                                <h3 className="text-2xl font-black text-slate-800 mb-2">Exclusão Permanente</h3>
-                                <p className="text-slate-600 text-sm mb-6 font-medium">Você está prestes a <b>apagar absolutamente todos os dados</b> desta igreja isolada. Para confirmar, digite a palavra <strong className="text-rose-600 select-none">FORMATAR</strong> abaixo:</p>
+                                <h3 className="text-2xl font-black text-slate-800 dark:text-slate-100 mb-2">Exclusão Permanente</h3>
+                                <p className="text-slate-600 dark:text-slate-300 text-sm mb-6 font-medium">Você está prestes a <b>apagar absolutamente todos os dados</b> desta igreja isolada. Para confirmar, digite a palavra <strong className="text-rose-600 dark:text-rose-400 select-none">FORMATAR</strong> abaixo:</p>
                                 
                                 <input 
                                     type="text"
                                     value={resetConfirmText}
                                     onChange={(e) => setResetConfirmText((e.target.value || "").toUpperCase())}
                                     placeholder="Digite FORMATAR"
-                                    className="w-full bg-slate-50 border-2 border-slate-200 focus:border-rose-500 rounded-xl py-3 px-4 text-center font-black uppercase tracking-widest text-rose-600 outline-none mb-6 shadow-inner transition-colors"
+                                    className="w-full bg-slate-50 dark:bg-slate-800/50 border-2 border-slate-200 dark:border-slate-800 focus:border-rose-500 rounded-xl py-3 px-4 text-center font-black uppercase tracking-widest text-rose-600 dark:text-rose-400 outline-none mb-6 shadow-inner transition-colors"
                                 />
 
                                 <div className="flex gap-3">
-                                    <Button variant="ghost" onClick={() => { setResetModalOpen(false); setResetConfirmText(''); }} className="flex-1 border border-slate-200 bg-slate-50 hover:bg-slate-100">Cancelar</Button>
+                                    <Button variant="ghost" onClick={() => { setResetModalOpen(false); setResetConfirmText(''); }} className="flex-1 border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 hover:bg-slate-100 dark:hover:bg-slate-800">Cancelar</Button>
                                     <Button onClick={handleResetDatabase} variant="danger" className="flex-1 shadow-rose-500/30">Apagar Tudo</Button>
                                 </div>
                             </div>
                         ) : (
                             <div className="py-6 animate-entrance">
-                                <Database size={64} className="mx-auto text-indigo-500 mb-6 animate-bounce"/>
-                                <h3 className="text-2xl font-black text-slate-800 mb-2">Formatando Sistema</h3>
-                                <p className="text-xs text-indigo-600 font-bold uppercase tracking-widest mb-6 h-8 flex items-center justify-center">
+                                <Database size={64} className="mx-auto text-indigo-500 mb-6"/>
+                                <h3 className="text-2xl font-black text-slate-800 dark:text-slate-100 mb-2">Formatando Sistema</h3>
+                                <p className="text-xs text-indigo-600 dark:text-indigo-400 font-bold uppercase tracking-widest mb-6 h-8 flex items-center justify-center">
                                     {resetStatus}
                                 </p>
                                 
-                                <div className="w-full h-3 bg-slate-100 rounded-full overflow-hidden shadow-inner mb-2 border border-slate-200 relative">
+                                <div className="w-full h-3 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden shadow-inner mb-2 border border-slate-200 dark:border-slate-800 relative">
                                     <div className="h-full bg-gradient-to-r from-rose-500 to-indigo-600 transition-all duration-300 relative" style={{ width: `${resetProgress}%` }}></div>
                                 </div>
                                 <p className="text-[10px] font-black text-slate-400 uppercase">{resetProgress}% Concluído</p>
@@ -5936,10 +5936,10 @@ Agende uma demonstração gratuita agora mesmo!
 
             {uppercaseModalOpen && createPortal(
                 <div className="fixed inset-0 bg-slate-900/90 backdrop-blur-md z-[12000] flex items-center justify-center p-4 animate-fadeIn">
-                    <div className="bg-white w-full max-w-lg rounded-3xl overflow-hidden shadow-2xl animate-scaleUp">
+                    <div className="bg-white dark:bg-slate-900 w-full max-w-lg rounded-3xl overflow-hidden shadow-2xl animate-scaleUp">
                         <div className="bg-indigo-600 p-8 text-center relative overflow-hidden">
                             <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
-                            <Activity size={48} className="text-white opacity-90 mx-auto mb-4 animate-bounce"/>
+                            <Activity size={48} className="text-white opacity-90 mx-auto mb-4"/>
                             <h2 className="text-2xl font-black text-white uppercase tracking-widest relative z-10">Formatação de Texto</h2>
                             <p className="text-indigo-200 mt-2 text-sm font-medium relative z-10">Gerenciador de Rotinas Batch</p>
                         </div>
@@ -5947,11 +5947,11 @@ Agende uma demonstração gratuita agora mesmo!
                         <div className="p-8 pb-10">
                             {!isUppercaseRunning ? (
                                 <div className="animate-fadeIn">
-                                    <p className="text-slate-600 text-sm leading-relaxed mb-6 text-center font-medium">
+                                    <p className="text-slate-600 dark:text-slate-300 text-sm leading-relaxed mb-6 text-center font-medium">
                                         Tem certeza que deseja aplicar a formatação <b>MAIÚSCULA</b> em todos os registros textuais do banco de dados?<br/><br/><i>A operação irá converter itens como nomes de membros, descrições financeiras e cadastros em geral.</i>
                                     </p>
                                     <div className="flex flex-col sm:flex-row gap-4 mt-8">
-                                        <Button onClick={() => setUppercaseModalOpen(false)} className="flex-1 py-4 bg-slate-100 text-slate-500 hover:bg-slate-200"><X size={18}/> Cancelar</Button>
+                                        <Button onClick={() => setUppercaseModalOpen(false)} className="flex-1 py-4 bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700"><X size={18}/> Cancelar</Button>
                                         <Button onClick={handleUppercaseRoutine} className="flex-1 py-4 bg-indigo-600 hover:bg-indigo-700 text-white shadow-lg shadow-indigo-500/30"><PlayCircle size={18}/> Iniciar Processo</Button>
                                     </div>
                                 </div>
@@ -5969,11 +5969,11 @@ Agende uma demonstração gratuita agora mesmo!
                                                 className="transition-all duration-300 ease-out"
                                             />
                                         </svg>
-                                        <span className="absolute text-2xl font-black text-indigo-600">{uppercaseProgress}%</span>
+                                        <span className="absolute text-2xl font-black text-indigo-600 dark:text-indigo-400">{uppercaseProgress}%</span>
                                     </div>
                                     
-                                    <div className="bg-slate-50 rounded-2xl p-4 border border-slate-100">
-                                        <p className="text-sm font-bold tracking-wide text-slate-700 animate-pulse">{uppercaseStatus}</p>
+                                    <div className="bg-slate-50 dark:bg-slate-800/50 rounded-2xl p-4 border border-slate-100 dark:border-slate-800">
+                                        <p className="text-sm font-bold tracking-wide text-slate-700 dark:text-slate-200">{uppercaseStatus}</p>
                                     </div>
 
                                 </div>
@@ -5986,40 +5986,40 @@ Agende uma demonstração gratuita agora mesmo!
 
             {tenantToDelete && createPortal(
                 <div className="fixed inset-0 bg-slate-900/90 backdrop-blur-md z-[12000] flex items-center justify-center p-4 animate-fadeIn">
-                    <div className="bg-white w-full max-w-lg rounded-[2rem] overflow-hidden shadow-2xl animate-scaleUp border border-rose-200">
+                    <div className="bg-white dark:bg-slate-900 w-full max-w-lg rounded-2xl overflow-hidden shadow-2xl animate-scaleUp border border-rose-200 dark:border-rose-800/70">
                         <div className="bg-rose-600 p-6 text-center relative overflow-hidden text-white">
                             <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
-                            <AlertTriangle size={48} className="text-white opacity-90 mx-auto mb-3 animate-pulse"/>
+                            <AlertTriangle size={48} className="text-white opacity-90 mx-auto mb-3"/>
                             <h2 className="text-xl font-black uppercase tracking-wider relative z-10">Excluir Conta de Igreja</h2>
                             <p className="text-rose-100 mt-1 text-xs font-bold uppercase tracking-widest relative z-10">Confirmação de Risco Extremo</p>
                         </div>
                         
                         <div className="p-6 space-y-4">
-                            <div className="bg-rose-50 border border-rose-200 rounded-2xl p-4 text-xs text-rose-800 space-y-2">
+                            <div className="bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/70 rounded-2xl p-4 text-xs text-rose-800 dark:text-rose-300 space-y-2">
                                 <p className="font-bold uppercase tracking-wider flex items-center gap-1.5"><AlertCircle size={14}/> Risco de Perda de Dados e Acesso:</p>
                                 <ul className="list-disc list-inside space-y-1 font-medium">
                                     <li>Esta ação irá excluir <b>permanentemente</b> o registro de acesso mestre do SaaS.</li>
-                                    <li>O identificador único de App (ID: <strong className="font-mono text-rose-600">{tenantToDelete.id}</strong>) será desvinculado e o acesso à igreja será imediatamente bloqueado.</li>
+                                    <li>O identificador único de App (ID: <strong className="font-mono text-rose-600 dark:text-rose-400">{tenantToDelete.id}</strong>) será desvinculado e o acesso à igreja será imediatamente bloqueado.</li>
                                     <li>Esta ação é <b>totalmente irreversível</b> e afetará todos os usuários e dados associados a este cadastro criado indevidamente.</li>
                                 </ul>
                             </div>
 
                             <div className="space-y-1">
-                                <label className="text-[10px] font-black uppercase tracking-wider text-slate-500 block">Identificação da Igreja:</label>
-                                <div className="bg-slate-50 border border-slate-200 rounded-xl p-3">
-                                    <p className="text-sm font-extrabold text-slate-800 uppercase">{tenantToDelete.nome}</p>
-                                    <p className="text-[10px] text-slate-500 font-bold uppercase tracking-wider mt-0.5">{tenantToDelete.cidade} - {tenantToDelete.uf || 'UF'}</p>
-                                    <p className="text-[10px] text-indigo-600 font-mono font-bold mt-1">APP ID: {tenantToDelete.id}</p>
+                                <label className="text-[10px] font-black uppercase tracking-wider text-slate-500 dark:text-slate-400 block">Identificação da Igreja:</label>
+                                <div className="bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-xl p-3">
+                                    <p className="text-sm font-extrabold text-slate-800 dark:text-slate-100 uppercase">{tenantToDelete.nome}</p>
+                                    <p className="text-[10px] text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wider mt-0.5">{tenantToDelete.cidade} - {tenantToDelete.uf || 'UF'}</p>
+                                    <p className="text-[10px] text-indigo-600 dark:text-indigo-400 font-mono font-bold mt-1">APP ID: {tenantToDelete.id}</p>
                                 </div>
                             </div>
 
                             <div className="space-y-1">
-                                <label className="text-[10px] font-black uppercase tracking-wider text-slate-500 block">Justificativa / Causa da Exclusão *</label>
+                                <label className="text-[10px] font-black uppercase tracking-wider text-slate-500 dark:text-slate-400 block">Justificativa / Causa da Exclusão *</label>
                                 <textarea 
                                     value={deleteReason}
                                     onChange={(e) => setDeleteReason(e.target.value)}
                                     placeholder="Ex: Cadastro criado duplicado, CNPJ incorreto, testes indevidos, etc."
-                                    className="w-full bg-slate-50 border-2 border-slate-200 focus:border-rose-500 rounded-xl py-3 px-4 text-xs font-bold text-slate-800 outline-none h-24 shadow-inner transition-colors resize-none uppercase"
+                                    className="w-full bg-slate-50 dark:bg-slate-800/50 border-2 border-slate-200 dark:border-slate-800 focus:border-rose-500 rounded-xl py-3 px-4 text-xs font-bold text-slate-800 dark:text-slate-100 outline-none h-24 shadow-inner transition-colors resize-none uppercase"
                                     required
                                 />
                             </div>
@@ -6028,7 +6028,7 @@ Agende uma demonstração gratuita agora mesmo!
                                 <Button 
                                     type="button"
                                     onClick={() => { setTenantToDelete(null); setDeleteReason(''); }} 
-                                    className="flex-1 py-3 bg-slate-100 text-slate-600 hover:bg-slate-200 border border-slate-200 font-black text-xs uppercase tracking-wider rounded-xl flex items-center justify-center gap-1.5 transition-all"
+                                    className="flex-1 py-3 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-800 font-black text-xs uppercase tracking-wider rounded-xl flex items-center justify-center gap-1.5 transition-all"
                                 >
                                     <X size={16}/> Cancelar
                                 </Button>
@@ -6054,21 +6054,21 @@ Agende uma demonstração gratuita agora mesmo!
             {/* MODAL DE EMISSÃO E REGISTRO DE CONTRATO DIGITAL SAAS */}
             {contratoModalOpen && selectedTenantContrato && createPortal(
                 <div className="fixed inset-0 z-[9999] bg-slate-900/80 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto animate-fadeIn">
-                    <div className="bg-white rounded-3xl max-w-3xl w-full p-6 sm:p-8 shadow-2xl border border-slate-200 relative my-8">
+                    <div className="bg-white dark:bg-slate-900 rounded-3xl max-w-3xl w-full p-6 sm:p-8 shadow-2xl border border-slate-200 dark:border-slate-800 relative my-8">
                         <button 
                             onClick={() => setContratoModalOpen(false)}
-                            className="absolute top-5 right-5 p-2 text-slate-400 hover:text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-full transition-colors cursor-pointer"
+                            className="absolute top-5 right-5 p-2 text-slate-400 hover:text-slate-600 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-full transition-colors cursor-pointer"
                         >
                             <X size={20}/>
                         </button>
 
-                        <div className="flex items-center gap-3 border-b border-slate-100 pb-4 mb-6">
-                            <div className="p-3 bg-indigo-100 text-indigo-700 rounded-2xl">
+                        <div className="flex items-center gap-3 border-b border-slate-100 dark:border-slate-800 pb-4 mb-6">
+                            <div className="p-3 bg-indigo-100 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 rounded-2xl">
                                 <FileSignature size={28}/>
                             </div>
                             <div>
-                                <h3 className="text-xl font-black text-slate-800 uppercase tracking-tight">Emissão e Registro de Contrato SaaS</h3>
-                                <p className="text-xs text-slate-500 font-semibold">GIPP Gestão Eclesiástica Inteligente - Documento Jurídico de Licenciamento</p>
+                                <h3 className="text-xl font-black text-slate-800 dark:text-slate-100 uppercase tracking-tight">Emissão e Registro de Contrato SaaS</h3>
+                                <p className="text-xs text-slate-500 dark:text-slate-400 font-semibold">GIPP Gestão Eclesiástica Inteligente - Documento Jurídico de Licenciamento</p>
                             </div>
                         </div>
 
@@ -6076,86 +6076,86 @@ Agende uma demonstração gratuita agora mesmo!
                         <div className="space-y-6">
                             {/* DADOS DAS PARTES */}
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                <div className="bg-indigo-50/50 p-4 rounded-2xl border border-indigo-100">
-                                    <p className="text-[10px] font-black uppercase tracking-widest text-indigo-700 mb-1">CONTRATADA (GIPP Master)</p>
-                                    <p className="text-xs font-black text-slate-800 uppercase">{data.prestador_servico?.nome || data.saas_nome_desenvolvedor || 'GIPP TECNOLOGIA E SOLUÇÕES EM SOFTWARE'}</p>
-                                    <p className="text-[10px] font-semibold text-slate-600 mt-0.5">CNPJ: {data.prestador_servico?.cnpj || '00.000.000/0001-00'}</p>
-                                    <p className="text-[10px] text-slate-500 mt-0.5">{data.prestador_servico?.email || data.saas_email || 'suporte@gippsystem.com'}</p>
+                                <div className="bg-indigo-50/50 dark:bg-indigo-950/40 p-4 rounded-2xl border border-indigo-100 dark:border-indigo-800/70">
+                                    <p className="text-[10px] font-black uppercase tracking-widest text-indigo-700 dark:text-indigo-300 mb-1">CONTRATADA (GIPP Master)</p>
+                                    <p className="text-xs font-black text-slate-800 dark:text-slate-100 uppercase">{data.prestador_servico?.nome || data.saas_nome_desenvolvedor || 'GIPP TECNOLOGIA E SOLUÇÕES EM SOFTWARE'}</p>
+                                    <p className="text-[10px] font-semibold text-slate-600 dark:text-slate-300 mt-0.5">CNPJ: {data.prestador_servico?.cnpj || '00.000.000/0001-00'}</p>
+                                    <p className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">{data.prestador_servico?.email || data.saas_email || 'suporte@gippsystem.com'}</p>
                                 </div>
 
-                                <div className="bg-emerald-50/50 p-4 rounded-2xl border border-emerald-100">
-                                    <p className="text-[10px] font-black uppercase tracking-widest text-emerald-700 mb-1">CONTRATANTE (Igreja Cliente)</p>
-                                    <p className="text-xs font-black text-slate-800 uppercase">{selectedTenantContrato.nome}</p>
-                                    <p className="text-[10px] font-semibold text-slate-600 mt-0.5">CNPJ: {selectedTenantContrato.cnpj || 'Não Cadastrado'}</p>
-                                    <p className="text-[10px] text-slate-500 mt-0.5">{selectedTenantContrato.cidade} / {selectedTenantContrato.uf || 'UF'}</p>
+                                <div className="bg-emerald-50/50 dark:bg-emerald-950/40 p-4 rounded-2xl border border-emerald-100 dark:border-emerald-800/70">
+                                    <p className="text-[10px] font-black uppercase tracking-widest text-emerald-700 dark:text-emerald-300 mb-1">CONTRATANTE (Igreja Cliente)</p>
+                                    <p className="text-xs font-black text-slate-800 dark:text-slate-100 uppercase">{selectedTenantContrato.nome}</p>
+                                    <p className="text-[10px] font-semibold text-slate-600 dark:text-slate-300 mt-0.5">CNPJ: {selectedTenantContrato.cnpj || 'Não Cadastrado'}</p>
+                                    <p className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">{selectedTenantContrato.cidade} / {selectedTenantContrato.uf || 'UF'}</p>
                                 </div>
                             </div>
 
                             {/* CAMPOS EDITÁVEIS DO REPRESENTANTE E DA ASSINATURA */}
-                            <div className="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-4">
-                                <h4 className="text-xs font-black uppercase tracking-wider text-slate-700 flex items-center gap-2">
-                                    <UserCheck size={16} className="text-indigo-600"/> Dados do Signatário / Representante da Igreja
+                            <div className="bg-slate-50 dark:bg-slate-800/50 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-4">
+                                <h4 className="text-xs font-black uppercase tracking-wider text-slate-700 dark:text-slate-200 flex items-center gap-2">
+                                    <UserCheck size={16} className="text-indigo-600 dark:text-indigo-400"/> Dados do Signatário / Representante da Igreja
                                 </h4>
                                 <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                                     <div>
-                                        <label className="text-[10px] font-black uppercase text-slate-500 block mb-1">Representante Legal *</label>
+                                        <label className="text-[10px] font-black uppercase text-slate-500 dark:text-slate-400 block mb-1">Representante Legal *</label>
                                         <input 
                                             type="text" 
                                             value={contratoForm.representante}
                                             onChange={(e) => setContratoForm({...contratoForm, representante: e.target.value})}
                                             placeholder="Ex: Pr. João da Silva"
-                                            className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 outline-none focus:border-indigo-500"
+                                            className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 dark:text-slate-100 outline-none focus:border-indigo-500"
                                         />
                                     </div>
                                     <div>
-                                        <label className="text-[10px] font-black uppercase text-slate-500 block mb-1">CPF do Signatário *</label>
+                                        <label className="text-[10px] font-black uppercase text-slate-500 dark:text-slate-400 block mb-1">CPF do Signatário *</label>
                                         <input 
                                             type="text" 
                                             value={contratoForm.cpf}
                                             onChange={(e) => setContratoForm({...contratoForm, cpf: formatCPF(e.target.value)})}
                                             placeholder="000.000.000-00"
-                                            className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 outline-none focus:border-indigo-500 font-mono"
+                                            className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 dark:text-slate-100 outline-none focus:border-indigo-500 font-mono"
                                         />
                                     </div>
                                     <div>
-                                        <label className="text-[10px] font-black uppercase text-slate-500 block mb-1">Cargo / Função *</label>
+                                        <label className="text-[10px] font-black uppercase text-slate-500 dark:text-slate-400 block mb-1">Cargo / Função *</label>
                                         <input 
                                             type="text" 
                                             value={contratoForm.cargo}
                                             onChange={(e) => setContratoForm({...contratoForm, cargo: e.target.value})}
                                             placeholder="Ex: Pastor Presidente / Tesoureiro"
-                                            className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 outline-none focus:border-indigo-500"
+                                            className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 dark:text-slate-100 outline-none focus:border-indigo-500"
                                         />
                                     </div>
                                 </div>
 
                                 {/* QUADRO DE ASSINATURA DIGITAL EM CANVAS */}
-                                <div className="pt-3 border-t border-slate-200">
+                                <div className="pt-3 border-t border-slate-200 dark:border-slate-800">
                                     <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-2 mb-2">
-                                        <label className="text-[10px] font-black uppercase text-indigo-900 flex items-center gap-1.5">
-                                            <PenTool size={14} className="text-indigo-600"/> Assinatura Digital Gráfica do Signatário (Desenho Manual)
+                                        <label className="text-[10px] font-black uppercase text-indigo-900 dark:text-indigo-200 flex items-center gap-1.5">
+                                            <PenTool size={14} className="text-indigo-600 dark:text-indigo-400"/> Assinatura Digital Gráfica do Signatário (Desenho Manual)
                                         </label>
                                         <div className="flex items-center gap-2">
                                             {contratoForm.assinaturaGrafica && (
-                                                <span className="bg-emerald-100 text-emerald-800 text-[9px] font-black uppercase px-2 py-0.5 rounded-full flex items-center gap-1">
+                                                <span className="bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 text-[9px] font-black uppercase px-2 py-0.5 rounded-full flex items-center gap-1">
                                                     <CheckCircle2 size={11}/> Capturada
                                                 </span>
                                             )}
                                             <button 
                                                 type="button" 
                                                 onClick={handleClearCanvasSign} 
-                                                className="text-[10px] text-rose-600 hover:text-rose-800 font-bold flex items-center gap-1 bg-white border border-rose-200 px-2.5 py-1 rounded-lg shadow-sm hover:bg-rose-50 transition-colors cursor-pointer"
+                                                className="text-[10px] text-rose-600 dark:text-rose-400 hover:text-rose-800 font-bold flex items-center gap-1 bg-white dark:bg-slate-900 border border-rose-200 dark:border-rose-800/70 px-2.5 py-1 rounded-lg shadow-sm hover:bg-rose-50 dark:hover:bg-rose-950/60 transition-colors cursor-pointer"
                                             >
                                                 <RotateCcw size={12}/> Limpar
                                             </button>
-                                            <label className="text-[10px] text-indigo-600 hover:text-indigo-800 font-bold flex items-center gap-1 bg-white border border-indigo-200 px-2.5 py-1 rounded-lg shadow-sm hover:bg-indigo-50 transition-colors cursor-pointer">
+                                            <label className="text-[10px] text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 font-bold flex items-center gap-1 bg-white dark:bg-slate-900 border border-indigo-200 dark:border-indigo-800/70 px-2.5 py-1 rounded-lg shadow-sm hover:bg-indigo-50 dark:hover:bg-indigo-950/60 transition-colors cursor-pointer">
                                                 <Upload size={12}/> Anexar Imagem
                                                 <input type="file" accept="image/*" onChange={handleUploadSignImage} className="hidden" />
                                             </label>
                                         </div>
                                     </div>
 
-                                    <div className="relative bg-white border-2 border-dashed border-indigo-300 hover:border-indigo-500 rounded-2xl overflow-hidden shadow-inner flex flex-col items-center justify-center p-1 transition-colors">
+                                    <div className="relative bg-white border-2 border-dashed border-indigo-300 dark:border-indigo-700 hover:border-indigo-500 rounded-2xl overflow-hidden shadow-inner flex flex-col items-center justify-center p-1 transition-colors">
                                         <canvas 
                                             ref={canvasRef}
                                             width={600}
@@ -6170,16 +6170,16 @@ Agende uma demonstração gratuita agora mesmo!
                                             className="w-full h-28 bg-white cursor-crosshair touch-none rounded-xl"
                                         />
                                         <div className="pointer-events-none absolute bottom-2.5 w-4/5 border-b border-slate-300 text-center">
-                                            <span className="text-[8px] font-bold text-slate-400 uppercase tracking-widest bg-white px-2 relative -bottom-2">
+                                            <span className="text-[8px] font-bold text-slate-500 uppercase tracking-widest bg-white px-2 relative -bottom-2">
                                                 Desenhe aqui a assinatura com o mouse ou tela sensível ao toque
                                             </span>
                                         </div>
                                     </div>
                                 </div>
 
-                                <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-2 border-t border-slate-200">
+                                <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-2 border-t border-slate-200 dark:border-slate-800">
                                     <div>
-                                        <label className="text-[10px] font-black uppercase text-slate-500 block mb-1">Plano Selecionado</label>
+                                        <label className="text-[10px] font-black uppercase text-slate-500 dark:text-slate-400 block mb-1">Plano Selecionado</label>
                                         <select
                                             value={contratoForm.plano}
                                             onChange={(e) => {
@@ -6187,7 +6187,7 @@ Agende uma demonstração gratuita agora mesmo!
                                                 const val = planosValores[p] || defaultValores[p] || 197;
                                                 setContratoForm({...contratoForm, plano: p, valor: val});
                                             }}
-                                            className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 outline-none focus:border-indigo-500 cursor-pointer"
+                                            className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 dark:text-slate-100 outline-none focus:border-indigo-500 cursor-pointer"
                                         >
                                             <option value="basico">Básico (R$ {planosValores.basico || 97})</option>
                                             <option value="standard">Standard (R$ {planosValores.standard || 147})</option>
@@ -6195,22 +6195,22 @@ Agende uma demonstração gratuita agora mesmo!
                                         </select>
                                     </div>
                                     <div>
-                                        <label className="text-[10px] font-black uppercase text-slate-500 block mb-1">Valor Mensal (R$)</label>
+                                        <label className="text-[10px] font-black uppercase text-slate-500 dark:text-slate-400 block mb-1">Valor Mensal (R$)</label>
                                         <input 
                                             type="number" 
                                             value={contratoForm.valor}
                                             onChange={(e) => setContratoForm({...contratoForm, valor: parseFloat(e.target.value) || 0})}
-                                            className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs font-black text-emerald-600 outline-none focus:border-indigo-500 font-mono"
+                                            className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs font-black text-emerald-600 dark:text-emerald-400 outline-none focus:border-indigo-500 font-mono"
                                         />
                                     </div>
                                     <div>
-                                        <label className="text-[10px] font-black uppercase text-slate-500 block mb-1">Dia de Vencimento</label>
+                                        <label className="text-[10px] font-black uppercase text-slate-500 dark:text-slate-400 block mb-1">Dia de Vencimento</label>
                                         <input 
                                             type="number" 
                                             min="1" max="31"
                                             value={contratoForm.vencimentoDia}
                                             onChange={(e) => setContratoForm({...contratoForm, vencimentoDia: parseInt(e.target.value) || 10})}
-                                            className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 outline-none focus:border-indigo-500"
+                                            className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 dark:text-slate-100 outline-none focus:border-indigo-500"
                                         />
                                     </div>
                                 </div>
@@ -6227,20 +6227,20 @@ Agende uma demonstração gratuita agora mesmo!
                             </div>
 
                             {/* HOMOLOGAÇÃO E CHECKBOX */}
-                            <label className="flex items-start gap-3 p-3 bg-emerald-50 rounded-2xl border border-emerald-200 cursor-pointer">
+                            <label className="flex items-start gap-3 p-3 bg-emerald-50 dark:bg-emerald-950/40 rounded-2xl border border-emerald-200 dark:border-emerald-800/70 cursor-pointer">
                                 <input 
                                     type="checkbox"
                                     checked={contratoForm.aceiteTermos}
                                     onChange={(e) => setContratoForm({...contratoForm, aceiteTermos: e.target.checked})}
-                                    className="mt-0.5 w-4 h-4 text-indigo-600 rounded cursor-pointer"
+                                    className="mt-0.5 w-4 h-4 text-indigo-600 dark:text-indigo-400 rounded cursor-pointer"
                                 />
-                                <span className="text-xs font-bold text-slate-700 leading-snug">
-                                    Declaro que homologo o contrato corporativo de prestação de serviços SaaS para a igreja <strong className="text-slate-900">{selectedTenantContrato.nome}</strong> com registro no banco de dados e protocolo eletrônico.
+                                <span className="text-xs font-bold text-slate-700 dark:text-slate-200 leading-snug">
+                                    Declaro que homologo o contrato corporativo de prestação de serviços SaaS para a igreja <strong className="text-slate-900 dark:text-slate-100">{selectedTenantContrato.nome}</strong> com registro no banco de dados e protocolo eletrônico.
                                 </span>
                             </label>
 
                             {/* BOTÕES DE AÇÃO */}
-                            <div className="flex flex-col sm:flex-row gap-3 pt-2 border-t border-slate-200">
+                            <div className="flex flex-col sm:flex-row gap-3 pt-2 border-t border-slate-200 dark:border-slate-800">
                                 <Button
                                     type="button"
                                     onClick={handleSaveAndRegisterContrato}
@@ -6269,22 +6269,22 @@ Agende uma demonstração gratuita agora mesmo!
             {isManualModalOpen && createPortal(
                 <div className="fixed inset-0 z-[99999] flex items-center justify-center p-4 bg-slate-900/80 backdrop-blur-sm overflow-y-auto animate-fadeIn">
                     <div 
-                        className="bg-white rounded-3xl p-6 sm:p-8 max-w-lg w-full shadow-2xl border border-slate-200 relative my-auto max-h-[92vh] flex flex-col animate-scaleUp"
+                        className="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 max-w-lg w-full shadow-2xl border border-slate-200 dark:border-slate-800 relative my-auto max-h-[92vh] flex flex-col animate-scaleUp"
                         onClick={(e) => e.stopPropagation()}
                     >
                         <div className="flex justify-between items-center mb-6 shrink-0">
                             <div className="flex items-center gap-3">
-                                <div className="p-3 bg-indigo-50 text-indigo-600 rounded-2xl shrink-0">
+                                <div className="p-3 bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400 rounded-2xl shrink-0">
                                     <Database size={24}/>
                                 </div>
                                 <div>
-                                    <h3 className="font-black text-slate-800 text-lg">Conectar Igreja por App ID</h3>
-                                    <p className="text-xs text-slate-500 font-medium">Insira o identificador do banco de dados da congregação</p>
+                                    <h3 className="font-black text-slate-800 dark:text-slate-100 text-lg">Conectar Igreja por App ID</h3>
+                                    <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">Insira o identificador do banco de dados da congregação</p>
                                 </div>
                             </div>
                             <button 
                                 onClick={() => setIsManualModalOpen(false)} 
-                                className="p-2 text-slate-400 hover:text-slate-600 rounded-full hover:bg-slate-100 transition-colors cursor-pointer"
+                                className="p-2 text-slate-400 hover:text-slate-600 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
                                 title="Fechar"
                             >
                                 <X size={20}/>
@@ -6293,31 +6293,31 @@ Agende uma demonstração gratuita agora mesmo!
 
                         <div className="space-y-4 overflow-y-auto pr-1">
                             <div>
-                                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">App ID / Identificador Único do Banco</label>
+                                <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 uppercase tracking-wider mb-2">App ID / Identificador Único do Banco</label>
                                 <input
                                     type="text"
                                     value={manualAppIdInput}
                                     onChange={(e) => setManualAppIdInput(e.target.value)}
                                     placeholder="Ex: igreja-betel-01 ou seu ID salvo"
-                                    className="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm font-mono font-bold text-slate-800 outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition-all"
+                                    className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-xl p-3 text-sm font-mono font-bold text-slate-800 dark:text-slate-100 outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition-all"
                                     autoFocus
                                 />
                                 <p className="text-[11px] text-slate-400 mt-1">Este é o código que particiona o banco de dados da igreja no sistema.</p>
                             </div>
 
                             <div>
-                                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Nome da Igreja (Opcional)</label>
+                                <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 uppercase tracking-wider mb-2">Nome da Igreja (Opcional)</label>
                                 <input
                                     type="text"
                                     value={manualNomeInput}
                                     onChange={(e) => setManualNomeInput(e.target.value)}
                                     placeholder="Ex: Assembleia de Deus - Sede"
-                                    className="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm font-bold text-slate-800 outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition-all"
+                                    className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-xl p-3 text-sm font-bold text-slate-800 dark:text-slate-100 outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition-all"
                                 />
                             </div>
 
-                            <div className="p-4 bg-amber-50 rounded-2xl border border-amber-200 text-amber-800 text-xs leading-relaxed flex items-start gap-2.5">
-                                <AlertTriangle size={18} className="shrink-0 mt-0.5 text-amber-600"/>
+                            <div className="p-4 bg-amber-50 dark:bg-amber-950/40 rounded-2xl border border-amber-200 dark:border-amber-800/70 text-amber-800 dark:text-amber-300 text-xs leading-relaxed flex items-start gap-2.5">
+                                <AlertTriangle size={18} className="shrink-0 mt-0.5 text-amber-600 dark:text-amber-400"/>
                                 <div>
                                     <span className="font-bold block mb-0.5">Segurança dos Seus Dados:</span>
                                     Ao conectar um App ID existente, todos os dados, membros e registros cadastrados sob este ID serão vinculados e estarão acessíveis imediatamente.
@@ -6325,10 +6325,10 @@ Agende uma demonstração gratuita agora mesmo!
                             </div>
                         </div>
 
-                        <div className="flex items-center justify-end gap-3 mt-6 pt-4 border-t border-slate-100 shrink-0">
+                        <div className="flex items-center justify-end gap-3 mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 shrink-0">
                             <button
                                 onClick={() => setIsManualModalOpen(false)}
-                                className="px-4 py-2.5 text-xs font-bold text-slate-600 hover:bg-slate-100 rounded-xl transition-colors cursor-pointer"
+                                className="px-4 py-2.5 text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-colors cursor-pointer"
                             >
                                 Cancelar
                             </button>

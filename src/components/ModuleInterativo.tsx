@@ -283,7 +283,7 @@ const SHAPES = {
 const COLORS = {
   I: 'bg-cyan-500 border-cyan-400 shadow-[0_0_8px_rgba(6,182,212,0.6)]',
   O: 'bg-yellow-500 border-yellow-400 shadow-[0_0_8px_rgba(234,179,8,0.6)]',
-  T: 'bg-purple-500 border-purple-450 shadow-[0_0_8px_rgba(168,85,247,0.6)]',
+  T: 'bg-purple-500 border-purple-400 shadow-[0_0_8px_rgba(168,85,247,0.6)]',
   S: 'bg-emerald-500 border-emerald-400 shadow-[0_0_8px_rgba(16,185,129,0.6)]',
   Z: 'bg-rose-500 border-rose-400 shadow-[0_0_8px_rgba(244,63,94,0.6)]',
   J: 'bg-blue-500 border-blue-400 shadow-[0_0_8px_rgba(59,130,246,0.6)]',
@@ -650,7 +650,7 @@ export default function ModuleInterativo({ onClose }: ModuleInterativoProps = {}
                     {activeGame === 'escape' && 'ESCAPE ROOM BÍBLICO - O TABERNÁCULO'}
                     {activeGame === 'roda' && 'RODA DA TEOLOGIA GIPP'}
                   </h3>
-                  <p className="text-[10px] text-slate-450 uppercase tracking-wider font-semibold leading-none mt-1">
+                  <p className="text-[10px] text-slate-400 uppercase tracking-wider font-semibold leading-none mt-1">
                     {isFullscreen ? 'Modo Full HD / Tela Horizontal Inteira' : 'Janela HD Widescreen'}
                   </p>
                 </div>
@@ -1128,7 +1128,7 @@ function TetrisGame({ onGameOver, highScore }: TetrisProps) {
         </div>
 
         <div 
-          className="bg-slate-900 border-4 border-slate-800 p-2 rounded-[2rem] shadow-[0_0_35px_rgba(0,0,0,0.9)] backdrop-blur-md cursor-pointer"
+          className="bg-slate-900 border-4 border-slate-800 p-2 rounded-2xl shadow-[0_0_35px_rgba(0,0,0,0.9)] backdrop-blur-md cursor-pointer"
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
         >
@@ -1155,7 +1155,7 @@ function TetrisGame({ onGameOver, highScore }: TetrisProps) {
 
         {/* OVERLAYS */}
         {!isPlaying && !isLost && (
-          <div className="absolute inset-0 bg-slate-950/95 backdrop-blur-md rounded-[2rem] flex flex-col items-center justify-center p-6 text-center border border-slate-800">
+          <div className="absolute inset-0 bg-slate-950/95 backdrop-blur-md rounded-2xl flex flex-col items-center justify-center p-6 text-center border border-slate-800">
             <Gamepad2 size={48} className="text-indigo-400 mb-4 animate-bounce" />
             <h4 className="text-xl font-extrabold text-white mb-2">Pronto para o Desafio?</h4>
             <p className="text-xs text-slate-400 max-w-[200px] mb-6">Use o painel abaixo, deslize a tela ou use o teclado físico (Setas).</p>
@@ -1169,7 +1169,7 @@ function TetrisGame({ onGameOver, highScore }: TetrisProps) {
         )}
 
         {isPaused && (
-          <div className="absolute inset-0 bg-slate-950/85 backdrop-blur-sm rounded-[2rem] flex flex-col items-center justify-center p-6 text-center">
+          <div className="absolute inset-0 bg-slate-950/85 backdrop-blur-sm rounded-2xl flex flex-col items-center justify-center p-6 text-center">
             <Pause size={44} className="text-yellow-400 mb-4 animate-pulse" />
             <h4 className="text-xl font-extrabold text-white mb-4">Jogo Pausado</h4>
             <button 
@@ -1182,7 +1182,7 @@ function TetrisGame({ onGameOver, highScore }: TetrisProps) {
         )}
 
         {isLost && (
-          <div className="absolute inset-0 bg-rose-950/95 backdrop-blur-sm rounded-[2rem] flex flex-col items-center justify-center p-6 text-center border-2 border-rose-500/30">
+          <div className="absolute inset-0 bg-rose-950/95 backdrop-blur-sm rounded-2xl flex flex-col items-center justify-center p-6 text-center border-2 border-rose-500/30">
             <Award size={48} className="text-rose-400 mb-3 animate-pulse" />
             <h4 className="text-2xl font-black text-white mb-1">Fim de Jogo!</h4>
             <p className="text-xs text-rose-200 mb-4">Sua pontuação:</p>
@@ -1204,14 +1204,14 @@ function TetrisGame({ onGameOver, highScore }: TetrisProps) {
         {/* RECORDE DO PORTAL */}
         <div className="bg-slate-900 border border-slate-800 p-4 rounded-2xl shadow-xl flex items-center justify-between">
           <div>
-            <p className="text-[9px] text-slate-550 font-extrabold uppercase tracking-widest">Melhor Recorde</p>
+            <p className="text-[9px] text-slate-500 font-extrabold uppercase tracking-widest">Melhor Recorde</p>
             <p className="text-lg font-black text-amber-400">{highScore} pts</p>
           </div>
           <Trophy size={18} className="text-amber-400" />
         </div>
 
         {/* AJUSTE DE POSIÇÃO DO CONTROLE MÓVEL */}
-        <div className="bg-slate-900/60 border border-slate-850 p-3 rounded-2xl flex flex-col gap-2">
+        <div className="bg-slate-900/60 border border-slate-800 p-3 rounded-2xl flex flex-col gap-2">
           <div className="flex items-center gap-1 text-[10px] text-slate-400 font-bold uppercase tracking-wider">
             <SlidersHorizontal size={12} className="text-indigo-400" />
             <span>Alinhamento Inicial</span>
@@ -1219,19 +1219,19 @@ function TetrisGame({ onGameOver, highScore }: TetrisProps) {
           <div className="grid grid-cols-3 gap-1 bg-slate-950 p-1 rounded-xl border border-slate-800">
             <button 
               onClick={() => { setMobileControllerPos('left'); setDpadOffset({ x: 0, y: 0 }); }} 
-              className={`py-1 text-[10px] font-black uppercase rounded-lg transition-all cursor-pointer ${mobileControllerPos === 'left' ? 'bg-indigo-650 text-white' : 'text-slate-500 hover:text-slate-300'}`}
+              className={`py-1 text-[10px] font-black uppercase rounded-lg transition-all cursor-pointer ${mobileControllerPos === 'left' ? 'bg-indigo-600 text-white' : 'text-slate-500 hover:text-slate-300'}`}
             >
               Esq.
             </button>
             <button 
               onClick={() => { setMobileControllerPos('center'); setDpadOffset({ x: 0, y: 0 }); }} 
-              className={`py-1 text-[10px] font-black uppercase rounded-lg transition-all cursor-pointer ${mobileControllerPos === 'center' ? 'bg-indigo-650 text-white' : 'text-slate-500 hover:text-slate-300'}`}
+              className={`py-1 text-[10px] font-black uppercase rounded-lg transition-all cursor-pointer ${mobileControllerPos === 'center' ? 'bg-indigo-600 text-white' : 'text-slate-500 hover:text-slate-300'}`}
             >
               Meio
             </button>
             <button 
               onClick={() => { setMobileControllerPos('right'); setDpadOffset({ x: 0, y: 0 }); }} 
-              className={`py-1 text-[10px] font-black uppercase rounded-lg transition-all cursor-pointer ${mobileControllerPos === 'right' ? 'bg-indigo-650 text-white' : 'text-slate-500 hover:text-slate-300'}`}
+              className={`py-1 text-[10px] font-black uppercase rounded-lg transition-all cursor-pointer ${mobileControllerPos === 'right' ? 'bg-indigo-600 text-white' : 'text-slate-500 hover:text-slate-300'}`}
             >
               Dir.
             </button>
@@ -1259,7 +1259,7 @@ function TetrisGame({ onGameOver, highScore }: TetrisProps) {
             {(dpadOffset.x !== 0 || dpadOffset.y !== 0) && (
               <button 
                 onClick={(e) => { e.stopPropagation(); setDpadOffset({ x: 0, y: 0 }); }}
-                className="text-[9px] bg-slate-800 hover:bg-slate-750 text-indigo-300 hover:text-white px-2 py-0.5 rounded-full font-black uppercase tracking-wider cursor-pointer"
+                className="text-[9px] bg-slate-800 hover:bg-slate-700 text-indigo-300 hover:text-white px-2 py-0.5 rounded-full font-black uppercase tracking-wider cursor-pointer"
                 title="Resetar posição livre"
               >
                 Reset
@@ -1272,7 +1272,7 @@ function TetrisGame({ onGameOver, highScore }: TetrisProps) {
             <button 
               onTouchStart={(e) => { e.preventDefault(); rotatePiece(); }}
               onClick={rotatePiece}
-              className="w-11 h-11 bg-slate-800 active:bg-indigo-600 hover:bg-slate-700 text-white rounded-xl flex items-center justify-center active:scale-90 shadow-md border border-slate-750 transition-all cursor-pointer"
+              className="w-11 h-11 bg-slate-800 active:bg-indigo-600 hover:bg-slate-700 text-white rounded-xl flex items-center justify-center active:scale-90 shadow-md border border-slate-700 transition-all cursor-pointer"
               title="Girar"
             >
               <ArrowUp size={20} />
@@ -1282,7 +1282,7 @@ function TetrisGame({ onGameOver, highScore }: TetrisProps) {
             <button 
               onTouchStart={(e) => { e.preventDefault(); moveHorizontal(-1); }}
               onClick={() => moveHorizontal(-1)}
-              className="w-11 h-11 bg-slate-800 active:bg-indigo-600 hover:bg-slate-700 text-white rounded-xl flex items-center justify-center active:scale-90 shadow-md border border-slate-750 transition-all cursor-pointer"
+              className="w-11 h-11 bg-slate-800 active:bg-indigo-600 hover:bg-slate-700 text-white rounded-xl flex items-center justify-center active:scale-90 shadow-md border border-slate-700 transition-all cursor-pointer"
               title="Mover Esquerda"
             >
               <ArrowLeft size={20} />
@@ -1290,7 +1290,7 @@ function TetrisGame({ onGameOver, highScore }: TetrisProps) {
             <button 
               onTouchStart={(e) => { e.preventDefault(); hardDrop(); }}
               onClick={hardDrop}
-              className="w-11 h-11 bg-indigo-500/20 active:bg-indigo-500 active:text-white border border-indigo-550 text-indigo-400 font-black text-xs rounded-xl flex items-center justify-center active:scale-90 shadow-inner transition-all cursor-pointer"
+              className="w-11 h-11 bg-indigo-500/20 active:bg-indigo-500 active:text-white border border-indigo-500 text-indigo-400 font-black text-xs rounded-xl flex items-center justify-center active:scale-90 shadow-inner transition-all cursor-pointer"
               title="Hard Drop"
             >
               DROP
@@ -1298,7 +1298,7 @@ function TetrisGame({ onGameOver, highScore }: TetrisProps) {
             <button 
               onTouchStart={(e) => { e.preventDefault(); moveHorizontal(1); }}
               onClick={() => moveHorizontal(1)}
-              className="w-11 h-11 bg-slate-800 active:bg-indigo-600 hover:bg-slate-700 text-white rounded-xl flex items-center justify-center active:scale-90 shadow-md border border-slate-750 transition-all cursor-pointer"
+              className="w-11 h-11 bg-slate-800 active:bg-indigo-600 hover:bg-slate-700 text-white rounded-xl flex items-center justify-center active:scale-90 shadow-md border border-slate-700 transition-all cursor-pointer"
               title="Mover Direita"
             >
               <ArrowRight size={20} />
@@ -1308,7 +1308,7 @@ function TetrisGame({ onGameOver, highScore }: TetrisProps) {
             <button 
               onTouchStart={(e) => { e.preventDefault(); moveDown(); }}
               onClick={moveDown}
-              className="w-11 h-11 bg-slate-800 active:bg-indigo-600 hover:bg-slate-700 text-white rounded-xl flex items-center justify-center active:scale-90 shadow-md border border-slate-750 transition-all cursor-pointer"
+              className="w-11 h-11 bg-slate-800 active:bg-indigo-600 hover:bg-slate-700 text-white rounded-xl flex items-center justify-center active:scale-90 shadow-md border border-slate-700 transition-all cursor-pointer"
               title="Descer Macio"
             >
               <ArrowDown size={20} />
@@ -1567,7 +1567,7 @@ function ShowDoCristaoGame({ onGameOver, highScore }: ShowDoCristaoProps) {
         {/* LOGO RETRO ESTILO SHOW DO MILHÃO COM CORES CORRIGIDAS */}
         <div className="relative mb-8">
           <div className="absolute inset-0 bg-amber-500/10 rounded-full blur-3xl animate-pulse"></div>
-          <div className="relative bg-gradient-to-b from-blue-900 to-indigo-950 border-4 border-amber-400 p-8 rounded-[2.5rem] shadow-[0_0_50px_rgba(245,158,11,0.25)] flex flex-col items-center">
+          <div className="relative bg-gradient-to-b from-blue-900 to-indigo-950 border-4 border-amber-400 p-8 rounded-2xl shadow-[0_0_50px_rgba(245,158,11,0.25)] flex flex-col items-center">
             <Trophy size={64} className="text-amber-400 mb-4 animate-bounce" />
             <h1 className="text-4xl md:text-5xl font-black text-white tracking-tight uppercase">
               Show do <span className="text-amber-400">Cristão</span>
@@ -1634,7 +1634,7 @@ function ShowDoCristaoGame({ onGameOver, highScore }: ShowDoCristaoProps) {
         <p className="text-xs text-slate-400 mb-6">Você encerrou sua rodada do Show do Cristão.</p>
         <div className="bg-slate-900 border border-slate-800 p-5 rounded-2xl w-full mb-8">
           <p className="text-[10px] text-slate-500 font-extrabold uppercase tracking-widest mb-1">Prêmio Conquistado</p>
-          <p className="text-3xl font-black text-emerald-450">{finalPrize.toLocaleString('pt-BR')} Pts</p>
+          <p className="text-3xl font-black text-emerald-400">{finalPrize.toLocaleString('pt-BR')} Pts</p>
         </div>
         <div className="flex flex-col gap-3 w-full">
           <button 
@@ -1677,7 +1677,7 @@ function ShowDoCristaoGame({ onGameOver, highScore }: ShowDoCristaoProps) {
         </div>
 
         {/* BLOCO DA PERGUNTA */}
-        <div className="bg-gradient-to-b from-slate-900 to-slate-950 border border-slate-800 p-6 md:p-8 rounded-[2rem] relative shadow-inner">
+        <div className="bg-gradient-to-b from-slate-900 to-slate-950 border border-slate-800 p-6 md:p-8 rounded-2xl relative shadow-inner">
           <div className="absolute -top-3.5 left-6 px-4 py-1 bg-amber-400 text-slate-950 text-[10px] font-black tracking-wider rounded-md uppercase">
             {currentQuestion.chapter}
           </div>
@@ -1694,7 +1694,7 @@ function ShowDoCristaoGame({ onGameOver, highScore }: ShowDoCristaoProps) {
             
             let btnStyle = "border-slate-800 bg-slate-900/60 hover:bg-slate-900 text-slate-200";
             if (isEliminated) {
-              btnStyle = "border-slate-900 bg-slate-950/40 text-slate-650 line-through cursor-not-allowed pointer-events-none";
+              btnStyle = "border-slate-900 bg-slate-950/40 text-slate-600 line-through cursor-not-allowed pointer-events-none";
             } else if (isAnswered) {
               if (idx === currentQuestion.answer) {
                 btnStyle = "border-emerald-500 bg-emerald-500/10 text-emerald-300 ring-2 ring-emerald-500/40";
@@ -1756,7 +1756,7 @@ function ShowDoCristaoGame({ onGameOver, highScore }: ShowDoCristaoProps) {
 
         {/* JUSTIFICATIVA TEOLÓGICA APÓS RESPONDER */}
         {isAnswered && (
-          <div className="p-4 bg-indigo-500/5 border border-indigo-500/15 rounded-2xl text-xs leading-relaxed text-indigo-250">
+          <div className="p-4 bg-indigo-500/5 border border-indigo-500/15 rounded-2xl text-xs leading-relaxed text-indigo-200">
             <div className="flex items-center gap-1.5 font-bold mb-1 text-indigo-300">
               <CheckCircle2 size={13} className="text-emerald-400 shrink-0" />
               <span>Explicação Dogmática e Exegese Bíblica:</span>
@@ -1772,7 +1772,7 @@ function ShowDoCristaoGame({ onGameOver, highScore }: ShowDoCristaoProps) {
         
         {/* BLOCO DE AJUDAS */}
         <div className="bg-slate-900 border border-slate-800 p-5 rounded-3xl shadow-xl">
-          <p className="text-[10px] text-indigo-450 font-black uppercase tracking-widest mb-4">Ajudas Clássicas</p>
+          <p className="text-[10px] text-indigo-400 font-black uppercase tracking-widest mb-4">Ajudas Clássicas</p>
           <div className="grid grid-cols-2 gap-3">
             
             {/* CARTAS */}
@@ -1785,7 +1785,7 @@ function ShowDoCristaoGame({ onGameOver, highScore }: ShowDoCristaoProps) {
             >
               <LayoutGrid size={18} className="mb-1" />
               <span className="text-xs font-black">Cartas</span>
-              <span className="text-[9px] text-slate-450 mt-0.5">{helps.cartas > 0 ? 'Disponível' : 'Esgotado'}</span>
+              <span className="text-[9px] text-slate-400 mt-0.5">{helps.cartas > 0 ? 'Disponível' : 'Esgotado'}</span>
             </button>
 
             {/* UNIVERSITÁRIOS */}
@@ -1798,7 +1798,7 @@ function ShowDoCristaoGame({ onGameOver, highScore }: ShowDoCristaoProps) {
             >
               <Users size={18} className="mb-1" />
               <span className="text-xs font-black">Líderes EBD</span>
-              <span className="text-[9px] text-slate-450 mt-0.5">{helps.universitarios > 0 ? 'Disponível' : 'Esgotado'}</span>
+              <span className="text-[9px] text-slate-400 mt-0.5">{helps.universitarios > 0 ? 'Disponível' : 'Esgotado'}</span>
             </button>
 
             {/* PLACAS */}
@@ -1811,7 +1811,7 @@ function ShowDoCristaoGame({ onGameOver, highScore }: ShowDoCristaoProps) {
             >
               <MessageCircle size={18} className="mb-1" />
               <span className="text-xs font-black">Membros</span>
-              <span className="text-[9px] text-slate-450 mt-0.5">{helps.placas > 0 ? 'Disponível' : 'Esgotado'}</span>
+              <span className="text-[9px] text-slate-400 mt-0.5">{helps.placas > 0 ? 'Disponível' : 'Esgotado'}</span>
             </button>
 
             {/* PULOS */}
@@ -1824,7 +1824,7 @@ function ShowDoCristaoGame({ onGameOver, highScore }: ShowDoCristaoProps) {
             >
               <SkipForward size={18} className="mb-1" />
               <span className="text-xs font-black">Pular ({helps.pulos})</span>
-              <span className="text-[9px] text-amber-450/75 mt-0.5">{helps.pulos > 0 ? 'Pular Questão' : 'Esgotado'}</span>
+              <span className="text-[9px] text-amber-400/75 mt-0.5">{helps.pulos > 0 ? 'Pular Questão' : 'Esgotado'}</span>
             </button>
 
           </div>
@@ -1851,7 +1851,7 @@ function ShowDoCristaoGame({ onGameOver, highScore }: ShowDoCristaoProps) {
 
             {/* Renderização de Universitários */}
             {activeHelpResult.type === 'universitarios' && activeHelpResult.data && (
-              <div className="flex flex-col gap-2.5 bg-slate-950 p-2.5 rounded-xl border border-slate-850">
+              <div className="flex flex-col gap-2.5 bg-slate-950 p-2.5 rounded-xl border border-slate-800">
                 {activeHelpResult.data.map((student: any, i: number) => (
                   <div key={i} className="flex flex-col gap-1">
                     <span className="font-extrabold text-[10px] text-indigo-400 uppercase">{student.name}</span>
@@ -1870,7 +1870,7 @@ function ShowDoCristaoGame({ onGameOver, highScore }: ShowDoCristaoProps) {
 
             {/* Renderização de Placas */}
             {activeHelpResult.type === 'placas' && activeHelpResult.data && (
-              <div className="grid grid-cols-4 gap-1.5 bg-slate-950 p-2.5 rounded-xl border border-slate-850 text-center">
+              <div className="grid grid-cols-4 gap-1.5 bg-slate-950 p-2.5 rounded-xl border border-slate-800 text-center">
                 {['A', 'B', 'C', 'D'].map((lbl, idx) => (
                   <div key={idx} className="bg-slate-900/50 p-2 rounded-xl border border-slate-800">
                     <span className="block text-[10px] text-slate-500 font-bold mb-0.5">{lbl}</span>

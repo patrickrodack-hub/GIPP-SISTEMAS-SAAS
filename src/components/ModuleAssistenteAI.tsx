@@ -26,7 +26,7 @@ const ModuleAssistenteAI = () => {
             desc: 'Gere esboços estruturados de pregações para cultos e conferências.',
             icon: BookOpenText,
             placeholder: 'Ex: O poder da fé e da oração perseverante em momentos de tormenta (Salmo 46:1-3)...',
-            color: 'text-violet-600 bg-violet-100/50 border border-violet-200'
+            color: 'text-violet-600 dark:text-violet-400 bg-violet-50 dark:bg-violet-950/50 border border-violet-200/70 dark:border-violet-800/50'
         },
         {
             id: 'text',
@@ -34,7 +34,7 @@ const ModuleAssistenteAI = () => {
             desc: 'Mensagens cativantes para WhatsApp, circulares e comunicados gerais.',
             icon: Newspaper,
             placeholder: 'Ex: Convite especial para o Culto da Família deste domingo às 19h com foco no fortalecimento do lar...',
-            color: 'text-emerald-600 bg-emerald-100/50 border border-emerald-200'
+            color: 'text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200/70 dark:border-emerald-800/50'
         },
         {
             id: 'ideas',
@@ -42,7 +42,7 @@ const ModuleAssistenteAI = () => {
             desc: 'Temas, dinâmicas, gincanas e roteiros criativos de eventos.',
             icon: Sparkles,
             placeholder: 'Ex: Ideias criativas e temas inspiradores para o congresso geral de jovens de 3 dias no fim do ano...',
-            color: 'text-amber-600 bg-amber-100/50 border border-amber-200'
+            color: 'text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/50 border border-amber-200/70 dark:border-amber-800/50'
         },
         {
             id: 'devotional',
@@ -50,7 +50,7 @@ const ModuleAssistenteAI = () => {
             desc: 'Estudos detalhados com quebra-gelo, leitura bíblica e perguntas reflexivas.',
             icon: Heart,
             placeholder: 'Ex: Estudo de célula focado em viver com integridade baseando na passagem de Josué 24:14-15...',
-            color: 'text-rose-600 bg-rose-100/50 border border-rose-200'
+            color: 'text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/50 border border-rose-200/70 dark:border-rose-800/50'
         },
         {
             id: 'counseling',
@@ -58,7 +58,7 @@ const ModuleAssistenteAI = () => {
             desc: 'Roteiros de apoio espiritual e passagens bíblicas de refrigério.',
             icon: MessageCircle,
             placeholder: 'Ex: Um roteiro de consolo e encorajamento para um membro querido lidando com luto recente...',
-            color: 'text-sky-600 bg-sky-100/50 border border-sky-200'
+            color: 'text-sky-600 dark:text-sky-400 bg-sky-50 dark:bg-sky-950/50 border border-sky-200/70 dark:border-sky-800/50'
         },
         {
             id: 'bulletin',
@@ -66,7 +66,7 @@ const ModuleAssistenteAI = () => {
             desc: 'Planeje avisos litúrgicos da semana, motivos de oração e calendário.',
             icon: Calendar,
             placeholder: 'Ex: Avisos sobre a consagração de sábado de manhã, ofertas de missões e conserto do telhado...',
-            color: 'text-indigo-600 bg-indigo-100/50 border border-indigo-200'
+            color: 'text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200/70 dark:border-indigo-800/50'
         },
         {
             id: 'financial',
@@ -74,7 +74,7 @@ const ModuleAssistenteAI = () => {
             desc: 'Planos e campanhas de dízimos/ofertas com sensibilidade bíblica.',
             icon: Activity,
             placeholder: 'Ex: Criar uma campanha bíblica de dízimos e ofertas para a compra dos novos bancos da igreja...',
-            color: 'text-fuchsia-600 bg-fuchsia-100/50 border border-fuchsia-200'
+            color: 'text-fuchsia-600 dark:text-fuchsia-400 bg-fuchsia-50 dark:bg-fuchsia-950/50 border border-fuchsia-200/70 dark:border-fuchsia-800/50'
         }
     ];
 
@@ -161,26 +161,36 @@ Retorne em formato Markdown estimulante, profissional e focado em excelência.`;
     };
 
     return (
-        <div className="h-full flex flex-col space-y-6 animate-entrance">
-            <div className="flex justify-between items-start md:items-center gap-4 flex-col md:flex-row">
-                <div className="flex items-center gap-3">
-                    <div className="p-3 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-2xl text-white shadow-lg shadow-indigo-500/30">
-                        <Sparkles size={28}/>
+        <div className="h-full flex flex-col space-y-6 animate-entrance pb-8">
+            {/* Cabeçalho */}
+            <div className="bg-white dark:bg-slate-900 p-5 md:p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                <div className="flex items-center gap-4">
+                    <div className="w-12 h-12 bg-indigo-600 rounded-xl flex items-center justify-center text-white shadow-xs shrink-0">
+                        <Sparkles size={24} />
                     </div>
                     <div>
-                        <h2 className="text-3xl font-black text-slate-800 text-gradient">Pastoral & Gestão IA</h2>
-                        <p className="text-sm text-slate-500 font-medium">Inteligência Artificial avançada a serviço do seu ministério.</p>
+                        <h2 className="text-xl md:text-2xl font-bold text-slate-900 dark:text-white tracking-tight">
+                            Pastoral & Gestão IA
+                        </h2>
+                        <p className="text-xs md:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
+                            Inteligência artificial aplicada ao preparo ministerial, comunicação e organização eclesiástica.
+                        </p>
                     </div>
+                </div>
+                <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 font-medium tabular-nums shrink-0">
+                    <span>{aiTools.length} ferramentas especializadas</span>
                 </div>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start h-full">
-                {/* Lateral: Stack de Recursos */}
-                <div className="lg:col-span-1 glass-modern p-5 rounded-[2rem] flex flex-col gap-3 max-h-[75vh] overflow-y-auto custom-scrollbar border border-slate-100">
-                    <div className="px-1 py-1">
-                        <span className="text-[10px] font-black tracking-widest text-indigo-500 uppercase">Selecione o Recurso de IA</span>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                {/* Lateral: Seletor de Recursos */}
+                <div className="lg:col-span-4 bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col gap-3 max-h-[75vh] overflow-y-auto custom-scrollbar">
+                    <div className="px-1.5 pb-1 border-b border-slate-100 dark:border-slate-800">
+                        <h3 className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+                            Selecione o Recurso de IA
+                        </h3>
                     </div>
-                    
+
                     <div className="flex flex-col gap-2">
                         {aiTools.map((tool) => {
                             const ToolIcon = tool.icon;
@@ -188,23 +198,28 @@ Retorne em formato Markdown estimulante, profissional e focado em excelência.`;
                             return (
                                 <button
                                     key={tool.id}
+                                    type="button"
                                     onClick={() => {
                                         setMode(tool.id);
                                         setInput('');
                                         setResult('');
                                     }}
-                                    className={`flex items-start text-left p-3.5 rounded-2xl border transition-all duration-300 ${
-                                        isActive 
-                                            ? 'bg-indigo-50/70 border-indigo-300 shadow-sm ring-1 ring-indigo-300' 
-                                            : 'bg-white/40 border-slate-100 hover:bg-slate-50/80 hover:border-slate-300'
+                                    className={`flex items-start text-left p-3 rounded-xl border transition-all duration-150 cursor-pointer ${
+                                        isActive
+                                            ? 'bg-indigo-50/70 dark:bg-indigo-950/40 border-indigo-400 dark:border-indigo-500/70 shadow-xs'
+                                            : 'bg-white dark:bg-slate-900 border-slate-200/70 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/60 hover:border-slate-300 dark:hover:border-slate-700'
                                     }`}
                                 >
-                                    <div className={`p-2 rounded-xl mr-3 shrink-0 ${tool.color}`}>
-                                        <ToolIcon size={20} />
+                                    <div className={`p-2 rounded-lg mr-3 shrink-0 ${tool.color}`}>
+                                        <ToolIcon size={18} />
                                     </div>
-                                    <div>
-                                        <h4 className={`text-xs font-bold ${isActive ? 'text-indigo-900' : 'text-slate-800'}`}>{tool.label}</h4>
-                                        <p className="text-[10px] text-slate-500 mt-0.5 line-clamp-2 leading-relaxed">{tool.desc}</p>
+                                    <div className="min-w-0">
+                                        <h4 className={`text-xs font-semibold ${isActive ? 'text-indigo-900 dark:text-indigo-200' : 'text-slate-800 dark:text-slate-100'}`}>
+                                            {tool.label}
+                                        </h4>
+                                        <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-2 leading-relaxed">
+                                            {tool.desc}
+                                        </p>
                                     </div>
                                 </button>
                             );
@@ -213,43 +228,56 @@ Retorne em formato Markdown estimulante, profissional e focado em excelência.`;
                 </div>
 
                 {/* Central: Painel de Trabalho e Resultado */}
-                <div className="lg:col-span-2 flex flex-col gap-6">
+                <div className="lg:col-span-8 flex flex-col gap-6">
                     {/* Painel de Entrada */}
-                    <div className="glass-modern p-6 rounded-[2rem] flex flex-col gap-4 border border-slate-100">
-                        <div className="flex flex-wrap justify-between items-center gap-2">
-                            <div className="flex items-center gap-2">
-                                <div className={`p-1.5 rounded-lg text-indigo-600 bg-indigo-50`}>
+                    <div className="bg-white dark:bg-slate-900 p-5 md:p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col gap-4">
+                        <div className="flex flex-wrap justify-between items-center gap-3 pb-3 border-b border-slate-100 dark:border-slate-800">
+                            <div className="flex items-center gap-2.5">
+                                <div className={`p-2 rounded-lg ${currentTool.color}`}>
                                     {React.createElement(currentTool.icon, { size: 16 })}
                                 </div>
-                                <h3 className="text-sm font-bold text-slate-700 uppercase tracking-wide">Configurar {currentTool.label}</h3>
+                                <div>
+                                    <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
+                                        Configurar {currentTool.label}
+                                    </h3>
+                                    <p className="text-xs text-slate-500 dark:text-slate-400">
+                                        {currentTool.desc}
+                                    </p>
+                                </div>
                             </div>
-                            
+
                             <button
+                                type="button"
                                 onClick={() => setInput(currentTool.placeholder.replace('Ex: ', ''))}
-                                className="text-[10px] font-bold text-indigo-600 bg-indigo-50 border border-indigo-100 px-2.5 py-1.5 rounded-xl hover:bg-indigo-100 active:scale-95 transition-all flex items-center gap-1.5"
+                                className="px-3 py-1.5 text-xs font-medium text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200/80 dark:border-indigo-800/60 rounded-lg hover:bg-indigo-100 dark:hover:bg-indigo-900/50 transition-colors flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
                             >
-                                <Sparkles size={11} />
-                                Exemplo Prático
+                                <Sparkles size={13} />
+                                Usar exemplo
                             </button>
                         </div>
 
                         <div className="space-y-4">
                             <div>
+                                <label className="text-xs font-medium text-slate-600 dark:text-slate-300 mb-1.5 block">
+                                    Tema, passagem ou contexto
+                                </label>
                                 <textarea
                                     value={input}
-                                    onChange={(e) => setInput((e.target.value || "").toUpperCase())}
-                                    className="w-full bg-white/70 border border-slate-200 focus:border-indigo-500 rounded-2xl p-4 text-xs focus:ring-1 focus:ring-indigo-500 outline-none resize-none h-32 transition-colors placeholder:text-slate-400 font-medium leading-relaxed"
+                                    onChange={(e) => setInput(e.target.value)}
+                                    className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 focus:border-indigo-500 dark:focus:border-indigo-400 rounded-xl p-3.5 text-sm text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-indigo-500/20 outline-none resize-none h-32 transition-colors placeholder:text-slate-400 dark:placeholder:text-slate-500 leading-relaxed"
                                     placeholder={currentTool.placeholder}
                                 ></textarea>
                             </div>
 
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-end">
                                 <div className="flex flex-col">
-                                    <label className="text-[10px] font-bold text-slate-500 uppercase ml-1 mb-1.5 block">Tom e Perspectiva</label>
+                                    <label className="text-xs font-medium text-slate-600 dark:text-slate-300 mb-1.5 block">
+                                        Tom e perspectiva
+                                    </label>
                                     <select
                                         value={tone}
-                                        onChange={(e) => setTone((e.target.value || "").toUpperCase())}
-                                        className="w-full bg-white/70 border border-slate-200 focus:border-indigo-500 rounded-2xl p-3 text-xs focus:ring-1 focus:ring-indigo-500 outline-none appearance-none cursor-pointer font-semibold text-slate-700"
+                                        onChange={(e) => setTone(e.target.value)}
+                                        className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 focus:border-indigo-500 dark:focus:border-indigo-400 rounded-xl px-3.5 py-2.5 h-[42px] text-xs font-medium text-slate-800 dark:text-slate-100 focus:ring-2 focus:ring-indigo-500/20 outline-none cursor-pointer transition-colors"
                                     >
                                         <option value="inspirador">Inspirador & Acolhedor</option>
                                         <option value="teologico">Teológico & Reformado</option>
@@ -260,15 +288,15 @@ Retorne em formato Markdown estimulante, profissional e focado em excelência.`;
                                     </select>
                                 </div>
 
-                                <div className="flex items-end">
+                                <div>
                                     <Button
                                         onClick={handleGenerate}
                                         disabled={loading || !input.trim()}
                                         variant="primary"
-                                        className="w-full py-3 h-[42px] font-bold text-xs bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 rounded-2xl shadow-md shadow-indigo-500/10 flex items-center justify-center gap-2"
+                                        className="w-full h-[42px] px-4 font-semibold text-xs bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl shadow-xs flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer disabled:opacity-50"
                                     >
-                                        {loading ? <Loader2 size={16} className="animate-spin" /> : <Sparkles size={16} />} 
-                                        {loading ? 'Consultando IA...' : 'Gerar com Inteligência Artificial'}
+                                        {loading ? <Loader2 size={16} className="animate-spin" /> : <Sparkles size={16} />}
+                                        {loading ? 'Gerando conteúdo...' : 'Gerar com Inteligência Artificial'}
                                     </Button>
                                 </div>
                             </div>
@@ -276,52 +304,70 @@ Retorne em formato Markdown estimulante, profissional e focado em excelência.`;
                     </div>
 
                     {/* Resultado */}
-                    <div className="glass-modern p-6 rounded-[2rem] flex flex-col min-h-[300px] justify-center relative border border-slate-100 overflow-hidden">
+                    <div className="bg-white dark:bg-slate-900 p-5 md:p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col min-h-[300px] justify-center relative overflow-hidden">
                         {!result && !loading && (
-                            <div className="flex flex-col items-center justify-center text-slate-400 opacity-60 p-12 text-center animate-pulse">
-                                <Sparkles size={48} className="mb-3 text-indigo-300"/>
-                                <h4 className="font-bold text-slate-600 text-sm">Pronto para Gerar</h4>
-                                <p className="text-[10px] text-slate-500 max-w-xs mt-1 leading-relaxed">Insira os termos que você quer processar na caixa acima ou preencha o exemplo prático para receber as diretrizes organizadas pela IA.</p>
+                            <div className="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 p-10 text-center">
+                                <div className="w-12 h-12 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-indigo-600 dark:text-indigo-400 mb-3">
+                                    <Sparkles size={24} />
+                                </div>
+                                <h4 className="font-semibold text-slate-800 dark:text-slate-100 text-sm">
+                                    Pronto para gerar
+                                </h4>
+                                <p className="text-xs text-slate-500 dark:text-slate-400 max-w-sm mt-1 leading-relaxed">
+                                    Descreva o tema acima ou selecione o exemplo prático para receber o conteúdo estruturado pela IA.
+                                </p>
                             </div>
                         )}
 
                         {loading && (
-                            <div className="absolute inset-0 flex flex-col items-center justify-center bg-white/70 backdrop-blur-sm z-10 p-6 text-center">
-                                <div className="w-12 h-12 border-4 border-indigo-100 border-t-indigo-600 rounded-full animate-spin mb-4"></div>
-                                <h4 className="font-black text-indigo-900 text-sm">Processando Recursos Teológicos</h4>
-                                <p className="text-[10px] text-indigo-600/70 font-semibold animate-pulse uppercase tracking-wider mt-1">Isso pode levar alguns segundos...</p>
+                            <div className="absolute inset-0 flex flex-col items-center justify-center bg-white/85 dark:bg-slate-900/85 backdrop-blur-xs z-10 p-6 text-center">
+                                <Loader2 size={32} className="text-indigo-600 dark:text-indigo-400 animate-spin mb-3" />
+                                <h4 className="font-semibold text-slate-900 dark:text-white text-sm">
+                                    Processando recursos teológicos
+                                </h4>
+                                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                                    Aguarde alguns segundos enquanto estruturamos a resposta.
+                                </p>
                             </div>
                         )}
 
                         {result && (
                             <div className="flex flex-col h-full animate-entrance">
-                                <div className="flex justify-between items-center mb-4 pb-4 border-b border-slate-100">
-                                    <div className="flex items-center gap-2">
-                                        <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
-                                        <h3 className="font-bold text-xs uppercase tracking-wide text-slate-700">Resultado Gerado com Sucesso</h3>
+                                <div className="flex flex-wrap justify-between items-center gap-3 mb-4 pb-3 border-b border-slate-100 dark:border-slate-800">
+                                    <div>
+                                        <h3 className="font-semibold text-sm text-slate-900 dark:text-white">
+                                            Resultado gerado
+                                        </h3>
+                                        <p className="text-xs text-slate-500 dark:text-slate-400">
+                                            {currentTool.label} · Tom {tone}
+                                        </p>
                                     </div>
-                                    <div className="flex gap-2">
-                                        <button 
-                                            onClick={() => { copyToClipboard(result); addToast("Copiado!", "success"); }} 
-                                            className="p-2 hover:bg-slate-100 text-slate-500 hover:text-indigo-600 rounded-xl transition-all active:scale-90 flex items-center gap-1.5 text-[10px] font-bold border border-slate-100 bg-white" 
+                                    <div className="flex items-center gap-2">
+                                        <button
+                                            type="button"
+                                            onClick={() => { copyToClipboard(result); addToast("Copiado!", "success"); }}
+                                            className="px-3 py-1.5 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 rounded-lg transition-colors flex items-center gap-1.5 text-xs font-medium border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 cursor-pointer whitespace-nowrap"
                                             title="Copiar texto"
                                         >
-                                            <Copy size={13}/>
+                                            <Copy size={13} />
                                             Copiar
                                         </button>
-                                        <button 
-                                            onClick={() => setResult('')} 
-                                            className="p-2 hover:bg-rose-50 text-slate-500 hover:text-rose-600 rounded-xl transition-all active:scale-90 flex items-center gap-1.5 text-[10px] font-bold border border-slate-100 bg-white" 
+                                        <button
+                                            type="button"
+                                            onClick={() => setResult('')}
+                                            className="px-3 py-1.5 hover:bg-rose-50 dark:hover:bg-rose-950/50 text-slate-600 dark:text-slate-300 hover:text-rose-600 dark:hover:text-rose-400 rounded-lg transition-colors flex items-center gap-1.5 text-xs font-medium border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 cursor-pointer whitespace-nowrap"
                                             title="Limpar resultado"
                                         >
-                                            <Trash2 size={13}/>
+                                            <Trash2 size={13} />
                                             Limpar
                                         </button>
                                     </div>
                                 </div>
-                                
-                                <div className="flex-1 overflow-y-auto max-h-[500px] custom-scrollbar bg-slate-50/50 p-5 rounded-2xl border border-slate-200/50 select-text">
-                                    <div className="prose prose-sm max-w-none text-slate-700 whitespace-pre-wrap font-medium leading-relaxed font-sans">{result}</div>
+
+                                <div className="flex-1 overflow-y-auto max-h-[500px] custom-scrollbar bg-slate-50 dark:bg-slate-950/70 p-5 rounded-xl border border-slate-200/80 dark:border-slate-800 select-text">
+                                    <div className="prose prose-sm dark:prose-invert max-w-none text-slate-800 dark:text-slate-200 whitespace-pre-wrap leading-relaxed font-sans">
+                                        {result}
+                                    </div>
                                 </div>
                             </div>
                         )}

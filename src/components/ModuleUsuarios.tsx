@@ -408,41 +408,45 @@ const ModuleUsuarios = memo(() => {
   };
 
   return (
-    <div className="h-full flex flex-col space-y-6 animate-entrance">
+    <div className="h-full flex flex-col space-y-5 animate-entrance">
       {/* Cabeçalho do Painel */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mt-2">
-        <div className="flex items-center gap-4 bg-white/50 p-4 rounded-3xl border border-slate-100 shadow-xs">
-          <div className="p-3 bg-indigo-600 text-white rounded-2xl shadow-md shadow-indigo-500/20"><Shield size={28}/></div>
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs">
+        <div className="flex items-center gap-3.5">
+          <div className="w-12 h-12 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 border border-indigo-200/60 dark:border-indigo-800/60 flex items-center justify-center shrink-0">
+            <Shield size={24}/>
+          </div>
           <div>
-            <h2 className="text-2xl font-black text-slate-800 tracking-tight">Usuários & Níveis</h2>
-            <p className="text-xs text-slate-500 font-bold mt-0.5 uppercase tracking-wider">Gestão e refinamento de permissões do sistema</p>
+            <h2 className="text-2xl font-bold text-slate-900 dark:text-slate-100 tracking-tight">Usuários & Níveis</h2>
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 tabular-nums">
+              Gestão e refinamento de permissões do sistema · {filteredUsers.length} {filteredUsers.length === 1 ? 'operador' : 'operadores'}
+            </p>
           </div>
         </div>
         <button 
           onClick={handleOpenAdd}
-          className="flex items-center justify-center gap-2 px-6 py-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm shadow-lg shadow-indigo-500/20 hover:shadow-indigo-500/30 transition-all scale-100 hover:scale-102"
+          className="flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs transition-colors whitespace-nowrap shrink-0 cursor-pointer"
         >
-          <Plus size={18}/> Novo Operador
+          <Plus size={16}/> Novo Operador
         </button>
       </div>
 
       {/* Barra de Filtros e Pesquisa */}
-      <div className="bg-white p-5 rounded-[2rem] border border-slate-200/80 shadow-xs flex flex-wrap gap-4 items-center justify-between">
-        <div className="relative flex-1 min-w-[280px]">
-          <Search size={18} className="absolute left-4 top-3.5 text-slate-400" />
+      <div className="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-wrap gap-3 items-center justify-between">
+        <div className="relative flex-1 min-w-[260px]">
+          <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
           <input 
             type="text" 
             placeholder="Pesquisar operadores..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full pl-11 pr-4 py-3 text-xs font-bold border border-slate-200 rounded-xl focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all placeholder-slate-400 bg-slate-50/50"
+            className="w-full pl-10 pr-4 py-2.5 text-xs font-medium border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-indigo-500 transition-colors placeholder:text-slate-400 bg-slate-50/80 dark:bg-slate-800/80 focus:bg-white dark:focus:bg-slate-800 text-slate-900 dark:text-slate-100"
           />
         </div>
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2.5">
           <select 
             value={filterNivel}
             onChange={(e) => setFilterNivel(e.target.value)}
-            className="border border-slate-200 rounded-xl px-4 py-3 text-xs font-bold bg-white text-slate-700 outline-none focus:border-indigo-500 transition-all cursor-pointer shadow-2xs"
+            className="border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-semibold bg-slate-50/80 dark:bg-slate-800/80 focus:bg-white dark:focus:bg-slate-800 text-slate-700 dark:text-slate-200 outline-none focus:border-indigo-500 transition-colors cursor-pointer"
           >
             <option value="all">Nível: Todos</option>
             <option value="master">Nível: MASTER (Irrestrito)</option>
@@ -452,7 +456,7 @@ const ModuleUsuarios = memo(() => {
           <select 
             value={filterCongregacao}
             onChange={(e) => setFilterCongregacao(e.target.value)}
-            className="border border-slate-200 rounded-xl px-4 py-3 text-xs font-bold bg-white text-slate-700 outline-none focus:border-indigo-500 transition-all cursor-pointer shadow-2xs"
+            className="border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-semibold bg-slate-50/80 dark:bg-slate-800/80 focus:bg-white dark:focus:bg-slate-800 text-slate-700 dark:text-slate-200 outline-none focus:border-indigo-500 transition-colors cursor-pointer"
           >
             <option value="all">Congregação: Todas</option>
             <option value="sede">Sede Principal</option>
@@ -464,37 +468,35 @@ const ModuleUsuarios = memo(() => {
       </div>
 
       {/* Listagem de Operadores */}
-      <div className="bg-white rounded-[2rem] border border-slate-200 shadow-sm overflow-hidden flex-1 flex flex-col">
+      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs overflow-hidden flex-1 flex flex-col">
         {filteredUsers.length === 0 ? (
           <div className="flex-1 flex flex-col items-center justify-center p-12 text-center">
-            <Shield size={48} className="text-slate-300 mb-4 animate-bounce" />
-            <h4 className="text-sm font-black text-slate-700 uppercase tracking-wider">Nenhum Operador Encontrado</h4>
-            <p className="text-xs text-slate-400 mt-2">Experimente ajustar seus termos de busca ou filtros.</p>
+            <Shield size={42} className="text-slate-300 dark:text-slate-600 mb-3" />
+            <h4 className="text-sm font-bold text-slate-800 dark:text-slate-200">Nenhum operador encontrado</h4>
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Experimente ajustar seus termos de busca ou filtros.</p>
           </div>
         ) : (
           <div className="overflow-x-auto gipp-table-container">
             <table className="w-full text-left border-collapse gipp-table">
-              <thead className="bg-slate-50 border-b border-slate-100">
+              <thead className="bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200/80 dark:border-slate-700">
                 <tr>
                   <th 
-                    className="p-3 text-xs font-extrabold uppercase tracking-wider text-slate-500"
+                    className="p-3 text-xs font-bold text-slate-600 dark:text-slate-300"
                     data-tooltip="Nome do Operador e login: Identificação cadastral e credencial de acesso ao painel do sistema."
                   >
                     <div className="flex flex-col gap-1.5">
-                      <div className="flex items-center gap-1.5">
-                        <span>Nome do Operador / Login</span>
-                      </div>
+                      <span>Nome do Operador / Login</span>
                       <input 
                         type="text" 
                         placeholder="Filtrar..." 
                         value={userColFilters.nome} 
                         onChange={e => setUserColFilters({...userColFilters, nome: e.target.value})}
-                        className="px-2 py-1 text-[10px] font-bold border border-slate-200 rounded bg-white text-slate-700 placeholder-slate-400 focus:outline-none focus:border-indigo-500 w-full"
+                        className="px-2.5 py-1 text-[11px] font-medium border border-slate-200 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 placeholder:text-slate-400 focus:outline-none focus:border-indigo-500 w-full"
                       />
                     </div>
                   </th>
                   <th 
-                    className="p-3 text-xs font-extrabold uppercase tracking-wider text-slate-500"
+                    className="p-3 text-xs font-bold text-slate-600 dark:text-slate-300"
                     data-tooltip="Nível de Acesso: Define a autoridade do operador (Master, Administrador, Operador, etc.)."
                   >
                     <div className="flex flex-col gap-1.5">
@@ -504,12 +506,12 @@ const ModuleUsuarios = memo(() => {
                         placeholder="Filtrar..." 
                         value={userColFilters.nivel} 
                         onChange={e => setUserColFilters({...userColFilters, nivel: e.target.value})}
-                        className="px-2 py-1 text-[10px] font-bold border border-slate-200 rounded bg-white text-slate-700 placeholder-slate-400 focus:outline-none focus:border-indigo-500 w-full"
+                        className="px-2.5 py-1 text-[11px] font-medium border border-slate-200 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 placeholder:text-slate-400 focus:outline-none focus:border-indigo-500 w-full"
                       />
                     </div>
                   </th>
                   <th 
-                    className="p-3 text-xs font-extrabold uppercase tracking-wider text-slate-500"
+                    className="p-3 text-xs font-bold text-slate-600 dark:text-slate-300"
                     data-tooltip="Filial / Congregação: Vinculação territorial deste operador à sede principal ou filial."
                   >
                     <div className="flex flex-col gap-1.5">
@@ -519,12 +521,12 @@ const ModuleUsuarios = memo(() => {
                         placeholder="Filtrar..." 
                         value={userColFilters.congregacao} 
                         onChange={e => setUserColFilters({...userColFilters, congregacao: e.target.value})}
-                        className="px-2 py-1 text-[10px] font-bold border border-slate-200 rounded bg-white text-slate-700 placeholder-slate-400 focus:outline-none focus:border-indigo-500 w-full"
+                        className="px-2.5 py-1 text-[11px] font-medium border border-slate-200 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 placeholder:text-slate-400 focus:outline-none focus:border-indigo-500 w-full"
                       />
                     </div>
                   </th>
                   <th 
-                    className="p-3 text-xs font-extrabold uppercase tracking-wider text-slate-500"
+                    className="p-3 text-xs font-bold text-slate-600 dark:text-slate-300"
                     data-tooltip="Permissões Habilitadas: Filtre pelo nome de módulos específicos para auditar operadores autorizados."
                   >
                     <div className="flex flex-col gap-1.5">
@@ -534,29 +536,29 @@ const ModuleUsuarios = memo(() => {
                         placeholder="Filtrar..." 
                         value={userColFilters.permissoes} 
                         onChange={e => setUserColFilters({...userColFilters, permissoes: e.target.value})}
-                        className="px-2 py-1 text-[10px] font-bold border border-slate-200 rounded bg-white text-slate-700 placeholder-slate-400 focus:outline-none focus:border-indigo-500 w-full"
+                        className="px-2.5 py-1 text-[11px] font-medium border border-slate-200 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 placeholder:text-slate-400 focus:outline-none focus:border-indigo-500 w-full"
                       />
                     </div>
                   </th>
                   <th 
-                    className="p-3 text-xs font-extrabold uppercase tracking-wider text-slate-500 text-right align-top pt-4 gipp-col-actions"
+                    className="p-3 text-xs font-bold text-slate-600 dark:text-slate-300 text-right align-top pt-3.5 gipp-col-actions"
                     data-tooltip="Ações Operacionais: Edição e desativação de operadores. Coluna fixa à direita."
                   >
                     Ações
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                 {filteredUsers.map((operator: any) => {
                   const congName = operator.congregacao_id === 'sede' || !operator.congregacao_id
                     ? 'Sede Principal'
                     : db.congregacoes?.find((c: any) => c.id === operator.congregacao_id)?.nome || 'Outra';
 
                   return (
-                    <tr key={operator.id} className="hover:bg-slate-50/50 transition-colors">
-                      <td className="p-4">
+                    <tr key={operator.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/50 transition-colors">
+                      <td className="p-3.5">
                         <div className="flex items-center gap-3">
-                          <div className="w-10 h-10 rounded-full bg-slate-100 text-slate-700 flex items-center justify-center font-black text-xs border border-slate-200 overflow-hidden shrink-0 shadow-xs">
+                          <div className="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 flex items-center justify-center font-bold text-xs border border-slate-200 dark:border-slate-700 overflow-hidden shrink-0">
                             {operator.fotoUrl || operator.foto ? (
                               <img src={operator.fotoUrl || operator.foto} alt={operator.nome} className="w-full h-full object-cover" />
                             ) : (
@@ -564,60 +566,60 @@ const ModuleUsuarios = memo(() => {
                             )}
                           </div>
                           <div>
-                            <span className="font-extrabold text-sm text-slate-800 flex items-center gap-2 leading-tight">
-                              {operator.nome}
+                            <div className="font-semibold text-sm text-slate-900 dark:text-slate-100 flex items-center gap-2 leading-tight">
+                              <span>{operator.nome}</span>
                               {operator.bloqueado && (
-                                <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-rose-100 text-rose-700 font-black text-[8px] uppercase tracking-wider animate-pulse">
-                                  BLOQUEADO
+                                <span className="text-[11px] font-semibold text-rose-600 dark:text-rose-400">
+                                  · Bloqueado
                                 </span>
                               )}
-                            </span>
-                            <span className="text-xs font-mono text-slate-400 block mt-0.5">@{operator.usuario}</span>
+                            </div>
+                            <span className="text-xs font-mono text-slate-500 dark:text-slate-400 block mt-0.5">@{operator.usuario}</span>
                           </div>
                         </div>
                       </td>
-                      <td className="p-4">
+                      <td className="p-3.5">
                         {operator.nivel === 'master' ? (
-                          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-100 text-[10px] font-black text-indigo-700 uppercase tracking-wider">
-                            MASTER
+                          <span className="text-xs font-semibold text-indigo-700 dark:text-indigo-400">
+                            Master
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 border border-amber-100 text-[10px] font-black text-amber-700 uppercase tracking-wider">
-                            RESTRITO
+                          <span className="text-xs font-semibold text-amber-700 dark:text-amber-400">
+                            Restrito
                           </span>
                         )}
                       </td>
-                      <td className="p-4 text-xs font-black text-slate-600">
+                      <td className="p-3.5 text-xs font-medium text-slate-700 dark:text-slate-300">
                         <span className="flex items-center gap-1.5">
-                          <MapPin size={14} className="text-indigo-500 shrink-0"/> {congName}
+                          <MapPin size={14} className="text-indigo-500 dark:text-indigo-400 shrink-0"/> {congName}
                         </span>
                       </td>
-                      <td className="p-4">
+                      <td className="p-3.5">
                         {operator.nivel === 'master' ? (
-                          <span className="text-xs text-indigo-600 font-extrabold uppercase tracking-wide flex items-center gap-1">
+                          <span className="text-xs text-indigo-600 dark:text-indigo-400 font-semibold">
                             Acesso Pleno (Geral)
                           </span>
                         ) : (
-                          <span className="text-xs text-slate-500 font-bold">
-                            <b>{operator.permissoes?.length || 0} de 31</b> módulos concedidos
+                          <span className="text-xs text-slate-600 dark:text-slate-400 tabular-nums">
+                            <strong className="text-slate-900 dark:text-slate-100">{operator.permissoes?.length || 0} de 31</strong> módulos concedidos
                           </span>
                         )}
                       </td>
-                      <td className="p-4 text-right gipp-col-actions">
-                        <div className="inline-flex gap-2">
+                      <td className="p-3.5 text-right gipp-col-actions">
+                        <div className="inline-flex gap-1.5">
                           <button 
                             onClick={() => handleOpenEdit(operator)}
-                            className="p-2.5 rounded-xl border border-slate-200 hover:border-indigo-400 text-slate-500 hover:text-indigo-600 hover:bg-indigo-50/50 transition-all font-bold"
+                            className="p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:border-indigo-400 text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 transition-colors cursor-pointer"
                             title="Editar Operador"
                           >
-                            <Edit size={16}/>
+                            <Edit size={15}/>
                           </button>
                           <button 
                             onClick={() => handleDeleteUser(operator.id, operator.nome)}
-                            className="p-2.5 rounded-xl border border-slate-200 hover:border-rose-400 text-slate-500 hover:text-rose-600 hover:bg-rose-50/50 transition-all"
+                            className="p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:border-rose-400 text-slate-600 dark:text-slate-300 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition-colors cursor-pointer"
                             title="Desativar Operador"
                           >
-                            <Trash2 size={16}/>
+                            <Trash2 size={15}/>
                           </button>
                         </div>
                       </td>
@@ -632,61 +634,57 @@ const ModuleUsuarios = memo(() => {
 
       {/* MODAL COGNITIVO CUSTOMIZADO: EDIÇÃO & PERMISSÕES EM GRID */}
       {isModalOpen && createPortal(
-        <div className="fixed inset-0 z-[11000] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-lg animate-entrance print:hidden">
-          <div className="glass-modern rounded-[2.5rem] shadow-2xl max-w-5xl w-full overflow-hidden flex flex-col h-[90vh] ring-1 ring-white/40 border-0">
+        <div className="fixed inset-0 z-[11000] flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-xs animate-entrance print:hidden">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl max-w-5xl w-full overflow-hidden flex flex-col h-[90vh] border border-slate-200 dark:border-slate-800">
             
-            {/* Modal Header inside gradient wrapper */}
-            <div className="p-6 sm:p-8 flex justify-between items-start relative overflow-hidden shrink-0 shadow-lg border-b border-white/20">
-              <div className="absolute inset-0 bg-gradient-to-br from-indigo-600 via-blue-600 to-indigo-800 bg-[length:200%_200%] animate-pulse-glow"></div>
-              <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-[0.15] mix-blend-overlay pointer-events-none"></div>
-              <div className="absolute top-[-50%] left-[-50%] w-[200%] h-[200%] bg-[conic-gradient(from_90deg_at_50%_50%,rgba(0,0,0,0)_50%,rgba(255,255,255,0.15)_100%)] animate-spin mix-blend-overlay pointer-events-none" style={{ animationDuration: '10s' }}></div>
-              <div className="absolute bottom-0 left-0 w-full h-2/3 bg-gradient-to-t from-black/50 to-transparent pointer-events-none"></div>
-              <div className="relative z-10 flex items-center gap-4 sm:gap-6 w-full font-sans">
-                <div className="w-16 h-16 sm:w-20 sm:h-20 bg-white/10 backdrop-blur-xl rounded-[1.2rem] shadow-[0_0_25px_rgba(255,255,255,0.15)] border-y border-white/40 border-x border-white/10 flex items-center justify-center text-white transform -rotate-6 hover:rotate-0 transition-all duration-500 hover:scale-110 shrink-0 group relative">
-                  <div className="absolute inset-0 rounded-[1.2rem] bg-gradient-to-tr from-white/0 to-white/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
-                  <Shield size={36} className="drop-shadow-[0_4px_4px_rgba(0,0,0,0.5)] relative z-10 sm:w-10 sm:h-10 text-white"/>
+            {/* Modal Header */}
+            <div className="px-6 py-5 bg-slate-900 dark:bg-slate-950 flex justify-between items-center shrink-0 border-b border-slate-800">
+              <div className="flex items-center gap-4 min-w-0">
+                <div className="w-12 h-12 bg-indigo-500/20 border border-indigo-400/30 rounded-xl flex items-center justify-center text-indigo-300 shrink-0">
+                  <Shield size={24}/>
                 </div>
-                <div className="min-w-0 flex-1">
-                  <p className="text-[9px] sm:text-[10px] font-black text-white/80 uppercase tracking-[0.4em] mb-1.5 drop-shadow-md">
-                    Segurança & Controle • <span className="text-white/60">GIPP Operadores</span>
+                <div className="min-w-0">
+                  <p className="text-xs font-medium text-slate-400">
+                    Segurança & Controle · Operadores
                   </p>
-                  <h3 className="font-extrabold text-2xl sm:text-3xl tracking-tight leading-none drop-shadow-2xl font-[Outfit] text-white">
+                  <h3 className="font-bold text-xl tracking-tight text-white truncate">
                     {editingUser ? 'Atualizar Operador' : 'Novo Operador de Acesso'}
                   </h3>
                 </div>
               </div>
               <button 
                 onClick={() => setIsModalOpen(false)} 
-                className="bg-black/30 hover:bg-rose-500 backdrop-blur-md p-2.5 sm:p-3 rounded-2xl text-white/70 hover:text-white transition-all duration-300 shadow-lg border border-white/10 relative z-10 group shrink-0 ml-3 hover:scale-110 cursor-pointer"
+                className="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-white/10 transition-colors shrink-0 ml-3 cursor-pointer"
+                aria-label="Fechar modal"
               >
-                <X size={20} className="group-hover:rotate-90 transition-transform duration-300"/>
+                <X size={20}/>
               </button>
             </div>
 
             {/* Modal Content Board */}
-            <div className="flex-1 overflow-y-auto p-8 space-y-6 custom-scrollbar bg-slate-50/80 backdrop-blur-md">
+            <div className="flex-1 overflow-y-auto p-6 space-y-6 custom-scrollbar bg-slate-50/70 dark:bg-slate-950/40">
               
               <form onSubmit={handleSubmit} id="operator-form" className="space-y-6">
                 
                 {/* Form Inputs Grid */}
-                <div className="bg-white p-6 rounded-3xl border border-slate-200/60 shadow-xs space-y-5">
-                  <h4 className="text-xs font-black text-slate-400 uppercase tracking-widest">Informações de Credenciais & Perfil</h4>
+                <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 space-y-5">
+                  <h4 className="text-xs font-bold text-slate-500 dark:text-slate-400">Informações de Credenciais & Perfil</h4>
                   
                   {/* Anexo de Foto do Usuário */}
-                  <div className="bg-slate-50/80 p-4 rounded-2xl border border-slate-200/80 flex flex-col sm:flex-row items-center gap-5">
+                  <div className="bg-slate-50/80 dark:bg-slate-800/50 p-4 rounded-xl border border-slate-200/80 dark:border-slate-700/80 flex flex-col sm:flex-row items-center gap-5">
                     <div className="relative group shrink-0">
-                      <div className="w-20 h-20 rounded-2xl bg-white border-2 border-slate-200 shadow-sm flex items-center justify-center overflow-hidden text-slate-400">
+                      <div className="w-20 h-20 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 flex items-center justify-center overflow-hidden text-slate-400">
                         {formData.fotoUrl ? (
                           <img src={formData.fotoUrl} alt="Foto do Usuário" className="w-full h-full object-cover" />
                         ) : (
-                          <User size={36} className="text-slate-300" />
+                          <User size={34} className="text-slate-300 dark:text-slate-600" />
                         )}
                       </div>
                       {formData.fotoUrl && (
                         <button
                           type="button"
                           onClick={() => setFormData({ ...formData, fotoUrl: '' })}
-                          className="absolute -top-2 -right-2 p-1.5 rounded-full bg-rose-500 text-white shadow-md hover:bg-rose-600 transition-colors"
+                          className="absolute -top-2 -right-2 p-1 rounded-full bg-rose-600 text-white shadow-sm hover:bg-rose-700 transition-colors cursor-pointer"
                           title="Remover Foto"
                         >
                           <X size={12} />
@@ -695,15 +693,15 @@ const ModuleUsuarios = memo(() => {
                     </div>
                     
                     <div className="flex-1 w-full space-y-2">
-                      <label className="block text-xs font-extrabold text-slate-700 uppercase tracking-widest flex items-center gap-1.5">
-                        <Camera size={14} className="text-indigo-500" /> Foto de Perfil do Operador
+                      <label className="text-xs font-bold text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
+                        <Camera size={14} className="text-indigo-500 dark:text-indigo-400" /> Foto de Perfil do Operador
                       </label>
-                      <p className="text-[11px] text-slate-500 font-medium leading-relaxed">
+                      <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
                         Anexe a imagem do operador. Ela será exibida quando o usuário estiver conectado ao sistema e nos menus do portal.
                       </p>
                       
                       <div className="flex flex-wrap items-center gap-3 pt-1">
-                        <label className="cursor-pointer inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs shadow-md shadow-indigo-500/20 transition-all">
+                        <label className="cursor-pointer inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs transition-colors whitespace-nowrap shrink-0">
                           <Upload size={14} /> Anexar Foto
                           <input 
                             type="file" 
@@ -713,63 +711,63 @@ const ModuleUsuarios = memo(() => {
                           />
                         </label>
 
-                        <span className="text-xs text-slate-400 font-bold uppercase">ou</span>
+                        <span className="text-xs text-slate-400 font-medium">ou</span>
 
                         <input 
                           type="url" 
                           placeholder="URL da foto (http://...)" 
                           value={formData.fotoUrl} 
                           onChange={(e) => setFormData({ ...formData, fotoUrl: e.target.value })} 
-                          className="flex-1 min-w-[200px] px-3 py-2 text-xs font-bold border border-slate-200 rounded-xl focus:outline-none focus:border-indigo-500 bg-white" 
+                          className="flex-1 min-w-[200px] px-3 py-2 text-xs font-medium border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-indigo-500 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 placeholder:text-slate-400" 
                         />
                       </div>
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
                     
                     <div>
-                      <label className="block text-xs font-extrabold text-slate-700 uppercase tracking-widest mb-1.5 flex items-center gap-1.5"><User size={13} className="text-indigo-500"/> Nome Completo</label>
+                      <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5 flex items-center gap-1.5"><User size={13} className="text-indigo-500 dark:text-indigo-400"/> Nome Completo</label>
                       <input 
                         type="text"
                         required
                         value={formData.nome}
                         onChange={(e) => setFormData({ ...formData, nome: e.target.value })}
-                        className="w-full px-4 py-3 text-xs font-bold border border-slate-200 rounded-xl focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all bg-slate-50/25"
+                        className="w-full px-3.5 py-2.5 text-xs font-medium border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-indigo-500 transition-colors bg-slate-50/70 dark:bg-slate-800/80 focus:bg-white dark:focus:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder:text-slate-400"
                         placeholder="Ex: João da Silva"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-extrabold text-slate-700 uppercase tracking-widest mb-1.5 flex items-center gap-1.5"><User size={13} className="text-indigo-500"/> Usuário (Login)</label>
+                      <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5 flex items-center gap-1.5"><User size={13} className="text-indigo-500 dark:text-indigo-400"/> Usuário (Login)</label>
                       <input 
                         type="text"
                         required
                         value={formData.usuario}
                         onChange={(e) => setFormData({ ...formData, usuario: e.target.value.toLowerCase().replace(/\s/g, "") })}
-                        className="w-full px-4 py-3 text-xs font-bold border border-slate-200 rounded-xl focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all bg-slate-50/25"
+                        className="w-full px-3.5 py-2.5 text-xs font-medium border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-indigo-500 transition-colors bg-slate-50/70 dark:bg-slate-800/80 focus:bg-white dark:focus:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder:text-slate-400"
                         placeholder="Ex: joaosilva"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-extrabold text-slate-700 uppercase tracking-widest mb-1.5 flex items-center gap-1.5"><Key size={13} className="text-indigo-500"/> Senha de Acesso</label>
+                      <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5 flex items-center gap-1.5"><Key size={13} className="text-indigo-500 dark:text-indigo-400"/> Senha de Acesso</label>
                       <input 
                         type={user?.id === 'dev' ? "text" : "password"}
                         required
                         value={formData.senha}
                         onChange={(e) => setFormData({ ...formData, senha: e.target.value })}
-                        className="w-full px-4 py-3 text-xs font-bold border border-slate-200 rounded-xl focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all bg-slate-50/25"
+                        className="w-full px-3.5 py-2.5 text-xs font-medium border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-indigo-500 transition-colors bg-slate-50/70 dark:bg-slate-800/80 focus:bg-white dark:focus:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder:text-slate-400"
                         placeholder="Ex: d123m456"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-extrabold text-slate-700 uppercase tracking-widest mb-1.5 flex items-center gap-1.5"><MapPin size={13} className="text-indigo-500"/> Congregação</label>
+                      <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5 flex items-center gap-1.5"><MapPin size={13} className="text-indigo-500 dark:text-indigo-400"/> Congregação</label>
                       <select 
                         value={formData.congregacao_id}
                         onChange={(e) => setFormData({ ...formData, congregacao_id: e.target.value })}
-                        className="w-full px-4 py-3 text-xs font-bold border border-slate-200 rounded-xl focus:outline-none focus:border-indigo-500 transition-all bg-slate-50/25"
+                        className="w-full px-3.5 py-2.5 text-xs font-medium border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-indigo-500 transition-colors bg-slate-50/70 dark:bg-slate-800/80 focus:bg-white dark:focus:bg-slate-800 text-slate-900 dark:text-slate-100 cursor-pointer"
                       >
                         <option value="sede">Sede Principal</option>
                         {db.congregacoes?.filter((c: any) => !c.deleted).map((c: any) => (
@@ -781,10 +779,10 @@ const ModuleUsuarios = memo(() => {
                   </div>
 
                   {/* Campo de Status da Conta */}
-                  <div className="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between">
+                  <div className="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-4">
                     <div>
-                      <h5 className="text-xs font-extrabold text-slate-750">Status de Operabilidade da Conta</h5>
-                      <p className="text-[10px] text-slate-400 font-medium">Se bloqueado, o operador perderá o acesso instantaneamente às credenciais e painéis do GIPP.</p>
+                      <h5 className="text-xs font-bold text-slate-800 dark:text-slate-200">Status de Operabilidade da Conta</h5>
+                      <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Se bloqueado, o operador perderá o acesso instantaneamente às credenciais e painéis do GIPP.</p>
                     </div>
                     <label className="inline-flex items-center cursor-pointer select-none">
                       <input 
@@ -793,12 +791,12 @@ const ModuleUsuarios = memo(() => {
                         onChange={(e) => setFormData({ ...formData, bloqueado: e.target.checked })}
                         className="sr-only peer"
                       />
-                      <div className="relative w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-rose-500"></div>
-                      <span className="ms-3 text-xs font-black uppercase tracking-wider text-slate-700">
+                      <div className="relative w-11 h-6 bg-slate-200 dark:bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-rose-600"></div>
+                      <span className="ms-3 text-xs font-bold">
                         {formData.bloqueado ? (
-                          <span className="text-rose-600">BLOQUEADO</span>
+                          <span className="text-rose-600 dark:text-rose-400">Bloqueado</span>
                         ) : (
-                          <span className="text-emerald-600">ATIVO (PERMITIDO)</span>
+                          <span className="text-emerald-600 dark:text-emerald-400">Ativo (Permitido)</span>
                         )}
                       </span>
                     </label>
@@ -807,52 +805,52 @@ const ModuleUsuarios = memo(() => {
                 </div>
 
                 {/* Níveis de Segurança */}
-                <div className="bg-white p-6 rounded-3xl border border-slate-200/60 shadow-xs">
-                  <h4 className="text-xs font-black text-slate-400 uppercase tracking-widest mb-4">Nível de Permissão Fundamental</h4>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
+                <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800">
+                  <h4 className="text-xs font-bold text-slate-500 dark:text-slate-400 mb-4">Nível de Permissão Fundamental</h4>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
                     
-                    <label className={`flex items-start gap-4 p-5 rounded-2xl cursor-pointer border transition-all ${formData.nivel === 'master' ? 'bg-indigo-50/50 border-indigo-200 shadow-sm' : 'bg-white border-slate-100 hover:border-slate-200'}`}>
+                    <label className={`flex items-start gap-3.5 p-4 rounded-xl cursor-pointer border transition-colors ${formData.nivel === 'master' ? 'bg-indigo-50/70 dark:bg-indigo-950/40 border-indigo-400 dark:border-indigo-700' : 'bg-slate-50/50 dark:bg-slate-800/40 border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600'}`}>
                       <input 
                         type="radio" 
                         name="nivel" 
                         value="master" 
                         checked={formData.nivel === 'master'} 
                         onChange={() => setFormData({ ...formData, nivel: 'master', funcao_administrativa: '' })}
-                        className="mt-1 accent-indigo-600 scale-110"
+                        className="mt-1 accent-indigo-600"
                       />
                       <div>
-                        <span className="font-extrabold text-sm text-slate-800 block leading-none mb-1">Nível MASTER</span>
-                        <span className="text-xs text-slate-400 leading-tight block font-medium">Acesso total e irrestrito ao sistema. Ignora as caixas de seleção de permissão abaixo.</span>
+                        <span className="font-bold text-sm text-slate-900 dark:text-slate-100 block leading-snug mb-1">Nível MASTER</span>
+                        <span className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed block">Acesso total e irrestrito ao sistema. Ignora as caixas de seleção de permissão abaixo.</span>
                       </div>
                     </label>
 
-                    <label className={`flex items-start gap-4 p-5 rounded-2xl cursor-pointer border transition-all ${formData.nivel === 'restrito' ? 'bg-indigo-50/50 border-indigo-200 shadow-sm' : 'bg-white border-slate-100 hover:border-slate-200'}`}>
+                    <label className={`flex items-start gap-3.5 p-4 rounded-xl cursor-pointer border transition-colors ${formData.nivel === 'restrito' ? 'bg-indigo-50/70 dark:bg-indigo-950/40 border-indigo-400 dark:border-indigo-700' : 'bg-slate-50/50 dark:bg-slate-800/40 border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600'}`}>
                       <input 
                         type="radio" 
                         name="nivel" 
                         value="restrito" 
                         checked={formData.nivel === 'restrito'} 
                         onChange={() => setFormData({ ...formData, nivel: 'restrito' })}
-                        className="mt-1 accent-indigo-600 scale-110"
+                        className="mt-1 accent-indigo-600"
                       />
                       <div>
-                        <span className="font-extrabold text-sm text-slate-800 block leading-none mb-1">Nível RESTRITO (Modulado)</span>
-                        <span className="text-xs text-slate-400 leading-tight block font-medium">As restrições de menu e operações serão baseadas estritamente nas caixas de seleção marcadas abaixo.</span>
+                        <span className="font-bold text-sm text-slate-900 dark:text-slate-100 block leading-snug mb-1">Nível RESTRITO (Modulado)</span>
+                        <span className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed block">As restrições de menu e operações serão baseadas estritamente nas caixas de seleção marcadas abaixo.</span>
                       </div>
                     </label>
 
                   </div>
 
                   {formData.nivel === 'restrito' && (
-                    <div className="border-t border-slate-100 pt-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div className="border-t border-slate-100 dark:border-slate-800 pt-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
                       <div>
-                        <h5 className="text-xs font-black text-indigo-700 uppercase tracking-widest">Módulo de Governança Administrativa</h5>
-                        <p className="text-[11px] text-slate-400 mt-0.5 leading-relaxed font-bold">Importe um conjunto recomendado de permissões ao selecionar uma governança administrativa:</p>
+                        <h5 className="text-xs font-bold text-indigo-700 dark:text-indigo-400">Módulo de Governança Administrativa</h5>
+                        <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 leading-relaxed">Importe um conjunto recomendado de permissões ao selecionar uma governança administrativa:</p>
                       </div>
                       <select 
                         value={formData.funcao_administrativa}
                         onChange={(e) => handleFuncaoChange(e.target.value)}
-                        className="border border-slate-200 rounded-xl px-4 py-3 text-xs font-bold bg-slate-50 hover:bg-slate-100 text-slate-700 outline-none focus:border-indigo-500 transition-all cursor-pointer shadow-2xs"
+                        className="border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-semibold bg-slate-50/80 dark:bg-slate-800 text-slate-700 dark:text-slate-200 outline-none focus:border-indigo-500 transition-colors cursor-pointer"
                       >
                         <option value="">Nenhuma (Personalizado do Zero)</option>
                         <option value="PASTOR PRESIDENTE">Operador: Pastor Presidente / Auxiliar</option>
@@ -870,59 +868,59 @@ const ModuleUsuarios = memo(() => {
 
                 {/* Grid das Permissões (Exibido apenas em nível restrito!) */}
                 {formData.nivel === 'master' ? (
-                  <div className="bg-indigo-50 p-6 rounded-3xl border border-indigo-100 flex items-start gap-4">
-                    <Info size={24} className="text-indigo-500 shrink-0"/>
+                  <div className="bg-indigo-50/80 dark:bg-indigo-950/40 p-5 rounded-2xl border border-indigo-200/70 dark:border-indigo-800/60 flex items-start gap-3.5">
+                    <Info size={20} className="text-indigo-600 dark:text-indigo-400 shrink-0 mt-0.5"/>
                     <div>
-                      <h4 className="font-black text-indigo-800 text-sm uppercase tracking-widest mb-1">Acesso Irrestrito Ativado</h4>
-                      <p className="text-xs text-indigo-705 leading-relaxed font-semibold">Os operadores pertencentes ao nível <b>MASTER</b> têm permissão irrestrita para visualizar dados e gerir registros em todos os módulos e filiais.</p>
+                      <h4 className="font-bold text-indigo-900 dark:text-indigo-200 text-sm mb-1">Acesso Irrestrito Ativado</h4>
+                      <p className="text-xs text-indigo-800 dark:text-indigo-300 leading-relaxed">Os operadores pertencentes ao nível <strong>MASTER</strong> têm permissão irrestrita para visualizar dados e gerir registros em todos os módulos e filiais.</p>
                     </div>
                   </div>
                 ) : (
-                  <div className="space-y-6">
+                  <div className="space-y-4">
                     <div className="flex items-center gap-2">
-                      <Lock size={16} className="text-indigo-500"/>
-                      <h4 className="text-xs font-black text-slate-400 uppercase tracking-widest">Painel Modular de Permissões de Acesso (Todos os Módulos do Sistema)</h4>
+                      <Lock size={15} className="text-indigo-600 dark:text-indigo-400"/>
+                      <h4 className="text-xs font-bold text-slate-600 dark:text-slate-300">Painel Modular de Permissões de Acesso (Todos os Módulos do Sistema)</h4>
                     </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pb-8">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pb-4">
                       {CATEGORIAS_PERMISSOES.map((cat, idx) => (
-                        <div key={idx} className="bg-white p-5 rounded-3xl border border-slate-200/80 shadow-xs flex flex-col h-full hover:border-slate-300 transition-all">
-                          <div className="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
-                            <div className="flex items-center gap-3">
-                              <div className="p-2 bg-indigo-50 text-indigo-600 rounded-xl"><cat.icon size={18}/></div>
-                              <div>
-                                <h4 className="font-extrabold text-sm text-slate-800 tracking-tight">{cat.titulo}</h4>
-                                <p className="text-[10px] text-slate-500 font-medium leading-none mt-0.5">{cat.desc}</p>
+                        <div key={idx} className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 flex flex-col h-full">
+                          <div className="flex items-center justify-between mb-4 pb-3 border-b border-slate-100 dark:border-slate-800 gap-2">
+                            <div className="flex items-center gap-3 min-w-0">
+                              <div className="p-2 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 rounded-xl shrink-0"><cat.icon size={17}/></div>
+                              <div className="min-w-0">
+                                <h4 className="font-bold text-sm text-slate-900 dark:text-slate-100 tracking-tight truncate">{cat.titulo}</h4>
+                                <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5">{cat.desc}</p>
                               </div>
                             </div>
                             <div className="flex gap-1.5 shrink-0">
                               <button 
                                 type="button" 
                                 onClick={() => handleSelectAllGroup(cat)} 
-                                className="text-[10px] font-bold text-indigo-600 bg-indigo-50 hover:bg-indigo-100 px-2.5 py-1.5 rounded-lg transition-colors border border-indigo-100/30"
+                                className="text-[11px] font-semibold text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 px-2.5 py-1 rounded-lg transition-colors cursor-pointer"
                               >
                                 Tudo
                               </button>
                               <button 
                                 type="button" 
                                 onClick={() => handleClearGroup(cat)} 
-                                className="text-[10px] font-bold text-slate-500 bg-slate-100 hover:bg-slate-200 px-2.5 py-1.5 rounded-lg transition-colors border border-slate-200/30"
+                                className="text-[11px] font-semibold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 px-2.5 py-1 rounded-lg transition-colors cursor-pointer"
                               >
                                 Limpar
                               </button>
                             </div>
                           </div>
                           
-                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 flex-1">
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 flex-1">
                             {cat.opcoes.map(opt => {
                               const isChecked = formData.permissoes?.includes(opt.id);
                               return (
                                 <label 
                                   key={opt.id} 
-                                  className={`flex items-center gap-3 p-3 rounded-2xl cursor-pointer transition-all border text-slate-700 hover:text-slate-900 ${isChecked ? 'bg-indigo-50/30 border-indigo-200/70 shadow-xs' : 'bg-white border-slate-100 hover:border-slate-200/80 hover:bg-slate-50/50'}`}
+                                  className={`flex items-center gap-2.5 p-2.5 rounded-xl cursor-pointer transition-colors border ${isChecked ? 'bg-indigo-50/60 dark:bg-indigo-950/40 border-indigo-300 dark:border-indigo-700 text-slate-900 dark:text-slate-100' : 'bg-slate-50/40 dark:bg-slate-800/40 border-slate-200/80 dark:border-slate-700/80 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'}`}
                                 >
-                                  <div className={`w-5 h-5 rounded-md border flex items-center justify-center shrink-0 transition-all ${isChecked ? 'bg-indigo-600 border-indigo-600 text-white shadow-xs' : 'bg-white border-slate-300'}`}>
-                                    {isChecked && <Check size={12} strokeWidth={3}/>}
+                                  <div className={`w-4 h-4 rounded border flex items-center justify-center shrink-0 transition-colors ${isChecked ? 'bg-indigo-600 border-indigo-600 text-white' : 'bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-600'}`}>
+                                    {isChecked && <Check size={11} strokeWidth={3}/>}
                                   </div>
                                   <input 
                                     type="checkbox" 
@@ -930,7 +928,7 @@ const ModuleUsuarios = memo(() => {
                                     checked={isChecked || false}
                                     onChange={() => handleTogglePermission(opt.id)}
                                   />
-                                  <span className="text-xs font-bold leading-tight select-none">{opt.label}</span>
+                                  <span className="text-xs font-medium leading-tight select-none">{opt.label}</span>
                                 </label>
                               );
                             })}
@@ -946,11 +944,11 @@ const ModuleUsuarios = memo(() => {
             </div>
 
             {/* Modal Actions Footer */}
-            <div className="bg-white/60 backdrop-blur-md border-t border-slate-250/50 px-8 py-5 flex items-center justify-between shrink-0 rounded-b-[2.5rem]">
+            <div className="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 px-6 py-4 flex items-center justify-between shrink-0">
               <button 
                 type="button" 
                 onClick={() => setIsModalOpen(false)}
-                className="px-6 py-3.5 rounded-xl border border-slate-200 text-slate-500 hover:text-slate-700 bg-white hover:bg-slate-50 font-bold text-xs shadow-xs transition-colors cursor-pointer"
+                className="px-5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 font-semibold text-xs transition-colors cursor-pointer"
               >
                 Cancelar
               </button>
@@ -959,10 +957,10 @@ const ModuleUsuarios = memo(() => {
                 type="submit" 
                 form="operator-form"
                 disabled={isSaving}
-                className="flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs shadow-md shadow-indigo-500/20 transition-all scale-100 hover:scale-102 cursor-pointer"
+                className="flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs transition-colors cursor-pointer disabled:opacity-50"
               >
-                {isSaving ? <Loader2 size={16} className="animate-spin"/> : <Check size={16}/>} 
-                {isSaving ? 'A salvar configurações...' : 'Salvar Regras de Acesso'}
+                {isSaving ? <Loader2 size={15} className="animate-spin"/> : <Check size={15}/>} 
+                {isSaving ? 'Salvando configurações...' : 'Salvar Regras de Acesso'}
               </button>
             </div>
 

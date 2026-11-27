@@ -1047,15 +1047,15 @@ const ModuleConfiguracoesGerais = () => {
 
     return (
         <div className="h-full flex flex-col space-y-6 animate-entrance pb-12 font-sans">
-            {/* Header decorativo */}
-            <div className="flex justify-between items-center bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 rounded-[2rem] shadow-sm">
+            {/* Header */}
+            <div className="flex justify-between items-center bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 rounded-2xl shadow-sm">
                 <div className="flex items-center gap-4">
-                    <div className="p-4 bg-gradient-to-tr from-indigo-500 to-purple-600 rounded-2xl text-white shadow-lg shadow-indigo-100 dark:shadow-none">
-                        <Settings size={30} className="animate-spin duration-1000 rotate-180" style={{ animationDuration: '60s' }} />
+                    <div className="p-3.5 bg-indigo-600 rounded-xl text-white shadow-sm">
+                        <Settings size={26} />
                     </div>
                     <div>
-                        <h2 className="text-2xl font-black text-slate-800 dark:text-slate-100 tracking-tight leading-none mb-1">Configurações Gerais do Sistema</h2>
-                        <p className="text-xs text-slate-500 font-medium">Controle de identidade institucional, regras do portal, segurança em nuvem, aceleração mecânica e diagnósticos.</p>
+                        <h2 className="text-2xl font-bold text-slate-900 dark:text-slate-100 tracking-tight leading-none mb-1.5">Configurações Gerais do Sistema</h2>
+                        <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">Controle de identidade institucional, regras do portal, segurança em nuvem, aceleração mecânica e diagnósticos.</p>
                     </div>
                 </div>
             </div>
@@ -1136,79 +1136,79 @@ const ModuleConfiguracoesGerais = () => {
                     <div className="space-y-6 animate-entrance">
                         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
                             {/* Form fields */}
-                            <div className="lg:col-span-7 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-850 p-6 md:p-8 rounded-[2rem] space-y-6">
-                                <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-820 pb-4">
+                            <div className="lg:col-span-7 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 md:p-8 rounded-2xl space-y-6 shadow-sm">
+                                <div className="flex items-center justify-between border-b border-slate-200/80 dark:border-slate-800 pb-4">
                                     <div>
-                                        <h3 className="font-extrabold text-base text-slate-800 dark:text-slate-100">Cadastro de Identidade Institucional</h3>
-                                        <p className="text-xs text-slate-500">Dados fundamentais da sede que alimentam certidões, Webmail e relatórios.</p>
+                                        <h3 className="font-bold text-base text-slate-900 dark:text-slate-100">Cadastro de Identidade Institucional</h3>
+                                        <p className="text-xs text-slate-500 dark:text-slate-400">Dados fundamentais da sede que alimentam certidões, Webmail e relatórios.</p>
                                     </div>
-                                    <Globe size={22} className="text-indigo-600" />
+                                    <Globe size={20} className="text-indigo-600 dark:text-indigo-400" />
                                 </div>
 
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                     <div className="space-y-1">
-                                        <label className="text-[10px] font-black uppercase text-slate-400 block pb-1">Nome Eclesiástico</label>
+                                        <label className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 block pb-1">Nome Eclesiástico</label>
                                         <input 
                                             type="text" 
                                             value={churchName}
                                             onChange={e => setChurchName(e.target.value)}
-                                            className="w-full border-2 border-slate-250 dark:border-slate-800 bg-slate-50/20 dark:bg-slate-950 p-3 rounded-xl text-xs font-semibold focus:border-indigo-600 dark:focus:border-indigo-800 outline-none text-slate-700 dark:text-slate-300"
+                                            className="w-full border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3 rounded-xl text-xs font-semibold focus:border-indigo-500 outline-none text-slate-800 dark:text-slate-100 transition-colors"
                                         />
                                     </div>
                                     <div className="space-y-1">
-                                        <label className="text-[10px] font-black uppercase text-slate-400 block pb-1">CNPJ Oficial</label>
+                                        <label className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 block pb-1">CNPJ Oficial</label>
                                         <input 
                                             type="text" 
                                             value={churchCNPJ}
                                             onChange={e => setChurchCNPJ(e.target.value)}
                                             placeholder="Ex: 00.345.678/0001-99"
-                                            className="w-full border-2 border-slate-250 dark:border-slate-800 bg-slate-50/20 dark:bg-slate-950 p-3 rounded-xl text-xs font-semibold focus:border-indigo-600 dark:focus:border-indigo-800 outline-none text-slate-700 dark:text-slate-300"
+                                            className="w-full border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3 rounded-xl text-xs font-semibold focus:border-indigo-500 outline-none text-slate-800 dark:text-slate-100 tabular-nums transition-colors"
                                         />
                                     </div>
                                     <div className="space-y-1">
-                                        <label className="text-[10px] font-black uppercase text-slate-400 block pb-1">Telefone Principal</label>
+                                        <label className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 block pb-1">Telefone Principal</label>
                                         <input 
                                             type="text" 
                                             value={churchPhone}
                                             onChange={e => setChurchPhone(e.target.value)}
                                             placeholder="Ex: (11) 3245-6789"
-                                            className="w-full border-2 border-slate-250 dark:border-slate-800 bg-slate-50/20 dark:bg-slate-950 p-3 rounded-xl text-xs font-semibold focus:border-indigo-600 dark:focus:border-indigo-800 outline-none text-slate-700 dark:text-slate-300"
+                                            className="w-full border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3 rounded-xl text-xs font-semibold focus:border-indigo-500 outline-none text-slate-800 dark:text-slate-100 tabular-nums transition-colors"
                                         />
                                     </div>
                                     <div className="space-y-1">
-                                        <label className="text-[10px] font-black uppercase text-slate-400 block pb-1">Endereço de Matriz</label>
+                                        <label className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 block pb-1">Endereço de Matriz</label>
                                         <input 
                                             type="text" 
                                             value={churchAddress}
                                             onChange={e => setChurchAddress(e.target.value)}
-                                            className="w-full border-2 border-slate-250 dark:border-slate-800 bg-slate-50/20 dark:bg-slate-950 p-3 rounded-xl text-xs font-semibold focus:border-indigo-600 dark:focus:border-indigo-800 outline-none text-slate-700 dark:text-slate-300"
+                                            className="w-full border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3 rounded-xl text-xs font-semibold focus:border-indigo-500 outline-none text-slate-800 dark:text-slate-100 transition-colors"
                                         />
                                     </div>
                                 </div>
 
-                                <div className="border-t border-slate-100 dark:border-slate-820 my-6 pt-5 space-y-4">
-                                    <h4 className="text-xs font-black uppercase tracking-widest text-indigo-700 flex items-center gap-1">
+                                <div className="border-t border-slate-200/80 dark:border-slate-800 my-6 pt-5 space-y-4">
+                                    <h4 className="text-xs font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-400 flex items-center gap-1.5">
                                         <Globe size={13}/> Webmail & Redes Sociais
                                     </h4>
 
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                         <div className="space-y-1">
                                             <div className="flex justify-between items-center pb-1">
-                                                <label className="text-[10px] font-black uppercase text-slate-400 block">E-mail Institucional</label>
-                                                {validateEmail(globalEmail) && globalEmail ? <span className="text-[8px] bg-emerald-50 text-emerald-600 px-1.5 rounded font-bold uppercase tracking-wider">OK</span> : null}
+                                                <label className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 block">E-mail Institucional</label>
+                                                {validateEmail(globalEmail) && globalEmail ? <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold uppercase tracking-wider">Válido</span> : null}
                                             </div>
                                             <input 
                                                 type="email" 
                                                 value={globalEmail}
                                                 onChange={e => setGlobalEmail(e.target.value)}
                                                 placeholder="exemplo@igreja.org"
-                                                className="w-full border-2 border-slate-250 dark:border-slate-800 bg-slate-50/20 dark:bg-slate-950 p-3 rounded-xl text-xs font-semibold focus:border-indigo-600 dark:focus:border-indigo-800 outline-none"
+                                                className="w-full border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3 rounded-xl text-xs font-semibold text-slate-800 dark:text-slate-100 focus:border-indigo-500 outline-none transition-colors"
                                             />
                                         </div>
                                         <div className="space-y-1">
                                             <div className="flex justify-between items-center pb-1">
-                                                <label className="text-[10px] font-black uppercase text-slate-400 block">WhatsApp Oficial</label>
-                                                {validateWhatsApp(globalWhatsApp) && globalWhatsApp ? <span className="text-[8px] bg-emerald-50 text-emerald-600 px-1.5 rounded font-bold uppercase tracking-wider">Válido</span> : null}
+                                                <label className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 block">WhatsApp Oficial</label>
+                                                {validateWhatsApp(globalWhatsApp) && globalWhatsApp ? <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold uppercase tracking-wider">Válido</span> : null}
                                             </div>
                                             <input 
                                                 type="text" 
@@ -1216,64 +1216,64 @@ const ModuleConfiguracoesGerais = () => {
                                                 onChange={e => setGlobalWhatsApp(e.target.value)}
                                                 onBlur={() => setGlobalWhatsApp(formatWhatsApp(globalWhatsApp))}
                                                 placeholder="DDD + Número"
-                                                className="w-full border-2 border-slate-250 dark:border-slate-800 bg-slate-50/20 dark:bg-slate-950 p-3 rounded-xl text-xs font-semibold focus:border-indigo-600 dark:focus:border-indigo-800 outline-none font-mono"
+                                                className="w-full border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3 rounded-xl text-xs font-semibold text-slate-800 dark:text-slate-100 focus:border-indigo-500 outline-none font-mono tabular-nums transition-colors"
                                             />
                                         </div>
-                                        <div className="space-y-1 col-span-2">
-                                            <label className="text-[10px] font-black uppercase text-slate-400 block pb-1">Home URL (Site Oficial)</label>
+                                        <div className="space-y-1 md:col-span-2">
+                                            <label className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 block pb-1">Home URL (Site Oficial)</label>
                                             <input 
                                                 type="text" 
                                                 value={globalSite}
                                                 onChange={e => setGlobalSite(e.target.value)}
                                                 placeholder="www.igreja.org"
-                                                className="w-full border-2 border-slate-250 dark:border-slate-800 bg-slate-50/20 dark:bg-slate-950 p-3 rounded-xl text-xs font-semibold focus:border-indigo-600 dark:focus:border-indigo-800 outline-none"
+                                                className="w-full border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3 rounded-xl text-xs font-semibold text-slate-800 dark:text-slate-100 focus:border-indigo-500 outline-none transition-colors"
                                             />
                                         </div>
                                     </div>
 
-                                    <div className="bg-slate-50/40 dark:bg-slate-900/20 p-4 rounded-2xl border border-slate-100 dark:border-slate-800 grid grid-cols-3 gap-3">
+                                    <div className="bg-slate-50 dark:bg-slate-800/40 p-4 rounded-xl border border-slate-200/80 dark:border-slate-800 grid grid-cols-1 sm:grid-cols-3 gap-3">
                                         <div className="space-y-1">
-                                            <label className="text-[9px] font-bold uppercase text-purple-500">Instagram</label>
-                                            <input type="text" value={globalInstagram} onChange={e=>setGlobalInstagram(e.target.value)} placeholder="@usuario" className="w-full border border-slate-200 dark:border-slate-850 p-2 rounded-lg text-xs" />
+                                            <label className="text-[10px] font-bold uppercase text-purple-600 dark:text-purple-400">Instagram</label>
+                                            <input type="text" value={globalInstagram} onChange={e=>setGlobalInstagram(e.target.value)} placeholder="@usuario" className="w-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 p-2 rounded-lg text-xs outline-none focus:border-indigo-500" />
                                         </div>
                                         <div className="space-y-1">
-                                            <label className="text-[9px] font-bold uppercase text-rose-500">YouTube</label>
-                                            <input type="text" value={globalYoutube} onChange={e=>setGlobalYoutube(e.target.value)} placeholder="Canal Link" className="w-full border border-slate-200 dark:border-slate-850 p-2 rounded-lg text-xs" />
+                                            <label className="text-[10px] font-bold uppercase text-rose-600 dark:text-rose-400">YouTube</label>
+                                            <input type="text" value={globalYoutube} onChange={e=>setGlobalYoutube(e.target.value)} placeholder="Canal Link" className="w-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 p-2 rounded-lg text-xs outline-none focus:border-indigo-500" />
                                         </div>
                                         <div className="space-y-1">
-                                            <label className="text-[9px] font-bold uppercase text-blue-500">Facebook</label>
-                                            <input type="text" value={globalFacebook} onChange={e=>setGlobalFacebook(e.target.value)} placeholder="Página Link" className="w-full border border-slate-200 dark:border-slate-850 p-2 rounded-lg text-xs" />
+                                            <label className="text-[10px] font-bold uppercase text-blue-600 dark:text-blue-400">Facebook</label>
+                                            <input type="text" value={globalFacebook} onChange={e=>setGlobalFacebook(e.target.value)} placeholder="Página Link" className="w-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 p-2 rounded-lg text-xs outline-none focus:border-indigo-500" />
                                         </div>
                                     </div>
 
                                     <div className="space-y-1">
-                                        <label className="text-[10px] font-black uppercase text-slate-400 block pb-1">Chave PIX de autoatendimento</label>
+                                        <label className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 block pb-1">Chave PIX de autoatendimento</label>
                                         <input 
                                             type="text" 
                                             value={globalChavePix}
                                             onChange={e => setGlobalChavePix(e.target.value)}
                                             placeholder="Chave Aleatória ou CNPJ"
-                                            className="w-full border-2 border-slate-250 dark:border-slate-800 bg-slate-50/20 dark:bg-slate-950 p-3 rounded-xl text-xs font-mono font-bold focus:border-indigo-600 outline-none"
+                                            className="w-full border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3 rounded-xl text-xs font-mono font-bold text-slate-800 dark:text-slate-100 focus:border-indigo-500 outline-none transition-colors"
                                         />
                                     </div>
 
                                     <div className="space-y-1">
-                                        <label className="text-[10px] font-black uppercase text-slate-400 block pb-1">Aviso de Responsabilidade / Isenção Eclesiástica (Rodapé)</label>
+                                        <label className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 block pb-1">Aviso de Responsabilidade / Isenção Eclesiástica (Rodapé)</label>
                                         <textarea 
                                             value={globalAvisoLegal}
                                             onChange={e => setGlobalAvisoLegal(e.target.value)}
                                             rows={2}
-                                            className="w-full border-2 border-slate-250 dark:border-slate-800 bg-slate-50/20 dark:bg-slate-950 p-3 rounded-xl text-xs"
+                                            className="w-full border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3 rounded-xl text-xs text-slate-800 dark:text-slate-100 focus:border-indigo-500 outline-none transition-colors"
                                         />
                                     </div>
                                 </div>
 
-                                <div className="pt-4 border-t border-slate-100 dark:border-slate-800 flex justify-end">
+                                <div className="pt-4 border-t border-slate-200/80 dark:border-slate-800 flex justify-end">
                                     <button 
                                         type="button"
                                         onClick={handleSaveGlobalConfigs}
                                         disabled={isSavingGlobalConfigs}
-                                        className="px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-2 shadow"
+                                        className="px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-2 shadow-sm cursor-pointer disabled:opacity-50"
                                     >
                                         {isSavingGlobalConfigs ? <Loader2 size={14} className="animate-spin" /> : <Save size={14} />}
                                         Salvar Identidade Sede
@@ -1283,50 +1283,50 @@ const ModuleConfiguracoesGerais = () => {
 
                             {/* View real-time Mockups preview */}
                             <div className="lg:col-span-12 xl:col-span-5 space-y-6">
-                                <div className="bg-slate-50 dark:bg-slate-900 border border-slate-150 rounded-[2rem] p-6 shadow-xs space-y-5">
+                                <div className="bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm space-y-5">
                                     <div className="flex items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
-                                        <LayoutTemplate size={16} className="text-purple-650" />
-                                        <h3 className="font-extrabold text-xs uppercase tracking-wider text-slate-700 dark:text-slate-300">Prévia Visual: Informativo & Documentos</h3>
+                                        <LayoutTemplate size={16} className="text-purple-600 dark:text-purple-400" />
+                                        <h3 className="font-bold text-xs uppercase tracking-wider text-slate-700 dark:text-slate-200">Prévia Visual: Informativo & Documentos</h3>
                                     </div>
 
-                                    <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs space-y-3">
-                                        <div className="flex justify-between items-start">
+                                    <div className="bg-white dark:bg-slate-800/80 rounded-xl p-5 border border-slate-200 dark:border-slate-700 shadow-xs space-y-3">
+                                        <div className="flex justify-between items-start gap-2">
                                             <div className="space-y-0.5">
-                                                <h4 className="font-black text-xs uppercase text-slate-850 leading-none">{churchName}</h4>
-                                                <p className="text-[9px] text-indigo-600 font-extrabold uppercase">GIPP INFORMATIVO SEDE</p>
+                                                <h4 className="font-bold text-xs uppercase text-slate-900 dark:text-slate-100 leading-none">{churchName}</h4>
+                                                <p className="text-[10px] text-indigo-600 dark:text-indigo-400 font-bold uppercase">GIPP Informativo Sede</p>
                                             </div>
-                                            <span className="text-[8px] bg-indigo-50 border border-indigo-150 font-bold px-2 py-0.5 rounded text-indigo-800">DOCUMENTO OFICIAL</span>
+                                            <span className="text-[9px] bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-800 font-bold px-2 py-0.5 rounded text-indigo-700 dark:text-indigo-300 uppercase">Documento Oficial</span>
                                         </div>
 
-                                        <p className="text-[10px] text-slate-500 leading-relaxed bg-slate-50 p-3 rounded-xl border border-slate-100">
+                                        <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed bg-slate-50 dark:bg-slate-900/60 p-3 rounded-xl border border-slate-200/70 dark:border-slate-700/60">
                                             Este rodapé e cabeçalho dinâmicos são montados instantaneamente em relatórios gerais e folhas de frequência baseados nos inputs eclesiásticos inseridos à esquerda.
                                         </p>
 
-                                        <div className="pt-2 border-t border-slate-100 flex justify-between items-center text-[9px] text-slate-400 font-bold">
-                                            <span className="flex items-center gap-1"><Mail size={8}/> {globalEmail || 'vazio@igreja.org'}</span>
-                                            <span className="flex items-center gap-1"><Phone size={8}/> {globalWhatsApp || 'Sem Telefone'}</span>
+                                        <div className="pt-2 border-t border-slate-100 dark:border-slate-700/60 flex justify-between items-center text-[10px] text-slate-500 dark:text-slate-400 font-semibold">
+                                            <span className="flex items-center gap-1"><Mail size={10}/> {globalEmail || 'vazio@igreja.org'}</span>
+                                            <span className="flex items-center gap-1 tabular-nums"><Phone size={10}/> {globalWhatsApp || 'Sem Telefone'}</span>
                                         </div>
                                     </div>
 
-                                    <div className="space-y-3 bg-white p-5 rounded-2xl border border-slate-200 shadow-xs text-xs font-semibold text-slate-600">
-                                        <h4 className="text-[10px] font-black uppercase text-purple-600 tracking-wider">Configuração de Rodapé Geral</h4>
+                                    <div className="space-y-3 bg-white dark:bg-slate-800/80 p-5 rounded-xl border border-slate-200 dark:border-slate-700 shadow-xs text-xs font-semibold text-slate-700 dark:text-slate-200">
+                                        <h4 className="text-[10px] font-bold uppercase text-purple-600 dark:text-purple-400 tracking-wider">Configuração de Rodapé Geral</h4>
                                         <div className="grid grid-cols-2 gap-3 pb-3">
-                                            <label className="flex items-center gap-2"><input type="checkbox" checked={footerShowSocials} onChange={e=>setFooterShowSocials(e.target.checked)} /> Redes Sociais</label>
-                                            <label className="flex items-center gap-2"><input type="checkbox" checked={footerShowLegalNotice} onChange={e=>setFooterShowLegalNotice(e.target.checked)} /> Isenção Legal</label>
-                                            <label className="flex items-center gap-2"><input type="checkbox" checked={footerShowAddress} onChange={e=>setFooterShowAddress(e.target.checked)} /> Sede Endereço</label>
-                                            <label className="flex items-center gap-2"><input type="checkbox" checked={footerShowPix} onChange={e=>setFooterShowPix(e.target.checked)} /> Mostrar PIX</label>
+                                            <label className="flex items-center gap-2 cursor-pointer"><input type="checkbox" checked={footerShowSocials} onChange={e=>setFooterShowSocials(e.target.checked)} className="accent-indigo-600" /> Redes Sociais</label>
+                                            <label className="flex items-center gap-2 cursor-pointer"><input type="checkbox" checked={footerShowLegalNotice} onChange={e=>setFooterShowLegalNotice(e.target.checked)} className="accent-indigo-600" /> Isenção Legal</label>
+                                            <label className="flex items-center gap-2 cursor-pointer"><input type="checkbox" checked={footerShowAddress} onChange={e=>setFooterShowAddress(e.target.checked)} className="accent-indigo-600" /> Sede Endereço</label>
+                                            <label className="flex items-center gap-2 cursor-pointer"><input type="checkbox" checked={footerShowPix} onChange={e=>setFooterShowPix(e.target.checked)} className="accent-indigo-600" /> Mostrar PIX</label>
                                         </div>
-                                        <div className="border-t pt-3 flex justify-between items-center text-[10px]">
-                                            <span>Visual do Footer</span>
+                                        <div className="border-t border-slate-200/80 dark:border-slate-700 pt-3 flex justify-between items-center text-[11px]">
+                                            <span className="text-slate-600 dark:text-slate-300">Visual do Footer</span>
                                             <div className="flex gap-1">
                                                 {['glass','dark','light'].map(v => (
-                                                    <button key={v} onClick={()=>setFooterVariant(v as any)} className={`px-2 py-0.5 border text-[9px] uppercase font-black rounded ${footerVariant === v ? 'bg-indigo-600 text-white' : 'bg-slate-50'}`}>{v}</button>
+                                                    <button key={v} onClick={()=>setFooterVariant(v as any)} className={`px-2.5 py-1 border text-[10px] uppercase font-bold rounded-lg transition-colors cursor-pointer ${footerVariant === v ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-slate-50 dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}`}>{v}</button>
                                                 ))}
                                             </div>
                                         </div>
                                     </div>
 
-                                    <div className="border border-slate-200 rounded-3xl bg-slate-200/40 p-2 overflow-hidden">
+                                    <div className="border border-slate-200 dark:border-slate-700 rounded-2xl bg-slate-100 dark:bg-slate-950 p-2 overflow-hidden">
                                         <GlobalFooter 
                                             showSocials={footerShowSocials}
                                             showLegalNotice={footerShowLegalNotice}
@@ -1343,37 +1343,37 @@ const ModuleConfiguracoesGerais = () => {
 
                 {/* VISUAL & WALLPAPERS TAB */}
                 {activeTab === 'visual' && (
-                    <div className="bg-white border border-slate-200 p-6 md:p-8 rounded-[2rem] space-y-6 animate-entrance">
-                        <div className="flex items-center gap-2 border-b pb-4">
-                            <Palette size={22} className="text-indigo-600" />
+                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 md:p-8 rounded-2xl space-y-6 animate-entrance shadow-sm">
+                        <div className="flex items-center gap-3 border-b border-slate-200/80 dark:border-slate-800 pb-4">
+                            <Palette size={22} className="text-indigo-600 dark:text-indigo-400" />
                             <div>
-                                <h3 className="text-base font-black">Ambiente Visual & Wallpapers</h3>
-                                <p className="text-xs text-slate-500">Mude a atmosfera estética dos painéis administrativos escolhendo papéis de parede elegantes e intensidades.</p>
+                                <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">Ambiente Visual & Wallpapers</h3>
+                                <p className="text-xs text-slate-500 dark:text-slate-400">Mude a atmosfera estética dos painéis administrativos escolhendo papéis de parede elegantes e intensidades.</p>
                             </div>
                         </div>
 
                         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
                             <div className="lg:col-span-5 space-y-4">
-                                <h4 className="text-xs font-black uppercase tracking-wider text-slate-400">Live Feedback</h4>
-                                <div className="relative h-44 rounded-2xl overflow-hidden shadow-inner border border-slate-200 bg-slate-900 flex items-center justify-center">
+                                <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Live Feedback</h4>
+                                <div className="relative h-44 rounded-xl overflow-hidden shadow-inner border border-slate-200 dark:border-slate-800 bg-slate-900 flex items-center justify-center">
                                     {selectedWall ? (
                                         <>
                                             <div className="absolute inset-0 bg-cover bg-center transition-all duration-300" style={{ backgroundImage: `url(${selectedWall})` }} />
                                             <div className="absolute inset-0 bg-black transition-all duration-300" style={{ opacity: opacityFilter / 100 }} />
                                             <div className="relative z-10 text-center text-white bg-slate-950/80 p-4 rounded-xl backdrop-blur-md">
                                                 <p className="text-xs font-bold">Filtro de Contraste Aplicado</p>
-                                                <p className="text-[10px] text-indigo-400">Opacidade: {opacityFilter}%</p>
+                                                <p className="text-[11px] text-indigo-400 tabular-nums">Opacidade: {opacityFilter}%</p>
                                             </div>
                                         </>
                                     ) : (
-                                        <span className="text-xs text-slate-500 font-bold">Sem imagem de fundo (Cor de Fundo Padrão)</span>
+                                        <span className="text-xs text-slate-400 font-semibold">Sem imagem de fundo (Cor de Fundo Padrão)</span>
                                     )}
                                 </div>
 
                                 <div className="space-y-2">
-                                    <div className="flex justify-between items-center text-xs font-bold text-slate-500">
+                                    <div className="flex justify-between items-center text-xs font-bold text-slate-600 dark:text-slate-300">
                                         <span>Filtro Escuro / Opacidade</span>
-                                        <span>{opacityFilter}%</span>
+                                        <span className="tabular-nums">{opacityFilter}%</span>
                                     </div>
                                     <input 
                                         type="range" 
@@ -1387,21 +1387,21 @@ const ModuleConfiguracoesGerais = () => {
                                         }}
                                         className="w-full accent-indigo-600 cursor-pointer"
                                     />
-                                    <p className="text-[9px] text-slate-400 font-semibold leading-relaxed">Maior opacidade provê maior nitidez de leitura sobre as tabelas e botões brancos.</p>
+                                    <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">Maior opacidade provê maior nitidez de leitura sobre as tabelas e botões.</p>
                                 </div>
 
-                                <div className="pt-4 space-y-2 border-t">
-                                    <h5 className="text-[10px] font-black uppercase text-slate-400 pb-1">Animações das Páginas</h5>
+                                <div className="pt-4 space-y-2 border-t border-slate-200/80 dark:border-slate-800">
+                                    <h5 className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 pb-1">Animações das Páginas</h5>
                                     <div className="grid grid-cols-1 gap-2">
                                         {ANIMATION_OPTIONS.slice(0, 4).map(opt => (
                                             <button 
                                                 key={opt.id}
                                                 onClick={() => { setSelectedAnim(opt.id); handleSaveVisualConfig(selectedWall, opt.id, opacityFilter); }}
-                                                className={`p-3 border rounded-xl text-left transition-colors flex justify-between items-center ${selectedAnim === opt.id ? 'border-indigo-600 bg-indigo-50/20 text-slate-900 font-bold' : 'border-slate-205 text-slate-605'}`}
+                                                className={`p-3 border rounded-xl text-left transition-colors flex justify-between items-center cursor-pointer ${selectedAnim === opt.id ? 'border-indigo-600 bg-indigo-50/60 dark:bg-indigo-950/40 text-slate-900 dark:text-slate-100 font-bold' : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/40 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'}`}
                                             >
                                                 <div>
                                                     <p className="text-xs font-bold">{opt.name}</p>
-                                                    <p className="text-[9px] text-slate-400 font-normal leading-tight">{opt.desc}</p>
+                                                    <p className="text-[10px] text-slate-500 dark:text-slate-400 font-normal leading-tight">{opt.desc}</p>
                                                 </div>
                                             </button>
                                         ))}
@@ -1410,17 +1410,17 @@ const ModuleConfiguracoesGerais = () => {
                             </div>
 
                             <div className="lg:col-span-7 space-y-6">
-                                <h4 className="text-xs font-black uppercase tracking-wider text-slate-400">Galeria de Papéis de Parede Prediletos</h4>
+                                <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Galeria de Papéis de Parede Prediletos</h4>
                                 <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                                     {GALLERY_WALLPAPERS.map(wall => (
                                         <button 
                                             key={wall.name}
                                             onClick={() => { setSelectedWall(wall.value); handleSaveVisualConfig(wall.value, selectedAnim, opacityFilter); }}
-                                            className={`group relative h-24 rounded-xl overflow-hidden border-2 transition-transform active:scale-95 ${selectedWall === wall.value ? 'border-indigo-600 scale-95 shadow' : 'border-slate-200'}`}
+                                            className={`group relative h-24 rounded-xl overflow-hidden border-2 transition-transform active:scale-95 cursor-pointer ${selectedWall === wall.value ? 'border-indigo-600 scale-95 shadow' : 'border-slate-200 dark:border-slate-700'}`}
                                         >
                                             <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url(${wall.thumb})` }} />
                                             <div className="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-all flex items-end p-2">
-                                                <span className="text-[9px] font-bold text-white leading-none truncate w-full">{wall.name}</span>
+                                                <span className="text-[10px] font-bold text-white leading-none truncate w-full">{wall.name}</span>
                                             </div>
                                             {selectedWall === wall.value && (
                                                 <div className="absolute top-2 right-2 bg-indigo-600 text-white rounded-full p-1"><Check size={10} strokeWidth={4}/></div>
@@ -1429,27 +1429,27 @@ const ModuleConfiguracoesGerais = () => {
                                     ))}
                                 </div>
 
-                                <div className="border-t pt-5 space-y-4">
-                                    <h4 className="text-xs font-black uppercase text-slate-400">Uploader ou URL Personalizada</h4>
+                                <div className="border-t border-slate-200/80 dark:border-slate-800 pt-5 space-y-4">
+                                    <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Uploader ou URL Personalizada</h4>
                                     
-                                    <div className="flex gap-4 items-center">
-                                        <label className="px-4 py-3 border-2 border-dashed border-slate-350 hover:border-indigo-500 rounded-xl cursor-pointer text-xs font-semibold text-slate-600 flex items-center justify-center gap-1.5 transition-colors">
+                                    <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
+                                        <label className="px-4 py-3 border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-indigo-500 dark:hover:border-indigo-400 rounded-xl cursor-pointer text-xs font-semibold text-slate-600 dark:text-slate-300 flex items-center justify-center gap-1.5 transition-colors">
                                             <UploadCloud size={14}/> Carregar Imagem Local
                                             <input type="file" accept="image/*" onChange={handleVisualUpload} className="hidden" />
                                         </label>
-                                        <span className="text-slate-400 text-xs font-bold">ou</span>
+                                        <span className="text-slate-400 text-xs font-bold text-center">ou</span>
                                         <form onSubmit={handleUrlSubmit} className="flex-1 flex gap-2">
                                             <input 
                                                 type="text" 
                                                 placeholder="Link da imagem (https://...)" 
                                                 value={customUrl}
                                                 onChange={e=>setCustomUrl(e.target.value)}
-                                                className="flex-1 border p-2.5 rounded-xl text-xs outline-none focus:border-indigo-500"
+                                                className="flex-1 border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-slate-800 dark:text-slate-100 p-2.5 rounded-xl text-xs outline-none focus:border-indigo-500"
                                             />
-                                            <button type="submit" className="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold px-4 py-2 rounded-xl">Aplicar</button>
+                                            <button type="submit" className="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold px-4 py-2 rounded-xl cursor-pointer transition-colors">Aplicar</button>
                                         </form>
                                     </div>
-                                    <p className="text-[10px] text-slate-400 leading-normal font-semibold">Tamanho limite recomendado: 1MB. Utilize links estáveis para garantir renderizações offline bem-sucedidas.</p>
+                                    <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-normal">Tamanho limite recomendado: 1MB. Utilize links estáveis para garantir renderizações offline bem-sucedidas.</p>
                                 </div>
                             </div>
                         </div>
@@ -1458,47 +1458,47 @@ const ModuleConfiguracoesGerais = () => {
 
                 {/* BACKUPS & HISTORY COCKPIT */}
                 {activeTab === 'backup' && (
-                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 animate-entrance text-slate-800">
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 animate-entrance text-slate-800 dark:text-slate-100">
                         {/* Control panel for export/import */}
-                        <div className="lg:col-span-5 bg-white border border-slate-205 p-6 md:p-8 rounded-[2rem] gap-6 flex flex-col justify-between">
+                        <div className="lg:col-span-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 md:p-8 rounded-2xl gap-6 flex flex-col justify-between shadow-sm">
                             <div className="space-y-6">
-                                <div className="flex items-center gap-2 pb-4 border-b">
-                                    <Database size={22} className="text-indigo-600" />
+                                <div className="flex items-center gap-3 pb-4 border-b border-slate-200/80 dark:border-slate-800">
+                                    <Database size={22} className="text-indigo-600 dark:text-indigo-400" />
                                     <div>
-                                        <h3 className="text-base font-black">Exportador Local & Cloud Nuvem</h3>
-                                        <p className="text-xs text-slate-500 font-medium">Pontos de restauração físicos e lógicas de exportação JSON.</p>
+                                        <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">Exportador Local & Cloud Nuvem</h3>
+                                        <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">Pontos de restauração físicos e lógicas de exportação JSON.</p>
                                     </div>
                                 </div>
 
-                                <div className="space-y-3 bg-indigo-50/20 p-5 rounded-2xl border border-indigo-100 text-xs font-semibold text-indigo-950">
-                                    <p className="font-bold uppercase tracking-wider text-indigo-700 flex items-center gap-1">💡 DICA DE SEGURANÇA</p>
+                                <div className="space-y-2 bg-indigo-50/60 dark:bg-indigo-950/30 p-4 rounded-xl border border-indigo-200/70 dark:border-indigo-800/60 text-xs text-indigo-950 dark:text-indigo-200">
+                                    <p className="font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-300 text-[11px]">Dica de Segurança</p>
                                     <p className="leading-relaxed">Sistemas em nuvem sofrem sincronismo automático. Contudo, é uma melhor prática fazer o download mensal de seus dados estruturados (ZIP ou JSON) e arquivar em HD externo seguro.</p>
                                 </div>
 
                                 <div className="space-y-3">
-                                    <h4 className="text-xs font-black uppercase text-slate-400 pb-1">Exportador Estruturado Local</h4>
+                                    <h4 className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 pb-1">Exportador Estruturado Local</h4>
                                     <button 
                                         onClick={() => { startExport(); addToast("Exportando arquivo JSON...", 'info'); }}
-                                        className="w-full flex items-center justify-center gap-2 py-4 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-extrabold tracking-wider uppercase shadow active:scale-95 transition-all cursor-pointer"
+                                        className="w-full flex items-center justify-center gap-2 py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold tracking-wider uppercase shadow-sm active:scale-[0.99] transition-all cursor-pointer"
                                     >
                                         <DownloadCloud size={14}/> Fazer Download de Backup Completo 
                                     </button>
                                 </div>
 
-                                <div className="space-y-2 border-t pt-5">
-                                    <h4 className="text-xs font-black uppercase text-slate-400 pb-1">Restaurar Ficheiro Local (Importar JSON)</h4>
-                                    <label className="w-full flex items-center justify-center gap-2 py-3.5 border-2 border-dashed border-slate-300 hover:border-indigo-600 hover:bg-slate-50/50 rounded-xl text-xs font-extrabold text-slate-600 transition-colors uppercase cursor-pointer">
+                                <div className="space-y-2 border-t border-slate-200/80 dark:border-slate-800 pt-5">
+                                    <h4 className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 pb-1">Restaurar Ficheiro Local (Importar JSON)</h4>
+                                    <label className="w-full flex items-center justify-center gap-2 py-3.5 border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-indigo-500 dark:hover:border-indigo-400 hover:bg-slate-50 dark:hover:bg-slate-800/50 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 transition-colors uppercase cursor-pointer">
                                         <UploadCloud size={14}/> Enviar Arquivo de Backup (.json)
                                         <input type="file" accept=".json" onChange={handleImportRequest} className="hidden" />
                                     </label>
                                 </div>
                             </div>
 
-                            <div className="pt-6 border-t">
+                            <div className="pt-6 border-t border-slate-200/80 dark:border-slate-800">
                                 <button 
                                     onClick={handleCreateCloudBackup}
                                     disabled={creatingCloud}
-                                    className="w-full flex items-center justify-center gap-2 py-4 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-black tracking-wider uppercase transition-all shadow"
+                                    className="w-full flex items-center justify-center gap-2 py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold tracking-wider uppercase transition-all shadow-sm cursor-pointer disabled:opacity-50"
                                 >
                                     {creatingCloud ? <Loader2 size={14} className="animate-spin" /> : <Database size={14} />}
                                     Criar Novo Checkpoint em Nuvem
@@ -1507,66 +1507,68 @@ const ModuleConfiguracoesGerais = () => {
                         </div>
 
                         {/* Cloud History Point */}
-                        <div className="lg:col-span-7 bg-white border border-slate-205 p-6 md:p-8 rounded-[2rem] space-y-6">
-                            <div className="flex items-center justify-between border-b pb-4">
-                                <h3 className="text-xs font-black uppercase tracking-wider text-slate-400">Pontos de Recuperação no Google Firestore</h3>
-                                <button onClick={fetchCloudBackups} disabled={loadingCloud} className="text-indigo-600 hover:text-indigo-800 p-2 text-xs font-extrabold uppercase flex items-center gap-1 border rounded-lg bg-indigo-50/30">
+                        <div className="lg:col-span-7 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 md:p-8 rounded-2xl space-y-6 shadow-sm">
+                            <div className="flex items-center justify-between border-b border-slate-200/80 dark:border-slate-800 pb-4">
+                                <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Pontos de Recuperação no Google Firestore</h3>
+                                <button onClick={fetchCloudBackups} disabled={loadingCloud} className="text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-300 px-3 py-1.5 text-xs font-bold uppercase flex items-center gap-1.5 border border-indigo-200 dark:border-indigo-800/60 rounded-lg bg-indigo-50/50 dark:bg-indigo-950/30 cursor-pointer transition-colors">
                                     <RefreshCw size={12} className={loadingCloud ? 'animate-spin' : ''}/> Atualizar Fila
                                 </button>
                             </div>
 
                             {restoringCloud && (
-                                <div className="bg-rose-50 border border-rose-200 p-6 rounded-2xl space-y-3 text-center">
-                                    <Loader2 className="animate-spin text-rose-600 mx-auto" size={32}/>
-                                    <p className="text-xs font-black text-rose-900 uppercase tracking-widest animate-pulse">Sobrescrevendo tabelas e indices no Firestore... {restoreCloudProgress}%</p>
-                                    <div className="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+                                <div className="bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/60 p-6 rounded-xl space-y-3 text-center">
+                                    <Loader2 className="animate-spin text-rose-600 dark:text-rose-400 mx-auto" size={30}/>
+                                    <p className="text-xs font-bold text-rose-900 dark:text-rose-200 uppercase tracking-wider tabular-nums">Sobrescrevendo tabelas e índices no Firestore... {restoreCloudProgress}%</p>
+                                    <div className="w-full bg-slate-200 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
                                         <div className="bg-rose-600 h-full transition-all duration-300" style={{ width: `${restoreCloudProgress}%` }} />
                                     </div>
                                 </div>
                             )}
 
                             {loadingCloud && !restoringCloud && (
-                                <div className="h-60 flex flex-col items-center justify-center space-y-2 text-slate-400">
-                                    <Loader2 size={36} className="animate-spin text-indigo-600" />
-                                    <span className="text-xs font-bold leading-none uppercase tracking-wider animate-pulse">Buscando backups operacionais...</span>
+                                <div className="h-60 flex flex-col items-center justify-center space-y-2 text-slate-500 dark:text-slate-400">
+                                    <Loader2 size={32} className="animate-spin text-indigo-600 dark:text-indigo-400" />
+                                    <span className="text-xs font-bold uppercase tracking-wider">Buscando backups operacionais...</span>
                                 </div>
                             )}
 
                             {!loadingCloud && cloudBackups.length === 0 && (
-                                <div className="h-60 border border-dashed rounded-2xl flex flex-col items-center justify-center text-slate-400 space-y-2">
-                                    <Database size={36} className="text-slate-300" />
-                                    <span className="text-xs font-bold">Nenhum ponto registrado. Crie o primeiro ao lado!</span>
+                                <div className="h-60 border border-dashed border-slate-300 dark:border-slate-700 rounded-xl flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 space-y-2">
+                                    <Database size={32} className="text-slate-400 dark:text-slate-600" />
+                                    <span className="text-xs font-semibold">Nenhum ponto registrado. Crie o primeiro ao lado!</span>
                                 </div>
                             )}
 
                             {!loadingCloud && cloudBackups.length > 0 && (
                                 <div className="space-y-3 max-h-[450px] overflow-y-auto custom-scrollbar">
                                     {cloudBackups.map(b => (
-                                        <div key={b.id} className="p-4 border rounded-2xl bg-slate-50/50 hover:bg-white transition-all space-y-2 flex justify-between items-center group relative border-slate-200">
+                                        <div key={b.id} className="p-4 border border-slate-200 dark:border-slate-800 rounded-xl bg-slate-50/70 dark:bg-slate-800/40 hover:bg-white dark:hover:bg-slate-800/80 transition-all flex flex-col sm:flex-row justify-between sm:items-center gap-3">
                                             <div className="space-y-1">
-                                                <div className="flex items-center gap-2">
-                                                    <span className="text-xs font-black text-slate-750 font-mono">
+                                                <div className="flex flex-wrap items-center gap-2 text-xs">
+                                                    <span className="font-bold text-slate-800 dark:text-slate-100 font-mono tabular-nums">
                                                         {new Date(b.data_criacao).toLocaleDateString('pt-BR')} {new Date(b.data_criacao).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}
                                                     </span>
-                                                    <span className="text-[8px] bg-slate-200 font-bold px-1.5 py-0.5 rounded uppercase">{b.tipo}</span>
-                                                    <span className="text-[10px] text-indigo-600 font-bold font-mono">Size: {b.tamanho_kb} KB</span>
+                                                    <span className="text-slate-400">·</span>
+                                                    <span className="text-[10px] text-slate-600 dark:text-slate-300 font-bold uppercase">{b.tipo}</span>
+                                                    <span className="text-slate-400">·</span>
+                                                    <span className="text-[11px] text-indigo-600 dark:text-indigo-400 font-bold font-mono tabular-nums">{b.tamanho_kb} KB</span>
                                                 </div>
-                                                <p className="text-[11px] text-slate-500 font-semibold leading-relaxed max-w-md">{b.observacao}</p>
-                                                <p className="text-[9px] text-slate-400 font-semibold leading-none">Criado por: <b>{b.responsavel}</b></p>
+                                                <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed max-w-md">{b.observacao}</p>
+                                                <p className="text-[10px] text-slate-500 dark:text-slate-400">Criado por: <strong className="text-slate-700 dark:text-slate-200">{b.responsavel}</strong></p>
                                             </div>
 
-                                            <div className="flex gap-2">
+                                            <div className="flex gap-2 shrink-0">
                                                 <button 
                                                     onClick={() => handleRestoreCloudBackup(b)}
-                                                    className="px-3.5 py-2 bg-rose-50 text-rose-700 hover:bg-rose-600 hover:text-white rounded-lg text-[10px] font-black uppercase tracking-wider border border-rose-200 transition-all cursor-pointer"
+                                                    className="px-3.5 py-2 bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 hover:bg-rose-600 hover:text-white dark:hover:bg-rose-600 dark:hover:text-white rounded-lg text-[10px] font-bold uppercase tracking-wider border border-rose-200 dark:border-rose-800/60 transition-all cursor-pointer"
                                                 >
                                                     Aplicar Restauração
                                                 </button>
                                                 <button 
                                                     onClick={() => handleDeleteCloudBackup(b.id)}
-                                                    className="p-2 border border-slate-200 rounded-lg text-slate-400 hover:text-rose-500 hover:border-rose-100 bg-white"
+                                                    className="p-2 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-500 dark:text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 hover:border-rose-200 dark:hover:border-rose-800 bg-white dark:bg-slate-900 cursor-pointer transition-colors"
                                                 >
-                                                    <Trash2 size={13}/>
+                                                    <Trash2 size={14}/>
                                                 </button>
                                             </div>
                                         </div>
@@ -1579,21 +1581,21 @@ const ModuleConfiguracoesGerais = () => {
 
                 {/* MEMBER PORTAL & CONTROLS PERMISSIONS */}
                 {activeTab === 'portal' && (
-                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 animate-entrance text-slate-800">
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 animate-entrance text-slate-800 dark:text-slate-100">
                         {/* Selector role */}
-                        <div className="lg:col-span-5 bg-white border border-slate-205 p-6 md:p-8 rounded-[2rem] space-y-6">
-                            <div className="flex items-center gap-2 pb-4 border-b">
-                                <ShieldCheck size={22} className="text-indigo-600" />
+                        <div className="lg:col-span-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 md:p-8 rounded-2xl space-y-6 shadow-sm">
+                            <div className="flex items-center gap-3 pb-4 border-b border-slate-200/80 dark:border-slate-800">
+                                <ShieldCheck size={22} className="text-indigo-600 dark:text-indigo-400" />
                                 <div>
-                                    <h3 className="text-base font-black">Permissões de Acesso do Portal</h3>
-                                    <p className="text-xs text-slate-500">Mapeie módulos visíveis aos membros de acordo com seu cargo.</p>
+                                    <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">Permissões de Acesso do Portal</h3>
+                                    <p className="text-xs text-slate-500 dark:text-slate-400">Mapeie módulos visíveis aos membros de acordo com seu cargo.</p>
                                 </div>
                             </div>
 
-                            <div className="p-4 bg-emerald-50 border border-emerald-100 rounded-2xl flex items-center justify-between gap-4">
+                            <div className="p-4 bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/60 rounded-xl flex items-center justify-between gap-4">
                                 <div className="space-y-1">
-                                    <h4 className="text-xs font-black text-emerald-800 uppercase tracking-wider">Login Automático</h4>
-                                    <p className="text-[10px] text-emerald-600 font-medium">Lembrar o último acesso e logar diretamente.</p>
+                                    <h4 className="text-xs font-bold text-emerald-800 dark:text-emerald-300 uppercase tracking-wider">Login Automático</h4>
+                                    <p className="text-[11px] text-emerald-700 dark:text-emerald-400 font-medium">Lembrar o último acesso e logar diretamente.</p>
                                 </div>
                                 <label className="relative inline-flex items-center cursor-pointer">
                                     <input type="checkbox" className="sr-only peer" checked={memberAutoLogin} onChange={async (e) => {
@@ -1613,9 +1615,9 @@ const ModuleConfiguracoesGerais = () => {
                             </div>
 
                             <div className="space-y-2">
-                                <label className="text-xs font-black uppercase text-slate-400 tracking-wider">Selecione o Cargo Eclesiástico:</label>
+                                <label className="text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400 tracking-wider">Selecione o Cargo Eclesiástico:</label>
                                 <select 
-                                    className="w-full border-2 border-slate-200 focus:border-indigo-600 bg-slate-50/50 hover:bg-slate-55 p-3.5 rounded-2xl text-xs font-bold text-slate-700 capitalize"
+                                    className="w-full border border-slate-200 dark:border-slate-700 focus:border-indigo-500 bg-slate-50 dark:bg-slate-800/60 p-3 rounded-xl text-xs font-bold text-slate-800 dark:text-slate-100 capitalize outline-none transition-colors"
                                     value={selectedRoleForPortal}
                                     onChange={e=>setSelectedRoleForPortal(e.target.value)}
                                 >
@@ -1625,22 +1627,22 @@ const ModuleConfiguracoesGerais = () => {
                                 </select>
                             </div>
 
-                            <div className="p-4 bg-slate-50 border border-slate-100 rounded-2xl space-y-2 text-xs font-semibold leading-relaxed">
-                                <p className="text-indigo-750 font-bold uppercase tracking-wider text-[10px]">💡 COMO FUNCIONA</p>
-                                <p className="text-slate-550 leading-relaxed font-sans text-[11px]">Marque ou desmarque as áreas mostradas no Cockpit do Membro. Uma vez salvos, as novas diretrizes se aplicam instantaneamente.</p>
+                            <div className="p-4 bg-slate-50 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-700/60 rounded-xl space-y-1.5 text-xs leading-relaxed">
+                                <p className="text-indigo-700 dark:text-indigo-400 font-bold uppercase tracking-wider text-[10px]">Como Funciona</p>
+                                <p className="text-slate-600 dark:text-slate-300 text-[11px]">Marque ou desmarque as áreas mostradas no Cockpit do Membro. Uma vez salvos, as novas diretrizes se aplicam instantaneamente.</p>
                             </div>
 
                             <div className="flex gap-2">
                                 <button 
                                     onClick={() => setSelectedPortalFeatures(DEFAULT_PORTAL_PERMISSIONS[selectedRoleForPortal] || [])}
-                                    className="flex-1 py-3 text-center border-2 border-slate-200 hover:border-slate-300 rounded-xl text-xs font-black uppercase text-slate-600 transition-colors"
+                                    className="flex-1 py-3 text-center border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-xl text-xs font-bold uppercase text-slate-600 dark:text-slate-300 transition-colors cursor-pointer"
                                 >
                                     Restaurar Padrão
                                 </button>
                                 <button 
                                     onClick={handleSavePortalConfig}
                                     disabled={isSavingPortalConfig}
-                                    className="flex-1 py-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-black uppercase transition-all flex items-center justify-center gap-2 shadow"
+                                    className="flex-1 py-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold uppercase transition-all flex items-center justify-center gap-2 shadow-sm cursor-pointer disabled:opacity-50"
                                 >
                                     {isSavingPortalConfig ? <Loader2 size={12} className="animate-spin" /> : <Save size={12} />}
                                     Salvar Ajustes
@@ -1649,58 +1651,58 @@ const ModuleConfiguracoesGerais = () => {
                         </div>
 
                         {/* Modules toggles list */}
-                        <div className="lg:col-span-7 bg-white border border-slate-205 p-6 md:p-8 rounded-[2rem] space-y-6">
-                            <h3 className="text-xs font-black uppercase tracking-wider text-slate-400">Checkbox de Módulos Visíveis - Portal ({selectedRoleForPortal.toLowerCase()})</h3>
+                        <div className="lg:col-span-7 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 md:p-8 rounded-2xl space-y-6 shadow-sm">
+                            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Módulos Visíveis — Portal ({selectedRoleForPortal.toLowerCase()})</h3>
                             
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-3 max-h-[360px] overflow-y-auto custom-scrollbar pr-2">
                                 {PORTAL_MODULES.map(f => (
                                     <button 
                                         key={f.id}
                                         onClick={() => handleTogglePortalFeature(f.id)}
-                                        className={`p-3.5 border rounded-2xl text-left transition-colors flex justify-between items-start ${selectedPortalFeatures.includes(f.id) ? 'border-indigo-600 bg-indigo-50/15 text-slate-900 font-bold shadow-xs' : 'border-slate-200 bg-white hover:bg-slate-50'}`}
+                                        className={`p-3.5 border rounded-xl text-left transition-colors flex justify-between items-start cursor-pointer ${selectedPortalFeatures.includes(f.id) ? 'border-indigo-600 bg-indigo-50/50 dark:bg-indigo-950/35 text-slate-900 dark:text-slate-100 font-bold shadow-xs' : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-800/30 hover:bg-slate-50 dark:hover:bg-slate-800/60 text-slate-700 dark:text-slate-300'}`}
                                     >
                                         <div className="space-y-0.5 pr-2">
-                                            <p className="text-xs font-extrabold flex items-center gap-1.5">
-                                                <span className={`${selectedPortalFeatures.includes(f.id) ? 'text-indigo-600' : 'text-slate-400'}`}>✓</span>
+                                            <p className="text-xs font-bold flex items-center gap-1.5">
+                                                <span className={`${selectedPortalFeatures.includes(f.id) ? 'text-indigo-600 dark:text-indigo-400' : 'text-slate-400 dark:text-slate-600'}`}>✓</span>
                                                 {f.label}
                                             </p>
-                                            <p className="text-[10px] text-slate-400 font-medium leading-relaxed font-sans">{f.desc}</p>
+                                            <p className="text-[11px] text-slate-500 dark:text-slate-400 font-normal leading-relaxed">{f.desc}</p>
                                         </div>
                                     </button>
                                 ))}
                             </div>
 
                             {/* Extra modules setups */}
-                            <div className="border-t pt-5 space-y-4">
-                                <h3 className="text-xs font-black uppercase tracking-wider text-slate-400">Requisitos Eclesiásticos Extras</h3>
+                            <div className="border-t border-slate-200/80 dark:border-slate-800 pt-5 space-y-4">
+                                <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Requisitos Eclesiásticos Extras</h3>
                                 <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                                    <div className="space-y-1">
-                                        <label className="text-[9px] font-bold text-slate-500 uppercase block">Acesso Salinha Kids (Cargos)</label>
-                                        <div className="max-h-24 overflow-y-auto p-2 border rounded-xl bg-slate-50 text-[10px]">
+                                    <div className="space-y-1.5">
+                                        <label className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase block">Acesso Salinha Kids (Cargos)</label>
+                                        <div className="max-h-28 overflow-y-auto p-2.5 border border-slate-200 dark:border-slate-700 rounded-xl bg-slate-50 dark:bg-slate-800/50 text-[11px] text-slate-700 dark:text-slate-300 space-y-1">
                                             {DEFAULT_SALINHA_KIDS_LEADERSHIP_ROLES.map(role => (
-                                                <label key={role} className="flex items-center gap-1.5 py-0.5"><input type="checkbox" checked={salinhaKidsLideresCargos.includes(role)} onChange={()=>handleToggleSalinhaRole(role)} /> {role.toLowerCase()}</label>
+                                                <label key={role} className="flex items-center gap-1.5 py-0.5 cursor-pointer capitalize"><input type="checkbox" checked={salinhaKidsLideresCargos.includes(role)} onChange={()=>handleToggleSalinhaRole(role)} className="accent-indigo-600" /> {role.toLowerCase()}</label>
                                             ))}
                                         </div>
                                     </div>
-                                    <div className="space-y-1">
-                                        <label className="text-[9px] font-bold text-slate-500 uppercase block">Portal do Pastor (Cargos)</label>
-                                        <div className="max-h-24 overflow-y-auto p-2 border rounded-xl bg-slate-50 text-[10px]">
+                                    <div className="space-y-1.5">
+                                        <label className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase block">Portal do Pastor (Cargos)</label>
+                                        <div className="max-h-28 overflow-y-auto p-2.5 border border-slate-200 dark:border-slate-700 rounded-xl bg-slate-50 dark:bg-slate-800/50 text-[11px] text-slate-700 dark:text-slate-300 space-y-1">
                                             {DEFAULT_PORTAL_PERMISSIONS && Object.keys(DEFAULT_PORTAL_PERMISSIONS).slice(0, 8).map(role => (
-                                                <label key={role} className="flex items-center gap-1.5 py-0.5"><input type="checkbox" checked={portalPastorLideresCargos.includes(role)} onChange={()=>handleTogglePastorRole(role)} /> {role.toLowerCase()}</label>
+                                                <label key={role} className="flex items-center gap-1.5 py-0.5 cursor-pointer capitalize"><input type="checkbox" checked={portalPastorLideresCargos.includes(role)} onChange={()=>handleTogglePastorRole(role)} className="accent-indigo-600" /> {role.toLowerCase()}</label>
                                             ))}
                                         </div>
                                     </div>
-                                    <div className="space-y-1">
-                                        <label className="text-[9px] font-bold text-slate-500 uppercase block">Portal do Tesoureiro</label>
-                                        <div className="max-h-24 overflow-y-auto p-2 border rounded-xl bg-slate-50 text-[10px]">
+                                    <div className="space-y-1.5">
+                                        <label className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase block">Portal do Tesoureiro</label>
+                                        <div className="max-h-28 overflow-y-auto p-2.5 border border-slate-200 dark:border-slate-700 rounded-xl bg-slate-50 dark:bg-slate-800/50 text-[11px] text-slate-700 dark:text-slate-300 space-y-1">
                                             {DEFAULT_PORTAL_TESOUREIRO_ROLES.map(role => (
-                                                <label key={role} className="flex items-center gap-1.5 py-0.5"><input type="checkbox" checked={portalTesoureiroLideresCargos.includes(role)} onChange={()=>handleToggleTesoureiroRole(role)} /> {role.toLowerCase()}</label>
+                                                <label key={role} className="flex items-center gap-1.5 py-0.5 cursor-pointer capitalize"><input type="checkbox" checked={portalTesoureiroLideresCargos.includes(role)} onChange={()=>handleToggleTesoureiroRole(role)} className="accent-indigo-600" /> {role.toLowerCase()}</label>
                                             ))}
                                         </div>
                                     </div>
                                 </div>
                                 <div className="flex justify-end pt-2">
-                                    <button onClick={handleSaveExtraModulesConfig} disabled={isSavingExtraModulesConfig} className="bg-slate-800 hover:bg-slate-900 text-white text-[10px] font-black px-4 py-2.5 rounded-xl uppercase flex items-center gap-1.5">
+                                    <button onClick={handleSaveExtraModulesConfig} disabled={isSavingExtraModulesConfig} className="bg-slate-800 hover:bg-slate-900 dark:bg-indigo-600 dark:hover:bg-indigo-700 text-white text-[11px] font-bold px-4 py-2.5 rounded-xl uppercase flex items-center gap-1.5 cursor-pointer transition-colors disabled:opacity-50">
                                         {isSavingExtraModulesConfig ? <Loader2 size={12} className="animate-spin"/> : <Save size={12}/>}
                                         Persistir Cargos Administrativos
                                     </button>
@@ -1714,28 +1716,28 @@ const ModuleConfiguracoesGerais = () => {
                 {activeTab === 'notificacoes' && (
                     <div className="space-y-6 animate-entrance max-w-4xl">
                         {/* 1. eSocial / FCM Push Notifications Card */}
-                        <div className="bg-white border border-slate-200 p-6 md:p-8 rounded-[2rem] space-y-6 shadow-sm">
-                            <div className="flex items-center gap-2 pb-4 border-b">
-                                <Bell size={22} className="text-indigo-600" />
+                        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 md:p-8 rounded-2xl space-y-6 shadow-sm">
+                            <div className="flex items-center gap-3 pb-4 border-b border-slate-200/80 dark:border-slate-800">
+                                <Bell size={22} className="text-indigo-600 dark:text-indigo-400" />
                                 <div>
-                                    <h3 className="text-base font-black font-[Outfit]">Notificações Push em Nuvem (eSocial GIPP)</h3>
-                                    <p className="text-xs text-slate-500">Mantenha toda a igreja informada via feeds em tempo real enviados diretamente dos servidores.</p>
+                                    <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">Notificações Push em Nuvem (eSocial GIPP)</h3>
+                                    <p className="text-xs text-slate-500 dark:text-slate-400">Mantenha toda a igreja informada via feeds em tempo real enviados diretamente dos servidores.</p>
                                 </div>
                             </div>
 
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                <div className="bg-slate-50/50 p-5 rounded-2xl border border-slate-100 flex flex-col justify-between">
+                                <div className="bg-slate-50 dark:bg-slate-800/50 p-5 rounded-xl border border-slate-200/70 dark:border-slate-700/60 flex flex-col justify-between">
                                     <div className="space-y-3">
-                                        <h4 className="text-xs font-black uppercase text-slate-400 tracking-wider">Canal de Escuta Remota</h4>
+                                        <h4 className="text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400 tracking-wider">Canal de Escuta Remota</h4>
                                         <div className="flex items-center justify-between">
-                                            <span className="text-xs font-bold text-slate-600">Permissão de S.O.:</span>
-                                            <span className={`text-[10px] uppercase font-black px-2 py-0.5 rounded border ${fcmPermission === 'granted' ? 'bg-emerald-50 text-emerald-600 border-emerald-200' : 'bg-amber-50 text-amber-600 border-amber-200'}`}>
+                                            <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">Permissão de S.O.:</span>
+                                            <span className={`text-[10px] uppercase font-bold px-2 py-0.5 rounded border ${fcmPermission === 'granted' ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800' : 'bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-800'}`}>
                                                 {fcmPermission || 'Sem Registro'}
                                             </span>
                                         </div>
                                         <div className="flex items-center justify-between">
-                                            <span className="text-xs font-bold text-slate-600">Estado na Nuvem:</span>
-                                            <span className={`text-[10px] uppercase font-black px-2 py-0.5 rounded border ${fcmStatus === 'subscribed' ? 'bg-indigo-50 text-indigo-600 border-indigo-200' : 'bg-slate-100 text-slate-500'}`}>
+                                            <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">Estado na Nuvem:</span>
+                                            <span className={`text-[10px] uppercase font-bold px-2 py-0.5 rounded border ${fcmStatus === 'subscribed' ? 'bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 border-indigo-200 dark:border-indigo-800' : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border-slate-200 dark:border-slate-700'}`}>
                                                 {fcmStatus || 'Inativo'}
                                             </span>
                                         </div>
@@ -1743,58 +1745,58 @@ const ModuleConfiguracoesGerais = () => {
 
                                     <button 
                                         onClick={requestFcmPermission}
-                                        className="w-full mt-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-black tracking-wider uppercase shadow transition-all cursor-pointer"
+                                        className="w-full mt-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold tracking-wider uppercase shadow-sm transition-all cursor-pointer"
                                     >
                                         Solicitar Token Push GIPP
                                     </button>
                                 </div>
 
                                 <div className="space-y-4">
-                                    <h4 className="text-xs font-black uppercase text-slate-400 tracking-wider">Token de Registro do Navegador</h4>
-                                    <div className="bg-slate-100 p-4 rounded-xl border border-slate-150 font-mono text-[10px] break-all group relative max-h-24 overflow-y-auto">
+                                    <h4 className="text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400 tracking-wider">Token de Registro do Navegador</h4>
+                                    <div className="bg-slate-100 dark:bg-slate-800/70 p-4 rounded-xl border border-slate-200 dark:border-slate-700 font-mono text-[10px] break-all group relative max-h-24 overflow-y-auto">
                                         {fcmToken ? (
                                             <>
-                                                <p className="text-slate-600 select-all leading-tight">{fcmToken}</p>
+                                                <p className="text-slate-700 dark:text-slate-300 select-all leading-tight">{fcmToken}</p>
                                                 <button 
                                                     onClick={() => { navigator.clipboard.writeText(fcmToken); addToast("Token copiado!", "success"); }}
-                                                    className="absolute top-2 right-2 bg-white border text-[8px] font-black uppercase px-2 py-0.5 rounded shadow cursor-pointer"
+                                                    className="absolute top-2 right-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-[9px] font-bold uppercase px-2 py-0.5 rounded shadow-xs cursor-pointer"
                                                 >
                                                     Copiar
                                                 </button>
                                             </>
                                         ) : (
-                                            <span className="text-slate-400 italic">// Nenhum token push corporativo registrado para este dispositivo.</span>
+                                            <span className="text-slate-500 dark:text-slate-400 italic">Nenhum token push corporativo registrado para este dispositivo.</span>
                                         )}
                                     </div>
-                                    <p className="text-[10px] text-slate-450 leading-relaxed font-semibold">Qualquer atualização de escala ou informativo institucional envia sinais eletrônicos automáticos via Google Cloud Messaging.</p>
+                                    <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">Qualquer atualização de escala ou informativo institucional envia sinais eletrônicos automáticos via Google Cloud Messaging.</p>
                                 </div>
                             </div>
                         </div>
 
                         {/* 2. LOCAL BROWSER NOTIFICATIONS & SCHEDULING CARD */}
-                        <div className="bg-white border border-slate-200 p-6 md:p-8 rounded-[2rem] space-y-6 shadow-sm">
-                            <div className="flex items-center gap-2 pb-4 border-b">
-                                <Sparkles size={22} className="text-indigo-600" />
+                        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 md:p-8 rounded-2xl space-y-6 shadow-sm">
+                            <div className="flex items-center gap-3 pb-4 border-b border-slate-200/80 dark:border-slate-800">
+                                <Sparkles size={22} className="text-indigo-600 dark:text-indigo-400" />
                                 <div>
-                                    <h3 className="text-base font-black font-[Outfit]">Configuração de Notificações Push Locais</h3>
-                                    <p className="text-xs text-slate-500">Ative e configure alertas locais emitidos diretamente do seu navegador para monitorar escalas de serviço e a agenda litúrgica.</p>
+                                    <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">Configuração de Notificações Push Locais</h3>
+                                    <p className="text-xs text-slate-500 dark:text-slate-400">Ative e configure alertas locais emitidos diretamente do seu navegador para monitorar escalas de serviço e a agenda litúrgica.</p>
                                 </div>
                             </div>
 
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                                 {/* Left: Activation & Config Toggles */}
                                 <div className="space-y-5">
-                                    <div className="bg-slate-50/50 p-5 rounded-2xl border border-slate-150 space-y-4">
-                                        <h4 className="text-xs font-black uppercase text-slate-400 tracking-wider">Permissão de Notificação Local</h4>
+                                    <div className="bg-slate-50 dark:bg-slate-800/50 p-5 rounded-xl border border-slate-200/70 dark:border-slate-700/60 space-y-4">
+                                        <h4 className="text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400 tracking-wider">Permissão de Notificação Local</h4>
                                         <div className="flex items-center justify-between">
-                                            <span className="text-xs font-bold text-slate-600">Notificações Locais:</span>
-                                            <span className={`text-[10px] uppercase font-black px-2.5 py-1 rounded-full border ${localNotifPermission === 'granted' && localNotifEnabled ? 'bg-emerald-50 text-emerald-600 border-emerald-200' : 'bg-slate-100 text-slate-500 border-slate-200'}`}>
+                                            <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">Notificações Locais:</span>
+                                            <span className={`text-[10px] uppercase font-bold px-2.5 py-0.5 rounded border ${localNotifPermission === 'granted' && localNotifEnabled ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800' : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border-slate-200 dark:border-slate-700'}`}>
                                                 {localNotifPermission === 'granted' && localNotifEnabled ? 'Habilitado' : 'Desabilitado'}
                                             </span>
                                         </div>
                                         <div className="flex items-center justify-between">
-                                            <span className="text-xs font-bold text-slate-600">Permissão do Navegador:</span>
-                                            <span className={`text-[10px] uppercase font-black px-2 py-0.5 rounded border font-mono ${localNotifPermission === 'granted' ? 'bg-emerald-50 text-emerald-600' : localNotifPermission === 'denied' ? 'bg-rose-50 text-rose-600' : 'bg-amber-50 text-amber-600'}`}>
+                                            <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">Permissão do Navegador:</span>
+                                            <span className={`text-[10px] uppercase font-bold px-2 py-0.5 rounded border font-mono ${localNotifPermission === 'granted' ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800' : localNotifPermission === 'denied' ? 'bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-800' : 'bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-800'}`}>
                                                 {localNotifPermission}
                                             </span>
                                         </div>
@@ -1802,7 +1804,7 @@ const ModuleConfiguracoesGerais = () => {
                                         <button 
                                             type="button"
                                             onClick={requestLocalNotificationPermission}
-                                            className="w-full mt-2 py-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-black tracking-wider uppercase shadow transition-all cursor-pointer flex items-center justify-center gap-2"
+                                            className="w-full mt-2 py-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold tracking-wider uppercase shadow-sm transition-all cursor-pointer flex items-center justify-center gap-2"
                                         >
                                             <Bell size={13} />
                                             {localNotifPermission === 'granted' ? 'Renovar Permissão Local' : 'Permitir no Sistema Operacional'}
@@ -1810,58 +1812,58 @@ const ModuleConfiguracoesGerais = () => {
                                     </div>
 
                                     {/* Preference Toggles */}
-                                    <div className="bg-white p-5 rounded-2xl border border-slate-150 space-y-3.5">
-                                        <h4 className="text-xs font-black uppercase text-slate-400 tracking-wider">Preferências de Escala e Agenda</h4>
+                                    <div className="bg-white dark:bg-slate-800/30 p-5 rounded-xl border border-slate-200 dark:border-slate-800 space-y-3">
+                                        <h4 className="text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400 tracking-wider">Preferências de Escala e Agenda</h4>
                                         
-                                        <label className="flex items-center justify-between cursor-pointer p-1.5 hover:bg-slate-50 rounded-xl transition-all">
+                                        <label className="flex items-center justify-between cursor-pointer p-1.5 hover:bg-slate-50 dark:hover:bg-slate-800/60 rounded-lg transition-all">
                                             <div className="flex flex-col">
-                                                <span className="text-xs font-bold text-slate-700">Alertas de Escalas Ativas</span>
-                                                <span className="text-[10px] text-slate-400">Notificar quando você for escalado nos ministérios</span>
+                                                <span className="text-xs font-bold text-slate-800 dark:text-slate-200">Alertas de Escalas Ativas</span>
+                                                <span className="text-[11px] text-slate-500 dark:text-slate-400">Notificar quando você for escalado nos ministérios</span>
                                             </div>
                                             <input 
                                                 type="checkbox" 
                                                 checked={localNotifEscalas} 
                                                 onChange={(e) => { setLocalNotifEscalas(e.target.checked); saveLocalNotifConfigs('gipp_local_notif_escalas', e.target.checked); }}
-                                                className="w-4 h-4 text-indigo-600 border-slate-300 rounded focus:ring-indigo-500 cursor-pointer"
+                                                className="w-4 h-4 accent-indigo-600 rounded cursor-pointer"
                                             />
                                         </label>
 
-                                        <label className="flex items-center justify-between cursor-pointer p-1.5 hover:bg-slate-50 rounded-xl transition-all">
+                                        <label className="flex items-center justify-between cursor-pointer p-1.5 hover:bg-slate-50 dark:hover:bg-slate-800/60 rounded-lg transition-all">
                                             <div className="flex flex-col">
-                                                <span className="text-xs font-bold text-slate-700">Modificações na Agenda</span>
-                                                <span className="text-[10px] text-slate-400">Notificar alterações de horários de cultos, ensaios e reuniões</span>
+                                                <span className="text-xs font-bold text-slate-800 dark:text-slate-200">Modificações na Agenda</span>
+                                                <span className="text-[11px] text-slate-500 dark:text-slate-400">Notificar alterações de horários de cultos, ensaios e reuniões</span>
                                             </div>
                                             <input 
                                                 type="checkbox" 
                                                 checked={localNotifAgenda} 
                                                 onChange={(e) => { setLocalNotifAgenda(e.target.checked); saveLocalNotifConfigs('gipp_local_notif_agenda', e.target.checked); }}
-                                                className="w-4 h-4 text-indigo-600 border-slate-300 rounded focus:ring-indigo-500 cursor-pointer"
+                                                className="w-4 h-4 accent-indigo-600 rounded cursor-pointer"
                                             />
                                         </label>
 
-                                        <label className="flex items-center justify-between cursor-pointer p-1.5 hover:bg-slate-50 rounded-xl transition-all">
+                                        <label className="flex items-center justify-between cursor-pointer p-1.5 hover:bg-slate-50 dark:hover:bg-slate-800/60 rounded-lg transition-all">
                                             <div className="flex flex-col">
-                                                <span className="text-xs font-bold text-slate-700">Lembretes de Escala</span>
-                                                <span className="text-[10px] text-slate-400">Emitir alerta prévio de obrigações de escala</span>
+                                                <span className="text-xs font-bold text-slate-800 dark:text-slate-200">Lembretes de Escala</span>
+                                                <span className="text-[11px] text-slate-500 dark:text-slate-400">Emitir alerta prévio de obrigações de escala</span>
                                             </div>
                                             <input 
                                                 type="checkbox" 
                                                 checked={localNotifLembretes} 
                                                 onChange={(e) => { setLocalNotifLembretes(e.target.checked); saveLocalNotifConfigs('gipp_local_notif_lembretes', e.target.checked); }}
-                                                className="w-4 h-4 text-indigo-600 border-slate-300 rounded focus:ring-indigo-500 cursor-pointer"
+                                                className="w-4 h-4 accent-indigo-600 rounded cursor-pointer"
                                             />
                                         </label>
 
-                                        <label className="flex items-center justify-between cursor-pointer p-1.5 hover:bg-slate-50 rounded-xl transition-all">
+                                        <label className="flex items-center justify-between cursor-pointer p-1.5 hover:bg-slate-50 dark:hover:bg-slate-800/60 rounded-lg transition-all">
                                             <div className="flex flex-col">
-                                                <span className="text-xs font-bold text-slate-700">Sinal Sonoro</span>
-                                                <span className="text-[10px] text-slate-400">Tocar som GIPP junto com a notificação</span>
+                                                <span className="text-xs font-bold text-slate-800 dark:text-slate-200">Sinal Sonoro</span>
+                                                <span className="text-[11px] text-slate-500 dark:text-slate-400">Tocar som GIPP junto com a notificação</span>
                                             </div>
                                             <input 
                                                 type="checkbox" 
                                                 checked={localNotifSound} 
                                                 onChange={(e) => { setLocalNotifSound(e.target.checked); saveLocalNotifConfigs('gipp_local_notif_sound', e.target.checked); }}
-                                                className="w-4 h-4 text-indigo-600 border-slate-300 rounded focus:ring-indigo-500 cursor-pointer"
+                                                className="w-4 h-4 accent-indigo-600 rounded cursor-pointer"
                                             />
                                         </label>
                                     </div>
@@ -1869,34 +1871,34 @@ const ModuleConfiguracoesGerais = () => {
 
                                 {/* Right: Immediate test & Manual Scheduling Simulator */}
                                 <div className="space-y-5">
-                                    <div className="bg-slate-50 p-5 rounded-2xl border border-dashed border-slate-300 space-y-4">
-                                        <h4 className="text-xs font-black uppercase text-indigo-600 tracking-wider flex items-center gap-1.5 font-[Outfit]">
+                                    <div className="bg-slate-50 dark:bg-slate-800/50 p-5 rounded-xl border border-dashed border-slate-300 dark:border-slate-700 space-y-4">
+                                        <h4 className="text-xs font-bold uppercase text-indigo-600 dark:text-indigo-400 tracking-wider flex items-center gap-1.5">
                                             <Clock size={12} />
                                             Simulador e Agendador de Alertas
                                         </h4>
-                                        <p className="text-[11px] text-slate-500 leading-relaxed">
+                                        <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
                                             Ideal para testar o recebimento de alertas de escala no sistema operacional. Caso esteja visualizando o app em modo iframe sandbox, o GIPP exibirá uma simulação idêntica no topo da tela.
                                         </p>
 
                                         <div className="space-y-3">
                                             <div>
-                                                <label className="block text-[10px] font-black uppercase text-slate-400 mb-1.5">Mensagem do Alerta de Teste</label>
+                                                <label className="block text-[10px] font-bold uppercase text-slate-500 dark:text-slate-400 mb-1.5">Mensagem do Alerta de Teste</label>
                                                 <input 
                                                     type="text" 
                                                     value={localNotifTestMsg}
                                                     onChange={(e) => setLocalNotifTestMsg(e.target.value)}
                                                     placeholder="Ex: Escala de Louvor alterada para o próximo culto!"
-                                                    className="w-full bg-white border border-slate-200 px-3 py-2 rounded-xl text-xs text-slate-750 focus:outline-none focus:border-indigo-500"
+                                                    className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 px-3 py-2 rounded-xl text-xs text-slate-800 dark:text-slate-100 focus:outline-none focus:border-indigo-500"
                                                 />
                                             </div>
 
                                             <div className="grid grid-cols-2 gap-3">
                                                 <div>
-                                                    <label className="block text-[10px] font-black uppercase text-slate-400 mb-1.5">Disparar em</label>
+                                                    <label className="block text-[10px] font-bold uppercase text-slate-500 dark:text-slate-400 mb-1.5">Disparar em</label>
                                                     <select 
                                                         value={localNotifTimer}
                                                         onChange={(e) => setLocalNotifTimer(Number(e.target.value))}
-                                                        className="w-full bg-white border border-slate-200 px-3 py-2 rounded-xl text-xs text-slate-750 focus:outline-none focus:border-indigo-500 cursor-pointer font-bold"
+                                                        className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 px-3 py-2 rounded-xl text-xs text-slate-800 dark:text-slate-100 focus:outline-none focus:border-indigo-500 cursor-pointer font-bold"
                                                     >
                                                         <option value={3}>3 segundos</option>
                                                         <option value={5}>5 segundos</option>
@@ -1909,7 +1911,7 @@ const ModuleConfiguracoesGerais = () => {
                                                     <button 
                                                         type="button"
                                                         onClick={() => triggerLocalNotification("Teste de S.O. GIPP", localNotifTestMsg, "success")}
-                                                        className="w-full py-2 bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-600 rounded-xl text-xs font-black uppercase transition-all cursor-pointer border border-slate-250/60"
+                                                        className="w-full py-2 bg-white dark:bg-slate-900 hover:bg-indigo-50 dark:hover:bg-indigo-950/40 text-slate-700 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-indigo-400 rounded-xl text-xs font-bold uppercase transition-all cursor-pointer border border-slate-200 dark:border-slate-700"
                                                     >
                                                         Teste Rápido
                                                     </button>
@@ -1919,7 +1921,7 @@ const ModuleConfiguracoesGerais = () => {
                                             <button 
                                                 type="button"
                                                 onClick={handleScheduleLocalAlert}
-                                                className="w-full py-3 bg-slate-800 hover:bg-slate-900 text-white rounded-xl text-xs font-black tracking-wider uppercase shadow transition-all cursor-pointer flex items-center justify-center gap-2"
+                                                className="w-full py-3 bg-slate-800 hover:bg-slate-900 dark:bg-indigo-600 dark:hover:bg-indigo-700 text-white rounded-xl text-xs font-bold tracking-wider uppercase shadow-sm transition-all cursor-pointer flex items-center justify-center gap-2"
                                             >
                                                 <Clock size={13} />
                                                 Agendar Alerta Temporizado
@@ -1927,16 +1929,16 @@ const ModuleConfiguracoesGerais = () => {
                                         </div>
 
                                         {scheduledAlerts.length > 0 && (
-                                            <div className="pt-4 border-t border-slate-200/60 space-y-2">
+                                            <div className="pt-4 border-t border-slate-200 dark:border-slate-700 space-y-2">
                                                 <div className="flex items-center justify-between">
-                                                    <span className="text-[10px] font-black uppercase text-slate-400">Agendamentos Ativos ({scheduledAlerts.length})</span>
-                                                    <button type="button" onClick={clearScheduledAlerts} className="text-[9px] font-black uppercase text-rose-500 hover:text-rose-700 transition-colors">Limpar</button>
+                                                    <span className="text-[10px] font-bold uppercase text-slate-500 dark:text-slate-400 tabular-nums">Agendamentos Ativos ({scheduledAlerts.length})</span>
+                                                    <button type="button" onClick={clearScheduledAlerts} className="text-[10px] font-bold uppercase text-rose-600 dark:text-rose-400 hover:underline transition-colors cursor-pointer">Limpar</button>
                                                 </div>
                                                 <div className="space-y-1.5 max-h-24 overflow-y-auto pr-1">
                                                     {scheduledAlerts.map((alert: any) => (
-                                                        <div key={alert.id} className="bg-slate-100 p-2 rounded-xl border border-slate-200 flex items-center justify-between text-[10px] text-slate-600">
+                                                        <div key={alert.id} className="bg-white dark:bg-slate-900 p-2 rounded-lg border border-slate-200 dark:border-slate-700 flex items-center justify-between text-[11px] text-slate-700 dark:text-slate-300">
                                                             <span className="truncate font-semibold max-w-[150px]">{alert.message}</span>
-                                                            <span className="font-mono text-indigo-600 font-bold">em {alert.delaySeconds}s ({alert.time})</span>
+                                                            <span className="font-mono text-indigo-600 dark:text-indigo-400 font-bold tabular-nums">em {alert.delaySeconds}s ({alert.time})</span>
                                                         </div>
                                                     ))}
                                                 </div>
@@ -1953,9 +1955,9 @@ const ModuleConfiguracoesGerais = () => {
                 {activeTab === 'performance' && (
                     <div className="space-y-6 animate-entrance">
                         {/* Header informativo */}
-                        <div className="bg-slate-50 dark:bg-slate-850/40 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-4">
+                        <div className="bg-slate-50 dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                             <div className="space-y-1">
-                                <h3 className="text-sm font-black uppercase tracking-wider text-slate-800 dark:text-slate-100 flex items-center gap-2">
+                                <h3 className="text-sm font-bold uppercase tracking-wider text-slate-900 dark:text-slate-100 flex items-center gap-2">
                                     <Activity size={18} className="text-indigo-600 dark:text-indigo-400" />
                                     Análise Inteligente e Otimização de Performance
                                 </h3>
@@ -1966,7 +1968,7 @@ const ModuleConfiguracoesGerais = () => {
                             <button 
                                 onClick={detectHardwareSpecs}
                                 disabled={analyzingHardware}
-                                className="px-3.5 py-2 border-2 border-slate-250 dark:border-slate-800 hover:border-indigo-600 dark:hover:border-indigo-800 rounded-xl text-[11px] font-bold uppercase text-slate-600 dark:text-slate-300 flex items-center gap-2 transition-all cursor-pointer bg-white dark:bg-slate-900"
+                                className="px-3.5 py-2 border border-slate-200 dark:border-slate-700 hover:border-indigo-500 dark:hover:border-indigo-500 rounded-xl text-[11px] font-bold uppercase text-slate-700 dark:text-slate-200 flex items-center gap-2 transition-all cursor-pointer bg-white dark:bg-slate-800 shrink-0"
                             >
                                 <RefreshCw size={12} className={analyzingHardware ? 'animate-spin' : ''} />
                                 Recarregar Hardware
@@ -1975,32 +1977,30 @@ const ModuleConfiguracoesGerais = () => {
 
                         {/* WIDGET DE DASHBOARD: STATUS DO HARDWARE SAAS EM TEMPO REAL */}
                         {!analyzingHardware && (
-                            <div className="bg-slate-50 dark:bg-slate-950 p-6 rounded-[2rem] border border-slate-250/60 dark:border-slate-850 space-y-4">
+                            <div className="bg-slate-50 dark:bg-slate-900/60 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-4">
                                 <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
                                     <div className="flex items-center gap-2">
-                                        <Activity size={18} className="text-indigo-600 animate-pulse" />
-                                        <h4 className="text-xs font-black uppercase tracking-wider text-slate-700 dark:text-slate-200">
+                                        <Activity size={18} className="text-indigo-600 dark:text-indigo-400" />
+                                        <h4 className="text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-slate-100">
                                             Painel de Telemetria SaaS (Tempo Real)
                                         </h4>
                                     </div>
-                                    <div className="flex items-center gap-1.5 px-2 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950/45 border border-emerald-300 dark:border-emerald-900/30">
-                                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping" />
-                                        <span className="text-[9px] font-black uppercase text-emerald-700 dark:text-emerald-400 tracking-wider">
-                                            Monitor Ativo
-                                        </span>
+                                    <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase text-emerald-700 dark:text-emerald-400 tracking-wider">
+                                        <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                                        Monitor Ativo
                                     </div>
                                 </div>
 
                                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                                     {/* CPU Widget */}
-                                    <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-150 dark:border-slate-800/80 flex flex-col justify-between space-y-3 shadow-xs">
+                                    <div className="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 flex flex-col justify-between space-y-3 shadow-xs">
                                         <div className="flex items-center justify-between">
-                                            <span className="text-[10px] font-extrabold uppercase text-slate-400 tracking-wide">Carga de CPU</span>
-                                            <Cpu size={14} className="text-indigo-600" />
+                                            <span className="text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400 tracking-wide">Carga de CPU</span>
+                                            <Cpu size={14} className="text-indigo-600 dark:text-indigo-400" />
                                         </div>
                                         <div className="flex items-baseline gap-2">
-                                            <span className="text-2xl font-mono font-bold text-slate-800 dark:text-slate-100">{realtimeCpu}%</span>
-                                            <span className="text-[10px] font-bold text-indigo-500 uppercase">Processando</span>
+                                            <span className="text-2xl font-mono font-bold text-slate-900 dark:text-slate-100 tabular-nums">{realtimeCpu}%</span>
+                                            <span className="text-[10px] font-bold text-indigo-600 dark:text-indigo-400 uppercase">Processando</span>
                                         </div>
                                         <div className="space-y-1">
                                             <div className="w-full bg-slate-100 dark:bg-slate-800 h-1.5 rounded-full overflow-hidden">
@@ -2009,7 +2009,7 @@ const ModuleConfiguracoesGerais = () => {
                                                     style={{ width: `${realtimeCpu}%` }} 
                                                 />
                                             </div>
-                                            <div className="flex justify-between text-[8px] font-bold text-slate-400 uppercase font-mono">
+                                            <div className="flex justify-between text-[9px] font-semibold text-slate-500 dark:text-slate-400 uppercase font-mono tabular-nums">
                                                 <span>Frequência Fluida</span>
                                                 <span>{hardwareSpecs?.cpuCores || 4} vCPUs</span>
                                             </div>
@@ -2017,14 +2017,14 @@ const ModuleConfiguracoesGerais = () => {
                                     </div>
 
                                     {/* RAM Widget */}
-                                    <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-150 dark:border-slate-800/80 flex flex-col justify-between space-y-3 shadow-xs">
+                                    <div className="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 flex flex-col justify-between space-y-3 shadow-xs">
                                         <div className="flex items-center justify-between">
-                                            <span className="text-[10px] font-extrabold uppercase text-slate-400 tracking-wide">Consumo de Memória</span>
-                                            <Sliders size={14} className="text-emerald-600" />
+                                            <span className="text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400 tracking-wide">Consumo de Memória</span>
+                                            <Sliders size={14} className="text-emerald-600 dark:text-emerald-400" />
                                         </div>
                                         <div className="flex items-baseline gap-2">
-                                            <span className="text-2xl font-mono font-bold text-slate-800 dark:text-slate-100">{realtimeRamUsed} GB</span>
-                                            <span className="text-[9px] text-slate-400 font-bold">de {hardwareSpecs?.ramGb || 8} GB</span>
+                                            <span className="text-2xl font-mono font-bold text-slate-900 dark:text-slate-100 tabular-nums">{realtimeRamUsed} GB</span>
+                                            <span className="text-[10px] text-slate-500 dark:text-slate-400 font-semibold tabular-nums">de {hardwareSpecs?.ramGb || 8} GB</span>
                                         </div>
                                         <div className="space-y-1">
                                             <div className="w-full bg-slate-100 dark:bg-slate-800 h-1.5 rounded-full overflow-hidden">
@@ -2033,7 +2033,7 @@ const ModuleConfiguracoesGerais = () => {
                                                     style={{ width: `${Math.min(100, (realtimeRamUsed / (hardwareSpecs?.ramGb || 8)) * 100)}%` }} 
                                                 />
                                             </div>
-                                            <div className="flex justify-between text-[8px] font-bold text-slate-400 uppercase font-mono">
+                                            <div className="flex justify-between text-[9px] font-semibold text-slate-500 dark:text-slate-400 uppercase font-mono tabular-nums">
                                                 <span>Alocação Dinâmica</span>
                                                 <span>{((realtimeRamUsed / (hardwareSpecs?.ramGb || 8)) * 100).toFixed(0)}%</span>
                                             </div>
@@ -2041,16 +2041,16 @@ const ModuleConfiguracoesGerais = () => {
                                     </div>
 
                                     {/* Storage & Cache Widget */}
-                                    <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-150 dark:border-slate-800/80 flex flex-col justify-between space-y-3 shadow-xs">
+                                    <div className="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 flex flex-col justify-between space-y-3 shadow-xs">
                                         <div className="flex items-center justify-between">
-                                            <span className="text-[10px] font-extrabold uppercase text-slate-400 tracking-wide">Armazenamento Sandbox</span>
+                                            <span className="text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400 tracking-wide">Armazenamento Sandbox</span>
                                             <Database size={14} className="text-amber-500" />
                                         </div>
                                         <div className="flex items-baseline gap-2">
-                                            <span className="text-2xl font-mono font-bold text-slate-800 dark:text-slate-100">
+                                            <span className="text-2xl font-mono font-bold text-slate-900 dark:text-slate-100 tabular-nums">
                                                 {realtimeDiskFree} GB
                                             </span>
-                                            <span className="text-[9px] font-bold text-amber-500 uppercase font-mono">Livres</span>
+                                            <span className="text-[10px] font-bold text-amber-600 dark:text-amber-400 uppercase font-mono">Livres</span>
                                         </div>
                                         <div className="space-y-1">
                                             <div className="w-full bg-slate-100 dark:bg-slate-800 h-1.5 rounded-full overflow-hidden">
@@ -2059,7 +2059,7 @@ const ModuleConfiguracoesGerais = () => {
                                                     style={{ width: `${Math.min(100, (30 / (30 + realtimeDiskFree)) * 100)}%` }} 
                                                 />
                                             </div>
-                                            <div className="flex justify-between text-[8px] font-bold text-slate-400 uppercase font-mono">
+                                            <div className="flex justify-between text-[9px] font-semibold text-slate-500 dark:text-slate-400 uppercase font-mono">
                                                 <span>Capacidade Alocada</span>
                                                 <span>Durable Cache</span>
                                             </div>
@@ -2070,116 +2070,116 @@ const ModuleConfiguracoesGerais = () => {
                         )}
 
                         {analyzingHardware ? (
-                            <div className="h-64 flex flex-col items-center justify-center space-y-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-[2rem]">
-                                <Loader2 size={36} className="animate-spin text-indigo-600" />
-                                <span className="text-xs font-black uppercase tracking-wider text-slate-400 animate-pulse">
+                            <div className="h-64 flex flex-col items-center justify-center space-y-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl">
+                                <Loader2 size={32} className="animate-spin text-indigo-600 dark:text-indigo-400" />
+                                <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                                     Escaneando barramento de hardware...
                                 </span>
                             </div>
                         ) : (
                             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                                 {/* CONFIGURAÇÃO BÁSICA ATUAL DO COMPUTADOR */}
-                                <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 md:p-8 rounded-[2rem] space-y-5 flex flex-col justify-between shadow-xs">
+                                <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 md:p-8 rounded-2xl space-y-5 flex flex-col justify-between shadow-sm">
                                     <div>
-                                        <div className="flex items-center gap-2 pb-3 border-b border-slate-100 dark:border-slate-820 mb-4">
-                                            <Cpu size={18} className="text-indigo-600" />
-                                            <h4 className="text-xs font-black uppercase tracking-wider text-slate-500">
+                                        <div className="flex items-center gap-2 pb-3 border-b border-slate-200/80 dark:border-slate-800 mb-4">
+                                            <Cpu size={18} className="text-indigo-600 dark:text-indigo-400" />
+                                            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
                                                 Configuração Básica Atual
                                             </h4>
                                         </div>
 
                                         {hardwareSpecs ? (
-                                            <div className="space-y-4">
-                                                <div className="flex justify-between items-center py-2 border-b border-slate-100/50 dark:border-slate-820/50">
-                                                    <span className="text-xs font-bold text-slate-400 uppercase">Processador:</span>
-                                                    <strong className="text-xs text-slate-800 dark:text-slate-100 font-mono">
+                                            <div className="space-y-3">
+                                                <div className="flex justify-between items-center py-2 border-b border-slate-100 dark:border-slate-800">
+                                                    <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase">Processador:</span>
+                                                    <strong className="text-xs text-slate-800 dark:text-slate-100 font-mono tabular-nums">
                                                         {hardwareSpecs.cpuCores} Cores Lógicos (vCPU)
                                                     </strong>
                                                 </div>
-                                                <div className="flex justify-between items-center py-2 border-b border-slate-100/50 dark:border-slate-820/50">
-                                                    <span className="text-xs font-bold text-slate-400 uppercase">Memória RAM:</span>
-                                                    <strong className="text-xs text-slate-800 dark:text-slate-100 font-mono">
+                                                <div className="flex justify-between items-center py-2 border-b border-slate-100 dark:border-slate-800">
+                                                    <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase">Memória RAM:</span>
+                                                    <strong className="text-xs text-slate-800 dark:text-slate-100 font-mono tabular-nums">
                                                         {hardwareSpecs.ramGb} GB RAM Física
                                                     </strong>
                                                 </div>
-                                                <div className="flex justify-between items-center py-2 border-b border-slate-100/50 dark:border-slate-820/50">
-                                                    <span className="text-xs font-bold text-slate-400 uppercase">Espaço Disponível:</span>
-                                                    <strong className="text-xs text-slate-800 dark:text-slate-100 font-mono">
+                                                <div className="flex justify-between items-center py-2 border-b border-slate-100 dark:border-slate-800">
+                                                    <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase">Espaço Disponível:</span>
+                                                    <strong className="text-xs text-slate-800 dark:text-slate-100 font-mono tabular-nums">
                                                         {hardwareSpecs.diskFreeGb} GB livres (Sandbox)
                                                     </strong>
                                                 </div>
-                                                <div className="flex justify-between items-start py-2 border-b border-slate-100/50 dark:border-slate-820/50">
-                                                    <span className="text-xs font-bold text-slate-400 uppercase">Placa Gráfica (GPU):</span>
-                                                    <strong className="text-[10px] text-right text-slate-800 dark:text-slate-100 font-mono max-w-[200px] break-words">
+                                                <div className="flex justify-between items-start py-2 border-b border-slate-100 dark:border-slate-800">
+                                                    <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase">Placa Gráfica (GPU):</span>
+                                                    <strong className="text-[11px] text-right text-slate-800 dark:text-slate-100 font-mono max-w-[200px] break-words">
                                                         {hardwareSpecs.gpuName}
                                                     </strong>
                                                 </div>
                                                 <div className="flex justify-between items-center py-2">
-                                                    <span className="text-xs font-bold text-slate-400 uppercase">SO & Navegador:</span>
+                                                    <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase">SO & Navegador:</span>
                                                     <strong className="text-xs text-slate-800 dark:text-slate-100 font-mono">
                                                         {hardwareSpecs.browser} ({hardwareSpecs.os})
                                                     </strong>
                                                 </div>
                                             </div>
                                         ) : (
-                                            <p className="text-xs text-slate-400 italic">Nenhuma informação de hardware carregada.</p>
+                                            <p className="text-xs text-slate-500 dark:text-slate-400 italic">Nenhuma informação de hardware carregada.</p>
                                         )}
                                     </div>
 
-                                    <div className="p-3 bg-indigo-50/50 dark:bg-indigo-950/15 border border-indigo-100 dark:border-indigo-900/30 rounded-xl">
-                                        <p className="text-[10px] text-slate-500 dark:text-slate-450 leading-relaxed font-sans font-semibold">
-                                            ℹ️ A telemetria de hardware é coletada via Sandbox local de forma segura e não viola sua privacidade de dados corporativos.
+                                    <div className="p-3 bg-indigo-50/60 dark:bg-indigo-950/30 border border-indigo-200/70 dark:border-indigo-800/60 rounded-xl">
+                                        <p className="text-[11px] text-slate-600 dark:text-indigo-200 leading-relaxed font-medium">
+                                            A telemetria de hardware é coletada via Sandbox local de forma segura e não viola sua privacidade de dados corporativos.
                                         </p>
                                     </div>
                                 </div>
 
                                 {/* CONFIGURAÇÃO IDEAL RECOMENDADA */}
-                                <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 md:p-8 rounded-[2rem] space-y-5 flex flex-col justify-between shadow-xs">
+                                <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 md:p-8 rounded-2xl space-y-5 flex flex-col justify-between shadow-sm">
                                     <div>
-                                        <div className="flex items-center gap-2 pb-3 border-b border-slate-100 dark:border-slate-820 mb-4">
-                                            <CheckSquare size={18} className="text-emerald-600" />
-                                            <h4 className="text-xs font-black uppercase tracking-wider text-slate-500">
+                                        <div className="flex items-center gap-2 pb-3 border-b border-slate-200/80 dark:border-slate-800 mb-4">
+                                            <CheckSquare size={18} className="text-emerald-600 dark:text-emerald-400" />
+                                            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
                                                 Configuração Ideal Recomendada
                                             </h4>
                                         </div>
 
-                                        <div className="space-y-4">
-                                            <div className="flex justify-between items-center py-2 border-b border-slate-100/50 dark:border-slate-820/50">
-                                                <span className="text-xs font-bold text-slate-400 uppercase">Requisito CPU:</span>
-                                                <span className="text-xs font-extrabold text-emerald-600 font-sans">
+                                        <div className="space-y-3">
+                                            <div className="flex justify-between items-center py-2 border-b border-slate-100 dark:border-slate-800">
+                                                <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase">Requisito CPU:</span>
+                                                <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400">
                                                     4 Núcleos Lógicos ou superior
                                                 </span>
                                             </div>
-                                            <div className="flex justify-between items-center py-2 border-b border-slate-100/50 dark:border-slate-820/50">
-                                                <span className="text-xs font-bold text-slate-400 uppercase">Requisito RAM:</span>
-                                                <span className="text-xs font-extrabold text-emerald-600 font-sans">
+                                            <div className="flex justify-between items-center py-2 border-b border-slate-100 dark:border-slate-800">
+                                                <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase">Requisito RAM:</span>
+                                                <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400">
                                                     8 GB de Memória RAM ou superior
                                                 </span>
                                             </div>
-                                            <div className="flex justify-between items-center py-2 border-b border-slate-100/50 dark:border-slate-820/50">
-                                                <span className="text-xs font-bold text-slate-400 uppercase">Espaço Mínimo:</span>
-                                                <span className="text-xs font-extrabold text-emerald-600 font-sans">
+                                            <div className="flex justify-between items-center py-2 border-b border-slate-100 dark:border-slate-800">
+                                                <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase">Espaço Mínimo:</span>
+                                                <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400">
                                                     10 GB livres em armazenamento local
                                                 </span>
                                             </div>
-                                            <div className="flex justify-between items-center py-2 border-b border-slate-100/50 dark:border-slate-820/50">
-                                                <span className="text-xs font-bold text-slate-400 uppercase">Aceleração Gráfica:</span>
-                                                <span className="text-xs font-extrabold text-emerald-600 font-sans">
+                                            <div className="flex justify-between items-center py-2 border-b border-slate-100 dark:border-slate-800">
+                                                <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase">Aceleração Gráfica:</span>
+                                                <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400">
                                                     Ativa com suporte a WebGL 2.0
                                                 </span>
                                             </div>
                                             <div className="flex justify-between items-center py-2">
-                                                <span className="text-xs font-bold text-slate-400 uppercase">Plataforma Recomendada:</span>
-                                                <span className="text-xs font-extrabold text-emerald-600 font-sans">
+                                                <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase">Plataforma Recomendada:</span>
+                                                <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400">
                                                     Chrome v110+ / macOS / Windows / Linux
                                                 </span>
                                             </div>
                                         </div>
                                     </div>
 
-                                    <div className="p-3 bg-emerald-50/50 dark:bg-emerald-950/15 border border-emerald-100 dark:border-emerald-900/30 rounded-xl">
-                                        <p className="text-[10px] text-slate-550 dark:text-emerald-450 leading-relaxed font-sans font-semibold">
-                                            💡 O GIPP opera perfeitamente mesmo em dispositivos abaixo do ideal, aplicando ajustes reativos de animação e cache inteligente.
+                                    <div className="p-3 bg-emerald-50/60 dark:bg-emerald-950/30 border border-emerald-200/70 dark:border-emerald-800/60 rounded-xl">
+                                        <p className="text-[11px] text-slate-600 dark:text-emerald-300 leading-relaxed font-medium">
+                                            O GIPP opera perfeitamente mesmo em dispositivos abaixo do ideal, aplicando ajustes reativos de animação e cache inteligente.
                                         </p>
                                     </div>
                                 </div>
@@ -2188,39 +2188,39 @@ const ModuleConfiguracoesGerais = () => {
 
                         {/* INTERATIVIDADE: OPÇÃO PARA DECIDIR SE DESEJA OTIMIZAR */}
                         {!analyzingHardware && hardwareSpecs && (
-                            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 md:p-8 rounded-[2rem] space-y-6">
-                                <div className="border-b border-slate-100 dark:border-slate-820 pb-4">
-                                    <h4 className="text-sm font-black text-slate-800 dark:text-slate-100 uppercase tracking-tight">
+                            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 md:p-8 rounded-2xl space-y-6 shadow-sm">
+                                <div className="border-b border-slate-200/80 dark:border-slate-800 pb-4">
+                                    <h4 className="text-sm font-bold text-slate-900 dark:text-slate-100 uppercase tracking-tight">
                                         Centro de Decisão de Otimização Automática
                                     </h4>
-                                    <p className="text-xs text-slate-500">
+                                    <p className="text-xs text-slate-500 dark:text-slate-400">
                                         Decida se deseja que o sistema recalibre o eSocial, reorganize as coleções de cache do Firestore e gerencie recursos do barramento gráfico agora.
                                     </p>
                                 </div>
 
                                 {optChoice === 'none' && !optRunning && (
-                                    <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-slate-50/60 dark:bg-slate-850 p-6 rounded-2xl border border-slate-200/55 dark:border-slate-800">
+                                    <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-slate-50 dark:bg-slate-800/50 p-6 rounded-xl border border-slate-200 dark:border-slate-800">
                                         <div className="space-y-1">
-                                            <span className="text-xs font-extrabold uppercase text-indigo-700 tracking-wider">
+                                            <span className="text-xs font-bold uppercase text-indigo-700 dark:text-indigo-400 tracking-wider">
                                                 Ação Recomendada GIPP:
                                             </span>
                                             <p className="text-xs text-slate-600 dark:text-slate-300 font-medium">
                                                 Otimizar o motor de renderização visual e compactar os buffers IndexedDB. Deseja aplicar os ajustes automáticos?
                                             </p>
                                         </div>
-                                        <div className="flex items-center gap-3">
+                                        <div className="flex items-center gap-3 shrink-0">
                                             <button 
                                                 onClick={() => {
                                                     setOptChoice('declined');
                                                     addToast("Ajuste automático recusado pelo usuário.", "info");
                                                 }}
-                                                className="px-5 py-3 border-2 border-slate-250 dark:border-slate-800 hover:border-rose-400 hover:text-rose-600 rounded-xl text-xs font-black uppercase text-slate-500 tracking-wider transition-all cursor-pointer"
+                                                className="px-5 py-2.5 border border-slate-300 dark:border-slate-700 hover:border-rose-400 hover:text-rose-600 dark:hover:text-rose-400 rounded-xl text-xs font-bold uppercase text-slate-600 dark:text-slate-300 tracking-wider transition-all cursor-pointer"
                                             >
                                                 Recusar Ajustes
                                             </button>
                                             <button 
                                                 onClick={handleRunOtimizacao}
-                                                className="px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-black uppercase tracking-wider flex items-center gap-2 transition-all shadow-md cursor-pointer"
+                                                className="px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold uppercase tracking-wider flex items-center gap-2 transition-all shadow-sm cursor-pointer"
                                             >
                                                 <Sparkles size={13} />
                                                 Aceitar e Otimizar
@@ -2230,21 +2230,21 @@ const ModuleConfiguracoesGerais = () => {
                                 )}
 
                                 {optChoice === 'declined' && (
-                                    <div className="p-5 bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900/30 rounded-2xl flex flex-col md:flex-row md:items-center justify-between gap-4">
+                                    <div className="p-5 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 rounded-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
                                         <div className="flex items-start gap-3">
                                             <AlertTriangle className="text-amber-500 shrink-0 mt-0.5" size={18} />
                                             <div className="space-y-1">
-                                                <h5 className="text-xs font-extrabold uppercase text-amber-900 dark:text-amber-300">
+                                                <h5 className="text-xs font-bold uppercase text-amber-900 dark:text-amber-300">
                                                     Otimização Rejeitada / Recusada
                                                 </h5>
-                                                <p className="text-[11px] text-slate-600 dark:text-slate-450 font-medium leading-relaxed font-sans">
+                                                <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
                                                     Você optou por não otimizar. Caso seu navegador apresente engasgos de tela ao carregar o eSocial ou o Livro Caixa, você pode reiniciar essa análise e aceitar as recomendações de hardware.
                                                 </p>
                                             </div>
                                         </div>
                                         <button 
                                             onClick={handleRunOtimizacao}
-                                            className="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-[10px] font-black uppercase tracking-wider transition-all cursor-pointer shadow-sm"
+                                            className="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-[11px] font-bold uppercase tracking-wider transition-all cursor-pointer shadow-sm shrink-0"
                                         >
                                             Mudar de ideia: Otimizar
                                         </button>
@@ -2255,18 +2255,18 @@ const ModuleConfiguracoesGerais = () => {
                                     <div className="space-y-4">
                                         <div className="flex items-center justify-between">
                                             <div className="flex items-center gap-3">
-                                                <Loader2 size={16} className="animate-spin text-indigo-600" />
-                                                <span className="text-xs font-black text-slate-800 dark:text-slate-100 uppercase tracking-widest animate-pulse">
+                                                <Loader2 size={16} className="animate-spin text-indigo-600 dark:text-indigo-400" />
+                                                <span className="text-xs font-bold text-slate-800 dark:text-slate-100 uppercase tracking-wider tabular-nums">
                                                     Realizando calibração inteligente... ({optProgress}%)
                                                 </span>
                                             </div>
-                                            <span className="text-xs font-black font-mono text-indigo-600">{optProgress}%</span>
+                                            <span className="text-xs font-bold font-mono text-indigo-600 dark:text-indigo-400 tabular-nums">{optProgress}%</span>
                                         </div>
                                         <div className="w-full bg-slate-100 dark:bg-slate-800 h-2.5 rounded-full overflow-hidden">
                                             <div className="bg-indigo-600 h-full transition-all duration-300" style={{ width: `${optProgress}%` }} />
                                         </div>
 
-                                        <div className="bg-slate-950 rounded-2xl p-4 font-mono text-[11px] text-emerald-400 h-40 overflow-y-auto custom-scrollbar border border-slate-800">
+                                        <div className="bg-slate-950 rounded-xl p-4 font-mono text-[11px] text-emerald-400 h-40 overflow-y-auto custom-scrollbar border border-slate-800">
                                             {optLogs.map((lg, i) => (
                                                 <div key={i} className="py-0.5">{lg}</div>
                                             ))}
@@ -2275,43 +2275,43 @@ const ModuleConfiguracoesGerais = () => {
                                 )}
 
                                 {optChoice === 'accepted' && optimizationApplied && (
-                                    <div className="p-6 bg-emerald-50 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-900/30 rounded-2xl space-y-4">
+                                    <div className="p-6 bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/60 rounded-xl space-y-4">
                                         <div className="flex items-start gap-3">
-                                            <CheckCircle2 className="text-emerald-500 shrink-0 mt-0.5 animate-bounce" size={24} />
+                                            <CheckCircle2 className="text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" size={22} />
                                             <div className="space-y-1">
-                                                <h5 className="text-xs font-black uppercase text-emerald-900 dark:text-emerald-400 tracking-wider">
-                                                    ✓ Alterações Aplicadas com Sucesso!
+                                                <h5 className="text-xs font-bold uppercase text-emerald-900 dark:text-emerald-300 tracking-wider">
+                                                    Alterações Aplicadas com Sucesso!
                                                 </h5>
-                                                <p className="text-xs text-slate-600 dark:text-slate-300 font-medium font-sans">
+                                                <p className="text-xs text-slate-600 dark:text-slate-300">
                                                     O GIPP reconfigurou com sucesso as suas rotinas locais de rendering e buffer de contingência para tirar o melhor proveito do seu hardware de {hardwareSpecs?.cpuCores} núcleos.
                                                 </p>
                                             </div>
                                         </div>
 
-                                        <div className="grid grid-cols-1 md:grid-cols-3 gap-3 bg-white/70 dark:bg-black/10 p-4 rounded-xl border border-emerald-100 dark:border-emerald-950/40">
+                                        <div className="grid grid-cols-1 md:grid-cols-3 gap-3 bg-white/80 dark:bg-slate-900/60 p-4 rounded-xl border border-emerald-200/70 dark:border-emerald-800/50">
                                             <div className="space-y-1 text-center md:text-left">
-                                                <span className="text-[10px] text-slate-400 font-black uppercase block">Heap Recuperada:</span>
-                                                <strong className="text-lg text-emerald-600 font-mono">+{optRamRecovered} MB</strong>
+                                                <span className="text-[10px] text-slate-500 dark:text-slate-400 font-bold uppercase block">Heap Recuperada:</span>
+                                                <strong className="text-lg text-emerald-600 dark:text-emerald-400 font-mono tabular-nums">+{optRamRecovered} MB</strong>
                                             </div>
-                                            <div className="space-y-1 text-center md:text-left border-t md:border-t-0 md:border-l border-emerald-100 dark:border-emerald-950/40 pt-2 md:pt-0 md:pl-4">
-                                                <span className="text-[10px] text-slate-400 font-black uppercase block">Render Mode:</span>
+                                            <div className="space-y-1 text-center md:text-left border-t md:border-t-0 md:border-l border-emerald-200/70 dark:border-emerald-800/50 pt-2 md:pt-0 md:pl-4">
+                                                <span className="text-[10px] text-slate-500 dark:text-slate-400 font-bold uppercase block">Render Mode:</span>
                                                 <strong className="text-sm text-slate-800 dark:text-slate-100 uppercase">
                                                     {hardwareSpecs && (hardwareSpecs.cpuCores <= 4 || hardwareSpecs.ramGb <= 6) ? "Alta Eficiência" : "Ultra Performance"}
                                                 </strong>
                                             </div>
-                                            <div className="space-y-1 text-center md:text-left border-t md:border-t-0 md:border-l border-emerald-100 dark:border-emerald-950/40 pt-2 md:pt-0 md:pl-4">
-                                                <span className="text-[10px] text-slate-400 font-black uppercase block">Cache Sincronizada:</span>
+                                            <div className="space-y-1 text-center md:text-left border-t md:border-t-0 md:border-l border-emerald-200/70 dark:border-emerald-800/50 pt-2 md:pt-0 md:pl-4">
+                                                <span className="text-[10px] text-slate-500 dark:text-slate-400 font-bold uppercase block">Cache Sincronizada:</span>
                                                 <strong className="text-sm text-slate-800 dark:text-slate-100 uppercase">Compactada iDB</strong>
                                             </div>
                                         </div>
 
-                                        <div className="flex justify-end pt-2 border-t border-emerald-100 dark:border-emerald-950/40">
+                                        <div className="flex justify-end pt-2 border-t border-emerald-200/70 dark:border-emerald-800/50">
                                             <button 
                                                 onClick={() => {
                                                     setOptChoice('none');
                                                     setOptimizationApplied(false);
                                                 }}
-                                                className="px-4 py-2 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-850 rounded-lg text-[10px] font-bold uppercase text-slate-500"
+                                                className="px-4 py-2 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg text-[10px] font-bold uppercase text-slate-600 dark:text-slate-300 cursor-pointer transition-colors"
                                             >
                                                 Otimizar Novamente
                                             </button>
@@ -2323,11 +2323,11 @@ const ModuleConfiguracoesGerais = () => {
 
                         {/* HISTÓRICO DE OTIMIZAÇÃO */}
                         {!analyzingHardware && (
-                            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 md:p-8 rounded-[2rem] space-y-6">
-                                <div className="border-b border-slate-100 dark:border-slate-820 pb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 md:p-8 rounded-2xl space-y-6 shadow-sm">
+                                <div className="border-b border-slate-200/80 dark:border-slate-800 pb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                                     <div>
-                                        <h4 className="text-sm font-black text-slate-800 dark:text-slate-100 uppercase tracking-tight flex items-center gap-2">
-                                            <History size={16} className="text-indigo-600" />
+                                        <h4 className="text-sm font-bold text-slate-900 dark:text-slate-100 uppercase tracking-tight flex items-center gap-2">
+                                            <History size={16} className="text-indigo-600 dark:text-indigo-400" />
                                             Histórico de Otimização do Hardware Local
                                         </h4>
                                         <p className="text-xs text-slate-500 dark:text-slate-400">
@@ -2342,7 +2342,7 @@ const ModuleConfiguracoesGerais = () => {
                                                 addToast("Histórico limpo com sucesso.", "info");
                                             }
                                         }}
-                                        className="text-[10px] font-bold text-slate-400 hover:text-rose-600 uppercase flex items-center gap-1 transition-colors cursor-pointer self-start sm:self-center"
+                                        className="text-[11px] font-bold text-slate-500 dark:text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 uppercase flex items-center gap-1 transition-colors cursor-pointer self-start sm:self-center"
                                     >
                                         <Trash2 size={12} />
                                         Limpar Logs
@@ -2350,13 +2350,13 @@ const ModuleConfiguracoesGerais = () => {
                                 </div>
 
                                 {optHistory.length === 0 ? (
-                                    <div className="text-center py-8 bg-slate-50 dark:bg-slate-850 rounded-2xl border border-dashed border-slate-200 dark:border-slate-800">
-                                        <p className="text-xs text-slate-400 italic">Nenhum histórico de otimização registrado ainda.</p>
+                                    <div className="text-center py-8 bg-slate-50 dark:bg-slate-800/40 rounded-xl border border-dashed border-slate-300 dark:border-slate-700">
+                                        <p className="text-xs text-slate-500 dark:text-slate-400 italic">Nenhum histórico de otimização registrado ainda.</p>
                                     </div>
                                 ) : (
-                                    <div className="overflow-x-auto rounded-xl border border-slate-200/80 dark:border-slate-800/80">
+                                    <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
                                         <table className="w-full text-left text-xs min-w-[600px]">
-                                            <thead className="bg-slate-50 dark:bg-slate-850 border-b border-slate-200 dark:border-slate-800 text-[10px] font-black uppercase text-slate-500 tracking-wider">
+                                            <thead className="bg-slate-50 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-800 text-[10px] font-bold uppercase text-slate-500 dark:text-slate-400 tracking-wider">
                                                 <tr>
                                                     <th className="p-3 md:p-4">Data & Hora</th>
                                                     <th className="p-3 md:p-4">Perfil Aplicado</th>
@@ -2365,29 +2365,29 @@ const ModuleConfiguracoesGerais = () => {
                                                     <th className="p-3 md:p-4">Ajustes Realizados</th>
                                                 </tr>
                                             </thead>
-                                            <tbody className="divide-y divide-slate-100 dark:divide-slate-850/80 text-slate-700 dark:text-slate-300">
+                                            <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-slate-700 dark:text-slate-300">
                                                 {optHistory.map((rec) => (
-                                                    <tr key={rec.id} className="hover:bg-slate-50/50 dark:hover:bg-slate-850/20 transition-colors">
-                                                        <td className="p-3 md:p-4 font-mono text-[10px] whitespace-nowrap text-slate-500 dark:text-slate-450">
+                                                    <tr key={rec.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition-colors">
+                                                        <td className="p-3 md:p-4 font-mono text-[11px] whitespace-nowrap text-slate-500 dark:text-slate-400 tabular-nums">
                                                             {new Date(rec.timestamp).toLocaleString('pt-BR')}
                                                         </td>
                                                         <td className="p-3 md:p-4 whitespace-nowrap">
-                                                            <span className={`px-2 py-0.5 rounded-full text-[9px] font-black uppercase border ${
+                                                            <span className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase border ${
                                                                 rec.appliedProfile === 'Ultra Performance' 
-                                                                    ? 'bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/30 dark:text-indigo-400 dark:border-indigo-900/40' 
-                                                                    : 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/30 dark:text-emerald-400 dark:border-emerald-900/40'
+                                                                    ? 'bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/40 dark:text-indigo-300 dark:border-indigo-800/60' 
+                                                                    : 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/60'
                                                             }`}>
                                                                 {rec.appliedProfile}
                                                             </span>
                                                         </td>
-                                                        <td className="p-3 md:p-4 font-mono font-bold text-emerald-600 dark:text-emerald-400 whitespace-nowrap">
+                                                        <td className="p-3 md:p-4 font-mono font-bold text-emerald-600 dark:text-emerald-400 whitespace-nowrap tabular-nums">
                                                             +{rec.ramRecoveredMb} MB
                                                         </td>
-                                                        <td className="p-3 md:p-4 font-semibold text-slate-600 dark:text-slate-400">
+                                                        <td className="p-3 md:p-4 font-semibold text-slate-700 dark:text-slate-300">
                                                             {rec.user}
                                                         </td>
                                                         <td className="p-3 md:p-4">
-                                                            <ul className="list-disc pl-4 space-y-0.5 text-[10px] text-slate-500 dark:text-slate-400 leading-normal max-w-sm">
+                                                            <ul className="list-disc pl-4 space-y-0.5 text-[11px] text-slate-600 dark:text-slate-400 leading-normal max-w-sm">
                                                                 {rec.adjustments.map((adj, idx) => (
                                                                     <li key={idx}>{adj}</li>
                                                                 ))}
@@ -2404,34 +2404,32 @@ const ModuleConfiguracoesGerais = () => {
                     </div>
                 )}
 
-
-
                 {/* AUDIT LOG TABLE & PRINTOUT */}
                 {activeTab === 'auditoria' && (
-                    <div className="bg-white border border-slate-205 p-6 md:p-8 rounded-[2rem] space-y-6 animate-entrance text-slate-850">
-                        <div className="flex items-center gap-2 pb-4 border-b">
-                            <FileText size={22} className="text-indigo-600" />
+                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 md:p-8 rounded-2xl space-y-6 animate-entrance text-slate-800 dark:text-slate-100 shadow-sm">
+                        <div className="flex items-center gap-3 pb-4 border-b border-slate-200/80 dark:border-slate-800">
+                            <FileText size={22} className="text-indigo-600 dark:text-indigo-400" />
                             <div>
-                                <h3 className="text-base font-black">Filtro de Logs Administrativos</h3>
-                                <p className="text-xs text-slate-500">Monitore as ações efetuadas na base de dados para total regularidade fiscal.</p>
+                                <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">Filtro de Logs Administrativos</h3>
+                                <p className="text-xs text-slate-500 dark:text-slate-400">Monitore as ações efetuadas na base de dados para total regularidade fiscal.</p>
                             </div>
                         </div>
 
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-4">
-                            <div className="grid grid-cols-2 gap-4 col-span-2">
+                            <div className="grid grid-cols-2 gap-4 md:col-span-2">
                                 <div className="space-y-1">
-                                    <label className="text-[10px] font-black uppercase text-slate-400">Desde o dia:</label>
-                                    <input type="date" value={auditStart} onChange={e=>setAuditStart(e.target.value)} className="w-full border p-3 rounded-xl text-xs font-mono" />
+                                    <label className="text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400">Desde o dia:</label>
+                                    <input type="date" value={auditStart} onChange={e=>setAuditStart(e.target.value)} className="w-full border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-slate-800 dark:text-slate-100 p-3 rounded-xl text-xs font-mono outline-none focus:border-indigo-500" />
                                 </div>
                                 <div className="space-y-1">
-                                    <label className="text-[10px] font-black uppercase text-slate-400">Até o dia:</label>
-                                    <input type="date" value={auditEnd} onChange={e=>setAuditEnd(e.target.value)} className="w-full border p-3 rounded-xl text-xs font-mono" />
+                                    <label className="text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400">Até o dia:</label>
+                                    <input type="date" value={auditEnd} onChange={e=>setAuditEnd(e.target.value)} className="w-full border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-slate-800 dark:text-slate-100 p-3 rounded-xl text-xs font-mono outline-none focus:border-indigo-500" />
                                 </div>
                             </div>
 
                             <div className="space-y-1 col-span-1">
-                                <label className="text-[10px] font-black uppercase text-slate-400">Operador do Log:</label>
-                                <select value={auditUser} onChange={e=>setAuditUser(e.target.value)} className="w-full border p-3 rounded-xl text-xs font-bold uppercase">
+                                <label className="text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400">Operador do Log:</label>
+                                <select value={auditUser} onChange={e=>setAuditUser(e.target.value)} className="w-full border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-slate-800 dark:text-slate-100 p-3 rounded-xl text-xs font-bold uppercase outline-none focus:border-indigo-500">
                                     <option value="">Todos os Operadores</option>
                                     {operators.map(item => (
                                         <option key={item} value={item}>{item}</option>
@@ -2440,11 +2438,11 @@ const ModuleConfiguracoesGerais = () => {
                             </div>
                         </div>
 
-                        <div className="pt-3 border-t flex flex-wrap gap-4 items-center justify-between">
-                            <p className="text-xs text-slate-400 font-semibold leading-relaxed max-w-lg">O estúdio de relatórios formatará os logs selecionados em uma folha A4 oficial compatível com assinaturas autógrafas dos diretores fiscais GIPP.</p>
+                        <div className="pt-4 border-t border-slate-200/80 dark:border-slate-800 flex flex-wrap gap-4 items-center justify-between">
+                            <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed max-w-lg">O estúdio de relatórios formatará os logs selecionados em uma folha A4 oficial compatível com assinaturas autógrafas dos diretores fiscais GIPP.</p>
                             <button 
                                 onClick={handlePrintAuditoria}
-                                className="px-6 py-4 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-black tracking-wider uppercase shadow active:scale-95 transition-all flex items-center gap-1.5"
+                                className="px-6 py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold tracking-wider uppercase shadow-sm active:scale-[0.99] transition-all flex items-center gap-2 cursor-pointer"
                             >
                                 <Printer size={14} /> Imprimir Auditoria
                             </button>
@@ -2454,19 +2452,19 @@ const ModuleConfiguracoesGerais = () => {
 
                 {/* PRINTER PROPERTIES SCALES */}
                 {activeTab === 'impressora' && (
-                    <div className="bg-white border border-slate-205 p-6 md:p-8 rounded-[2rem] max-w-4xl space-y-6 animate-entrance">
-                        <div className="flex items-center gap-2 pb-4 border-b">
-                            <Printer size={22} className="text-indigo-600" />
+                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 md:p-8 rounded-2xl max-w-4xl space-y-6 animate-entrance shadow-sm">
+                        <div className="flex items-center gap-3 pb-4 border-b border-slate-200/80 dark:border-slate-800">
+                            <Printer size={22} className="text-indigo-600 dark:text-indigo-400" />
                             <div>
-                                <h3 className="text-base font-black">Propriedades Globais da Impressora</h3>
-                                <p className="text-xs text-slate-500 font-medium">Configure as dimensões mecânicas para todo o motor de PDF do GIPP.</p>
+                                <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">Propriedades Globais da Impressora</h3>
+                                <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">Configure as dimensões mecânicas para todo o motor de PDF do GIPP.</p>
                             </div>
                         </div>
 
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                             <div className="space-y-2">
-                                <label className="text-xs font-black uppercase text-slate-400">Espaçamento de Margens</label>
-                                <select value={localMargin} onChange={e=>setLocalMargin(e.target.value)} className="w-full border-2 p-3.5 bg-slate-50 text-xs font-bold rounded-2xl outline-none">
+                                <label className="text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400 tracking-wider">Espaçamento de Margens</label>
+                                <select value={localMargin} onChange={e=>setLocalMargin(e.target.value)} className="w-full border border-slate-200 dark:border-slate-700 p-3 bg-slate-50 dark:bg-slate-800/60 text-slate-800 dark:text-slate-100 text-xs font-bold rounded-xl outline-none focus:border-indigo-500">
                                     <option value="abnt">Margem ABNT Oficial (Geral 30mm esquerda)</option>
                                     <option value="moderada">Moderada para desktop (20mm)</option>
                                     <option value="estreita">Estreita para Máquina Térmica (14mm)</option>
@@ -2474,21 +2472,21 @@ const ModuleConfiguracoesGerais = () => {
                             </div>
 
                             <div className="space-y-2">
-                                <label className="text-xs font-black uppercase text-slate-400">Orientação Padrão</label>
-                                <select value={localOrientation} onChange={e=>setLocalOrientation(e.target.value)} className="w-full border-2 p-3.5 bg-slate-50 text-xs font-bold rounded-2xl outline-none">
+                                <label className="text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400 tracking-wider">Orientação Padrão</label>
+                                <select value={localOrientation} onChange={e=>setLocalOrientation(e.target.value)} className="w-full border border-slate-200 dark:border-slate-700 p-3 bg-slate-50 dark:bg-slate-800/60 text-slate-800 dark:text-slate-100 text-xs font-bold rounded-xl outline-none focus:border-indigo-500">
                                     <option value="portrait">Padrão Retrato (Vertical)</option>
                                     <option value="landscape">Padrão Paisagem (Horizontal - DRE / Planilhas)</option>
                                 </select>
                             </div>
 
                             <div className="space-y-2">
-                                <label className="text-xs font-black uppercase text-slate-400">Perfil Cromático do GIPP</label>
+                                <label className="text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400 tracking-wider">Perfil Cromático do GIPP</label>
                                 <div className="flex gap-2">
                                     {['cinza', 'azul', 'verde'].map(color => (
                                         <button 
                                             key={color} 
                                             onClick={() => setLocalPalette(color)}
-                                            className={`flex-1 py-3 text-xs uppercase font-extrabold rounded-xl border-2 tracking-wider ${localPalette === color ? 'border-indigo-600 bg-indigo-50/20 text-indigo-700' : 'border-slate-200'}`}
+                                            className={`flex-1 py-2.5 text-xs uppercase font-bold rounded-xl border tracking-wider cursor-pointer transition-colors ${localPalette === color ? 'border-indigo-600 bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300' : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/50 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'}`}
                                         >
                                             {color}
                                         </button>
@@ -2497,9 +2495,12 @@ const ModuleConfiguracoesGerais = () => {
                             </div>
 
                             <div className="space-y-2">
-                                <label className="text-xs font-black uppercase text-slate-400 flex justify-between">Escala de Conteúdo <span className="text-indigo-600 font-black">{localScale}%</span></label>
+                                <label className="text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400 tracking-wider flex justify-between">
+                                    <span>Escala de Conteúdo</span>
+                                    <span className="text-indigo-600 dark:text-indigo-400 font-bold tabular-nums">{localScale}%</span>
+                                </label>
                                 <input type="range" min="80" max="120" step="5" value={localScale} onChange={e=>setLocalScale(Number(e.target.value))} className="w-full accent-indigo-600 cursor-pointer" />
-                                <div className="flex justify-between text-[9px] text-slate-450 font-bold">
+                                <div className="flex justify-between text-[10px] text-slate-500 dark:text-slate-400 font-semibold tabular-nums">
                                     <span>80% Compacto</span>
                                     <span>100% Padrão</span>
                                     <span>120% Legível</span>
@@ -2507,8 +2508,8 @@ const ModuleConfiguracoesGerais = () => {
                             </div>
                         </div>
 
-                        <div className="pt-4 border-t flex justify-end">
-                            <button onClick={handleSavePrinter} className="px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-xs uppercase shadow flex items-center gap-1.5">
+                        <div className="pt-4 border-t border-slate-200/80 dark:border-slate-800 flex justify-end">
+                            <button onClick={handleSavePrinter} className="px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-xs uppercase shadow-sm flex items-center gap-1.5 cursor-pointer transition-colors">
                                 <Save size={13}/> Persistir Ajustes de Impressão
                             </button>
                         </div>
@@ -2517,50 +2518,50 @@ const ModuleConfiguracoesGerais = () => {
 
                 {/* TECHNICAL DEVELOPER SUPPORT CHAMADOS */}
                 {activeTab === 'suporte' && (
-                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 animate-entrance text-slate-800">
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 animate-entrance text-slate-800 dark:text-slate-100">
                         {supportTicketId ? (
-                            <div className="lg:col-span-12 bg-emerald-50 border border-emerald-100 p-8 rounded-[2rem] text-center space-y-4 max-w-3xl mx-auto py-12">
-                                <div className="w-14 h-14 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto shadow-sm ring-8 ring-emerald-50"><CheckCheck size={28}/></div>
-                                <h3 className="text-lg font-black text-emerald-950">Solicitação Operacional Aberta!</h3>
-                                <p className="text-slate-550 max-w-md mx-auto text-xs font-semibold leading-relaxed">
-                                    O chamado de prioridade máxima foi anexado à fila técnica com o protocolo <b>#{supportTicketId}</b>. A telemetria diagnosticada foi empacotada no chat para intervenção operacional.
+                            <div className="lg:col-span-12 bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/60 p-8 rounded-2xl text-center space-y-4 max-w-3xl mx-auto py-12">
+                                <div className="w-14 h-14 bg-emerald-100 dark:bg-emerald-900/50 text-emerald-600 dark:text-emerald-400 rounded-full flex items-center justify-center mx-auto shadow-xs"><CheckCheck size={28}/></div>
+                                <h3 className="text-lg font-bold text-emerald-900 dark:text-emerald-200">Solicitação Operacional Aberta!</h3>
+                                <p className="text-slate-600 dark:text-slate-300 max-w-md mx-auto text-xs font-medium leading-relaxed">
+                                    O chamado de prioridade máxima foi anexado à fila técnica com o protocolo <strong className="font-mono">#{supportTicketId}</strong>. A telemetria diagnosticada foi empacotada no chat para intervenção operacional.
                                 </p>
-                                <button onClick={()=>setSupportTicketId(null)} className="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-xs uppercase font-extrabold shadow">Abrir Chamado</button>
+                                <button onClick={()=>setSupportTicketId(null)} className="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs uppercase font-bold shadow-sm cursor-pointer transition-colors">Abrir Novo Chamado</button>
                             </div>
                         ) : (
                             <>
-                                <div className="lg:col-span-5 bg-white border border-slate-205 p-6 md:p-8 rounded-[2rem] flex flex-col justify-between">
+                                <div className="lg:col-span-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 md:p-8 rounded-2xl flex flex-col justify-between shadow-sm">
                                     <div className="space-y-6">
-                                        <div className="flex items-center gap-2 pb-4 border-b">
-                                            <Headset size={22} className="text-indigo-600" />
+                                        <div className="flex items-center gap-3 pb-4 border-b border-slate-200/80 dark:border-slate-800">
+                                            <Headset size={22} className="text-indigo-600 dark:text-indigo-400" />
                                             <div>
-                                                <h3 className="text-base font-black">Suporte Especializado</h3>
-                                                <p className="text-xs text-slate-500">Abra demandas com telemetria direta compilada ao desenvolvedor.</p>
+                                                <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">Suporte Especializado</h3>
+                                                <p className="text-xs text-slate-500 dark:text-slate-400">Abra demandas com telemetria direta compilada ao desenvolvedor.</p>
                                             </div>
                                         </div>
 
-                                        <p className="text-xs text-slate-500 leading-relaxed font-semibold">Toda abertura de chamado realiza o empacotamento lógico da sua resolução de tela, plataforma operacional, fuso local e estado de cookies para acelerar a reprodução do erro.</p>
+                                        <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Toda abertura de chamado realiza o empacotamento lógico da sua resolução de tela, plataforma operacional, fuso local e estado de cookies para acelerar a reprodução do erro.</p>
 
-                                        <div className="space-y-4 pt-3 border-t">
+                                        <div className="space-y-4 pt-4 border-t border-slate-200/80 dark:border-slate-800">
                                             <div className="flex items-center gap-3">
-                                                <span className="p-2.5 bg-indigo-50 rounded-xl text-indigo-700"><Mail size={16}/></span>
+                                                <span className="p-2.5 bg-indigo-50 dark:bg-indigo-950/50 rounded-xl text-indigo-600 dark:text-indigo-400"><Mail size={16}/></span>
                                                 <div>
-                                                    <h4 className="text-xs font-bold leading-none mb-1">E-mail Direto Devs</h4>
-                                                    <a href={`mailto:${localStorage.getItem('divulgaEmailSaaS') || 'contato@gipp.com.br'}`} className="text-[10px] font-mono font-bold text-slate-500 hover:underline">
+                                                    <h4 className="text-xs font-bold text-slate-900 dark:text-slate-100 leading-none mb-1">E-mail Direto Devs</h4>
+                                                    <a href={`mailto:${localStorage.getItem('divulgaEmailSaaS') || 'contato@gipp.com.br'}`} className="text-[11px] font-mono font-semibold text-slate-600 dark:text-slate-400 hover:underline">
                                                         {localStorage.getItem('divulgaEmailSaaS') || 'contato@gipp.com.br'}
                                                     </a>
                                                 </div>
                                             </div>
                                             <div className="flex items-center gap-3">
-                                                <span className="p-2.5 bg-indigo-50 rounded-xl text-indigo-700"><Phone size={16}/></span>
+                                                <span className="p-2.5 bg-indigo-50 dark:bg-indigo-950/50 rounded-xl text-indigo-600 dark:text-indigo-400"><Phone size={16}/></span>
                                                 <div>
-                                                    <h4 className="text-xs font-bold leading-none mb-1">WhatsApp Plantão</h4>
+                                                    <h4 className="text-xs font-bold text-slate-900 dark:text-slate-100 leading-none mb-1">WhatsApp Plantão</h4>
                                                     {(() => {
                                                         const rawWhatsapp = localStorage.getItem('divulgaWhatsappContato') || '(11) 98765-4321';
                                                         const cleanPhone = rawWhatsapp.replace(/\D/g, '');
                                                         const waLink = cleanPhone.startsWith('55') ? `https://wa.me/${cleanPhone}` : `https://wa.me/55${cleanPhone}`;
                                                         return (
-                                                            <a href={waLink} target="_blank" rel="noopener noreferrer" className="text-[10px] font-mono font-bold text-slate-500 hover:underline hover:text-indigo-600">
+                                                            <a href={waLink} target="_blank" rel="noopener noreferrer" className="text-[11px] font-mono font-semibold text-slate-600 dark:text-slate-400 hover:underline hover:text-indigo-600 dark:hover:text-indigo-400">
                                                                 {rawWhatsapp}
                                                             </a>
                                                         );
@@ -2571,37 +2572,37 @@ const ModuleConfiguracoesGerais = () => {
                                     </div>
                                 </div>
 
-                                <form onSubmit={handleSendSupport} className="lg:col-span-7 bg-white border border-slate-205 p-6 md:p-8 rounded-[2rem] space-y-4">
-                                    <h3 className="text-xs font-black uppercase tracking-wider text-slate-400 pb-2 border-b">Formulário de Entrada de Ocorrência</h3>
+                                <form onSubmit={handleSendSupport} className="lg:col-span-7 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 md:p-8 rounded-2xl space-y-4 shadow-sm">
+                                    <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 pb-3 border-b border-slate-200/80 dark:border-slate-800">Formulário de Entrada de Ocorrência</h3>
                                     
-                                    <div className="grid grid-cols-2 gap-4">
+                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                         <div className="space-y-1">
-                                            <label className="text-[10px] font-black uppercase text-slate-500">Canal de E-mail para Retorno:</label>
-                                            <input type="email" value={supportForm.email} onChange={e=>setSupportForm(prev=>({...prev, email:e.target.value}))} className="w-full border p-2.5 rounded-xl text-xs font-mono" />
+                                            <label className="text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400">Canal de E-mail para Retorno:</label>
+                                            <input type="email" value={supportForm.email} onChange={e=>setSupportForm(prev=>({...prev, email:e.target.value}))} className="w-full border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-slate-800 dark:text-slate-100 p-2.5 rounded-xl text-xs font-mono outline-none focus:border-indigo-500" />
                                         </div>
                                         <div className="space-y-1">
-                                            <label className="text-[10px] font-black uppercase text-slate-500">Severidade / Ocorrência:</label>
-                                            <select value={supportForm.category} onChange={e=>setSupportForm(prev=>({...prev, category:e.target.value}))} className="w-full border p-2.5 rounded-xl text-xs font-bold uppercase transition-all">
-                                                <option value="bug">🐛 Erro de Código / Falha Visual</option>
-                                                <option value="financial">💳 Questão Fiscal / eSocial</option>
-                                                <option value="suggestion">💡 Sugestão de Melhoria</option>
-                                                <option value="other">❓ Outros Assuntos Gerais</option>
+                                            <label className="text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400">Severidade / Ocorrência:</label>
+                                            <select value={supportForm.category} onChange={e=>setSupportForm(prev=>({...prev, category:e.target.value}))} className="w-full border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-slate-800 dark:text-slate-100 p-2.5 rounded-xl text-xs font-bold uppercase transition-all outline-none focus:border-indigo-500">
+                                                <option value="bug">Erro de Código / Falha Visual</option>
+                                                <option value="financial">Questão Fiscal / eSocial</option>
+                                                <option value="suggestion">Sugestão de Melhoria</option>
+                                                <option value="other">Outros Assuntos Gerais</option>
                                             </select>
                                         </div>
                                     </div>
 
                                     <div className="space-y-1">
-                                        <label className="text-[10px] font-black uppercase text-slate-500">Assunto Resumido:</label>
-                                        <input type="text" placeholder="Ex: Falha de carregamento no eSocial DCTFWeb" value={supportForm.subject} onChange={e=>setSupportForm(prev=>({...prev, subject:e.target.value}))} className="w-full border p-2.5 rounded-xl text-xs font-semibold" />
+                                        <label className="text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400">Assunto Resumido:</label>
+                                        <input type="text" placeholder="Ex: Falha de carregamento no eSocial DCTFWeb" value={supportForm.subject} onChange={e=>setSupportForm(prev=>({...prev, subject:e.target.value}))} className="w-full border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-slate-800 dark:text-slate-100 p-2.5 rounded-xl text-xs font-semibold outline-none focus:border-indigo-500" />
                                     </div>
 
                                     <div className="space-y-1">
-                                        <label className="text-[10px] font-black uppercase text-slate-500">Narrativa / Descrição Técnica Completa:</label>
-                                        <textarea placeholder="Por favor escreva o passo a passo para simularmos o problema..." value={supportForm.description} onChange={e=>setSupportForm(prev=>({...prev, description:e.target.value}))} rows={4} className="w-full border p-2.5 rounded-xl text-xs leading-relaxed" />
+                                        <label className="text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400">Narrativa / Descrição Técnica Completa:</label>
+                                        <textarea placeholder="Por favor escreva o passo a passo para simularmos o problema..." value={supportForm.description} onChange={e=>setSupportForm(prev=>({...prev, description:e.target.value}))} rows={4} className="w-full border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-slate-800 dark:text-slate-100 p-2.5 rounded-xl text-xs leading-relaxed outline-none focus:border-indigo-500" />
                                     </div>
 
-                                    <div className="pt-3 border-t flex justify-end">
-                                        <button type="submit" disabled={supportSubmitting} className="px-6 py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold uppercase shadow flex items-center gap-1.5 tracking-wider transition-all">
+                                    <div className="pt-3 border-t border-slate-200/80 dark:border-slate-800 flex justify-end">
+                                        <button type="submit" disabled={supportSubmitting} className="px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold uppercase shadow-sm flex items-center gap-1.5 tracking-wider transition-all cursor-pointer disabled:opacity-50">
                                             {supportSubmitting ? <Loader2 size={13} className="animate-spin" /> : <Send size={13} />}
                                             Submeter aos Desenvolvedores GIPP
                                         </button>
@@ -2617,27 +2618,27 @@ const ModuleConfiguracoesGerais = () => {
             {simulatedNotifications.length > 0 && (
                 <div className="fixed top-4 right-4 z-[9999] space-y-3 w-80 max-w-[calc(100vw-2rem)] pointer-events-auto">
                     {simulatedNotifications.map(notif => (
-                        <div key={notif.id} className="bg-slate-900/95 text-white p-4 rounded-2xl shadow-2xl border border-slate-700/50 backdrop-blur-md flex gap-3 animate-entrance relative overflow-hidden group">
+                        <div key={notif.id} className="bg-slate-900/95 text-white p-4 rounded-xl shadow-2xl border border-slate-700/70 backdrop-blur-md flex gap-3 animate-entrance relative overflow-hidden group">
                             <div className="absolute top-0 left-0 w-1 h-full bg-indigo-500" />
-                            <div className="p-1.5 bg-indigo-500/20 text-indigo-400 rounded-xl h-fit">
+                            <div className="p-1.5 bg-indigo-500/20 text-indigo-400 rounded-lg h-fit">
                                 <Bell size={16} />
                             </div>
                             <div className="flex-1 min-w-0 pr-4">
                                 <div className="flex justify-between items-baseline">
-                                    <h4 className="text-xs font-black tracking-tight">{notif.title}</h4>
-                                    <span className="text-[9px] font-semibold text-slate-400 font-mono">{notif.time}</span>
+                                    <h4 className="text-xs font-bold tracking-tight">{notif.title}</h4>
+                                    <span className="text-[10px] font-semibold text-slate-400 font-mono tabular-nums">{notif.time}</span>
                                 </div>
                                 <p className="text-[11px] text-slate-200 mt-1 font-medium leading-relaxed">{notif.body}</p>
                                 <div className="flex items-center gap-1 mt-2">
-                                    <span className="text-[8px] font-black uppercase text-slate-400 tracking-wider">
-                                        {notif.native ? "🔔 Notificação de S.O." : "💻 Simulação Local (Sandbox)"}
+                                    <span className="text-[9px] font-bold uppercase text-slate-400 tracking-wider">
+                                        {notif.native ? "Notificação de S.O." : "Simulação Local (Sandbox)"}
                                     </span>
                                 </div>
                             </div>
                             <button 
                                 type="button"
                                 onClick={() => dismissSimulated(notif.id)} 
-                                className="absolute top-2 right-2 text-slate-400 hover:text-white transition-colors text-lg font-bold"
+                                className="absolute top-2 right-2 text-slate-400 hover:text-white transition-colors text-lg font-bold cursor-pointer"
                             >
                                 &times;
                             </button>

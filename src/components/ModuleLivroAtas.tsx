@@ -590,156 +590,154 @@ Retorne o texto corrido direto, limpo, sem introduções ou observações, pront
   };
 
   return (
-    <div className="w-full space-y-6 pt-2 pb-16 animate-entrance">
+    <div className="w-full space-y-5 pt-2 pb-16 animate-entrance">
       {/* Portal Header */}
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-white/70 backdrop-blur-xl p-8 rounded-3xl border border-white shadow-xl shadow-slate-100/50">
-        <div className="space-y-1">
-          <div className="flex items-center gap-3">
-            <span className="p-3 bg-gradient-to-tr from-amber-600 via-amber-700 to-amber-850 text-white rounded-2xl shadow-md">
-              <BookOpen size={28} />
-            </span>
-            <div>
-              <h1 className="text-2xl font-black text-slate-800 tracking-tight leading-none flex items-center gap-2">
-                Livro Digital de Atas Profissional
-              </h1>
-              <p className="text-xs font-black uppercase text-amber-600 tracking-wider mt-1 flex items-center gap-1">
-                <span>Tradição, Fé e Validade Documental Eclesiástica — {db?.igreja?.nome || 'Convenção'}</span>
-              </p>
-            </div>
+      <div className="flex flex-col xl:flex-row justify-between items-start xl:items-center gap-4 bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs">
+        <div className="flex items-center gap-3.5">
+          <span className="p-3 bg-gradient-to-tr from-amber-600 to-amber-700 text-white rounded-xl shadow-xs shrink-0">
+            <BookOpen size={24} />
+          </span>
+          <div>
+            <h1 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white tracking-tight leading-tight">
+              Livro Digital de Atas Profissional
+            </h1>
+            <p className="text-xs font-semibold text-amber-700 dark:text-amber-400 mt-0.5">
+              Tradição, Fé e Validade Documental Eclesiástica — {db?.igreja?.nome || 'Convenção'}
+            </p>
           </div>
         </div>
 
         {/* Top actions/tabs */}
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-1 bg-slate-100/90 dark:bg-slate-800/80 p-1 rounded-xl border border-slate-200/70 dark:border-slate-700/70">
           <button
             onClick={() => { playMenuSound(); setActiveTab('dashboard'); }}
-            className={`px-4 py-2 text-xs font-black uppercase tracking-wider rounded-xl transition-all ${activeTab === 'dashboard' ? 'bg-amber-100 text-amber-800 border border-amber-200' : 'text-slate-500 hover:text-slate-800'}`}
+            className={`px-3.5 py-2 text-xs font-semibold rounded-lg transition-all cursor-pointer ${activeTab === 'dashboard' ? 'bg-white dark:bg-slate-900 text-amber-700 dark:text-amber-400 shadow-xs' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'}`}
           >
             Visão Geral
           </button>
           <button
             onClick={() => { playMenuSound(); setActiveTab('livros'); }}
-            className={`px-4 py-2 text-xs font-black uppercase tracking-wider rounded-xl transition-all ${activeTab === 'livros' ? 'bg-amber-100 text-amber-800 border border-amber-200' : 'text-slate-500 hover:text-slate-800'}`}
+            className={`px-3.5 py-2 text-xs font-semibold rounded-lg transition-all cursor-pointer ${activeTab === 'livros' ? 'bg-white dark:bg-slate-900 text-amber-700 dark:text-amber-400 shadow-xs' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'}`}
           >
             Livros e Termos
           </button>
           <button
             onClick={() => { playMenuSound(); setActiveTab('registros'); }}
-            className={`px-4 py-2 text-xs font-black uppercase tracking-wider rounded-xl transition-all ${activeTab === 'registros' ? 'bg-amber-100 text-amber-800 border border-amber-200' : 'text-slate-500 hover:text-slate-800'}`}
+            className={`px-3.5 py-2 text-xs font-semibold rounded-lg transition-all cursor-pointer ${activeTab === 'registros' ? 'bg-white dark:bg-slate-900 text-amber-700 dark:text-amber-400 shadow-xs' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'}`}
           >
             Registros Eclesiásticos
           </button>
           <button
             onClick={() => { playMenuSound(); setActiveTab('livro_virtual'); }}
-            className={`px-4 py-2 text-xs font-black uppercase tracking-wider rounded-xl transition-all ${activeTab === 'livro_virtual' ? 'bg-amber-100 text-amber-800 border border-amber-200' : 'text-slate-500 hover:text-slate-800'}`}
+            className={`px-3.5 py-2 text-xs font-semibold rounded-lg transition-all cursor-pointer ${activeTab === 'livro_virtual' ? 'bg-white dark:bg-slate-900 text-amber-700 dark:text-amber-400 shadow-xs' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'}`}
           >
             Visualizador Notarial
           </button>
           <button
             onClick={() => { playMenuSound(); setActiveTab('assistant_ia'); }}
-            className={`px-4 py-2 text-xs font-black uppercase tracking-wider rounded-xl transition-all flex items-center gap-1 ${activeTab === 'assistant_ia' ? 'bg-violet-100 text-violet-800 border border-violet-200' : 'text-slate-500 hover:text-slate-800'}`}
+            className={`px-3.5 py-2 text-xs font-semibold rounded-lg transition-all flex items-center gap-1.5 cursor-pointer ${activeTab === 'assistant_ia' ? 'bg-violet-600 text-white shadow-xs' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'}`}
           >
-            <Sparkles size={12} className="text-violet-600 animate-pulse" /> Redator de Atas IA
+            <Sparkles size={13} className={activeTab === 'assistant_ia' ? 'text-white' : 'text-violet-600 dark:text-violet-400'} /> Redator de Atas IA
           </button>
         </div>
       </div>
 
       {loading ? (
         <div className="flex flex-col items-center justify-center py-20 gap-4">
-          <RefreshCw size={44} className="text-amber-600 animate-spin" />
-          <p className="text-xs font-black uppercase text-slate-400 tracking-wider">Acessando arquivo morto e cartório da igreja...</p>
+          <RefreshCw size={36} className="text-amber-600 dark:text-amber-400 animate-spin" />
+          <p className="text-xs font-semibold uppercase text-slate-500 dark:text-slate-400 tracking-wider">Acessando arquivo morto e cartório da igreja...</p>
         </div>
       ) : (
         <>
           {/* DASHBOARD TAB */}
           {activeTab === 'dashboard' && (
-            <div className="space-y-6 animate-entrance">
+            <div className="space-y-5 animate-entrance">
               {/* Quick stats panel */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
-                <div className="glass-modern bg-white/80 p-5 rounded-3xl border border-white/50 shadow-md flex items-center gap-3">
-                  <div className="p-3 bg-amber-50 text-amber-700 rounded-2xl">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                <div className="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex items-center gap-3.5">
+                  <div className="p-2.5 bg-amber-50 dark:bg-amber-500/15 text-amber-700 dark:text-amber-400 rounded-xl shrink-0">
                     <Book size={20} />
                   </div>
                   <div>
-                    <h3 className="text-lg font-black text-slate-800">{livros.length}</h3>
-                    <p className="text-[9px] uppercase font-black tracking-wider text-slate-400">Livros Matriculados</p>
+                    <h3 className="text-xl font-bold text-slate-900 dark:text-white tabular-nums leading-tight">{livros.length}</h3>
+                    <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">Livros Matriculados</p>
                   </div>
                 </div>
 
-                <div className="glass-modern bg-white/80 p-5 rounded-3xl border border-white/50 shadow-md flex items-center gap-3">
-                  <div className="p-3 bg-emerald-50 text-emerald-700 rounded-2xl">
+                <div className="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex items-center gap-3.5">
+                  <div className="p-2.5 bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 rounded-xl shrink-0">
                     <CheckSquare size={20} />
                   </div>
                   <div>
-                    <h3 className="text-lg font-black text-slate-800">
+                    <h3 className="text-xl font-bold text-slate-900 dark:text-white tabular-nums leading-tight">
                       {registros.filter(r => r.status === 'autenticado').length}
                     </h3>
-                    <p className="text-[9px] uppercase font-black tracking-wider text-slate-400">Termos Autenticados</p>
+                    <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">Termos Autenticados</p>
                   </div>
                 </div>
 
-                <div className="glass-modern bg-white/80 p-5 rounded-3xl border border-white/50 shadow-md flex items-center gap-3">
-                  <div className="p-3 bg-pink-50 text-pink-700 rounded-2xl">
+                <div className="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex items-center gap-3.5">
+                  <div className="p-2.5 bg-pink-50 dark:bg-pink-500/15 text-pink-700 dark:text-pink-400 rounded-xl shrink-0">
                     <Heart size={20} />
                   </div>
                   <div>
-                    <h3 className="text-lg font-black text-slate-800">
+                    <h3 className="text-xl font-bold text-slate-900 dark:text-white tabular-nums leading-tight">
                       {registros.filter(r => r.tipo === 'casamento').length}
                     </h3>
-                    <p className="text-[9px] uppercase font-black tracking-wider text-slate-400">Enlaces Casamentos</p>
+                    <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">Enlaces Casamentos</p>
                   </div>
                 </div>
 
-                <div className="glass-modern bg-white/80 p-5 rounded-3xl border border-white/50 shadow-md flex items-center gap-3">
-                  <div className="p-3 bg-purple-50 text-purple-700 rounded-2xl">
+                <div className="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex items-center gap-3.5">
+                  <div className="p-2.5 bg-purple-50 dark:bg-purple-500/15 text-purple-700 dark:text-purple-400 rounded-xl shrink-0">
                     <Award size={20} />
                   </div>
                   <div>
-                    <h3 className="text-lg font-black text-slate-800">
+                    <h3 className="text-xl font-bold text-slate-900 dark:text-white tabular-nums leading-tight">
                       {registros.filter(r => r.tipo === 'consagracao').length}
                     </h3>
-                    <p className="text-[9px] uppercase font-black tracking-wider text-slate-400">Consagrações Oficiais</p>
+                    <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">Consagrações Oficiais</p>
                   </div>
                 </div>
 
-                <div className="glass-modern bg-white/80 p-5 rounded-3xl border border-white/50 shadow-md flex items-center gap-3">
-                  <div className="p-3 bg-rose-50 text-rose-700 rounded-2xl">
+                <div className="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex items-center gap-3.5">
+                  <div className="p-2.5 bg-rose-50 dark:bg-rose-500/15 text-rose-700 dark:text-rose-400 rounded-xl shrink-0">
                     <Wine size={20} />
                   </div>
                   <div>
-                    <h3 className="text-lg font-black text-slate-800">
+                    <h3 className="text-xl font-bold text-slate-900 dark:text-white tabular-nums leading-tight">
                       {registros.filter(r => r.tipo === 'ceia_do_senhor').length}
                     </h3>
-                    <p className="text-[9px] uppercase font-black tracking-wider text-slate-400">Santa Ceia do Senhor</p>
+                    <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">Santa Ceia do Senhor</p>
                   </div>
                 </div>
               </div>
 
               {/* Notice eclesiástico banner */}
-              <div className="p-5 bg-amber-50/70 border border-amber-200/60 rounded-3xl flex items-start gap-4">
-                <div className="bg-amber-100 p-2.5 text-amber-800 rounded-xl shrink-0 mt-0.5">
+              <div className="p-5 bg-amber-50/80 dark:bg-amber-950/25 border border-amber-200/70 dark:border-amber-800/40 rounded-2xl flex items-start gap-4">
+                <div className="bg-amber-100 dark:bg-amber-500/20 p-2.5 text-amber-800 dark:text-amber-300 rounded-xl shrink-0 mt-0.5">
                   <ShieldCheck size={20} />
                 </div>
                 <div className="space-y-1">
-                  <h4 className="text-sm font-black text-amber-900 uppercase tracking-wide">Fidelidade Documental e Prática Eclesiástica</h4>
-                  <p className="text-xs text-amber-800/80 leading-relaxed font-semibold">
+                  <h4 className="text-xs font-bold text-amber-900 dark:text-amber-300 uppercase tracking-wide">Fidelidade Documental e Prática Eclesiástica</h4>
+                  <p className="text-xs text-amber-900/80 dark:text-amber-200/80 leading-relaxed font-medium">
                     Os Livros de Atas digitais criados no GIPP respeitam a tradição assembleiana do ministério e das igrejas ligadas à {db?.igreja?.nome || 'Convenção'}. Cada entrada gera um Hash de Autenticidade inviolável que impede alterações manuais posteriores e valida a integridade do livro para escrituração civil de acordo com as leis notariais brasileiras.
                   </p>
                 </div>
               </div>
 
               {/* Main row */}
-              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
                 {/* Left: Last minutes & registries */}
-                <div className="glass-modern bg-white/80 p-6 rounded-3xl border border-white/50 shadow-md lg:col-span-2 space-y-6">
+                <div className="bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs lg:col-span-2 space-y-5">
                   <div className="flex justify-between items-center">
                     <div>
-                      <h2 className="text-lg font-black text-slate-800">Últimos Registros Gravados no Livro</h2>
-                      <p className="text-xs text-slate-400">Termos lavrados e autorizados digitalmente</p>
+                      <h2 className="text-base font-bold text-slate-900 dark:text-white">Últimos Registros Gravados no Livro</h2>
+                      <p className="text-xs text-slate-500 dark:text-slate-400">Termos lavrados e autorizados digitalmente</p>
                     </div>
                     <button
                       onClick={() => setActiveTab('registros')}
-                      className="text-xs font-black uppercase text-amber-700 hover:underline"
+                      className="text-xs font-semibold text-amber-700 dark:text-amber-400 hover:underline cursor-pointer"
                     >
                       Ver Tudo
                     </button>
@@ -749,32 +747,32 @@ Retorne o texto corrido direto, limpo, sem introduções ou observações, pront
                     {registros.slice(0, 4).map((reg) => {
                       const livroName = livros.find(b => b.id === reg.livro_id)?.nome || 'Livro Não Vinculado';
                       return (
-                        <div key={reg.id} className="p-4 bg-slate-50/70 border border-slate-100 rounded-2xl flex items-center justify-between hover:bg-slate-50 transition-colors">
-                          <div className="flex items-center gap-3">
-                            <span className={`p-2.5 rounded-xl text-white ${
+                        <div key={reg.id} className="p-3.5 bg-slate-50/80 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-800 rounded-xl flex items-center justify-between gap-3 hover:bg-slate-100/70 dark:hover:bg-slate-800 transition-colors">
+                          <div className="flex items-center gap-3 min-w-0">
+                            <span className={`p-2.5 rounded-xl text-white shrink-0 ${
                               reg.tipo === 'ata_assembleia' ? 'bg-amber-600' :
                               reg.tipo === 'casamento' ? 'bg-pink-600' :
                               reg.tipo === 'batismo' ? 'bg-blue-600' :
                               reg.tipo === 'ceia_do_senhor' ? 'bg-rose-700' : 'bg-purple-600'
                             }`}>
-                              {reg.tipo === 'ata_assembleia' && <FileText size={18} />}
-                              {reg.tipo === 'casamento' && <Heart size={18} />}
-                              {reg.tipo === 'batismo' && <Droplets size={18} />}
-                              {reg.tipo === 'consagracao' && <Award size={18} />}
-                              {reg.tipo === 'ceia_do_senhor' && <Wine size={18} />}
+                              {reg.tipo === 'ata_assembleia' && <FileText size={16} />}
+                              {reg.tipo === 'casamento' && <Heart size={16} />}
+                              {reg.tipo === 'batismo' && <Droplets size={16} />}
+                              {reg.tipo === 'consagracao' && <Award size={16} />}
+                              {reg.tipo === 'ceia_do_senhor' && <Wine size={16} />}
                             </span>
-                            <div>
-                              <p className="text-xs font-black text-slate-850 uppercase leading-none truncate max-w-[200px] md:max-w-md">{reg.titulo}</p>
-                              <p className="text-[10px] text-slate-400 font-bold mt-1 uppercase tracking-wide">
+                            <div className="min-w-0">
+                              <p className="text-xs font-bold text-slate-900 dark:text-white uppercase leading-snug truncate max-w-[200px] md:max-w-md">{reg.titulo}</p>
+                              <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium mt-0.5 tabular-nums">
                                 {livroName} • Página {reg.pagina_numero} • {formatDateLocal(reg.data_registro)}
                               </p>
                             </div>
                           </div>
 
-                          <div className="flex items-center gap-2">
-                            <span className={`text-[9px] font-black uppercase px-2 py-1 rounded-full ${
-                              reg.status === 'autenticado' ? 'bg-emerald-100 text-emerald-800' :
-                              reg.status === 'emitido' ? 'bg-blue-100 text-blue-800' : 'bg-amber-100 text-amber-800'
+                          <div className="flex items-center gap-2 shrink-0">
+                            <span className={`text-[10px] font-semibold uppercase px-2.5 py-0.5 rounded-md border ${
+                              reg.status === 'autenticado' ? 'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-200/70 dark:border-emerald-500/30' :
+                              reg.status === 'emitido' ? 'bg-blue-50 dark:bg-blue-500/15 text-blue-700 dark:text-blue-300 border-blue-200/70 dark:border-blue-500/30' : 'bg-amber-50 dark:bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-200/70 dark:border-amber-500/30'
                             }`}>
                               {reg.status}
                             </span>
@@ -786,36 +784,36 @@ Retorne o texto corrido direto, limpo, sem introduções ou observações, pront
                 </div>
 
                 {/* Right: Quick book indicators */}
-                <div className="glass-modern bg-white/85 p-6 rounded-3xl border border-white/50 shadow-md space-y-6">
+                <div className="bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-5">
                   <div>
-                    <h2 className="text-lg font-black text-slate-800">Arquivo Morto & Ativos</h2>
-                    <p className="text-xs text-slate-400">Totalizadores por tipologia de livro de assentamento</p>
+                    <h2 className="text-base font-bold text-slate-900 dark:text-white">Arquivo Morto & Ativos</h2>
+                    <p className="text-xs text-slate-500 dark:text-slate-400">Totalizadores por tipologia de livro de assentamento</p>
                   </div>
 
-                  <div className="space-y-4">
+                  <div className="space-y-3.5">
                     {livros.map(book => {
                       const count = registros.filter(r => r.livro_id === book.id).length;
                       return (
-                        <div key={book.id} className="p-4 bg-slate-50 border border-slate-100 rounded-2xl space-y-2">
-                          <div className="flex justify-between items-center">
-                            <div className="flex items-center gap-2">
-                              <BookOpen size={16} className="text-amber-700" />
-                              <span className="text-xs font-black text-slate-800 truncate max-w-[140px]">{book.nome}</span>
+                        <div key={book.id} className="p-3.5 bg-slate-50/80 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-800 rounded-xl space-y-2">
+                          <div className="flex justify-between items-center gap-2">
+                            <div className="flex items-center gap-2 min-w-0">
+                              <BookOpen size={15} className="text-amber-600 dark:text-amber-400 shrink-0" />
+                              <span className="text-xs font-bold text-slate-800 dark:text-slate-100 truncate">{book.nome}</span>
                             </div>
-                            <span className="text-[10px] font-black uppercase bg-slate-200 text-slate-700 px-2.5 py-0.5 rounded-full">
+                            <span className="text-[10px] font-bold uppercase bg-slate-200/80 dark:bg-slate-700 text-slate-700 dark:text-slate-200 px-2 py-0.5 rounded-md shrink-0 tabular-nums">
                               v. {book.numero}
                             </span>
                           </div>
                           
                           {/* Progress bar representational */}
                           <div className="space-y-1">
-                            <div className="flex justify-between text-[10px] text-slate-400 font-bold">
+                            <div className="flex justify-between text-[11px] text-slate-500 dark:text-slate-400 font-medium tabular-nums">
                               <span>Páginas Ocupadas: {count} / {book.paginas_total}</span>
                               <span>{Math.round((count / book.paginas_total) * 100)}%</span>
                             </div>
-                            <div className="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+                            <div className="w-full h-1.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
                               <div 
-                                className="h-full bg-amber-600 rounded-full" 
+                                className="h-full bg-amber-600 dark:bg-amber-500 rounded-full transition-all" 
                                 style={{ width: `${Math.min((count / book.paginas_total) * 100, 100)}%` }}
                               />
                             </div>
@@ -831,11 +829,11 @@ Retorne o texto corrido direto, limpo, sem introduções ou observações, pront
 
           {/* LIVROS E TERMOS TAB */}
           {activeTab === 'livros' && (
-            <div className="space-y-6 animate-entrance">
-              <div className="flex justify-between items-center">
+            <div className="space-y-5 animate-entrance">
+              <div className="flex flex-wrap justify-between items-center gap-4 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs">
                 <div>
-                  <h2 className="text-lg font-black text-slate-800">Livros de Termos Oficiais</h2>
-                  <p className="text-xs text-slate-400">Inaugure livros oficiais e configure termos tradicionais de abertura e encerramento</p>
+                  <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Livros de Termos Oficiais</h2>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">Inaugure livros oficiais e configure termos tradicionais de abertura e encerramento</p>
                 </div>
                 <button
                   onClick={() => {
@@ -852,72 +850,72 @@ Retorne o texto corrido direto, limpo, sem introduções ou observações, pront
                     });
                     setShowBookModal(true);
                   }}
-                  className="px-4 py-2.5 bg-amber-600 hover:bg-slate-900 text-white font-black text-xs uppercase tracking-wider rounded-xl transition-all shadow-md flex items-center gap-2"
+                  className="px-4 py-2.5 bg-amber-600 hover:bg-amber-700 text-white font-semibold text-xs rounded-xl transition-colors shadow-xs flex items-center gap-2 cursor-pointer"
                 >
-                  <Plus size={16} /> Inaugurar Novo Livro
+                  <Plus size={15} /> Inaugurar Novo Livro
                 </button>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                 {livros.map((book) => {
                   const itemsCount = registros.filter(r => r.livro_id === book.id).length;
                   return (
-                    <div key={book.id} className="glass-modern bg-white/90 p-6 rounded-3xl border border-slate-200/80 shadow-md space-y-4 hover:shadow-lg transition-all flex flex-col justify-between">
-                      <div className="space-y-3">
+                    <div key={book.id} className="bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-4 hover:border-amber-300 dark:hover:border-amber-500/40 transition-colors flex flex-col justify-between">
+                      <div className="space-y-3.5">
                         <div className="flex justify-between items-start">
-                          <span className={`p-3 rounded-2xl text-white ${
+                          <span className={`p-2.5 rounded-xl text-white ${
                             book.tipo === 'ata' ? 'bg-amber-600' :
                             book.tipo === 'casamento' ? 'bg-pink-600' :
                             book.tipo === 'batismo' ? 'bg-blue-600' : 
                             book.tipo === 'ceia' ? 'bg-rose-700' : 'bg-purple-600'
                           }`}>
-                            {book.tipo === 'ceia' ? <Wine size={20} /> : <BookOpen size={20} />}
+                            {book.tipo === 'ceia' ? <Wine size={18} /> : <BookOpen size={18} />}
                           </span>
-                          <span className={`text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full ${book.status === 'ativo' ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}`}>
+                          <span className={`text-[10px] font-semibold uppercase px-2.5 py-0.5 rounded-md border ${book.status === 'ativo' ? 'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-200/70 dark:border-emerald-500/30' : 'bg-rose-50 dark:bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-200/70 dark:border-rose-500/30'}`}>
                             {book.status === 'ativo' ? 'Ativo / Lavrando' : 'Encerrado'}
                           </span>
                         </div>
 
                         <div>
-                          <h3 className="text-base font-black text-slate-800 leading-snug">{book.nome}</h3>
-                          <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-400 font-bold mt-1 uppercase tracking-wide">
-                            <span>Tipo: {book.tipo?.toUpperCase()}</span>
-                            <span>Livro Nº: {book.numero}</span>
+                          <h3 className="text-base font-bold text-slate-900 dark:text-white leading-snug">{book.nome}</h3>
+                          <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-500 dark:text-slate-400 font-medium mt-1 tabular-nums">
+                            <span>Tipo: <strong className="text-slate-700 dark:text-slate-300">{book.tipo?.toUpperCase()}</strong></span>
+                            <span>Livro Nº: <strong className="text-slate-700 dark:text-slate-300">{book.numero}</strong></span>
                             <span>De: {formatDateLocal(book.data_abertura)}</span>
                           </div>
                         </div>
 
                         {/* Termo previews */}
-                        <div className="bg-slate-50 border border-slate-100 rounded-2xl p-4 text-[11px] leading-relaxed text-slate-500 font-medium">
-                          <p className="font-bold text-amber-800 uppercase tracking-wider mb-1 flex items-center gap-1">
+                        <div className="bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-800 rounded-xl p-3.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+                          <p className="font-bold text-amber-800 dark:text-amber-400 text-[10px] uppercase tracking-wider mb-1 flex items-center gap-1.5">
                             <ScrollText size={12} /> Termo de Abertura Oficial:
                           </p>
                           <p className="line-clamp-3 italic">"{book.termo_abertura}"</p>
                         </div>
                       </div>
 
-                      <div className="flex justify-between items-center pt-4 border-t border-slate-100">
-                        <span className="text-xs text-slate-400 font-black uppercase tracking-wide">
+                      <div className="flex justify-between items-center pt-3.5 border-t border-slate-100 dark:border-slate-800">
+                        <span className="text-xs text-slate-500 dark:text-slate-400 font-semibold tabular-nums">
                           {itemsCount} Registros / {book.paginas_total} Págs
                         </span>
-                        <div className="flex items-center gap-1">
+                        <div className="flex items-center gap-1.5">
                           <button
                             onClick={() => {
                               playMenuSound();
                               setEditingBook(book);
                               setShowBookModal(true);
                             }}
-                            className="p-2 text-slate-500 hover:text-amber-600 hover:bg-amber-50 rounded-xl transition-all"
+                            className="p-2 text-slate-500 dark:text-slate-400 hover:text-amber-600 dark:hover:text-amber-400 hover:bg-amber-50 dark:hover:bg-amber-500/15 rounded-lg transition-colors cursor-pointer"
                             title="Editar Livro"
                           >
-                            <Edit size={16} />
+                            <Edit size={15} />
                           </button>
                           <button
                             onClick={() => handleDeleteBook(book.id)}
-                            className="p-2 text-slate-300 hover:text-rose-600 hover:bg-rose-50 rounded-xl transition-all"
+                            className="p-2 text-slate-400 dark:text-slate-500 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-500/15 rounded-lg transition-colors cursor-pointer"
                             title="Excluir do acervo"
                           >
-                            <Trash2 size={16} />
+                            <Trash2 size={15} />
                           </button>
                         </div>
                       </div>
@@ -930,12 +928,12 @@ Retorne o texto corrido direto, limpo, sem introduções ou observações, pront
 
           {/* REGISTROS ECLESIÁSTICOS TAB */}
           {activeTab === 'registros' && (
-            <div className="space-y-6 animate-entrance">
+            <div className="space-y-5 animate-entrance">
               {/* Header section with Create dropdown drawer styles */}
-              <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+              <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs">
                 <div>
-                  <h2 className="text-lg font-black text-slate-800">Atas, Enlaces, Batismos & Consagrações</h2>
-                  <p className="text-xs text-slate-400">Pesquise, registre novos eventos ministeriais ou anexe documentos ao livro eclesiástico</p>
+                  <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Atas, Enlaces, Batismos & Consagrações</h2>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">Pesquise, registre novos eventos ministeriais ou anexe documentos ao livro eclesiástico</p>
                 </div>
 
                 {/* Dropdowns of Actions */}
@@ -959,7 +957,7 @@ Retorne o texto corrido direto, limpo, sem introduções ou observações, pront
                       });
                       setShowRegistroModal(true);
                     }}
-                    className="px-3.5 py-2.5 bg-amber-600 hover:bg-slate-900 border border-transparent text-white font-black text-xs uppercase tracking-wider rounded-xl transition-all flex items-center gap-1.5 shadow-sm cursor-pointer"
+                    className="px-3.5 py-2 bg-amber-600 hover:bg-amber-700 text-white font-semibold text-xs rounded-xl transition-colors flex items-center gap-1.5 shadow-xs cursor-pointer"
                   >
                     <Plus size={14} /> Lavrar Ata
                   </button>
@@ -986,7 +984,7 @@ Retorne o texto corrido direto, limpo, sem introduções ou observações, pront
                       });
                       setShowRegistroModal(true);
                     }}
-                    className="px-3.5 py-2.5 bg-pink-600 hover:bg-slate-900 border border-transparent text-white font-black text-xs uppercase tracking-wider rounded-xl transition-all flex items-center gap-1.5 shadow-sm cursor-pointer"
+                    className="px-3.5 py-2 bg-pink-600 hover:bg-pink-700 text-white font-semibold text-xs rounded-xl transition-colors flex items-center gap-1.5 shadow-xs cursor-pointer"
                   >
                     <Heart size={14} /> Registro Casamento
                   </button>
@@ -1010,7 +1008,7 @@ Retorne o texto corrido direto, limpo, sem introduções ou observações, pront
                       });
                       setShowRegistroModal(true);
                     }}
-                    className="px-3.5 py-2.5 bg-blue-600 hover:bg-slate-900 border border-transparent text-white font-black text-xs uppercase tracking-wider rounded-xl transition-all flex items-center gap-1.5 shadow-sm cursor-pointer"
+                    className="px-3.5 py-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs rounded-xl transition-colors flex items-center gap-1.5 shadow-xs cursor-pointer"
                   >
                     <Droplets size={14} /> Lavrar Batismo
                   </button>
@@ -1035,7 +1033,7 @@ Retorne o texto corrido direto, limpo, sem introduções ou observações, pront
                       });
                       setShowRegistroModal(true);
                     }}
-                    className="px-3.5 py-2.5 bg-purple-600 hover:bg-slate-900 border border-transparent text-white font-black text-xs uppercase tracking-wider rounded-xl transition-all flex items-center gap-1.5 shadow-sm cursor-pointer"
+                    className="px-3.5 py-2 bg-purple-600 hover:bg-purple-700 text-white font-semibold text-xs rounded-xl transition-colors flex items-center gap-1.5 shadow-xs cursor-pointer"
                   >
                     <Award size={14} /> Ordinária/Consagração
                   </button>
@@ -1060,7 +1058,7 @@ Retorne o texto corrido direto, limpo, sem introduções ou observações, pront
                       });
                       setShowRegistroModal(true);
                     }}
-                    className="px-3.5 py-2.5 bg-rose-700 hover:bg-slate-900 border border-transparent text-white font-black text-xs uppercase tracking-wider rounded-xl transition-all flex items-center gap-1.5 shadow-sm cursor-pointer"
+                    className="px-3.5 py-2 bg-rose-700 hover:bg-rose-800 text-white font-semibold text-xs rounded-xl transition-colors flex items-center gap-1.5 shadow-xs cursor-pointer"
                   >
                     <Wine size={14} /> Santa Ceia do Senhor
                   </button>
@@ -1068,15 +1066,15 @@ Retorne o texto corrido direto, limpo, sem introduções ou observações, pront
               </div>
 
               {/* Filters Area */}
-              <div className="bg-slate-50 p-4 rounded-2xl border border-slate-250/50 flex flex-col md:flex-row gap-4 items-center">
+              <div className="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col md:flex-row gap-3 items-center">
                 <div className="relative flex-1 w-full">
-                  <Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />
+                  <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
                   <input
                     type="text"
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
                     placeholder="Pesquise por credor, noivo, candidato, termos, moderador ou cargo..."
-                    className="w-full bg-white border border-slate-200/85 rounded-xl pl-11 pr-4 py-2.5 text-xs font-bold outline-none focus:ring-2 focus:ring-amber-500 text-slate-800"
+                    className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl pl-10 pr-4 py-2.5 text-xs font-semibold outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 text-slate-800 dark:text-slate-100 placeholder-slate-400"
                   />
                 </div>
 
@@ -1084,7 +1082,7 @@ Retorne o texto corrido direto, limpo, sem introduções ou observações, pront
                   <select
                     value={typeFilter}
                     onChange={(e) => setTypeFilter(e.target.value)}
-                    className="bg-white border border-slate-200 rounded-xl p-2.5 text-xs font-bold text-slate-600 outline-none"
+                    className="bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2.5 text-xs font-semibold text-slate-700 dark:text-slate-200 outline-none focus:border-amber-500 cursor-pointer"
                   >
                     <option value="todos">Todos os Tipos</option>
                     <option value="ata_assembleia">Ata de Assembleia</option>
@@ -1097,7 +1095,7 @@ Retorne o texto corrido direto, limpo, sem introduções ou observações, pront
                   <select
                     value={livroFilter}
                     onChange={(e) => setLivroFilter(e.target.value)}
-                    className="bg-white border border-slate-200 rounded-xl p-2.5 text-xs font-bold text-slate-600 outline-none"
+                    className="bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2.5 text-xs font-semibold text-slate-700 dark:text-slate-200 outline-none focus:border-amber-500 cursor-pointer"
                   >
                     <option value="todos">Todos os Livros</option>
                     {livros.map(b => (
@@ -1107,10 +1105,11 @@ Retorne o texto corrido direto, limpo, sem introduções ou observações, pront
                 </div>
               </div>
 
-              <div className="bg-white rounded-[2rem] border border-slate-200 shadow-sm overflow-hidden">
-                <table className="w-full text-left border-collapse">
+              <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs overflow-hidden">
+                <div className="overflow-x-auto">
+                <table className="w-full text-left border-collapse min-w-[720px]">
                   <thead>
-                    <tr className="bg-slate-50 border-b border-slate-200 text-xs text-slate-400 font-black uppercase tracking-wider">
+                    <tr className="bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200/80 dark:border-slate-800 text-[10px] text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wider">
                       <th className="p-3 sm:p-4">
                         <div className="flex flex-col gap-1.5">
                           <span>Pág / Livro</span>
@@ -1119,7 +1118,7 @@ Retorne o texto corrido direto, limpo, sem introduções ou observações, pront
                             placeholder="Filtrar..." 
                             value={ataColFilters.pag_livro} 
                             onChange={e => setAtaColFilters({...ataColFilters, pag_livro: e.target.value})}
-                            className="px-2 py-1 text-[9px] font-semibold border border-slate-200 rounded bg-white text-slate-700 placeholder-slate-400 focus:outline-none focus:border-indigo-500 w-full"
+                            className="px-2 py-1 text-[10px] font-medium border border-slate-200 dark:border-slate-700 rounded-md bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 placeholder-slate-400 focus:outline-none focus:border-amber-500 w-full normal-case"
                           />
                         </div>
                       </th>
@@ -1131,7 +1130,7 @@ Retorne o texto corrido direto, limpo, sem introduções ou observações, pront
                             placeholder="Filtrar..." 
                             value={ataColFilters.registro_titulo} 
                             onChange={e => setAtaColFilters({...ataColFilters, registro_titulo: e.target.value})}
-                            className="px-2 py-1 text-[9px] font-semibold border border-slate-200 rounded bg-white text-slate-700 placeholder-slate-400 focus:outline-none focus:border-indigo-500 w-full"
+                            className="px-2 py-1 text-[10px] font-medium border border-slate-200 dark:border-slate-700 rounded-md bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 placeholder-slate-400 focus:outline-none focus:border-amber-500 w-full normal-case"
                           />
                         </div>
                       </th>
@@ -1143,7 +1142,7 @@ Retorne o texto corrido direto, limpo, sem introduções ou observações, pront
                             placeholder="Filtrar..." 
                             value={ataColFilters.data} 
                             onChange={e => setAtaColFilters({...ataColFilters, data: e.target.value})}
-                            className="px-2 py-1 text-[9px] font-semibold border border-slate-200 rounded bg-white text-slate-700 placeholder-slate-400 focus:outline-none focus:border-indigo-500 w-full"
+                            className="px-2 py-1 text-[10px] font-medium border border-slate-200 dark:border-slate-700 rounded-md bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 placeholder-slate-400 focus:outline-none focus:border-amber-500 w-full normal-case"
                           />
                         </div>
                       </th>
@@ -1155,27 +1154,27 @@ Retorne o texto corrido direto, limpo, sem introduções ou observações, pront
                             placeholder="Filtrar..." 
                             value={ataColFilters.status} 
                             onChange={e => setAtaColFilters({...ataColFilters, status: e.target.value})}
-                            className="px-2 py-1 text-[9px] font-semibold border border-slate-200 rounded bg-white text-slate-700 placeholder-slate-400 focus:outline-none focus:border-indigo-500 w-full"
+                            className="px-2 py-1 text-[10px] font-medium border border-slate-200 dark:border-slate-700 rounded-md bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 placeholder-slate-400 focus:outline-none focus:border-amber-500 w-full normal-case"
                           />
                         </div>
                       </th>
                       <th className="p-3 sm:p-4 text-center align-top pt-4">Ações</th>
                     </tr>
                   </thead>
-                  <tbody>
+                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800/80">
                     {filteredRegistros.map((item) => {
                       const bookData = livros.find(b => b.id === item.livro_id);
                       return (
-                        <tr key={item.id} className="border-b border-slate-100 hover:bg-slate-50 transition-colors text-slate-700">
-                          <td className="p-4 sm:p-5">
-                            <span className="font-mono bg-slate-100 text-slate-800 text-[11px] px-2 py-1 rounded">
+                        <tr key={item.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition-colors text-slate-700 dark:text-slate-200">
+                          <td className="p-4">
+                            <span className="font-mono bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 text-[11px] font-semibold px-2 py-0.5 rounded-md tabular-nums">
                               Pág. {item.pagina_numero}
                             </span>
-                            <p className="text-[10px] text-slate-400 font-bold mt-1 uppercase max-w-[130px] truncate">{bookData?.nome}</p>
+                            <p className="text-[10px] text-slate-500 dark:text-slate-400 font-semibold mt-1 uppercase max-w-[140px] truncate">{bookData?.nome}</p>
                           </td>
-                          <td className="p-4 sm:p-5">
-                            <span className="font-extrabold text-slate-800 block text-xs sm:text-sm">{item.titulo}</span>
-                            <span className="text-[11px] text-slate-400 leading-normal font-medium mt-1 inline-block">
+                          <td className="p-4">
+                            <span className="font-bold text-slate-900 dark:text-white block text-xs sm:text-sm">{item.titulo}</span>
+                            <span className="text-[11px] text-slate-500 dark:text-slate-400 leading-normal mt-0.5 inline-block">
                               {item.tipo === 'ata_assembleia' && `Moderado por ${item.moderador || 'Sede'} • Sect. ${item.secretario || ''}`}
                               {item.tipo === 'casamento' && `Enlace de: ${item.noivo_nome || '-'} & ${item.noiva_nome || '-'}`}
                               {item.tipo === 'batismo' && `Candidato: ${item.candidato_nome || '-'}`}
@@ -1183,18 +1182,18 @@ Retorne o texto corrido direto, limpo, sem introduções ou observações, pront
                               {item.tipo === 'ceia_do_senhor' && `Ministrado por ${item.celebrante || 'Pr. Sede'} • Rol de ${item.membros_presentes_quant || 0} participantes`}
                             </span>
                           </td>
-                          <td className="p-4 sm:p-5 text-xs font-bold text-slate-600">
+                          <td className="p-4 text-xs font-semibold text-slate-600 dark:text-slate-300 tabular-nums whitespace-nowrap">
                             {formatDateLocal(item.data_registro)}
                           </td>
-                          <td className="p-4 sm:p-5">
-                            <span className={`text-[9px] font-black uppercase px-2 py-1 rounded-full ${
-                              item.status === 'autenticado' ? 'bg-emerald-100 text-emerald-800 border border-emerald-200' :
-                              item.status === 'emitido' ? 'bg-blue-100 text-blue-800 border border-blue-200' : 'bg-amber-100 text-amber-800 border border-amber-200'
+                          <td className="p-4 whitespace-nowrap">
+                            <span className={`text-[10px] font-semibold uppercase px-2.5 py-0.5 rounded-md border ${
+                              item.status === 'autenticado' ? 'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-200/70 dark:border-emerald-500/30' :
+                              item.status === 'emitido' ? 'bg-blue-50 dark:bg-blue-500/15 text-blue-700 dark:text-blue-300 border-blue-200/70 dark:border-blue-500/30' : 'bg-amber-50 dark:bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-200/70 dark:border-amber-500/30'
                             }`}>
                               {item.status}
                             </span>
                           </td>
-                          <td className="p-4 sm:p-5">
+                          <td className="p-4">
                             <div className="flex items-center justify-center gap-1.5">
                               <button
                                 onClick={() => {
@@ -1203,7 +1202,7 @@ Retorne o texto corrido direto, limpo, sem introduções ou observações, pront
                                   setEditingRegistro(item);
                                   setShowRegistroModal(true);
                                 }}
-                                className="p-1 px-2.5 bg-slate-100 hover:bg-amber-100 hover:text-amber-800 border border-slate-200 text-slate-600 text-[10px] font-black rounded-lg transition-all flex items-center gap-1 uppercase"
+                                className="px-2.5 py-1.5 bg-slate-50 dark:bg-slate-800 hover:bg-amber-50 dark:hover:bg-amber-500/15 hover:text-amber-700 dark:hover:text-amber-300 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 text-[10px] font-bold rounded-lg transition-colors flex items-center gap-1 uppercase cursor-pointer"
                               >
                                 <Edit size={11} /> Editar
                               </button>
@@ -1214,7 +1213,7 @@ Retorne o texto corrido direto, limpo, sem introduções ou observações, pront
                                   setPrintMode('livro_ata_registro');
                                   setPreviewOpen(true);
                                 }}
-                                className="p-1 px-2.5 bg-slate-100 hover:bg-emerald-100 hover:text-emerald-800 border border-slate-200 text-slate-600 text-[10px] font-black rounded-lg transition-all flex items-center gap-1 uppercase"
+                                className="px-2.5 py-1.5 bg-slate-50 dark:bg-slate-800 hover:bg-emerald-50 dark:hover:bg-emerald-500/15 hover:text-emerald-700 dark:hover:text-emerald-300 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 text-[10px] font-bold rounded-lg transition-colors flex items-center gap-1 uppercase cursor-pointer"
                                 title="Baixar assentamento oficial em PDF"
                               >
                                 <FileText size={11} /> PDF
@@ -1226,17 +1225,17 @@ Retorne o texto corrido direto, limpo, sem introduções ou observações, pront
                                   setPrintMode('livro_ata_registro');
                                   setPreviewOpen(true);
                                 }}
-                                className="p-1 px-2.5 bg-slate-100 hover:bg-rose-100 hover:text-rose-800 border border-slate-200 text-slate-600 text-[10px] font-black rounded-lg transition-all flex items-center gap-1 uppercase"
+                                className="px-2.5 py-1.5 bg-slate-50 dark:bg-slate-800 hover:bg-rose-50 dark:hover:bg-rose-500/15 hover:text-rose-700 dark:hover:text-rose-300 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 text-[10px] font-bold rounded-lg transition-colors flex items-center gap-1 uppercase cursor-pointer"
                                 title="Imprimir assentamento oficial"
                               >
                                 <Printer size={11} /> Imprimir
                               </button>
                               <button
                                 onClick={() => handleDeleteRegistro(item.id)}
-                                className="p-1.5 hover:bg-rose-50 hover:text-rose-600 text-slate-300 rounded-lg transition-all"
+                                className="p-1.5 hover:bg-rose-50 dark:hover:bg-rose-500/15 hover:text-rose-600 dark:hover:text-rose-400 text-slate-400 dark:text-slate-500 rounded-lg transition-colors cursor-pointer"
                                 title="Deletar termo"
                               >
-                                <Trash2 size={13} />
+                                <Trash2 size={14} />
                               </button>
                             </div>
                           </td>
@@ -1246,32 +1245,33 @@ Retorne o texto corrido direto, limpo, sem introduções ou observações, pront
 
                     {filteredRegistros.length === 0 && (
                       <tr>
-                        <td colSpan={5} className="p-10 text-center text-slate-400 font-bold uppercase tracking-wider text-xs">
+                        <td colSpan={5} className="p-10 text-center text-slate-500 dark:text-slate-400 font-semibold text-xs">
                           Nenhum assentamento eclesiástico encontrado sob este critério de busca.
                         </td>
                       </tr>
                     )}
                   </tbody>
                 </table>
+                </div>
               </div>
             </div>
           )}
 
           {/* VIRTUAL BOOK LAYOUT */}
           {activeTab === 'livro_virtual' && (
-            <div className="space-y-6 animate-entrance">
+            <div className="space-y-5 animate-entrance">
               {/* Controls */}
-              <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-white/50 p-4 rounded-2xl border border-slate-200">
-                <div className="space-y-1">
-                  <h3 className="text-base font-black text-slate-800 uppercase tracking-tight">Escritura Eclesiástica do Livro de Atas</h3>
-                  <p className="text-xs text-slate-400">Verifique os termos na formatação oficial de cartório eclesiástico com validação digital</p>
+              <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs">
+                <div className="space-y-0.5">
+                  <h3 className="text-base font-bold text-slate-900 dark:text-white tracking-tight">Escritura Eclesiástica do Livro de Atas</h3>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">Verifique os termos na formatação oficial de cartório eclesiástico com validação digital</p>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-3 w-full md:w-auto">
+                <div className="flex flex-wrap items-center gap-2.5 w-full md:w-auto">
                   <select
                     value={selectedLivroId}
                     onChange={(e) => { setSelectedLivroId(e.target.value); setVirtualPage(0); }}
-                    className="bg-white border border-slate-200 rounded-xl p-2.5 text-xs font-black text-slate-600 outline-none shadow-sm"
+                    className="bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-semibold text-slate-700 dark:text-slate-200 outline-none focus:border-amber-500 cursor-pointer"
                   >
                     {livros.map(b => (
                       <option key={b.id} value={b.id}>{b.nome}</option>
@@ -1280,7 +1280,7 @@ Retorne o texto corrido direto, limpo, sem introduções ou observações, pront
 
                   <button
                     onClick={makePrintable}
-                    className="px-4 py-2.5 bg-slate-800 hover:bg-black text-white font-black text-xs uppercase tracking-wider rounded-xl transition-all shadow-sm flex items-center gap-1.5"
+                    className="px-4 py-2.5 bg-slate-900 dark:bg-amber-600 hover:bg-slate-800 dark:hover:bg-amber-700 text-white font-semibold text-xs rounded-xl transition-colors shadow-xs flex items-center gap-1.5 cursor-pointer"
                   >
                     <Printer size={14} /> Imprimir Livro Completo
                   </button>
@@ -1291,7 +1291,7 @@ Retorne o texto corrido direto, limpo, sem introduções ou observações, pront
               {selectedLivroData ? (
                 <div className="max-w-4xl mx-auto space-y-6">
                   {/* Virtual foliant paper element */}
-                  <div id="print-area-notarial" className="bg-[#FAF9F6] border-2 border-[#E7E2D5] shadow-2xl rounded-sm p-12 sm:p-20 relative overflow-hidden min-h-[900px] text-slate-800 space-y-10 font-serif leading-relaxed text-justify relative">
+                  <div id="print-area-notarial" className="bg-[#FAF9F6] border-2 border-[#E7E2D5] shadow-xl rounded-sm p-12 sm:p-20 relative overflow-hidden min-h-[900px] text-slate-800 space-y-10 font-serif leading-relaxed text-justify">
                     
                     {/* Double traditional border line margins on sides representing notary sheet */}
                     <div className="absolute left-6 top-0 bottom-0 w-[1px] bg-red-200 pointer-events-none md:left-14" />
@@ -1299,7 +1299,7 @@ Retorne o texto corrido direto, limpo, sem introduções ou observações, pront
                     <div className="absolute right-6 top-0 bottom-0 w-[1px] bg-red-100 pointer-events-none md:right-14" />
 
                     {/* Book Cover Header in Notary view */}
-                    <div className="text-center font-sans space-y-2 border-b border-slate-350/50 pb-6 print:mt-10">
+                    <div className="text-center font-sans space-y-2 border-b border-slate-300/60 pb-6 print:mt-10">
                       <p className="text-xs font-black tracking-[0.25em] uppercase text-amber-800">Igreja Evangélica Assembleia de Deus no Brasil</p>
                       <h4 className="text-lg font-black tracking-wider uppercase text-slate-900">{db.igreja?.nome || "Ministério Sede Geral"}</h4>
                       <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">
@@ -1430,20 +1430,20 @@ Retorne o texto corrido direto, limpo, sem introduções ou observações, pront
                             )}
 
                             {/* Digital signature lines and validator */}
-                            <div className="pt-12 grid grid-cols-2 gap-8 border-t border-slate-350/40 font-sans">
+                            <div className="pt-12 grid grid-cols-2 gap-8 border-t border-slate-300/60 font-sans">
                               {/* Left signatures */}
                               <div className="space-y-6 text-center text-[10px] uppercase font-black tracking-wider text-slate-500">
-                                <div className="h-[1px] bg-slate-450 w-full" />
+                                <div className="h-[1px] bg-slate-400 w-full" />
                                 <p>Moderador / Presidente</p>
                               </div>
                               <div className="space-y-6 text-center text-[10px] uppercase font-black tracking-wider text-slate-500">
-                                <div className="h-[1px] bg-slate-450 w-full" />
+                                <div className="h-[1px] bg-slate-400 w-full" />
                                 <p>Secretário Executivo</p>
                               </div>
                             </div>
 
                             {/* Tamper proof barcode / validate key */}
-                            <div className="pt-6 font-sans border-t border-slate-100 flex flex-col sm:flex-row justify-between items-center gap-4 text-slate-455 text-[9px] uppercase tracking-wide leading-none">
+                            <div className="pt-6 font-sans border-t border-slate-100 flex flex-col sm:flex-row justify-between items-center gap-4 text-slate-500 text-[9px] uppercase tracking-wide leading-none">
                               <div className="flex items-center gap-2">
                                 <span className="p-2 bg-slate-100 rounded-lg text-slate-600 block">
                                   <QrCode size={24} />
@@ -1463,23 +1463,23 @@ Retorne o texto corrido direto, limpo, sem introduções ou observações, pront
                         ) : null}
 
                         {/* Page selector navigation inside foliaries */}
-                        <div className="flex justify-between items-center font-sans border-t border-slate-350/40 pt-4 print:hidden">
+                        <div className="flex justify-between items-center font-sans border-t border-slate-300/50 pt-4 print:hidden">
                           <button
                             onClick={() => { playMenuSound(); setVirtualPage(p => Math.max(0, p - 1)); }}
                             disabled={virtualPage === 0}
-                            className="p-2 bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-black rounded-lg transition-all flex items-center gap-1 uppercase tracking-wider disabled:opacity-40"
+                            className="px-3 py-2 bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-semibold rounded-lg transition-colors flex items-center gap-1 disabled:opacity-40 cursor-pointer"
                           >
                             <ChevronLeft size={14} /> Página Anterior
                           </button>
 
-                          <span className="text-xs font-black uppercase text-slate-400 tracking-wider">
+                          <span className="text-xs font-semibold text-slate-500 tabular-nums">
                             Pág. {virtualPage + 1} de {activeBookRegistros.length}
                           </span>
 
                           <button
                             onClick={() => { playMenuSound(); setVirtualPage(p => Math.min(activeBookRegistros.length - 1, p + 1)); }}
                             disabled={virtualPage === activeBookRegistros.length - 1}
-                            className="p-2 bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-black rounded-lg transition-all flex items-center gap-1 uppercase tracking-wider disabled:opacity-40"
+                            className="px-3 py-2 bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-semibold rounded-lg transition-colors flex items-center gap-1 disabled:opacity-40 cursor-pointer"
                           >
                             Próxima Página <ChevronRight size={14} />
                           </button>
@@ -1494,22 +1494,22 @@ Retorne o texto corrido direto, limpo, sem introduções ou observações, pront
 
           {/* REDATOR DE ATAS IA TAB */}
           {activeTab === 'assistant_ia' && (
-            <div className="space-y-6 animate-entrance">
-              <div className="bg-gradient-to-br from-violet-600 to-indigo-700 p-8 rounded-3xl text-white shadow-xl space-y-6">
+            <div className="space-y-5 animate-entrance">
+              <div className="bg-gradient-to-br from-violet-600 to-indigo-700 p-6 sm:p-8 rounded-2xl text-white shadow-sm space-y-6">
                 <div className="max-w-2xl space-y-2">
-                  <span className="bg-white/20 text-white border border-white/20 text-[10px] font-black uppercase px-2.5 py-1 rounded-full tracking-wider flex items-center gap-1 w-max">
+                  <span className="bg-white/15 text-white border border-white/20 text-[10px] font-bold uppercase px-2.5 py-1 rounded-md tracking-wider inline-flex items-center gap-1.5">
                     <Sparkles size={11} /> Copiloto do Secretariado Eclesiástico
                   </span>
-                  <h2 className="text-2xl font-black tracking-tight leading-none">Inteligência Eclesiástica para Práticas Atuariais</h2>
-                  <p className="text-xs text-indigo-100 leading-relaxed font-semibold">
+                  <h2 className="text-xl sm:text-2xl font-bold tracking-tight leading-tight">Inteligência Eclesiástica para Práticas Atuariais</h2>
+                  <p className="text-xs text-indigo-100 leading-relaxed">
                     Evite erros gramaticais e atenda às demandas notariais. Escreva notas de tópicos rápidos ou palavras-chave discutidas em sua diretoria/assembleia, e deixe a Inteligência Eclética redigir integralmente a ata oficial do Livro com termos solenes recomendados pela {db?.igreja?.nome || 'Convenção'}.
                   </p>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 bg-white/10 p-6 rounded-2xl border border-white/10 backdrop-blur-md">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-5 bg-white/10 p-5 rounded-2xl border border-white/15 backdrop-blur-sm">
                   {/* Bullet points input */}
                   <div className="space-y-3">
-                    <label className="block text-xs font-black uppercase tracking-wider text-indigo-200">
+                    <label className="block text-xs font-bold uppercase tracking-wider text-indigo-100">
                       Tópicos Debatidos & Acontecimentos da Reunião
                     </label>
                     <textarea
@@ -1517,18 +1517,18 @@ Retorne o texto corrido direto, limpo, sem introduções ou observações, pront
                       value={bulletPoints}
                       onChange={(e) => setBulletPoints(e.target.value)}
                       placeholder="Ex: Reunião iniciou com oração pastoral às 20h. Tesouraria apresentou relatório do mês de maio mostrando superávit de dez mil reais. Pr. Antônio propôs mutirão no sábado para limpar o pátio central. Todos concordaram. Pr. Manuel encerrou com bênção apostólica."
-                      className="w-full bg-slate-900/40 border border-white/20 rounded-xl p-4 text-xs font-semibold outline-none focus:ring-2 focus:ring-amber-500 placeholder:text-indigo-200/50 text-white"
+                      className="w-full bg-slate-950/35 border border-white/20 rounded-xl p-3.5 text-xs font-medium outline-none focus:ring-2 focus:ring-amber-400/50 focus:border-amber-400 placeholder:text-indigo-200/60 text-white"
                     />
 
                     {/* Style Selection */}
-                    <div className="space-y-1.5 pt-2">
-                      <p className="text-[11px] font-black uppercase text-indigo-200 tracking-wider">Estilo Textual da Escritura</p>
+                    <div className="space-y-1.5 pt-1">
+                      <p className="text-[11px] font-bold uppercase text-indigo-100 tracking-wider">Estilo Textual da Escritura</p>
                       <div className="flex gap-2">
                         {['notarial', 'solene', 'objetivo'].map((st) => (
                           <button
                             key={st}
                             onClick={() => { playMenuSound(); setDraftStyle(st as any); }}
-                            className={`px-3 py-1.5 rounded-lg text-xs font-black uppercase tracking-wider transition-all ${draftStyle === st ? 'bg-amber-600 text-white font-black' : 'bg-white/10 text-indigo-100'}`}
+                            className={`px-3 py-1.5 rounded-lg text-xs font-semibold uppercase tracking-wide transition-colors cursor-pointer ${draftStyle === st ? 'bg-amber-500 text-slate-950 shadow-xs' : 'bg-white/10 hover:bg-white/20 text-indigo-100'}`}
                           >
                             {st}
                           </button>
@@ -1539,7 +1539,7 @@ Retorne o texto corrido direto, limpo, sem introduções ou observações, pront
                     <button
                       onClick={handleIADraftText}
                       disabled={isGeneratingDraft}
-                      className="w-full py-3 bg-amber-650 hover:bg-slate-950 text-white font-black text-xs uppercase tracking-wider rounded-xl transition-all shadow-md flex items-center justify-center gap-2 disabled:opacity-50 mt-4 cursor-pointer"
+                      className="w-full py-3 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs uppercase tracking-wider rounded-xl transition-colors shadow-xs flex items-center justify-center gap-2 disabled:opacity-50 mt-3 cursor-pointer"
                     >
                       {isGeneratingDraft ? (
                         <>
@@ -1555,11 +1555,11 @@ Retorne o texto corrido direto, limpo, sem introduções ou observações, pront
 
                   {/* AI compiled result */}
                   <div className="space-y-3 flex flex-col justify-between">
-                    <div className="space-y-2">
-                      <label className="block text-xs font-black uppercase tracking-wider text-indigo-200">
+                    <div className="space-y-2 flex-1 flex flex-col">
+                      <label className="block text-xs font-bold uppercase tracking-wider text-indigo-100">
                         Prosa Oficial Gerada pelo Copiloto IA (Formato Notarial)
                       </label>
-                      <div className="w-full bg-slate-950/50 border border-white/10 rounded-xl p-4 text-xs min-h-[170px] max-h-[240px] overflow-y-auto leading-relaxed text-slate-105 font-serif italic text-justify">
+                      <div className="w-full flex-1 bg-slate-950/45 border border-white/15 rounded-xl p-4 text-xs min-h-[180px] max-h-[260px] overflow-y-auto leading-relaxed text-slate-100 font-serif italic text-justify">
                         {aiDraftOutput ? aiDraftOutput : "O rascunho oficial processado aparecerá aqui..."}
                       </div>
                     </div>
@@ -1567,9 +1567,9 @@ Retorne o texto corrido direto, limpo, sem introduções ou observações, pront
                     {aiDraftOutput ? (
                       <button
                         onClick={handleTransferDraftToEditor}
-                        className="py-3 bg-white hover:bg-slate-100 border border-transparent text-slate-800 font-extrabold text-xs uppercase tracking-wider rounded-xl transition-all flex items-center justify-center gap-2"
+                        className="py-3 bg-white hover:bg-slate-100 text-slate-900 font-bold text-xs uppercase tracking-wider rounded-xl transition-colors flex items-center justify-center gap-2 cursor-pointer"
                       >
-                        <CheckCircle size={14} className="text-emerald-600 animate-bounce" /> Transferir Para o Livro de Atas
+                        <CheckCircle size={15} className="text-emerald-600" /> Transferir Para o Livro de Atas
                       </button>
                     ) : null}
                   </div>
@@ -1582,21 +1582,21 @@ Retorne o texto corrido direto, limpo, sem introduções ou observações, pront
 
       {/* INAUGURAR LIVRO MODAL */}
       {showBookModal && editingBook && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4 animate-fadeIn">
-          <div className="bg-white rounded-[2.5rem] border border-slate-200/80 shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-10 space-y-6 relative">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4 animate-fadeIn">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 space-y-5 relative">
             <button
               onClick={() => { playMenuSound(); setShowBookModal(false); }}
-              className="absolute right-6 top-6 p-2 text-slate-400 hover:text-slate-600 rounded-full hover:bg-slate-100 transition-all"
+              className="absolute right-5 top-5 p-2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
             >
-              <X size={20} />
+              <X size={18} />
             </button>
 
             <div>
-              <h3 className="text-xl font-black text-slate-800 tracking-tight flex items-center gap-2">
-                <BookOpen size={20} className="text-amber-700 font-black" />
+              <h3 className="text-lg font-bold text-slate-900 dark:text-white tracking-tight flex items-center gap-2">
+                <BookOpen size={18} className="text-amber-600 dark:text-amber-400" />
                 {editingBook.id ? 'Editar Cadastro do Livro' : 'Inaugurar Novo Livro de Atas / Assentamentos'}
               </h3>
-              <p className="text-[11px] text-slate-400 font-black uppercase tracking-wider mt-1">
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                 Configure os parâmetros de escrituração legislativa de casamentos, atas e batismos
               </p>
             </div>
@@ -1604,35 +1604,35 @@ Retorne o texto corrido direto, limpo, sem introduções ou observações, pront
             <form onSubmit={handleSaveBook} className="space-y-4">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <label className="block text-xs font-black uppercase tracking-wider text-slate-600">ID / Nome do Livro</label>
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300">ID / Nome do Livro</label>
                   <input
                     type="text"
                     value={editingBook.nome}
                     onChange={(e) => setEditingBook({ ...editingBook, nome: e.target.value })}
                     placeholder="Ex: Livro de Atas Geral nº 01"
-                    className="w-full bg-slate-50 border border-slate-200/85 rounded-xl p-3 text-xs font-bold outline-none focus:ring-2 focus:ring-amber-500 text-slate-700"
+                    className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-xs font-semibold outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 text-slate-800 dark:text-slate-100"
                   />
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="block text-xs font-black uppercase tracking-wider text-slate-600">Sequência do Livro (Ex: 01, 02)</label>
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300">Sequência do Livro (Ex: 01, 02)</label>
                   <input
                     type="text"
                     value={editingBook.numero}
                     onChange={(e) => setEditingBook({ ...editingBook, numero: e.target.value })}
                     placeholder="Ex: 02"
-                    className="w-full bg-slate-50 border border-slate-200/85 rounded-xl p-3 text-xs font-bold outline-none focus:ring-2 focus:ring-amber-500 text-slate-700"
+                    className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-xs font-semibold outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 text-slate-800 dark:text-slate-100 tabular-nums"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div className="space-y-1.5">
-                  <label className="block text-xs font-black uppercase tracking-wider text-slate-600">Tipo de Atividades</label>
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300">Tipo de Atividades</label>
                   <select
                     value={editingBook.tipo}
                     onChange={(e) => setEditingBook({ ...editingBook, tipo: e.target.value })}
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs font-bold text-slate-705 outline-none"
+                    className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-xs font-semibold text-slate-800 dark:text-slate-100 outline-none focus:border-amber-500 cursor-pointer"
                   >
                     <option value="ata">Atas de Assembleia</option>
                     <option value="casamento">Casamentos Eclesiásticos</option>
@@ -1643,57 +1643,57 @@ Retorne o texto corrido direto, limpo, sem introduções ou observações, pront
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="block text-xs font-black uppercase tracking-wider text-slate-600">Páginas Máximas</label>
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300">Páginas Máximas</label>
                   <input
                     type="number"
                     value={editingBook.paginas_total}
                     onChange={(e) => setEditingBook({ ...editingBook, paginas_total: Number(e.target.value) })}
-                    className="w-full bg-slate-50 border border-slate-200/85 rounded-xl p-3 text-xs font-bold outline-none focus:ring-2 focus:ring-amber-500 text-slate-700"
+                    className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-xs font-semibold outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 text-slate-800 dark:text-slate-100 tabular-nums"
                   />
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="block text-xs font-black uppercase tracking-wider text-slate-600">Abertura Civil</label>
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300">Abertura Civil</label>
                   <input
                     type="date"
                     value={editingBook.data_abertura}
                     onChange={(e) => setEditingBook({ ...editingBook, data_abertura: e.target.value })}
-                    className="w-full bg-slate-50 border border-slate-200/85 rounded-xl p-3 text-xs font-bold outline-none focus:ring-2 focus:ring-amber-500 text-slate-700"
+                    className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-xs font-semibold outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 text-slate-800 dark:text-slate-100 tabular-nums"
                   />
                 </div>
               </div>
 
               <div className="space-y-1.5">
-                <label className="block text-xs font-black uppercase tracking-wider text-slate-600">Termo de Abertura do Prontuário</label>
+                <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300">Termo de Abertura do Prontuário</label>
                 <textarea
                   rows={3}
                   value={editingBook.termo_abertura}
                   onChange={(e) => setEditingBook({ ...editingBook, termo_abertura: e.target.value })}
-                  className="w-full bg-slate-50 border border-slate-200/85 rounded-xl p-3 text-xs font-bold outline-none focus:ring-2 focus:ring-amber-500 text-slate-700"
+                  className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-xs font-medium outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 text-slate-800 dark:text-slate-100"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label className="block text-xs font-black uppercase tracking-wider text-slate-600">Termo de Encerramento Futuro</label>
+                <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300">Termo de Encerramento Futuro</label>
                 <textarea
                   rows={3}
                   value={editingBook.termo_encerramento}
                   onChange={(e) => setEditingBook({ ...editingBook, termo_encerramento: e.target.value })}
-                  className="w-full bg-slate-50 border border-slate-200/85 rounded-xl p-3 text-xs font-bold outline-none focus:ring-2 focus:ring-amber-500 text-slate-700"
+                  className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-xs font-medium outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 text-slate-800 dark:text-slate-100"
                 />
               </div>
 
-              <div className="flex justify-end pt-4 gap-2">
+              <div className="flex justify-end pt-4 gap-2 border-t border-slate-100 dark:border-slate-800">
                 <button
                   type="button"
                   onClick={() => setShowBookModal(false)}
-                  className="py-2.5 px-5 border border-slate-200 hover:bg-slate-50 text-slate-500 font-black text-xs rounded-xl"
+                  className="py-2.5 px-5 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 font-semibold text-xs rounded-xl transition-colors cursor-pointer"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
-                  className="py-2.5 px-5 bg-amber-600 hover:bg-slate-900 border border-transparent text-white font-black text-xs rounded-xl shadow-md transition-all uppercase tracking-wider flex items-center gap-1.5"
+                  className="py-2.5 px-5 bg-amber-600 hover:bg-amber-700 text-white font-semibold text-xs rounded-xl shadow-xs transition-colors flex items-center gap-1.5 cursor-pointer"
                 >
                   <Save size={14} /> Persistir Livro
                 </button>
@@ -1705,39 +1705,42 @@ Retorne o texto corrido direto, limpo, sem introduções ou observações, pront
 
       {/* REGISTRO ECLESIÁSTICO EDITOR MODAL */}
       {showRegistroModal && editingRegistro && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4 animate-fadeIn">
-          <div className="bg-white rounded-[2.5rem] border border-slate-200/80 shadow-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-10 space-y-6 relative">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4 animate-fadeIn">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto custom-scrollbar p-6 sm:p-8 space-y-6 relative">
             <button
+              type="button"
               onClick={() => { playMenuSound(); setShowRegistroModal(false); }}
-              className="absolute right-6 top-6 p-2 text-slate-400 hover:text-slate-600 rounded-full hover:bg-slate-100 transition-all"
+              className="absolute right-5 top-5 p-2 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-all cursor-pointer"
             >
               <X size={20} />
             </button>
 
-            <div>
-              <h3 className="text-xl font-black text-slate-800 tracking-tight flex items-center gap-2">
-                {registroType === 'ata_assembleia' && <FileText size={20} className="text-amber-700" />}
-                {registroType === 'casamento' && <Heart size={20} className="text-pink-600" />}
-                {registroType === 'batismo' && <Droplets size={20} className="text-blue-600" />}
-                {registroType === 'consagracao' && <Award size={20} className="text-purple-600" />}
-                {registroType === 'ceia_do_senhor' && <Wine size={20} className="text-rose-700 font-bold" />}
+            <div className="pr-10">
+              <h3 className="text-lg sm:text-xl font-black text-slate-900 dark:text-white tracking-tight flex items-center gap-2.5">
+                <span className="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 flex items-center justify-center shrink-0">
+                  {registroType === 'ata_assembleia' && <FileText size={18} className="text-amber-600 dark:text-amber-400" />}
+                  {registroType === 'casamento' && <Heart size={18} className="text-pink-600 dark:text-pink-400" />}
+                  {registroType === 'batismo' && <Droplets size={18} className="text-blue-600 dark:text-blue-400" />}
+                  {registroType === 'consagracao' && <Award size={18} className="text-purple-600 dark:text-purple-400" />}
+                  {registroType === 'ceia_do_senhor' && <Wine size={18} className="text-rose-600 dark:text-rose-400" />}
+                </span>
                 <span>
-                  {editingRegistro.id ? 'Modificar assentamento' : 'Lavrar novo assentamento'} 
+                  {editingRegistro.id ? 'Modificar assentamento' : 'Lavrar novo assentamento'}{' '}
                   ({registroType === 'ata_assembleia' ? 'Ata de Reunião' : 
                     registroType === 'casamento' ? 'Casamento Eclesiástico' : 
                     registroType === 'batismo' ? 'Batismo Águas' : 
                     registroType === 'consagracao' ? 'Ordenação de Obreiro' : 'Santa Ceia do Senhor'})
                 </span>
               </h3>
-              <p className="text-[11px] text-slate-400 font-black uppercase tracking-wider mt-1">
+              <p className="text-[11px] text-slate-500 dark:text-slate-400 font-semibold uppercase tracking-wider mt-1.5">
                 Integração completa do assentamento no Livro de Atas oficial do rol da igreja
               </p>
             </div>
 
             {/* INTEGRATED CHURCH MEMBERS SEARCH BOX FOR FAST DATA FILL */}
-            <div className="bg-amber-50/50 p-4 rounded-2xl border border-amber-200/40 relative">
-              <span className="block text-[10px] font-black uppercase tracking-wider text-amber-800 mb-1">
-                🔍 Autocompletar com membro integrado do GIPP:
+            <div className="bg-amber-50/70 dark:bg-amber-950/25 p-4 rounded-xl border border-amber-200/70 dark:border-amber-800/50 relative">
+              <span className="block text-[10px] font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300 mb-1.5">
+                Autocompletar com membro integrado do GIPP
               </span>
               <div className="relative">
                 <input
@@ -1748,28 +1751,28 @@ Retorne o texto corrido direto, limpo, sem introduções ou observações, pront
                     setMemberSearchQuery(e.target.value);
                     setShowMemberSuggestions(true);
                   }}
-                  className="w-full bg-white border border-slate-250/55 rounded-xl p-3 pl-10 text-xs font-bold outline-none focus:ring-1 focus:ring-amber-550"
+                  className="w-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl py-2.5 px-3.5 pl-9 text-xs font-semibold text-slate-800 dark:text-slate-100 outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 transition-all"
                 />
-                <Search size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+                <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
                 
                 {showMemberSuggestions && memberSearchQuery && (
-                  <div className="absolute left-0 right-0 top-full bg-white border border-slate-250 rounded-xl shadow-lg mt-1 z-55 max-h-48 overflow-y-auto p-1 divide-y divide-slate-50">
+                  <div className="absolute left-0 right-0 top-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl shadow-xl mt-1.5 z-50 max-h-48 overflow-y-auto p-1 divide-y divide-slate-100 dark:divide-slate-800">
                     {filteredMembros.map((m: any) => (
                       <button
                         key={m.id}
                         type="button"
                         onClick={() => fillMemberToData(m)}
-                        className="w-full text-left p-3 hover:bg-slate-50 transition-colors flex justify-between items-center"
+                        className="w-full text-left p-2.5 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg transition-colors flex justify-between items-center cursor-pointer"
                       >
                         <div>
-                          <p className="text-xs font-black text-slate-800">{m.nome}</p>
-                          <p className="text-[9px] text-slate-400 font-bold uppercase mt-0.5">{m.cargo || 'Membro do Rol'} • Cong: {m.congregacao || 'Sede'}</p>
+                          <p className="text-xs font-bold text-slate-800 dark:text-slate-100">{m.nome}</p>
+                          <p className="text-[10px] text-slate-500 dark:text-slate-400 font-semibold uppercase mt-0.5">{m.cargo || 'Membro do Rol'} • Cong: {m.congregacao || 'Sede'}</p>
                         </div>
-                        <span className="text-[9px] font-black uppercase bg-amber-100 text-amber-800 px-2 py-0.5 rounded">Selecionar</span>
+                        <span className="text-[10px] font-bold uppercase bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-300 px-2.5 py-0.5 rounded-md">Selecionar</span>
                       </button>
                     ))}
                     {filteredMembros.length === 0 && (
-                      <p className="p-3 text-[11px] text-slate-400 font-bold uppercase">Nenhum membro do rol encontrado.</p>
+                      <p className="p-3 text-[11px] text-slate-500 dark:text-slate-400 font-semibold uppercase">Nenhum membro do rol encontrado.</p>
                     )}
                   </div>
                 )}
@@ -1779,11 +1782,11 @@ Retorne o texto corrido direto, limpo, sem introduções ou observações, pront
             <form onSubmit={handleSaveRegistro} className="space-y-4">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <label className="block text-xs font-black uppercase tracking-wider text-slate-600">Pertence a qual Livro?</label>
+                  <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">Pertence a qual Livro?</label>
                   <select
                     value={editingRegistro.livro_id}
                     onChange={(e) => setEditingRegistro({ ...editingRegistro, livro_id: e.target.value })}
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs font-bold text-slate-705 outline-none"
+                    className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-semibold text-slate-800 dark:text-slate-100 outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 transition-all cursor-pointer"
                   >
                     <option value="">Selecione o Livro Oficial...</option>
                     {livros.map(b => (
@@ -1793,174 +1796,174 @@ Retorne o texto corrido direto, limpo, sem introduções ou observações, pront
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="block text-xs font-black uppercase tracking-wider text-slate-600">Página nº</label>
+                  <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">Página nº</label>
                   <input
                     type="number"
                     value={editingRegistro.pagina_numero}
                     onChange={(e) => setEditingRegistro({ ...editingRegistro, pagina_numero: Number(e.target.value) })}
-                    className="w-full bg-slate-50 border border-slate-200/85 rounded-xl p-3 text-xs font-bold outline-none focus:ring-2 focus:ring-amber-500 text-slate-700"
+                    className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-semibold tabular-nums outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 text-slate-800 dark:text-slate-100 transition-all"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <label className="block text-xs font-black uppercase tracking-wider text-slate-600">Título / Ementa Documental do Ato</label>
+                  <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">Título / Ementa Documental do Ato</label>
                   <input
                     type="text"
                     value={editingRegistro.titulo}
                     onChange={(e) => setEditingRegistro({ ...editingRegistro, titulo: e.target.value })}
                     placeholder="Ex: ATA DA DECIMA ASSEMBLEIA..."
-                    className="w-full bg-slate-50 border border-slate-200/85 rounded-xl p-3 text-xs font-bold outline-none focus:ring-2 focus:ring-amber-500 text-slate-700"
+                    className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-semibold outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 text-slate-800 dark:text-slate-100 transition-all"
                   />
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="block text-xs font-black uppercase tracking-wider text-slate-600">Data de Lavra do Assentamento</label>
+                  <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">Data de Lavra do Assentamento</label>
                   <input
                     type="date"
                     value={editingRegistro.data_registro}
                     onChange={(e) => setEditingRegistro({ ...editingRegistro, data_registro: e.target.value })}
-                    className="w-full bg-slate-50 border border-slate-200/85 rounded-xl p-3 text-xs font-bold outline-none focus:ring-2 focus:ring-amber-500 text-slate-700"
+                    className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-semibold tabular-nums outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 text-slate-800 dark:text-slate-100 transition-all"
                   />
                 </div>
               </div>
 
               {/* DYNAMIC FORMS BY RECORD TYPE */}
               {registroType === 'ata_assembleia' && (
-                <div className="space-y-4 border-t border-slate-100 pt-4">
+                <div className="space-y-4 border-t border-slate-200/80 dark:border-slate-800 pt-4">
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <div className="space-y-1.5">
-                      <label className="block text-xs font-black uppercase tracking-wider text-slate-600">Horário de Início</label>
+                      <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">Horário de Início</label>
                       <input
                         type="text"
                         value={editingRegistro.horario_inicio}
                         onChange={(e) => setEditingRegistro({ ...editingRegistro, horario_inicio: e.target.value })}
                         placeholder="Ex: 19:30"
-                        className="w-full bg-slate-50 border border-slate-200/85 rounded-xl p-3 text-xs font-bold outline-none text-slate-700"
+                        className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-semibold tabular-nums outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 text-slate-800 dark:text-slate-100 transition-all"
                       />
                     </div>
                     <div className="space-y-1.5">
-                      <label className="block text-xs font-black uppercase tracking-wider text-slate-600">Horário Final</label>
+                      <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">Horário Final</label>
                       <input
                         type="text"
                         value={editingRegistro.horario_fim}
                         onChange={(e) => setEditingRegistro({ ...editingRegistro, horario_fim: e.target.value })}
                         placeholder="Ex: 21:00"
-                        className="w-full bg-slate-50 border border-slate-200/85 rounded-xl p-3 text-xs font-bold outline-none text-slate-700"
+                        className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-semibold tabular-nums outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 text-slate-800 dark:text-slate-100 transition-all"
                       />
                     </div>
                     <div className="space-y-1.5">
-                      <label className="block text-xs font-black uppercase tracking-wider text-slate-600">Quant. Membros Presentes</label>
+                      <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">Quant. Membros Presentes</label>
                       <input
                         type="number"
                         value={editingRegistro.membros_presentes_quant}
                         onChange={(e) => setEditingRegistro({ ...editingRegistro, membros_presentes_quant: Number(e.target.value) })}
-                        className="w-full bg-slate-50 border border-slate-200/85 rounded-xl p-3 text-xs font-bold outline-none text-slate-700"
+                        className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-semibold tabular-nums outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 text-slate-800 dark:text-slate-100 transition-all"
                       />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="space-y-1.5">
-                      <label className="block text-xs font-black uppercase tracking-wider text-slate-600">Presidente / Moderador da Mesa</label>
+                      <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">Presidente / Moderador da Mesa</label>
                       <input
                         type="text"
                         value={editingRegistro.moderador}
                         onChange={(e) => setEditingRegistro({ ...editingRegistro, moderador: e.target.value })}
                         placeholder="Ex: Pr. Antonio Carlos..."
-                        className="w-full bg-slate-50 border border-slate-200/85 rounded-xl p-3 text-xs font-bold outline-none text-slate-700"
+                        className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-semibold outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 text-slate-800 dark:text-slate-100 transition-all"
                       />
                     </div>
                     <div className="space-y-1.5">
-                      <label className="block text-xs font-black uppercase tracking-wider text-slate-600">Secretário de Atos</label>
+                      <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">Secretário de Atos</label>
                       <input
                         type="text"
                         value={editingRegistro.secretario}
                         onChange={(e) => setEditingRegistro({ ...editingRegistro, secretario: e.target.value })}
                         placeholder="Ex: Ev. Marcos..."
-                        className="w-full bg-slate-50 border border-slate-200/85 rounded-xl p-3 text-xs font-bold outline-none text-slate-700"
+                        className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-semibold outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 text-slate-800 dark:text-slate-100 transition-all"
                       />
                     </div>
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="block text-xs font-black uppercase tracking-wider text-slate-600">Redação Integral da Ata</label>
+                    <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">Redação Integral da Ata</label>
                     <textarea
                       rows={6}
                       value={editingRegistro.conteudo_completo}
                       onChange={(e) => setEditingRegistro({ ...editingRegistro, conteudo_completo: e.target.value })}
                       placeholder="Redija aqui os debates detalhadamente..."
-                      className="w-full bg-slate-50 border border-slate-200/85 rounded-xl p-4 text-xs font-bold outline-none text-slate-720 font-serif leading-relaxed"
+                      className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl p-3.5 text-xs font-medium outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 text-slate-800 dark:text-slate-100 font-serif leading-relaxed transition-all"
                     />
                   </div>
                 </div>
               )}
 
               {registroType === 'casamento' && (
-                <div className="space-y-4 border-t border-slate-100 pt-4">
+                <div className="space-y-4 border-t border-slate-200/80 dark:border-slate-800 pt-4">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="space-y-1.5">
-                      <label className="block text-xs font-black uppercase tracking-wider text-slate-600">Nome do Varão (Noivo)</label>
+                      <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">Nome do Varão (Noivo)</label>
                       <input
                         type="text"
                         value={editingRegistro.noivo_nome}
                         onChange={(e) => setEditingRegistro({ ...editingRegistro, noivo_nome: e.target.value })}
-                        className="w-full bg-slate-50 border border-slate-200/85 rounded-xl p-3 text-xs font-bold text-slate-700"
+                        className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-semibold outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 text-slate-800 dark:text-slate-100 transition-all"
                       />
                     </div>
                     <div className="space-y-1.5">
-                      <label className="block text-xs font-black uppercase tracking-wider text-slate-600">Nome da Varoa (Noiva)</label>
+                      <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">Nome da Varoa (Noiva)</label>
                       <input
                         type="text"
                         value={editingRegistro.noiva_nome}
                         onChange={(e) => setEditingRegistro({ ...editingRegistro, noiva_nome: e.target.value })}
-                        className="w-full bg-slate-50 border border-slate-200/85 rounded-xl p-3 text-xs font-bold text-slate-700"
+                        className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-semibold outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 text-slate-800 dark:text-slate-100 transition-all"
                       />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="space-y-1.5">
-                      <label className="block text-xs font-black uppercase tracking-wider text-slate-600">Pastor Celebrante</label>
+                      <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">Pastor Celebrante</label>
                       <input
                         type="text"
                         value={editingRegistro.celebrante}
                         onChange={(e) => setEditingRegistro({ ...editingRegistro, celebrante: e.target.value })}
-                        className="w-full bg-slate-50 border border-slate-200/85 rounded-xl p-3 text-xs font-bold text-slate-700"
+                        className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-semibold outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 text-slate-800 dark:text-slate-100 transition-all"
                       />
                     </div>
                     <div className="space-y-1.5">
-                      <label className="block text-xs font-black uppercase tracking-wider text-slate-600">Testemunhas / Padrinhos</label>
+                      <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">Testemunhas / Padrinhos</label>
                       <input
                         type="text"
                         value={editingRegistro.testemunhas}
                         onChange={(e) => setEditingRegistro({ ...editingRegistro, testemunhas: e.target.value })}
                         placeholder="Nomes por extenso..."
-                        className="w-full bg-slate-50 border border-slate-200/85 rounded-xl p-3 text-xs font-bold text-slate-700"
+                        className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-semibold outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 text-slate-800 dark:text-slate-100 transition-all"
                       />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="space-y-1.5">
-                      <label className="block text-xs font-black uppercase tracking-wider text-slate-600">Ofício de Registro Civil (Cartório)</label>
+                      <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">Ofício de Registro Civil (Cartório)</label>
                       <input
                         type="text"
                         value={editingRegistro.cartorio_nome}
                         onChange={(e) => setEditingRegistro({ ...editingRegistro, cartorio_nome: e.target.value })}
                         placeholder="Ex: 2º Oficio Civil de Pessoas Naturais"
-                        className="w-full bg-slate-50 border border-slate-200/85 rounded-xl p-3 text-xs font-bold text-slate-700"
+                        className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-semibold outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 text-slate-800 dark:text-slate-100 transition-all"
                       />
                     </div>
                     <div className="space-y-1.5">
-                      <label className="block text-xs font-black uppercase tracking-wider text-slate-600">Certidão Civil Nº / Termo</label>
+                      <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">Certidão Civil Nº / Termo</label>
                       <input
                         type="text"
                         value={editingRegistro.casamento_civil_numero}
                         onChange={(e) => setEditingRegistro({ ...editingRegistro, casamento_civil_numero: e.target.value })}
                         placeholder="Ex: 4421-T1/2026"
-                        className="w-full bg-slate-50 border border-slate-200/85 rounded-xl p-3 text-xs font-bold text-slate-700"
+                        className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-semibold tabular-nums outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 text-slate-800 dark:text-slate-100 transition-all"
                       />
                     </div>
                   </div>
@@ -1968,56 +1971,56 @@ Retorne o texto corrido direto, limpo, sem introduções ou observações, pront
               )}
 
               {registroType === 'batismo' && (
-                <div className="space-y-4 border-t border-slate-100 pt-4">
+                <div className="space-y-4 border-t border-slate-200/80 dark:border-slate-800 pt-4">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="space-y-1.5">
-                      <label className="block text-xs font-black uppercase tracking-wider text-slate-600">Nome do Candidato de Batismo</label>
+                      <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">Nome do Candidato de Batismo</label>
                       <input
                         type="text"
                         value={editingRegistro.candidato_nome}
                         onChange={(e) => setEditingRegistro({ ...editingRegistro, candidato_nome: e.target.value })}
-                        className="w-full bg-slate-50 border border-slate-200/85 rounded-xl p-3 text-xs font-bold text-slate-700"
+                        className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-semibold outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 text-slate-800 dark:text-slate-100 transition-all"
                       />
                     </div>
                     <div className="space-y-1.5">
-                      <label className="block text-xs font-black uppercase tracking-wider text-slate-600 font-sans">Filiação (Pai e Mãe)</label>
+                      <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 font-sans">Filiação (Pai e Mãe)</label>
                       <input
                         type="text"
                         value={editingRegistro.candidato_filiacao}
                         onChange={(e) => setEditingRegistro({ ...editingRegistro, candidato_filiacao: e.target.value })}
                         placeholder="Nome do Pai e Nome da Mãe..."
-                        className="w-full bg-slate-50 border border-slate-200/85 rounded-xl p-3 text-xs font-bold text-slate-700"
+                        className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-semibold outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 text-slate-800 dark:text-slate-100 transition-all"
                       />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <div className="space-y-1.5">
-                      <label className="block text-xs font-black uppercase tracking-wider text-slate-600">Data de Batismo</label>
+                      <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">Data de Batismo</label>
                       <input
                         type="date"
                         value={editingRegistro.data_batismo}
                         onChange={(e) => setEditingRegistro({ ...editingRegistro, data_batismo: e.target.value })}
-                        className="w-full bg-slate-50 border border-slate-200/85 rounded-xl p-3 text-xs font-bold text-slate-700"
+                        className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-semibold tabular-nums outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 text-slate-800 dark:text-slate-100 transition-all"
                       />
                     </div>
                     <div className="space-y-1.5">
-                      <label className="block text-xs font-black uppercase tracking-wider text-slate-600">Celebrante (Batizador)</label>
+                      <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">Celebrante (Batizador)</label>
                       <input
                         type="text"
                         value={editingRegistro.batizador}
                         onChange={(e) => setEditingRegistro({ ...editingRegistro, batizador: e.target.value })}
-                        className="w-full bg-slate-50 border border-slate-200/85 rounded-xl p-3 text-xs font-bold text-slate-700"
+                        className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-semibold outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 text-slate-800 dark:text-slate-100 transition-all"
                       />
                     </div>
                     <div className="space-y-1.5">
-                      <label className="block text-xs font-black uppercase tracking-wider text-slate-600">Local do Batismo</label>
+                      <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">Local do Batismo</label>
                       <input
                         type="text"
                         value={editingRegistro.local_batismo}
                         onChange={(e) => setEditingRegistro({ ...editingRegistro, local_batismo: e.target.value })}
                         placeholder="Ex: Sede Central / Tanque"
-                        className="w-full bg-slate-50 border border-slate-200/85 rounded-xl p-3 text-xs font-bold text-slate-700"
+                        className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-semibold outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 text-slate-800 dark:text-slate-100 transition-all"
                       />
                     </div>
                   </div>
@@ -2025,36 +2028,36 @@ Retorne o texto corrido direto, limpo, sem introduções ou observações, pront
               )}
 
               {registroType === 'consagracao' && (
-                <div className="space-y-4 border-t border-slate-100 pt-4">
+                <div className="space-y-4 border-t border-slate-200/80 dark:border-slate-800 pt-4">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="space-y-1.5">
-                      <label className="block text-xs font-black uppercase tracking-wider text-slate-600 font-sans">Nome do Obreiro Consagrado</label>
+                      <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 font-sans">Nome do Obreiro Consagrado</label>
                       <input
                         type="text"
                         value={editingRegistro.obreiro_nome}
                         onChange={(e) => setEditingRegistro({ ...editingRegistro, obreiro_nome: e.target.value })}
-                        className="w-full bg-slate-50 border border-slate-200/85 rounded-xl p-3 text-xs font-bold text-slate-700"
+                        className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-semibold outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 text-slate-800 dark:text-slate-100 transition-all"
                       />
                     </div>
                     <div className="space-y-1.5">
-                      <label className="block text-xs font-black uppercase tracking-wider text-slate-600">CPF do Obreiro</label>
+                      <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">CPF do Obreiro</label>
                       <input
                         type="text"
                         value={editingRegistro.obreiro_documento}
                         onChange={(e) => setEditingRegistro({ ...editingRegistro, obreiro_documento: e.target.value })}
                         placeholder="000.000.000-00"
-                        className="w-full bg-slate-50 border border-slate-200/85 rounded-xl p-3 text-xs font-bold text-slate-700"
+                        className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-semibold tabular-nums outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 text-slate-800 dark:text-slate-100 transition-all"
                       />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <div className="space-y-1.5">
-                      <label className="block text-xs font-black uppercase tracking-wider text-slate-600">Cargo de Ordenação</label>
+                      <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">Cargo de Ordenação</label>
                       <select
                         value={editingRegistro.cargo}
                         onChange={(e) => setEditingRegistro({ ...editingRegistro, cargo: e.target.value })}
-                        className="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs font-bold text-slate-750 outline-none"
+                        className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-semibold text-slate-800 dark:text-slate-100 outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 transition-all cursor-pointer"
                       >
                         <option value="auxiliar">Auxiliar de Trabalho</option>
                         <option value="diacono">Diácono</option>
@@ -2066,46 +2069,46 @@ Retorne o texto corrido direto, limpo, sem introduções ou observações, pront
                     </div>
 
                     <div className="space-y-1.5">
-                      <label className="block text-xs font-black uppercase tracking-wider text-slate-600">Data da Consagração/Ato</label>
+                      <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">Data da Consagração/Ato</label>
                       <input
                         type="date"
                         value={editingRegistro.data_consagracao}
                         onChange={(e) => setEditingRegistro({ ...editingRegistro, data_consagracao: e.target.value })}
-                        className="w-full bg-slate-50 border border-slate-200/85 rounded-xl p-3 text-xs font-bold text-slate-700"
+                        className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-semibold tabular-nums outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 text-slate-800 dark:text-slate-100 transition-all"
                       />
                     </div>
 
                     <div className="space-y-1.5">
-                      <label className="block text-xs font-black uppercase tracking-wider text-slate-600">Registro Geral ({db?.igreja?.nome || 'Igreja'})</label>
+                      <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">Registro Geral ({db?.igreja?.nome || 'Igreja'})</label>
                       <input
                         type="text"
                         value={editingRegistro.registro_cgadb}
                         onChange={(e) => setEditingRegistro({ ...editingRegistro, registro_cgadb: e.target.value })}
                         placeholder={`Ex: REG-${db?.igreja?.nome ? db.igreja.nome.substring(0,3).toUpperCase() : 'IG'}-22441-A`}
-                        className="w-full bg-slate-50 border border-slate-200/85 rounded-xl p-3 text-xs font-bold text-slate-700"
+                        className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-semibold tabular-nums outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 text-slate-800 dark:text-slate-100 transition-all"
                       />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="space-y-1.5">
-                      <label className="block text-xs font-black uppercase tracking-wider text-slate-600 font-sans">Convenção Regional Vinculada</label>
+                      <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 font-sans">Convenção Regional Vinculada</label>
                       <input
                         type="text"
                         value={editingRegistro.convencao_regional}
                         onChange={(e) => setEditingRegistro({ ...editingRegistro, convencao_regional: e.target.value })}
                         placeholder="Ex: CONFRADESP / COMADEP"
-                        className="w-full bg-slate-50 border border-slate-200/85 rounded-xl p-3 text-xs font-bold text-slate-700"
+                        className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-semibold outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 text-slate-800 dark:text-slate-100 transition-all"
                       />
                     </div>
                     <div className="space-y-1.5">
-                      <label className="block text-xs font-black uppercase tracking-wider text-slate-600">Conselho Ordenador / Igreja</label>
+                      <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">Conselho Ordenador / Igreja</label>
                       <input
                         type="text"
                         value={editingRegistro.conselho_ordenador}
                         onChange={(e) => setEditingRegistro({ ...editingRegistro, conselho_ordenador: e.target.value })}
                         placeholder="Ex: Presbito de Sede S.A."
-                        className="w-full bg-slate-50 border border-slate-200/85 rounded-xl p-3 text-xs font-bold text-slate-700"
+                        className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-semibold outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 text-slate-800 dark:text-slate-100 transition-all"
                       />
                     </div>
                   </div>
@@ -2113,86 +2116,86 @@ Retorne o texto corrido direto, limpo, sem introduções ou observações, pront
               )}
 
               {registroType === 'ceia_do_senhor' && (
-                <div className="space-y-4 border-t border-slate-100 pt-4 animate-entrance">
+                <div className="space-y-4 border-t border-slate-200/80 dark:border-slate-800 pt-4 animate-entrance">
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <div className="space-y-1.5">
-                      <label className="block text-xs font-black uppercase tracking-wider text-slate-600">Horário de Início</label>
+                      <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">Horário de Início</label>
                       <input
                         type="text"
                         value={editingRegistro.horario_inicio || '18:00'}
                         onChange={(e) => setEditingRegistro({ ...editingRegistro, horario_inicio: e.target.value })}
                         placeholder="Ex: 18:00"
-                        className="w-full bg-slate-50 border border-slate-200/85 rounded-xl p-3 text-xs font-bold text-slate-700"
+                        className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-semibold tabular-nums outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 text-slate-800 dark:text-slate-100 transition-all"
                       />
                     </div>
                     <div className="space-y-1.5">
-                      <label className="block text-xs font-black uppercase tracking-wider text-slate-600">Horário Término</label>
+                      <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">Horário Término</label>
                       <input
                         type="text"
                         value={editingRegistro.horario_fim || '20:15'}
                         onChange={(e) => setEditingRegistro({ ...editingRegistro, horario_fim: e.target.value })}
                         placeholder="Ex: 20:15"
-                        className="w-full bg-slate-50 border border-slate-200/85 rounded-xl p-3 text-xs font-bold text-slate-700"
+                        className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-semibold tabular-nums outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 text-slate-800 dark:text-slate-100 transition-all"
                       />
                     </div>
                     <div className="space-y-1.5">
-                      <label className="block text-xs font-black uppercase tracking-wider text-slate-600">Total de Participantes</label>
+                      <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">Total de Participantes</label>
                       <input
                         type="number"
                         value={editingRegistro.membros_presentes_quant || 0}
                         onChange={(e) => setEditingRegistro({ ...editingRegistro, membros_presentes_quant: Number(e.target.value) })}
-                        className="w-full bg-slate-50 border border-slate-200/85 rounded-xl p-3 text-xs font-bold text-slate-700 font-mono"
+                        className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-semibold tabular-nums outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 text-slate-800 dark:text-slate-100 font-mono transition-all"
                       />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="space-y-1.5">
-                      <label className="block text-xs font-black uppercase tracking-wider text-slate-600">Ministrante (Celebrante)</label>
+                      <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">Ministrante (Celebrante)</label>
                       <input
                         type="text"
                         value={editingRegistro.celebrante || ''}
                         onChange={(e) => setEditingRegistro({ ...editingRegistro, celebrante: e.target.value })}
                         placeholder="Pr. Antônio Carlos..."
-                        className="w-full bg-slate-50 border border-slate-200/85 rounded-xl p-3 text-xs font-bold text-slate-700"
+                        className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-semibold outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 text-slate-800 dark:text-slate-100 transition-all"
                       />
                     </div>
                     <div className="space-y-1.5">
-                      <label className="block text-xs font-black uppercase tracking-wider text-slate-600">Secretário de Atos</label>
+                      <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">Secretário de Atos</label>
                       <input
                         type="text"
                         value={editingRegistro.secretario || ''}
                         onChange={(e) => setEditingRegistro({ ...editingRegistro, secretario: e.target.value })}
                         placeholder="Ev. Marcos..."
-                        className="w-full bg-slate-50 border border-slate-200/85 rounded-xl p-3 text-xs font-bold text-slate-700"
+                        className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-semibold outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 text-slate-800 dark:text-slate-100 transition-all"
                       />
                     </div>
                   </div>
 
                   {/* MEMBERS Rol de Participantes */}
                   <div className="space-y-2">
-                    <div className="flex justify-between items-center">
-                      <span className="block text-xs font-black uppercase tracking-wider text-slate-600">
+                    <div className="flex justify-between items-center gap-2">
+                      <span className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
                         Rol de Membros com Inclusão Ativa (Comunhão)
                       </span>
-                      <span className="text-[10px] font-black uppercase text-amber-600 bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-200/40">
+                      <span className="text-[10px] font-bold uppercase text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/50 px-2.5 py-0.5 rounded-md border border-amber-200/70 dark:border-amber-800/60 tabular-nums">
                         {editingRegistro.membros_participantes?.length || 0} membros no rol
                       </span>
                     </div>
 
-                    <p className="text-[10px] text-slate-400 font-semibold leading-normal bg-slate-50 p-3 rounded-xl border border-slate-100">
-                      💡 Use o campo <strong>🔍 Autocompletar com membro integrado do GIPP</strong> no topo deste formulário para pesquisar no cadastro original da igreja e inseri-los instantaneamente no Rol de Comunhão para esta Ceia do Senhor.
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium leading-normal bg-slate-50 dark:bg-slate-800/60 p-3 rounded-xl border border-slate-200/80 dark:border-slate-700/80">
+                      Use o campo <strong className="text-slate-700 dark:text-slate-200">Autocompletar com membro integrado do GIPP</strong> no topo deste formulário para pesquisar no cadastro original da igreja e inseri-los instantaneamente no Rol de Comunhão para esta Ceia do Senhor.
                     </p>
 
-                    <div className="flex flex-wrap gap-1.5 max-h-40 overflow-y-auto p-3.5 bg-slate-50 border border-slate-200/50 rounded-2xl">
+                    <div className="flex flex-wrap gap-1.5 max-h-40 overflow-y-auto custom-scrollbar p-3 bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/80 rounded-xl">
                       {editingRegistro.membros_participantes && editingRegistro.membros_participantes.length > 0 ? (
                         editingRegistro.membros_participantes.map((mp: any, idx: number) => (
                           <div 
                             key={mp.id || idx}
-                            className="bg-white border border-slate-200 hover:border-slate-350 transition-colors rounded-xl p-2 pl-3 flex items-center justify-between text-[11px] gap-2 shadow-xs group"
+                            className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 transition-colors rounded-lg py-1.5 px-2.5 flex items-center justify-between text-[11px] gap-2 shadow-xs"
                           >
-                            <div className="font-bold">
-                              <span className="text-rose-700 font-extrabold mr-1">[{mp.cargo || 'Membro'}]</span> {mp.nome}
+                            <div className="font-semibold text-slate-800 dark:text-slate-100">
+                              <span className="text-rose-700 dark:text-rose-400 font-bold mr-1">[{mp.cargo || 'Membro'}]</span> {mp.nome}
                             </div>
                             <button
                               type="button"
@@ -2205,7 +2208,7 @@ Retorne o texto corrido direto, limpo, sem introduções ou observações, pront
                                   membros_presentes_quant: filtered.length
                                 });
                               }}
-                              className="text-slate-300 hover:text-rose-600 p-0.5 hover:bg-rose-50 rounded transition-all"
+                              className="text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 p-0.5 hover:bg-rose-50 dark:hover:bg-rose-950/50 rounded transition-all cursor-pointer"
                               title="Remover do Rol"
                             >
                               <X size={12} />
@@ -2213,7 +2216,7 @@ Retorne o texto corrido direto, limpo, sem introduções ou observações, pront
                           </div>
                         ))
                       ) : (
-                        <p className="text-[11px] text-slate-400 font-bold uppercase text-center w-full py-4">
+                        <p className="text-[11px] text-slate-500 dark:text-slate-400 font-semibold uppercase text-center w-full py-4">
                           Nenhum participante adicionado. Use o buscador de membros do topo do modal.
                         </p>
                       )}
@@ -2221,8 +2224,8 @@ Retorne o texto corrido direto, limpo, sem introduções ou observações, pront
                   </div>
 
                   <div className="space-y-1.5">
-                    <div className="flex justify-between items-center">
-                      <label className="block text-xs font-black uppercase tracking-wider text-slate-600">Redação Memorial da Santa Ceia (Ata)</label>
+                    <div className="flex flex-wrap justify-between items-center gap-2">
+                      <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">Redação Memorial da Santa Ceia (Ata)</label>
                       <button
                         type="button"
                         onClick={() => {
@@ -2237,7 +2240,7 @@ Retorne o texto corrido direto, limpo, sem introduções ou observações, pront
                           setEditingRegistro({ ...editingRegistro, conteudo_completo: defaultText });
                           addToast("Redação eclesiástica descrita no livro com sucesso!", "success");
                         }}
-                        className="text-[10px] font-black text-rose-700 hover:text-slate-900 flex items-center gap-1 uppercase tracking-wider bg-rose-50 hover:bg-rose-100 p-2 py-1 rounded"
+                        className="text-[10px] font-bold text-rose-700 dark:text-rose-300 hover:text-rose-900 dark:hover:text-rose-200 flex items-center gap-1 uppercase tracking-wider bg-rose-50 dark:bg-rose-950/40 hover:bg-rose-100 dark:hover:bg-rose-950/70 border border-rose-200/70 dark:border-rose-800/60 px-2.5 py-1 rounded-lg transition-all cursor-pointer"
                       >
                         <Sparkles size={11} /> Redação Padrão do Ofício
                       </button>
@@ -2247,21 +2250,21 @@ Retorne o texto corrido direto, limpo, sem introduções ou observações, pront
                       value={editingRegistro.conteudo_completo || ''}
                       onChange={(e) => setEditingRegistro({ ...editingRegistro, conteudo_completo: e.target.value })}
                       placeholder="Espaço reservado para registrar a ementa de pregação bíblica, pautas de ordem santas ou testemunhos colhidos..."
-                      className="w-full bg-slate-50 border border-slate-200/85 rounded-xl p-4 text-xs font-bold outline-none text-slate-700 font-serif leading-relaxed"
+                      className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl p-3.5 text-xs font-medium outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 text-slate-800 dark:text-slate-100 font-serif leading-relaxed transition-all"
                     />
                   </div>
                 </div>
               )}
 
-              <div className="space-y-1.5 border-t border-slate-100 pt-4">
-                <label className="block text-xs font-black uppercase tracking-wider text-slate-600">Status Documental do Termo</label>
-                <div className="flex bg-slate-100 p-1.5 rounded-xl border border-slate-200 w-max shrink-0">
+              <div className="space-y-1.5 border-t border-slate-200/80 dark:border-slate-800 pt-4">
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">Status Documental do Termo</label>
+                <div className="inline-flex bg-slate-100 dark:bg-slate-800/80 p-1 rounded-xl border border-slate-200/80 dark:border-slate-700/80 shrink-0">
                   {['rascunho', 'emitido', 'autenticado'].map((st) => (
                     <button
                       key={st}
                       type="button"
                       onClick={() => { playMenuSound(); setEditingRegistro({ ...editingRegistro, status: st }); }}
-                      className={`px-3 py-1.5 rounded-lg text-xs font-black uppercase tracking-wider transition-all ${editingRegistro.status === st ? 'bg-amber-600 text-white shadow-sm font-black' : 'text-slate-500 hover:text-slate-700 font-bold'}`}
+                      className={`px-3.5 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${editingRegistro.status === st ? 'bg-amber-600 text-white shadow-xs' : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'}`}
                     >
                       {st}
                     </button>
@@ -2269,17 +2272,17 @@ Retorne o texto corrido direto, limpo, sem introduções ou observações, pront
                 </div>
               </div>
 
-              <div className="flex justify-end pt-4 gap-2 border-t border-slate-100">
+              <div className="flex justify-end pt-4 gap-2.5 border-t border-slate-200/80 dark:border-slate-800">
                 <button
                   type="button"
                   onClick={() => setShowRegistroModal(false)}
-                  className="py-2.5 px-5 border border-slate-200 hover:bg-slate-50 text-slate-500 font-extrabold text-xs rounded-xl"
+                  className="py-2.5 px-5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs uppercase tracking-wider rounded-xl transition-all cursor-pointer"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
-                  className="py-2.5 px-5 bg-amber-600 hover:bg-slate-900 border border-transparent text-white font-black text-xs rounded-xl shadow-md transition-all uppercase tracking-wider flex items-center gap-1.5"
+                  className="py-2.5 px-5 bg-amber-600 hover:bg-amber-700 border border-transparent text-white font-bold text-xs rounded-xl shadow-sm transition-all uppercase tracking-wider flex items-center gap-1.5 cursor-pointer"
                 >
                   <Save size={14} /> Registrar Lavratura
                 </button>

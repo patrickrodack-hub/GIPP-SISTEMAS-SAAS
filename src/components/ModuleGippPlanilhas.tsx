@@ -1674,13 +1674,13 @@ export default function ModuleGippPlanilhas({ initialFile }: ModuleGippPlanilhas
 
   if (isMinimized) {
     return (
-      <div className="fixed bottom-4 right-4 z-[200] bg-white/95 backdrop-blur border border-slate-300 shadow-2xl rounded-2xl p-3 flex items-center gap-3 animate-bounce-short font-sans">
+      <div className="fixed bottom-4 right-4 z-[200] bg-white/95 dark:bg-slate-900 backdrop-blur border border-slate-300 dark:border-slate-700 shadow-2xl rounded-2xl p-3 flex items-center gap-3 animate-bounce-short font-sans">
         <div className="w-9 h-9 bg-emerald-600 text-white rounded-xl flex items-center justify-center font-bold shadow-md p-1">
           <GippSheetsIcon size={22} />
         </div>
         <div>
-          <div className="font-bold text-xs text-slate-800 truncate max-w-[200px]">{fileName}</div>
-          <div className="text-[10px] text-slate-500 font-medium">Planilha Minimizada</div>
+          <div className="font-bold text-xs text-slate-800 dark:text-slate-100 truncate max-w-[200px]">{fileName}</div>
+          <div className="text-[10px] text-slate-500 dark:text-slate-400 font-medium">Planilha Minimizada</div>
         </div>
         <button 
           onClick={() => setIsMinimized(false)} 
@@ -1690,7 +1690,7 @@ export default function ModuleGippPlanilhas({ initialFile }: ModuleGippPlanilhas
         </button>
         <button 
           onClick={() => setView('dashboard')} 
-          className="p-1 hover:bg-slate-200 rounded-lg text-slate-500 transition-colors"
+          className="p-1 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-lg text-slate-500 dark:text-slate-400 transition-colors"
           title="Fechar"
         >
           <X size={16} />
@@ -1716,7 +1716,7 @@ export default function ModuleGippPlanilhas({ initialFile }: ModuleGippPlanilhas
             }
           : { zIndex: 9999 }
       }
-      className={`flex flex-col bg-[#f8f9fa] overflow-hidden shadow-2xl border border-slate-200 animate-entrance font-sans mx-auto relative ${getFullscreenClasses()}`}
+      className={`flex flex-col bg-[#f8f9fa] dark:bg-slate-800/50 overflow-hidden shadow-2xl border border-slate-200 dark:border-slate-800 animate-entrance font-sans mx-auto relative ${getFullscreenClasses()}`}
     >
       {/* Microsoft Excel Style Initial Splash Screen Overlay */}
       <AnimatePresence>
@@ -1740,7 +1740,7 @@ export default function ModuleGippPlanilhas({ initialFile }: ModuleGippPlanilhas
                 className="w-24 h-24 bg-white/10 backdrop-blur-md rounded-3xl border border-white/20 flex items-center justify-center p-4 mb-6 shadow-2xl relative group cursor-pointer"
                 onClick={() => setShowSplashScreen(false)}
               >
-                <div className="absolute inset-0 rounded-3xl bg-emerald-400/20 blur-xl animate-pulse"></div>
+                <div className="absolute inset-0 rounded-3xl bg-emerald-400/20 blur-xl"></div>
                 <GippSheetsIcon size={56} className="relative z-10 text-white drop-shadow-md" />
               </motion.div>
 
@@ -1754,14 +1754,14 @@ export default function ModuleGippPlanilhas({ initialFile }: ModuleGippPlanilhas
               {/* Progress Bar */}
               <div className="w-full bg-black/30 h-2 rounded-full overflow-hidden border border-white/10 mb-3 shadow-inner">
                 <motion.div 
-                  className="h-full bg-gradient-to-r from-emerald-300 via-white to-emerald-200 rounded-full"
+                  className="h-full bg-gradient-to-r from-emerald-300 via-white dark:via-slate-900 to-emerald-200 rounded-full"
                   style={{ width: `${splashProgress}%` }}
                   transition={{ duration: 0.15 }}
                 />
               </div>
 
               <div className="text-xs text-emerald-200 font-medium h-5 flex items-center justify-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-emerald-300 animate-ping"></span>
+                <span className="w-2 h-2 rounded-full bg-emerald-300"></span>
                 {splashMessages[splashMessageIndex]}
               </div>
             </div>
@@ -1778,7 +1778,7 @@ export default function ModuleGippPlanilhas({ initialFile }: ModuleGippPlanilhas
 
       {/* Header Toolbar (Google Sheets Style aligned with GIPP Docs) */}
       <div 
-        className="flex items-center justify-between px-4 py-2 bg-white border-b border-slate-200 shrink-0 select-none cursor-move"
+        className="flex items-center justify-between px-4 py-2 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 shrink-0 select-none cursor-move"
         onMouseDown={handleDragMouseDown}
       >
         <div className="flex items-center gap-2 flex-1 min-w-0">
@@ -1790,59 +1790,59 @@ export default function ModuleGippPlanilhas({ initialFile }: ModuleGippPlanilhas
             type="text"
             value={fileName}
             onChange={(e) => setFileName(e.target.value)}
-            className="font-medium text-slate-800 text-lg bg-transparent border-transparent hover:border-slate-300 focus:border-emerald-500 focus:bg-white border rounded px-2 py-0.5 outline-none transition-colors w-full max-w-md truncate"
+            className="font-medium text-slate-800 dark:text-slate-100 text-lg bg-transparent border-transparent hover:border-slate-300 dark:hover:border-slate-600 focus:border-emerald-500 focus:bg-white border rounded px-2 py-0.5 outline-none transition-colors w-full max-w-md truncate"
             placeholder="Nome da planilha"
           />
-          <div className="flex items-center space-x-1 mt-0.5 text-[13px] text-slate-700 gipp-planilhas-menu-container relative z-[100]">
+          <div className="flex items-center space-x-1 mt-0.5 text-[13px] text-slate-700 dark:text-slate-200 gipp-planilhas-menu-container relative z-[100]">
             {/* ARQUIVO */}
             <div className="relative">
               <button 
-                className={`px-2.5 py-1 rounded transition-colors ${activeMenu === 'arquivo' ? 'bg-slate-200 font-semibold text-slate-900' : 'hover:bg-slate-100'}`}
+                className={`px-2.5 py-1 rounded transition-colors ${activeMenu === 'arquivo' ? 'bg-slate-200 dark:bg-slate-700 font-semibold text-slate-900 dark:text-slate-100' : 'hover:bg-slate-100 dark:hover:bg-slate-800'}`}
                 onClick={() => setActiveMenu(activeMenu === 'arquivo' ? null : 'arquivo')}
                 onMouseEnter={() => activeMenu && setActiveMenu('arquivo')}
               >
                 Arquivo
               </button>
               {activeMenu === 'arquivo' && (
-                <div className="absolute top-full left-0 mt-1 w-64 bg-white border border-slate-200 rounded-xl shadow-2xl py-1.5 z-[200] text-xs font-sans text-slate-700 divide-y divide-slate-100 animate-in fade-in zoom-in-95 duration-100">
+                <div className="absolute top-full left-0 mt-1 w-64 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-2xl py-1.5 z-[200] text-xs font-sans text-slate-700 dark:text-slate-200 divide-y divide-slate-100 dark:divide-slate-800 animate-in fade-in zoom-in-95 duration-100">
                   <div className="py-1">
                     <button onClick={() => { 
                       setSheetData([{ name: "Página 1", id: "1", status: 1, celldata: [] }]); 
                       setFileName('Planilha sem título'); 
                       setSheetKey(k => k + 1); 
                       setActiveMenu(null); 
-                    }} className="w-full text-left px-3.5 py-1.5 hover:bg-emerald-50 hover:text-emerald-700 flex items-center justify-between transition-colors">
-                      <span className="flex items-center gap-2.5"><FileSpreadsheet size={15} className="text-emerald-600" /> Nova Planilha</span>
+                    }} className="w-full text-left px-3.5 py-1.5 hover:bg-emerald-50 dark:hover:bg-emerald-950/60 hover:text-emerald-700 dark:hover:text-emerald-300 flex items-center justify-between transition-colors">
+                      <span className="flex items-center gap-2.5"><FileSpreadsheet size={15} className="text-emerald-600 dark:text-emerald-400" /> Nova Planilha</span>
                       <span className="text-[10px] text-slate-400 font-mono">Ctrl+N</span>
                     </button>
-                    <button onClick={() => { triggerFileOpen(); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-emerald-50 hover:text-emerald-700 flex items-center justify-between transition-colors">
-                      <span className="flex items-center gap-2.5"><FolderOpen size={15} className="text-amber-600" /> Abrir Arquivo...</span>
+                    <button onClick={() => { triggerFileOpen(); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-emerald-50 dark:hover:bg-emerald-950/60 hover:text-emerald-700 dark:hover:text-emerald-300 flex items-center justify-between transition-colors">
+                      <span className="flex items-center gap-2.5"><FolderOpen size={15} className="text-amber-600 dark:text-amber-400" /> Abrir Arquivo...</span>
                       <span className="text-[10px] text-slate-400 font-mono">Ctrl+O</span>
                     </button>
                   </div>
                   <div className="py-1">
-                    <button onClick={() => { handleSaveFile(); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-emerald-50 hover:text-emerald-700 flex items-center justify-between transition-colors">
-                      <span className="flex items-center gap-2.5"><Save size={15} className="text-emerald-600" /> Salvar (.GPLAN)</span>
+                    <button onClick={() => { handleSaveFile(); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-emerald-50 dark:hover:bg-emerald-950/60 hover:text-emerald-700 dark:hover:text-emerald-300 flex items-center justify-between transition-colors">
+                      <span className="flex items-center gap-2.5"><Save size={15} className="text-emerald-600 dark:text-emerald-400" /> Salvar (.GPLAN)</span>
                       <span className="text-[10px] text-slate-400 font-mono">Ctrl+S</span>
                     </button>
-                    <button onClick={() => { handleExportXLSX(); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-emerald-50 hover:text-emerald-700 flex items-center justify-between transition-colors">
-                      <span className="flex items-center gap-2.5"><Download size={15} className="text-blue-600" /> Exportar para Excel (.XLSX)</span>
+                    <button onClick={() => { handleExportXLSX(); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-emerald-50 dark:hover:bg-emerald-950/60 hover:text-emerald-700 dark:hover:text-emerald-300 flex items-center justify-between transition-colors">
+                      <span className="flex items-center gap-2.5"><Download size={15} className="text-blue-600 dark:text-blue-400" /> Exportar para Excel (.XLSX)</span>
                     </button>
                   </div>
                   <div className="py-1">
-                    <button onClick={() => { handlePrintSheet(); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-emerald-50 hover:text-emerald-700 flex items-center justify-between transition-colors">
-                      <span className="flex items-center gap-2.5"><Printer size={15} className="text-slate-600" /> Imprimir Planilha...</span>
+                    <button onClick={() => { handlePrintSheet(); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-emerald-50 dark:hover:bg-emerald-950/60 hover:text-emerald-700 dark:hover:text-emerald-300 flex items-center justify-between transition-colors">
+                      <span className="flex items-center gap-2.5"><Printer size={15} className="text-slate-600 dark:text-slate-300" /> Imprimir Planilha...</span>
                       <span className="text-[10px] text-slate-400 font-mono">Ctrl+P</span>
                     </button>
-                    <button onClick={() => { handlePrintSheet(); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-emerald-50 hover:text-emerald-700 flex items-center justify-between transition-colors">
-                      <span className="flex items-center gap-2.5"><FileText size={15} className="text-red-600" /> Gerar PDF (Motor GIPP)</span>
+                    <button onClick={() => { handlePrintSheet(); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-emerald-50 dark:hover:bg-emerald-950/60 hover:text-emerald-700 dark:hover:text-emerald-300 flex items-center justify-between transition-colors">
+                      <span className="flex items-center gap-2.5"><FileText size={15} className="text-red-600 dark:text-red-400" /> Gerar PDF (Motor GIPP)</span>
                     </button>
-                    <button onClick={() => { setShowMargins(true); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-emerald-50 hover:text-emerald-700 flex items-center justify-between transition-colors">
-                      <span className="flex items-center gap-2.5"><Settings size={15} className="text-slate-600" /> Configurar Tela & Dimensões</span>
+                    <button onClick={() => { setShowMargins(true); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-emerald-50 dark:hover:bg-emerald-950/60 hover:text-emerald-700 dark:hover:text-emerald-300 flex items-center justify-between transition-colors">
+                      <span className="flex items-center gap-2.5"><Settings size={15} className="text-slate-600 dark:text-slate-300" /> Configurar Tela & Dimensões</span>
                     </button>
                   </div>
                   <div className="py-1">
-                    <button onClick={() => { setView('dashboard'); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-rose-50 hover:text-rose-700 flex items-center justify-between transition-colors text-rose-600 font-medium">
+                    <button onClick={() => { setView('dashboard'); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-rose-50 dark:hover:bg-rose-950/60 hover:text-rose-700 dark:hover:text-rose-300 flex items-center justify-between transition-colors text-rose-600 dark:text-rose-400 font-medium">
                       <span className="flex items-center gap-2.5"><X size={15} /> Fechar / Sair</span>
                       <span className="text-[10px] text-rose-400 font-mono">Alt+F4</span>
                     </button>
@@ -1854,31 +1854,31 @@ export default function ModuleGippPlanilhas({ initialFile }: ModuleGippPlanilhas
             {/* EDITAR */}
             <div className="relative">
               <button 
-                className={`px-2.5 py-1 rounded transition-colors ${activeMenu === 'editar' ? 'bg-slate-200 font-semibold text-slate-900' : 'hover:bg-slate-100'}`}
+                className={`px-2.5 py-1 rounded transition-colors ${activeMenu === 'editar' ? 'bg-slate-200 dark:bg-slate-700 font-semibold text-slate-900 dark:text-slate-100' : 'hover:bg-slate-100 dark:hover:bg-slate-800'}`}
                 onClick={() => setActiveMenu(activeMenu === 'editar' ? null : 'editar')}
                 onMouseEnter={() => activeMenu && setActiveMenu('editar')}
               >
                 Editar
               </button>
               {activeMenu === 'editar' && (
-                <div className="absolute top-full left-0 mt-1 w-60 bg-white border border-slate-200 rounded-xl shadow-2xl py-1.5 z-[200] text-xs font-sans text-slate-700 divide-y divide-slate-100 animate-in fade-in zoom-in-95 duration-100">
+                <div className="absolute top-full left-0 mt-1 w-60 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-2xl py-1.5 z-[200] text-xs font-sans text-slate-700 dark:text-slate-200 divide-y divide-slate-100 dark:divide-slate-800 animate-in fade-in zoom-in-95 duration-100">
                   <div className="py-1">
-                    <button onClick={() => { handleOpenFormatModal(); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-emerald-50 hover:text-emerald-700 flex items-center gap-2.5 transition-colors font-medium">
-                      <Paintbrush size={15} className="text-emerald-600" /> Formatar Células Selecionadas...
+                    <button onClick={() => { handleOpenFormatModal(); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-emerald-50 dark:hover:bg-emerald-950/60 hover:text-emerald-700 dark:hover:text-emerald-300 flex items-center gap-2.5 transition-colors font-medium">
+                      <Paintbrush size={15} className="text-emerald-600 dark:text-emerald-400" /> Formatar Células Selecionadas...
                     </button>
                   </div>
                   <div className="py-1">
                     <div className="px-3.5 py-1 text-[10px] font-bold text-slate-400 uppercase tracking-wider">Temas de Tabela</div>
-                    <button onClick={() => { applyThemeToSheet('azul'); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-blue-50 hover:text-blue-700 flex items-center gap-2.5 transition-colors">
+                    <button onClick={() => { applyThemeToSheet('azul'); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-blue-50 dark:hover:bg-blue-950/60 hover:text-blue-700 dark:hover:text-blue-300 flex items-center gap-2.5 transition-colors">
                       <span className="w-3 h-3 rounded-full bg-blue-700 inline-block"></span> Estilo Azul Executivo
                     </button>
-                    <button onClick={() => { applyThemeToSheet('verde'); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-emerald-50 hover:text-emerald-700 flex items-center gap-2.5 transition-colors">
+                    <button onClick={() => { applyThemeToSheet('verde'); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-emerald-50 dark:hover:bg-emerald-950/60 hover:text-emerald-700 dark:hover:text-emerald-300 flex items-center gap-2.5 transition-colors">
                       <span className="w-3 h-3 rounded-full bg-emerald-700 inline-block"></span> Estilo Verde Esmeralda
                     </button>
-                    <button onClick={() => { applyThemeToSheet('purpura'); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-purple-50 hover:text-purple-700 flex items-center gap-2.5 transition-colors">
+                    <button onClick={() => { applyThemeToSheet('purpura'); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-purple-50 dark:hover:bg-purple-950/60 hover:text-purple-700 dark:hover:text-purple-300 flex items-center gap-2.5 transition-colors">
                       <span className="w-3 h-3 rounded-full bg-purple-700 inline-block"></span> Estilo Púrpura Imperial
                     </button>
-                    <button onClick={() => { applyThemeToSheet('cinza'); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-slate-100 hover:text-slate-800 flex items-center gap-2.5 transition-colors">
+                    <button onClick={() => { applyThemeToSheet('cinza'); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-800 dark:hover:text-slate-100 flex items-center gap-2.5 transition-colors">
                       <span className="w-3 h-3 rounded-full bg-slate-700 inline-block"></span> Estilo Cinza Corporativo
                     </button>
                   </div>
@@ -1889,32 +1889,32 @@ export default function ModuleGippPlanilhas({ initialFile }: ModuleGippPlanilhas
             {/* EXIBIR */}
             <div className="relative">
               <button 
-                className={`px-2.5 py-1 rounded transition-colors ${activeMenu === 'exibir' ? 'bg-slate-200 font-semibold text-slate-900' : 'hover:bg-slate-100'}`}
+                className={`px-2.5 py-1 rounded transition-colors ${activeMenu === 'exibir' ? 'bg-slate-200 dark:bg-slate-700 font-semibold text-slate-900 dark:text-slate-100' : 'hover:bg-slate-100 dark:hover:bg-slate-800'}`}
                 onClick={() => setActiveMenu(activeMenu === 'exibir' ? null : 'exibir')}
                 onMouseEnter={() => activeMenu && setActiveMenu('exibir')}
               >
                 Exibir
               </button>
               {activeMenu === 'exibir' && (
-                <div className="absolute top-full left-0 mt-1 w-56 bg-white border border-slate-200 rounded-xl shadow-2xl py-1.5 z-[200] text-xs font-sans text-slate-700 divide-y divide-slate-100 animate-in fade-in zoom-in-95 duration-100">
+                <div className="absolute top-full left-0 mt-1 w-56 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-2xl py-1.5 z-[200] text-xs font-sans text-slate-700 dark:text-slate-200 divide-y divide-slate-100 dark:divide-slate-800 animate-in fade-in zoom-in-95 duration-100">
                   <div className="py-1">
-                    <button onClick={() => { handleZoomIn(); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-emerald-50 hover:text-emerald-700 flex items-center justify-between transition-colors">
+                    <button onClick={() => { handleZoomIn(); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-emerald-50 dark:hover:bg-emerald-950/60 hover:text-emerald-700 dark:hover:text-emerald-300 flex items-center justify-between transition-colors">
                       <span className="flex items-center gap-2.5"><Plus size={15} /> Aumentar Zoom</span>
                       <span className="text-[10px] text-slate-400 font-mono">+10%</span>
                     </button>
-                    <button onClick={() => { handleZoomOut(); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-emerald-50 hover:text-emerald-700 flex items-center justify-between transition-colors">
+                    <button onClick={() => { handleZoomOut(); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-emerald-50 dark:hover:bg-emerald-950/60 hover:text-emerald-700 dark:hover:text-emerald-300 flex items-center justify-between transition-colors">
                       <span className="flex items-center gap-2.5"><Minus size={15} /> Diminuir Zoom</span>
                       <span className="text-[10px] text-slate-400 font-mono">-10%</span>
                     </button>
-                    <button onClick={() => { setZoom(100); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-emerald-50 hover:text-emerald-700 flex items-center justify-between transition-colors">
+                    <button onClick={() => { setZoom(100); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-emerald-50 dark:hover:bg-emerald-950/60 hover:text-emerald-700 dark:hover:text-emerald-300 flex items-center justify-between transition-colors">
                       <span className="flex items-center gap-2.5"><Maximize size={15} /> Resetar Zoom (100%)</span>
                     </button>
                   </div>
                   <div className="py-1">
-                    <button onClick={() => { setShowMargins(!showMargins); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-emerald-50 hover:text-emerald-700 flex items-center justify-between transition-colors">
+                    <button onClick={() => { setShowMargins(!showMargins); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-emerald-50 dark:hover:bg-emerald-950/60 hover:text-emerald-700 dark:hover:text-emerald-300 flex items-center justify-between transition-colors">
                       <span className="flex items-center gap-2.5"><Settings size={15} /> Dimensões da Tela ({showMargins ? 'Visível' : 'Oculto'})</span>
                     </button>
-                    <button onClick={() => { setIsFullscreen(!isFullscreen); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-emerald-50 hover:text-emerald-700 flex items-center justify-between transition-colors">
+                    <button onClick={() => { setIsFullscreen(!isFullscreen); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-emerald-50 dark:hover:bg-emerald-950/60 hover:text-emerald-700 dark:hover:text-emerald-300 flex items-center justify-between transition-colors">
                       <span className="flex items-center gap-2.5"><Maximize size={15} /> {isFullscreen ? 'Sair da Tela Cheia' : 'Modo Tela Cheia'}</span>
                       <span className="text-[10px] text-slate-400 font-mono">F11</span>
                     </button>
@@ -1926,22 +1926,22 @@ export default function ModuleGippPlanilhas({ initialFile }: ModuleGippPlanilhas
             {/* INSERIR / FÓRMULAS */}
             <div className="relative">
               <button 
-                className={`px-2.5 py-1 rounded transition-colors ${activeMenu === 'inserir' ? 'bg-slate-200 font-semibold text-slate-900' : 'hover:bg-slate-100'}`}
+                className={`px-2.5 py-1 rounded transition-colors ${activeMenu === 'inserir' ? 'bg-slate-200 dark:bg-slate-700 font-semibold text-slate-900 dark:text-slate-100' : 'hover:bg-slate-100 dark:hover:bg-slate-800'}`}
                 onClick={() => setActiveMenu(activeMenu === 'inserir' ? null : 'inserir')}
                 onMouseEnter={() => activeMenu && setActiveMenu('inserir')}
               >
                 Fórmulas
               </button>
               {activeMenu === 'inserir' && (
-                <div className="absolute top-full left-0 mt-1 w-64 bg-white border border-slate-200 rounded-xl shadow-2xl py-1.5 z-[200] text-xs font-sans text-slate-700 divide-y divide-slate-100 animate-in fade-in zoom-in-95 duration-100">
+                <div className="absolute top-full left-0 mt-1 w-64 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-2xl py-1.5 z-[200] text-xs font-sans text-slate-700 dark:text-slate-200 divide-y divide-slate-100 dark:divide-slate-800 animate-in fade-in zoom-in-95 duration-100">
                   <div className="py-1">
-                    <button onClick={() => { setShowFormulaModal(true); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-indigo-50 hover:text-indigo-800 flex items-center gap-2.5 transition-colors font-medium">
-                      <span className="font-serif italic font-bold text-indigo-600">fx</span> Guia de Fórmulas & Funções (SOMA, SE, PROCV...)
+                    <button onClick={() => { setShowFormulaModal(true); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 hover:text-indigo-800 flex items-center gap-2.5 transition-colors font-medium">
+                      <span className="font-serif italic font-bold text-indigo-600 dark:text-indigo-400">fx</span> Guia de Fórmulas & Funções (SOMA, SE, PROCV...)
                     </button>
                   </div>
                   <div className="py-1">
-                    <button onClick={() => { handleOpenFormatModal(); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-emerald-50 hover:text-emerald-700 flex items-center gap-2.5 transition-colors">
-                      <Paintbrush size={15} className="text-emerald-600" /> Formatar Números, Moedas e Porcentagem
+                    <button onClick={() => { handleOpenFormatModal(); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-emerald-50 dark:hover:bg-emerald-950/60 hover:text-emerald-700 dark:hover:text-emerald-300 flex items-center gap-2.5 transition-colors">
+                      <Paintbrush size={15} className="text-emerald-600 dark:text-emerald-400" /> Formatar Números, Moedas e Porcentagem
                     </button>
                   </div>
                 </div>
@@ -1951,31 +1951,31 @@ export default function ModuleGippPlanilhas({ initialFile }: ModuleGippPlanilhas
             {/* FORMATAR */}
             <div className="relative">
               <button 
-                className={`px-2.5 py-1 rounded transition-colors ${activeMenu === 'formatar' ? 'bg-slate-200 font-semibold text-slate-900' : 'hover:bg-slate-100'}`}
+                className={`px-2.5 py-1 rounded transition-colors ${activeMenu === 'formatar' ? 'bg-slate-200 dark:bg-slate-700 font-semibold text-slate-900 dark:text-slate-100' : 'hover:bg-slate-100 dark:hover:bg-slate-800'}`}
                 onClick={() => setActiveMenu(activeMenu === 'formatar' ? null : 'formatar')}
                 onMouseEnter={() => activeMenu && setActiveMenu('formatar')}
               >
                 Formatar
               </button>
               {activeMenu === 'formatar' && (
-                <div className="absolute top-full left-0 mt-1 w-60 bg-white border border-slate-200 rounded-xl shadow-2xl py-1.5 z-[200] text-xs font-sans text-slate-700 divide-y divide-slate-100 animate-in fade-in zoom-in-95 duration-100">
+                <div className="absolute top-full left-0 mt-1 w-60 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-2xl py-1.5 z-[200] text-xs font-sans text-slate-700 dark:text-slate-200 divide-y divide-slate-100 dark:divide-slate-800 animate-in fade-in zoom-in-95 duration-100">
                   <div className="py-1">
-                    <button onClick={() => { handleOpenFormatModal(); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-emerald-50 hover:text-emerald-700 flex items-center gap-2.5 transition-colors font-medium">
-                      <Paintbrush size={15} className="text-emerald-600" /> Formatar Células (Fonte, Borda, Alinhamento)
+                    <button onClick={() => { handleOpenFormatModal(); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-emerald-50 dark:hover:bg-emerald-950/60 hover:text-emerald-700 dark:hover:text-emerald-300 flex items-center gap-2.5 transition-colors font-medium">
+                      <Paintbrush size={15} className="text-emerald-600 dark:text-emerald-400" /> Formatar Células (Fonte, Borda, Alinhamento)
                     </button>
                   </div>
                   <div className="py-1">
                     <div className="px-3.5 py-1 text-[10px] font-bold text-slate-400 uppercase tracking-wider">Estilos de Tabela</div>
-                    <button onClick={() => { applyThemeToSheet('azul'); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-blue-50 hover:text-blue-700 flex items-center gap-2.5 transition-colors">
+                    <button onClick={() => { applyThemeToSheet('azul'); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-blue-50 dark:hover:bg-blue-950/60 hover:text-blue-700 dark:hover:text-blue-300 flex items-center gap-2.5 transition-colors">
                       <span>🔷 Azul Executivo</span>
                     </button>
-                    <button onClick={() => { applyThemeToSheet('verde'); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-emerald-50 hover:text-emerald-700 flex items-center gap-2.5 transition-colors">
+                    <button onClick={() => { applyThemeToSheet('verde'); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-emerald-50 dark:hover:bg-emerald-950/60 hover:text-emerald-700 dark:hover:text-emerald-300 flex items-center gap-2.5 transition-colors">
                       <span>🟢 Verde Esmeralda</span>
                     </button>
-                    <button onClick={() => { applyThemeToSheet('purpura'); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-purple-50 hover:text-purple-700 flex items-center gap-2.5 transition-colors">
+                    <button onClick={() => { applyThemeToSheet('purpura'); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-purple-50 dark:hover:bg-purple-950/60 hover:text-purple-700 dark:hover:text-purple-300 flex items-center gap-2.5 transition-colors">
                       <span>🟣 Púrpura Imperial</span>
                     </button>
-                    <button onClick={() => { applyThemeToSheet('cinza'); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-slate-100 hover:text-slate-800 flex items-center gap-2.5 transition-colors">
+                    <button onClick={() => { applyThemeToSheet('cinza'); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-800 dark:hover:text-slate-100 flex items-center gap-2.5 transition-colors">
                       <span>🩶 Cinza Corporativo</span>
                     </button>
                   </div>
@@ -1986,28 +1986,28 @@ export default function ModuleGippPlanilhas({ initialFile }: ModuleGippPlanilhas
             {/* MODELOS */}
             <div className="relative">
               <button 
-                className={`px-2.5 py-1 rounded transition-colors ${activeMenu === 'modelos' ? 'bg-slate-200 font-semibold text-slate-900' : 'hover:bg-slate-100'}`}
+                className={`px-2.5 py-1 rounded transition-colors ${activeMenu === 'modelos' ? 'bg-slate-200 dark:bg-slate-700 font-semibold text-slate-900 dark:text-slate-100' : 'hover:bg-slate-100 dark:hover:bg-slate-800'}`}
                 onClick={() => setActiveMenu(activeMenu === 'modelos' ? null : 'modelos')}
                 onMouseEnter={() => activeMenu && setActiveMenu('modelos')}
               >
                 Modelos
               </button>
               {activeMenu === 'modelos' && (
-                <div className="absolute top-full left-0 mt-1 w-64 bg-white border border-slate-200 rounded-xl shadow-2xl py-1.5 z-[200] text-xs font-sans text-slate-700 divide-y divide-slate-100 animate-in fade-in zoom-in-95 duration-100">
+                <div className="absolute top-full left-0 mt-1 w-64 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-2xl py-1.5 z-[200] text-xs font-sans text-slate-700 dark:text-slate-200 divide-y divide-slate-100 dark:divide-slate-800 animate-in fade-in zoom-in-95 duration-100">
                   <div className="py-1">
-                    <button onClick={() => { loadSheetTemplate('fluxo_caixa'); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-emerald-50 hover:text-emerald-700 flex items-center gap-2.5 transition-colors font-medium">
+                    <button onClick={() => { loadSheetTemplate('fluxo_caixa'); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-emerald-50 dark:hover:bg-emerald-950/60 hover:text-emerald-700 dark:hover:text-emerald-300 flex items-center gap-2.5 transition-colors font-medium">
                       <span>💰 Relatório de Fluxo de Caixa</span>
                     </button>
-                    <button onClick={() => { loadSheetTemplate('dizimos'); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-emerald-50 hover:text-emerald-700 flex items-center gap-2.5 transition-colors font-medium">
+                    <button onClick={() => { loadSheetTemplate('dizimos'); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-emerald-50 dark:hover:bg-emerald-950/60 hover:text-emerald-700 dark:hover:text-emerald-300 flex items-center gap-2.5 transition-colors font-medium">
                       <span>📜 Controle de Dízimos e Ofertas</span>
                     </button>
-                    <button onClick={() => { loadSheetTemplate('escala'); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-emerald-50 hover:text-emerald-700 flex items-center gap-2.5 transition-colors font-medium">
+                    <button onClick={() => { loadSheetTemplate('escala'); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-emerald-50 dark:hover:bg-emerald-950/60 hover:text-emerald-700 dark:hover:text-emerald-300 flex items-center gap-2.5 transition-colors font-medium">
                       <span>📅 Escala de Cultos e Louvor</span>
                     </button>
-                    <button onClick={() => { loadSheetTemplate('ebd_frequencia'); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-emerald-50 hover:text-emerald-700 flex items-center gap-2.5 transition-colors font-medium">
+                    <button onClick={() => { loadSheetTemplate('ebd_frequencia'); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-emerald-50 dark:hover:bg-emerald-950/60 hover:text-emerald-700 dark:hover:text-emerald-300 flex items-center gap-2.5 transition-colors font-medium">
                       <span>📚 Chamada e Frequência EBD</span>
                     </button>
-                    <button onClick={() => { loadSheetTemplate('patrimonio'); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-emerald-50 hover:text-emerald-700 flex items-center gap-2.5 transition-colors font-medium">
+                    <button onClick={() => { loadSheetTemplate('patrimonio'); setActiveMenu(null); }} className="w-full text-left px-3.5 py-1.5 hover:bg-emerald-50 dark:hover:bg-emerald-950/60 hover:text-emerald-700 dark:hover:text-emerald-300 flex items-center gap-2.5 transition-colors font-medium">
                       <span>🏷️ Inventário de Patrimônio</span>
                     </button>
                   </div>
@@ -2019,24 +2019,24 @@ export default function ModuleGippPlanilhas({ initialFile }: ModuleGippPlanilhas
       </div>
 
       {/* Window Action Controls (Minimizar, Maximizar, Fechar) */}
-        <div className="flex items-center gap-1 pl-3 border-l border-slate-200 ml-2 shrink-0">
+        <div className="flex items-center gap-1 pl-3 border-l border-slate-200 dark:border-slate-800 ml-2 shrink-0">
           <button 
             onClick={() => setIsMinimized(true)} 
-            className="p-2 hover:bg-slate-200 text-slate-700 rounded-lg transition-all flex items-center justify-center" 
+            className="p-2 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-lg transition-all flex items-center justify-center" 
             title="Minimizar Janela (GIPP Planilhas)"
           >
             <Minus size={18} className="stroke-[2.5]" />
           </button>
           <button 
             onClick={() => setIsFullscreen(!isFullscreen)} 
-            className="p-2 hover:bg-emerald-100 text-emerald-800 rounded-lg transition-all flex items-center justify-center" 
+            className="p-2 hover:bg-emerald-100 dark:hover:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 rounded-lg transition-all flex items-center justify-center" 
             title={isFullscreen ? "Restaurar Tamanho Normal" : "Maximizar Janela (Tela Cheia)"}
           >
             {isFullscreen ? <Minimize size={18} className="stroke-[2.5]" /> : <Maximize size={18} className="stroke-[2.5]" />}
           </button>
           <button 
             onClick={() => setView('dashboard')} 
-            className="p-2 hover:bg-rose-600 hover:text-white text-rose-700 rounded-lg transition-all flex items-center justify-center" 
+            className="p-2 hover:bg-rose-600 hover:text-white text-rose-700 dark:text-rose-300 rounded-lg transition-all flex items-center justify-center" 
             title="Fechar Editor (Voltar ao Painel)"
           >
             <X size={18} className="stroke-[2.5]" />
@@ -2045,21 +2045,21 @@ export default function ModuleGippPlanilhas({ initialFile }: ModuleGippPlanilhas
       </div>
 
       {/* Enhanced Colorful Toolbar */}
-      <div className="flex items-center flex-wrap gap-2 px-3 py-2 bg-[#f1f5f9] border-b border-slate-200 shrink-0 text-slate-700 text-sm overflow-x-auto">
+      <div className="flex items-center flex-wrap gap-2 px-3 py-2 bg-[#f1f5f9] border-b border-slate-200 dark:border-slate-800 shrink-0 text-slate-700 dark:text-slate-200 text-sm overflow-x-auto">
         {/* Zoom Section */}
-        <div className="flex items-center bg-white border border-slate-200 rounded px-1 h-8 shadow-sm">
-          <button onClick={handleZoomOut} className="p-1 hover:bg-slate-100 rounded text-slate-600 transition-colors" title="Diminuir Zoom">
+        <div className="flex items-center bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded px-1 h-8 shadow-sm">
+          <button onClick={handleZoomOut} className="p-1 hover:bg-slate-100 dark:hover:bg-slate-800 rounded text-slate-600 dark:text-slate-300 transition-colors" title="Diminuir Zoom">
             <Minus size={14} />
           </button>
-          <span className="px-2 text-xs font-semibold w-12 text-center text-slate-700">{zoom}%</span>
-          <button onClick={handleZoomIn} className="p-1 hover:bg-slate-100 rounded text-slate-600 transition-colors" title="Aumentar Zoom">
+          <span className="px-2 text-xs font-semibold w-12 text-center text-slate-700 dark:text-slate-200">{zoom}%</span>
+          <button onClick={handleZoomIn} className="p-1 hover:bg-slate-100 dark:hover:bg-slate-800 rounded text-slate-600 dark:text-slate-300 transition-colors" title="Aumentar Zoom">
             <Plus size={14} />
           </button>
         </div>
 
           <button
             onClick={() => setShowMargins(!showMargins)}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded font-medium text-xs transition-colors border ${showMargins ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-slate-100 text-slate-700 hover:bg-slate-200 border-slate-300'}`}
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded font-medium text-xs transition-colors border ${showMargins ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 border-slate-300 dark:border-slate-700'}`}
             title="Dimensões da Janela & Configuração de Tela"
           >
             <Settings size={16} /> Configurar Tela
@@ -2104,7 +2104,7 @@ export default function ModuleGippPlanilhas({ initialFile }: ModuleGippPlanilhas
                 e.target.value = '';
               }
             }}
-            className="h-8 border border-indigo-300 bg-indigo-50 text-indigo-900 font-bold rounded-lg px-2 outline-none text-xs hover:bg-indigo-100 transition-all cursor-pointer shadow-sm"
+            className="h-8 border border-indigo-300 dark:border-indigo-800/70 bg-indigo-50 dark:bg-indigo-950/40 text-indigo-900 dark:text-indigo-200 font-bold rounded-lg px-2 outline-none text-xs hover:bg-indigo-100 dark:hover:bg-indigo-950/60 transition-all cursor-pointer shadow-sm"
           >
             <option value="">🎨 Estilos de Tabela...</option>
             <option value="azul">🔷 Azul Executivo</option>
@@ -2120,7 +2120,7 @@ export default function ModuleGippPlanilhas({ initialFile }: ModuleGippPlanilhas
                 e.target.value = '';
               }
             }}
-            className="h-8 border border-emerald-400 bg-emerald-50 text-emerald-800 font-bold rounded-lg px-2 outline-none text-xs hover:bg-emerald-100 transition-all cursor-pointer shadow-sm"
+            className="h-8 border border-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 font-bold rounded-lg px-2 outline-none text-xs hover:bg-emerald-100 dark:hover:bg-emerald-950/60 transition-all cursor-pointer shadow-sm"
           >
             <option value="">📊 Modelos de Planilha...</option>
             <option value="fluxo_caixa">💰 Relatório de Fluxo de Caixa</option>
@@ -2148,7 +2148,7 @@ export default function ModuleGippPlanilhas({ initialFile }: ModuleGippPlanilhas
 
           <button
             onClick={triggerFileOpen}
-            className="flex items-center gap-2 bg-slate-100 text-slate-700 hover:bg-slate-200 px-3 py-1.5 rounded-full font-medium text-xs transition-colors"
+            className="flex items-center gap-2 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 px-3 py-1.5 rounded-full font-medium text-xs transition-colors"
             title="Abrir Arquivo"
           >
             <FolderOpen size={16} />
@@ -2164,20 +2164,20 @@ export default function ModuleGippPlanilhas({ initialFile }: ModuleGippPlanilhas
 
       {/* Formula Suggestion Bar */}
       {formulaSuggestion && (
-        <div className="bg-emerald-50 border-b border-emerald-200 px-4 py-1 flex items-center shrink-0">
-          <span className="text-emerald-700 font-semibold text-xs mr-2">
+        <div className="bg-emerald-50 dark:bg-emerald-950/40 border-b border-emerald-200 dark:border-emerald-800/70 px-4 py-1 flex items-center shrink-0">
+          <span className="text-emerald-700 dark:text-emerald-300 font-semibold text-xs mr-2">
             Dica de Fórmula:
           </span>
-          <span className="text-emerald-600 text-xs font-mono">
+          <span className="text-emerald-600 dark:text-emerald-400 text-xs font-mono">
             {formulaSuggestion}
           </span>
         </div>
       )}
 
       {/* Workspace Area with Spacious Flex Height for FortuneSheet */}
-      <div className="flex-1 min-h-[400px] relative w-full bg-[#f8f9fa] overflow-hidden">
+      <div className="flex-1 min-h-[400px] relative w-full bg-[#f8f9fa] dark:bg-slate-800/50 overflow-hidden">
         {pageSize === "full" ? (
-          <div className="absolute inset-0 bg-white overflow-hidden">
+          <div className="absolute inset-0 bg-white dark:bg-slate-900 overflow-hidden">
             <div 
               className="w-full h-full relative overflow-hidden"
               style={{
@@ -2201,9 +2201,9 @@ export default function ModuleGippPlanilhas({ initialFile }: ModuleGippPlanilhas
             </div>
           </div>
         ) : (
-          <div className="flex-1 min-h-0 overflow-auto bg-slate-200/80 p-6 flex justify-center custom-scrollbar">
+          <div className="flex-1 min-h-0 overflow-auto bg-slate-200/80 dark:bg-slate-700 p-6 flex justify-center custom-scrollbar">
             <div 
-              className="bg-white shadow-2xl border border-slate-300 rounded-lg relative transition-all duration-200 flex flex-col shrink-0"
+              className="bg-white dark:bg-slate-900 shadow-2xl border border-slate-300 dark:border-slate-700 rounded-lg relative transition-all duration-200 flex flex-col shrink-0"
               style={{
                 width: pageSize === 'a4' ? (orientation === 'portrait' ? '210mm' : '297mm') : pageSize === 'letter' ? (orientation === 'portrait' ? '216mm' : '279mm') : (orientation === 'portrait' ? '216mm' : '356mm'),
                 height: pageSize === 'a4' ? (orientation === 'portrait' ? '297mm' : '210mm') : pageSize === 'letter' ? (orientation === 'portrait' ? '279mm' : '216mm') : (orientation === 'portrait' ? '356mm' : '216mm'),
@@ -2234,19 +2234,19 @@ export default function ModuleGippPlanilhas({ initialFile }: ModuleGippPlanilhas
         )}
 
         {/* Slide-over Margins & Window Dimensions Sidebar */}
-        <div className={`absolute top-0 right-0 bottom-0 w-72 bg-white border-l border-slate-200 shadow-2xl transition-transform duration-300 transform ${showMargins ? 'translate-x-0' : 'translate-x-full'} z-40 flex flex-col`}>
-          <div className="p-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
-            <h3 className="font-bold text-slate-800 flex items-center gap-2 text-sm">
-              <Settings size={18} className="text-emerald-600" /> Dimensões da Janela
+        <div className={`absolute top-0 right-0 bottom-0 w-72 bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 shadow-2xl transition-transform duration-300 transform ${showMargins ? 'translate-x-0' : 'translate-x-full'} z-40 flex flex-col`}>
+          <div className="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50 dark:bg-slate-800/50">
+            <h3 className="font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2 text-sm">
+              <Settings size={18} className="text-emerald-600 dark:text-emerald-400" /> Dimensões da Janela
             </h3>
-            <button onClick={() => setShowMargins(false)} className="p-1 hover:bg-slate-200 rounded text-slate-500">
+            <button onClick={() => setShowMargins(false)} className="p-1 hover:bg-slate-200 dark:hover:bg-slate-700 rounded text-slate-500 dark:text-slate-400">
               <PanelRightClose size={18} />
             </button>
           </div>
 
           <div className="p-4 space-y-4 overflow-y-auto flex-1 text-xs">
             <div>
-              <label className="block font-semibold text-slate-700 mb-1">Zoom da Tela ({zoom}%)</label>
+              <label className="block font-semibold text-slate-700 dark:text-slate-200 mb-1">Zoom da Tela ({zoom}%)</label>
               <div className="flex items-center gap-2">
                 <input 
                   type="range" 
@@ -2261,30 +2261,30 @@ export default function ModuleGippPlanilhas({ initialFile }: ModuleGippPlanilhas
               </div>
             </div>
 
-            <div className="border-t border-slate-100 pt-3">
-              <label className="block font-semibold text-slate-700 mb-1">Orientação do Papel</label>
+            <div className="border-t border-slate-100 dark:border-slate-800 pt-3">
+              <label className="block font-semibold text-slate-700 dark:text-slate-200 mb-1">Orientação do Papel</label>
               <div className="grid grid-cols-2 gap-2">
                 <button 
                   onClick={() => setOrientation('portrait')} 
-                  className={`py-1.5 px-3 rounded border text-center font-medium ${orientation === 'portrait' ? 'bg-emerald-50 border-emerald-500 text-emerald-700 font-bold' : 'border-slate-200 text-slate-600 hover:bg-slate-50'}`}
+                  className={`py-1.5 px-3 rounded border text-center font-medium ${orientation === 'portrait' ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-500 text-emerald-700 dark:text-emerald-300 font-bold' : 'border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'}`}
                 >
                   Retrato
                 </button>
                 <button 
                   onClick={() => setOrientation('landscape')} 
-                  className={`py-1.5 px-3 rounded border text-center font-medium ${orientation === 'landscape' ? 'bg-emerald-50 border-emerald-500 text-emerald-700 font-bold' : 'border-slate-200 text-slate-600 hover:bg-slate-50'}`}
+                  className={`py-1.5 px-3 rounded border text-center font-medium ${orientation === 'landscape' ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-500 text-emerald-700 dark:text-emerald-300 font-bold' : 'border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'}`}
                 >
                   Paisagem
                 </button>
               </div>
             </div>
 
-            <div className="border-t border-slate-100 pt-3">
-              <label className="block font-semibold text-slate-700 mb-1">Janela & Posição</label>
+            <div className="border-t border-slate-100 dark:border-slate-800 pt-3">
+              <label className="block font-semibold text-slate-700 dark:text-slate-200 mb-1">Janela & Posição</label>
               
               <button 
                 onClick={handleCenterWindow}
-                className="w-full mb-2 py-1.5 px-2 rounded border border-slate-200 text-center text-[11px] font-medium transition-colors text-slate-600 hover:bg-slate-50 flex justify-center items-center gap-1.5"
+                className="w-full mb-2 py-1.5 px-2 rounded border border-slate-200 dark:border-slate-800 text-center text-[11px] font-medium transition-colors text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 flex justify-center items-center gap-1.5"
               >
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"></path><path d="M12 12v9"></path><path d="m8 17 4 4 4-4"></path></svg>
                 Centralizar Janela
@@ -2293,37 +2293,37 @@ export default function ModuleGippPlanilhas({ initialFile }: ModuleGippPlanilhas
               <div className="grid grid-cols-2 gap-1.5 mb-2">
                 <button 
                   onClick={() => updateWindowSizePreset('100%', '100%')} 
-                  className={`py-1 px-2 rounded border text-center text-[11px] font-medium transition-colors ${windowSize.width === '100%' ? 'bg-emerald-50 border-emerald-500 text-emerald-700 font-bold' : 'border-slate-200 text-slate-600 hover:bg-slate-50'}`}
+                  className={`py-1 px-2 rounded border text-center text-[11px] font-medium transition-colors ${windowSize.width === '100%' ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-500 text-emerald-700 dark:text-emerald-300 font-bold' : 'border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'}`}
                 >
                   100% Total
                 </button>
                 <button 
                   onClick={() => updateWindowSizePreset('90%', '85%')} 
-                  className={`py-1 px-2 rounded border text-center text-[11px] font-medium transition-colors ${windowSize.width === '90%' ? 'bg-emerald-50 border-emerald-500 text-emerald-700 font-bold' : 'border-slate-200 text-slate-600 hover:bg-slate-50'}`}
+                  className={`py-1 px-2 rounded border text-center text-[11px] font-medium transition-colors ${windowSize.width === '90%' ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-500 text-emerald-700 dark:text-emerald-300 font-bold' : 'border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'}`}
                 >
                   90% Largo
                 </button>
                 <button 
                   onClick={() => updateWindowSizePreset('80%', '75%')} 
-                  className={`py-1 px-2 rounded border text-center text-[11px] font-medium transition-colors ${windowSize.width === '80%' ? 'bg-emerald-50 border-emerald-500 text-emerald-700 font-bold' : 'border-slate-200 text-slate-600 hover:bg-slate-50'}`}
+                  className={`py-1 px-2 rounded border text-center text-[11px] font-medium transition-colors ${windowSize.width === '80%' ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-500 text-emerald-700 dark:text-emerald-300 font-bold' : 'border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'}`}
                 >
                   80% Médio
                 </button>
                 <button 
                   onClick={() => updateWindowSizePreset('70%', '65%')} 
-                  className={`py-1 px-2 rounded border text-center text-[11px] font-medium transition-colors ${windowSize.width === '70%' ? 'bg-emerald-50 border-emerald-500 text-emerald-700 font-bold' : 'border-slate-200 text-slate-600 hover:bg-slate-50'}`}
+                  className={`py-1 px-2 rounded border text-center text-[11px] font-medium transition-colors ${windowSize.width === '70%' ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-500 text-emerald-700 dark:text-emerald-300 font-bold' : 'border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'}`}
                 >
                   70% Compacto
                 </button>
               </div>
             </div>
 
-            <div className="border-t border-slate-100 pt-3">
-              <label className="block font-semibold text-slate-700 mb-1">Dimensão da Folha / Tela</label>
+            <div className="border-t border-slate-100 dark:border-slate-800 pt-3">
+              <label className="block font-semibold text-slate-700 dark:text-slate-200 mb-1">Dimensão da Folha / Tela</label>
               <select 
                 value={pageSize} 
                 onChange={(e: any) => setPageSize(e.target.value)}
-                className="w-full border border-slate-300 rounded px-2 py-1.5 outline-none focus:border-emerald-500 bg-white"
+                className="w-full border border-slate-300 dark:border-slate-700 rounded px-2 py-1.5 outline-none focus:border-emerald-500 bg-white dark:bg-slate-900"
               >
                 <option value="full">100% Flexível (Ajustar à Tela)</option>
                 <option value="a4">A4 (210 x 297 mm)</option>
@@ -2332,29 +2332,29 @@ export default function ModuleGippPlanilhas({ initialFile }: ModuleGippPlanilhas
               </select>
             </div>
 
-            <div className="border-t border-slate-100 pt-3 space-y-3">
-              <h4 className="font-bold text-slate-800">Margens Internas (mm)</h4>
+            <div className="border-t border-slate-100 dark:border-slate-800 pt-3 space-y-3">
+              <h4 className="font-bold text-slate-800 dark:text-slate-100">Margens Internas (mm)</h4>
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="block text-slate-600 mb-1">Superior (Top)</label>
-                  <input type="number" value={margins.top} onChange={(e) => setMargins({...margins, top: Number(e.target.value)})} className="w-full border border-slate-300 rounded px-2 py-1 outline-none focus:border-emerald-500" />
+                  <label className="block text-slate-600 dark:text-slate-300 mb-1">Superior (Top)</label>
+                  <input type="number" value={margins.top} onChange={(e) => setMargins({...margins, top: Number(e.target.value)})} className="w-full border border-slate-300 dark:border-slate-700 rounded px-2 py-1 outline-none focus:border-emerald-500" />
                 </div>
                 <div>
-                  <label className="block text-slate-600 mb-1">Inferior (Bottom)</label>
-                  <input type="number" value={margins.bottom} onChange={(e) => setMargins({...margins, bottom: Number(e.target.value)})} className="w-full border border-slate-300 rounded px-2 py-1 outline-none focus:border-emerald-500" />
+                  <label className="block text-slate-600 dark:text-slate-300 mb-1">Inferior (Bottom)</label>
+                  <input type="number" value={margins.bottom} onChange={(e) => setMargins({...margins, bottom: Number(e.target.value)})} className="w-full border border-slate-300 dark:border-slate-700 rounded px-2 py-1 outline-none focus:border-emerald-500" />
                 </div>
                 <div>
-                  <label className="block text-slate-600 mb-1">Esquerda (Left)</label>
-                  <input type="number" value={margins.left} onChange={(e) => setMargins({...margins, left: Number(e.target.value)})} className="w-full border border-slate-300 rounded px-2 py-1 outline-none focus:border-emerald-500" />
+                  <label className="block text-slate-600 dark:text-slate-300 mb-1">Esquerda (Left)</label>
+                  <input type="number" value={margins.left} onChange={(e) => setMargins({...margins, left: Number(e.target.value)})} className="w-full border border-slate-300 dark:border-slate-700 rounded px-2 py-1 outline-none focus:border-emerald-500" />
                 </div>
                 <div>
-                  <label className="block text-slate-600 mb-1">Direita (Right)</label>
-                  <input type="number" value={margins.right} onChange={(e) => setMargins({...margins, right: Number(e.target.value)})} className="w-full border border-slate-300 rounded px-2 py-1 outline-none focus:border-emerald-500" />
+                  <label className="block text-slate-600 dark:text-slate-300 mb-1">Direita (Right)</label>
+                  <input type="number" value={margins.right} onChange={(e) => setMargins({...margins, right: Number(e.target.value)})} className="w-full border border-slate-300 dark:border-slate-700 rounded px-2 py-1 outline-none focus:border-emerald-500" />
                 </div>
               </div>
             </div>
 
-            <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-lg text-slate-600 text-[11px] leading-tight">
+            <div className="p-3 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70 rounded-lg text-slate-600 dark:text-slate-300 text-[11px] leading-tight">
               Ajuste o zoom, margens e dimensões para adequar a exibição da planilha ao seu monitor ou preparar para exportação em PDF e Excel.
             </div>
           </div>
@@ -2364,7 +2364,7 @@ export default function ModuleGippPlanilhas({ initialFile }: ModuleGippPlanilhas
       {/* Modal de Guia de Fórmulas */}
       {showFormulaModal && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-2xl overflow-hidden animate-entrance flex flex-col max-h-[85vh]">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 w-full max-w-2xl overflow-hidden animate-entrance flex flex-col max-h-[85vh]">
             <div className="p-4 bg-indigo-900 text-white flex items-center justify-between">
               <div className="flex items-center gap-2 font-bold text-base">
                 <span className="font-serif italic text-xl text-indigo-300">fx</span> Guia de Fórmulas e Funções
@@ -2377,28 +2377,28 @@ export default function ModuleGippPlanilhas({ initialFile }: ModuleGippPlanilhas
               </button>
             </div>
 
-            <div className="p-4 border-b border-slate-100 bg-indigo-50/50 flex gap-2">
+            <div className="p-4 border-b border-slate-100 dark:border-slate-800 bg-indigo-50/50 dark:bg-indigo-950/40 flex gap-2">
               <button 
                 onClick={() => setSelectedFormulaCategory('all')} 
-                className={`px-3 py-1 rounded-full text-xs font-bold transition-all ${selectedFormulaCategory === 'all' ? 'bg-indigo-600 text-white shadow' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'}`}
+                className={`px-3 py-1 rounded-full text-xs font-bold transition-all ${selectedFormulaCategory === 'all' ? 'bg-indigo-600 text-white shadow' : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800'}`}
               >
                 Todas (8)
               </button>
               <button 
                 onClick={() => setSelectedFormulaCategory('fin')} 
-                className={`px-3 py-1 rounded-full text-xs font-bold transition-all ${selectedFormulaCategory === 'fin' ? 'bg-indigo-600 text-white shadow' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'}`}
+                className={`px-3 py-1 rounded-full text-xs font-bold transition-all ${selectedFormulaCategory === 'fin' ? 'bg-indigo-600 text-white shadow' : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800'}`}
               >
                 💰 Financeiro
               </button>
               <button 
                 onClick={() => setSelectedFormulaCategory('stats')} 
-                className={`px-3 py-1 rounded-full text-xs font-bold transition-all ${selectedFormulaCategory === 'stats' ? 'bg-indigo-600 text-white shadow' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'}`}
+                className={`px-3 py-1 rounded-full text-xs font-bold transition-all ${selectedFormulaCategory === 'stats' ? 'bg-indigo-600 text-white shadow' : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800'}`}
               >
                 📊 Estatísticas
               </button>
               <button 
                 onClick={() => setSelectedFormulaCategory('logic')} 
-                className={`px-3 py-1 rounded-full text-xs font-bold transition-all ${selectedFormulaCategory === 'logic' ? 'bg-indigo-600 text-white shadow' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'}`}
+                className={`px-3 py-1 rounded-full text-xs font-bold transition-all ${selectedFormulaCategory === 'logic' ? 'bg-indigo-600 text-white shadow' : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800'}`}
               >
                 ⚡ Lógica e Busca
               </button>
@@ -2406,102 +2406,102 @@ export default function ModuleGippPlanilhas({ initialFile }: ModuleGippPlanilhas
 
             <div className="p-4 overflow-y-auto space-y-3 flex-1 custom-scrollbar text-xs">
               {(selectedFormulaCategory === 'all' || selectedFormulaCategory === 'fin') && (
-                <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl hover:border-indigo-300 transition-colors">
-                  <div className="flex items-center justify-between font-mono font-bold text-indigo-700 text-sm mb-1">
+                <div className="p-3 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-xl hover:border-indigo-300 dark:hover:border-indigo-700 transition-colors">
+                  <div className="flex items-center justify-between font-mono font-bold text-indigo-700 dark:text-indigo-300 text-sm mb-1">
                     <span>=SUM(intervalo) ou =SOMA(intervalo)</span>
                     <button 
                       onClick={() => {
                         navigator.clipboard.writeText('=SUM(B2:B10)');
                         addToast("Fórmula =SUM(B2:B10) copiada!", "success");
                       }}
-                      className="bg-indigo-100 hover:bg-indigo-200 text-indigo-800 px-2 py-0.5 rounded text-[10px] font-sans font-bold"
+                      className="bg-indigo-100 dark:bg-indigo-950/60 hover:bg-indigo-200 text-indigo-800 dark:text-indigo-300 px-2 py-0.5 rounded text-[10px] font-sans font-bold"
                     >
                       Copiar
                     </button>
                   </div>
-                  <p className="text-slate-600 mb-1">Soma todos os números nas células do intervalo especificado.</p>
-                  <div className="bg-white p-1.5 rounded border border-slate-200 font-mono text-[11px] text-slate-500">Exemplo: =SUM(D2:D20) — calcula o total de dízimos ou saídas.</div>
+                  <p className="text-slate-600 dark:text-slate-300 mb-1">Soma todos os números nas células do intervalo especificado.</p>
+                  <div className="bg-white dark:bg-slate-900 p-1.5 rounded border border-slate-200 dark:border-slate-800 font-mono text-[11px] text-slate-500 dark:text-slate-400">Exemplo: =SUM(D2:D20) — calcula o total de dízimos ou saídas.</div>
                 </div>
               )}
 
               {(selectedFormulaCategory === 'all' || selectedFormulaCategory === 'fin') && (
-                <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl hover:border-indigo-300 transition-colors">
-                  <div className="flex items-center justify-between font-mono font-bold text-indigo-700 text-sm mb-1">
+                <div className="p-3 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-xl hover:border-indigo-300 dark:hover:border-indigo-700 transition-colors">
+                  <div className="flex items-center justify-between font-mono font-bold text-indigo-700 dark:text-indigo-300 text-sm mb-1">
                     <span>=AVERAGE(intervalo) ou =MÉDIA(intervalo)</span>
                     <button 
                       onClick={() => {
                         navigator.clipboard.writeText('=AVERAGE(B2:B12)');
                         addToast("Fórmula =AVERAGE(B2:B12) copiada!", "success");
                       }}
-                      className="bg-indigo-100 hover:bg-indigo-200 text-indigo-800 px-2 py-0.5 rounded text-[10px] font-sans font-bold"
+                      className="bg-indigo-100 dark:bg-indigo-950/60 hover:bg-indigo-200 text-indigo-800 dark:text-indigo-300 px-2 py-0.5 rounded text-[10px] font-sans font-bold"
                     >
                       Copiar
                     </button>
                   </div>
-                  <p className="text-slate-600 mb-1">Calcula a média aritmética dos valores do intervalo.</p>
-                  <div className="bg-white p-1.5 rounded border border-slate-200 font-mono text-[11px] text-slate-500">Exemplo: =AVERAGE(C2:C13) — calcula a arrecadação média mensal.</div>
+                  <p className="text-slate-600 dark:text-slate-300 mb-1">Calcula a média aritmética dos valores do intervalo.</p>
+                  <div className="bg-white dark:bg-slate-900 p-1.5 rounded border border-slate-200 dark:border-slate-800 font-mono text-[11px] text-slate-500 dark:text-slate-400">Exemplo: =AVERAGE(C2:C13) — calcula a arrecadação média mensal.</div>
                 </div>
               )}
 
               {(selectedFormulaCategory === 'all' || selectedFormulaCategory === 'stats') && (
-                <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl hover:border-indigo-300 transition-colors">
-                  <div className="flex items-center justify-between font-mono font-bold text-indigo-700 text-sm mb-1">
+                <div className="p-3 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-xl hover:border-indigo-300 dark:hover:border-indigo-700 transition-colors">
+                  <div className="flex items-center justify-between font-mono font-bold text-indigo-700 dark:text-indigo-300 text-sm mb-1">
                     <span>=COUNTIF(intervalo, critério)</span>
                     <button 
                       onClick={() => {
                         navigator.clipboard.writeText('=COUNTIF(C2:C50, "Ativo")');
                         addToast('Fórmula =COUNTIF(C2:C50, "Ativo") copiada!', "success");
                       }}
-                      className="bg-indigo-100 hover:bg-indigo-200 text-indigo-800 px-2 py-0.5 rounded text-[10px] font-sans font-bold"
+                      className="bg-indigo-100 dark:bg-indigo-950/60 hover:bg-indigo-200 text-indigo-800 dark:text-indigo-300 px-2 py-0.5 rounded text-[10px] font-sans font-bold"
                     >
                       Copiar
                     </button>
                   </div>
-                  <p className="text-slate-600 mb-1">Conta quantas células atendem a uma determinada condição.</p>
-                  <div className="bg-white p-1.5 rounded border border-slate-200 font-mono text-[11px] text-slate-500">Exemplo: =COUNTIF(D2:D100, "Membro Ativo") — totaliza membros ativos.</div>
+                  <p className="text-slate-600 dark:text-slate-300 mb-1">Conta quantas células atendem a uma determinada condição.</p>
+                  <div className="bg-white dark:bg-slate-900 p-1.5 rounded border border-slate-200 dark:border-slate-800 font-mono text-[11px] text-slate-500 dark:text-slate-400">Exemplo: =COUNTIF(D2:D100, "Membro Ativo") — totaliza membros ativos.</div>
                 </div>
               )}
 
               {(selectedFormulaCategory === 'all' || selectedFormulaCategory === 'logic') && (
-                <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl hover:border-indigo-300 transition-colors">
-                  <div className="flex items-center justify-between font-mono font-bold text-indigo-700 text-sm mb-1">
+                <div className="p-3 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-xl hover:border-indigo-300 dark:hover:border-indigo-700 transition-colors">
+                  <div className="flex items-center justify-between font-mono font-bold text-indigo-700 dark:text-indigo-300 text-sm mb-1">
                     <span>=IF(teste, valor_verdadeiro, valor_falso)</span>
                     <button 
                       onClick={() => {
                         navigator.clipboard.writeText('=IF(D5>0, "Superávit", "Déficit")');
                         addToast('Fórmula =IF(...) copiada!', "success");
                       }}
-                      className="bg-indigo-100 hover:bg-indigo-200 text-indigo-800 px-2 py-0.5 rounded text-[10px] font-sans font-bold"
+                      className="bg-indigo-100 dark:bg-indigo-950/60 hover:bg-indigo-200 text-indigo-800 dark:text-indigo-300 px-2 py-0.5 rounded text-[10px] font-sans font-bold"
                     >
                       Copiar
                     </button>
                   </div>
-                  <p className="text-slate-600 mb-1">Avalia uma condição lógica e retorna o valor correspondente.</p>
-                  <div className="bg-white p-1.5 rounded border border-slate-200 font-mono text-[11px] text-slate-500">Exemplo: =IF(E10&gt;=0, "Positivo", "Atenção") — balanço financeiro.</div>
+                  <p className="text-slate-600 dark:text-slate-300 mb-1">Avalia uma condição lógica e retorna o valor correspondente.</p>
+                  <div className="bg-white dark:bg-slate-900 p-1.5 rounded border border-slate-200 dark:border-slate-800 font-mono text-[11px] text-slate-500 dark:text-slate-400">Exemplo: =IF(E10&gt;=0, "Positivo", "Atenção") — balanço financeiro.</div>
                 </div>
               )}
 
               {(selectedFormulaCategory === 'all' || selectedFormulaCategory === 'logic') && (
-                <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl hover:border-indigo-300 transition-colors">
-                  <div className="flex items-center justify-between font-mono font-bold text-indigo-700 text-sm mb-1">
+                <div className="p-3 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-xl hover:border-indigo-300 dark:hover:border-indigo-700 transition-colors">
+                  <div className="flex items-center justify-between font-mono font-bold text-indigo-700 dark:text-indigo-300 text-sm mb-1">
                     <span>=VLOOKUP(valor, matriz, col_idx, [exato])</span>
                     <button 
                       onClick={() => {
                         navigator.clipboard.writeText('=VLOOKUP(A2, Membros!A:E, 2, FALSE)');
                         addToast("Fórmula =VLOOKUP(...) copiada!", "success");
                       }}
-                      className="bg-indigo-100 hover:bg-indigo-200 text-indigo-800 px-2 py-0.5 rounded text-[10px] font-sans font-bold"
+                      className="bg-indigo-100 dark:bg-indigo-950/60 hover:bg-indigo-200 text-indigo-800 dark:text-indigo-300 px-2 py-0.5 rounded text-[10px] font-sans font-bold"
                     >
                       Copiar
                     </button>
                   </div>
-                  <p className="text-slate-600 mb-1">Procura um valor na primeira coluna de uma tabela e retorna o valor de outra coluna.</p>
-                  <div className="bg-white p-1.5 rounded border border-slate-200 font-mono text-[11px] text-slate-500">Exemplo: =VLOOKUP(Rol_001, Membros!A:D, 2, FALSE) — busca o nome do dízimista.</div>
+                  <p className="text-slate-600 dark:text-slate-300 mb-1">Procura um valor na primeira coluna de uma tabela e retorna o valor de outra coluna.</p>
+                  <div className="bg-white dark:bg-slate-900 p-1.5 rounded border border-slate-200 dark:border-slate-800 font-mono text-[11px] text-slate-500 dark:text-slate-400">Exemplo: =VLOOKUP(Rol_001, Membros!A:D, 2, FALSE) — busca o nome do dízimista.</div>
                 </div>
               )}
             </div>
 
-            <div className="p-3 bg-slate-100 border-t border-slate-200 text-right">
+            <div className="p-3 bg-slate-100 dark:bg-slate-800 border-t border-slate-200 dark:border-slate-800 text-right">
               <button 
                 onClick={() => setShowFormulaModal(false)}
                 className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-5 py-1.5 rounded-lg text-xs shadow-md transition-colors"
@@ -2516,7 +2516,7 @@ export default function ModuleGippPlanilhas({ initialFile }: ModuleGippPlanilhas
       {/* Modal de Formatação de Células (Excel Style) */}
       {showFormatModal && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-3xl overflow-hidden animate-entrance flex flex-col max-h-[90vh]">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 w-full max-w-3xl overflow-hidden animate-entrance flex flex-col max-h-[90vh]">
             
             {/* Modal Header */}
             <div className="p-4 bg-emerald-800 text-white flex items-center justify-between">
@@ -2538,24 +2538,24 @@ export default function ModuleGippPlanilhas({ initialFile }: ModuleGippPlanilhas
             </div>
 
             {/* Range Input & Presets Bar */}
-            <div className="bg-slate-100 p-3 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs">
+            <div className="bg-slate-100 dark:bg-slate-800 p-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs">
               <div className="flex items-center gap-2">
-                <label className="font-bold text-slate-700 uppercase tracking-wider text-[11px] flex items-center gap-1">
-                  <Grid size={14} className="text-emerald-700" /> Células / Intervalo:
+                <label className="font-bold text-slate-700 dark:text-slate-200 uppercase tracking-wider text-[11px] flex items-center gap-1">
+                  <Grid size={14} className="text-emerald-700 dark:text-emerald-300" /> Células / Intervalo:
                 </label>
                 <input 
                   type="text" 
                   value={rangeInput}
                   onChange={(e) => setRangeInput(e.target.value)}
                   placeholder="Ex: A1:D10 ou B2"
-                  className="bg-white border border-slate-300 font-mono font-bold text-emerald-800 px-3 py-1 rounded-lg w-28 text-center outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-500 shadow-2xs uppercase"
+                  className="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono font-bold text-emerald-800 dark:text-emerald-300 px-3 py-1 rounded-lg w-28 text-center outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-500 shadow-2xs uppercase"
                 />
-                <span className="text-[10px] text-slate-500 font-medium">(Ex: A1, B2:E10)</span>
+                <span className="text-[10px] text-slate-500 dark:text-slate-400 font-medium">(Ex: A1, B2:E10)</span>
               </div>
 
               {/* Quick Presets */}
               <div className="flex items-center gap-1.5 overflow-x-auto custom-scrollbar pb-0.5">
-                <span className="font-bold text-slate-500 text-[10px] uppercase mr-1">Atalhos:</span>
+                <span className="font-bold text-slate-500 dark:text-slate-400 text-[10px] uppercase mr-1">Atalhos:</span>
                 <button
                   type="button"
                   onClick={() => handleApplyCellFormatting({ overrideBg: '#1e3a8a', overrideFc: '#ffffff', overrideBold: true })}
@@ -2575,7 +2575,7 @@ export default function ModuleGippPlanilhas({ initialFile }: ModuleGippPlanilhas
                 <button
                   type="button"
                   onClick={() => handleApplyCellFormatting({ overrideNumberFormat: 'currency_brl', overrideBg: '#dcfce7', overrideFc: '#166534', overrideBold: true })}
-                  className="bg-emerald-100 text-emerald-800 border border-emerald-300 font-bold px-2 py-1 rounded hover:bg-emerald-200 text-[10px] transition-all shadow-2xs"
+                  className="bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800/70 font-bold px-2 py-1 rounded hover:bg-emerald-200 text-[10px] transition-all shadow-2xs"
                   title="Aplicar Destaque de Moeda R$"
                 >
                   💵 Moeda R$
@@ -2583,7 +2583,7 @@ export default function ModuleGippPlanilhas({ initialFile }: ModuleGippPlanilhas
                 <button
                   type="button"
                   onClick={() => handleApplyCellFormatting({ overrideBg: '#f1f5f9', overrideFc: '#0f172a', overrideBold: true })}
-                  className="bg-slate-200 text-slate-800 font-bold px-2 py-1 rounded hover:bg-slate-300 text-[10px] transition-all shadow-2xs"
+                  className="bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-slate-100 font-bold px-2 py-1 rounded hover:bg-slate-300 text-[10px] transition-all shadow-2xs"
                   title="Aplicar Estilo Totalizacao"
                 >
                   📊 Total
@@ -2592,28 +2592,28 @@ export default function ModuleGippPlanilhas({ initialFile }: ModuleGippPlanilhas
             </div>
 
             {/* Modal Tabs Header */}
-            <div className="flex border-b border-slate-200 bg-slate-50/80 px-4 pt-2 gap-2 text-xs font-bold">
+            <div className="flex border-b border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-800/50 px-4 pt-2 gap-2 text-xs font-bold">
               <button 
                 onClick={() => setFormatTab('number')} 
-                className={`py-2.5 px-4 rounded-t-xl transition-all border-t border-x flex items-center gap-1.5 ${formatTab === 'number' ? 'bg-white border-slate-200 text-emerald-700 shadow-2xs font-extrabold border-b-transparent -mb-px' : 'border-transparent text-slate-500 hover:text-slate-800 hover:bg-slate-100'}`}
+                className={`py-2.5 px-4 rounded-t-xl transition-all border-t border-x flex items-center gap-1.5 ${formatTab === 'number' ? 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-emerald-700 dark:text-emerald-300 shadow-2xs font-extrabold border-b-transparent -mb-px' : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800'}`}
               >
                 <DollarSign size={15} /> Número & Moeda
               </button>
               <button 
                 onClick={() => setFormatTab('font')} 
-                className={`py-2.5 px-4 rounded-t-xl transition-all border-t border-x flex items-center gap-1.5 ${formatTab === 'font' ? 'bg-white border-slate-200 text-emerald-700 shadow-2xs font-extrabold border-b-transparent -mb-px' : 'border-transparent text-slate-500 hover:text-slate-800 hover:bg-slate-100'}`}
+                className={`py-2.5 px-4 rounded-t-xl transition-all border-t border-x flex items-center gap-1.5 ${formatTab === 'font' ? 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-emerald-700 dark:text-emerald-300 shadow-2xs font-extrabold border-b-transparent -mb-px' : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800'}`}
               >
                 <Type size={15} /> Fonte & Cores
               </button>
               <button 
                 onClick={() => setFormatTab('align')} 
-                className={`py-2.5 px-4 rounded-t-xl transition-all border-t border-x flex items-center gap-1.5 ${formatTab === 'align' ? 'bg-white border-slate-200 text-emerald-700 shadow-2xs font-extrabold border-b-transparent -mb-px' : 'border-transparent text-slate-500 hover:text-slate-800 hover:bg-slate-100'}`}
+                className={`py-2.5 px-4 rounded-t-xl transition-all border-t border-x flex items-center gap-1.5 ${formatTab === 'align' ? 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-emerald-700 dark:text-emerald-300 shadow-2xs font-extrabold border-b-transparent -mb-px' : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800'}`}
               >
                 <AlignCenter size={15} /> Alinhamento
               </button>
               <button 
                 onClick={() => setFormatTab('border')} 
-                className={`py-2.5 px-4 rounded-t-xl transition-all border-t border-x flex items-center gap-1.5 ${formatTab === 'border' ? 'bg-white border-slate-200 text-emerald-700 shadow-2xs font-extrabold border-b-transparent -mb-px' : 'border-transparent text-slate-500 hover:text-slate-800 hover:bg-slate-100'}`}
+                className={`py-2.5 px-4 rounded-t-xl transition-all border-t border-x flex items-center gap-1.5 ${formatTab === 'border' ? 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-emerald-700 dark:text-emerald-300 shadow-2xs font-extrabold border-b-transparent -mb-px' : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800'}`}
               >
                 <Grid size={15} /> Bordas da Célula
               </button>
@@ -2629,7 +2629,7 @@ export default function ModuleGippPlanilhas({ initialFile }: ModuleGippPlanilhas
                     
                     {/* Select Category */}
                     <div className="space-y-2">
-                      <label className="block font-bold text-slate-700 uppercase tracking-wide text-[11px]">Categoria do Formato:</label>
+                      <label className="block font-bold text-slate-700 dark:text-slate-200 uppercase tracking-wide text-[11px]">Categoria do Formato:</label>
                       <div className="space-y-1.5">
                         {[
                           { id: 'currency_brl', label: 'Moeda Real (R$ 1.250,50)', icon: '💵', desc: 'Formatação contábil padrão do Brasil com símbolo R$' },
@@ -2643,15 +2643,15 @@ export default function ModuleGippPlanilhas({ initialFile }: ModuleGippPlanilhas
                           <div 
                             key={fmt.id}
                             onClick={() => setNumberFormat(fmt.id as any)}
-                            className={`p-2.5 rounded-xl border cursor-pointer transition-all flex items-start gap-2.5 ${numberFormat === fmt.id ? 'bg-emerald-50/90 border-emerald-500 ring-1 ring-emerald-400' : 'bg-white border-slate-200 hover:border-slate-300 hover:bg-slate-50'}`}
+                            className={`p-2.5 rounded-xl border cursor-pointer transition-all flex items-start gap-2.5 ${numberFormat === fmt.id ? 'bg-emerald-50/90 dark:bg-emerald-950/40 border-emerald-500 ring-1 ring-emerald-400' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-600 hover:bg-slate-50 dark:hover:bg-slate-800'}`}
                           >
                             <span className="text-lg">{fmt.icon}</span>
                             <div className="flex-1">
-                              <div className="font-bold text-slate-800 text-xs flex items-center justify-between">
+                              <div className="font-bold text-slate-800 dark:text-slate-100 text-xs flex items-center justify-between">
                                 <span>{fmt.label}</span>
-                                {numberFormat === fmt.id && <Check size={14} className="text-emerald-600" />}
+                                {numberFormat === fmt.id && <Check size={14} className="text-emerald-600 dark:text-emerald-400" />}
                               </div>
-                              <p className="text-[10px] text-slate-500 mt-0.5">{fmt.desc}</p>
+                              <p className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">{fmt.desc}</p>
                             </div>
                           </div>
                         ))}
@@ -2661,15 +2661,15 @@ export default function ModuleGippPlanilhas({ initialFile }: ModuleGippPlanilhas
                     {/* Options & Live Preview */}
                     <div className="space-y-4">
                       {(numberFormat === 'decimal' || numberFormat === 'percent' || numberFormat === 'currency_brl' || numberFormat === 'currency_usd') && (
-                        <div className="bg-slate-50 border border-slate-200 p-3 rounded-xl space-y-2">
-                          <label className="block font-bold text-slate-700 text-xs">Casas Decimais:</label>
+                        <div className="bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 p-3 rounded-xl space-y-2">
+                          <label className="block font-bold text-slate-700 dark:text-slate-200 text-xs">Casas Decimais:</label>
                           <div className="flex items-center gap-2">
                             {[0, 1, 2, 3, 4].map((d) => (
                               <button
                                 key={d}
                                 type="button"
                                 onClick={() => setDecimals(d)}
-                                className={`px-3 py-1 rounded-lg font-bold text-xs transition-all ${decimals === d ? 'bg-emerald-600 text-white shadow-xs' : 'bg-white border border-slate-300 text-slate-600 hover:bg-slate-100'}`}
+                                className={`px-3 py-1 rounded-lg font-bold text-xs transition-all ${decimals === d ? 'bg-emerald-600 text-white shadow-xs' : 'bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}`}
                               >
                                 {d}
                               </button>
@@ -2706,13 +2706,13 @@ export default function ModuleGippPlanilhas({ initialFile }: ModuleGippPlanilhas
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     
                     {/* Font Selector */}
-                    <div className="space-y-3 bg-slate-50 p-3.5 border border-slate-200 rounded-xl">
+                    <div className="space-y-3 bg-slate-50 dark:bg-slate-800/50 p-3.5 border border-slate-200 dark:border-slate-800 rounded-xl">
                       <div>
-                        <label className="block font-bold text-slate-700 mb-1">Família da Fonte:</label>
+                        <label className="block font-bold text-slate-700 dark:text-slate-200 mb-1">Família da Fonte:</label>
                         <select 
                           value={fontFamily}
                           onChange={(e) => setFontFamily(e.target.value)}
-                          className="w-full border border-slate-300 rounded-lg p-2 font-bold text-slate-800 bg-white outline-none focus:border-emerald-600"
+                          className="w-full border border-slate-300 dark:border-slate-700 rounded-lg p-2 font-bold text-slate-800 dark:text-slate-100 bg-white dark:bg-slate-900 outline-none focus:border-emerald-600"
                         >
                           <option value="Arial">Arial (Padrão)</option>
                           <option value="Calibri">Calibri</option>
@@ -2726,14 +2726,14 @@ export default function ModuleGippPlanilhas({ initialFile }: ModuleGippPlanilhas
                       </div>
 
                       <div>
-                        <label className="block font-bold text-slate-700 mb-1">Tamanho da Fonte (px):</label>
+                        <label className="block font-bold text-slate-700 dark:text-slate-200 mb-1">Tamanho da Fonte (px):</label>
                         <div className="flex flex-wrap gap-1.5">
                           {[8, 9, 10, 11, 12, 14, 16, 18, 20, 24, 28, 36].map((sz) => (
                             <button
                               key={sz}
                               type="button"
                               onClick={() => setFontSize(sz)}
-                              className={`px-2.5 py-1 rounded-lg font-bold text-xs transition-all ${fontSize === sz ? 'bg-emerald-600 text-white shadow-xs' : 'bg-white border border-slate-300 text-slate-700 hover:bg-slate-100'}`}
+                              className={`px-2.5 py-1 rounded-lg font-bold text-xs transition-all ${fontSize === sz ? 'bg-emerald-600 text-white shadow-xs' : 'bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800'}`}
                             >
                               {sz}
                             </button>
@@ -2743,33 +2743,33 @@ export default function ModuleGippPlanilhas({ initialFile }: ModuleGippPlanilhas
 
                       {/* Font Style Toggles */}
                       <div>
-                        <label className="block font-bold text-slate-700 mb-1">Estilos de Texto:</label>
+                        <label className="block font-bold text-slate-700 dark:text-slate-200 mb-1">Estilos de Texto:</label>
                         <div className="flex gap-2">
                           <button
                             type="button"
                             onClick={() => setIsBold(!isBold)}
-                            className={`flex-1 py-1.5 font-black text-sm rounded-lg border transition-all ${isBold ? 'bg-emerald-600 text-white border-emerald-600 shadow-xs' : 'bg-white border-slate-300 text-slate-700 hover:bg-slate-100'}`}
+                            className={`flex-1 py-1.5 font-black text-sm rounded-lg border transition-all ${isBold ? 'bg-emerald-600 text-white border-emerald-600 shadow-xs' : 'bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800'}`}
                           >
                             N (Negrito)
                           </button>
                           <button
                             type="button"
                             onClick={() => setIsItalic(!isItalic)}
-                            className={`flex-1 py-1.5 italic font-bold text-sm rounded-lg border transition-all ${isItalic ? 'bg-emerald-600 text-white border-emerald-600 shadow-xs' : 'bg-white border-slate-300 text-slate-700 hover:bg-slate-100'}`}
+                            className={`flex-1 py-1.5 italic font-bold text-sm rounded-lg border transition-all ${isItalic ? 'bg-emerald-600 text-white border-emerald-600 shadow-xs' : 'bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800'}`}
                           >
                             I (Itálico)
                           </button>
                           <button
                             type="button"
                             onClick={() => setIsUnderline(!isUnderline)}
-                            className={`flex-1 py-1.5 underline font-bold text-sm rounded-lg border transition-all ${isUnderline ? 'bg-emerald-600 text-white border-emerald-600 shadow-xs' : 'bg-white border-slate-300 text-slate-700 hover:bg-slate-100'}`}
+                            className={`flex-1 py-1.5 underline font-bold text-sm rounded-lg border transition-all ${isUnderline ? 'bg-emerald-600 text-white border-emerald-600 shadow-xs' : 'bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800'}`}
                           >
                             S (Sublinhado)
                           </button>
                           <button
                             type="button"
                             onClick={() => setIsStrike(!isStrike)}
-                            className={`flex-1 py-1.5 line-through font-bold text-sm rounded-lg border transition-all ${isStrike ? 'bg-emerald-600 text-white border-emerald-600 shadow-xs' : 'bg-white border-slate-300 text-slate-700 hover:bg-slate-100'}`}
+                            className={`flex-1 py-1.5 line-through font-bold text-sm rounded-lg border transition-all ${isStrike ? 'bg-emerald-600 text-white border-emerald-600 shadow-xs' : 'bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800'}`}
                           >
                             T (Tachado)
                           </button>
@@ -2778,17 +2778,17 @@ export default function ModuleGippPlanilhas({ initialFile }: ModuleGippPlanilhas
                     </div>
 
                     {/* Colors & Fill */}
-                    <div className="space-y-3 bg-slate-50 p-3.5 border border-slate-200 rounded-xl">
+                    <div className="space-y-3 bg-slate-50 dark:bg-slate-800/50 p-3.5 border border-slate-200 dark:border-slate-800 rounded-xl">
                       <div>
-                        <label className="block font-bold text-slate-700 mb-1">Cor do Texto (Fonte):</label>
+                        <label className="block font-bold text-slate-700 dark:text-slate-200 mb-1">Cor do Texto (Fonte):</label>
                         <div className="flex items-center gap-2 mb-2">
                           <input 
                             type="color" 
                             value={fontColor} 
                             onChange={(e) => setFontColor(e.target.value)}
-                            className="w-9 h-9 rounded-lg border border-slate-300 cursor-pointer p-0.5 bg-white" 
+                            className="w-9 h-9 rounded-lg border border-slate-300 dark:border-slate-700 cursor-pointer p-0.5 bg-white dark:bg-slate-900" 
                           />
-                          <span className="font-mono font-bold text-xs uppercase text-slate-700">{fontColor}</span>
+                          <span className="font-mono font-bold text-xs uppercase text-slate-700 dark:text-slate-200">{fontColor}</span>
                         </div>
                         {/* Quick Palette Text */}
                         <div className="flex flex-wrap gap-1.5">
@@ -2798,20 +2798,20 @@ export default function ModuleGippPlanilhas({ initialFile }: ModuleGippPlanilhas
                               type="button"
                               onClick={() => setFontColor(c)}
                               style={{ backgroundColor: c }}
-                              className={`w-6 h-6 rounded-md border ${fontColor === c ? 'ring-2 ring-emerald-500 scale-110' : 'border-slate-300'}`}
+                              className={`w-6 h-6 rounded-md border ${fontColor === c ? 'ring-2 ring-emerald-500 scale-110' : 'border-slate-300 dark:border-slate-700'}`}
                               title={c}
                             />
                           ))}
                         </div>
                       </div>
 
-                      <div className="border-t border-slate-200 pt-3">
+                      <div className="border-t border-slate-200 dark:border-slate-800 pt-3">
                         <div className="flex items-center justify-between mb-1">
-                          <label className="block font-bold text-slate-700">Cor de Fundo (Preenchimento):</label>
+                          <label className="block font-bold text-slate-700 dark:text-slate-200">Cor de Fundo (Preenchimento):</label>
                           <button
                             type="button"
                             onClick={() => setBgColor('')}
-                            className="text-[10px] font-bold text-rose-600 hover:underline"
+                            className="text-[10px] font-bold text-rose-600 dark:text-rose-400 hover:underline"
                           >
                             Remover Fundo
                           </button>
@@ -2821,9 +2821,9 @@ export default function ModuleGippPlanilhas({ initialFile }: ModuleGippPlanilhas
                             type="color" 
                             value={bgColor || '#ffffff'} 
                             onChange={(e) => setBgColor(e.target.value)}
-                            className="w-9 h-9 rounded-lg border border-slate-300 cursor-pointer p-0.5 bg-white" 
+                            className="w-9 h-9 rounded-lg border border-slate-300 dark:border-slate-700 cursor-pointer p-0.5 bg-white dark:bg-slate-900" 
                           />
-                          <span className="font-mono font-bold text-xs uppercase text-slate-700">{bgColor || 'Transparente'}</span>
+                          <span className="font-mono font-bold text-xs uppercase text-slate-700 dark:text-slate-200">{bgColor || 'Transparente'}</span>
                         </div>
                         {/* Quick Palette Background */}
                         <div className="flex flex-wrap gap-1.5">
@@ -2833,7 +2833,7 @@ export default function ModuleGippPlanilhas({ initialFile }: ModuleGippPlanilhas
                               type="button"
                               onClick={() => setBgColor(c)}
                               style={{ backgroundColor: c }}
-                              className={`w-6 h-6 rounded-md border ${bgColor === c ? 'ring-2 ring-emerald-500 scale-110' : 'border-slate-300'}`}
+                              className={`w-6 h-6 rounded-md border ${bgColor === c ? 'ring-2 ring-emerald-500 scale-110' : 'border-slate-300 dark:border-slate-700'}`}
                               title={c}
                             />
                           ))}
@@ -2851,13 +2851,13 @@ export default function ModuleGippPlanilhas({ initialFile }: ModuleGippPlanilhas
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     
                     {/* Horizontal Alignment */}
-                    <div className="bg-slate-50 p-4 border border-slate-200 rounded-xl space-y-3">
-                      <label className="block font-bold text-slate-700 text-xs">Alinhamento Horizontal:</label>
+                    <div className="bg-slate-50 dark:bg-slate-800/50 p-4 border border-slate-200 dark:border-slate-800 rounded-xl space-y-3">
+                      <label className="block font-bold text-slate-700 dark:text-slate-200 text-xs">Alinhamento Horizontal:</label>
                       <div className="grid grid-cols-3 gap-2">
                         <button
                           type="button"
                           onClick={() => setHorizontalAlign(1)}
-                          className={`p-3 rounded-xl border flex flex-col items-center gap-1.5 font-bold transition-all ${horizontalAlign === 1 ? 'bg-emerald-600 text-white border-emerald-600 shadow-xs' : 'bg-white border-slate-300 text-slate-700 hover:bg-slate-100'}`}
+                          className={`p-3 rounded-xl border flex flex-col items-center gap-1.5 font-bold transition-all ${horizontalAlign === 1 ? 'bg-emerald-600 text-white border-emerald-600 shadow-xs' : 'bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800'}`}
                         >
                           <AlignLeft size={20} />
                           <span className="text-[11px]">Esquerda</span>
@@ -2866,7 +2866,7 @@ export default function ModuleGippPlanilhas({ initialFile }: ModuleGippPlanilhas
                         <button
                           type="button"
                           onClick={() => setHorizontalAlign(0)}
-                          className={`p-3 rounded-xl border flex flex-col items-center gap-1.5 font-bold transition-all ${horizontalAlign === 0 ? 'bg-emerald-600 text-white border-emerald-600 shadow-xs' : 'bg-white border-slate-300 text-slate-700 hover:bg-slate-100'}`}
+                          className={`p-3 rounded-xl border flex flex-col items-center gap-1.5 font-bold transition-all ${horizontalAlign === 0 ? 'bg-emerald-600 text-white border-emerald-600 shadow-xs' : 'bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800'}`}
                         >
                           <AlignCenter size={20} />
                           <span className="text-[11px]">Centro</span>
@@ -2875,7 +2875,7 @@ export default function ModuleGippPlanilhas({ initialFile }: ModuleGippPlanilhas
                         <button
                           type="button"
                           onClick={() => setHorizontalAlign(2)}
-                          className={`p-3 rounded-xl border flex flex-col items-center gap-1.5 font-bold transition-all ${horizontalAlign === 2 ? 'bg-emerald-600 text-white border-emerald-600 shadow-xs' : 'bg-white border-slate-300 text-slate-700 hover:bg-slate-100'}`}
+                          className={`p-3 rounded-xl border flex flex-col items-center gap-1.5 font-bold transition-all ${horizontalAlign === 2 ? 'bg-emerald-600 text-white border-emerald-600 shadow-xs' : 'bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800'}`}
                         >
                           <AlignRight size={20} />
                           <span className="text-[11px]">Direita</span>
@@ -2884,13 +2884,13 @@ export default function ModuleGippPlanilhas({ initialFile }: ModuleGippPlanilhas
                     </div>
 
                     {/* Vertical Alignment */}
-                    <div className="bg-slate-50 p-4 border border-slate-200 rounded-xl space-y-3">
-                      <label className="block font-bold text-slate-700 text-xs">Alinhamento Vertical:</label>
+                    <div className="bg-slate-50 dark:bg-slate-800/50 p-4 border border-slate-200 dark:border-slate-800 rounded-xl space-y-3">
+                      <label className="block font-bold text-slate-700 dark:text-slate-200 text-xs">Alinhamento Vertical:</label>
                       <div className="grid grid-cols-3 gap-2">
                         <button
                           type="button"
                           onClick={() => setVerticalAlign(1)}
-                          className={`p-3 rounded-xl border flex flex-col items-center gap-1.5 font-bold transition-all ${verticalAlign === 1 ? 'bg-emerald-600 text-white border-emerald-600 shadow-xs' : 'bg-white border-slate-300 text-slate-700 hover:bg-slate-100'}`}
+                          className={`p-3 rounded-xl border flex flex-col items-center gap-1.5 font-bold transition-all ${verticalAlign === 1 ? 'bg-emerald-600 text-white border-emerald-600 shadow-xs' : 'bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800'}`}
                         >
                           <span className="text-base font-bold">⬆️</span>
                           <span className="text-[11px]">Superior</span>
@@ -2899,7 +2899,7 @@ export default function ModuleGippPlanilhas({ initialFile }: ModuleGippPlanilhas
                         <button
                           type="button"
                           onClick={() => setVerticalAlign(0)}
-                          className={`p-3 rounded-xl border flex flex-col items-center gap-1.5 font-bold transition-all ${verticalAlign === 0 ? 'bg-emerald-600 text-white border-emerald-600 shadow-xs' : 'bg-white border-slate-300 text-slate-700 hover:bg-slate-100'}`}
+                          className={`p-3 rounded-xl border flex flex-col items-center gap-1.5 font-bold transition-all ${verticalAlign === 0 ? 'bg-emerald-600 text-white border-emerald-600 shadow-xs' : 'bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800'}`}
                         >
                           <span className="text-base font-bold">↕️</span>
                           <span className="text-[11px]">Centro</span>
@@ -2908,7 +2908,7 @@ export default function ModuleGippPlanilhas({ initialFile }: ModuleGippPlanilhas
                         <button
                           type="button"
                           onClick={() => setVerticalAlign(2)}
-                          className={`p-3 rounded-xl border flex flex-col items-center gap-1.5 font-bold transition-all ${verticalAlign === 2 ? 'bg-emerald-600 text-white border-emerald-600 shadow-xs' : 'bg-white border-slate-300 text-slate-700 hover:bg-slate-100'}`}
+                          className={`p-3 rounded-xl border flex flex-col items-center gap-1.5 font-bold transition-all ${verticalAlign === 2 ? 'bg-emerald-600 text-white border-emerald-600 shadow-xs' : 'bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800'}`}
                         >
                           <span className="text-base font-bold">⬇️</span>
                           <span className="text-[11px]">Inferior</span>
@@ -2927,7 +2927,7 @@ export default function ModuleGippPlanilhas({ initialFile }: ModuleGippPlanilhas
                     
                     {/* Border Options */}
                     <div className="space-y-2">
-                      <label className="block font-bold text-slate-700 uppercase tracking-wide text-[11px]">Tipo de Borda:</label>
+                      <label className="block font-bold text-slate-700 dark:text-slate-200 uppercase tracking-wide text-[11px]">Tipo de Borda:</label>
                       <div className="grid grid-cols-2 gap-2">
                         {[
                           { id: 'border-all', label: 'Todas as Bordas', icon: '🔳', desc: 'Grades internas e externas' },
@@ -2940,15 +2940,15 @@ export default function ModuleGippPlanilhas({ initialFile }: ModuleGippPlanilhas
                           <div 
                             key={b.id}
                             onClick={() => setBorderType(b.id)}
-                            className={`p-2.5 rounded-xl border cursor-pointer transition-all flex items-start gap-2 ${borderType === b.id ? 'bg-emerald-50 border-emerald-500 ring-1 ring-emerald-400' : 'bg-white border-slate-200 hover:border-slate-300'}`}
+                            className={`p-2.5 rounded-xl border cursor-pointer transition-all flex items-start gap-2 ${borderType === b.id ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-500 ring-1 ring-emerald-400' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-600'}`}
                           >
                             <span className="text-lg">{b.icon}</span>
                             <div className="flex-1">
-                              <div className="font-bold text-slate-800 text-xs flex items-center justify-between">
+                              <div className="font-bold text-slate-800 dark:text-slate-100 text-xs flex items-center justify-between">
                                 <span>{b.label}</span>
-                                {borderType === b.id && <Check size={14} className="text-emerald-600" />}
+                                {borderType === b.id && <Check size={14} className="text-emerald-600 dark:text-emerald-400" />}
                               </div>
-                              <p className="text-[9px] text-slate-500 leading-tight mt-0.5">{b.desc}</p>
+                              <p className="text-[9px] text-slate-500 dark:text-slate-400 leading-tight mt-0.5">{b.desc}</p>
                             </div>
                           </div>
                         ))}
@@ -2956,17 +2956,17 @@ export default function ModuleGippPlanilhas({ initialFile }: ModuleGippPlanilhas
                     </div>
 
                     {/* Border Line Style & Colors */}
-                    <div className="space-y-3 bg-slate-50 p-4 border border-slate-200 rounded-xl">
+                    <div className="space-y-3 bg-slate-50 dark:bg-slate-800/50 p-4 border border-slate-200 dark:border-slate-800 rounded-xl">
                       <div>
-                        <label className="block font-bold text-slate-700 mb-1">Cor da Linha da Borda:</label>
+                        <label className="block font-bold text-slate-700 dark:text-slate-200 mb-1">Cor da Linha da Borda:</label>
                         <div className="flex items-center gap-2 mb-2">
                           <input 
                             type="color" 
                             value={borderColor} 
                             onChange={(e) => setBorderColor(e.target.value)}
-                            className="w-9 h-9 rounded-lg border border-slate-300 cursor-pointer p-0.5 bg-white" 
+                            className="w-9 h-9 rounded-lg border border-slate-300 dark:border-slate-700 cursor-pointer p-0.5 bg-white dark:bg-slate-900" 
                           />
-                          <span className="font-mono font-bold text-xs uppercase text-slate-700">{borderColor}</span>
+                          <span className="font-mono font-bold text-xs uppercase text-slate-700 dark:text-slate-200">{borderColor}</span>
                         </div>
                         {/* Quick Border Colors */}
                         <div className="flex flex-wrap gap-1.5">
@@ -2976,34 +2976,34 @@ export default function ModuleGippPlanilhas({ initialFile }: ModuleGippPlanilhas
                               type="button"
                               onClick={() => setBorderColor(c)}
                               style={{ backgroundColor: c }}
-                              className={`w-6 h-6 rounded-md border ${borderColor === c ? 'ring-2 ring-emerald-500 scale-110' : 'border-slate-300'}`}
+                              className={`w-6 h-6 rounded-md border ${borderColor === c ? 'ring-2 ring-emerald-500 scale-110' : 'border-slate-300 dark:border-slate-700'}`}
                               title={c}
                             />
                           ))}
                         </div>
                       </div>
 
-                      <div className="border-t border-slate-200 pt-3">
-                        <label className="block font-bold text-slate-700 mb-1">Espessura / Estilo do Traço:</label>
+                      <div className="border-t border-slate-200 dark:border-slate-800 pt-3">
+                        <label className="block font-bold text-slate-700 dark:text-slate-200 mb-1">Espessura / Estilo do Traço:</label>
                         <div className="grid grid-cols-3 gap-2">
                           <button
                             type="button"
                             onClick={() => setBorderStyle('1')}
-                            className={`p-2 rounded-lg border font-bold text-xs text-center transition-all ${borderStyle === '1' ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white border-slate-300 text-slate-700'}`}
+                            className={`p-2 rounded-lg border font-bold text-xs text-center transition-all ${borderStyle === '1' ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200'}`}
                           >
                             Fina (1px)
                           </button>
                           <button
                             type="button"
                             onClick={() => setBorderStyle('2')}
-                            className={`p-2 rounded-lg border font-bold text-xs text-center transition-all ${borderStyle === '2' ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white border-slate-300 text-slate-700'}`}
+                            className={`p-2 rounded-lg border font-bold text-xs text-center transition-all ${borderStyle === '2' ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200'}`}
                           >
                             Média (2px)
                           </button>
                           <button
                             type="button"
                             onClick={() => setBorderStyle('3')}
-                            className={`p-2 rounded-lg border font-bold text-xs text-center transition-all ${borderStyle === '3' ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white border-slate-300 text-slate-700'}`}
+                            className={`p-2 rounded-lg border font-bold text-xs text-center transition-all ${borderStyle === '3' ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200'}`}
                           >
                             Grossa (3px)
                           </button>
@@ -3018,15 +3018,15 @@ export default function ModuleGippPlanilhas({ initialFile }: ModuleGippPlanilhas
             </div>
 
             {/* Modal Footer */}
-            <div className="p-4 bg-slate-100 border-t border-slate-200 flex items-center justify-between">
-              <div className="text-xs text-slate-500 font-medium">
-                Aplicação no intervalo: <strong className="text-emerald-800 font-mono font-bold uppercase">{rangeInput}</strong>
+            <div className="p-4 bg-slate-100 dark:bg-slate-800 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
+              <div className="text-xs text-slate-500 dark:text-slate-400 font-medium">
+                Aplicação no intervalo: <strong className="text-emerald-800 dark:text-emerald-300 font-mono font-bold uppercase">{rangeInput}</strong>
               </div>
               <div className="flex items-center gap-2">
                 <button 
                   type="button"
                   onClick={() => setShowFormatModal(false)}
-                  className="bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 font-bold px-4 py-2 rounded-xl text-xs transition-colors"
+                  className="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 font-bold px-4 py-2 rounded-xl text-xs transition-colors"
                 >
                   Cancelar
                 </button>
@@ -3043,21 +3043,21 @@ export default function ModuleGippPlanilhas({ initialFile }: ModuleGippPlanilhas
           </div>
         </div>
       )}
-      <div className="h-8 bg-slate-100 border-t border-slate-200 shrink-0 flex items-center px-4 justify-between text-xs text-slate-600 font-medium relative select-none">
+      <div className="h-8 bg-slate-100 dark:bg-slate-800 border-t border-slate-200 dark:border-slate-800 shrink-0 flex items-center px-4 justify-between text-xs text-slate-600 dark:text-slate-300 font-medium relative select-none">
         <div className="flex items-center gap-3">
-          <span className="font-bold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded text-[11px]">GIPP Planilhas v1.0</span>
-          <span className="hidden sm:inline border-l border-slate-300 pl-3">
+          <span className="font-bold text-emerald-800 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-950/60 px-2 py-0.5 rounded text-[11px]">GIPP Planilhas v1.0</span>
+          <span className="hidden sm:inline border-l border-slate-300 dark:border-slate-700 pl-3">
             📊 Modo Células Livres • Fórmulas Excel Habilitadas
           </span>
         </div>
         <div className="flex items-center gap-4 mr-6">
-          <span className="truncate max-w-[160px] font-semibold text-slate-700">{fileName}</span>
+          <span className="truncate max-w-[160px] font-semibold text-slate-700 dark:text-slate-200">{fileName}</span>
           {lastSavedTime ? (
-            <span className="text-emerald-700 font-bold flex items-center gap-1 bg-emerald-100 px-2 py-0.5 rounded text-[10px]">
+            <span className="text-emerald-700 dark:text-emerald-300 font-bold flex items-center gap-1 bg-emerald-100 dark:bg-emerald-950/60 px-2 py-0.5 rounded text-[10px]">
               <FileCheck size={12} /> Salvo ({lastSavedTime.toLocaleTimeString()})
             </span>
           ) : (
-            <span className="text-slate-500">Salvo localmente</span>
+            <span className="text-slate-500 dark:text-slate-400">Salvo localmente</span>
           )}
         </div>
 
@@ -3065,7 +3065,7 @@ export default function ModuleGippPlanilhas({ initialFile }: ModuleGippPlanilhas
           <div 
             onMouseDown={handleResizeMouseDown}
             title="Clique e arraste para redimensionar a janela livremente"
-            className="absolute bottom-0 right-0 z-50 w-6 h-6 cursor-se-resize flex items-center justify-center text-slate-400 hover:text-emerald-600 hover:bg-emerald-100 rounded-tl transition-colors group select-none border-t border-l border-slate-300 bg-slate-200/80"
+            className="absolute bottom-0 right-0 z-50 w-6 h-6 cursor-se-resize flex items-center justify-center text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-950/60 rounded-tl transition-colors group select-none border-t border-l border-slate-300 dark:border-slate-700 bg-slate-200/80 dark:bg-slate-700"
           >
             <svg width="10" height="10" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg" className="opacity-70 group-hover:opacity-100">
               <path d="M8 2L2 8M8 5L5 8M8 8L8 8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />

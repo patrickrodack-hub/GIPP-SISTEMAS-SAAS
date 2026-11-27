@@ -548,16 +548,16 @@ const ModuleCarnes = () => {
     }, [membersEligibleForBulk, bulkSearch]);
 
     return (
-        <div className="h-full flex flex-col space-y-6 animate-entrance pb-10">
-            {/* Elegant Display Header */}
-            <div className="flex flex-wrap gap-4 justify-between items-center bg-white/40 p-4 rounded-2xl border border-white/50 shadow-sm">
+        <div className="h-full flex flex-col space-y-5 animate-entrance pb-8">
+            {/* Header */}
+            <div className="flex flex-wrap gap-4 justify-between items-center bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs">
                 <div className="flex items-center gap-4">
-                    <div className="p-3 bg-pink-50 text-pink-600 rounded-2xl shadow-sm border border-pink-100">
-                        <CreditCard size={28}/>
+                    <div className="w-12 h-12 rounded-xl bg-pink-50 dark:bg-pink-950/40 text-pink-600 dark:text-pink-400 border border-pink-200/70 dark:border-pink-900/60 flex items-center justify-center shrink-0">
+                        <CreditCard size={24} />
                     </div>
                     <div>
-                        <h2 className="text-3xl font-black text-slate-800 tracking-tight">Carnês & Campanhas</h2>
-                        <p className="text-xs text-slate-500 font-bold mt-1 uppercase tracking-wider">Tesouraria Integrada e Auditoria de Votos por Membro</p>
+                        <h2 className="text-2xl font-bold text-slate-900 dark:text-slate-100 tracking-tight">Carnês & Campanhas</h2>
+                        <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Tesouraria integrada e auditoria de votos por membro</p>
                     </div>
                 </div>
                 
@@ -568,7 +568,7 @@ const ModuleCarnes = () => {
                             setCongregacaoFilter(e.target.value);
                             setSelectedCarneId('');
                         }} 
-                        className="bg-white p-2.5 rounded-xl border border-slate-200 text-sm font-bold text-slate-700 outline-none shadow-sm focus:ring-2 focus:ring-pink-500"
+                        className="bg-slate-50/80 dark:bg-slate-800/80 focus:bg-white dark:focus:bg-slate-800 px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all"
                     >
                         <option value="todas">Todas as Filiais</option>
                         <option value="sede">Sede Principal</option>
@@ -580,7 +580,7 @@ const ModuleCarnes = () => {
             </div>
 
             {/* Core Navigation */}
-            <div className="glass-modern p-2 rounded-[2rem] flex overflow-x-auto custom-scrollbar gap-2 border border-white/50 shrink-0 select-none">
+            <div className="bg-slate-100/90 dark:bg-slate-800/80 p-1.5 rounded-2xl flex overflow-x-auto custom-scrollbar gap-1.5 border border-slate-200/80 dark:border-slate-700/80 shrink-0 select-none">
                 {[
                     { id: 1, label: 'Dashboard', icon: LayoutDashboard },
                     { id: 2, label: 'Emissão Assistida', icon: Plus },
@@ -591,13 +591,13 @@ const ModuleCarnes = () => {
                     <button 
                         key={item.id} 
                         onClick={() => setTab(item.id)} 
-                        className={`flex items-center gap-2 px-5 py-3 rounded-2xl transition-all font-bold text-sm whitespace-nowrap ${
+                        className={`flex items-center gap-2 px-4 py-2.5 rounded-xl transition-all font-semibold text-xs whitespace-nowrap shrink-0 cursor-pointer ${
                             tab === item.id 
-                                ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-500/30' 
-                                : 'bg-white text-slate-500 hover:bg-indigo-50 hover:text-indigo-600'
+                                ? 'bg-white dark:bg-slate-900 text-indigo-700 dark:text-indigo-300 shadow-xs border border-slate-200/80 dark:border-slate-700' 
+                                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 border border-transparent'
                         }`}
                     >
-                        <item.icon size={18}/> 
+                        <item.icon size={15}/> 
                         {item.label}
                     </button>
                 ))}
@@ -608,63 +608,63 @@ const ModuleCarnes = () => {
                 
                 {/* 1. DASHBOARD OVERVIEW */}
                 {tab === 1 && (
-                    <div className="space-y-6 h-full overflow-y-auto custom-scrollbar p-1">
+                    <div className="space-y-5 h-full overflow-y-auto custom-scrollbar p-0.5">
                         {/* KPI Display Grids */}
-                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                            <div className="glass-card p-6 rounded-[2rem] shadow-sm bg-white border border-slate-100 flex flex-col justify-between">
-                                <div className="p-3 bg-indigo-50 text-indigo-600 rounded-xl w-fit mb-4"><Plus size={20}/></div>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                            <div className="p-5 rounded-2xl shadow-xs bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between">
+                                <div className="w-10 h-10 bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 border border-indigo-200/70 dark:border-indigo-800/60 rounded-xl flex items-center justify-center mb-4"><Plus size={18}/></div>
                                 <div>
-                                    <h3 className="text-4xl font-extrabold text-slate-800 tracking-tight mb-1">{totalCarnesCount}</h3>
-                                    <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Carnês em Aberto</p>
+                                    <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">Carnês em Aberto</p>
+                                    <h3 className="text-3xl font-bold text-slate-900 dark:text-slate-100 tracking-tight tabular-nums">{totalCarnesCount}</h3>
                                 </div>
                             </div>
 
-                            <div className="glass-card p-6 rounded-[2rem] shadow-sm bg-white border border-slate-100 flex flex-col justify-between">
-                                <div className="p-3 bg-sky-50 text-sky-600 rounded-xl w-fit mb-4"><Users size={20}/></div>
+                            <div className="p-5 rounded-2xl shadow-xs bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between">
+                                <div className="w-10 h-10 bg-sky-50 dark:bg-sky-950/50 text-sky-600 dark:text-sky-400 border border-sky-200/70 dark:border-sky-800/60 rounded-xl flex items-center justify-center mb-4"><Users size={18}/></div>
                                 <div>
-                                    <h3 className="text-4xl font-extrabold text-slate-800 tracking-tight mb-1">{totalParticipantes}</h3>
-                                    <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-3">Membros Engajados</p>
-                                    <div className="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden flex">
+                                    <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">Membros Engajados</p>
+                                    <h3 className="text-3xl font-bold text-slate-900 dark:text-slate-100 tracking-tight tabular-nums mb-3">{totalParticipantes}</h3>
+                                    <div className="w-full h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden flex">
                                         <div className="h-full bg-sky-500 rounded-full" style={{ width: `${percentParticipacao}%` }}></div>
                                     </div>
-                                    <p className="text-[10px] text-slate-500 font-bold mt-2 text-right">{percentParticipacao}% da comunhão ativa</p>
+                                    <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium mt-1.5 text-right tabular-nums">{percentParticipacao}% da comunhão ativa</p>
                                 </div>
                             </div>
 
-                            <div className="glass-card p-6 rounded-[2rem] shadow-sm bg-white border border-slate-100 flex flex-col justify-between">
-                                <div className="p-3 bg-emerald-50 text-emerald-600 rounded-xl w-fit mb-4"><DollarSign size={20}/></div>
+                            <div className="p-5 rounded-2xl shadow-xs bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between">
+                                <div className="w-10 h-10 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 border border-emerald-200/70 dark:border-emerald-800/60 rounded-xl flex items-center justify-center mb-4"><DollarSign size={18}/></div>
                                 <div>
-                                    <h3 className="text-3xl font-black text-emerald-600 tracking-tight mb-1">R$ {financeStats.recebido.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</h3>
-                                    <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-3">Valor Executado (Pago)</p>
-                                    <div className="w-full h-1.5 bg-emerald-50 rounded-full overflow-hidden flex">
+                                    <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">Valor Executado (Pago)</p>
+                                    <h3 className="text-2xl font-bold text-emerald-600 dark:text-emerald-400 tracking-tight tabular-nums mb-3">R$ {financeStats.recebido.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</h3>
+                                    <div className="w-full h-1.5 bg-emerald-50 dark:bg-emerald-950/50 rounded-full overflow-hidden flex">
                                         <div className="h-full bg-emerald-500 rounded-full" style={{ width: `${financeStats.percentRecebido}%` }}></div>
                                     </div>
-                                    <p className="text-[10px] text-slate-500 font-bold mt-2 text-right">{financeStats.percentRecebido}% de arrecadação esperada</p>
+                                    <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium mt-1.5 text-right tabular-nums">{financeStats.percentRecebido}% de arrecadação esperada</p>
                                 </div>
                             </div>
 
-                            <div className="glass-card p-6 rounded-[2rem] shadow-sm bg-white border border-slate-100 flex flex-col justify-between">
-                                <div className="p-3 bg-amber-50 text-amber-600 rounded-xl w-fit mb-4"><Activity size={20}/></div>
+                            <div className="p-5 rounded-2xl shadow-xs bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between">
+                                <div className="w-10 h-10 bg-amber-50 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400 border border-amber-200/70 dark:border-amber-800/60 rounded-xl flex items-center justify-center mb-4"><Activity size={18}/></div>
                                 <div>
-                                    <h3 className="text-3xl font-black text-amber-600 mb-1">R$ {financeStats.pendente.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</h3>
-                                    <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-2">Pendente a Recolher</p>
-                                    <div className="bg-amber-50/50 p-2 rounded-xl text-center">
-                                        <p className="text-[9px] font-bold text-amber-700 uppercase">Meta Total: R$ {financeStats.esperado.toLocaleString('pt-BR')}</p>
+                                    <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">Pendente a Recolher</p>
+                                    <h3 className="text-2xl font-bold text-amber-600 dark:text-amber-400 tabular-nums mb-2.5">R$ {financeStats.pendente.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</h3>
+                                    <div className="bg-amber-50/70 dark:bg-amber-950/40 px-2.5 py-1.5 rounded-lg border border-amber-200/60 dark:border-amber-900/50 text-center">
+                                        <p className="text-[10px] font-semibold text-amber-700 dark:text-amber-300 tabular-nums">Meta Total: R$ {financeStats.esperado.toLocaleString('pt-BR')}</p>
                                     </div>
                                 </div>
                             </div>
                         </div>
 
                         {/* Interactive Recharts Graphics */}
-                        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
                             
                             {/* Line graph collected timeline */}
-                            <div className="lg:col-span-2 glass-modern p-6 rounded-[2.5rem] bg-white border border-slate-150 flex flex-col">
+                            <div className="lg:col-span-2 p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col">
                                 <div className="mb-4">
-                                    <h3 className="text-base font-bold text-slate-800 flex items-center gap-1.5">
-                                        <TrendingUp size={18} className="text-indigo-500"/> Fluxo de Caixa Mensal de Campanhas
+                                    <h3 className="text-base font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
+                                        <TrendingUp size={18} className="text-indigo-600 dark:text-indigo-400"/> Fluxo de Caixa Mensal de Campanhas
                                     </h3>
-                                    <p className="text-xs text-slate-400 font-medium">Histórico acumulado de pagamentos de carnês no ano vigente ({new Date().getFullYear()}).</p>
+                                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 tabular-nums">Histórico acumulado de pagamentos de carnês no ano vigente ({new Date().getFullYear()}).</p>
                                 </div>
                                 <div className="h-64 mt-2 w-full">
                                     <ResponsiveContainer width="100%" height="100%">
@@ -675,7 +675,7 @@ const ModuleCarnes = () => {
                                                     <stop offset="95%" stopColor="#6366f1" stopOpacity={0}/>
                                                 </linearGradient>
                                             </defs>
-                                            <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f5f9"/>
+                                            <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" opacity={0.4}/>
                                             <XAxis dataKey="mes" stroke="#94a3b8" fontSize={11} tickLine={false} axisLine={false}/>
                                             <YAxis stroke="#94a3b8" fontSize={11} tickLine={false} axisLine={false}/>
                                             <RechartsTooltip formatter={(value) => [`R$ ${value}`, 'Total Recolhido']}/>
@@ -686,16 +686,16 @@ const ModuleCarnes = () => {
                             </div>
 
                             {/* Donut chart for statuses */}
-                            <div className="glass-modern p-6 rounded-[2.5rem] bg-white border border-slate-150 flex flex-col justify-between">
+                            <div className="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col justify-between">
                                 <div>
-                                    <h3 className="text-base font-bold text-slate-800 flex items-center gap-1.5">
-                                        <Target size={18} className="text-pink-500"/> Pontuação de Adimplência
+                                    <h3 className="text-base font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
+                                        <Target size={18} className="text-pink-600 dark:text-pink-400"/> Pontuação de Adimplência
                                     </h3>
-                                    <p className="text-xs text-slate-400 font-medium">Saúde financeira dos irmãos assumindo votos pastorais.</p>
+                                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Saúde financeira dos irmãos assumindo votos pastorais.</p>
                                 </div>
 
                                 {statusDonutData.length === 0 ? (
-                                    <div className="p-10 text-center text-xs text-slate-400 italic">Sem registros no momento</div>
+                                    <div className="p-10 text-center text-xs text-slate-400 dark:text-slate-500 italic">Sem registros no momento</div>
                                 ) : (
                                     <div className="flex flex-col items-center">
                                         <div className="h-44 w-full">
@@ -718,9 +718,9 @@ const ModuleCarnes = () => {
                                                 </PieChart>
                                             </ResponsiveContainer>
                                         </div>
-                                        <div className="mt-2 flex flex-wrap justify-center gap-x-4 gap-y-1.5 text-xs text-slate-600 font-medium font-sans">
+                                        <div className="mt-2 flex flex-wrap justify-center gap-x-4 gap-y-1.5 text-xs text-slate-600 dark:text-slate-300 font-medium tabular-nums">
                                             {statusDonutData.map((s, idx) => (
-                                                <span key={idx} className="flex items-center gap-1">
+                                                <span key={idx} className="flex items-center gap-1.5">
                                                     <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: s.color }}></span>
                                                     {s.name} ({s.value})
                                                 </span>
@@ -736,55 +736,55 @@ const ModuleCarnes = () => {
 
                 {/* 2. ASSISTED CREATION SLIDES (SINGLE AND BULK) */}
                 {tab === 2 && (
-                    <div className="h-full overflow-y-auto custom-scrollbar p-1 space-y-6">
-                        <div className="flex bg-slate-100 p-1.5 rounded-2xl w-fit gap-2">
+                    <div className="h-full overflow-y-auto custom-scrollbar p-0.5 space-y-5">
+                        <div className="inline-flex bg-slate-100/90 dark:bg-slate-800/80 p-1.5 rounded-2xl gap-1.5 border border-slate-200/80 dark:border-slate-700/80">
                             <button 
                                 onClick={() => setCreationType('individual')} 
-                                className={`px-4 py-2 text-xs font-black rounded-xl transition-all ${
-                                    creationType === 'individual' ? 'bg-white text-indigo-700 shadow-sm' : 'text-slate-500 hover:text-slate-700'
+                                className={`px-4 py-2 text-xs font-bold rounded-xl transition-all cursor-pointer whitespace-nowrap shrink-0 ${
+                                    creationType === 'individual' ? 'bg-white dark:bg-slate-900 text-indigo-700 dark:text-indigo-300 shadow-xs border border-slate-200/80 dark:border-slate-700' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 border border-transparent'
                                 }`}
                             >
-                                <span className="flex items-center gap-1.5"><User size={13}/> Emissão Individual</span>
+                                <span className="flex items-center gap-1.5"><User size={14}/> Emissão Individual</span>
                             </button>
                             <button 
                                 onClick={() => setCreationType('massa')} 
-                                className={`px-4 py-2 text-xs font-black rounded-xl transition-all ${
-                                    creationType === 'massa' ? 'bg-white text-indigo-700 shadow-sm' : 'text-slate-500 hover:text-slate-700'
+                                className={`px-4 py-2 text-xs font-bold rounded-xl transition-all cursor-pointer whitespace-nowrap shrink-0 ${
+                                    creationType === 'massa' ? 'bg-white dark:bg-slate-900 text-indigo-700 dark:text-indigo-300 shadow-xs border border-slate-200/80 dark:border-slate-700' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 border border-transparent'
                                 }`}
                             >
-                                <span className="flex items-center gap-1.5"><Sparkles size={13}/> Gerador Lote (Em Massa)</span>
+                                <span className="flex items-center gap-1.5"><Sparkles size={14}/> Gerador Lote (Em Massa)</span>
                             </button>
                         </div>
 
                         {creationType === 'individual' ? (
-                            <form onSubmit={handleSubmitSingle} className="glass-modern bg-white p-8 rounded-[2.5rem] border border-slate-200/80 max-w-3xl space-y-6">
+                            <form onSubmit={handleSubmitSingle} className="bg-white dark:bg-slate-900 p-6 md:p-7 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs max-w-3xl space-y-6">
                                 <div>
-                                    <h3 className="text-xl font-bold text-slate-800 flex items-center gap-1.5">
-                                        <Plus size={20} className="text-indigo-500"/> Registrar Carnê com Emissão Unitária
+                                    <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
+                                        <Plus size={18} className="text-indigo-600 dark:text-indigo-400"/> Registrar Carnê com Emissão Unitária
                                     </h3>
-                                    <p className="text-xs text-slate-500 font-medium">Emita parcelamentos voluntários, ofertas especiais e campanhas dedicadas para um irmão.</p>
+                                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Emita parcelamentos voluntários, ofertas especiais e campanhas dedicadas para um irmão.</p>
                                 </div>
 
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                     <div>
-                                        <label className="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-1.5">Nome ou Tema do Carnê</label>
+                                        <label className="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">Nome ou Tema do Carnê</label>
                                         <input 
                                             type="text" 
                                             placeholder="Ex: CAMPANHA REFORMA DO TEMPLO 2026" 
                                             value={singleCampaignTitle} 
                                             onChange={e => setSingleCampaignTitle(e.target.value.toUpperCase())}
-                                            className="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm font-semibold text-slate-800 outline-none uppercase focus:ring-2 focus:ring-indigo-500"
+                                            className="w-full bg-slate-50/80 dark:bg-slate-800/80 focus:bg-white dark:focus:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-900 dark:text-slate-100 outline-none uppercase focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all"
                                             required
                                         />
                                         {campaignsList.length > 0 && (
-                                            <div className="flex gap-1.5 mt-1.5 flex-wrap">
-                                                <span className="text-[10px] text-slate-400 font-bold uppercase shrink-0">Sugestões:</span>
+                                            <div className="flex gap-1.5 mt-2 flex-wrap items-center">
+                                                <span className="text-[10px] text-slate-400 font-semibold uppercase shrink-0">Sugestões:</span>
                                                 {campaignsList.slice(0, 3).map((item, idx) => (
                                                     <button 
                                                         type="button" 
                                                         key={idx} 
                                                         onClick={() => setSingleCampaignTitle(item)} 
-                                                        className="text-[9px] bg-slate-100 hover:bg-slate-200 text-slate-600 px-2 py-0.5 rounded-md font-bold uppercase transition-colors"
+                                                        className="text-[10px] bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 px-2 py-0.5 rounded-md font-semibold uppercase transition-colors cursor-pointer"
                                                     >
                                                         {item}
                                                     </button>
@@ -794,11 +794,11 @@ const ModuleCarnes = () => {
                                     </div>
 
                                     <div>
-                                        <label className="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-1.5">Membro / Contribuinte Beneficiário</label>
+                                        <label className="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">Membro / Contribuinte Beneficiário</label>
                                         <select 
                                             value={singleMemberId} 
                                             onChange={e => setSingleMemberId(e.target.value)} 
-                                            className="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm font-semibold text-slate-800 outline-none focus:ring-2 focus:ring-indigo-500"
+                                            className="w-full bg-slate-50/80 dark:bg-slate-800/80 focus:bg-white dark:focus:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-900 dark:text-slate-100 outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all"
                                             required
                                         >
                                             <option value="">Selecione um membro ativo...</option>
@@ -809,121 +809,121 @@ const ModuleCarnes = () => {
                                     </div>
 
                                     <div>
-                                        <label className="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-1.5">Valor da Parcela Mensal (R$)</label>
+                                        <label className="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">Valor da Parcela Mensal (R$)</label>
                                         <input 
                                             type="number" 
                                             step="0.01" 
                                             value={singleValue} 
                                             onChange={e => setSingleValue(e.target.value)} 
                                             placeholder="Ex: 50.00" 
-                                            className="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm font-semibold text-slate-800 outline-none focus:ring-2 focus:ring-indigo-500"
+                                            className="w-full bg-slate-50/80 dark:bg-slate-800/80 focus:bg-white dark:focus:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-900 dark:text-slate-100 outline-none tabular-nums focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all"
                                             required
                                         />
                                     </div>
 
                                     <div>
-                                        <label className="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-1.5">Quantidade de Parcelas</label>
+                                        <label className="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">Quantidade de Parcelas</label>
                                         <input 
                                             type="number" 
                                             min="1" 
                                             max="48" 
                                             value={singleInstallments} 
                                             onChange={e => setSingleInstallments(parseInt(e.target.value) || 12)} 
-                                            className="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm font-semibold text-slate-800 outline-none focus:ring-2 focus:ring-indigo-500"
+                                            className="w-full bg-slate-50/80 dark:bg-slate-800/80 focus:bg-white dark:focus:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-900 dark:text-slate-100 outline-none tabular-nums focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all"
                                             required
                                         />
                                     </div>
 
                                     <div>
-                                        <label className="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-1.5">Data do Primeiro Vencimento</label>
+                                        <label className="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">Data do Primeiro Vencimento</label>
                                         <input 
                                             type="date" 
                                             value={singleFirstDue} 
                                             onChange={e => setSingleFirstDue(e.target.value)} 
-                                            className="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm font-semibold text-slate-800 outline-none focus:ring-2 focus:ring-indigo-500"
+                                            className="w-full bg-slate-50/80 dark:bg-slate-800/80 focus:bg-white dark:focus:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-900 dark:text-slate-100 outline-none tabular-nums focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all"
                                             required
                                         />
                                     </div>
 
                                     <div className="flex flex-col justify-end">
-                                        <div className="bg-indigo-50/50 p-3 rounded-xl border border-indigo-100/60 mb-1 text-center">
-                                            <span className="text-xs text-slate-600 font-bold">
-                                                Dotação Total a Registrar: <span className="text-indigo-700 font-extrabold text-sm">R$ {((parseFloat(String(singleValue)) || 0) * singleInstallments).toFixed(2)}</span>
+                                        <div className="bg-indigo-50/70 dark:bg-indigo-950/40 p-3 rounded-xl border border-indigo-200/70 dark:border-indigo-800/60 text-center">
+                                            <span className="text-xs text-slate-600 dark:text-slate-300 font-semibold tabular-nums">
+                                                Dotação Total a Registrar: <strong className="text-indigo-700 dark:text-indigo-300 text-sm">R$ {((parseFloat(String(singleValue)) || 0) * singleInstallments).toFixed(2)}</strong>
                                             </span>
                                         </div>
                                     </div>
                                 </div>
 
-                                <div className="pt-4 flex justify-end">
+                                <div className="pt-2 flex justify-end border-t border-slate-100 dark:border-slate-800">
                                     <Button 
                                         type="submit" 
                                         disabled={isCreatingSingle} 
                                         variant="primary" 
-                                        className="py-3.5 px-8 font-black text-sm bg-gradient-to-r from-indigo-600 to-sky-600 shadow-md text-white select-none shrink-0"
+                                        className="py-3 px-6 font-bold text-xs bg-indigo-600 hover:bg-indigo-700 shadow-xs text-white select-none shrink-0"
                                     >
                                         {isCreatingSingle ? (
-                                            <><Loader2 size={16} className="animate-spin" /> Registrando...</>
+                                            <><Loader2 size={15} className="animate-spin" /> Registrando...</>
                                         ) : (
-                                            <><Check size={16}/> Compor & Gerar Carnê</>
+                                            <><Check size={15}/> Compor & Gerar Carnê</>
                                         )}
                                     </Button>
                                 </div>
                             </form>
                         ) : (
                             // BULK WIZARD IN SCROLLABLE SHEET
-                            <div className="glass-modern bg-gradient-to-br from-indigo-50/20 via-white to-white p-8 rounded-[2.5rem] border border-indigo-100 max-w-4xl flex flex-col space-y-6">
+                            <div className="bg-white dark:bg-slate-900 p-6 md:p-7 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs max-w-4xl flex flex-col space-y-5">
                                 <div>
-                                    <h3 className="text-xl font-bold text-slate-800 flex items-center gap-1.5">
-                                        <Sparkles size={20} className="text-indigo-500"/> Emissão Assistida de Carnês em Lote (Massa)
+                                    <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
+                                        <Sparkles size={18} className="text-indigo-600 dark:text-indigo-400"/> Emissão Assistida de Carnês em Lote (Massa)
                                     </h3>
-                                    <p className="text-xs text-slate-500 font-medium">Ideal para início de ano ou novas campanhas pastorais onde vários fiéis se inscrevem de forma síncrona!</p>
+                                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Ideal para início de ano ou novas campanhas pastorais onde vários fiéis se inscrevem de forma síncrona.</p>
                                 </div>
 
-                                <div className="grid grid-cols-1 md:grid-cols-4 gap-4 bg-white p-4 rounded-3xl border border-slate-100/80 shadow-sm shrink-0">
+                                <div className="grid grid-cols-1 md:grid-cols-4 gap-4 bg-slate-50/80 dark:bg-slate-800/50 p-4 rounded-xl border border-slate-200/80 dark:border-slate-700/80 shrink-0">
                                     <div className="md:col-span-2">
-                                        <label className="block text-[9px] font-black text-indigo-600 uppercase mb-1 tracking-wider">Título Oficial da Campanha</label>
+                                        <label className="block text-[10px] font-bold text-indigo-600 dark:text-indigo-400 uppercase mb-1.5 tracking-wider">Título Oficial da Campanha</label>
                                         <input 
                                             type="text" 
                                             value={bulkCampaignTitle} 
                                             onChange={e => setBulkCampaignTitle(e.target.value.toUpperCase())} 
-                                            className="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs font-bold text-slate-800 outline-none uppercase focus:ring-2 focus:ring-indigo-500"
+                                            className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs font-semibold text-slate-900 dark:text-slate-100 outline-none uppercase focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
                                         />
                                     </div>
                                     <div>
-                                        <label className="block text-[9px] font-black text-slate-500 uppercase mb-1 tracking-wider">Valor Parcela (R$)</label>
+                                        <label className="block text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase mb-1.5 tracking-wider">Valor Parcela (R$)</label>
                                         <input 
                                             type="number" 
                                             value={bulkValue} 
                                             onChange={e => setBulkValue(parseFloat(e.target.value) || 0)} 
-                                            className="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs font-bold text-slate-800 outline-none focus:ring-2 focus:ring-indigo-500"
+                                            className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs font-semibold text-slate-900 dark:text-slate-100 outline-none tabular-nums focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
                                         />
                                     </div>
                                     <div>
-                                        <label className="block text-[9px] font-black text-slate-500 uppercase mb-1 tracking-wider">Primeiro Venc.</label>
+                                        <label className="block text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase mb-1.5 tracking-wider">Primeiro Venc.</label>
                                         <input 
                                             type="date" 
                                             value={bulkFirstDue} 
                                             onChange={e => setBulkFirstDue(e.target.value)} 
-                                            className="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs font-bold text-slate-800 outline-none focus:ring-2 focus:ring-indigo-500"
+                                            className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs font-semibold text-slate-900 dark:text-slate-100 outline-none tabular-nums focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
                                         />
                                     </div>
                                 </div>
 
                                 {/* Checklist Grid */}
-                                <div className="bg-slate-50 p-4 rounded-[2rem] border border-slate-200 flex flex-col space-y-3">
-                                    <div className="flex justify-between items-center bg-white/80 p-2.5 px-4 rounded-xl border border-slate-100">
-                                        <span className="text-[11px] font-black text-slate-500 uppercase">{filteredBulkMembers.length} fiéis elegíveis disponíveis</span>
-                                        <div className="flex gap-4">
+                                <div className="bg-slate-50/70 dark:bg-slate-800/40 p-4 rounded-xl border border-slate-200/80 dark:border-slate-800 flex flex-col space-y-3">
+                                    <div className="flex flex-wrap justify-between items-center gap-2 bg-white dark:bg-slate-900 p-2.5 px-4 rounded-xl border border-slate-200/80 dark:border-slate-800">
+                                        <span className="text-xs font-semibold text-slate-600 dark:text-slate-300 tabular-nums">{filteredBulkMembers.length} fiéis elegíveis disponíveis</span>
+                                        <div className="flex gap-3 items-center">
                                             <button 
                                                 onClick={() => setBulkSelectedMembers(membersEligibleForBulk.map(m => m.id))} 
-                                                className="text-[10px] font-bold text-indigo-600 hover:underline uppercase tracking-wide"
+                                                className="text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer"
                                             >
                                                 Selecionar Todos
                                             </button>
-                                            <span className="text-slate-300">|</span>
+                                            <span className="text-slate-300 dark:text-slate-700">|</span>
                                             <button 
                                                 onClick={() => setBulkSelectedMembers([])} 
-                                                className="text-[10px] font-bold text-slate-500 hover:underline uppercase tracking-wide"
+                                                className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 hover:underline cursor-pointer"
                                             >
                                                 Limpar Seleção
                                             </button>
@@ -931,13 +931,13 @@ const ModuleCarnes = () => {
                                     </div>
 
                                     <div className="relative">
-                                        <Search size={14} className="absolute left-3 top-2.5 text-slate-400" />
+                                        <Search size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
                                         <input 
                                             type="text" 
                                             placeholder="Buscar membros na lista..." 
                                             value={bulkSearch} 
                                             onChange={e => setBulkSearch(e.target.value)} 
-                                            className="w-full bg-white border border-slate-205 rounded-xl p-2 pl-9 text-xs outline-none uppercase font-semibold"
+                                            className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl py-2.5 pl-9 pr-3 text-xs text-slate-900 dark:text-slate-100 placeholder:text-slate-400 outline-none font-medium focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
                                         />
                                     </div>
 
@@ -952,36 +952,36 @@ const ModuleCarnes = () => {
                                                         if (isSelected) setBulkSelectedMembers(bulkSelectedMembers.filter(id => id !== m.id));
                                                         else setBulkSelectedMembers([...bulkSelectedMembers, m.id]);
                                                     }}
-                                                    className={`p-2.5 px-3.5 rounded-xl border text-left text-xs font-bold flex items-center justify-between transition-colors ${
+                                                    className={`p-2.5 px-3.5 rounded-xl border text-left text-xs font-semibold flex items-center justify-between transition-colors cursor-pointer ${
                                                         isSelected 
-                                                            ? 'bg-indigo-50 border-indigo-200 text-indigo-700 font-extrabold shadow-sm' 
-                                                            : 'bg-white border-slate-150 text-slate-600 hover:bg-slate-50'
+                                                            ? 'bg-indigo-50 dark:bg-indigo-950/50 border-indigo-400 dark:border-indigo-600 text-indigo-800 dark:text-indigo-200' 
+                                                            : 'bg-white dark:bg-slate-900 border-slate-200/80 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
                                                     }`}
                                                 >
-                                                    <span className="truncate pr-1">{m.nome}</span>
+                                                    <span className="truncate pr-1.5">{m.nome}</span>
                                                     <span className={`w-4 h-4 rounded-md border flex items-center justify-center shrink-0 ${
-                                                        isSelected ? 'bg-indigo-600 border-indigo-600 text-white' : 'border-slate-300'
+                                                        isSelected ? 'bg-indigo-600 border-indigo-600 text-white' : 'border-slate-300 dark:border-slate-600'
                                                     }`}>
-                                                        {isSelected && <Check size={11} strokeWidth={4}/>}
+                                                        {isSelected && <Check size={11} strokeWidth={3.5}/>}
                                                     </span>
                                                 </button>
                                             );
                                         })}
                                         {filteredBulkMembers.length === 0 && (
-                                            <p className="text-[11px] text-slate-400 italic col-span-full text-center py-4">Nenhum membro ativo elegível para esta campanha.</p>
+                                            <p className="text-xs text-slate-400 dark:text-slate-500 italic col-span-full text-center py-6">Nenhum membro ativo elegível para esta campanha.</p>
                                         )}
                                     </div>
                                 </div>
 
-                                <div className="p-4 bg-indigo-50/40 rounded-2xl border border-indigo-100 flex flex-wrap justify-between items-center gap-4">
-                                    <span className="text-xs font-bold text-slate-600 font-sans">
-                                        Estatísticas do Lote: <strong>{bulkSelectedMembers.length} carnês</strong> de {bulkInstallments} parcelas • Total a emitir: <strong className="text-indigo-600">R$ {(bulkSelectedMembers.length * bulkValue * bulkInstallments).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</strong>
+                                <div className="p-4 bg-indigo-50/60 dark:bg-indigo-950/30 rounded-xl border border-indigo-200/70 dark:border-indigo-800/60 flex flex-wrap justify-between items-center gap-4">
+                                    <span className="text-xs font-medium text-slate-700 dark:text-slate-300 tabular-nums">
+                                        Estatísticas do Lote: <strong className="text-slate-900 dark:text-white">{bulkSelectedMembers.length} carnês</strong> de {bulkInstallments} parcelas • Total a emitir: <strong className="text-indigo-700 dark:text-indigo-300">R$ {(bulkSelectedMembers.length * bulkValue * bulkInstallments).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</strong>
                                     </span>
                                     <Button 
                                         onClick={handleBulkCreateCarnes} 
                                         disabled={isBulkCreating || bulkSelectedMembers.length === 0} 
                                         variant="primary" 
-                                        className="text-xs py-2 px-5 bg-gradient-to-r from-indigo-600 to-rose-600 select-none shadow text-white font-bold"
+                                        className="text-xs py-2.5 px-5 bg-indigo-600 hover:bg-indigo-700 select-none shadow-xs text-white font-bold"
                                     >
                                         {isBulkCreating ? <Loader2 size={14} className="animate-spin" /> : <Sparkles size={14} />} Gerar Carnês em Massa
                                     </Button>
@@ -996,47 +996,47 @@ const ModuleCarnes = () => {
                     <div className="h-full flex flex-col space-y-4">
                         
                         {/* Sub nav buttons toggler */}
-                        <div className="flex bg-slate-100 p-1 rounded-xl w-fit gap-1 shadow-inner shrink-0 leading-none select-none">
+                        <div className="inline-flex bg-slate-100/90 dark:bg-slate-800/80 p-1.5 rounded-2xl w-fit gap-1.5 border border-slate-200/80 dark:border-slate-700/80 shrink-0 select-none">
                             <button 
                                 onClick={() => setSubTab('lotes')} 
-                                className={`px-4 py-1.5 text-xs font-bold rounded-lg transition-all ${
-                                    subTab === 'lotes' ? 'bg-white text-indigo-700 shadow-sm font-extrabold' : 'text-slate-500 hover:text-slate-700'
+                                className={`px-4 py-2 text-xs font-bold rounded-xl transition-all cursor-pointer whitespace-nowrap shrink-0 ${
+                                    subTab === 'lotes' ? 'bg-white dark:bg-slate-900 text-indigo-700 dark:text-indigo-300 shadow-xs border border-slate-200/80 dark:border-slate-700' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 border border-transparent'
                                 }`}
                             >
-                                <span className="flex items-center gap-1.5"><List size={13}/> Lotes & Campanhas</span>
+                                <span className="flex items-center gap-1.5"><List size={14}/> Lotes & Campanhas</span>
                             </button>
                             <button 
                                 onClick={() => setSubTab('membro')} 
-                                className={`px-4 py-1.5 text-xs font-bold rounded-lg transition-all ${
-                                    subTab === 'membro' ? 'bg-white text-indigo-700 shadow-sm font-extrabold' : 'text-slate-500 hover:text-slate-700'
+                                className={`px-4 py-2 text-xs font-bold rounded-xl transition-all cursor-pointer whitespace-nowrap shrink-0 ${
+                                    subTab === 'membro' ? 'bg-white dark:bg-slate-900 text-indigo-700 dark:text-indigo-300 shadow-xs border border-slate-200/80 dark:border-slate-700' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 border border-transparent'
                                 }`}
                             >
-                                <span className="flex items-center gap-1.5"><Clock size={13}/> Portfólio por Membro</span>
+                                <span className="flex items-center gap-1.5"><Clock size={14}/> Portfólio por Membro</span>
                             </button>
                         </div>
 
                         {/* SUB-TABLOTES: HIGH PERFORMANCE MASTER-DETAIL WORKSPACE */}
                         {subTab === 'lotes' ? (
-                            <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 overflow-hidden">
+                            <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-5 overflow-hidden">
                                 
                                 {/* LEFT NAVIGATION PANE */}
-                                <div className="lg:col-span-5 bg-white border border-slate-200 rounded-[2rem] flex flex-col overflow-hidden h-full">
-                                    <div className="p-4 bg-slate-50 border-b border-slate-150 space-y-3 flex-shrink-0">
+                                <div className="lg:col-span-5 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-xs flex flex-col overflow-hidden h-full">
+                                    <div className="p-4 bg-slate-50/70 dark:bg-slate-800/40 border-b border-slate-200/80 dark:border-slate-800 space-y-2.5 flex-shrink-0">
                                         <div className="relative">
-                                            <Search size={14} className="absolute left-3 top-3 text-slate-400" />
+                                            <Search size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
                                             <input 
                                                 type="text" 
                                                 placeholder="Buscar por Membro ou Campanha..." 
                                                 value={carneSearch} 
                                                 onChange={e => setCarneSearch(e.target.value)} 
-                                                className="w-full bg-white border border-slate-205 rounded-xl p-2.5 pl-9 text-xs outline-none font-bold uppercase transition-all focus:border-indigo-400"
+                                                className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl py-2.5 pl-9 pr-3 text-xs text-slate-900 dark:text-slate-100 placeholder:text-slate-400 outline-none font-medium transition-all focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
                                             />
                                         </div>
 
                                         <select 
                                             value={carneCampaignFilter}
                                             onChange={e => setCarneCampaignFilter(e.target.value)}
-                                            className="w-full bg-white border border-slate-205 rounded-xl p-2 text-xs font-bold uppercase outline-none text-slate-600 focus:ring-1 focus:ring-indigo-500"
+                                            className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs font-semibold outline-none text-slate-700 dark:text-slate-200 focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
                                         >
                                             <option value="todas">Campanha: Todas</option>
                                             {campaignsList.map((item, idx) => (
@@ -1061,28 +1061,28 @@ const ModuleCarnes = () => {
                                                 <div 
                                                     key={c.id} 
                                                     onClick={() => setSelectedCarneId(c.id)}
-                                                    className={`p-3.5 rounded-2xl border text-left cursor-pointer transition-all flex flex-col justify-between ${
+                                                    className={`p-3.5 rounded-xl border text-left cursor-pointer transition-all flex flex-col justify-between ${
                                                         isSelected 
-                                                            ? 'bg-gradient-to-r from-indigo-500 to-indigo-600 border-indigo-600 text-white shadow-md shadow-indigo-500/10' 
-                                                            : 'bg-white border-slate-150 hover:bg-slate-50 text-slate-700'
+                                                            ? 'bg-indigo-600 border-indigo-600 text-white shadow-xs' 
+                                                            : 'bg-white dark:bg-slate-900 border-slate-200/80 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/60 text-slate-700 dark:text-slate-200'
                                                     }`}
                                                 >
                                                     <div className="flex justify-between items-start mb-2.5">
                                                         <div className="min-w-0 pr-2">
-                                                            <h4 className={`text-xs font-black truncate uppercase ${isSelected ? 'text-white' : 'text-slate-800'}`}>{m.nome}</h4>
-                                                            <span className={`text-[9px] font-black px-2 py-0.5 mt-1 inline-block rounded-md uppercase tracking-wider ${
-                                                                isSelected ? 'bg-white/20 text-white border border-white/20' : 'bg-slate-100 text-slate-600'
+                                                            <h4 className={`text-xs font-bold truncate uppercase ${isSelected ? 'text-white' : 'text-slate-900 dark:text-slate-100'}`}>{m.nome}</h4>
+                                                            <span className={`text-[10px] font-semibold px-2 py-0.5 mt-1 inline-block rounded-md uppercase tracking-wide ${
+                                                                isSelected ? 'bg-white/20 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
                                                             }`}>{c.titulo}</span>
                                                         </div>
-                                                        <ChevronRight size={16} className={`shrink-0 ${isSelected ? 'text-white' : 'text-slate-300'}`}/>
+                                                        <ChevronRight size={15} className={`shrink-0 ${isSelected ? 'text-white' : 'text-slate-400'}`}/>
                                                     </div>
 
                                                     <div className="space-y-1.5">
-                                                        <div className="flex justify-between text-[9px] font-bold">
+                                                        <div className="flex justify-between text-[11px] font-semibold tabular-nums">
                                                             <span>Pagas: {c.parcelas?.filter((p: any) => p.status === 'pago').length}/{c.parcelas?.length}</span>
                                                             <span>R$ {tPaidArr} / {tExpectedArr}</span>
                                                         </div>
-                                                        <div className={`w-full h-1 rounded-full overflow-hidden flex ${isSelected ? 'bg-indigo-300/40' : 'bg-slate-100'}`}>
+                                                        <div className={`w-full h-1.5 rounded-full overflow-hidden flex ${isSelected ? 'bg-white/25' : 'bg-slate-100 dark:bg-slate-800'}`}>
                                                             <div 
                                                                 className={`h-full rounded-full ${isSelected ? 'bg-white' : isComplete ? 'bg-emerald-500' : 'bg-indigo-500'}`} 
                                                                 style={{ width: `${progressArr}%` }}
@@ -1093,29 +1093,29 @@ const ModuleCarnes = () => {
                                             );
                                         })}
                                         {filteredMasterList.length === 0 && (
-                                            <div className="p-8 text-center text-xs text-slate-400 italic">Nenhum carnê localizado</div>
+                                            <div className="p-8 text-center text-xs text-slate-400 dark:text-slate-500 italic">Nenhum carnê localizado</div>
                                         )}
                                     </div>
                                 </div>
 
                                 {/* RIGHT DETAILED WORKSPACE PANEL */}
-                                <div className="lg:col-span-7 bg-white border border-slate-200 rounded-[2rem] flex flex-col overflow-hidden h-full">
+                                <div className="lg:col-span-7 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-xs flex flex-col overflow-hidden h-full">
                                     {activeCarneObj && activeCarneStats ? (
                                         <div className="flex flex-col h-full overflow-hidden">
                                             
                                             {/* Header detail */}
-                                            <div className="p-6 bg-slate-50 border-b border-slate-150 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 flex-shrink-0">
-                                                <div>
-                                                    <span className={`text-[9px] font-black tracking-widest px-2.5 py-1 border rounded-lg uppercase ${activeCarneStats.healthColor}`}>
+                                            <div className="p-5 bg-slate-50/70 dark:bg-slate-800/40 border-b border-slate-200/80 dark:border-slate-800 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 flex-shrink-0">
+                                                <div className="min-w-0">
+                                                    <span className={`text-[10px] font-bold tracking-wider px-2.5 py-0.5 border rounded-md uppercase inline-block ${activeCarneStats.healthColor}`}>
                                                         {activeCarneStats.healthLabel}
                                                     </span>
-                                                    <h3 className="text-lg font-black text-slate-800 uppercase mt-2.5 leading-tight">
+                                                    <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100 uppercase mt-2 leading-tight truncate">
                                                         {db.membros?.find(me => me.id === activeCarneObj.membro_id)?.nome || 'Membro do Carnê'}
                                                     </h3>
-                                                    <p className="text-[10px] text-slate-400 font-extrabold uppercase mt-1">LOTE/CAMPANHA: {activeCarneObj.titulo}</p>
+                                                    <p className="text-[11px] text-slate-500 dark:text-slate-400 font-semibold uppercase mt-0.5">Lote / Campanha: {activeCarneObj.titulo}</p>
                                                 </div>
 
-                                                <div className="flex gap-1.5">
+                                                <div className="flex gap-1.5 shrink-0">
                                                     <button 
                                                         onClick={() => {
                                                             setPrintData({ 
@@ -1126,10 +1126,10 @@ const ModuleCarnes = () => {
                                                             setPrintMode('carne_print'); 
                                                             setPreviewOpen(true);
                                                         }}
-                                                        className="p-1 px-3 text-[10px] font-black uppercase text-indigo-700 bg-indigo-50 border border-indigo-150 hover:bg-indigo-100 rounded-xl flex items-center gap-1 shadow-sm transition-colors"
+                                                        className="py-2 px-3 text-[11px] font-bold uppercase text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-800 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 rounded-xl flex items-center gap-1.5 transition-colors cursor-pointer"
                                                         title="Imprimir Carnê de Dotação"
                                                     >
-                                                        <Printer size={13}/> CARNÊ
+                                                        <Printer size={13}/> Carnê
                                                     </button>
                                                     <button 
                                                         onClick={() => {
@@ -1141,40 +1141,40 @@ const ModuleCarnes = () => {
                                                             setPrintMode('recibo'); 
                                                             setPreviewOpen(true);
                                                         }}
-                                                        className="p-1 px-3 text-[10px] font-black uppercase text-pink-700 bg-pink-50 border border-pink-150 hover:bg-pink-100 rounded-xl flex items-center gap-1 shadow-sm transition-colors"
+                                                        className="py-2 px-3 text-[11px] font-bold uppercase text-pink-700 dark:text-pink-300 bg-pink-50 dark:bg-pink-950/50 border border-pink-200 dark:border-pink-800 hover:bg-pink-100 dark:hover:bg-pink-900/60 rounded-xl flex items-center gap-1.5 transition-colors cursor-pointer"
                                                         title="Imprimir Recibo de Quitação Integral"
                                                     >
-                                                        <Receipt size={13}/> RECIBO GERAL
+                                                        <Receipt size={13}/> Recibo Geral
                                                     </button>
                                                     <button 
                                                         onClick={() => setConfirmDeleteId(activeCarneObj.id)}
-                                                        className="p-1 px-2.5 text-xs text-rose-500 bg-rose-50 hover:bg-rose-100 border border-rose-150 rounded-xl transition-colors shrink-0"
+                                                        className="p-2 text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/40 hover:bg-rose-100 dark:hover:bg-rose-900/60 border border-rose-200 dark:border-rose-800 rounded-xl transition-colors shrink-0 cursor-pointer"
                                                         title="Excluir Registro"
                                                     >
-                                                        <Trash2 size={13}/>
+                                                        <Trash2 size={14}/>
                                                     </button>
                                                 </div>
                                             </div>
 
                                             {/* Micro grids states */}
-                                            <div className="grid grid-cols-3 gap-3 p-4 bg-slate-50/50 border-b border-slate-100 flex-shrink-0 text-center">
-                                                <div className="p-3 bg-white border border-slate-100 rounded-2xl">
-                                                    <span className="text-[9px] font-bold text-slate-400 uppercase text-center block">Total Votado</span>
-                                                    <strong className="text-sm font-extrabold text-slate-800">R$ {activeCarneStats.total.toFixed(2)}</strong>
+                                            <div className="grid grid-cols-3 gap-3 p-4 bg-slate-50/40 dark:bg-slate-900/40 border-b border-slate-200/80 dark:border-slate-800 flex-shrink-0 text-center tabular-nums">
+                                                <div className="p-3 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-xl">
+                                                    <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400 uppercase block">Total Votado</span>
+                                                    <strong className="text-sm font-bold text-slate-900 dark:text-slate-100">R$ {activeCarneStats.total.toFixed(2)}</strong>
                                                 </div>
-                                                <div className="p-3 bg-white border border-slate-100 rounded-2xl">
-                                                    <span className="text-[9px] font-bold text-slate-400 uppercase text-center block">Arrecadado</span>
-                                                    <strong className="text-sm font-extrabold text-emerald-600">R$ {activeCarneStats.totalPago.toFixed(2)}</strong>
+                                                <div className="p-3 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-xl">
+                                                    <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400 uppercase block">Arrecadado</span>
+                                                    <strong className="text-sm font-bold text-emerald-600 dark:text-emerald-400">R$ {activeCarneStats.totalPago.toFixed(2)}</strong>
                                                 </div>
-                                                <div className="p-3 bg-white border border-slate-100 rounded-2xl">
-                                                    <span className="text-[9px] font-bold text-slate-400 uppercase text-center block">Progresso</span>
-                                                    <strong className="text-sm font-extrabold text-indigo-600 block">{activeCarneStats.pctProgresso}%</strong>
+                                                <div className="p-3 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-xl">
+                                                    <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400 uppercase block">Progresso</span>
+                                                    <strong className="text-sm font-bold text-indigo-600 dark:text-indigo-400 block">{activeCarneStats.pctProgresso}%</strong>
                                                 </div>
                                             </div>
 
                                             {/* Installments dynamic grids */}
                                             <div className="flex-1 overflow-y-auto custom-scrollbar p-4">
-                                                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2 gap-3 pb-8">
+                                                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2 gap-3 pb-6">
                                                     {(activeCarneObj.parcelas || []).map((p: any, idx: number) => {
                                                         const isPago = p.status === 'pago';
                                                         const isOverdue = !isPago && p.vencimento < new Date().toISOString().split('T')[0];
@@ -1182,72 +1182,72 @@ const ModuleCarnes = () => {
                                                         return (
                                                             <div 
                                                                 key={idx}
-                                                                className={`p-3.5 rounded-2xl border flex flex-col justify-between space-y-3 shadow-sm transition-all bg-white hover:border-slate-300 ${
+                                                                className={`p-4 rounded-xl border flex flex-col justify-between space-y-3 transition-colors ${
                                                                     isPago 
-                                                                        ? 'border-emerald-100 bg-emerald-50/10' 
+                                                                        ? 'border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/30 dark:bg-emerald-950/20' 
                                                                         : isOverdue 
-                                                                            ? 'border-rose-100 bg-rose-50/5' 
-                                                                            : 'border-slate-150'
+                                                                            ? 'border-rose-200/80 dark:border-rose-800/60 bg-rose-50/30 dark:bg-rose-950/20' 
+                                                                            : 'border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-slate-300 dark:hover:border-slate-700'
                                                                 }`}
                                                             >
-                                                                <div className="flex justify-between items-start">
+                                                                <div className="flex justify-between items-start tabular-nums">
                                                                     <div>
-                                                                        <span className="text-[10px] font-black text-slate-500 uppercase tracking-widest block">Parcela {p.numero}</span>
-                                                                        <span className="text-sm font-black text-slate-800 mt-1 block">R$ {p.valor.toFixed(2)}</span>
+                                                                        <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider block">Parcela {p.numero}</span>
+                                                                        <span className="text-base font-bold text-slate-900 dark:text-slate-100 mt-0.5 block">R$ {p.valor.toFixed(2)}</span>
                                                                     </div>
                                                                     <div className="flex items-center gap-1.5">
-                                                                        <span className={`text-[8.5px] font-black tracking-widest px-2 py-0.5 rounded uppercase border ${
+                                                                        <span className={`text-[10px] font-bold tracking-wider px-2 py-0.5 rounded-md uppercase border ${
                                                                             isPago 
-                                                                                ? 'text-emerald-700 bg-emerald-50 border-emerald-200' 
+                                                                                ? 'text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 border-emerald-200 dark:border-emerald-800' 
                                                                                 : isOverdue 
-                                                                                    ? 'text-rose-700 bg-rose-50 border-rose-200 animate-pulse' 
-                                                                                    : 'text-slate-500 bg-slate-50 border-slate-205'
+                                                                                    ? 'text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/60 border-rose-200 dark:border-rose-800' 
+                                                                                    : 'text-slate-600 dark:text-slate-400 bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700'
                                                                         }`}>
                                                                             {isPago ? 'Paga' : isOverdue ? 'Atrasada' : 'Aguardando'}
                                                                         </span>
                                                                     </div>
                                                                 </div>
 
-                                                                <div className="flex items-center gap-1 border-t border-slate-100 pt-2.5 text-[10px] text-slate-400 font-bold justify-between">
-                                                                    <span className="flex items-center gap-1.5">
+                                                                <div className="flex items-center gap-1 border-t border-slate-200/60 dark:border-slate-800 pt-2.5 text-[11px] text-slate-500 dark:text-slate-400 font-medium justify-between tabular-nums">
+                                                                    <span className="flex flex-wrap items-center gap-1.5">
                                                                         <Calendar size={12}/> Vencimento: {formatDateBr(p.vencimento)}
                                                                         {p.data_pagamento && (
-                                                                            <span className="text-emerald-600 block"> • Recibo: {formatDateBr(p.data_pagamento)}</span>
+                                                                            <span className="text-emerald-600 dark:text-emerald-400"> • Recibo: {formatDateBr(p.data_pagamento)}</span>
                                                                         )}
                                                                     </span>
                                                                 </div>
 
                                                                 {/* Controls Action Box inside installment detail */}
-                                                                <div className="flex items-center justify-end gap-1.5 pt-1 border-t border-dotted border-slate-100 select-none">
+                                                                <div className="flex items-center justify-end gap-1.5 pt-2 border-t border-slate-100 dark:border-slate-800 select-none">
                                                                     <button 
                                                                         onClick={() => handlePayParcela(activeCarneObj.id, idx)}
-                                                                        className={`flex items-center gap-1 py-1 px-2.5 text-[9px] font-black uppercase rounded-lg border shadow-sm transition-all shrink-0 ${
+                                                                        className={`flex items-center gap-1 py-1.5 px-2.5 text-[10px] font-bold uppercase rounded-lg border transition-colors shrink-0 cursor-pointer ${
                                                                             isPago 
-                                                                                ? 'text-slate-500 bg-slate-50 hover:bg-slate-100 border-slate-200' 
+                                                                                ? 'text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 border-slate-200 dark:border-slate-700' 
                                                                                 : 'text-white bg-emerald-600 hover:bg-emerald-700 border-emerald-600'
                                                                         }`}
                                                                     >
-                                                                        {isPago ? <RefreshCw size={10}/> : <Check size={10}/>}
-                                                                        {isPago ? 'ESTORNAR' : 'QUITAÇÃO'}
+                                                                        {isPago ? <RefreshCw size={11}/> : <Check size={11}/>}
+                                                                        {isPago ? 'Estornar' : 'Quitação'}
                                                                     </button>
 
                                                                     {isPago && (
                                                                         <button 
                                                                             onClick={() => handlePrintSlipsReceipt(activeCarneObj, p)}
-                                                                            className="p-1 px-2 text-[9px] font-bold text-slate-600 bg-slate-50 border border-slate-200 rounded-lg hover:bg-slate-100 flex items-center gap-0.5 shadow-sm transition-all shrink-0"
+                                                                            className="py-1.5 px-2.5 text-[10px] font-semibold text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-700 flex items-center gap-1 transition-colors shrink-0 cursor-pointer"
                                                                             title="Imprimir comprovante desta parcela"
                                                                         >
-                                                                            <Receipt size={10}/> RECIBO
+                                                                            <Receipt size={11}/> Recibo
                                                                         </button>
                                                                     )}
 
                                                                     {!isPago && (
                                                                         <button 
                                                                             onClick={() => handleSendReminder(activeCarneObj, p)}
-                                                                            className="p-1 px-2 text-[9px] font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-150 rounded-lg flex items-center gap-0.5 shadow-sm transition-all shrink-0"
+                                                                            className="py-1.5 px-2.5 text-[10px] font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/50 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 border border-emerald-200 dark:border-emerald-800 rounded-lg flex items-center gap-1 transition-colors shrink-0 cursor-pointer"
                                                                             title="Cobrar no Whatsapp"
                                                                         >
-                                                                            <Send size={10}/> COBRAR
+                                                                            <Send size={11}/> Cobrar
                                                                         </button>
                                                                     )}
                                                                 </div>
@@ -1259,23 +1259,25 @@ const ModuleCarnes = () => {
                                         </div>
                                     ) : (
                                         <div className="h-full flex flex-col items-center justify-center text-center p-10">
-                                            <CreditCard size={48} className="text-slate-300 mb-4 animate-pulse" />
-                                            <h4 className="text-base font-black text-slate-700">Central de Pagamentos</h4>
-                                            <p className="text-xs text-slate-400 mt-1 max-w-sm">Nenhum carnê ou campanha cadastrada. Siga até o assistente para emitir dotações novas.</p>
+                                            <div className="w-14 h-14 rounded-2xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center mb-4">
+                                                <CreditCard size={28} className="text-slate-400" />
+                                            </div>
+                                            <h4 className="text-base font-bold text-slate-800 dark:text-slate-200">Central de Pagamentos</h4>
+                                            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-sm">Nenhum carnê ou campanha selecionado. Escolha um item à esquerda ou siga até o assistente para emitir dotações novas.</p>
                                         </div>
                                     )}
                                 </div>
                             </div>
                         ) : (
                             // DEDICATED HISTORY POR MEMBER PORTFOLIO TABVIEW
-                            <div className="flex-1 bg-white border border-slate-200 rounded-[2.5rem] flex flex-col overflow-hidden h-full">
-                                <div className="p-6 bg-slate-50 border-b border-slate-150 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 flex-shrink-0">
+                            <div className="flex-1 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-xs flex flex-col overflow-hidden h-full">
+                                <div className="p-5 bg-slate-50/70 dark:bg-slate-800/40 border-b border-slate-200/80 dark:border-slate-800 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 flex-shrink-0">
                                     <div className="w-full md:max-w-md">
-                                        <label className="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-1.5">Escolha o Membro Ativo</label>
+                                        <label className="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">Escolha o Membro Ativo</label>
                                         <select 
                                             value={selectedPortfolioMemberId} 
                                             onChange={e => setSelectedPortfolioMemberId(e.target.value)} 
-                                            className="w-full bg-white border border-slate-205 rounded-xl p-3 text-sm font-semibold text-slate-800 outline-none focus:ring-2 focus:ring-indigo-500"
+                                            className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-900 dark:text-slate-100 outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
                                         >
                                             <option value="">Selecione para carregar prontuário completo...</option>
                                             {membrosFiltrados.map(m => (
@@ -1285,7 +1287,7 @@ const ModuleCarnes = () => {
                                     </div>
                                     {selectedPortfolioMemberId && memberHistoryData && (
                                         <div className="flex items-center gap-2">
-                                            <span className="text-[10px] font-black uppercase text-indigo-700 bg-indigo-50 border border-indigo-150 px-3 py-1.5 rounded-xl block shadow-sm">
+                                            <span className="text-xs font-bold text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-800 px-3.5 py-1.5 rounded-xl block tabular-nums">
                                                 Fidelidade: {memberHistoryData.fidelityPct}%
                                             </span>
                                         </div>
@@ -1296,62 +1298,62 @@ const ModuleCarnes = () => {
                                     <div className="flex-1 overflow-y-auto custom-scrollbar p-6 space-y-6">
                                         
                                         {/* Portfolio KPI Card list */}
-                                        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                                            <div className="p-4 bg-slate-50 border border-slate-150 rounded-2xl text-center">
-                                                <span className="text-[9px] font-bold text-slate-400 uppercase block">Carnês Emitidos</span>
-                                                <strong className="text-xl font-extrabold text-slate-800 block mt-1">{memberHistoryData.carnesList.length}</strong>
+                                        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 tabular-nums">
+                                            <div className="p-4 bg-slate-50/80 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/80 rounded-xl text-center">
+                                                <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400 uppercase block">Carnês Emitidos</span>
+                                                <strong className="text-xl font-bold text-slate-900 dark:text-slate-100 block mt-1">{memberHistoryData.carnesList.length}</strong>
                                             </div>
-                                            <div className="p-4 bg-slate-50 border border-slate-150 rounded-2xl text-center">
-                                                <span className="text-[9px] font-bold text-slate-400 uppercase block">Votos Totais</span>
-                                                <strong className="text-xl font-extrabold text-slate-800 block mt-1">R$ {memberHistoryData.totalPrometido.toFixed(2)}</strong>
+                                            <div className="p-4 bg-slate-50/80 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/80 rounded-xl text-center">
+                                                <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400 uppercase block">Votos Totais</span>
+                                                <strong className="text-xl font-bold text-slate-900 dark:text-slate-100 block mt-1">R$ {memberHistoryData.totalPrometido.toFixed(2)}</strong>
                                             </div>
-                                            <div className="p-4 bg-slate-50 border border-slate-150 rounded-2xl text-center">
-                                                <span className="text-[9px] font-bold text-slate-400 uppercase block">Total Integralizado</span>
-                                                <strong className="text-xl font-extrabold text-emerald-600 block mt-1">R$ {memberHistoryData.totalPago.toFixed(2)}</strong>
+                                            <div className="p-4 bg-slate-50/80 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/80 rounded-xl text-center">
+                                                <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400 uppercase block">Total Integralizado</span>
+                                                <strong className="text-xl font-bold text-emerald-600 dark:text-emerald-400 block mt-1">R$ {memberHistoryData.totalPago.toFixed(2)}</strong>
                                             </div>
-                                            <div className="p-4 bg-slate-50 border border-slate-150 rounded-2xl text-center">
-                                                <span className="text-[9px] font-bold text-slate-400 uppercase block">Atrasadas / Pendendes</span>
-                                                <strong className={`text-xl font-extrabold block mt-1 ${
-                                                    memberHistoryData.atrasadoCount > 0 ? 'text-rose-600' : 'text-slate-700'
+                                            <div className="p-4 bg-slate-50/80 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/80 rounded-xl text-center">
+                                                <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400 uppercase block">Atrasadas / Pendentes</span>
+                                                <strong className={`text-xl font-bold block mt-1 ${
+                                                    memberHistoryData.atrasadoCount > 0 ? 'text-rose-600 dark:text-rose-400' : 'text-slate-700 dark:text-slate-200'
                                                 }`}>{memberHistoryData.atrasadoCount} parcelas</strong>
                                             </div>
                                         </div>
 
                                         {/* Detailed grid listing all booklets owned by membership */}
                                         <div className="space-y-4">
-                                            <h3 className="text-sm font-black text-slate-800 uppercase tracking-wider flex items-center gap-1.5"><FileText size={16} className="text-indigo-500" /> Prontuário de Dotações</h3>
+                                            <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100 uppercase tracking-wider flex items-center gap-2"><FileText size={16} className="text-indigo-600 dark:text-indigo-400" /> Prontuário de Dotações</h3>
                                             
                                             {memberHistoryData.carnesList.length === 0 ? (
-                                                <div className="p-6 text-center text-xs text-slate-400 italic">Sem carnês associados para este membro.</div>
+                                                <div className="p-6 text-center text-xs text-slate-400 dark:text-slate-500 italic">Sem carnês associados para este membro.</div>
                                             ) : (
                                                 memberHistoryData.carnesList.map(c => {
                                                     const totExpected = parseFloat(c.valor_total) || 0;
                                                     const totPaid = (c.parcelas || []).filter((p: any) => p.status === 'pago').reduce((ac: number, pr: any) => ac + (parseFloat(pr.valor) || 0), 0);
                                                     
                                                     return (
-                                                        <div key={c.id} className="p-5 bg-white border border-slate-150 rounded-2xl flex flex-col space-y-4 shadow-sm">
-                                                            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 pb-3 border-b border-slate-100">
+                                                        <div key={c.id} className="p-5 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-xl flex flex-col space-y-4">
+                                                            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
                                                                 <div>
-                                                                    <span className="text-[10px] font-bold text-slate-400 uppercase block">Campanha Emitida</span>
-                                                                    <strong className="text-xs font-black uppercase text-slate-800 tracking-wider inline-block mt-0.5">{c.titulo}</strong>
+                                                                    <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400 uppercase block">Campanha Emitida</span>
+                                                                    <strong className="text-xs font-bold uppercase text-slate-900 dark:text-slate-100 tracking-wide inline-block mt-0.5">{c.titulo}</strong>
                                                                 </div>
-                                                                <div className="flex items-center gap-1.5 shrink-0">
-                                                                    <span className="text-xs font-bold text-slate-600">R$ {totPaid} de R$ {totExpected} ({totExpected > 0 ? Math.round((totPaid / totExpected)*100) : 0}%)</span>
+                                                                <div className="flex items-center gap-2 shrink-0 tabular-nums">
+                                                                    <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">R$ {totPaid} de R$ {totExpected} ({totExpected > 0 ? Math.round((totPaid / totExpected)*100) : 0}%)</span>
                                                                     <button 
                                                                         onClick={() => {
                                                                             setPrintData({ igreja: db.igreja, carne: c, membro: memberHistoryData.member });
                                                                             setPrintMode('carne_print');
                                                                             setPreviewOpen(true);
                                                                         }}
-                                                                        className="p-1 px-2.5 text-[9px] font-black text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-150 rounded-lg flex items-center gap-1 uppercase tracking-wide transition-colors"
+                                                                        className="py-1.5 px-2.5 text-[10px] font-bold text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/50 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 border border-indigo-200 dark:border-indigo-800 rounded-lg flex items-center gap-1 uppercase transition-colors cursor-pointer"
                                                                     >
-                                                                        <Printer size={11} /> carnê pdf
+                                                                        <Printer size={11} /> Carnê PDF
                                                                     </button>
                                                                 </div>
                                                             </div>
 
                                                             {/* Micro grid indicators click dynamic */}
-                                                            <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-12 gap-2 select-none">
+                                                            <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-12 gap-2 select-none tabular-nums">
                                                                 {(c.parcelas || []).map((p: any, pIdx: number) => {
                                                                     const isPago = p.status === 'pago';
                                                                     const isAtrasada = !isPago && p.vencimento < new Date().toISOString().split('T')[0];
@@ -1362,16 +1364,16 @@ const ModuleCarnes = () => {
                                                                             type="button"
                                                                             onClick={() => handlePayParcela(c.id, pIdx)}
                                                                             title={`Parcela ${p.numero} - clique para alterar status`}
-                                                                            className={`p-2.5 rounded-xl border flex flex-col items-center justify-center transition-all shadow-inner relative group ${
+                                                                            className={`p-2 rounded-xl border flex flex-col items-center justify-center transition-colors relative group cursor-pointer ${
                                                                                 isPago 
-                                                                                    ? 'bg-emerald-500 border-emerald-600 text-white hover:bg-emerald-600' 
+                                                                                    ? 'bg-emerald-600 border-emerald-600 text-white hover:bg-emerald-700' 
                                                                                     : isAtrasada
-                                                                                        ? 'bg-rose-55 border-rose-200 text-rose-700 hover:bg-rose-100'
-                                                                                        : 'bg-slate-50 border-slate-205 text-slate-505 hover:bg-slate-100'
+                                                                                        ? 'bg-rose-50 dark:bg-rose-950/50 border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 hover:bg-rose-100 dark:hover:bg-rose-900/60'
+                                                                                        : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700'
                                                                             }`}
                                                                         >
-                                                                            <span className="text-[8px] font-black">P{p.numero}</span>
-                                                                            <span className="text-[10px] font-extrabold mt-0.5">R${Math.round(p.valor)}</span>
+                                                                            <span className="text-[9px] font-bold">P{p.numero}</span>
+                                                                            <span className="text-[11px] font-bold mt-0.5">R${Math.round(p.valor)}</span>
                                                                         </button>
                                                                     );
                                                                 })}
@@ -1384,35 +1386,35 @@ const ModuleCarnes = () => {
 
                                         {/* Extrato ledger chronological lists */}
                                         <div className="space-y-4">
-                                            <h3 className="text-sm font-black text-slate-800 uppercase tracking-wider flex items-center gap-1.5"><Award size={16} className="text-indigo-500" /> Extrato Consolidado Quitado</h3>
+                                            <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100 uppercase tracking-wider flex items-center gap-2"><Award size={16} className="text-indigo-600 dark:text-indigo-400" /> Extrato Consolidado Quitado</h3>
                                             
                                             {memberHistoryData.extratoLedger.length === 0 ? (
-                                                <div className="p-6 text-center text-xs text-slate-400 italic bg-slate-50 rounded-2xl border border-dashed border-slate-200">Nenhum pagamento registrado na base histórica deste membro.</div>
+                                                <div className="p-6 text-center text-xs text-slate-400 dark:text-slate-500 italic bg-slate-50 dark:bg-slate-800/40 rounded-xl border border-dashed border-slate-200 dark:border-slate-800">Nenhum pagamento registrado na base histórica deste membro.</div>
                                             ) : (
-                                                <div className="border border-slate-150 rounded-2xl overflow-hidden shadow-sm bg-white">
-                                                    <table className="w-full text-left text-xs text-slate-600 font-sans border-collapse">
+                                                <div className="border border-slate-200/80 dark:border-slate-800 rounded-xl overflow-x-auto bg-white dark:bg-slate-900">
+                                                    <table className="w-full text-left text-xs text-slate-700 dark:text-slate-300 font-sans border-collapse tabular-nums">
                                                         <thead>
-                                                            <tr className="bg-slate-50/80 border-b border-slate-150 font-bold uppercase tracking-wider text-slate-500">
-                                                                <th className="py-2.5 px-4 font-black">Data do Pagamento</th>
-                                                                <th className="py-2.5 px-4 font-black">Campanha / Dotação</th>
-                                                                <th className="py-2.5 px-3 font-black text-center">Parcela Quitada</th>
-                                                                <th className="py-2.5 px-4 font-black text-right">Valor Pago</th>
-                                                                <th className="py-2.5 px-4 font-black text-right">Comprovante</th>
+                                                            <tr className="bg-slate-50/80 dark:bg-slate-800/60 border-b border-slate-200/80 dark:border-slate-800 font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 text-[11px]">
+                                                                <th className="py-3 px-4">Data do Pagamento</th>
+                                                                <th className="py-3 px-4">Campanha / Dotação</th>
+                                                                <th className="py-3 px-3 text-center">Parcela Quitada</th>
+                                                                <th className="py-3 px-4 text-right">Valor Pago</th>
+                                                                <th className="py-3 px-4 text-right">Comprovante</th>
                                                             </tr>
                                                         </thead>
-                                                        <tbody className="divide-y divide-slate-100">
+                                                        <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                                                             {memberHistoryData.extratoLedger.slice(0, 15).map((log, idx) => (
-                                                                <tr key={idx} className="hover:bg-slate-50/50">
-                                                                    <td className="py-2.5 px-4 font-bold">{formatDateBr(log.data_pagamento)}</td>
-                                                                    <td className="py-2.5 px-4 font-black uppercase text-slate-800">{log.carneTitulo}</td>
-                                                                    <td className="py-2.5 px-3 text-center font-bold">P{log.parcelaNum}</td>
-                                                                    <td className="py-2.5 px-4 text-right font-black text-emerald-600">R$ {log.valor.toFixed(2)}</td>
-                                                                    <td className="py-2.5 px-4 text-right">
+                                                                <tr key={idx} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/50 transition-colors">
+                                                                    <td className="py-3 px-4 font-semibold">{formatDateBr(log.data_pagamento)}</td>
+                                                                    <td className="py-3 px-4 font-bold uppercase text-slate-900 dark:text-slate-100">{log.carneTitulo}</td>
+                                                                    <td className="py-3 px-3 text-center font-semibold">P{log.parcelaNum}</td>
+                                                                    <td className="py-3 px-4 text-right font-bold text-emerald-600 dark:text-emerald-400">R$ {log.valor.toFixed(2)}</td>
+                                                                    <td className="py-3 px-4 text-right">
                                                                         <button 
                                                                             onClick={() => handlePrintSlipsReceipt({ id: log.carneId, titulo: log.carneTitulo, parcelas: Array(log.parcelaNum) }, log.orig)}
-                                                                            className="p-1 px-2.5 font-bold uppercase text-[9px] text-slate-605 hover:bg-slate-100 rounded-lg border border-slate-205 transition-colors inline-flex items-center gap-0.5 shadow-sm"
+                                                                            className="py-1.5 px-2.5 font-semibold text-[10px] text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-lg border border-slate-200 dark:border-slate-700 transition-colors inline-flex items-center gap-1 cursor-pointer"
                                                                         >
-                                                                            <Printer size={10}/> Imprimir
+                                                                            <Printer size={11}/> Imprimir
                                                                         </button>
                                                                     </td>
                                                                 </tr>
@@ -1425,10 +1427,12 @@ const ModuleCarnes = () => {
 
                                     </div>
                                 ) : (
-                                    <div className="h-full flex flex-col items-center justify-center text-center p-14 bg-slate-50/20">
-                                        <User size={48} className="text-slate-350 mb-3 animate-bounce" />
-                                        <h4 className="text-sm font-black text-slate-700 uppercase">Consultor de Prontuário</h4>
-                                        <p className="text-xs text-slate-400 mt-1 max-w-sm">Associe e configure um membro no formulário de topo para carregar o histórico financeiro completo de carnês.</p>
+                                    <div className="h-full flex flex-col items-center justify-center text-center p-14 bg-slate-50/30 dark:bg-slate-900/30">
+                                        <div className="w-14 h-14 rounded-2xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center mb-3">
+                                            <User size={28} className="text-slate-400" />
+                                        </div>
+                                        <h4 className="text-sm font-bold text-slate-800 dark:text-slate-200">Consultor de Prontuário</h4>
+                                        <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-sm">Selecione um membro acima para carregar o histórico financeiro completo de carnês.</p>
                                     </div>
                                 )}
                             </div>
@@ -1444,16 +1448,16 @@ const ModuleCarnes = () => {
                             type="carne" 
                             data={carnes} 
                             columns={[
-                                { header: 'Nome da Campanha', key: 'titulo', render: c => <span className="font-extrabold uppercase text-slate-800 tracking-wider">{c.titulo}</span> },
-                                { header: 'Contribuinte / Irmão', key: 'membro_id', render: c => <span className="font-bold text-slate-700">{db.membros?.find(m => m.id === c.membro_id)?.nome || 'Não localizado'}</span> },
-                                { header: 'Valor do Carnê', key: 'valor_total', render: c => <span className="font-extrabold text-slate-800">R$ {parseFloat(c.valor_total).toFixed(2)}</span> },
+                                { header: 'Nome da Campanha', key: 'titulo', render: c => <span className="font-bold uppercase text-slate-900 dark:text-slate-100">{c.titulo}</span> },
+                                { header: 'Contribuinte / Irmão', key: 'membro_id', render: c => <span className="font-semibold text-slate-700 dark:text-slate-300">{db.membros?.find(m => m.id === c.membro_id)?.nome || 'Não localizado'}</span> },
+                                { header: 'Valor do Carnê', key: 'valor_total', render: c => <span className="font-bold text-slate-900 dark:text-slate-100 tabular-nums">R$ {parseFloat(c.valor_total).toFixed(2)}</span> },
                                 { header: 'Parcelas Pagas', key: 'parcelas', render: c => {
                                     const size = c.parcelas?.length || 0;
                                     const paid = c.parcelas?.filter((p: any) => p.status === 'pago').length || 0;
                                     const isComplete = paid === size;
                                     return (
-                                        <span className={`text-[10px] font-black uppercase px-2 py-0.5 rounded border shadow-sm ${
-                                            isComplete ? 'text-emerald-700 bg-emerald-50 border-emerald-200' : 'text-indigo-700 bg-indigo-50 border-indigo-200'
+                                        <span className={`text-[10px] font-bold uppercase px-2 py-0.5 rounded-md border tabular-nums ${
+                                            isComplete ? 'text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/50 border-emerald-200 dark:border-emerald-800' : 'text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/50 border-indigo-200 dark:border-indigo-800'
                                         }`}>
                                             {paid} / {size} pagas
                                         </span>
@@ -1462,13 +1466,13 @@ const ModuleCarnes = () => {
                                 { header: 'Status', key: 'status_saude', render: c => {
                                     const size = c.parcelas?.length || 0;
                                     const paid = c.parcelas?.filter((p: any) => p.status === 'pago').length || 0;
-                                    if (size === paid) return <span className="text-emerald-600 font-extrabold flex items-center gap-1"><CheckCheck size={14}/> COMPLETO</span>;
+                                    if (size === paid) return <span className="text-emerald-600 dark:text-emerald-400 font-bold flex items-center gap-1 text-xs"><CheckCheck size={14}/> Completo</span>;
                                     
                                     const hoje = new Date().toISOString().split('T')[0];
                                     const over = c.parcelas?.filter((p: any) => p.status !== 'pago' && p.vencimento < hoje).length || 0;
                                     
-                                    if (over > 0) return <span className="text-rose-600 font-extrabold flex items-center gap-1"><ShieldAlert size={14}/> {over} ATRASADA(S)</span>;
-                                    return <span className="text-amber-500 font-bold flex items-center gap-1"><Clock size={12}/> AGUARDANDO</span>;
+                                    if (over > 0) return <span className="text-rose-600 dark:text-rose-400 font-bold flex items-center gap-1 text-xs tabular-nums"><ShieldAlert size={14}/> {over} atrasada(s)</span>;
+                                    return <span className="text-amber-600 dark:text-amber-400 font-semibold flex items-center gap-1 text-xs"><Clock size={12}/> Aguardando</span>;
                                 }}
                             ]}
                             customActions={(item) => (
@@ -1483,7 +1487,7 @@ const ModuleCarnes = () => {
                                             setPrintMode('carne_print'); 
                                             setPreviewOpen(true); 
                                         }} 
-                                        className="p-2 bg-white border border-indigo-150 text-indigo-500 shadow-sm rounded-xl hover:bg-indigo-50 transition-colors" 
+                                        className="p-2 bg-white dark:bg-slate-800 border border-indigo-200 dark:border-indigo-800 text-indigo-600 dark:text-indigo-400 rounded-xl hover:bg-indigo-50 dark:hover:bg-indigo-950/50 transition-colors cursor-pointer" 
                                         title="Imprimir Carnê Completo"
                                     >
                                         <Printer size={15}/>
@@ -1498,14 +1502,14 @@ const ModuleCarnes = () => {
                                             setPrintMode('recibo'); 
                                             setPreviewOpen(true); 
                                         }} 
-                                        className="p-2 bg-white border border-pink-150 text-pink-500 shadow-sm rounded-xl hover:bg-pink-50 hover:text-pink-700 transition-colors" 
+                                        className="p-2 bg-white dark:bg-slate-800 border border-pink-200 dark:border-pink-800 text-pink-600 dark:text-pink-400 rounded-xl hover:bg-pink-50 dark:hover:bg-pink-950/50 transition-colors cursor-pointer" 
                                         title="Imprimir Recibo de Quitações"
                                     >
                                         <Receipt size={15}/>
                                     </button>
                                     <button 
                                         onClick={() => setConfirmDeleteId(item.id)} 
-                                        className="p-2 bg-white border border-rose-150 text-rose-500 shadow-sm rounded-xl hover:bg-rose-50 hover:text-rose-700 transition-colors" 
+                                        className="p-2 bg-white dark:bg-slate-800 border border-rose-200 dark:border-rose-800 text-rose-600 dark:text-rose-400 rounded-xl hover:bg-rose-50 dark:hover:bg-rose-950/50 transition-colors cursor-pointer" 
                                         title="Excluir Registro de Carnê"
                                     >
                                         <Trash2 size={15}/>
@@ -1518,34 +1522,34 @@ const ModuleCarnes = () => {
 
                 {/* 5. COVENANT ENGAGEMENT PASTORAL ANALYSIS */}
                 {tab === 5 && (
-                    <div className="h-full flex flex-col space-y-6 overflow-y-auto custom-scrollbar p-1">
+                    <div className="h-full flex flex-col space-y-5 overflow-y-auto custom-scrollbar p-0.5">
                         
                         {/* Upper indicators bar */}
-                        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                            <div className="glass-card p-4.5 rounded-3xl border-b-4 border-emerald-500 shadow-sm bg-white text-center">
-                                <span className="text-[9px] font-black text-slate-400 uppercase tracking-widest block">Em Dia</span>
-                                <h3 className="text-2xl font-black text-emerald-600 block mt-1">{carnesData.filter(d => d.status_carne === 'Em Dia').length} irmãos</h3>
+                        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 tabular-nums">
+                            <div className="p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 border-b-4 border-b-emerald-500 shadow-xs bg-white dark:bg-slate-900 text-center">
+                                <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider block">Em Dia</span>
+                                <h3 className="text-2xl font-bold text-emerald-600 dark:text-emerald-400 block mt-1">{carnesData.filter(d => d.status_carne === 'Em Dia').length} irmãos</h3>
                             </div>
-                            <div className="glass-card p-4.5 rounded-3xl border-b-4 border-amber-500 shadow-sm bg-white text-center">
-                                <span className="text-[9px] font-black text-slate-400 uppercase tracking-widest block">Atraso Leve</span>
-                                <h3 className="text-2xl font-black text-amber-600 block mt-1">{carnesData.filter(d => d.status_carne === 'Atraso Leve').length} irmãos</h3>
+                            <div className="p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 border-b-4 border-b-amber-500 shadow-xs bg-white dark:bg-slate-900 text-center">
+                                <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider block">Atraso Leve</span>
+                                <h3 className="text-2xl font-bold text-amber-600 dark:text-amber-400 block mt-1">{carnesData.filter(d => d.status_carne === 'Atraso Leve').length} irmãos</h3>
                             </div>
-                            <div className="glass-card p-4.5 rounded-3xl border-b-4 border-rose-500 shadow-sm bg-white text-center">
-                                <span className="text-[9px] font-black text-slate-400 uppercase tracking-widest block">Alerta Pastoral</span>
-                                <h3 className="text-2xl font-black text-rose-600 block mt-1">{carnesData.filter(d => d.status_carne === 'Alerta Pastoral').length} irmãos</h3>
+                            <div className="p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 border-b-4 border-b-rose-500 shadow-xs bg-white dark:bg-slate-900 text-center">
+                                <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider block">Alerta Pastoral</span>
+                                <h3 className="text-2xl font-bold text-rose-600 dark:text-rose-400 block mt-1">{carnesData.filter(d => d.status_carne === 'Alerta Pastoral').length} irmãos</h3>
                             </div>
-                            <div className="glass-card p-4.5 rounded-3xl border-b-4 border-slate-400 shadow-sm bg-white text-center">
-                                <span className="text-[9px] font-black text-slate-400 uppercase tracking-widest block">Sem Votos</span>
-                                <h3 className="text-2xl font-black text-slate-600 block mt-1">{carnesData.filter(d => d.status_carne === 'Sem Carnê').length} irmãos</h3>
+                            <div className="p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 border-b-4 border-b-slate-400 shadow-xs bg-white dark:bg-slate-900 text-center">
+                                <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider block">Sem Votos</span>
+                                <h3 className="text-2xl font-bold text-slate-700 dark:text-slate-300 block mt-1">{carnesData.filter(d => d.status_carne === 'Sem Carnê').length} irmãos</h3>
                             </div>
                         </div>
 
                         {/* Artificial Intelligence consultant guidance of relationships */}
-                        <div className="glass-modern p-6 rounded-[2.5rem] border border-pink-100 bg-gradient-to-br from-pink-50/50 to-white flex-shrink-0">
+                        <div className="p-6 rounded-2xl border border-pink-200/80 dark:border-pink-900/60 bg-pink-50/40 dark:bg-pink-950/20 flex-shrink-0">
                             <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-4">
                                 <div>
-                                    <h3 className="font-bold text-pink-800 flex items-center gap-2"><Plus size={18}/> Aconselhamento sobre Votos/Campanhas</h3>
-                                    <p className="text-xs text-pink-600/80 mt-1">Transforme a inadimplência num motivo para visita pastoral e apoio familiar.</p>
+                                    <h3 className="font-bold text-pink-900 dark:text-pink-200 flex items-center gap-2 text-base"><Plus size={18}/> Aconselhamento sobre Votos/Campanhas</h3>
+                                    <p className="text-xs text-pink-700/80 dark:text-pink-300/80 mt-0.5">Transforme a inadimplência num motivo para visita pastoral e apoio familiar.</p>
                                 </div>
                                 <Button 
                                     onClick={async () => {
@@ -1563,13 +1567,13 @@ const ModuleCarnes = () => {
                                     }} 
                                     disabled={loadingAiRetention} 
                                     variant="primary" 
-                                    className="py-2.5 px-5 text-xs shadow-md bg-gradient-to-r from-pink-500 to-rose-500 border-none hover:opacity-90 transition-opacity"
+                                    className="py-2.5 px-5 text-xs shadow-xs bg-pink-600 hover:bg-pink-700 text-white border-none transition-colors shrink-0"
                                 >
-                                    {loadingAiRetention ? <Loader2 size={16} className="animate-spin"/> : <Sparkles size={16}/>} Gerar Plano de Ação
+                                    {loadingAiRetention ? <Loader2 size={15} className="animate-spin"/> : <Sparkles size={15}/>} Gerar Plano de Ação
                                 </Button>
                             </div>
                             {aiRetention && (
-                                <div className="p-4 bg-white/80 backdrop-blur-sm rounded-xl border border-pink-100 text-sm text-slate-700 whitespace-pre-wrap leading-relaxed animate-entrance font-medium">
+                                <div className="p-4 bg-white dark:bg-slate-900 rounded-xl border border-pink-200/70 dark:border-pink-900/50 text-sm text-slate-700 dark:text-slate-200 whitespace-pre-wrap leading-relaxed animate-entrance">
                                     {aiRetention}
                                 </div>
                             )}
@@ -1582,18 +1586,18 @@ const ModuleCarnes = () => {
                                 type="membro" 
                                 data={carnesData} 
                                 columns={[
-                                    { header: 'Nome do Irmão', key: 'nome', render: m => <span className="font-bold text-slate-800">{m.nome}</span> },
-                                    { header: 'Status Financeiro', key: 'status_carne', render: m => <span className={`text-[10px] font-black uppercase px-2.5 py-1 rounded-lg border shadow-sm ${m.status_color === 'emerald' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : m.status_color === 'amber' ? 'bg-amber-50 text-amber-700 border-amber-200' : m.status_color === 'rose' ? 'bg-rose-50 text-rose-700 border-rose-200' : 'bg-slate-50 text-slate-600 border-slate-205'}`}>{m.status_carne}</span> },
-                                    { header: 'Atrasos Acumulados', key: 'parcelas_atrasadas', render: m => m.parcelas_atrasadas > 0 ? <span className="text-rose-600 font-extrabold">{m.parcelas_atrasadas} devedoras</span> : <span className="text-slate-400 italic">Nenhum</span> },
+                                    { header: 'Nome do Irmão', key: 'nome', render: m => <span className="font-bold text-slate-900 dark:text-slate-100">{m.nome}</span> },
+                                    { header: 'Status Financeiro', key: 'status_carne', render: m => <span className={`text-[10px] font-bold uppercase px-2.5 py-1 rounded-md border ${m.status_color === 'emerald' ? 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800' : m.status_color === 'amber' ? 'bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-800' : m.status_color === 'rose' ? 'bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-800' : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'}`}>{m.status_carne}</span> },
+                                    { header: 'Atrasos Acumulados', key: 'parcelas_atrasadas', render: m => m.parcelas_atrasadas > 0 ? <span className="text-rose-600 dark:text-rose-400 font-bold tabular-nums">{m.parcelas_atrasadas} devedoras</span> : <span className="text-slate-400 italic">Nenhum</span> },
                                     { header: 'Progresso da Meta', key: 'progresso', render: m => {
-                                        if (m.total_esperado === 0) return <span className="text-slate-350">—</span>;
+                                        if (m.total_esperado === 0) return <span className="text-slate-400">—</span>;
                                         const perc = ((m.total_pago / m.total_esperado) * 100).toFixed(0);
                                         return (
-                                            <div className="flex items-center gap-2 w-32 select-none">
-                                                <div className="flex-1 h-1.5 bg-slate-100 rounded-full overflow-hidden flex">
+                                            <div className="flex items-center gap-2 w-32 select-none tabular-nums">
+                                                <div className="flex-1 h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden flex">
                                                     <div className="h-full bg-indigo-500 rounded-full" style={{ width: `${perc}%` }}></div>
                                                 </div>
-                                                <span className="text-[10px] font-bold text-slate-500">{perc}%</span>
+                                                <span className="text-[11px] font-semibold text-slate-600 dark:text-slate-400">{perc}%</span>
                                             </div>
                                         );
                                     }}
@@ -1607,7 +1611,7 @@ const ModuleCarnes = () => {
                                             if (!contact) return addToast("Celular não cadastrado para contato.", "warning");
                                             window.open(`https://wa.me/55${contact.replace(/\D/g,'')}?text=${encodeURIComponent(msg)}`, '_blank');
                                         }} 
-                                        className="p-2 bg-emerald-50 text-emerald-600 hover:bg-emerald-500 hover:text-white rounded-xl transition-all border border-emerald-250 shrink-0" 
+                                        className="p-2 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-600 hover:text-white rounded-xl transition-colors border border-emerald-200 dark:border-emerald-800 shrink-0 cursor-pointer" 
                                         title="Contatar no WhatsApp"
                                     >
                                         <MessageCircle size={15}/>

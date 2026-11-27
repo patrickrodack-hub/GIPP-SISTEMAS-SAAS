@@ -66,14 +66,14 @@ const DashboardModule = () => {
 
     const getPastelBg = (name: string) => {
         const colors = [
-            'bg-indigo-50 border-indigo-150 text-indigo-700',
-            'bg-emerald-50 border-emerald-155 text-emerald-700',
-            'bg-amber-50 border-amber-100 text-amber-700',
-            'bg-rose-50 border-rose-100 text-rose-700',
-            'bg-sky-50 border-sky-100 text-sky-700',
-            'bg-violet-50 border-violet-100 text-violet-700',
-            'bg-pink-50 border-pink-100 text-pink-700',
-            'bg-fuchsia-50 border-fuchsia-100 text-fuchsia-700'
+            'bg-indigo-50 dark:bg-indigo-500/15 border-indigo-200/70 dark:border-indigo-500/30 text-indigo-700 dark:text-indigo-300',
+            'bg-emerald-50 dark:bg-emerald-500/15 border-emerald-200/70 dark:border-emerald-500/30 text-emerald-700 dark:text-emerald-300',
+            'bg-amber-50 dark:bg-amber-500/15 border-amber-200/70 dark:border-amber-500/30 text-amber-700 dark:text-amber-300',
+            'bg-rose-50 dark:bg-rose-500/15 border-rose-200/70 dark:border-rose-500/30 text-rose-700 dark:text-rose-300',
+            'bg-sky-50 dark:bg-sky-500/15 border-sky-200/70 dark:border-sky-500/30 text-sky-700 dark:text-sky-300',
+            'bg-violet-50 dark:bg-violet-500/15 border-violet-200/70 dark:border-violet-500/30 text-violet-700 dark:text-violet-300',
+            'bg-pink-50 dark:bg-pink-500/15 border-pink-200/70 dark:border-pink-500/30 text-pink-700 dark:text-pink-300',
+            'bg-fuchsia-50 dark:bg-fuchsia-500/15 border-fuchsia-200/70 dark:border-fuchsia-500/30 text-fuchsia-700 dark:text-fuchsia-300'
         ];
         let hash = 0;
         const safeName = name || 'Membro';
@@ -271,126 +271,130 @@ const DashboardModule = () => {
     };
 
     return (
-        <div className="space-y-8 animate-entrance pb-10">
-            <div className="flex flex-col md:flex-row justify-between items-end gap-4 mb-2">
+        <div className="space-y-6 animate-entrance pb-10">
+            <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs">
                 <div>
-                    <h2 className="text-3xl font-black text-slate-800 tracking-tight text-gradient">Dashboard Interativo</h2>
-                    <p className="text-sm text-slate-500 font-medium">Visão geral • {monthNames[currentMonth]} {currentYear}</p>
+                    <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">Dashboard Interativo</h2>
+                    <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium mt-0.5">Visão geral · {monthNames[currentMonth]} {currentYear}</p>
                 </div>
-                <div className="flex flex-wrap gap-2 items-center">
-                    <select value={congregacaoFilter} onChange={e => setCongregacaoFilter(e.target.value)} className="bg-white/80 p-2.5 rounded-2xl border border-slate-200 text-xs font-bold text-slate-700 outline-none shadow-sm">
+                <div className="flex flex-wrap gap-2.5 items-center w-full md:w-auto">
+                    <select value={congregacaoFilter} onChange={e => setCongregacaoFilter(e.target.value)} className="bg-slate-50 dark:bg-slate-800/80 px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-all cursor-pointer">
                         <option value="todas">Matriz (Visão Global)</option>
                         <option value="sede">Sede Principal</option>
                         {(db.congregacoes||[]).map(c=><option key={c.id} value={c.id}>{c.nome}</option>)}
                     </select>
-                    <button onClick={handleExportDashboard} disabled={isExporting} className="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-2xl shadow-sm flex items-center gap-2 text-xs font-bold transition-colors disabled:opacity-50">
-                        {isExporting ? <Loader2 size={16} className="animate-spin"/> : <Download size={16}/>}
+                    <button onClick={handleExportDashboard} disabled={isExporting} className="bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] text-white px-4 py-2.5 rounded-xl shadow-xs flex items-center gap-2 text-xs font-semibold transition-all disabled:opacity-50 cursor-pointer whitespace-nowrap shrink-0">
+                        {isExporting ? <Loader2 size={15} className="animate-spin"/> : <Download size={15}/>}
                         <span className="hidden sm:inline">{isExporting ? 'A Exportar...' : 'Exportar Resumo'}</span>
                         <span className="sm:hidden">{isExporting ? '...' : 'Exportar'}</span>
                     </button>
-                    <div className={`px-4 py-2 rounded-2xl shadow-sm border flex items-center gap-2 ${isOnline ? 'bg-white border-slate-100' : 'bg-amber-50 border-amber-200'}`}>
-                        <div className={`w-2 h-2 rounded-full ${isOnline ? 'bg-emerald-500 animate-pulse' : 'bg-amber-500'}`}></div>
-                        <span className={`text-xs font-bold uppercase hidden sm:inline ${isOnline ? 'text-slate-600' : 'text-amber-700'}`}>
+                    <div className={`px-3.5 py-2.5 rounded-xl border flex items-center gap-2 whitespace-nowrap shrink-0 ${isOnline ? 'bg-slate-50 dark:bg-slate-800/60 border-slate-200/80 dark:border-slate-700' : 'bg-amber-50 dark:bg-amber-500/10 border-amber-200 dark:border-amber-500/30'}`}>
+                        <span className={`w-2 h-2 rounded-full ${isOnline ? 'bg-emerald-500' : 'bg-amber-500'}`}></span>
+                        <span className={`text-xs font-semibold hidden sm:inline ${isOnline ? 'text-slate-600 dark:text-slate-300' : 'text-amber-700 dark:text-amber-300'}`}>
                             {isOnline ? 'Sistema Online' : 'Modo Offline'}
                         </span>
                     </div>
                 </div>
             </div>
 
-            <div ref={dashboardRef} className="space-y-8 pb-4">
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                    <div className="glass-card p-6 rounded-[2rem] relative overflow-hidden group hover:scale-[1.02] transition-transform duration-300">
-                        <div className="absolute right-0 top-0 w-32 h-32 bg-indigo-500/10 rounded-full blur-2xl -mr-10 -mt-10"></div>
-                        <div className="relative z-10">
+            <div ref={dashboardRef} className="space-y-6 pb-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <div className="bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs hover:border-indigo-300 dark:hover:border-indigo-500/40 transition-all duration-200 flex flex-col justify-between">
+                        <div>
                             <div className="flex justify-between items-start mb-4">
-                                <div className="p-3 bg-indigo-100 text-indigo-600 rounded-2xl"><Users size={24}/></div>
-                                <span className="bg-green-100 text-green-700 text-[10px] font-bold px-2 py-1 rounded-full uppercase">Ativos</span>
+                                <div className="p-2.5 bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 rounded-xl"><Users size={22}/></div>
+                                <span className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">Ativos</span>
                             </div>
-                            <h3 className="text-4xl font-black text-slate-800 mb-1">{totalMembros}</h3>
-                            <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">Total de Membros</p>
-                            <div className="bg-white/60 p-2 rounded-xl border border-white/50">
-                                <div className="flex justify-between text-[10px] font-bold text-slate-500 mb-1">
-                                    <span>Alunos EBD</span>
-                                    <span className="text-indigo-600">{totalAlunosEBD} ({totalMembros > 0 ? ((totalAlunosEBD/totalMembros)*100).toFixed(0) : 0}%)</span>
-                                </div>
-                                <div className="h-1.5 bg-slate-200 rounded-full overflow-hidden">
-                                    <div className="h-full bg-indigo-500" style={{width: `${totalMembros > 0 ? (totalAlunosEBD/totalMembros)*100 : 0}%`}}></div>
-                                </div>
+                            <h3 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight tabular-nums mb-1">{totalMembros}</h3>
+                            <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-4">Total de Membros</p>
+                        </div>
+                        <div className="pt-3 border-t border-slate-100 dark:border-slate-800">
+                            <div className="flex justify-between text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1.5 tabular-nums">
+                                <span>Alunos EBD</span>
+                                <span className="text-indigo-600 dark:text-indigo-400">{totalAlunosEBD} ({totalMembros > 0 ? ((totalAlunosEBD/totalMembros)*100).toFixed(0) : 0}%)</span>
+                            </div>
+                            <div className="h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                                <div className="h-full bg-indigo-500 rounded-full transition-all duration-500" style={{width: `${totalMembros > 0 ? (totalAlunosEBD/totalMembros)*100 : 0}%`}}></div>
                             </div>
                         </div>
                     </div>
 
-                    <div className="glass-card p-6 rounded-[2rem] relative overflow-hidden group hover:scale-[1.02] transition-transform duration-300">
-                         <div className="absolute right-0 top-0 w-32 h-32 bg-rose-500/10 rounded-full blur-2xl -mr-10 -mt-10"></div>
-                         <div className="relative z-10">
+                    <div className="bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs hover:border-rose-300 dark:hover:border-rose-500/40 transition-all duration-200 flex flex-col justify-between">
+                        <div>
                             <div className="flex justify-between items-start mb-4">
-                                <div className="p-3 bg-rose-100 text-rose-600 rounded-2xl"><DollarSign size={24}/></div>
-                                <span className="bg-rose-100 text-rose-700 text-[10px] font-bold px-2 py-1 rounded-full uppercase">{despesasVencer.length} Pendentes</span>
+                                <div className="p-2.5 bg-rose-50 dark:bg-rose-500/15 text-rose-600 dark:text-rose-400 rounded-xl"><DollarSign size={22}/></div>
+                                <span className="text-[11px] font-semibold text-rose-600 dark:text-rose-400 tabular-nums">{despesasVencer.length} Pendentes</span>
                             </div>
-                            <h3 className="text-3xl font-black text-slate-800 mb-1">R$ {totalDespesasVencer.toFixed(2)}</h3>
-                            <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">A Vencer ({monthNames[currentMonth]})</p>
-                            <p className="text-[10px] text-rose-500 font-bold bg-rose-50 p-2 rounded-lg inline-block">
-                                 Próx: {despesasVencer[0] ? formatDateLocal(despesasVencer[0].data_vencimento) : 'Sem pendências'}
+                            <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight tabular-nums mb-1">R$ {totalDespesasVencer.toFixed(2)}</h3>
+                            <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-4">A Vencer ({monthNames[currentMonth]})</p>
+                        </div>
+                        <div className="pt-3 border-t border-slate-100 dark:border-slate-800">
+                            <p className="text-xs text-rose-600 dark:text-rose-400 font-semibold tabular-nums">
+                                Próx: {despesasVencer[0] ? formatDateLocal(despesasVencer[0].data_vencimento) : 'Sem pendências'}
                             </p>
-                         </div>
-                    </div>
-
-                    <div className="glass-card p-6 rounded-[2rem] relative overflow-hidden group hover:scale-[1.02] transition-transform duration-300">
-                        <div className="absolute right-0 top-0 w-32 h-32 bg-amber-500/10 rounded-full blur-2xl -mr-10 -mt-10"></div>
-                        <div className="relative z-10">
-                             <div className="flex justify-between items-start mb-4">
-                                <div className="p-3 bg-amber-100 text-amber-600 rounded-2xl"><Gift size={24}/></div>
-                            </div>
-                            <h3 className="text-4xl font-black text-slate-800 mb-1">{aniversariantes.length}</h3>
-                            <p className="text-xs font-bold text-slate-400 uppercase tracking-wider">Aniversariantes ({monthNames[currentMonth]})</p>
-                            <div className="mt-4 flex -space-x-2 overflow-hidden">
-                                 {aniversariantes.slice(0, 5).map((a, i) => (
-                                     <div key={i} className="w-8 h-8 rounded-full border-2 border-white bg-amber-200 flex items-center justify-center text-[10px] font-bold text-amber-800" title={`${a.nome} - Dia ${a.data_nascimento.split('-')[2]}`}>
-                                         {a.nome.charAt(0)}
-                                     </div>
-                                 ))}
-                                 {aniversariantes.length > 5 && <div className="w-8 h-8 rounded-full border-2 border-white bg-slate-100 flex items-center justify-center text-[10px] font-bold text-slate-50">+{aniversariantes.length-5}</div>}
-                            </div>
                         </div>
                     </div>
 
-                    <div className="glass-card p-6 rounded-[2rem] relative overflow-hidden group hover:scale-[1.02] transition-transform duration-300">
-                        <div className="absolute right-0 top-0 w-32 h-32 bg-emerald-500/10 rounded-full blur-2xl -mr-10 -mt-10"></div>
-                        <div className="relative z-10">
+                    <div className="bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs hover:border-amber-300 dark:hover:border-amber-500/40 transition-all duration-200 flex flex-col justify-between">
+                        <div>
                             <div className="flex justify-between items-start mb-4">
-                                <div className="p-3 bg-emerald-100 text-emerald-600 rounded-2xl"><Globe size={24}/></div>
+                                <div className="p-2.5 bg-amber-50 dark:bg-amber-500/15 text-amber-600 dark:text-amber-400 rounded-xl"><Gift size={22}/></div>
+                                <span className="text-[11px] font-semibold text-amber-600 dark:text-amber-400">{monthNames[currentMonth]}</span>
                             </div>
-                            <h3 className="text-4xl font-black text-slate-800 mb-1">{totalParticipantesCarnes}</h3>
-                            <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">Contribuintes Missões</p>
-                             <div className="bg-white/60 p-2 rounded-xl border border-white/50">
-                                <div className="flex justify-between text-[10px] font-bold text-slate-500 mb-1">
-                                    <span>Engajamento</span>
-                                    <span className="text-emerald-600">{totalMembros > 0 ? ((totalParticipantesCarnes/totalMembros)*100).toFixed(0) : 0}%</span>
+                            <h3 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight tabular-nums mb-1">{aniversariantes.length}</h3>
+                            <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">Aniversariantes ({monthNames[currentMonth]})</p>
+                        </div>
+                        <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex -space-x-2 overflow-hidden">
+                            {aniversariantes.slice(0, 5).map((a, i) => (
+                                <div key={i} className="w-8 h-8 rounded-full border-2 border-white dark:border-slate-900 bg-amber-100 dark:bg-amber-500/20 flex items-center justify-center text-[11px] font-bold text-amber-800 dark:text-amber-300" title={`${a.nome} - Dia ${a.data_nascimento.split('-')[2]}`}>
+                                    {a.nome.charAt(0)}
                                 </div>
-                                <div className="h-1.5 bg-slate-200 rounded-full overflow-hidden">
-                                    <div className="h-full bg-emerald-500" style={{width: `${totalMembros > 0 ? (totalParticipantesCarnes/totalMembros)*100 : 0}%`}}></div>
-                                </div>
+                            ))}
+                            {aniversariantes.length > 5 && <div className="w-8 h-8 rounded-full border-2 border-white dark:border-slate-900 bg-slate-200 dark:bg-slate-700 flex items-center justify-center text-[10px] font-bold text-slate-700 dark:text-slate-200 tabular-nums">+{aniversariantes.length-5}</div>}
+                        </div>
+                    </div>
+
+                    <div className="bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs hover:border-emerald-300 dark:hover:border-emerald-500/40 transition-all duration-200 flex flex-col justify-between">
+                        <div>
+                            <div className="flex justify-between items-start mb-4">
+                                <div className="p-2.5 bg-emerald-50 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 rounded-xl"><Globe size={22}/></div>
+                                <span className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">Missões</span>
+                            </div>
+                            <h3 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight tabular-nums mb-1">{totalParticipantesCarnes}</h3>
+                            <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-4">Contribuintes Missões</p>
+                        </div>
+                        <div className="pt-3 border-t border-slate-100 dark:border-slate-800">
+                            <div className="flex justify-between text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1.5 tabular-nums">
+                                <span>Engajamento</span>
+                                <span className="text-emerald-600 dark:text-emerald-400">{totalMembros > 0 ? ((totalParticipantesCarnes/totalMembros)*100).toFixed(0) : 0}%</span>
+                            </div>
+                            <div className="h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                                <div className="h-full bg-emerald-500 rounded-full transition-all duration-500" style={{width: `${totalMembros > 0 ? (totalParticipantesCarnes/totalMembros)*100 : 0}%`}}></div>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                    <div className="glass-modern p-6 rounded-[2.5rem] lg:col-span-2">
-                        <h3 className="font-bold text-lg text-slate-800 mb-6 flex items-center gap-2">
-                            <Activity size={20} className="text-indigo-600"/> Comparativo de Engajamento
-                        </h3>
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+                    <div className="bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs lg:col-span-2">
+                        <div className="flex items-center justify-between mb-6 pb-3 border-b border-slate-100 dark:border-slate-800">
+                            <h3 className="font-bold text-base sm:text-lg text-slate-900 dark:text-white flex items-center gap-2.5">
+                                <Activity size={19} className="text-indigo-600 dark:text-indigo-400"/> Comparativo de Engajamento
+                            </h3>
+                        </div>
                         <div className="h-64 w-full">
                             <ResponsiveContainer width="100%" height="100%">
                                 <BarChart data={dataEngajamento} layout="vertical" margin={{top: 5, right: 30, left: 40, bottom: 5}}>
-                                    <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="#e2e8f0"/>
+                                    <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="#cbd5e1" strokeOpacity={0.35}/>
                                     <XAxis type="number" hide/>
-                                    <YAxis dataKey="name" type="category" width={100} tick={{fontSize: 10, fontWeight: 'bold', fill: '#64748b'}} interval={0}/>
+                                    <YAxis dataKey="name" type="category" width={105} tick={{fontSize: 11, fontWeight: 600, fill: '#64748b'}} interval={0} axisLine={false} tickLine={false}/>
                                     <RechartsTooltip 
-                                        contentStyle={{backgroundColor: 'rgba(255, 255, 255, 0.9)', borderRadius: '12px', border: 'none', boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)'}}
-                                        cursor={{fill: 'transparent'}}
+                                        contentStyle={{backgroundColor: '#0f172a', color: '#f8fafc', borderRadius: '12px', border: '1px solid #334155', fontSize: '12px', boxShadow: '0 8px 20px -4px rgba(0, 0, 0, 0.25)'}}
+                                        itemStyle={{color: '#f8fafc', fontWeight: 600}}
+                                        labelStyle={{color: '#cbd5e1', fontWeight: 700, marginBottom: '2px'}}
+                                        cursor={{fill: 'rgba(99, 102, 241, 0.06)'}}
                                     />
-                                    <Bar dataKey="valor" radius={[0, 10, 10, 0]} barSize={25} animationDuration={1500}>
+                                    <Bar dataKey="valor" radius={[0, 8, 8, 0]} barSize={24} animationDuration={900}>
                                         {dataEngajamento.map((entry, index) => (
                                             <Cell key={`cell-${index}`} fill={entry.fill} />
                                         ))}
@@ -400,32 +404,34 @@ const DashboardModule = () => {
                         </div>
                     </div>
 
-                    <div className="glass-modern p-6 rounded-[2.5rem]">
-                        <h3 className="font-bold text-lg text-slate-800 mb-6 flex items-center gap-2">
-                            <Users size={20} className="text-blue-500"/> Faixa Etária
-                        </h3>
+                    <div className="bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs">
+                        <div className="flex items-center justify-between mb-6 pb-3 border-b border-slate-100 dark:border-slate-800">
+                            <h3 className="font-bold text-base sm:text-lg text-slate-900 dark:text-white flex items-center gap-2.5">
+                                <Users size={19} className="text-blue-500"/> Faixa Etária
+                            </h3>
+                        </div>
                         <div className="h-64 w-full relative">
                              <ResponsiveContainer width="100%" height="100%">
                                 <PieChart>
                                     <Pie 
                                         data={dataIdade} 
                                         cx="50%" 
-                                        cy="50%" 
-                                        innerRadius={50} 
+                                        cy="46%" 
+                                        innerRadius={52} 
                                         outerRadius={80} 
-                                        paddingAngle={5} 
+                                        paddingAngle={4} 
                                         dataKey="value"
                                     >
                                         {dataIdade.map((entry, index) => (
                                             <Cell key={`cell-${index}`} fill={entry.fill} />
                                         ))}
                                     </Pie>
-                                    <RechartsTooltip />
-                                    <Legend verticalAlign="bottom" height={36} iconType="circle" iconSize={8} wrapperStyle={{fontSize: '10px'}}/>
+                                    <RechartsTooltip contentStyle={{backgroundColor: '#0f172a', color: '#f8fafc', borderRadius: '12px', border: '1px solid #334155', fontSize: '12px'}} itemStyle={{color: '#f8fafc'}} />
+                                    <Legend verticalAlign="bottom" height={36} iconType="circle" iconSize={8} wrapperStyle={{fontSize: '11px'}}/>
                                 </PieChart>
                             </ResponsiveContainer>
-                            <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                                <span className="text-2xl font-black text-slate-300 opacity-50">{totalMembros}</span>
+                            <div className="absolute inset-0 pb-8 flex items-center justify-center pointer-events-none">
+                                <span className="text-2xl font-extrabold text-slate-400 dark:text-slate-500 tabular-nums">{totalMembros}</span>
                             </div>
                         </div>
                     </div>
@@ -433,36 +439,38 @@ const DashboardModule = () => {
 
                 {/* Evolução de Dízimos */}
                 {isPastorOrTesoureiro && (
-                    <div className="glass-modern p-6 rounded-[2.5rem]">
-                        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 mb-6">
+                    <div className="bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs">
+                        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-6 pb-4 border-b border-slate-100 dark:border-slate-800">
                             <div>
-                                <h3 className="font-bold text-lg text-slate-800 flex items-center gap-2">
-                                    <TrendingUp size={20} className="text-emerald-500" /> Evolução Mensal de Entradas de Dízimos
+                                <h3 className="font-bold text-base sm:text-lg text-slate-900 dark:text-white flex items-center gap-2.5">
+                                    <TrendingUp size={19} className="text-emerald-500" /> Evolução Mensal de Entradas de Dízimos
                                 </h3>
-                                <p className="text-xs text-slate-500 font-medium">Histórico acumulado mês a mês do ano de {currentYear}</p>
+                                <p className="text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5">Histórico acumulado mês a mês do ano de {currentYear}</p>
                             </div>
-                            <div className="bg-emerald-50 text-emerald-700 font-bold text-xs px-3 py-1.5 rounded-xl border border-emerald-100 flex items-center gap-1.5 shadow-sm">
-                                <DollarSign size={13} />
+                            <div className="bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-bold text-xs px-3.5 py-2 rounded-xl border border-emerald-200/70 dark:border-emerald-500/30 flex items-center gap-1.5 tabular-nums whitespace-nowrap shrink-0">
+                                <DollarSign size={14} />
                                 Total Geral: R$ {dizimosAnoCorrente.reduce((acc, curr) => acc + (parseFloat(curr.valor) || 0), 0).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                             </div>
                         </div>
                         <div className="h-72 w-full">
                             <ResponsiveContainer width="100%" height="100%">
-                                <AreaChart data={dataDizimosMensal} margin={{ top: 10, right: 30, left: 10, bottom: 0 }}>
+                                <AreaChart data={dataDizimosMensal} margin={{ top: 10, right: 20, left: 10, bottom: 0 }}>
                                     <defs>
                                         <linearGradient id="colorDizimos" x1="0" y1="0" x2="0" y2="1">
-                                            <stop offset="5%" stopColor="#10b981" stopOpacity={0.2}/>
+                                            <stop offset="5%" stopColor="#10b981" stopOpacity={0.22}/>
                                             <stop offset="95%" stopColor="#10b981" stopOpacity={0.0}/>
                                         </linearGradient>
                                     </defs>
-                                    <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f5f9" />
-                                    <XAxis dataKey="mes" tickLine={false} tick={{ fontSize: 11, fontWeight: 'bold', fill: '#64748b' }} axisLine={false} />
-                                    <YAxis tickLine={false} tickFormatter={(val) => `R$ ${val}`} tick={{ fontSize: 10, fontWeight: 'medium', fill: '#64748b' }} axisLine={false} />
+                                    <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#cbd5e1" strokeOpacity={0.35} />
+                                    <XAxis dataKey="mes" tickLine={false} tick={{ fontSize: 11, fontWeight: 600, fill: '#64748b' }} axisLine={false} />
+                                    <YAxis tickLine={false} tickFormatter={(val) => `R$ ${val}`} tick={{ fontSize: 11, fontWeight: 500, fill: '#64748b' }} axisLine={false} />
                                     <RechartsTooltip 
                                         formatter={(value: any) => [`R$ ${parseFloat(value).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`, 'Dízimos']}
-                                        contentStyle={{ backgroundColor: 'white', borderRadius: '16px', border: '1px solid #e2e8f0', boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.05)' }} 
+                                        contentStyle={{ backgroundColor: '#0f172a', color: '#f8fafc', borderRadius: '12px', border: '1px solid #334155', fontSize: '12px' }} 
+                                        itemStyle={{ color: '#34d399', fontWeight: 700 }}
+                                        labelStyle={{ color: '#cbd5e1', fontWeight: 700 }}
                                     />
-                                    <Area type="monotone" dataKey="Dízimos (R$)" stroke="#10b981" strokeWidth={3} fillOpacity={1} fill="url(#colorDizimos)" animationDuration={1600} />
+                                    <Area type="monotone" dataKey="Dízimos (R$)" stroke="#10b981" strokeWidth={2.5} fillOpacity={1} fill="url(#colorDizimos)" animationDuration={900} />
                                 </AreaChart>
                             </ResponsiveContainer>
                         </div>
@@ -470,17 +478,15 @@ const DashboardModule = () => {
                 )}
 
                 {/* NOVO ROW: Aniversariantes do Mês (Destaque Premium) & Estado Civil */}
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
                     {/* Widget Avançado de Aniversariantes */}
-                    <div className="glass-modern p-6 rounded-[2.5rem] lg:col-span-2 flex flex-col relative overflow-hidden">
-                        <div className="absolute right-0 top-0 w-48 h-48 bg-amber-500/5 rounded-full blur-3xl -mr-16 -mt-16 pointer-events-none"></div>
-                        
-                        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6 relative z-10">
+                    <div className="bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs lg:col-span-2 flex flex-col">
+                        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-5 pb-4 border-b border-slate-100 dark:border-slate-800">
                             <div>
-                                <h3 className="font-bold text-lg text-slate-800 flex items-center gap-2">
-                                    <Gift size={20} className="text-amber-500 animate-pulse" /> Aniversariantes do Mês
+                                <h3 className="font-bold text-base sm:text-lg text-slate-900 dark:text-white flex items-center gap-2.5">
+                                    <Gift size={19} className="text-amber-500" /> Aniversariantes do Mês
                                 </h3>
-                                <p className="text-xs text-slate-500 font-medium font-sans">Acompanhamento pastoral de comunhão e aniversário</p>
+                                <p className="text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5">Acompanhamento pastoral de comunhão e aniversário</p>
                             </div>
                             
                             <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
@@ -492,10 +498,10 @@ const DashboardModule = () => {
                                         placeholder="Buscar aniversariante..." 
                                         value={birthdaySearch}
                                         onChange={e => setBirthdaySearch(e.target.value)}
-                                        className="w-full sm:w-44 pl-9 pr-3 py-1.5 bg-slate-50 border border-slate-200 focus:border-indigo-400 focus:bg-white rounded-xl text-xs outline-none transition-all placeholder:text-slate-400"
+                                        className="w-full sm:w-48 pl-9 pr-7 py-2 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 focus:border-indigo-500 focus:bg-white dark:focus:bg-slate-800 rounded-xl text-xs text-slate-800 dark:text-slate-100 outline-none transition-all placeholder:text-slate-400"
                                     />
                                     {birthdaySearch && (
-                                        <button onClick={() => setBirthdaySearch('')} className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 font-bold text-xs">×</button>
+                                        <button onClick={() => setBirthdaySearch('')} className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 font-bold text-xs cursor-pointer">×</button>
                                     )}
                                 </div>
                                 
@@ -503,7 +509,7 @@ const DashboardModule = () => {
                                 <select 
                                     value={selectedBirthdayMonth} 
                                     onChange={e => setSelectedBirthdayMonth(parseInt(e.target.value))}
-                                    className="bg-white p-1.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-700 outline-none shadow-sm cursor-pointer"
+                                    className="bg-slate-50 dark:bg-slate-800/80 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 outline-none focus:border-indigo-500 cursor-pointer"
                                 >
                                     {monthNames.map((mName, idx) => (
                                         <option key={idx} value={idx}>{mName}</option>
@@ -513,9 +519,9 @@ const DashboardModule = () => {
                         </div>
 
                         {/* List/Grid of Birthday Members */}
-                        <div className="flex-1 overflow-y-auto custom-scrollbar pr-1 max-h-[19.5rem] relative z-10">
+                        <div className="flex-1 overflow-y-auto custom-scrollbar pr-1 max-h-[19.5rem]">
                             {filteredAniversariantes.length > 0 ? (
-                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                                     {filteredAniversariantes.map((m: any, index) => {
                                         const isToday = isBirthdayToday(m.data_nascimento);
                                         const parts = m.data_nascimento.split('-');
@@ -529,16 +535,16 @@ const DashboardModule = () => {
                                         return (
                                             <div 
                                                 key={m.id || index} 
-                                                className={`group/bcard p-3 rounded-2xl border transition-all duration-300 flex items-center justify-between gap-3 ${
+                                                className={`group/bcard p-3.5 rounded-xl border transition-all duration-200 flex items-center justify-between gap-3 ${
                                                     isToday 
-                                                        ? 'bg-amber-50/70 border-amber-305 shadow-[0_4px_12px_rgba(245,158,11,0.15)] ring-2 ring-amber-400/30' 
-                                                        : 'bg-white/60 border-slate-105 hover:border-slate-200 hover:bg-slate-50/50'
+                                                        ? 'bg-amber-50/70 dark:bg-amber-500/10 border-amber-300 dark:border-amber-500/40 ring-1 ring-amber-400/20' 
+                                                        : 'bg-slate-50/60 dark:bg-slate-800/40 border-slate-200/70 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700'
                                                 }`}
                                             >
-                                                <div className="flex items-center gap-3">
+                                                <div className="flex items-center gap-3 min-w-0">
                                                     {/* Profile picture */}
                                                     <div className="relative shrink-0">
-                                                        <div className="w-12 h-12 rounded-full overflow-hidden border border-slate-200 bg-slate-50 flex items-center justify-center transition-transform group-hover/bcard:scale-105 duration-300">
+                                                        <div className="w-11 h-11 rounded-full overflow-hidden border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 flex items-center justify-center">
                                                             {m.foto ? (
                                                                 <CachedImage 
                                                                     src={m.foto} 
@@ -546,37 +552,33 @@ const DashboardModule = () => {
                                                                     className="w-full h-full object-cover" 
                                                                 />
                                                             ) : (
-                                                                <div className={`w-full h-full flex items-center justify-center text-sm font-black uppercase ${getPastelBg(m.nome)}`}>
+                                                                <div className={`w-full h-full flex items-center justify-center text-sm font-bold uppercase ${getPastelBg(m.nome)}`}>
                                                                     {m.nome ? m.nome.charAt(0) : <User size={18} />}
                                                                 </div>
                                                             )}
                                                         </div>
                                                         {isToday && (
-                                                            <span className="absolute -top-1 -right-1 bg-amber-505 text-white rounded-full p-0.5 animate-bounce shadow-md" title="Aniversário é hoje!">
-                                                                🎈
+                                                            <span className="absolute -top-1 -right-1 bg-amber-500 text-white rounded-full w-5 h-5 flex items-center justify-center text-[10px] shadow-xs" title="Aniversário é hoje!">
+                                                                🎉
                                                             </span>
                                                         )}
                                                     </div>
 
                                                     {/* Text details */}
                                                     <div className="min-w-0">
-                                                        <h4 className="text-sm font-extrabold text-slate-800 tracking-tight truncate group-hover/bcard:text-indigo-600 transition-colors">
+                                                        <h4 className="text-sm font-bold text-slate-900 dark:text-slate-100 tracking-tight truncate group-hover/bcard:text-indigo-600 dark:group-hover/bcard:text-indigo-400 transition-colors">
                                                             {safeText(m.nome)}
                                                         </h4>
-                                                        <p className="text-[10px] uppercase font-bold text-slate-400 truncate tracking-wider">
+                                                        <p className="text-xs font-medium text-slate-500 dark:text-slate-400 truncate">
                                                             {safeText(m.cargo || 'Membro')}
                                                         </p>
-                                                        <div className="mt-1.5 flex items-center gap-1.5">
-                                                            <span className={`text-[10px] font-black tracking-wider uppercase px-2 py-0.5 rounded-full ${
-                                                                isToday 
-                                                                    ? 'bg-amber-500 text-white animate-pulse' 
-                                                                    : 'bg-indigo-50 text-indigo-700 border border-indigo-100'
-                                                            }`}>
+                                                        <div className="mt-1 flex items-center gap-2 text-[11px] font-semibold tabular-nums">
+                                                            <span className={isToday ? 'text-amber-700 dark:text-amber-300 font-bold' : 'text-indigo-600 dark:text-indigo-400'}>
                                                                 Dia {dayStr}/{monthStr}
                                                             </span>
                                                             {isToday && (
-                                                                <span className="text-[10px] font-black text-amber-605 uppercase tracking-widest animate-pulse">
-                                                                     Hoje! 🎉
+                                                                <span className="text-amber-600 dark:text-amber-400 font-bold">
+                                                                     · Hoje
                                                                 </span>
                                                             )}
                                                         </div>
@@ -592,22 +594,22 @@ const DashboardModule = () => {
                                                                     href={waUrl} 
                                                                     target="_blank" 
                                                                     rel="noopener noreferrer" 
-                                                                    className="p-2 text-emerald-600 hover:bg-emerald-50 rounded-xl transition-all duration-200 border border-transparent hover:border-emerald-200/50 hover:scale-105" 
+                                                                    className="p-2 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-500/15 rounded-lg transition-colors" 
                                                                     title="Mandar felicitações no WhatsApp"
                                                                 >
-                                                                    <MessageCircle size={15} />
+                                                                    <MessageCircle size={16} />
                                                                 </a>
                                                             )}
                                                             <a 
                                                                 href={`tel:${m.telefone}`} 
-                                                                className="p-2 text-indigo-600 hover:bg-indigo-50 rounded-xl transition-all duration-200 border border-transparent hover:border-indigo-200/50 hover:scale-105" 
+                                                                className="p-2 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-500/15 rounded-lg transition-colors" 
                                                                 title="Ligar para parabenizar"
                                                             >
-                                                                <Phone size={14} />
+                                                                <Phone size={15} />
                                                             </a>
                                                         </>
                                                     ) : (
-                                                        <span className="text-[10px] text-slate-300 italic px-2">Sem fone</span>
+                                                        <span className="text-[11px] text-slate-400 dark:text-slate-500 italic px-2">Sem fone</span>
                                                     )}
                                                 </div>
                                             </div>
@@ -616,11 +618,11 @@ const DashboardModule = () => {
                                 </div>
                             ) : (
                                 <div className="h-full flex flex-col items-center justify-center py-10 text-center">
-                                    <div className="w-16 h-16 bg-slate-50 border border-slate-100 rounded-full flex items-center justify-center mb-3">
-                                        <Award size={24} className="text-slate-300" />
+                                    <div className="w-14 h-14 bg-slate-100 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 rounded-2xl flex items-center justify-center mb-3">
+                                        <Award size={22} className="text-slate-400" />
                                     </div>
-                                    <p className="text-sm font-bold text-slate-500">Nenhum aniversariante encontrado</p>
-                                    <p className="text-xs text-slate-400 mt-1 max-w-sm">
+                                    <p className="text-sm font-bold text-slate-700 dark:text-slate-300">Nenhum aniversariante encontrado</p>
+                                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-sm">
                                         Nenhum membro faz aniversário em {monthNames[selectedBirthdayMonth]} {birthdaySearch && `contendo "${birthdaySearch}"`}.
                                     </p>
                                 </div>
@@ -629,31 +631,31 @@ const DashboardModule = () => {
                     </div>
 
                     {/* Estado Civil Card */}
-                    <div className="glass-modern p-6 rounded-[2.5rem] flex flex-col justify-between">
-                         <div>
-                             <h3 className="font-bold text-lg text-slate-800 mb-6 flex items-center gap-2">
-                                <Heart size={20} className="text-pink-500"/> Estado Civil
+                    <div className="bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col justify-between">
+                         <div className="pb-3 border-b border-slate-100 dark:border-slate-800 mb-4">
+                             <h3 className="font-bold text-base sm:text-lg text-slate-900 dark:text-white flex items-center gap-2.5">
+                                <Heart size={19} className="text-pink-500"/> Estado Civil
                              </h3>
-                             <p className="text-xs text-slate-500 font-medium mb-4">Mapeamento conjugal e demográfico para aconselhamento e cursos de casais</p>
+                             <p className="text-xs text-slate-500 dark:text-slate-400 font-medium mt-1">Mapeamento conjugal e demográfico para aconselhamento e cursos de casais</p>
                          </div>
-                         <div className="h-48 w-full">
+                         <div className="h-52 w-full">
                               <ResponsiveContainer width="100%" height="100%">
                                  <PieChart>
                                      <Pie 
                                          data={dataEstadoCivil} 
                                          cx="50%" 
-                                         cy="50%" 
-                                         innerRadius={40} 
+                                         cy="45%" 
+                                         innerRadius={42} 
                                          outerRadius={70} 
-                                         paddingAngle={5} 
+                                         paddingAngle={4} 
                                          dataKey="value"
                                      >
                                          {dataEstadoCivil.map((entry, index) => (
                                              <Cell key={`cell-${index}`} fill={entry.fill} />
                                          ))}
                                      </Pie>
-                                     <RechartsTooltip />
-                                     <Legend layout="horizontal" verticalAlign="bottom" align="center" iconType="circle" iconSize={8} wrapperStyle={{fontSize: '10px'}}/>
+                                     <RechartsTooltip contentStyle={{backgroundColor: '#0f172a', color: '#f8fafc', borderRadius: '12px', border: '1px solid #334155', fontSize: '12px'}} itemStyle={{color: '#f8fafc'}} />
+                                     <Legend layout="horizontal" verticalAlign="bottom" align="center" iconType="circle" iconSize={8} wrapperStyle={{fontSize: '11px'}}/>
                                  </PieChart>
                              </ResponsiveContainer>
                          </div>
@@ -661,54 +663,56 @@ const DashboardModule = () => {
                 </div>
 
                 {/* Agenda & Tarefas (Expansão do Rodapé do Dashboard) */}
-                <div className="glass-modern p-6 rounded-[2.5rem] flex flex-col">
-                    <h3 className="font-bold text-lg text-slate-800 mb-4 flex items-center gap-2">
-                        <Calendar size={20} className="text-indigo-600"/> Agenda & Tarefas ({monthNames[currentMonth]} {currentYear})
-                    </h3>
-                    <p className="text-xs text-slate-500 font-medium mb-6">Controle integrado de compromissos administrativos e escala litúrgica da congregação</p>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <div className="bg-white/40 rounded-2xl p-5 border border-white/50 overflow-y-auto custom-scrollbar max-h-72">
-                            <h4 className="text-xs font-bold text-slate-400 uppercase mb-4 sticky top-0 bg-white/0 backdrop-blur-sm">Eventos Confirmados / Atividades Litúrgicas</h4>
+                <div className="bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col">
+                    <div className="pb-4 border-b border-slate-100 dark:border-slate-800 mb-5">
+                        <h3 className="font-bold text-base sm:text-lg text-slate-900 dark:text-white flex items-center gap-2.5">
+                            <Calendar size={19} className="text-indigo-600 dark:text-indigo-400"/> Agenda & Tarefas ({monthNames[currentMonth]} {currentYear})
+                        </h3>
+                        <p className="text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5">Controle integrado de compromissos administrativos e escala litúrgica da congregação</p>
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div className="bg-slate-50/70 dark:bg-slate-800/40 rounded-xl p-4 sm:p-5 border border-slate-200/70 dark:border-slate-800 overflow-y-auto custom-scrollbar max-h-72">
+                            <h4 className="text-xs font-bold text-slate-500 dark:text-slate-400 mb-4 pb-2 border-b border-slate-200/60 dark:border-slate-700/60">Eventos Confirmados / Atividades Litúrgicas</h4>
                             {agendaMes.length > 0 ? (
-                                <div className="space-y-4">
+                                <div className="space-y-3">
                                     {agendaMes.map((evt, i) => (
-                                        <div key={i} className="flex gap-4 items-center p-2 hover:bg-white/30 rounded-xl transition-all">
-                                            <div className="bg-indigo-100 text-indigo-700 w-11 h-11 rounded-2xl flex flex-col items-center justify-center leading-none shrink-0 border border-indigo-200/50 shadow-sm">
-                                                <span className="text-[9px] font-black uppercase tracking-wider">{monthNames[currentMonth].slice(0,3)}</span>
-                                                <span className="text-base font-black">{evt.data.split('-')[2]}</span>
+                                        <div key={i} className="flex gap-3.5 items-center p-2.5 hover:bg-white dark:hover:bg-slate-800/80 rounded-xl transition-colors">
+                                            <div className="bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 w-11 h-11 rounded-xl flex flex-col items-center justify-center leading-none shrink-0 border border-indigo-200/60 dark:border-indigo-500/30 tabular-nums">
+                                                <span className="text-[10px] font-bold uppercase">{monthNames[currentMonth].slice(0,3)}</span>
+                                                <span className="text-base font-extrabold">{evt.data.split('-')[2]}</span>
                                             </div>
                                             <div className="min-w-0 flex-1">
-                                                <p className="text-sm font-bold text-slate-800 truncate">{evt.titulo}</p>
-                                                <p className="text-xs text-slate-500 font-medium mt-0.5 truncate">{evt.hora} • {evt.local}</p>
+                                                <p className="text-sm font-bold text-slate-800 dark:text-slate-100 truncate">{evt.titulo}</p>
+                                                <p className="text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5 truncate tabular-nums">{evt.hora} · {evt.local}</p>
                                             </div>
                                         </div>
                                     ))}
                                 </div>
                             ) : (
-                                <div className="text-center py-6">
-                                    <p className="text-xs text-slate-400 italic">Nenhum evento este mês.</p>
+                                <div className="text-center py-8">
+                                    <p className="text-xs text-slate-400 dark:text-slate-500">Nenhum evento este mês.</p>
                                 </div>
                             )}
                         </div>
-                        <div className="bg-white/40 rounded-2xl p-5 border border-white/50 overflow-y-auto custom-scrollbar max-h-72">
-                            <h4 className="text-xs font-bold text-slate-400 uppercase mb-4 sticky top-0 bg-white/0 backdrop-blur-sm">Tarefas de Gestão Obreira e Administrativas</h4>
+                        <div className="bg-slate-50/70 dark:bg-slate-800/40 rounded-xl p-4 sm:p-5 border border-slate-200/70 dark:border-slate-800 overflow-y-auto custom-scrollbar max-h-72">
+                            <h4 className="text-xs font-bold text-slate-500 dark:text-slate-400 mb-4 pb-2 border-b border-slate-200/60 dark:border-slate-700/60">Tarefas de Gestão Obreira e Administrativas</h4>
                             {tarefasMes.length > 0 ? (
                                 <div className="space-y-3">
                                     {tarefasMes.map((task, i) => (
-                                        <div key={i} className="flex gap-3 items-start border-l-2 border-slate-300 hover:border-indigo-500 pl-4 py-1.5 transition-all">
-                                            <div className="flex-1">
-                                                <p className="text-sm font-bold text-slate-800">{task.descricao}</p>
-                                                <p className="text-[10px] text-slate-500 font-medium mt-1">
-                                                    <span className={`uppercase font-bold tracking-widest ${task.status === 'Concluido' ? 'text-emerald-500 bg-emerald-50 px-2 py-0.5 rounded-md' : 'text-amber-500 bg-amber-50 px-2 py-0.5 rounded-md'}`}>{task.status}</span>
-                                                    {task.data && ` • ${formatDateLocal(task.data)}`}
+                                        <div key={i} className="flex gap-3 items-start p-2.5 rounded-xl bg-white dark:bg-slate-900/70 border border-slate-200/60 dark:border-slate-800 transition-colors">
+                                            <div className="flex-1 min-w-0">
+                                                <p className="text-sm font-bold text-slate-800 dark:text-slate-100">{task.descricao}</p>
+                                                <p className="text-xs text-slate-500 dark:text-slate-400 font-medium mt-1 flex items-center gap-2 tabular-nums">
+                                                    <span className={`font-semibold ${task.status === 'Concluido' ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400'}`}>{task.status}</span>
+                                                    {task.data && <span>· {formatDateLocal(task.data)}</span>}
                                                 </p>
                                             </div>
                                         </div>
                                     ))}
                                 </div>
                             ) : (
-                                <div className="text-center py-6">
-                                    <p className="text-xs text-slate-400 italic">Nenhuma tarefa este mês.</p>
+                                <div className="text-center py-8">
+                                    <p className="text-xs text-slate-400 dark:text-slate-500">Nenhuma tarefa este mês.</p>
                                 </div>
                             )}
                         </div>

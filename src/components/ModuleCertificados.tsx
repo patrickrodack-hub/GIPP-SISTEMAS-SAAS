@@ -220,60 +220,104 @@ export const ModuleCertificados = () => {
                (c.tipo || '').toLowerCase().includes(q);
     });
 
+    const typeColorMap: Record<string, { iconBg: string; activeBg: string; activeBorder: string }> = {
+        blue: {
+            iconBg: 'bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 border-blue-200/70 dark:border-blue-800/60',
+            activeBg: 'bg-blue-600 text-white border-blue-600',
+            activeBorder: 'bg-blue-50/70 dark:bg-blue-950/30 border-blue-500/80 dark:border-blue-500/70',
+        },
+        rose: {
+            iconBg: 'bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 border-rose-200/70 dark:border-rose-800/60',
+            activeBg: 'bg-rose-600 text-white border-rose-600',
+            activeBorder: 'bg-rose-50/70 dark:bg-rose-950/30 border-rose-500/80 dark:border-rose-500/70',
+        },
+        amber: {
+            iconBg: 'bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 border-amber-200/70 dark:border-amber-800/60',
+            activeBg: 'bg-amber-600 text-white border-amber-600',
+            activeBorder: 'bg-amber-50/70 dark:bg-amber-950/30 border-amber-500/80 dark:border-amber-500/70',
+        },
+        pink: {
+            iconBg: 'bg-pink-50 dark:bg-pink-950/40 text-pink-600 dark:text-pink-400 border-pink-200/70 dark:border-pink-800/60',
+            activeBg: 'bg-pink-600 text-white border-pink-600',
+            activeBorder: 'bg-pink-50/70 dark:bg-pink-950/30 border-pink-500/80 dark:border-pink-500/70',
+        },
+        indigo: {
+            iconBg: 'bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400 border-indigo-200/70 dark:border-indigo-800/60',
+            activeBg: 'bg-indigo-600 text-white border-indigo-600',
+            activeBorder: 'bg-indigo-50/70 dark:bg-indigo-950/30 border-indigo-500/80 dark:border-indigo-500/70',
+        },
+        emerald: {
+            iconBg: 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 border-emerald-200/70 dark:border-emerald-800/60',
+            activeBg: 'bg-emerald-600 text-white border-emerald-600',
+            activeBorder: 'bg-emerald-50/70 dark:bg-emerald-950/30 border-emerald-500/80 dark:border-emerald-500/70',
+        },
+        purple: {
+            iconBg: 'bg-purple-50 dark:bg-purple-950/40 text-purple-600 dark:text-purple-400 border-purple-200/70 dark:border-purple-800/60',
+            activeBg: 'bg-purple-600 text-white border-purple-600',
+            activeBorder: 'bg-purple-50/70 dark:bg-purple-950/30 border-purple-500/80 dark:border-purple-500/70',
+        },
+    };
+
     return (
         <div className="h-full flex flex-col space-y-5 animate-entrance">
             {/* Top Header */}
-            <div className="flex flex-wrap gap-4 justify-between items-center bg-white dark:bg-slate-900 p-5 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xs">
+            <div className="flex flex-wrap gap-4 justify-between items-center bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs">
                 <div className="flex items-center gap-4">
-                    <div className="p-3.5 bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 rounded-2xl shadow-xs border border-amber-100 dark:border-amber-900/60">
-                        <Award size={28}/>
+                    <div className="w-12 h-12 rounded-xl bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 border border-amber-200/70 dark:border-amber-900/60 flex items-center justify-center shrink-0">
+                        <Award size={24} />
                     </div>
                     <div>
-                        <h2 className="text-2xl font-black text-slate-800 dark:text-white tracking-tight">Emissão & Validação de Certificados</h2>
-                        <p className="text-xs text-slate-500 dark:text-slate-400 font-bold mt-0.5 uppercase tracking-wider">
-                            Formatos A4 com Selo Oficial, QR Code e Hash de Autenticidade Digital
+                        <h2 className="text-2xl font-bold text-slate-900 dark:text-slate-100 tracking-tight">Emissão & Validação de Certificados</h2>
+                        <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                            Formatos A4 com selo oficial, QR Code e hash de autenticidade digital
                         </p>
                     </div>
                 </div>
 
-                {/* Tabs */}
-                <div className="flex items-center bg-slate-100 dark:bg-slate-800 p-1.5 rounded-2xl border border-slate-200 dark:border-slate-700">
+                {/* Segmented Tabs */}
+                <div className="bg-slate-100/90 dark:bg-slate-800/80 p-1.5 rounded-2xl flex overflow-x-auto custom-scrollbar gap-1.5 border border-slate-200/80 dark:border-slate-700/80">
                     <button
                         onClick={() => setViewTab('emitir')}
-                        className={`px-4 py-2 rounded-xl text-xs font-black uppercase transition-all cursor-pointer ${viewTab === 'emitir' ? 'bg-white dark:bg-slate-900 text-indigo-700 dark:text-indigo-400 shadow-xs' : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'}`}
+                        className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-2 whitespace-nowrap shrink-0 ${viewTab === 'emitir' ? 'bg-white dark:bg-slate-900 text-indigo-700 dark:text-indigo-300 shadow-xs border border-slate-200/80 dark:border-slate-700' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 border border-transparent'}`}
                     >
-                        ✨ Emitir Novo
+                        <Sparkles size={14} /> Emitir Novo
                     </button>
                     <button
                         onClick={() => setViewTab('historico')}
-                        className={`px-4 py-2 rounded-xl text-xs font-black uppercase transition-all cursor-pointer ${viewTab === 'historico' ? 'bg-white dark:bg-slate-900 text-indigo-700 dark:text-indigo-400 shadow-xs' : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'}`}
+                        className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-2 whitespace-nowrap shrink-0 ${viewTab === 'historico' ? 'bg-white dark:bg-slate-900 text-indigo-700 dark:text-indigo-300 shadow-xs border border-slate-200/80 dark:border-slate-700' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 border border-transparent'}`}
                     >
-                        📋 Histórico & Validação
+                        <FileText size={14} /> Histórico & Validação
+                        {(db.certificados_emitidos || []).length > 0 && (
+                            <span className="ml-0.5 px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-slate-200/80 dark:bg-slate-700 text-slate-700 dark:text-slate-200 tabular-nums">
+                                {(db.certificados_emitidos || []).length}
+                            </span>
+                        )}
                     </button>
                 </div>
             </div>
 
             {viewTab === 'emitir' ? (
-                <div className="flex-1 flex flex-col lg:flex-row gap-6 overflow-hidden min-h-[500px]">
+                <div className="flex-1 flex flex-col lg:flex-row gap-5 overflow-hidden min-h-[500px]">
                     {/* Lado Esquerdo: Seleção do Modelo */}
-                    <div className="w-full lg:w-1/3 flex flex-col gap-3 overflow-y-auto custom-scrollbar pr-1">
-                        <h3 className="font-black text-slate-700 dark:text-slate-300 uppercase tracking-widest text-xs mb-1">
+                    <div className="w-full lg:w-1/3 flex flex-col gap-2.5 overflow-y-auto custom-scrollbar pr-1">
+                        <h3 className="font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider text-[11px] px-1 mb-0.5">
                             1. Escolha o Tipo de Certificado
                         </h3>
                         {certTypes.map(c => {
                             const isSelected = selectedType === c.id;
+                            const palette = typeColorMap[c.color] || typeColorMap.indigo;
                             return (
-                                <button 
-                                    key={c.id} 
-                                    onClick={() => setSelectedType(c.id)} 
-                                    className={`flex items-start gap-4 p-4 rounded-2xl border transition-all text-left group cursor-pointer ${isSelected ? 'bg-indigo-50/80 dark:bg-indigo-950/40 border-indigo-500 shadow-sm' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:border-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60'}`}
+                                <button
+                                    key={c.id}
+                                    onClick={() => setSelectedType(c.id)}
+                                    className={`flex items-start gap-3.5 p-3.5 rounded-2xl border transition-all text-left group cursor-pointer ${isSelected ? `${palette.activeBorder} shadow-xs` : 'bg-white dark:bg-slate-900 border-slate-200/80 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 hover:bg-slate-50/70 dark:hover:bg-slate-800/60'}`}
                                 >
-                                    <div className={`p-3 rounded-xl transition-colors shrink-0 ${isSelected ? 'bg-indigo-600 text-white shadow-xs' : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 group-hover:bg-indigo-100 dark:group-hover:bg-indigo-900/60 group-hover:text-indigo-600'}`}>
-                                        <c.icon size={20} />
+                                    <div className={`w-10 h-10 rounded-xl border flex items-center justify-center transition-colors shrink-0 ${isSelected ? palette.activeBg : palette.iconBg}`}>
+                                        <c.icon size={18} />
                                     </div>
-                                    <div>
-                                        <span className={`block font-black text-sm mb-0.5 ${isSelected ? 'text-indigo-950 dark:text-indigo-300' : 'text-slate-800 dark:text-slate-200'}`}>{c.label}</span>
-                                        <span className="block text-[11px] font-medium text-slate-500 dark:text-slate-400 leading-tight">{c.desc}</span>
+                                    <div className="min-w-0">
+                                        <span className={`block font-bold text-sm mb-0.5 truncate ${isSelected ? 'text-slate-900 dark:text-white' : 'text-slate-800 dark:text-slate-200'}`}>{c.label}</span>
+                                        <span className="block text-[11px] font-medium text-slate-500 dark:text-slate-400 leading-snug">{c.desc}</span>
                                     </div>
                                 </button>
                             );
@@ -281,28 +325,30 @@ export const ModuleCertificados = () => {
                     </div>
 
                     {/* Lado Direito: Formulário de Preenchimento */}
-                    <div className="flex-1 bg-white dark:bg-slate-900 rounded-3xl shadow-xs border border-slate-200 dark:border-slate-800 overflow-y-auto custom-scrollbar flex flex-col relative">
+                    <div className="flex-1 bg-white dark:bg-slate-900 rounded-2xl shadow-xs border border-slate-200/80 dark:border-slate-800 overflow-y-auto custom-scrollbar flex flex-col relative">
                         {!selectedType ? (
-                            <div className="flex flex-col items-center justify-center h-full text-slate-400 p-10 text-center opacity-60">
-                                <Stamp size={64} className="mb-6 text-slate-300"/>
-                                <h3 className="text-xl font-bold text-slate-600 mb-2">Nenhum modelo selecionado</h3>
-                                <p className="text-sm">Escolha uma das opções no painel lateral para preencher os dados e gerar o documento com QR Code.</p>
+                            <div className="flex flex-col items-center justify-center h-full text-slate-400 dark:text-slate-500 p-10 text-center">
+                                <div className="w-16 h-16 rounded-2xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center mb-4">
+                                    <Stamp size={32} className="text-slate-400 dark:text-slate-500" />
+                                </div>
+                                <h3 className="text-lg font-bold text-slate-700 dark:text-slate-300 mb-1.5">Nenhum modelo selecionado</h3>
+                                <p className="text-sm text-slate-500 dark:text-slate-400 max-w-md">Escolha uma das opções no painel lateral para preencher os dados e gerar o documento com QR Code.</p>
                             </div>
                         ) : (
                             <div className="flex-1 flex flex-col">
-                                <div className="p-6 border-b border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40 flex flex-wrap justify-between items-center gap-3">
-                                    <h3 className="font-black text-slate-800 dark:text-white text-base flex items-center gap-2">
-                                        <Edit size={18} className="text-indigo-600 dark:text-indigo-400"/> 
+                                <div className="px-6 py-4 border-b border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex flex-wrap justify-between items-center gap-3">
+                                    <h3 className="font-bold text-slate-900 dark:text-slate-100 text-base flex items-center gap-2">
+                                        <Edit size={17} className="text-indigo-600 dark:text-indigo-400" />
                                         Preencher Dados: {certTypes.find(c => c.id === selectedType)?.label}
                                     </h3>
-                                    <span className="text-[10px] font-black uppercase tracking-wider text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/50 px-2.5 py-1 rounded-full border border-emerald-200 dark:border-emerald-800">
-                                        ✓ Validação QR Automática Ativada
+                                    <span className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/50 px-2.5 py-1 rounded-lg border border-emerald-200/80 dark:border-emerald-800/80 flex items-center gap-1.5">
+                                        <CheckCircle size={13} /> Validação QR Automática Ativada
                                     </span>
                                 </div>
-                                
-                                <div className="p-6 flex-1 space-y-6">
+
+                                <div className="p-6 flex-1 space-y-5">
                                     {/* Bloco Comum: Data do Evento e Pastor Celebrante */}
-                                    <div className="p-4 bg-slate-50/80 dark:bg-slate-800/50 rounded-2xl border border-slate-200 dark:border-slate-700 grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div className="p-4 bg-slate-50/80 dark:bg-slate-800/50 rounded-xl border border-slate-200/80 dark:border-slate-700/80 grid grid-cols-1 md:grid-cols-2 gap-4">
                                         <FormInput 
                                             label="Data Oficial do Certificado / Ato" 
                                             type="date" 
@@ -322,7 +368,7 @@ export const ModuleCertificados = () => {
 
                                     {/* Batismo nas Águas */}
                                     {selectedType === 'cert_batismo' && (
-                                        <div className="bg-blue-50/40 dark:bg-blue-950/20 p-5 rounded-2xl border border-blue-200 dark:border-blue-900 space-y-4">
+                                        <div className="bg-blue-50/40 dark:bg-blue-950/20 p-5 rounded-xl border border-blue-200/80 dark:border-blue-900/70 space-y-4">
                                             <div className="flex items-center gap-2 text-blue-900 dark:text-blue-300 font-bold text-xs uppercase tracking-wider">
                                                 <Droplets size={16} /> Identificação do Batizado
                                             </div>
@@ -350,11 +396,11 @@ export const ModuleCertificados = () => {
                                             </div>
 
                                             {/* Dados Eclesiásticos do Livro de Batismo */}
-                                            <div className="pt-2 border-t border-blue-200/60 dark:border-blue-900/60">
-                                                <p className="text-[11px] font-bold text-blue-800 dark:text-blue-400 mb-2 uppercase tracking-wider">
+                                            <div className="pt-3 border-t border-blue-200/60 dark:border-blue-900/60">
+                                                <p className="text-[11px] font-bold text-blue-800 dark:text-blue-400 mb-2.5 uppercase tracking-wider">
                                                     Registro no Livro de Batismos (Opcional)
                                                 </p>
-                                                <div className="grid grid-cols-3 gap-3">
+                                                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                                                     <FormInput label="Livro Nº" value={certData.livro} onChange={(v: string) => setCertData({...certData, livro: v})} placeholder="Ex: 03" />
                                                     <FormInput label="Folha Nº" value={certData.folha} onChange={(v: string) => setCertData({...certData, folha: v})} placeholder="Ex: 45" />
                                                     <FormInput label="Termo / Assento" value={certData.termo} onChange={(v: string) => setCertData({...certData, termo: v})} placeholder="Ex: 112" />
@@ -365,7 +411,7 @@ export const ModuleCertificados = () => {
 
                                     {/* Consagração Ministerial */}
                                     {selectedType === 'cert_consagracao' && (
-                                        <div className="bg-rose-50/40 dark:bg-rose-950/20 p-5 rounded-2xl border border-rose-200 dark:border-rose-900 space-y-4">
+                                        <div className="bg-rose-50/40 dark:bg-rose-950/20 p-5 rounded-xl border border-rose-200/80 dark:border-rose-900/70 space-y-4">
                                             <div className="flex items-center gap-2 text-rose-900 dark:text-rose-300 font-bold text-xs uppercase tracking-wider">
                                                 <Award size={16} /> Identificação do Obreiro(a) & Ministério
                                             </div>
@@ -420,7 +466,7 @@ export const ModuleCertificados = () => {
 
                                     {/* Apresentação de Criança */}
                                     {selectedType === 'cert_crianca' && (
-                                        <div className="bg-amber-50/40 dark:bg-amber-950/20 p-5 rounded-2xl border border-amber-200 dark:border-amber-900 space-y-4">
+                                        <div className="bg-amber-50/40 dark:bg-amber-950/20 p-5 rounded-xl border border-amber-200/80 dark:border-amber-900/70 space-y-4">
                                             <div className="flex items-center gap-2 text-amber-900 dark:text-amber-300 font-bold text-xs uppercase tracking-wider">
                                                 <Baby size={16} /> Dados da Criança e Filiação
                                             </div>
@@ -466,7 +512,7 @@ export const ModuleCertificados = () => {
 
                                     {/* Casamento Religioso */}
                                     {selectedType === 'cert_casamento' && (
-                                        <div className="bg-pink-50/40 dark:bg-pink-950/20 p-5 rounded-2xl border border-pink-200 dark:border-pink-900 space-y-4">
+                                        <div className="bg-pink-50/40 dark:bg-pink-950/20 p-5 rounded-xl border border-pink-200/80 dark:border-pink-900/70 space-y-4">
                                             <div className="flex items-center gap-2 text-pink-900 dark:text-pink-300 font-bold text-xs uppercase tracking-wider">
                                                 <Heart size={16} /> Identificação dos Noivos
                                             </div>
@@ -521,7 +567,7 @@ export const ModuleCertificados = () => {
 
                                     {/* Conclusão de Curso / Teologia */}
                                     {selectedType === 'cert_curso' && (
-                                        <div className="bg-indigo-50/40 dark:bg-indigo-950/20 p-5 rounded-2xl border border-indigo-200 dark:border-indigo-900 space-y-4">
+                                        <div className="bg-indigo-50/40 dark:bg-indigo-950/20 p-5 rounded-xl border border-indigo-200/80 dark:border-indigo-900/70 space-y-4">
                                             <div className="flex items-center gap-2 text-indigo-900 dark:text-indigo-300 font-bold text-xs uppercase tracking-wider">
                                                 <Book size={16} /> Identificação do Aluno & Curso
                                             </div>
@@ -567,7 +613,7 @@ export const ModuleCertificados = () => {
 
                                     {/* Participação em Evento */}
                                     {selectedType === 'cert_evento' && (
-                                        <div className="bg-emerald-50/40 dark:bg-emerald-950/20 p-5 rounded-2xl border border-emerald-200 dark:border-emerald-900 space-y-4">
+                                        <div className="bg-emerald-50/40 dark:bg-emerald-950/20 p-5 rounded-xl border border-emerald-200/80 dark:border-emerald-900/70 space-y-4">
                                             <div className="flex items-center gap-2 text-emerald-900 dark:text-emerald-300 font-bold text-xs uppercase tracking-wider">
                                                 <Megaphone size={16} /> Dados do Participante e Evento
                                             </div>
@@ -623,7 +669,7 @@ export const ModuleCertificados = () => {
 
                                     {/* EBD */}
                                     {selectedType === 'cert_ebd' && (
-                                        <div className="bg-purple-50/40 dark:bg-purple-950/20 p-5 rounded-2xl border border-purple-200 dark:border-purple-900 space-y-4">
+                                        <div className="bg-purple-50/40 dark:bg-purple-950/20 p-5 rounded-xl border border-purple-200/80 dark:border-purple-900/70 space-y-4">
                                             <div className="flex items-center gap-2 text-purple-900 dark:text-purple-300 font-bold text-xs uppercase tracking-wider">
                                                 <GraduationCap size={16} /> Escola Bíblica Dominical
                                             </div>
@@ -695,22 +741,22 @@ export const ModuleCertificados = () => {
                                     )}
 
                                     {/* Digital Authenticity Explanation Banner */}
-                                    <div className="bg-slate-50 dark:bg-slate-800 p-4 rounded-2xl border border-slate-200 dark:border-slate-700 flex items-center justify-between text-xs">
-                                        <div className="flex items-center gap-3">
-                                            <ShieldCheck size={24} className="text-indigo-600 dark:text-indigo-400" />
-                                            <div>
-                                                <strong className="text-slate-800 dark:text-white block">Selo de Autenticidade Criptográfica</strong>
-                                                <span className="text-slate-500 dark:text-slate-400 text-[11px]">
-                                                    O documento é gerado em alta definição com QR Code dinâmico rastreável e código alfanumérico único para conferência pública.
-                                                </span>
-                                            </div>
+                                    <div className="bg-slate-50/80 dark:bg-slate-800/60 p-4 rounded-xl border border-slate-200/80 dark:border-slate-700/80 flex items-center gap-3.5 text-xs">
+                                        <div className="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 border border-indigo-200/70 dark:border-indigo-800/60 flex items-center justify-center shrink-0">
+                                            <ShieldCheck size={20} />
+                                        </div>
+                                        <div>
+                                            <strong className="text-slate-900 dark:text-slate-100 block font-semibold">Selo de Autenticidade Criptográfica</strong>
+                                            <span className="text-slate-500 dark:text-slate-400 text-[11px] leading-relaxed">
+                                                O documento é gerado em alta definição com QR Code dinâmico rastreável e código alfanumérico único para conferência pública.
+                                            </span>
                                         </div>
                                     </div>
                                 </div>
 
-                                <div className="p-6 border-t border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60 shrink-0">
-                                    <Button onClick={handlePrint} variant="primary" className="w-full py-4 text-sm font-black uppercase tracking-wider shadow-lg shadow-indigo-600/20 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl cursor-pointer flex items-center justify-center gap-2">
-                                        <Printer size={18}/> Gerar e Visualizar Certificado Oficial (PDF / Impressão)
+                                <div className="px-6 py-4 border-t border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 shrink-0">
+                                    <Button onClick={handlePrint} variant="primary" className="w-full py-3.5 text-xs font-bold uppercase tracking-wider shadow-xs bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl cursor-pointer flex items-center justify-center gap-2">
+                                        <Printer size={17} /> Gerar e Visualizar Certificado Oficial (PDF / Impressão)
                                     </Button>
                                 </div>
                             </div>
@@ -719,50 +765,50 @@ export const ModuleCertificados = () => {
                 </div>
             ) : (
                 /* Aba Histórico de Certificados Emitidos */
-                <div className="flex-1 bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col space-y-4 overflow-hidden">
-                    <div className="flex flex-wrap justify-between items-center gap-4 pb-3 border-b border-slate-100 dark:border-slate-800">
+                <div className="flex-1 bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col space-y-4 overflow-hidden">
+                    <div className="flex flex-wrap justify-between items-center gap-4 pb-4 border-b border-slate-200/80 dark:border-slate-800">
                         <div className="relative w-full sm:w-80">
-                            <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                            <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
                             <input
                                 type="text"
                                 placeholder="Buscar por titular, código ou tipo..."
                                 value={searchTerm}
                                 onChange={e => setSearchTerm(e.target.value)}
-                                className="w-full pl-9 pr-3 py-2 bg-slate-50 dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 outline-none focus:ring-2 focus:ring-indigo-500/20"
+                                className="w-full pl-9 pr-3.5 py-2.5 bg-slate-50/80 dark:bg-slate-800/80 focus:bg-white dark:focus:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-800 dark:text-slate-100 placeholder:text-slate-400 outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all"
                             />
                         </div>
-                        <span className="text-xs font-black text-slate-500 dark:text-slate-400 uppercase tracking-wider">
-                            Total Registrados: {certificadosEmitidos.length}
+                        <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 tabular-nums">
+                            Total registrados: <strong className="text-slate-800 dark:text-slate-200">{certificadosEmitidos.length}</strong>
                         </span>
                     </div>
 
-                    <div className="flex-1 overflow-y-auto custom-scrollbar space-y-3">
+                    <div className="flex-1 overflow-y-auto custom-scrollbar space-y-2.5">
                         {certificadosEmitidos.map((cert: any) => {
                             const validUrl = `https://gipp.app/validar?doc=${cert.docHash}&org=${encodeURIComponent(db.igreja?.nome || 'GIPP')}`;
                             return (
-                                <div key={cert.id || cert.docHash} className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40 hover:bg-white dark:hover:bg-slate-800 hover:shadow-xs transition-all flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-                                    <div className="space-y-1">
-                                        <div className="flex items-center gap-2">
-                                            <span className="px-2 py-0.5 bg-indigo-100 dark:bg-indigo-950 text-indigo-800 dark:text-indigo-300 font-black text-[9px] uppercase rounded-md border border-indigo-200 dark:border-indigo-800">
+                                <div key={cert.id || cert.docHash} className="p-4 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40 hover:bg-white dark:hover:bg-slate-800 hover:border-slate-300 dark:hover:border-slate-700 transition-all flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                                    <div className="space-y-1 min-w-0">
+                                        <div className="flex flex-wrap items-center gap-2">
+                                            <span className="px-2 py-0.5 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 font-bold text-[10px] uppercase rounded-md border border-indigo-200/80 dark:border-indigo-800/70">
                                                 {cert.tipo?.replace('cert_', '').toUpperCase()}
                                             </span>
-                                            <span className="font-mono text-xs font-black text-slate-700 dark:text-slate-300">
+                                            <span className="font-mono text-xs font-semibold text-slate-600 dark:text-slate-300 tabular-nums">
                                                 {cert.docHash}
                                             </span>
                                         </div>
-                                        <h4 className="font-black text-slate-800 dark:text-white text-sm">{cert.titular}</h4>
-                                        <p className="text-[11px] text-slate-400 font-medium">
+                                        <h4 className="font-bold text-slate-900 dark:text-slate-100 text-sm truncate">{cert.titular}</h4>
+                                        <p className="text-xs text-slate-500 dark:text-slate-400 tabular-nums">
                                             Data de Emissão: {formatDateLocal(cert.data_emissao)}
                                         </p>
                                     </div>
 
-                                    <div className="flex items-center gap-2">
+                                    <div className="flex items-center gap-2 shrink-0">
                                         <button
                                             onClick={() => {
                                                 copyToClipboard(validUrl);
                                                 addToast("Link de validação copiado com sucesso!", "success");
                                             }}
-                                            className="px-3 py-1.5 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer shadow-2xs"
+                                            className="px-3 py-2 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5 cursor-pointer"
                                             title="Copiar Link de Validação"
                                         >
                                             <Copy size={13} /> Link
@@ -787,7 +833,7 @@ export const ModuleCertificados = () => {
                                                 setPrintMode(cert.tipo);
                                                 setPreviewOpen(true);
                                             }}
-                                            className="px-3.5 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-black uppercase tracking-wider transition-all flex items-center gap-1.5 cursor-pointer shadow-xs"
+                                            className="px-3.5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer shadow-xs"
                                         >
                                             <Printer size={13} /> Reimprimir
                                         </button>
@@ -797,9 +843,9 @@ export const ModuleCertificados = () => {
                         })}
 
                         {certificadosEmitidos.length === 0 && (
-                            <div className="text-center py-12 text-slate-400">
-                                <QrCode size={36} className="mx-auto mb-2 opacity-40"/>
-                                <p className="text-xs font-bold uppercase tracking-wider">Nenhum certificado emitido até o momento</p>
+                            <div className="text-center py-14 text-slate-400 dark:text-slate-500 border border-dashed border-slate-200 dark:border-slate-800 rounded-2xl">
+                                <QrCode size={36} className="mx-auto mb-2.5 opacity-40" />
+                                <p className="text-xs font-semibold uppercase tracking-wider">Nenhum certificado emitido até o momento</p>
                             </div>
                         )}
                     </div>

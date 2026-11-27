@@ -710,12 +710,12 @@ const ModuleRedeSocial = () => {
   const selectedElement = elements.find(el => el.id === selectedId);
 
   return (
-    <div className={`flex flex-col animate-entrance ${themeMode === 'dark' ? 'bg-slate-950 text-slate-100 border-slate-800' : 'bg-white text-slate-800 border-slate-200'} border overflow-hidden relative transition-all duration-300 ${isFullScreen ? 'fixed inset-0 z-[120] h-screen w-screen rounded-none' : 'h-[85vh] min-h-[650px] rounded-[2rem] shadow-2xl'}`}>
+    <div className={`flex flex-col animate-entrance ${themeMode === 'dark' ? 'bg-slate-950 text-slate-100 border-slate-800' : 'bg-white text-slate-800 border-slate-200'} border overflow-hidden relative transition-all duration-300 ${isFullScreen ? 'fixed inset-0 z-[120] h-screen w-screen rounded-none' : 'h-[85vh] min-h-[650px] rounded-2xl shadow-2xl'}`}>
       
       {/* 1. TOP HEADER BAR */}
       <div className={`h-20 border-b ${themeMode === 'dark' ? 'border-slate-800 bg-slate-950 text-slate-100' : 'border-slate-200 bg-white text-slate-800'} flex items-center justify-between px-6 shrink-0 z-20 shadow-md`}>
         <div className="flex items-center gap-4">
-          <div className="bg-indigo-600 p-2.5 rounded-2xl text-white shadow-md animate-pulse">
+          <div className="bg-indigo-600 p-2.5 rounded-2xl text-white shadow-md">
             <PaletteComp size={22} />
           </div>
           <div>
@@ -746,7 +746,7 @@ const ModuleRedeSocial = () => {
 
           <div className="h-6 w-px bg-slate-800 mx-2"></div>
 
-          <div className={`flex items-center gap-1.5 ${themeMode === 'dark' ? 'bg-slate-800 border-slate-705 text-white' : 'bg-slate-200 border-slate-300 text-slate-700'} px-3 py-1.5 rounded-xl border text-xs font-bold font-mono`}>
+          <div className={`flex items-center gap-1.5 ${themeMode === 'dark' ? 'bg-slate-800 border-slate-700 text-white' : 'bg-slate-200 border-slate-300 text-slate-700'} px-3 py-1.5 rounded-xl border text-xs font-bold font-mono`}>
             <button onClick={() => setZoom(Math.max(0.1, zoom - 0.05))} className="hover:text-indigo-400"><Minus size={14}/></button>
             <span className="w-12 text-center text-[11px]">{(zoom * 100).toFixed(0)}%</span>
             <button onClick={() => setZoom(Math.min(1.5, zoom + 0.05))} className="hover:text-indigo-400"><Plus size={14}/></button>
@@ -815,7 +815,7 @@ const ModuleRedeSocial = () => {
       <div className={`flex-1 flex overflow-hidden ${themeMode === 'dark' ? 'bg-slate-900' : 'bg-slate-100'}`}>
         
         {/* LADO A: SELETOR DE MENUS ICONES (VERTICAL) */}
-        <div className={`w-20 ${themeMode === 'dark' ? 'bg-slate-950 border-slate-800' : 'bg-white border-slate-250'} flex flex-col items-center py-6 gap-2.5 shrink-0 z-20 border-r`}>
+        <div className={`w-20 ${themeMode === 'dark' ? 'bg-slate-950 border-slate-800' : 'bg-white border-slate-300'} flex flex-col items-center py-6 gap-2.5 shrink-0 z-20 border-r`}>
           {[
             { id: 'templates', icon: LayoutTemplate, label: 'Modelos' },
             { id: 'size', icon: Maximize, label: 'Tamanhos' },
@@ -838,7 +838,7 @@ const ModuleRedeSocial = () => {
 
         {/* LADO B: SUBBARRA CONFIGURAÇÕES DO MENU SELECIONADO */}
         <div className={`w-72 ${themeMode === 'dark' ? 'bg-slate-950 border-slate-800' : 'bg-white border-slate-200'} border-r flex flex-col shrink-0 z-10 overflow-y-auto custom-scrollbar`}>
-          <div className={`p-5 border-b ${themeMode === 'dark' ? 'border-slate-800' : 'border-slate-205'}`}>
+          <div className={`p-5 border-b ${themeMode === 'dark' ? 'border-slate-800' : 'border-slate-200'}`}>
             <h3 className={`font-black uppercase tracking-widest text-xs ${themeMode === 'dark' ? 'text-slate-200' : 'text-slate-800'}`}>
               {activeMenu === 'templates' && 'Modelos Prontos'}
               {activeMenu === 'size' && 'Tamanhos de Tela'}
@@ -861,7 +861,7 @@ const ModuleRedeSocial = () => {
                     <button 
                       key={cat.id} 
                       onClick={() => setActiveCategory(cat.id)}
-                      className={`text-[10px] font-black tracking-wider uppercase px-2.5 py-1.5 rounded-lg border transition-all ${activeCategory === cat.id ? 'bg-indigo-600 border-indigo-600 text-white' : 'bg-slate-900 border-slate-800 text-slate-400 hover:bg-slate-850'}`}
+                      className={`text-[10px] font-black tracking-wider uppercase px-2.5 py-1.5 rounded-lg border transition-all ${activeCategory === cat.id ? 'bg-indigo-600 border-indigo-600 text-white' : 'bg-slate-900 border-slate-800 text-slate-400 hover:bg-slate-800'}`}
                     >
                       {cat.label}
                     </button>
@@ -892,7 +892,7 @@ const ModuleRedeSocial = () => {
                         addToast(`Modelo ${t.name} carregado com sucesso`, "success");
                         saveToHistory(t.elements, t.canvas);
                       }}
-                      className="w-full text-left p-3.5 bg-slate-900 hover:bg-slate-850 border border-slate-800 hover:border-indigo-500 rounded-2xl transition-all shadow group cursor-pointer"
+                      className="w-full text-left p-3.5 bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-indigo-500 rounded-2xl transition-all shadow group cursor-pointer"
                     >
                       <div className="flex items-center gap-3">
                         <div className="w-10 h-10 rounded-lg flex items-center justify-center text-white" style={{ backgroundColor: t.canvas.bgColor }}>
@@ -924,7 +924,7 @@ const ModuleRedeSocial = () => {
                       setTimeout(() => autoFitZoom(s.w, s.h), 80);
                       addToast(`Tamanho definido: ${s.label}`, "info");
                     }}
-                    className={`w-full p-4 flex items-center justify-between rounded-2xl border text-left transition-all ${canvasState.width === s.w && canvasState.height === s.h ? 'bg-indigo-950/60 border-indigo-500 text-indigo-400' : 'bg-slate-900 border-slate-800 hover:bg-slate-850 text-slate-300'}`}
+                    className={`w-full p-4 flex items-center justify-between rounded-2xl border text-left transition-all ${canvasState.width === s.w && canvasState.height === s.h ? 'bg-indigo-950/60 border-indigo-500 text-indigo-400' : 'bg-slate-900 border-slate-800 hover:bg-slate-800 text-slate-300'}`}
                   >
                     <div className="flex items-center gap-3">
                       <div className="text-slate-400">{s.icon}</div>
@@ -942,15 +942,15 @@ const ModuleRedeSocial = () => {
             {/* ADICIONAR TEXTOS */}
             {activeMenu === 'text' && (
               <div className="space-y-3">
-                <button onClick={() => addTextElement('heading')} className="w-full p-4 bg-slate-900 hover:bg-slate-850 border border-slate-800 hover:border-indigo-500 rounded-2xl text-left transition-all shadow cursor-pointer">
+                <button onClick={() => addTextElement('heading')} className="w-full p-4 bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-indigo-500 rounded-2xl text-left transition-all shadow cursor-pointer">
                   <span className="block text-xl font-black text-white mb-1">Título Grande</span>
                   <span className="text-[9px] text-slate-500 font-bold uppercase tracking-widest block">Estilo Outfit Display</span>
                 </button>
-                <button onClick={() => addTextElement('subheading')} className="w-full p-4 bg-slate-900 hover:bg-slate-850 border border-slate-800 hover:border-indigo-500 rounded-2xl text-left transition-all shadow cursor-pointer">
+                <button onClick={() => addTextElement('subheading')} className="w-full p-4 bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-indigo-500 rounded-2xl text-left transition-all shadow cursor-pointer">
                   <span className="block text-sm font-bold text-slate-300 mb-1">Subtítulo Elegante</span>
                   <span className="text-[9px] text-slate-500 font-bold uppercase tracking-widest block font-serif">Estudo / Detalhes</span>
                 </button>
-                <button onClick={() => addTextElement('body')} className="w-full p-4 bg-slate-900 hover:bg-slate-850 border border-slate-800 hover:border-indigo-500 rounded-2xl text-left transition-all shadow cursor-pointer">
+                <button onClick={() => addTextElement('body')} className="w-full p-4 bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-indigo-500 rounded-2xl text-left transition-all shadow cursor-pointer">
                   <span className="block text-xs font-normal text-slate-400 mb-1">Texto de Descrição / Apoio</span>
                 </button>
                 
@@ -981,7 +981,7 @@ const ModuleRedeSocial = () => {
                       <button 
                         key={shp.id}
                         onClick={() => addShapeElement(shp.id as any)}
-                        className="p-3.5 bg-slate-900 hover:bg-slate-850 border border-slate-800 rounded-xl flex flex-col items-center justify-center gap-2 transition-all cursor-pointer group hover:border-indigo-500"
+                        className="p-3.5 bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-xl flex flex-col items-center justify-center gap-2 transition-all cursor-pointer group hover:border-indigo-500"
                       >
                         {shp.icon}
                         <span className="text-[10px] text-slate-400 font-bold group-hover:text-white leading-none">{shp.label}</span>
@@ -997,7 +997,7 @@ const ModuleRedeSocial = () => {
                       <button 
                         key={stk.id}
                         onClick={() => addStickerElement(stk.icon)}
-                        className="p-3 bg-slate-900 hover:bg-slate-850 border border-slate-800 rounded-xl flex flex-col items-center justify-center gap-1.5 transition-all text-xl"
+                        className="p-3 bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-xl flex flex-col items-center justify-center gap-1.5 transition-all text-xl"
                         title={stk.label}
                       >
                         <span>{stk.icon}</span>
@@ -1101,7 +1101,7 @@ const ModuleRedeSocial = () => {
                       <button onClick={() => moveZ(el.id, 'down')} disabled={index === 0} className="p-1 hover:text-white disabled:opacity-20">
                         <ArrowDown size={12}/>
                       </button>
-                      <button onClick={() => deleteElement(el.id)} className="p-1.5 text-rose-500 hover:text-rose-450 hover:bg-rose-950/25 rounded">
+                      <button onClick={() => deleteElement(el.id)} className="p-1.5 text-rose-500 hover:text-rose-400 hover:bg-rose-950/25 rounded">
                         <Trash2 size={12}/>
                       </button>
                     </div>
@@ -1116,7 +1116,7 @@ const ModuleRedeSocial = () => {
             {/* PROJETOS SALVOS */}
             {activeMenu === 'saved' && (
               <div className="space-y-3">
-                <button onClick={saveProject} className="w-full py-3 bg-indigo-600 hover:bg-indigo-550 text-white rounded-xl text-2xs font-extrabold uppercase tracking-wider block text-center cursor-pointer shadow">
+                <button onClick={saveProject} className="w-full py-3 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-2xs font-extrabold uppercase tracking-wider block text-center cursor-pointer shadow">
                   Salvar Projeto Atual
                 </button>
                 <div className="h-px bg-slate-880 my-3"></div>
@@ -1125,7 +1125,7 @@ const ModuleRedeSocial = () => {
                   {savedProjects.map(proj => (
                     <div 
                       key={proj.id}
-                      className="group p-3 bg-slate-900 hover:bg-slate-850 border border-slate-800 rounded-xl flex items-center justify-between"
+                      className="group p-3 bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-xl flex items-center justify-between"
                     >
                       <div className="cursor-pointer overflow-hidden flex-1" onClick={() => loadProject(proj)}>
                         <span className="block font-black text-xs text-white truncate leading-none mb-1">{proj.name}</span>
@@ -1279,7 +1279,7 @@ const ModuleRedeSocial = () => {
                 <span className={`text-[10px] font-black ${themeMode === 'dark' ? 'text-slate-400' : 'text-slate-500'} uppercase tracking-wider`}>Bloquear Elemento</span>
                 <button 
                   onClick={() => updateElement(selectedElement.id, { locked: !selectedElement.locked })}
-                  className={`p-2 rounded-xl border transition-all ${selectedElement.locked ? 'bg-red-950/20 border-red-800 text-red-500' : themeMode === 'dark' ? 'bg-slate-950 border-slate-700 text-slate-400 hover:text-white' : 'bg-white border-slate-250 text-slate-500 hover:text-slate-800'}`}
+                  className={`p-2 rounded-xl border transition-all ${selectedElement.locked ? 'bg-red-950/20 border-red-800 text-red-500' : themeMode === 'dark' ? 'bg-slate-950 border-slate-700 text-slate-400 hover:text-white' : 'bg-white border-slate-300 text-slate-500 hover:text-slate-800'}`}
                 >
                   {selectedElement.locked ? <Lock size={14}/> : <Unlock size={14}/>}
                 </button>
@@ -1533,7 +1533,7 @@ const ModuleRedeSocial = () => {
                 </>
               )}
 
-              <div className="pt-4 border-t border-slate-850 flex gap-2">
+              <div className="pt-4 border-t border-slate-800 flex gap-2">
                 <Button onClick={() => duplicateElement(selectedElement.id)} variant="ghost" className="flex-1 bg-slate-900 border border-slate-800 text-white rounded-xl text-xs py-2.5 leading-none">
                   Duplicar
                 </Button>
@@ -1545,7 +1545,7 @@ const ModuleRedeSocial = () => {
             </div>
           ) : (
             <div className="p-5 flex flex-col items-center justify-center text-center h-full opacity-60">
-              <Compass size={40} className="mb-4 text-indigo-400 animate-bounce"/>
+              <Compass size={40} className="mb-4 text-indigo-400"/>
               <h4 className="font-extrabold text-white text-xs uppercase tracking-widest leading-none mb-2">Editor Vazio</h4>
               <p className="text-[10px] text-slate-400 leading-relaxed font-semibold">Toque em qualquer camada de texto ou forma na prancheta para calibrar suas características particulares no painel de comando lateral.</p>
             </div>

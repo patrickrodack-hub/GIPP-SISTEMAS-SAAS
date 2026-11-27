@@ -282,8 +282,8 @@ const DynamicTheme = ({ color }) => {
     );
 };
 
-const DynamicPrintStyles = ({ orientation, marginType, mode }: { orientation: 'portrait' | 'landscape'; marginType: string; mode: string | null }) => {
-    const isCert = mode && mode.startsWith('cert_');
+const DynamicPrintStyles = ({ orientation, marginType, mode }: { orientation: 'portrait' | 'landscape'; marginType: string; mode: string | boolean | null }) => {
+    const isCert = typeof mode === 'string' && mode.startsWith('cert_');
     let top = '30mm', left = '30mm', bottom = '20mm', right = '20mm';
     
     if (isCert) {
@@ -1291,14 +1291,14 @@ const GlobalStyles = () => (
     body.theme-dark .bg-slate-900\/90 { background-color: rgba(0, 0, 0, 0.8) !important; }
     /* ----------------------------------------------------------- */
     
-    .glass-modern { background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(20px) saturate(180%); border: 1px solid rgba(255, 255, 255, 0.4); box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15); }
-    .glass-panel { background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.6); box-shadow: 0 10px 40px -10px rgba(0,0,0,0.1); }
-    .glass-card { background: rgba(255, 255, 255, 0.65); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.5); box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
-    .glass-card:hover { background: rgba(255, 255, 255, 0.85); transform: translateY(-6px) scale(1.01); box-shadow: 0 20px 40px -5px rgba(99, 102, 241, 0.2); border-color: rgba(99, 102, 241, 0.4); }
+    .glass-modern { background: rgba(255, 255, 255, 0.86); backdrop-filter: blur(20px) saturate(160%); border: 1px solid rgba(203, 213, 225, 0.7); box-shadow: 0 4px 20px -4px rgba(15, 23, 42, 0.08); }
+    .glass-panel { background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(16px); border: 1px solid rgba(203, 213, 225, 0.72); box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.1); }
+    .glass-card { background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(12px); border: 1px solid rgba(203, 213, 225, 0.72); box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px -1px rgba(15, 23, 42, 0.03); transition: border-color 0.18s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.18s cubic-bezier(0.16, 1, 0.3, 1), transform 0.18s cubic-bezier(0.16, 1, 0.3, 1); }
+    .glass-card:hover { background: rgba(255, 255, 255, 0.98); transform: translateY(-2px); box-shadow: 0 12px 28px -8px rgba(15, 23, 42, 0.12); border-color: rgba(99, 102, 241, 0.35); }
 
-    .input-futuristic { background: rgba(255, 255, 255, 0.5); border: 1px solid rgba(148, 163, 184, 0.3); transition: all 0.3s ease; font-weight: 500; }
-    .input-futuristic:focus { background: #fff; border-color: var(--primary); box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15); outline: none; }
-    .text-gradient { background: linear-gradient(135deg, #4f46e5 0%, #ec4899 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .input-futuristic { background: rgba(255, 255, 255, 0.92); border: 1px solid rgba(203, 213, 225, 0.9); transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease; font-weight: 500; }
+    .input-futuristic:focus { background: #fff; border-color: var(--primary); box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.14); outline: none; }
+    .text-gradient { background: linear-gradient(135deg, #0f172a 0%, #4338ca 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
 
     .doc-padding { padding-top: 30mm; padding-left: 30mm; padding-bottom: 20mm; padding-right: 20mm; box-sizing: border-box; }
 
@@ -2103,79 +2103,78 @@ export const SystemIcon = ({ id, icon: Icon, active, size = 18 }) => {
         const threed = THREED_COLORS[color] || THREED_COLORS.indigo;
         if (active) {
             return (
-                <div className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 border-t border-white/40 shadow-inner ${threed.bg} ${threed.textActive} ${threed.activeShadow} translate-y-[2.5px] scale-105 duration-200 transition-all`}>
-                    <Icon size={size - 2} strokeWidth={2.6} className="shrink-0 drop-shadow-[0_1.5px_2px_rgba(0,0,0,0.35)] animate-pulse" />
+                <div className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 border-t border-white/40 shadow-inner ${threed.bg} ${threed.textActive} ${threed.activeShadow} scale-105 duration-150 transition-all`}>
+                    <Icon size={size - 2} strokeWidth={2.4} className="shrink-0" />
                 </div>
             );
         }
         return (
-            <div className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 border-t border-white/20 transition-all duration-300 hover:scale-110 active:scale-95 hover:translate-y-[1px] ${threed.bg} ${threed.text} ${threed.shadow}`}>
-                <Icon size={size - 2} strokeWidth={2.2} className="shrink-0 drop-shadow-[0_1.5px_2.5px_rgba(0,0,0,0.3)]" />
+            <div className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 border-t border-white/20 transition-all duration-150 hover:scale-105 active:scale-95 ${threed.bg} ${threed.text} ${threed.shadow}`}>
+                <Icon size={size - 2} strokeWidth={2.1} className="shrink-0" />
             </div>
         );
     }
 
-    // GIPP (Padrão Tecnológico/Neon)
+    // GIPP (Padrão Moderno)
     if (pack === 'gipp') {
         if (active) {
             return (
-                <div className={`p-1.5 rounded-[10px] border-2 flex items-center justify-center shrink-0 scale-110 duration-300 font-mono ${themeClass.neonActive}`}>
-                    <Icon size={size - 1} strokeWidth={2.4} className="shrink-0 animate-pulse text-white" />
+                <div className="w-8 h-8 rounded-lg bg-white/18 border border-white/25 text-white flex items-center justify-center shrink-0 transition-all duration-150">
+                    <Icon size={size - 2} strokeWidth={2.2} className="shrink-0 text-white" />
                 </div>
             );
         }
         return (
-            <div className={`p-1.5 rounded-[10px] border transition-all duration-300 flex items-center justify-center shrink-0 hover:scale-110 ${themeClass.neon}`}>
-                <Icon size={size - 1} strokeWidth={1.8} className="shrink-0" />
+            <div className={`w-8 h-8 rounded-lg border transition-all duration-150 flex items-center justify-center shrink-0 ${themeClass.neon}`}>
+                <Icon size={size - 2} strokeWidth={1.9} className="shrink-0" />
             </div>
         );
     }
 
-    // Se o próprio item do sidebar estiver ativo, o fundo do link do sidebar é roxo/azul gradiente.
-    // Nesse caso, o ícone precisa de alto contraste sobre o fundo colorido.
+    // Alto contraste para item ativo no menu lateral
     if (active) {
         if (pack === 'android') {
             return (
-                <div className="w-8 h-8 rounded-full bg-white text-indigo-700 shadow-md flex items-center justify-center shrink-0 scale-110 duration-300">
-                    <Icon size={size} strokeWidth={2.3} className="shrink-0" />
+                <div className="w-8 h-8 rounded-full bg-white text-indigo-700 shadow-xs flex items-center justify-center shrink-0 duration-150">
+                    <Icon size={size - 1} strokeWidth={2.2} className="shrink-0" />
                 </div>
             );
         }
         if (pack === 'ios') {
             return (
-                <div className="w-8 h-8 rounded-[10px] bg-white text-indigo-700 shadow-md flex items-center justify-center shrink-0 scale-110 duration-300">
-                    <Icon size={size - 2} strokeWidth={1.8} className="shrink-0 animate-pulse" />
+                <div className="w-8 h-8 rounded-lg bg-white text-indigo-700 shadow-xs flex items-center justify-center shrink-0 duration-150">
+                    <Icon size={size - 2} strokeWidth={2} className="shrink-0" />
                 </div>
             );
         }
         // Windows 11
         return (
-            <div className="p-1.5 rounded-[8px] bg-white/20 border border-white/30 text-white shadow-sm flex items-center justify-center shrink-0 scale-105 duration-300">
-                <Icon size={size} strokeWidth={1.6} className="shrink-0" />
+            <div className="w-8 h-8 rounded-lg bg-white/18 border border-white/25 text-white flex items-center justify-center shrink-0 duration-150">
+                <Icon size={size - 1} strokeWidth={1.9} className="shrink-0" />
             </div>
         );
     }
 
     if (pack === 'android') {
         return (
-            <div className={`w-8 h-8 rounded-full transition-all duration-300 flex items-center justify-center border shrink-0 hover:scale-105 ${themeClass.bgNormal}`}>
-                <Icon size={size} strokeWidth={2.4} className="shrink-0" />
+            <div className={`w-8 h-8 rounded-full transition-all duration-150 flex items-center justify-center border shrink-0 ${themeClass.bgNormal}`}>
+                <Icon size={size - 1} strokeWidth={2.1} className="shrink-0" />
             </div>
         );
     }
 
     if (pack === 'ios') {
         return (
-            <div className={`w-8 h-8 rounded-[10px] transition-all duration-350 flex items-center justify-center shrink-0 shadow-[0_2.5px_5px_rgba(0,0,0,0.12)] hover:scale-105 ${themeClass.iosBg}`}>
-                <Icon size={size - 2} strokeWidth={2.0} className="text-white shrink-0" />
+            <div className={`w-8 h-8 rounded-lg transition-all duration-150 flex items-center justify-center shrink-0 shadow-[0_2px_4px_rgba(0,0,0,0.1)] ${themeClass.iosBg}`}>
+                <Icon size={size - 2} strokeWidth={2} className="text-white shrink-0" />
             </div>
         );
     }
 
     // Windows 11 Default (Fluent Modern)
     return (
-        <div className={`p-1.5 rounded-[8px] transition-all duration-300 flex items-center justify-center border shrink-0 hover:scale-105 bg-slate-500/5 dark:bg-slate-900/40 border-slate-200/20 dark:border-slate-800/20 text-slate-500 dark:text-slate-400`}>
-            <Icon size={size} strokeWidth={1.5} className="shrink-0" />
+        <div className="w-8 h-8 rounded-lg transition-all duration-150 flex items-center justify-center border shrink-0 bg-slate-500/5 dark:bg-slate-800/60 border-slate-200/70 dark:border-slate-700/60 text-slate-500 dark:text-slate-400">
+            <Icon size={size - 1} strokeWidth={1.75} className="shrink-0" />
         </div>
     );
 };
@@ -2184,22 +2183,22 @@ export const REGRA_DOMINGOS = ['1º Domingo', '2º Domingo', '3º Domingo', '4º
 
 export const PortalHeader = ({ title, subtitle, icon: Icon, gradientTo, children }) => {
     return (
-        <div className="relative overflow-hidden p-8 md:p-10 rounded-[2.5rem] shadow-2xl mb-8 border border-white/20 group animate-entrance w-full shrink-0" style={{ background: `linear-gradient(135deg, var(--primary) 0%, ${gradientTo} 100%)` }}>
-            <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-[0.05] mix-blend-overlay pointer-events-none"></div>
-            <div className="absolute -right-10 -top-10 w-64 h-64 bg-white/20 blur-[80px] rounded-full pointer-events-none group-hover:scale-[1.5] transition-transform duration-1000 ease-in-out"></div>
-            <div className="absolute -left-10 -bottom-10 w-40 h-40 bg-black/30 blur-[60px] rounded-full pointer-events-none"></div>
+        <div className="relative overflow-hidden px-6 py-6 md:px-8 md:py-7 rounded-2xl shadow-[0_12px_32px_-12px_rgba(15,23,42,0.28)] mb-6 border border-white/15 animate-entrance w-full shrink-0" style={{ background: `linear-gradient(135deg, var(--primary) 0%, ${gradientTo} 100%)` }}>
+            <div className="absolute inset-x-0 top-0 h-px bg-white/30 pointer-events-none" />
+            <div className="absolute -right-16 -top-16 w-64 h-64 bg-white/12 blur-[70px] rounded-full pointer-events-none" />
+            <div className="absolute -left-16 -bottom-16 w-48 h-48 bg-slate-950/20 blur-[60px] rounded-full pointer-events-none" />
             
-            <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 w-full">
-                <div className="flex flex-col md:flex-row items-start md:items-center gap-6">
-                    <div className="w-16 h-16 md:w-20 md:h-20 bg-white/10 backdrop-blur-md rounded-[1.5rem] border border-white/30 flex items-center justify-center text-white shadow-xl shrink-0 transform -rotate-6 group-hover:rotate-0 transition-transform duration-500">
-                        {Icon && <Icon size={36} className="drop-shadow-md" />}
+            <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-5 w-full">
+                <div className="flex items-center gap-4 md:gap-5">
+                    <div className="w-13 h-13 md:w-15 md:h-15 bg-white/15 backdrop-blur-md rounded-2xl border border-white/25 flex items-center justify-center text-white shadow-sm shrink-0">
+                        {Icon && <Icon size={28} strokeWidth={1.9} />}
                     </div>
                     <div>
-                        <h2 className="text-3xl md:text-5xl font-black text-white tracking-tight leading-none drop-shadow-lg mb-2">{title}</h2>
-                        <p className="text-xs md:text-sm font-bold text-white/80 uppercase tracking-[0.2em] drop-shadow-sm">{subtitle}</p>
+                        <p className="text-[11px] font-semibold text-white/80 uppercase tracking-[0.14em] mb-1">{subtitle}</p>
+                        <h2 className="text-2xl md:text-3xl font-bold text-white tracking-tight leading-tight">{title}</h2>
                     </div>
                 </div>
-                {children && <div className="w-full md:w-auto mt-4 md:mt-0 flex justify-end">{children}</div>}
+                {children && <div className="w-full md:w-auto flex justify-end">{children}</div>}
             </div>
         </div>
     );
@@ -2207,24 +2206,45 @@ export const PortalHeader = ({ title, subtitle, icon: Icon, gradientTo, children
 
 const ToastContainer = ({ toasts, removeToast }) => {
   return (
-    <div className="fixed z-[9999] flex flex-col gap-3 pointer-events-none print:hidden top-6 right-6">
+    <div className="fixed z-[9999] flex flex-col gap-2.5 pointer-events-none print:hidden top-5 right-5 max-w-[calc(100vw-2.5rem)]">
       {toasts.map(toast => {
-        // Standard modern gradient style for other themes
+        const isSuccess = toast.type === 'success';
+        const isError = toast.type === 'error';
         return (
-          <div key={toast.id} className={`flex items-center gap-4 px-6 py-4 rounded-2xl shadow-[0_10px_40px_-10px_rgba(0,0,0,0.3)] text-white min-w-[340px] max-w-md pointer-events-auto transform transition-all duration-500 animate-slide-in backdrop-blur-2xl border border-white/20 ${toast.type === 'success' ? 'bg-gradient-to-r from-emerald-600/90 to-teal-600/90' : toast.type === 'error' ? 'bg-gradient-to-r from-rose-600/90 to-red-600/90' : 'bg-gradient-to-r from-blue-600/90 to-indigo-600/90'}`}> 
-            <div className="p-2 bg-white/20 rounded-full shrink-0 shadow-inner"> 
-              {toast.type === 'success' && <CheckCircle size={24} className="animate-pulse"/>} 
-              {toast.type === 'error' && <AlertCircle size={24} className="animate-pulse"/>} 
-              {toast.type === 'info' && <Info size={24} className="animate-pulse"/>} 
-            </div> 
-            <div className="flex-1">
-              <h4 className="font-bold text-sm tracking-wide mb-0.5 uppercase">{toast.type === 'success' ? 'Sucesso' : toast.type === 'error' ? 'Erro' : 'Informação'}</h4>
-              <p className="text-xs text-white/90 font-medium leading-relaxed">{toast.message}</p>
-            </div> 
-            <button onClick={() => removeToast(toast.id)} className="text-white/60 hover:text-white transition-colors p-1 hover:bg-white/10 rounded-full"><X size={18}/></button> 
+          <div
+            key={toast.id}
+            className={`flex items-start gap-3 px-4 py-3.5 rounded-2xl shadow-[0_16px_36px_-10px_rgba(15,23,42,0.38)] text-white min-w-[300px] max-w-md pointer-events-auto transition-all duration-200 backdrop-blur-xl border ${
+              isSuccess
+                ? 'bg-emerald-700/95 border-emerald-400/30'
+                : isError
+                  ? 'bg-rose-700/95 border-rose-400/30'
+                  : 'bg-slate-900/95 border-slate-700/80'
+            }`}
+          >
+            <div className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 mt-0.5 ${
+              isSuccess ? 'bg-white/15' : isError ? 'bg-white/15' : 'bg-indigo-500/25 text-indigo-300'
+            }`}>
+              {isSuccess && <CheckCircle size={18} strokeWidth={2.2} />}
+              {isError && <AlertCircle size={18} strokeWidth={2.2} />}
+              {!isSuccess && !isError && <Info size={18} strokeWidth={2.2} />}
+            </div>
+            <div className="flex-1 min-w-0">
+              <h4 className="font-bold text-xs tracking-wide uppercase text-white/95">
+                {isSuccess ? 'Sucesso' : isError ? 'Atenção' : 'Informação'}
+              </h4>
+              <p className="text-xs text-white/90 font-medium leading-relaxed mt-0.5 break-words">{toast.message}</p>
+            </div>
+            <button
+              type="button"
+              onClick={() => removeToast(toast.id)}
+              className="text-white/65 hover:text-white transition-colors p-1 hover:bg-white/10 rounded-lg cursor-pointer shrink-0"
+              aria-label="Fechar notificação"
+            >
+              <X size={15} />
+            </button>
           </div>
         );
-      })} 
+      })}
     </div>
   );
 };
@@ -2236,22 +2256,24 @@ export const BackupModal = ({ backupState, onConfirm, onCancel }) => {
     const StatsDisplay = ({ data }) => {
         if (!data) return null;
         const items = [
-            { label: 'Membros', count: data.membros || 0, icon: Users, color: 'text-indigo-600', bg: 'bg-indigo-50' },
-            { label: 'Financeiro', count: data.financeiro || 0, icon: DollarSign, color: 'text-emerald-600', bg: 'bg-emerald-50' },
-            { label: 'Células', count: data.celulas || 0, icon: Share2, color: 'text-purple-600', bg: 'bg-purple-50' },
-            { label: 'Agenda', count: data.agenda || 0, icon: Calendar, color: 'text-amber-600', bg: 'bg-amber-50' },
-            { label: 'Carnês', count: data.carnes || 0, icon: CreditCard, color: 'text-pink-600', bg: 'bg-pink-50' },
-            { label: 'Usuários', count: data.usuarios || 0, icon: Shield, color: 'text-slate-600', bg: 'bg-slate-50' },
+            { label: 'Membros', count: data.membros || 0, icon: Users, color: 'text-indigo-600 dark:text-indigo-400', bg: 'bg-slate-50 dark:bg-slate-800/70' },
+            { label: 'Financeiro', count: data.financeiro || 0, icon: DollarSign, color: 'text-emerald-600 dark:text-emerald-400', bg: 'bg-slate-50 dark:bg-slate-800/70' },
+            { label: 'Células', count: data.celulas || 0, icon: Share2, color: 'text-purple-600 dark:text-purple-400', bg: 'bg-slate-50 dark:bg-slate-800/70' },
+            { label: 'Agenda', count: data.agenda || 0, icon: Calendar, color: 'text-amber-600 dark:text-amber-400', bg: 'bg-slate-50 dark:bg-slate-800/70' },
+            { label: 'Carnês', count: data.carnes || 0, icon: CreditCard, color: 'text-rose-600 dark:text-rose-400', bg: 'bg-slate-50 dark:bg-slate-800/70' },
+            { label: 'Usuários', count: data.usuarios || 0, icon: Shield, color: 'text-slate-600 dark:text-slate-300', bg: 'bg-slate-50 dark:bg-slate-800/70' },
         ];
 
         return (
-            <div className="grid grid-cols-2 gap-3 mb-4">
+            <div className="grid grid-cols-2 gap-2.5 mb-4 text-left">
                 {items.map((item, idx) => (
-                    <div key={idx} className={`flex items-center gap-3 p-3 rounded-xl border border-slate-100 ${item.bg}`}>
-                        <div className={`p-1.5 rounded-lg bg-white ${item.color}`}><item.icon size={16}/></div>
-                        <div>
-                            <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">{item.label}</p>
-                            <p className={`text-sm font-black ${item.color}`}>{item.count}</p>
+                    <div key={idx} className={`flex items-center gap-3 p-3 rounded-xl border border-slate-200/80 dark:border-slate-700/70 ${item.bg}`}>
+                        <div className={`w-9 h-9 rounded-lg bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-700 flex items-center justify-center shrink-0 ${item.color}`}>
+                            <item.icon size={16} />
+                        </div>
+                        <div className="min-w-0">
+                            <p className="text-[10px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">{item.label}</p>
+                            <p className={`text-sm font-bold tabular-nums ${item.color}`}>{item.count}</p>
                         </div>
                     </div>
                 ))}
@@ -2262,23 +2284,23 @@ export const BackupModal = ({ backupState, onConfirm, onCancel }) => {
     const ChecklistDisplay = ({ logs }) => {
         if (!logs || logs.length === 0) return null;
         return (
-            <div className="border border-slate-200/60 rounded-2xl overflow-hidden bg-slate-50/50 my-3">
-                <div className="bg-slate-100/80 px-4 py-2 border-b border-slate-200/60 flex justify-between items-center">
-                    <span className="text-[10px] font-black uppercase text-slate-500 tracking-wider">Módulo / Tabela do Sistema</span>
-                    <span className="text-[10px] font-black uppercase text-slate-500 tracking-wider">Status / Registros</span>
+            <div className="border border-slate-200/80 dark:border-slate-800 rounded-xl overflow-hidden bg-slate-50/70 dark:bg-slate-950/60 my-3 text-left">
+                <div className="bg-slate-100/90 dark:bg-slate-900 px-4 py-2 border-b border-slate-200/80 dark:border-slate-800 flex justify-between items-center">
+                    <span className="text-[10px] font-bold uppercase text-slate-500 tracking-wider">Módulo / Tabela</span>
+                    <span className="text-[10px] font-bold uppercase text-slate-500 tracking-wider">Status</span>
                 </div>
-                <div className="max-h-52 overflow-y-auto divide-y divide-slate-100 font-sans text-xs">
+                <div className="max-h-52 overflow-y-auto divide-y divide-slate-200/60 dark:divide-slate-800/70 font-sans text-xs custom-scrollbar">
                     {logs.map((log, idx) => (
-                        <div key={idx} className={`px-4 py-2 flex items-center justify-between transition-colors ${log.status === 'processing' ? 'bg-indigo-50/50' : ''}`}>
+                        <div key={idx} className={`px-4 py-2.5 flex items-center justify-between transition-colors ${log.status === 'processing' ? 'bg-indigo-50/70 dark:bg-indigo-950/40' : ''}`}>
                             <div className="flex items-center gap-2">
-                                {log.status === 'success' && <Check className="text-emerald-500 font-black" size={14}/>}
-                                {log.status === 'processing' && <Loader2 className="text-indigo-500 animate-spin" size={14}/>}
-                                {log.status === 'pending' && <div className="w-3.5 h-3.5 rounded-full border border-slate-300"></div>}
-                                <span className={`font-bold ${log.status === 'success' ? 'text-slate-700' : log.status === 'processing' ? 'text-indigo-600 font-extrabold' : 'text-slate-400'}`}>
+                                {log.status === 'success' && <Check className="text-emerald-600" size={14} />}
+                                {log.status === 'processing' && <Loader2 className="text-indigo-600 animate-spin" size={14} />}
+                                {log.status === 'pending' && <div className="w-3.5 h-3.5 rounded-full border border-slate-300 dark:border-slate-600" />}
+                                <span className={`font-semibold ${log.status === 'success' ? 'text-slate-800 dark:text-slate-200' : log.status === 'processing' ? 'text-indigo-600 dark:text-indigo-400 font-bold' : 'text-slate-400'}`}>
                                     {log.label}
                                 </span>
                             </div>
-                            <span className={`font-mono font-bold ${log.status === 'success' ? 'text-emerald-600' : log.status === 'processing' ? 'text-indigo-600 font-bold' : 'text-slate-400'}`}>
+                            <span className={`font-mono text-[11px] font-semibold tabular-nums ${log.status === 'success' ? 'text-emerald-600 dark:text-emerald-400' : log.status === 'processing' ? 'text-indigo-600 dark:text-indigo-400' : 'text-slate-400'}`}>
                                 {log.status === 'success' ? `${log.count} reg.` : log.status === 'processing' ? 'processando...' : 'aguardando'}
                             </span>
                         </div>
@@ -2289,50 +2311,50 @@ export const BackupModal = ({ backupState, onConfirm, onCancel }) => {
     };
 
     return (
-        <div className="fixed inset-0 bg-slate-900/80 z-[11000] flex items-center justify-center p-4 backdrop-blur-md animate-entrance">
-            <div className="bg-white rounded-[2.5rem] shadow-2xl w-full max-w-lg overflow-hidden relative flex flex-col max-h-[90vh]">
-                <div className="p-8 pb-4 text-center overflow-y-auto flex-1">
-                    <div className={`w-20 h-20 rounded-full mx-auto mb-6 flex items-center justify-center shadow-lg ${mode==='import'?'bg-amber-100 text-amber-600':'bg-indigo-100 text-indigo-600'}`}>
-                        {mode === 'import' ? <UploadCloud size={40}/> : <Database size={40}/>}
+        <div className="fixed inset-0 bg-slate-950/65 z-[11000] flex items-center justify-center p-4 backdrop-blur-sm animate-entrance no-print">
+            <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-[0_24px_56px_-12px_rgba(15,23,42,0.35)] border border-slate-200/90 dark:border-slate-800 w-full max-w-lg overflow-hidden relative flex flex-col max-h-[90vh]">
+                <div className="p-7 pb-4 text-center overflow-y-auto custom-scrollbar flex-1">
+                    <div className={`w-14 h-14 rounded-2xl mx-auto mb-4 flex items-center justify-center border ${mode==='import' ? 'bg-amber-50 text-amber-600 border-amber-200/80 dark:bg-amber-500/15 dark:text-amber-400 dark:border-amber-500/30' : 'bg-indigo-50 text-indigo-600 border-indigo-200/80 dark:bg-indigo-500/15 dark:text-indigo-400 dark:border-indigo-500/30'}`}>
+                        {mode === 'import' ? <UploadCloud size={26} /> : <Database size={26} />}
                     </div>
-                    <h3 className="text-2xl font-black text-slate-800 mb-2">
+                    <h3 className="text-xl font-bold text-slate-900 dark:text-white tracking-tight mb-1.5">
                         {mode === 'logout' ? 'Backup ao Sair' : mode === 'export' ? 'Exportar Backup' : 'Restaurar Backup'}
                     </h3>
                     
-                    {stage === 'initial' && mode === 'import' && <p className="text-slate-500 font-medium px-4 mb-4">O sistema será atualizado com os seguintes dados:</p>}
-                    {stage === 'initial' && mode === 'export' && <p className="text-slate-500 font-medium px-4 mb-4">O seguinte conteúdo será salvo no arquivo:</p>}
-                    {stage === 'initial' && mode === 'logout' && <p className="text-slate-500 font-medium px-4 mb-4">Deseja realizar uma cópia de segurança antes de sair?</p>}
+                    {stage === 'initial' && mode === 'import' && <p className="text-sm text-slate-500 dark:text-slate-400 font-medium px-4 mb-4">O sistema será atualizado com os seguintes dados:</p>}
+                    {stage === 'initial' && mode === 'export' && <p className="text-sm text-slate-500 dark:text-slate-400 font-medium px-4 mb-4">O seguinte conteúdo será salvo no arquivo:</p>}
+                    {stage === 'initial' && mode === 'logout' && <p className="text-sm text-slate-500 dark:text-slate-400 font-medium px-4 mb-4">Deseja realizar uma cópia de segurança antes de sair?</p>}
                     
                     {stage === 'processing' && (
-                        <div className="space-y-1">
-                            <p className="text-slate-700 font-black px-4 flex items-center justify-center gap-2">
-                                <Loader2 size={16} className="animate-spin text-indigo-600"/> {currentStepText || 'Processando tabelas do sistema...'}
+                        <div className="space-y-1 mb-3">
+                            <p className="text-sm text-slate-800 dark:text-slate-200 font-bold px-4 flex items-center justify-center gap-2">
+                                <Loader2 size={15} className="animate-spin text-indigo-600" /> {currentStepText || 'Processando tabelas do sistema...'}
                             </p>
-                            <p className="text-xs text-slate-400 font-bold">Por favor, mantenha esta aba aberta.</p>
+                            <p className="text-xs text-slate-400 font-medium">Mantenha esta aba aberta até concluir.</p>
                         </div>
                     )}
-                    {stage === 'finished' && mode === 'import' && <p className="text-emerald-600 font-extrabold px-4 mb-4">Importação concluída com sucesso! Relatório do checklist:</p>}
-                    {stage === 'finished' && mode === 'export' && <p className="text-emerald-600 font-extrabold px-4 mb-4">Backup concluído! Relatório do checklist:</p>}
+                    {stage === 'finished' && mode === 'import' && <p className="text-sm text-emerald-600 dark:text-emerald-400 font-semibold px-4 mb-4">Importação concluída com sucesso. Relatório do checklist:</p>}
+                    {stage === 'finished' && mode === 'export' && <p className="text-sm text-emerald-600 dark:text-emerald-400 font-semibold px-4 mb-4">Backup concluído com sucesso. Relatório do checklist:</p>}
 
                     {/* Initial Summary */}
                     {stage === 'initial' && stats && (
-                        <div className="px-2 pb-2">
+                        <div className="px-1 pb-2">
                             <StatsDisplay data={stats} />
                         </div>
                     )}
 
                     {/* Checklists for Processing and Finished stage */}
                     {(stage === 'processing' || stage === 'finished') && processedLogs && (
-                        <div className="px-2">
+                        <div className="px-1">
                             <ChecklistDisplay logs={processedLogs} />
                         </div>
                     )}
                 </div>
 
-                <div className="p-8 pt-4 bg-slate-50 border-t border-slate-100 flex flex-col gap-3">
+                <div className="px-6 py-4 bg-slate-50/80 dark:bg-slate-900/90 border-t border-slate-200/80 dark:border-slate-800 flex flex-col gap-3">
                     {stage === 'initial' && (
-                        <div className="flex gap-4">
-                            <Button variant="ghost" onClick={onCancel} className="flex-1 bg-white border border-slate-200">
+                        <div className="flex gap-2.5">
+                            <Button variant="secondary" onClick={onCancel} className="flex-1">
                                 {mode === 'logout' ? 'Não, Apenas Sair' : 'Cancelar'}
                             </Button>
                             <Button variant="primary" onClick={onConfirm} className="flex-1">
@@ -2342,10 +2364,10 @@ export const BackupModal = ({ backupState, onConfirm, onCancel }) => {
                     )}
                     {stage === 'processing' && (
                         <div className="space-y-2">
-                            <div className="w-full h-4 bg-slate-200 rounded-full overflow-hidden border border-slate-300 shadow-inner">
-                                <div className="h-full bg-gradient-to-r from-indigo-500 to-violet-600 transition-all duration-300" style={{width: `${progress}%`}}></div>
+                            <div className="w-full h-2.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                                <div className="h-full bg-indigo-600 transition-all duration-300 rounded-full" style={{ width: `${progress}%` }} />
                             </div>
-                            <p className="text-center text-xs font-black text-indigo-600">{progress}% Concluído</p>
+                            <p className="text-center text-xs font-semibold tabular-nums text-indigo-600 dark:text-indigo-400">{progress}% concluído</p>
                         </div>
                     )}
                     {stage === 'finished' && (
@@ -2921,52 +2943,61 @@ export const GenericTable = ({
   };
 
   return (
-    <div className="glass-modern rounded-[2.5rem] shadow-xl border border-white/40 flex flex-col h-full animate-entrance overflow-hidden ring-1 ring-white/30 relative group">
+    <div className="glass-modern rounded-2xl shadow-[0_4px_24px_-6px_rgba(15,23,42,0.08)] border border-slate-200/80 dark:border-slate-800 flex flex-col h-full animate-entrance overflow-hidden relative group">
       {title && (
-          <div className="p-8 border-b border-white/30 flex flex-col md:flex-row justify-between items-center gap-6 bg-gradient-to-b from-white/60 to-white/20 backdrop-blur-xl relative z-10">
-            <div>
-            <div className="flex items-center gap-3 mb-2">
-                <div className="h-10 w-1 bg-gradient-to-b from-indigo-500 to-purple-500 rounded-full"></div>
-                <h2 className="text-3xl font-extrabold text-slate-800 tracking-tight text-gradient">{title}</h2>
-            </div>
-            <div className="flex items-center gap-2 flex-wrap">
-                <div className="bg-emerald-500/10 text-emerald-600 px-3 py-1 rounded-full border border-emerald-500/20 flex items-center gap-2 text-xs font-bold uppercase tracking-wider shadow-sm">
-                    {sortedData.length} registros
+          <div className="px-6 py-5 border-b border-slate-200/80 dark:border-slate-800 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md relative z-10">
+            <div className="min-w-0">
+              <div className="flex items-center gap-2.5 flex-wrap">
+                <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white tracking-tight">{title}</h2>
+                <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 tabular-nums">
+                  · {sortedData.length} {sortedData.length === 1 ? 'registro' : 'registros'}
+                </span>
+              </div>
+              {sortConfig && (
+                <div className="mt-2 inline-flex items-center gap-1.5 text-xs font-medium text-indigo-700 dark:text-indigo-300 bg-indigo-50/90 dark:bg-indigo-950/50 px-2.5 py-1 rounded-lg border border-indigo-200/70 dark:border-indigo-800/60">
+                  <span>Ordenado por <strong>{columns.find((c: any) => (c.key === sortConfig.key || c.header === sortConfig.key))?.header || sortConfig.key}</strong></span>
+                  <span className="text-[10px] font-bold uppercase text-indigo-600 dark:text-indigo-300">
+                    ({sortConfig.direction === 'asc' ? '▲ A–Z' : '▼ Z–A'})
+                  </span>
+                  <button 
+                    type="button"
+                    onClick={() => setSortConfig(null)}
+                    className="ml-0.5 text-indigo-400 hover:text-indigo-800 dark:hover:text-white cursor-pointer"
+                    title="Remover ordenação"
+                  >
+                    <X size={12} />
+                  </button>
                 </div>
-                {sortConfig && (
-                    <div className="bg-indigo-50 text-indigo-700 px-3 py-1 rounded-full border border-indigo-200 flex items-center gap-1.5 text-xs font-bold shadow-xs">
-                        <span>Ordenado: <strong>{columns.find((c: any) => (c.key === sortConfig.key || c.header === sortConfig.key))?.header || sortConfig.key}</strong></span>
-                        <span className="text-[10px] uppercase bg-indigo-100 text-indigo-800 px-1.5 py-0.5 rounded font-black">
-                            {sortConfig.direction === 'asc' ? '▲ A-Z / Crescente' : '▼ Z-A / Decrescente'}
-                        </span>
-                        <button 
-                            type="button"
-                            onClick={() => setSortConfig(null)}
-                            className="ml-1 text-indigo-400 hover:text-indigo-800"
-                            title="Remover ordenação"
-                        >
-                            <X size={12}/>
-                        </button>
-                    </div>
-                )}
+              )}
             </div>
-            </div>
-            <div className="flex gap-4 w-full md:w-auto items-center">
-            <div className="relative flex-1 md:w-72 group search-container">
-                <Search className="absolute left-4 top-3.5 text-slate-400 group-focus-within:text-indigo-600 transition-colors" size={20}/>
-                <input type="text" placeholder="Pesquisar..." className="pl-12 pr-4 py-3 border border-white/50 bg-white/40 rounded-2xl w-full focus:ring-4 focus:ring-indigo-500/10 focus:border-indigo-500/50 outline-none text-sm transition-all shadow-inner backdrop-blur-sm font-medium text-slate-700 placeholder:text-slate-400 uppercase" value={searchTerm} onChange={e=>setSearchTerm(((e.target.value || "").toUpperCase() || "").toUpperCase())}/>
-            </div>
-            <Button onClick={exportToCSV} variant="secondary" className="shadow-sm whitespace-nowrap px-4" title="Exportar para Excel (CSV)"><DownloadCloud size={20}/></Button>
-            {title && !showDeleted && <Button onClick={() => openModal(type)} variant="primary" className="shadow-lg shadow-indigo-500/30 whitespace-nowrap"><Plus size={20}/> Novo</Button>}
+            <div className="flex gap-2.5 w-full md:w-auto items-center">
+              <div className="relative flex-1 md:w-72 group search-container">
+                <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-indigo-600 transition-colors" size={16} />
+                <input
+                  type="text"
+                  placeholder="Pesquisar..."
+                  className="pl-10 pr-3.5 py-2.5 border border-slate-200/90 dark:border-slate-700/90 bg-white dark:bg-slate-900 rounded-xl w-full focus:ring-4 focus:ring-indigo-500/12 focus:border-indigo-500 outline-none text-sm transition-all shadow-[0_1px_2px_rgba(15,23,42,0.03)] font-medium text-slate-800 dark:text-slate-100 placeholder:text-slate-400 uppercase"
+                  value={searchTerm}
+                  onChange={e => setSearchTerm(((e.target.value || "").toUpperCase() || "").toUpperCase())}
+                />
+              </div>
+              <Button onClick={exportToCSV} variant="secondary" className="whitespace-nowrap px-3.5" title="Exportar para Excel (CSV)">
+                <DownloadCloud size={17} />
+              </Button>
+              {title && !showDeleted && (
+                <Button onClick={() => openModal(type)} variant="primary" className="whitespace-nowrap">
+                  <Plus size={17} /> Novo
+                </Button>
+              )}
             </div>
         </div>
       )}
 
-      <div className="overflow-x-auto flex-1 bg-white/20 relative z-10 custom-scrollbar flex flex-col justify-between">
-        <table className="gipp-table min-w-full divide-y divide-white/40">
-          <thead className="bg-white/60 backdrop-blur-md sticky top-0 z-20 shadow-sm">
+      <div className="overflow-x-auto flex-1 bg-white/60 dark:bg-slate-900/40 relative z-10 custom-scrollbar flex flex-col justify-between">
+        <table className="gipp-table min-w-full divide-y divide-slate-200/70 dark:divide-slate-800 tabular-nums">
+          <thead className="bg-slate-50/95 dark:bg-slate-900/95 backdrop-blur-md sticky top-0 z-20">
             <tr>
-                {onSelectionChange && <th className="px-4 py-5 w-10"><input type="checkbox" onChange={toggleSelectAll} checked={paginatedData.length > 0 && selectedIds.length === paginatedData.length} className="w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"/></th>}
+                {onSelectionChange && <th className="px-4 py-3.5 w-10"><input type="checkbox" onChange={toggleSelectAll} checked={paginatedData.length > 0 && selectedIds.length === paginatedData.length} className="w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer" /></th>}
                 {columns.map((c, i) => {
                   const colKey = c.key || c.header;
                   const filterVal = colFilters[colKey];
@@ -2986,19 +3017,19 @@ export const GenericTable = ({
                   return (
                     <th 
                       key={i} 
-                      className={`px-6 py-3 text-left text-[11px] font-bold uppercase tracking-[0.15em] relative select-none transition-colors ${
+                      className={`px-5 py-3 text-left text-[11px] font-bold uppercase tracking-[0.07em] relative select-none transition-colors ${
                         isSorted 
-                          ? sortDir === 'asc' ? 'sorted-asc text-emerald-800' : 'sorted-desc text-purple-800'
-                          : 'text-slate-500 hover:text-slate-700'
+                          ? sortDir === 'asc' ? 'sorted-asc text-emerald-800' : 'sorted-desc text-indigo-800'
+                          : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200'
                       }`}
                     >
-                      <div className="flex flex-col gap-1.5 min-w-[140px] relative filter-popup-container">
+                      <div className="flex flex-col gap-1.5 min-w-[136px] relative filter-popup-container">
                         {/* Header bar: Column Title, Sort Arrow Signal, Help Tooltip & Filter */}
                         <div className="flex items-center justify-between gap-1 w-full">
                           <button
                             type="button"
                             onClick={() => handleToggleSort(colKey)}
-                            className="flex items-center gap-1.5 truncate text-left group/sort focus:outline-none cursor-pointer py-0.5 rounded transition-all flex-1 min-w-0"
+                            className="flex items-center gap-1.5 truncate text-left group/sort focus:outline-none cursor-pointer py-0.5 rounded transition-colors flex-1 min-w-0"
                             title={
                               sortDir === 'asc'
                                 ? `Ordenado: Ascendente (A-Z ou 0-9). Clique para inverter para Descendente.`
@@ -3007,24 +3038,24 @@ export const GenericTable = ({
                                   : `Clique para ordenar por ${c.header} (Ascendente)`
                             }
                           >
-                            <span className={`truncate font-extrabold transition-colors ${isSorted ? 'text-indigo-600' : 'group-hover/sort:text-indigo-600 text-slate-700'}`}>
+                            <span className={`truncate font-bold transition-colors ${isSorted ? 'text-indigo-700 dark:text-indigo-300' : 'group-hover/sort:text-indigo-600 text-slate-600 dark:text-slate-300'}`}>
                               {c.header}
                             </span>
                             
                             {/* Visual Signaling Icon (Setas de Ordenação) */}
                             <span 
-                              className={`sort-signal-icon shrink-0 inline-flex items-center justify-center p-1 rounded-md transition-all ${
+                              className={`sort-signal-icon shrink-0 inline-flex items-center justify-center p-1 rounded-md transition-colors ${
                                 isSorted
                                   ? sortDir === 'asc'
-                                    ? 'text-emerald-700 bg-emerald-100 ring-1 ring-emerald-300 active-asc'
-                                    : 'text-purple-700 bg-purple-100 ring-1 ring-purple-300 active-desc'
-                                  : 'text-slate-400 group-hover/sort:text-slate-600 opacity-60 group-hover/sort:opacity-100 bg-slate-100/50'
+                                    ? 'text-emerald-700 bg-emerald-100/90 active-asc'
+                                    : 'text-indigo-700 bg-indigo-100/90 active-desc'
+                                  : 'text-slate-400 group-hover/sort:text-slate-600 opacity-60 group-hover/sort:opacity-100'
                               }`}
                             >
                               {sortDir === 'asc' ? (
-                                <ArrowUp size={13} className="stroke-[2.5]" />
+                                <ArrowUp size={12} className="stroke-[2.4]" />
                               ) : sortDir === 'desc' ? (
-                                <ArrowDown size={13} className="stroke-[2.5]" />
+                                <ArrowDown size={12} className="stroke-[2.4]" />
                               ) : (
                                 <ArrowUpDown size={12} className="stroke-[2]" />
                               )}
@@ -3041,9 +3072,9 @@ export const GenericTable = ({
                                   setActiveTooltipCol(isTooltipOpen ? null : colKey);
                                 }}
                                 className={`p-1 rounded-md transition-colors flex items-center justify-center cursor-help ${
-                                  isTooltipOpen ? 'text-indigo-600 bg-indigo-50 ring-1 ring-indigo-200' : 'text-slate-400 hover:text-indigo-600 hover:bg-slate-100'
+                                  isTooltipOpen ? 'text-indigo-600 bg-indigo-50 ring-1 ring-indigo-200' : 'text-slate-400 hover:text-indigo-600 hover:bg-slate-200/60'
                                 }`}
-                                title="Tooltip explicativo: Saiba o que esta coluna representa e o impacto dos filtros"
+                                title="Saiba o que esta coluna representa e o impacto dos filtros"
                               >
                                 <HelpCircle size={12} />
                               </button>
@@ -3063,10 +3094,10 @@ export const GenericTable = ({
                                     <span>Coluna: {c.header}</span>
                                   </div>
                                   {isSorted && (
-                                    <span className={`text-[9px] font-black uppercase px-2 py-0.5 rounded-full border ${
+                                    <span className={`text-[9px] font-bold uppercase px-1.5 py-0.5 rounded border ${
                                       sortDir === 'asc' 
                                         ? 'bg-emerald-500/20 text-emerald-300 border-emerald-400/30' 
-                                        : 'bg-purple-500/20 text-purple-300 border-purple-400/30'
+                                        : 'bg-indigo-500/20 text-indigo-300 border-indigo-400/30'
                                     }`}>
                                       {sortDir === 'asc' ? '▲ Crescente' : '▼ Decrescente'}
                                     </span>
@@ -3075,9 +3106,9 @@ export const GenericTable = ({
                                 <p className="text-slate-200 text-[11px] leading-relaxed mb-2.5 normal-case tracking-normal">
                                   {tooltipInfo.descricao}
                                 </p>
-                                <div className="bg-slate-800/90 rounded-xl p-2.5 border border-slate-700/80 text-[10px] text-slate-300 leading-normal normal-case tracking-normal">
+                                <div className="bg-slate-800/90 rounded-lg p-2.5 border border-slate-700/80 text-[10px] text-slate-300 leading-normal normal-case tracking-normal">
                                   <span className="font-bold text-amber-300 block mb-1 flex items-center gap-1">
-                                    <SlidersHorizontal size={11} className="text-amber-400 shrink-0"/> Impacto dos Filtros & Ordenação:
+                                    <SlidersHorizontal size={11} className="text-amber-400 shrink-0" /> Impacto dos Filtros & Ordenação:
                                   </span>
                                   {tooltipInfo.impactoFiltro}
                                 </div>
@@ -3085,7 +3116,7 @@ export const GenericTable = ({
                                   <button 
                                     type="button"
                                     onClick={(e) => { e.stopPropagation(); setActiveTooltipCol(null); }}
-                                    className="mt-2.5 w-full py-1 text-center text-[10px] font-bold text-slate-400 hover:text-white bg-slate-800 hover:bg-slate-700 rounded-lg transition-colors uppercase"
+                                    className="mt-2.5 w-full py-1.5 text-center text-[10px] font-semibold text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 rounded-lg transition-colors uppercase cursor-pointer"
                                   >
                                     Fechar Dica
                                   </button>
@@ -3095,11 +3126,12 @@ export const GenericTable = ({
 
                             {/* Advanced Filter Button */}
                             <button 
+                              type="button"
                               onClick={(e) => {
                                 e.stopPropagation();
                                 setActiveFilterCol(activeFilterCol === colKey ? null : colKey);
                               }}
-                              className={`p-1 rounded-md hover:bg-slate-200/50 transition-colors flex items-center justify-center ${isFiltered ? 'text-indigo-600 bg-indigo-50 hover:bg-indigo-100 ring-1 ring-indigo-200' : 'text-slate-400'}`}
+                              className={`p-1 rounded-md hover:bg-slate-200/60 transition-colors flex items-center justify-center cursor-pointer ${isFiltered ? 'text-indigo-600 bg-indigo-50 hover:bg-indigo-100 ring-1 ring-indigo-200' : 'text-slate-400'}`}
                               title="Opções de filtragem avançada"
                             >
                               <Filter size={12} className={isFiltered ? "fill-indigo-600 text-indigo-600" : "text-slate-400"} />
@@ -3120,23 +3152,24 @@ export const GenericTable = ({
                                 : val
                             });
                           }}
-                          className="px-2 py-1 text-[10px] font-semibold border border-slate-200 rounded-lg bg-white/70 text-slate-700 placeholder-slate-400 focus:outline-none focus:border-indigo-500 w-full tracking-normal normal-case"
+                          className="px-2.5 py-1 text-[11px] font-medium border border-slate-200/90 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 placeholder-slate-400 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15 w-full tracking-normal normal-case transition-all"
                           onClick={e => e.stopPropagation()}
                         />
 
                         {/* Dropdown Menu de Filtro Avançado */}
                         {activeFilterCol === colKey && (
                           <div 
-                            className="absolute left-0 top-full mt-2 w-64 bg-white/95 backdrop-blur-md rounded-2xl shadow-xl border border-slate-200/80 p-4 z-50 text-slate-700 font-sans tracking-normal normal-case flex flex-col gap-3"
+                            className="absolute left-0 top-full mt-2 w-64 bg-white dark:bg-slate-900 rounded-xl shadow-[0_18px_40px_-10px_rgba(15,23,42,0.28)] border border-slate-200/90 dark:border-slate-700 p-4 z-50 text-slate-700 dark:text-slate-200 font-sans tracking-normal normal-case flex flex-col gap-3"
                             onClick={e => e.stopPropagation()}
                           >
-                            <div className="flex justify-between items-center pb-2 border-b border-slate-100">
-                              <span className="text-xs font-black text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
+                            <div className="flex justify-between items-center pb-2 border-b border-slate-100 dark:border-slate-800">
+                              <span className="text-xs font-bold text-slate-800 dark:text-white uppercase tracking-wider flex items-center gap-1.5">
                                 <Filter size={12} className="text-indigo-500" /> Filtro: {c.header}
                               </span>
                               <button 
+                                type="button"
                                 onClick={() => setActiveFilterCol(null)}
-                                className="text-slate-400 hover:text-slate-600 transition-colors"
+                                className="text-slate-400 hover:text-slate-600 transition-colors cursor-pointer"
                               >
                                 <X size={14} />
                               </button>
@@ -3144,21 +3177,23 @@ export const GenericTable = ({
                             
                             {renderColumnFilterOptions(colKey, c)}
                             
-                            <div className="flex justify-between items-center gap-2 pt-2 border-t border-slate-100">
+                            <div className="flex justify-between items-center gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
                               <button 
+                                type="button"
                                 onClick={() => {
                                   const newFilters = { ...colFilters };
                                   delete newFilters[colKey];
                                   setColFilters(newFilters);
                                   setActiveFilterCol(null);
                                 }}
-                                className="text-[10px] font-bold text-slate-400 hover:text-rose-500 transition-colors uppercase"
+                                className="text-[11px] font-semibold text-slate-500 hover:text-rose-600 transition-colors cursor-pointer"
                               >
                                 Limpar
                               </button>
                               <button 
+                                type="button"
                                 onClick={() => setActiveFilterCol(null)}
-                                className="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-[10px] font-bold transition-colors uppercase shadow-sm"
+                                className="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-[11px] font-semibold transition-colors cursor-pointer"
                               >
                                 Aplicar
                               </button>
@@ -3169,19 +3204,19 @@ export const GenericTable = ({
                     </th>
                   );
                 })}
-                <th className="px-8 py-3 text-right text-[11px] font-bold text-slate-500 uppercase tracking-[0.15em] align-top pt-[18px]">Ações</th>
+                <th className="px-5 py-3 text-right text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-[0.07em] align-top pt-[16px]">Ações</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-white/40 bg-transparent">
+          <tbody className="divide-y divide-slate-100 dark:divide-slate-800/80 bg-transparent">
             {paginatedData.map((item, idx) => (
               <motion.tr 
                 key={`${item.id || idx}-${currentPage}-${searchTerm}-${Object.keys(colFilters).length}`}
-                initial={{ opacity: 0, y: 12 }}
+                initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.3, delay: Math.min(idx * 0.04, 0.4) }}
-                className={`hover:bg-white/60 transition-all duration-300 group/row relative border-l-4 border-transparent hover:border-indigo-500 ${idx % 2 === 0 ? 'bg-white/40' : 'bg-slate-50/10'}`}
+                transition={{ duration: 0.16, delay: Math.min(idx * 0.02, 0.16) }}
+                className="hover:bg-indigo-50/40 dark:hover:bg-slate-800/60 transition-colors duration-150 group/row relative"
               >
-                {onSelectionChange && <td className="px-4 py-5"><input type="checkbox" checked={selectedIds.includes(item.id)} onChange={()=>handleSelect(item.id)} className="w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"/></td>}
+                {onSelectionChange && <td className="px-4 py-3.5"><input type="checkbox" checked={selectedIds.includes(item.id)} onChange={() => handleSelect(item.id)} className="w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer" /></td>}
                 {columns.map((c, i) => {
                     let cellContent;
                     if (c.render) {
@@ -3190,32 +3225,31 @@ export const GenericTable = ({
                         else cellContent = (isValidElement(rendered) || typeof rendered === 'string' || typeof rendered === 'number') ? rendered : safeRender(rendered);
                     } else if (c.key === 'foto') {
                         cellContent = (
-                            <div className="h-12 w-12 rounded-2xl bg-white overflow-hidden border-2 border-white shadow-md group-hover/row:scale-110 transition-transform duration-300 relative">
-                                {item.foto ? <img src={item.foto} className="h-full w-full object-cover"/> : <div className="h-full w-full flex items-center justify-center bg-slate-100 text-slate-300"><User size={24}/></div>}
+                            <div className="h-10 w-10 rounded-xl bg-slate-100 dark:bg-slate-800 overflow-hidden border border-slate-200/80 dark:border-slate-700 relative shrink-0">
+                                {item.foto ? <img src={item.foto} className="h-full w-full object-cover" /> : <div className="h-full w-full flex items-center justify-center text-slate-400"><User size={18} /></div>}
                             </div>
                         );
                     } else if (c.key === 'status') {
                         const statusVal = safeText(item[c.key]);
                         const isSuccess = ['pago','Ativo','Concluido','No Campo','Postado','Pronto', 'Validado'].some(v => statusVal.toLowerCase() === v.toLowerCase());
-                        const isPending = ['pendente', 'Em Progresso', 'Em Andamento'].some(v => statusVal.toLowerCase() === v.toLowerCase());
                         cellContent = (
-                             <span className={`px-3 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-wider border shadow-sm flex items-center w-fit gap-1.5 transition-all ${isPending ? 'animate-pulse' : ''} ${isSuccess ? 'bg-emerald-400/10 text-emerald-700 border-emerald-400/20' : 'bg-amber-400/10 text-amber-700 border-amber-400/20'}`}>
-                                 <span className={`w-1.5 h-1.5 rounded-full ${isSuccess ? 'bg-emerald-500' : 'bg-amber-500'}`}></span>
+                             <span className={`px-2.5 py-1 rounded-md text-[11px] font-semibold border inline-flex items-center w-fit gap-1.5 ${isSuccess ? 'bg-emerald-50 text-emerald-700 border-emerald-200/80 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-500/30' : 'bg-amber-50 text-amber-700 border-amber-200/80 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-500/30'}`}>
+                                 <span className={`w-1.5 h-1.5 rounded-full ${isSuccess ? 'bg-emerald-500' : 'bg-amber-500'}`} />
                                  {statusVal}
                              </span>
                         );
                     } else {
                         cellContent = safeRender(item[c.key]);
                     }
-                    return <td key={i} className="px-8 py-5 text-sm text-slate-700 whitespace-nowrap font-medium">{cellContent}</td>;
+                    return <td key={i} className="px-5 py-3.5 text-sm text-slate-700 dark:text-slate-200 whitespace-nowrap font-medium">{cellContent}</td>;
                 })}
-                <td className="px-8 py-5 text-right whitespace-nowrap">
-                  <div className="flex justify-end gap-3 opacity-60 group-hover/row:opacity-100 transition-all transform translate-x-4 group-hover/row:translate-x-0">
+                <td className="px-5 py-3.5 text-right whitespace-nowrap">
+                  <div className="flex justify-end items-center gap-1.5 opacity-80 group-hover/row:opacity-100 transition-opacity duration-150">
                     {customActions && customActions(item)}
                     {!showDeleted && (
                         <>
-                            <button onClick={() => openModal(type, item)} className="p-2.5 text-indigo-500 hover:bg-indigo-50 hover:text-indigo-700 rounded-xl transition-colors shadow-sm bg-white border border-indigo-100" title="Editar"><Edit size={18}/></button>
-                            <button onClick={(e) => handleDelete(e, item.id)} className="p-2.5 text-rose-500 hover:bg-rose-50 hover:text-rose-700 rounded-xl transition-colors shadow-sm bg-white border border-rose-100" title="Excluir"><Trash2 size={18}/></button>
+                            <button type="button" onClick={() => openModal(type, item)} className="p-2 text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 rounded-lg transition-colors border border-transparent hover:border-indigo-200/70 cursor-pointer" title="Editar"><Edit size={16} /></button>
+                            <button type="button" onClick={(e) => handleDelete(e, item.id)} className="p-2 text-slate-500 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/60 rounded-lg transition-colors border border-transparent hover:border-rose-200/70 cursor-pointer" title="Excluir"><Trash2 size={16} /></button>
                         </>
                     )}
                   </div>
@@ -3223,22 +3257,26 @@ export const GenericTable = ({
               </motion.tr>
             ))}
             {paginatedData.length === 0 && (
-                <tr><td colSpan={columns.length + 2} className="px-8 py-10 text-center text-slate-500 italic">Nenhum registro encontrado.</td></tr>
+                <tr><td colSpan={columns.length + 2} className="px-6 py-12 text-center text-sm text-slate-500 dark:text-slate-400">Nenhum registro encontrado.</td></tr>
             )}
           </tbody>
         </table>
         
         {totalPages > 1 && (
-            <div className="p-4 border-t border-white/30 bg-white/40 backdrop-blur-md flex items-center justify-between z-20 sticky bottom-0 mt-auto">
-                <span className="text-xs text-slate-500 font-bold uppercase tracking-wider hidden sm:block">
-                    Mostrando {(currentPage - 1) * itemsPerPage + 1} a {Math.min(currentPage * itemsPerPage, filteredData.length)} de {filteredData.length}
+            <div className="px-5 py-3.5 border-t border-slate-200/80 dark:border-slate-800 bg-slate-50/90 dark:bg-slate-900/90 backdrop-blur-md flex items-center justify-between z-20 sticky bottom-0 mt-auto">
+                <span className="text-xs text-slate-500 dark:text-slate-400 font-medium tabular-nums hidden sm:block">
+                    Mostrando {(currentPage - 1) * itemsPerPage + 1}–{Math.min(currentPage * itemsPerPage, filteredData.length)} de {filteredData.length}
                 </span>
-                <div className="flex gap-2 mx-auto sm:mx-0">
-                    <button onClick={() => setCurrentPage(p => Math.max(1, p - 1))} disabled={currentPage === 1} className="px-3 py-2 rounded-xl border border-slate-200 bg-white text-slate-600 disabled:opacity-50 disabled:cursor-not-allowed hover:bg-slate-50 transition-colors flex items-center gap-1 shadow-sm"><ChevronLeft size={16}/> <span className="text-xs font-bold">Anterior</span></button>
-                    <span className="flex items-center justify-center px-4 text-xs font-black text-indigo-700 bg-indigo-50 rounded-xl border border-indigo-100">
+                <div className="flex items-center gap-2 mx-auto sm:mx-0">
+                    <button type="button" onClick={() => setCurrentPage(p => Math.max(1, p - 1))} disabled={currentPage === 1} className="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 disabled:opacity-45 disabled:cursor-not-allowed hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors flex items-center gap-1 cursor-pointer text-xs font-semibold">
+                        <ChevronLeft size={15} /> Anterior
+                    </button>
+                    <span className="flex items-center justify-center px-3 py-1.5 text-xs font-bold tabular-nums text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 rounded-lg border border-slate-200/90 dark:border-slate-700">
                         {currentPage} / {totalPages}
                     </span>
-                    <button onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))} disabled={currentPage === totalPages} className="px-3 py-2 rounded-xl border border-slate-200 bg-white text-slate-600 disabled:opacity-50 disabled:cursor-not-allowed hover:bg-slate-50 transition-colors flex items-center gap-1 shadow-sm"><span className="text-xs font-bold">Próxima</span> <ChevronRight size={16}/></button>
+                    <button type="button" onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))} disabled={currentPage === totalPages} className="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 disabled:opacity-45 disabled:cursor-not-allowed hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors flex items-center gap-1 cursor-pointer text-xs font-semibold">
+                        Próxima <ChevronRight size={15} />
+                    </button>
                 </div>
             </div>
         )}
@@ -3419,7 +3457,7 @@ const Sidebar = ({ view, setView, open, setOpen, user }) => {
         docs_editor: 'group-hover:text-blue-500',
         credencial_lote: 'group-hover:text-purple-500',
         secretaria_ebd: 'group-hover:text-emerald-600',
-        salinha_kids: 'group-hover:text-rose-450',
+        salinha_kids: 'group-hover:text-rose-400',
         missoes_painel: 'group-hover:text-rose-500',
         rede_social: 'group-hover:text-pink-500',
         relatorios: 'group-hover:text-indigo-500',
@@ -3444,6 +3482,7 @@ const Sidebar = ({ view, setView, open, setOpen, user }) => {
         return (
             <button 
                 id={`sidebar-nav-${id}`}
+                type="button"
                 onMouseEnter={() => preloadModule(id)}
                 onFocus={() => preloadModule(id)}
                 onClick={() => { 
@@ -3454,52 +3493,54 @@ const Sidebar = ({ view, setView, open, setOpen, user }) => {
                     playMenuSound(); // Efeito sonoro no clique
                     setView(id); 
                 }} 
-                className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-2xl transition-all duration-300 group relative mb-1 overflow-hidden active:scale-[0.98] ${active ? 'text-white shadow-lg shadow-indigo-500/20' : 'text-slate-500 hover:text-slate-800 hover:bg-white/60'} ${isMaryDisabled ? 'opacity-40 cursor-not-allowed hover:bg-transparent' : ''}`}
+                title={!open ? label : undefined}
+                className={`w-full flex items-center gap-3 px-2.5 py-2 rounded-xl transition-all duration-150 group relative mb-0.5 cursor-pointer active:scale-[0.985] ${
+                    active
+                        ? 'bg-indigo-600 text-white shadow-[0_4px_12px_-3px_rgba(79,70,229,0.45)]'
+                        : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-slate-800/70'
+                } ${!open ? 'justify-center px-2' : ''} ${isMaryDisabled ? 'opacity-40 cursor-not-allowed hover:bg-transparent' : ''}`}
             >
-                {active && <div className="absolute inset-0 bg-gradient-to-r from-indigo-600 via-purple-600 to-violet-600 animate-slide-in z-0"></div>}
-                <div className="relative z-10 flex items-center gap-3.5 w-full">
-                    <div className="transition-transform duration-200 ease-out group-hover:scale-110 flex items-center justify-center shrink-0">
-                        <SystemIcon id={id} icon={Icon} active={active} size={20} />
+                <div className={`relative z-10 flex items-center gap-3 w-full ${!open ? 'justify-center' : ''}`}>
+                    <div className={`transition-transform duration-150 flex items-center justify-center shrink-0 ${!active ? hoverColor : ''}`}>
+                        <SystemIcon id={id} icon={Icon} active={active} size={18} />
                     </div>
                     {open && (
-                        <span className={`font-semibold text-xs sm:text-xs+ tracking-wide transition-all duration-200 ease-out group-hover:translate-x-1 ${active ? 'text-white font-bold' : 'group-hover:text-indigo-600 font-medium'} ${isMaryDisabled ? 'text-slate-400' : ''}`}>
+                        <span className={`text-[13px] tracking-[-0.01em] truncate transition-colors duration-150 ${active ? 'text-white font-semibold' : 'font-medium'} ${isMaryDisabled ? 'text-slate-400' : ''}`}>
                             {label}
                         </span>
                     )}
-                    {isMaryDisabled && open && <Lock size={11} className="text-slate-400 ml-auto shrink-0 animate-pulse" />}
+                    {isMaryDisabled && open && <Lock size={11} className="text-slate-400 ml-auto shrink-0" />}
                 </div>
             </button>
         );
     };
 
     const MenuGroup = ({ label }) => {
-        if (!open) return <div className="my-4 border-t border-slate-200/60 w-8 mx-auto rounded-full"></div>;
+        if (!open) return <div className="my-3 border-t border-slate-200/70 dark:border-slate-800 w-7 mx-auto" />;
         return (
-            <div className="flex items-center gap-3 px-2 mt-8 mb-4">
-                <div className="h-[2px] bg-indigo-100 flex-1 rounded-full"></div>
-                <span className="text-[9px] font-black text-slate-400 uppercase tracking-[0.2em]">{label}</span>
-                <div className="h-[2px] bg-indigo-100 flex-1 rounded-full"></div>
+            <div className="px-2.5 mt-6 mb-2">
+                <span className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-[0.12em]">{label}</span>
             </div>
         );
     };
 
     return (
-        <aside className={`glass-modern h-screen fixed md:sticky top-0 transition-all duration-500 ease-in-out flex flex-col z-50 border-r border-white/40 shadow-[4px_0_24px_rgba(0,0,0,0.02)] ${open ? 'w-80 translate-x-0' : 'w-0 md:w-28 overflow-hidden border-r-0 md:border-r -translate-x-full md:translate-x-0'}`}>
-             <div className={`flex border-b border-white/30 bg-white/20 ${open ? 'p-8 items-center justify-between' : 'py-6 px-4 flex-col items-center gap-6'}`}>
+        <aside className={`glass-modern h-screen fixed md:sticky top-0 transition-all duration-200 ease-out flex flex-col z-50 border-r border-slate-200/80 dark:border-slate-800 shadow-[2px_0_16px_rgba(15,23,42,0.03)] ${open ? 'w-72 translate-x-0' : 'w-0 md:w-20 overflow-hidden border-r-0 md:border-r -translate-x-full md:translate-x-0'}`}>
+             <div className={`flex border-b border-slate-200/70 dark:border-slate-800 bg-white/50 dark:bg-slate-900/50 shrink-0 ${open ? 'px-5 py-4 items-center justify-between' : 'py-4 px-2.5 flex-col items-center gap-3'}`}>
                 {open ? (
-                    <div className="flex items-center gap-4">
-                         {db.igreja.logo ? <CachedImage src={db.igreja.logo} cacheKey="church_main_logo" className="w-12 h-12 object-contain bg-white rounded-xl shadow-md p-1" /> : <div className="bg-gradient-to-br from-indigo-600 to-purple-600 p-2.5 rounded-2xl text-white shadow-lg shadow-indigo-500/30"><Building2 size={24}/></div>}
-                        <div>
-                            <h1 className="font-black text-lg tracking-tight text-slate-800 truncate max-w-[160px] leading-tight">{db.igreja.nome || "GIPP"}</h1>
-                            <p className="text-[10px] uppercase tracking-widest font-bold text-indigo-500">Plano {(db.igreja?.plano || 'avancado').toUpperCase()}</p>
+                    <div className="flex items-center gap-3 min-w-0">
+                         {db.igreja.logo ? <CachedImage src={db.igreja.logo} cacheKey="church_main_logo" className="w-10 h-10 object-contain bg-white rounded-xl border border-slate-200/80 shadow-xs p-1 shrink-0" /> : <div className="bg-indigo-600 w-10 h-10 rounded-xl text-white flex items-center justify-center shadow-xs shrink-0"><Building2 size={20} /></div>}
+                        <div className="min-w-0">
+                            <h1 className="font-bold text-base tracking-tight text-slate-900 dark:text-white truncate max-w-[155px] leading-tight">{db.igreja.nome || "GIPP"}</h1>
+                            <p className="text-[10px] uppercase tracking-[0.12em] font-semibold text-indigo-600 dark:text-indigo-400 mt-0.5">Plano {(db.igreja?.plano || 'avancado').toUpperCase()}</p>
                         </div>
                     </div>
-                ) : (db.igreja.logo ? <CachedImage src={db.igreja.logo} cacheKey="church_main_logo" className="w-10 h-10 mx-auto object-contain bg-white rounded-xl shadow-sm" /> : <div className="mx-auto bg-gradient-to-br from-indigo-600 to-purple-600 p-3 rounded-2xl text-white shadow-md"><Building2 size={28}/></div>)}
-                <button onClick={() => setOpen(!open)} className="p-2 rounded-full bg-white border border-slate-200 shadow-sm hover:bg-slate-50 text-slate-500 hover:text-indigo-600 transition-colors shrink-0">
-                    {open ? <ChevronLeft size={20} /> : <Menu size={20} />}
+                ) : (db.igreja.logo ? <CachedImage src={db.igreja.logo} cacheKey="church_main_logo" className="w-9 h-9 mx-auto object-contain bg-white rounded-xl border border-slate-200/80 p-1" /> : <div className="mx-auto bg-indigo-600 w-9 h-9 rounded-xl text-white flex items-center justify-center shadow-xs"><Building2 size={18} /></div>)}
+                <button type="button" onClick={() => setOpen(!open)} className="p-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200/90 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-300 hover:text-indigo-600 transition-colors shrink-0 cursor-pointer" title={open ? "Recolher menu" : "Expandir menu"}>
+                    {open ? <ChevronLeft size={16} /> : <Menu size={16} />}
                 </button>
             </div>
-            <div className="flex-1 overflow-y-auto px-5 py-2 custom-scrollbar pb-10">
+            <div className="flex-1 overflow-y-auto px-3 py-2 custom-scrollbar pb-8">
                 
                 <div>
                     <MenuGroup label="Principal" />
@@ -3646,34 +3687,34 @@ const Sidebar = ({ view, setView, open, setOpen, user }) => {
                 )}
             </div>
 
-             <div className="p-6 border-t border-white/30 bg-white/40 backdrop-blur-md shrink-0">
-                <div className={`flex items-center gap-4 p-3 rounded-2xl bg-white/60 shadow-sm border border-white/50 ${!open && 'justify-center'}`}>
-                    <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white font-bold shadow-md overflow-hidden shrink-0">
+             <div className="p-3.5 border-t border-slate-200/70 dark:border-slate-800 bg-white/50 dark:bg-slate-900/60 shrink-0 space-y-2">
+                <div className={`flex items-center gap-3 p-2.5 rounded-xl bg-white/80 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/70 ${!open && 'justify-center p-2'}`}>
+                    <div className="h-9 w-9 rounded-lg bg-indigo-600 flex items-center justify-center text-white text-sm font-bold overflow-hidden shrink-0">
                       {user?.fotoUrl || user?.foto ? (
                         <img src={user.fotoUrl || user.foto} alt={user.nome || 'Usuário'} className="w-full h-full object-cover" />
                       ) : (
                         safeText(user.nome).charAt(0)
                       )}
                     </div>
-                    {open && <div className="overflow-hidden flex-1"><p className="text-sm font-bold text-slate-800 truncate">{safeText(user.nome).split(' ')[0]}</p><p className="text-[10px] text-emerald-600 uppercase font-black tracking-widest">Sessão Ativa</p></div>}
+                    {open && (
+                        <div className="overflow-hidden flex-1 min-w-0">
+                            <p className="text-xs font-bold text-slate-900 dark:text-white truncate">{safeText(user.nome).split(' ')[0]}</p>
+                            <p className="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold mt-0.5">Sessão ativa</p>
+                        </div>
+                    )}
                 </div>
                 <button 
                     id="sidebar-btn-logout"
+                    type="button"
                     onClick={() => { 
                         playMenuSound(); 
                         setConfirmLogoutOpen(true); 
                     }} 
-                    className={`mt-4 w-full flex items-center gap-3 p-3 rounded-xl text-rose-500 hover:bg-rose-500 hover:text-white font-bold transition-all duration-200 shadow-sm border border-transparent hover:border-rose-400 hover:shadow-rose-500/30 active:scale-[0.98] group ${!open && 'justify-center'}`}
+                    className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-rose-600 dark:text-rose-400 hover:bg-rose-600 hover:text-white font-semibold text-xs transition-colors duration-150 border border-transparent hover:border-rose-500 active:scale-[0.985] cursor-pointer ${!open && 'justify-center px-2'}`}
                     title="Encerrar Sessão com Confirmação e Backup"
                 >
-                    <div className="transition-transform duration-200 ease-out group-hover:scale-110 group-hover:-rotate-6 flex items-center justify-center">
-                        <LogOut size={20}/>
-                    </div>
-                    {open && (
-                        <span className="transition-transform duration-200 ease-out group-hover:translate-x-1">
-                            Encerrar Sessão
-                        </span>
-                    )}
+                    <LogOut size={16} className="shrink-0" />
+                    {open && <span>Encerrar Sessão</span>}
                 </button>
             </div>
 
@@ -4017,7 +4058,7 @@ const HelpHubModal = ({ isOpen, onClose }) => {
 
     return (
         <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-md animate-fadeIn" onClick={onClose}>
-            <div className="bg-white/95 backdrop-blur-md w-full max-w-4xl h-[80vh] rounded-[2.5rem] border border-slate-200/80 shadow-2xl overflow-hidden flex flex-col animate-scaleUp" onClick={e => e.stopPropagation()}>
+            <div className="bg-white/95 backdrop-blur-md w-full max-w-4xl h-[80vh] rounded-2xl border border-slate-200/80 shadow-2xl overflow-hidden flex flex-col animate-scaleUp" onClick={e => e.stopPropagation()}>
                 {/* Header do Hub */}
                 <div className="p-6 border-b border-slate-100 flex justify-between items-center bg-slate-50/50">
                     <div className="flex items-center gap-3">
@@ -4066,7 +4107,7 @@ const HelpHubModal = ({ isOpen, onClose }) => {
                             <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center py-4">
                                 {/* Lado Esquerdo: Arte e Ícone */}
                                 <div className="md:col-span-4 flex flex-col items-center text-center space-y-4">
-                                    <div className={`p-8 bg-gradient-to-br ${activeStepData.color} text-white rounded-[2rem] shadow-xl shadow-indigo-500/10 transform rotate-2 hover:rotate-0 transition-transform duration-300`}>
+                                    <div className={`p-8 bg-gradient-to-br ${activeStepData.color} text-white rounded-2xl shadow-xl shadow-indigo-500/10 transform rotate-2 hover:rotate-0 transition-transform duration-300`}>
                                         <StepIcon size={64} className="animate-wiggle" />
                                     </div>
                                     <div className="flex gap-1.5 justify-center mt-4">
@@ -4861,7 +4902,7 @@ const MemberPortalLayout = () => {
         { id: 'portal_professor_ebd', icon: GraduationCap, label: 'Sala do Professor', hoverColor: 'group-hover:text-indigo-600' },
         { id: 'portal_cursos', icon: GraduationCap, label: 'Cursos', hoverColor: 'group-hover:text-purple-500' },
         { id: 'portal_frequencia', icon: UserCheck, label: 'Minhas Presenças', hoverColor: 'group-hover:text-teal-500' },
-        { id: 'portal_salinha_kids', icon: Baby, label: 'Salinha Kids', hoverColor: 'group-hover:text-rose-450' },
+        { id: 'portal_salinha_kids', icon: Baby, label: 'Salinha Kids', hoverColor: 'group-hover:text-rose-400' },
         { id: 'portal_carteirinha', icon: QrCode, label: 'Cartão', hoverColor: 'group-hover:text-pink-500' },
         { id: 'portal_inscricoes', icon: CalendarDays, label: 'Inscrições & Eventos', hoverColor: 'group-hover:text-violet-600' },
         { id: 'portal_repertorio', icon: Music, label: 'Repertório & Cifras', hoverColor: 'group-hover:text-violet-500' },
@@ -7625,65 +7666,63 @@ const AppLayout = () => {
                 />
             )}
 
-            <main className="flex-1 p-6 md:p-10 h-screen overflow-y-auto custom-scrollbar relative z-10">
+            <main className="flex-1 px-4 py-5 md:px-8 md:py-6 h-screen overflow-y-auto custom-scrollbar relative z-10">
                 {/* BANNER DE COMUNICADO GLOBAL (SaaS BROADCAST) */}
                 {db?.igreja?.saas_announcement_active && !dismissedAnnouncement && (
-                    <div className={`p-4 mb-6 rounded-3xl border shadow-sm flex items-start gap-4 transition-all duration-300 animate-fadeIn relative overflow-hidden shrink-0 print:hidden ${
-                        db.igreja.saas_announcement_type === 'info' ? 'bg-blue-50/95 border-blue-200 text-blue-900 shadow-blue-500/5' :
-                        db.igreja.saas_announcement_type === 'warning' ? 'bg-amber-50/95 border-amber-200 text-amber-900 shadow-amber-500/5' :
-                        db.igreja.saas_announcement_type === 'error' ? 'bg-rose-50/95 border-rose-200 text-rose-900 shadow-rose-500/5' :
-                        'bg-emerald-50/95 border-emerald-250 text-emerald-950 shadow-emerald-500/5'
+                    <div className={`px-4 py-3.5 mb-5 rounded-2xl border shadow-xs flex items-start gap-3.5 transition-all duration-200 relative overflow-hidden shrink-0 print:hidden ${
+                        db.igreja.saas_announcement_type === 'info' ? 'bg-blue-50/95 border-blue-200/80 text-blue-950' :
+                        db.igreja.saas_announcement_type === 'warning' ? 'bg-amber-50/95 border-amber-200/80 text-amber-950' :
+                        db.igreja.saas_announcement_type === 'error' ? 'bg-rose-50/95 border-rose-200/80 text-rose-950' :
+                        'bg-emerald-50/95 border-emerald-200/80 text-emerald-950'
                     }`}>
-                        <span className="text-xl shrink-0 mt-0.5">
+                        <span className="text-lg shrink-0 mt-0.5">
                             {db.igreja.saas_announcement_type === 'info' ? 'ℹ️' :
                              db.igreja.saas_announcement_type === 'warning' ? '⚠️' :
                              db.igreja.saas_announcement_type === 'error' ? '❌' : '✅'}
                         </span>
                         <div className="flex-1 space-y-0.5 text-left pr-8">
-                            <div className="flex items-center gap-2">
-                                <span className={`text-[9px] font-black uppercase tracking-widest px-2.5 py-0.5 rounded-lg ${
-                                    db.igreja.saas_announcement_type === 'info' ? 'bg-blue-150 text-blue-800' :
-                                    db.igreja.saas_announcement_type === 'warning' ? 'bg-amber-150 text-amber-850' :
-                                    db.igreja.saas_announcement_type === 'error' ? 'bg-rose-150 text-rose-850' :
-                                    'bg-emerald-150 text-emerald-850'
-                                }`}>
-                                    {db.igreja.saas_announcement_title || 'COMUNICADO DO DESENVOLVEDOR'}
+                            <div className="flex items-center gap-2 flex-wrap">
+                                <span className="text-[11px] font-bold uppercase tracking-wider">
+                                    {db.igreja.saas_announcement_title || 'Comunicado do Sistema'}
                                 </span>
-                                <span className="text-[10px] text-slate-400 font-extrabold uppercase">Aviso Importante</span>
+                                <span className="text-[11px] opacity-65 font-medium">· Aviso importante</span>
                             </div>
-                            <p className="text-xs font-bold leading-relaxed mt-1">
+                            <p className="text-xs font-medium leading-relaxed opacity-90">
                                 {db.igreja.saas_announcement_body}
                             </p>
                         </div>
                         <button 
                             type="button"
                             onClick={() => setDismissedAnnouncement(true)}
-                            className="absolute top-3.5 right-3.5 p-1.5 rounded-lg hover:bg-black/5 text-slate-400 hover:text-slate-700 transition-colors"
+                            className="absolute top-3 right-3 p-1.5 rounded-lg hover:bg-black/5 opacity-60 hover:opacity-100 transition-opacity cursor-pointer"
                             title="Ocultar comunicado"
                         >
-                            <X size={14}/>
+                            <X size={14} />
                         </button>
                     </div>
                 )}
 
-                {/* Cabeçalho Flutuante com Central de Notificações e Botão do Menu Lateral */}
-                <div className="sticky top-0 z-[60] flex justify-between items-center gap-3 mb-6 print:hidden">
-                    <div className="flex items-center gap-3">
+                {/* Cabeçalho Superior Flutuante com Contexto do Módulo e Ferramentas */}
+                <div className="sticky top-0 z-[60] flex justify-between items-center gap-3 mb-5 px-3.5 py-2.5 rounded-2xl bg-white/85 dark:bg-slate-900/85 backdrop-blur-xl border border-slate-200/80 dark:border-slate-800 shadow-[0_4px_20px_-6px_rgba(15,23,42,0.08)] print:hidden">
+                    <div className="flex items-center gap-2.5 min-w-0">
                         {!sidebarOpen && (
                             <button 
+                                type="button"
                                 onClick={() => setSidebarOpen(true)} 
-                                className="md:hidden p-3 rounded-2xl bg-white/80 backdrop-blur border border-slate-200/50 text-slate-700 hover:text-indigo-600 shadow-sm flex items-center justify-center transition-all shrink-0"
+                                className="md:hidden p-2 rounded-xl bg-slate-100/90 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:text-indigo-600 flex items-center justify-center transition-colors shrink-0 cursor-pointer"
                                 title="Abrir Menu"
                             >
-                                <Menu size={18} />
+                                <Menu size={17} />
                             </button>
                         )}
-                        <div className="flex items-center gap-1.5 md:gap-2 px-3 md:px-4 py-2 bg-indigo-50 dark:bg-indigo-900/20 text-indigo-700 dark:text-indigo-300 rounded-xl border border-indigo-100 dark:border-indigo-800/50 font-black text-[10px] md:text-xs uppercase tracking-widest shadow-sm">
-                            <LayoutDashboard size={14} className="shrink-0" />
-                            <span className="hidden sm:inline">MÓDULO: </span>{getUserModule(user)}
+                        <div className="flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-slate-100/80 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/70 text-slate-700 dark:text-slate-200 font-semibold text-xs tracking-tight min-w-0">
+                            <LayoutDashboard size={14} className="text-indigo-600 dark:text-indigo-400 shrink-0" />
+                            <span className="hidden sm:inline text-slate-400 dark:text-slate-500 font-medium">Módulo</span>
+                            <span className="hidden sm:inline text-slate-300 dark:text-slate-600">/</span>
+                            <span className="truncate font-bold text-slate-800 dark:text-white">{getUserModule(user)}</span>
                         </div>
                     </div>
-                    <div className="flex flex-wrap items-center gap-2 ml-auto justify-end">
+                    <div className="flex flex-wrap items-center gap-1.5 ml-auto justify-end">
                         <OsThemeToggle />
                         <AnimBgToggle />
                         <ThemeToggle />
@@ -7696,9 +7735,11 @@ const AppLayout = () => {
                 
                 {(user?.usuario?.toLowerCase() === 'mary' && view !== 'suporte_dev' && view !== 'marketing_social' && view !== 'changelog' && view !== 'sobre') ? (
                     <div className="h-full flex flex-col items-center justify-center text-center">
-                        <Lock size={64} className="text-rose-500 mb-8 animate-bounce"/>
-                        <h2 className="text-4xl font-black text-slate-800 tracking-tight leading-tight mb-2">Acesso Inativo</h2>
-                        <p className="text-sm text-slate-500 font-medium max-w-md">Este módulo está inativo para a conta de Assistente Virtual Mary.</p>
+                        <div className="w-16 h-16 rounded-2xl bg-rose-50 dark:bg-rose-500/15 border border-rose-200 dark:border-rose-500/30 flex items-center justify-center text-rose-500 mb-5">
+                            <Lock size={30} />
+                        </div>
+                        <h2 className="text-2xl font-bold text-slate-900 dark:text-white tracking-tight mb-1.5">Acesso Inativo</h2>
+                        <p className="text-sm text-slate-500 dark:text-slate-400 font-medium max-w-md">Este módulo está inativo para a conta de Assistente Virtual Mary.</p>
                     </div>
                 ) : hasPermission(access) ? (
                     <AnimatePresence mode="popLayout">
@@ -7712,10 +7753,12 @@ const AppLayout = () => {
                         >
                             <ErrorBoundary>
                                 <Suspense fallback={
-                                    <div className="h-48 flex flex-col items-center justify-center text-center p-12 text-slate-500 font-bold bg-white/40 backdrop-blur-md rounded-3xl border border-slate-100 shadow-sm animate-pulse max-w-md mx-auto mt-12">
-                                        <RefreshCw className="animate-spin mb-4 text-emerald-500" size={32} />
-                                        <span className="text-sm text-slate-600 font-bold">Carregando módulo de forma dinâmica...</span>
-                                        <span className="text-[10px] text-slate-400 mt-1 uppercase font-normal tracking-wide">Otimizando desempenho inicial</span>
+                                    <div className="flex flex-col items-center justify-center text-center p-10 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs max-w-sm mx-auto mt-14">
+                                        <div className="w-11 h-11 rounded-xl bg-indigo-50 dark:bg-indigo-500/15 border border-indigo-200/70 dark:border-indigo-500/30 flex items-center justify-center text-indigo-600 dark:text-indigo-400 mb-3.5">
+                                            <RefreshCw className="animate-spin" size={20} />
+                                        </div>
+                                        <span className="text-sm text-slate-800 dark:text-slate-100 font-bold">Carregando módulo...</span>
+                                        <span className="text-xs text-slate-500 dark:text-slate-400 mt-1">Preparando dados e interface</span>
                                     </div>
                                 }>
                                     <CurrentModule {...currentProps} />
@@ -7725,8 +7768,10 @@ const AppLayout = () => {
                     </AnimatePresence>
                 ) : (
                     <div className="h-full flex flex-col items-center justify-center text-center">
-                        <Lock size={64} className="text-rose-500 mb-8"/>
-                        <h2 className="text-4xl font-black text-slate-800">Acesso Restrito</h2>
+                        <div className="w-16 h-16 rounded-2xl bg-rose-50 dark:bg-rose-500/15 border border-rose-200 dark:border-rose-500/30 flex items-center justify-center text-rose-500 mb-5">
+                            <Lock size={30} />
+                        </div>
+                        <h2 className="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">Acesso Restrito</h2>
                     </div>
                 )}
             </main>
@@ -9163,7 +9208,8 @@ export default function App() {
   // NOVO: Sincronização automática das configurações padrão de impressão quando o modo muda
   useEffect(() => {
       if (printMode) {
-          const isLnd = (printMode.startsWith('cert_') || printMode === 'carne_print' || printMode === 'carteirinha' || printMode === 'carteirinha_custom' || printMode === 'credenciais_lote');
+          const modeStr = typeof printMode === 'string' ? printMode : '';
+          const isLnd = (modeStr.startsWith('cert_') || modeStr === 'carne_print' || modeStr === 'carteirinha' || modeStr === 'carteirinha_custom' || modeStr === 'credenciais_lote');
           setPrintOrientation(isLnd ? 'landscape' : 'portrait');
           setPrintPalette('cinza');
           setPrintMarginType('abnt');
@@ -11442,7 +11488,7 @@ export default function App() {
             />
         )}
         <input type="file" ref={fileInputRef} className="hidden" accept=".json" onChange={handleFileSelect} />
-        <div className={`print-area ${printOrientation === 'landscape' ? 'print-landscape' : 'print-portrait'} ${printMode?.startsWith('cert_') ? 'cert-colorized' : ''}`}>
+        <div className={`print-area ${printOrientation === 'landscape' ? 'print-landscape' : 'print-portrait'} ${(typeof printMode === 'string' && (printMode.startsWith('cert_') || printMode === 'carteirinha' || printMode === 'carteirinha_custom' || printMode === 'credenciais_lote' || printMode === 'carne_print')) || printPalette !== 'cinza' ? 'cert-colorized' : ''}`}>
             {printMode && <PrintSystem mode={printMode} data={printData} palette={printPalette} marginType={printMarginType} contentScale={printContentScale} orientation={printOrientation} />}
         </div>
         <div className={`screen-content ${user?.tipo === 'membro' ? 'h-[100dvh] overflow-hidden pb-0' : 'pb-16 md:pb-0'}`}>

@@ -863,7 +863,7 @@ Retorne EXCLUSIVAMENTE um JSON puro no formato:
                               ? 'bg-amber-600/30 border border-amber-500 text-white font-black' 
                               : b.status === 'concluido'
                                 ? 'bg-slate-900/40 text-slate-500 border border-transparent'
-                                : 'bg-slate-900 hover:bg-slate-850 text-slate-300 border border-slate-800'
+                                : 'bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800'
                           }`}
                         >
                           <div className="truncate flex-1 mr-2">

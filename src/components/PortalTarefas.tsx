@@ -531,10 +531,10 @@ const PortalTarefas = ({ user, db }) => {
         <div className="space-y-6 animate-entrance">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white/40 p-4 rounded-2xl border border-white/50 shadow-sm">
                 <div className="flex items-center gap-4">
-                    <div className="p-3 bg-indigo-50 text-indigo-600 rounded-2xl shadow-sm border border-indigo-100"><CheckSquare size={28}/></div>
+                    <div className="p-3 bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400 rounded-2xl shadow-sm border border-indigo-100 dark:border-indigo-800/60"><CheckSquare size={28}/></div>
                     <div>
-                        <h2 className="text-2xl md:text-3xl font-black text-slate-800 tracking-tight">Minhas Escalas e Tarefas</h2>
-                        <p className="text-xs text-slate-500 font-bold mt-1 uppercase tracking-wider">Compromissos agendados e Confirmações</p>
+                        <h2 className="text-2xl md:text-3xl font-black text-slate-800 dark:text-slate-100 tracking-tight">Minhas Escalas e Tarefas</h2>
+                        <p className="text-xs text-slate-500 dark:text-slate-400 font-bold mt-1 uppercase tracking-wider">Compromissos agendados e Confirmações</p>
                     </div>
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
@@ -564,7 +564,7 @@ const PortalTarefas = ({ user, db }) => {
                             href={`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('Compromissos GIPP: Meus Serviços na Igreja')}&dates=${new Date().toISOString().split('T')[0].replace(/-/g, '')}T090000/${new Date().toISOString().split('T')[0].replace(/-/g, '')}T110000&details=${encodeURIComponent('Consultar escalas semanais do membro GIPP atuante na Obra.')}`}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="shadow-md flex items-center justify-center gap-2 bg-white hover:bg-slate-50 text-[#1a73e8] border border-slate-200 rounded-xl py-2.5 px-4.5 font-bold text-xs transition-all cursor-pointer"
+                            className="shadow-md flex items-center justify-center gap-2 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/70 text-[#1a73e8] border border-slate-200 dark:border-slate-800 rounded-xl py-2.5 px-4.5 font-bold text-xs transition-all cursor-pointer"
                         >
                             <svg className="w-4 h-4 fill-current text-[#1a73e8]" viewBox="0 0 24 24">
                                 <path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v13zM7 10h5v5H7z"/>
@@ -616,7 +616,7 @@ const PortalTarefas = ({ user, db }) => {
                             type="button"
                             onClick={handleRefreshFirestore}
                             disabled={isSyncingFirestore}
-                            className="p-2 text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 dark:hover:bg-slate-800 rounded-xl transition-all cursor-pointer border border-slate-200 dark:border-slate-700"
+                            className="p-2 text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-300 hover:bg-indigo-50 dark:hover:bg-slate-800 rounded-xl transition-all cursor-pointer border border-slate-200 dark:border-slate-700"
                             title="Atualizar dados do Firestore"
                         >
                             <RefreshCw size={14} className={isSyncingFirestore ? "animate-spin text-indigo-600" : ""} />
@@ -626,7 +626,7 @@ const PortalTarefas = ({ user, db }) => {
                             <button
                                 type="button"
                                 onClick={() => setFiltroEstatistica('todas')}
-                                className="px-3 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300 border border-rose-200 dark:border-rose-800/60 rounded-xl text-xs font-bold transition-all flex items-center gap-1 cursor-pointer"
+                                className="px-3 py-1.5 bg-rose-50 hover:bg-rose-100 dark:hover:bg-rose-900/60 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300 border border-rose-200 dark:border-rose-800/60 rounded-xl text-xs font-bold transition-all flex items-center gap-1 cursor-pointer"
                             >
                                 <X size={12} />
                                 Limpar Filtro
@@ -791,8 +791,8 @@ const PortalTarefas = ({ user, db }) => {
 
             {/* List of active scheduled local alarms */}
             {activeAlarms.length > 0 && (
-                <div id="portal_alarme_lista" className="bg-gradient-to-r from-amber-50 to-amber-100/50 p-5 rounded-[2rem] border border-amber-200/60 shadow-xs animate-entrance">
-                    <h3 className="font-black text-slate-800 text-xs uppercase tracking-widest mb-3 flex items-center gap-2">
+                <div id="portal_alarme_lista" className="bg-gradient-to-r from-amber-50 to-amber-100/50 p-5 rounded-2xl border border-amber-200/60 dark:border-amber-800/70 shadow-xs animate-entrance">
+                    <h3 className="font-black text-slate-800 dark:text-slate-100 text-xs uppercase tracking-widest mb-3 flex items-center gap-2">
                         <Bell size={16} className="text-amber-500 animate-pulse" /> 
                         Alarmes Locais Programados ({activeAlarms.length})
                     </h3>
@@ -801,14 +801,14 @@ const PortalTarefas = ({ user, db }) => {
                             const task = db.tarefas?.find(tf => tf.id === alarm.taskId);
                             const taskName = task ? task.descricao : alarm.title;
                             return (
-                                <div key={alarm.id} className="bg-white p-4 rounded-2xl border border-amber-200/50 shadow-xs flex items-center justify-between gap-4">
+                                <div key={alarm.id} className="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-amber-200/50 dark:border-amber-800/70 shadow-xs flex items-center justify-between gap-4">
                                     <div className="flex-1">
-                                        <p className="text-xs font-bold text-slate-800 line-clamp-1">{taskName}</p>
+                                        <p className="text-xs font-bold text-slate-800 dark:text-slate-100 line-clamp-1">{taskName}</p>
                                         <div className="flex items-center gap-2 mt-1">
-                                            <span className="text-[9px] text-amber-600 font-bold bg-amber-50 px-2 py-0.5 rounded border border-amber-100 uppercase">
+                                            <span className="text-[9px] text-amber-600 dark:text-amber-400 font-bold bg-amber-50 dark:bg-amber-950/40 px-2 py-0.5 rounded border border-amber-100 dark:border-amber-800/60 uppercase">
                                                 {alarm.optionLabel}
                                             </span>
-                                            <span className="text-[9px] text-slate-500 font-bold bg-slate-50 px-2 py-0.5 rounded border border-slate-200">
+                                            <span className="text-[9px] text-slate-500 dark:text-slate-400 font-bold bg-slate-50 dark:bg-slate-800/60 px-2 py-0.5 rounded border border-slate-200 dark:border-slate-800">
                                                 {new Date(alarm.targetTime).toLocaleDateString()} {new Date(alarm.targetTime).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}
                                             </span>
                                         </div>
@@ -817,7 +817,7 @@ const PortalTarefas = ({ user, db }) => {
                                         <select 
                                             value={alarm.id.split('_')[1] || 'on_hour'} 
                                             onChange={(e) => handleEditAlarmOption(alarm.id, e.target.value)}
-                                            className="text-[10px] font-black bg-slate-50 border border-slate-200 rounded-lg p-1 text-slate-600 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                                            className="text-[10px] font-black bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 rounded-lg p-1 text-slate-600 dark:text-slate-300 focus:outline-none focus:ring-1 focus:ring-indigo-500"
                                         >
                                             <option value="on_hour">No dia (08h)</option>
                                             <option value="1hour">1h antes</option>
@@ -830,7 +830,7 @@ const PortalTarefas = ({ user, db }) => {
                                                 setActiveAlarms(updated);
                                                 addToast("Alarme cancelado.", "info");
                                             }}
-                                            className="p-1 px-2.5 bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold rounded-lg border border-rose-200 text-[10px] cursor-pointer transition-colors"
+                                            className="p-1 px-2.5 bg-rose-50 dark:bg-rose-950/40 hover:bg-rose-100 dark:hover:bg-rose-900/60 text-rose-600 dark:text-rose-400 font-bold rounded-lg border border-rose-200 dark:border-rose-800/70 text-[10px] cursor-pointer transition-colors"
                                             title="Cancelar alarme"
                                         >
                                             Cancelar
@@ -843,12 +843,12 @@ const PortalTarefas = ({ user, db }) => {
                 </div>
             )}
             
-            <div className="glass-modern rounded-[2rem] shadow-sm border border-white/50 p-6 md:p-8 overflow-hidden">
+            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm border border-white/50 p-6 md:p-8 overflow-hidden">
                 {minhasTarefas.length > 0 ? (
                     <div className="overflow-x-auto">
-                        <table className="minhas-tarefas-tabela w-full text-sm border-collapse border border-slate-200 rounded-2xl overflow-hidden bg-white shadow-xs">
+                        <table className="minhas-tarefas-tabela w-full text-sm border-collapse border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden bg-white dark:bg-slate-900 shadow-xs">
                             <thead>
-                                <tr className="bg-slate-50 text-slate-500 text-[10px] uppercase font-bold tracking-wider border-b border-slate-200">
+                                <tr className="bg-slate-50 dark:bg-slate-800/60 text-slate-500 dark:text-slate-400 text-[10px] uppercase font-bold tracking-wider border-b border-slate-200 dark:border-slate-800">
                                     <th className="p-4 text-left">
                                         <div className="inline-flex items-center gap-1.5 group/th relative">
                                             <span>Tarefa / Categoria</span>
@@ -923,7 +923,7 @@ const PortalTarefas = ({ user, db }) => {
                                     </th>
                                 </tr>
                             </thead>
-                            <tbody className="divide-y divide-slate-100">
+                            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                                 {minhasTarefas.map((t, i) => {
                                     const membroInfo = (t.equipe || []).find(m => m.id === user.id || m.nome === user.nome);
                                     const minhaFuncao = membroInfo?.funcao_escala || 'Membro da Equipe';
@@ -956,26 +956,26 @@ const PortalTarefas = ({ user, db }) => {
                                                 initial={{ opacity: 0, x: -20 }}
                                                 animate={{ opacity: 1, x: 0 }}
                                                 transition={{ duration: 0.4, delay: i * 0.1, ease: 'easeOut' }}
-                                                className={`transition-all duration-200 ${isRecentlyConfirmed ? 'animate-row-slide-in-confirmed bg-emerald-50/70 border-l-4 border-emerald-500 shadow-sm' : isFocused ? 'bg-indigo-50/30 border-l-4 border-indigo-500 shadow-md ring-1 ring-indigo-500/10' : 'hover:bg-slate-50/90 hover:shadow-md hover:border-l-4 hover:border-indigo-400'}`}
+                                                className={`transition-all duration-200 ${isRecentlyConfirmed ? 'animate-row-slide-in-confirmed bg-emerald-50/70 dark:bg-emerald-950/40 border-l-4 border-emerald-500 shadow-sm' : isFocused ? 'bg-indigo-50/30 dark:bg-indigo-950/40 border-l-4 border-indigo-500 shadow-md ring-1 ring-indigo-500/10' : 'hover:bg-slate-50/90 hover:shadow-md hover:border-l-4 hover:border-indigo-400'}`}
                                             >
                                                 {/* Tarefa / Categoria */}
                                                 <td className="p-4">
                                                     <div className="flex flex-col gap-1">
                                                         <span 
                                                             onClick={() => setFocusedTaskId(isFocused ? null : t.id)}
-                                                            className="font-bold text-slate-800 text-sm line-clamp-1 cursor-pointer hover:text-indigo-600 hover:underline transition-colors flex items-center gap-1.5"
+                                                            className="font-bold text-slate-800 dark:text-slate-100 text-sm line-clamp-1 cursor-pointer hover:text-indigo-600 dark:hover:text-indigo-300 hover:underline transition-colors flex items-center gap-1.5"
                                                             title="Clique para ver em Foco"
                                                         >
                                                             {t.descricao}
                                                         </span>
                                                         <div className="flex items-center gap-1.5">
-                                                            <span className="text-[9px] uppercase font-black px-2 py-0.5 rounded bg-slate-100 text-slate-500 tracking-wider border border-slate-200 w-fit">{t.categoria}</span>
+                                                            <span className="text-[9px] uppercase font-black px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 tracking-wider border border-slate-200 dark:border-slate-800 w-fit">{t.categoria}</span>
                                                         </div>
                                                     </div>
                                                 </td>
 
                                                 {/* Data e Prazo */}
-                                                <td className="p-4 text-xs font-semibold text-slate-600">
+                                                <td className="p-4 text-xs font-semibold text-slate-600 dark:text-slate-300">
                                                     {t.data ? (
                                                         <div className="flex flex-col">
                                                             <span className="flex items-center gap-1"><Calendar size={12} className="text-indigo-500"/> {formatDateLocal(t.data)}</span>
@@ -988,16 +988,16 @@ const PortalTarefas = ({ user, db }) => {
 
                                                 {/* Função Atribuída */}
                                                 <td className="p-4">
-                                                    <span className="text-xs font-bold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-lg border border-indigo-100 uppercase tracking-tight inline-block">{minhaFuncao}</span>
+                                                    <span className="text-xs font-bold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/40 px-2.5 py-1 rounded-lg border border-indigo-100 dark:border-indigo-800/60 uppercase tracking-tight inline-block">{minhaFuncao}</span>
                                                 </td>
 
                                                 {/* Status & Barra de Progresso Visual */}
                                                 <td className="p-4 text-center">
                                                     <div className="flex flex-col items-center gap-1.5 min-w-[100px] max-w-[130px] mx-auto">
-                                                        <span className={`text-[9px] font-black px-2.5 py-0.5 rounded-full border uppercase tracking-wider ${t.status === 'Concluido' ? 'bg-emerald-50 text-emerald-600 border-emerald-200' : 'bg-amber-50 text-amber-600 border-amber-200'} `}>
+                                                        <span className={`text-[9px] font-black px-2.5 py-0.5 rounded-full border uppercase tracking-wider ${t.status === 'Concluido' ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 border-emerald-200 dark:border-emerald-800/70' : 'bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 border-amber-200 dark:border-amber-800/70'} `}>
                                                             {t.status}
                                                         </span>
-                                                        <div className="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden p-[1px] border border-slate-200" title={`Progresso: ${progressPercent}%`}>
+                                                        <div className="w-full bg-slate-100 dark:bg-slate-800 rounded-full h-1.5 overflow-hidden p-[1px] border border-slate-200 dark:border-slate-800" title={`Progresso: ${progressPercent}%`}>
                                                             <div 
                                                                 className={`h-full rounded-full transition-all duration-500 ${progressPercent === 100 ? 'bg-gradient-to-r from-emerald-500 to-teal-400' : progressPercent >= 50 ? 'bg-gradient-to-r from-indigo-500 to-blue-500' : 'bg-gradient-to-r from-amber-400 to-orange-400'}`}
                                                                 style={{ width: `${progressPercent}%` }}
@@ -1012,14 +1012,14 @@ const PortalTarefas = ({ user, db }) => {
                                                     <div className="flex items-center justify-center gap-1.5">
                                                         <button 
                                                             onClick={() => handleRSVP(t.id, 'confirmado')}
-                                                            className={`flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg text-[10px] font-bold transition-all border ${rsvpStatus === 'confirmado' ? 'bg-emerald-50 text-emerald-600 border-emerald-300 shadow-sm' : 'bg-white text-slate-400 border-slate-200 hover:border-emerald-300 hover:text-emerald-600'}`}
+                                                            className={`flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg text-[10px] font-bold transition-all border ${rsvpStatus === 'confirmado' ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 border-emerald-300 shadow-sm' : 'bg-white dark:bg-slate-900 text-slate-400 border-slate-200 dark:border-slate-800 hover:border-emerald-300 hover:text-emerald-600 dark:hover:text-emerald-300'}`}
                                                             title="Confirmar Presença"
                                                         >
                                                             <CheckCircle size={12} /> Presente
                                                         </button>
                                                         <button 
                                                             onClick={() => handleRSVP(t.id, 'recusado')}
-                                                            className={`flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg text-[10px] font-bold transition-all border ${rsvpStatus === 'recusado' ? 'bg-rose-50 text-rose-600 border-rose-300 shadow-sm' : 'bg-white text-slate-400 border-slate-200 hover:border-rose-300 hover:text-rose-600'}`}
+                                                            className={`flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg text-[10px] font-bold transition-all border ${rsvpStatus === 'recusado' ? 'bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 border-rose-300 shadow-sm' : 'bg-white dark:bg-slate-900 text-slate-400 border-slate-200 dark:border-slate-800 hover:border-rose-300 hover:text-rose-600 dark:hover:text-rose-300'}`}
                                                             title="Informar Ausência"
                                                         >
                                                             <Ban size={12} /> Ausente
@@ -1034,7 +1034,7 @@ const PortalTarefas = ({ user, db }) => {
                                                             {/* Visualização de Foco button */}
                                                             <button 
                                                                 onClick={() => setFocusedTaskId(isFocused ? null : t.id)}
-                                                                className={`flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg text-[10px] font-bold transition-all border cursor-pointer ${isFocused ? 'bg-indigo-600 border-indigo-600 text-white hover:bg-indigo-700 shadow-sm' : 'border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-700'}`}
+                                                                className={`flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg text-[10px] font-bold transition-all border cursor-pointer ${isFocused ? 'bg-indigo-600 border-indigo-600 text-white hover:bg-indigo-700 shadow-sm' : 'border-indigo-200 dark:border-indigo-800/70 bg-indigo-50 dark:bg-indigo-950/40 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300'}`}
                                                                 title="Entrar em Visualização de Foco (Ver detalhes completas, equipe e histórico)"
                                                             >
                                                                 {isFocused ? <Minimize size={11} /> : <Maximize size={11} />}
@@ -1047,7 +1047,7 @@ const PortalTarefas = ({ user, db }) => {
                                                                     setSelectedTaskForHistory(t);
                                                                     setHistoryModalOpen(true);
                                                                 }}
-                                                                className="flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg text-[10px] font-bold transition-all border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-600 cursor-pointer animate-all"
+                                                                className="flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg text-[10px] font-bold transition-all border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 cursor-pointer animate-all"
                                                                 title="Histórico de presença"
                                                             >
                                                                 <History size={11} /> Histórico
@@ -1061,10 +1061,10 @@ const PortalTarefas = ({ user, db }) => {
                                                                     setSelectedReminderOption("1hour");
                                                                     setReminderModalOpen(true);
                                                                 }}
-                                                                className="flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg text-[10px] font-bold transition-all border border-amber-200 bg-amber-50 hover:bg-amber-100 text-amber-700 cursor-pointer"
+                                                                className="flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg text-[10px] font-bold transition-all border border-amber-200 dark:border-amber-800/70 bg-amber-50 dark:bg-amber-950/40 hover:bg-amber-100 dark:hover:bg-amber-900/60 text-amber-700 dark:text-amber-300 cursor-pointer"
                                                                 title="Configurar Lembrete Personalizado"
                                                             >
-                                                                <Bell size={11} className="text-amber-600" /> Configurar Lembrete
+                                                                <Bell size={11} className="text-amber-600 dark:text-amber-400" /> Configurar Lembrete
                                                             </button>
 
                                                             {/* Sincronizar Google Agenda button */}
@@ -1072,7 +1072,7 @@ const PortalTarefas = ({ user, db }) => {
                                                                 href={getGoogleCalendarUrl(t)}
                                                                 target="_blank"
                                                                 rel="noopener noreferrer"
-                                                                className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-[#1a73e8] border border-blue-200 text-[10px] font-bold transition-all cursor-pointer"
+                                                                className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-blue-50 dark:bg-blue-950/40 hover:bg-blue-100 dark:hover:bg-blue-900/60 text-[#1a73e8] border border-blue-200 dark:border-blue-800/70 text-[10px] font-bold transition-all cursor-pointer"
                                                                 title="Sincronizar com Google Agenda"
                                                             >
                                                                 <svg className="w-3 h-3 fill-current text-[#1a73e8]" viewBox="0 0 24 24">
@@ -1097,7 +1097,7 @@ const PortalTarefas = ({ user, db }) => {
                                                         {taskAlarms.length > 0 && (
                                                             <div className="flex flex-wrap gap-1 mt-1 justify-end">
                                                                 {taskAlarms.map(alarm => (
-                                                                    <span key={alarm.id} className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[8px] font-black bg-indigo-50 border border-indigo-200 text-indigo-600">
+                                                                    <span key={alarm.id} className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[8px] font-black bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800/70 text-indigo-600 dark:text-indigo-400">
                                                                         <Bell size={8} /> {alarm.optionLabel}
                                                                     </span>
                                                                 ))}
@@ -1110,7 +1110,7 @@ const PortalTarefas = ({ user, db }) => {
                                             {/* Expandable focused detail box */}
                                             {isFocused && (
                                                 <tr>
-                                                    <td colSpan={6} className="p-0 border-b border-indigo-100 bg-indigo-50/5">
+                                                    <td colSpan={6} className="p-0 border-b border-indigo-100 dark:border-indigo-800/60 bg-indigo-50/5 dark:bg-indigo-950/40">
                                                         <motion.div 
                                                             initial={{ opacity: 0, height: 0 }}
                                                             animate={{ opacity: 1, height: 'auto' }}
@@ -1118,22 +1118,22 @@ const PortalTarefas = ({ user, db }) => {
                                                             transition={{ duration: 0.3 }}
                                                             className="p-6 overflow-hidden flex flex-col gap-5 text-left"
                                                         >
-                                                            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-                                                                <h4 className="text-sm font-black text-slate-800 uppercase tracking-widest flex items-center gap-2">
-                                                                    <CheckSquare size={16} className="text-indigo-600" />
+                                                            <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+                                                                <h4 className="text-sm font-black text-slate-800 dark:text-slate-100 uppercase tracking-widest flex items-center gap-2">
+                                                                    <CheckSquare size={16} className="text-indigo-600 dark:text-indigo-400" />
                                                                     Visualização de Foco: Detalhes do Compromisso
                                                                 </h4>
                                                                 <div className="flex gap-2">
                                                                     <button 
                                                                         onClick={() => handleCreateICSFile(t)}
-                                                                        className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-[10px] font-bold transition-all cursor-pointer"
+                                                                        className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/70 text-[10px] font-bold transition-all cursor-pointer"
                                                                         title="Exportar esta escala para .ics"
                                                                     >
                                                                         <Download size={11} /> Exportar .ics
                                                                     </button>
                                                                     <button 
                                                                         onClick={() => setFocusedTaskId(null)}
-                                                                        className="text-slate-400 hover:text-slate-600 font-bold text-[10px] uppercase border border-slate-200 px-2 py-1 rounded-lg bg-white shadow-2xs hover:bg-slate-50 transition-colors"
+                                                                        className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 font-bold text-[10px] uppercase border border-slate-200 dark:border-slate-800 px-2 py-1 rounded-lg bg-white dark:bg-slate-900 shadow-2xs hover:bg-slate-50 dark:hover:bg-slate-800/70 transition-colors"
                                                                     >
                                                                         Fechar Foco
                                                                     </button>
@@ -1141,39 +1141,39 @@ const PortalTarefas = ({ user, db }) => {
                                                             </div>
                                                             
                                                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                                                <div className="bg-white p-4 rounded-2xl border border-slate-200/60 shadow-2xs space-y-2">
+                                                                <div className="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/60 dark:border-slate-800 shadow-2xs space-y-2">
                                                                     <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Descrição / Categoria</p>
-                                                                    <p className="text-sm font-bold text-slate-800">{t.descricao}</p>
+                                                                    <p className="text-sm font-bold text-slate-800 dark:text-slate-100">{t.descricao}</p>
                                                                     <div className="flex items-center gap-2 mt-2">
-                                                                        <span className="text-[9px] font-black bg-indigo-50 text-indigo-600 border border-indigo-100 px-2 py-0.5 rounded uppercase tracking-wider">{t.categoria}</span>
-                                                                        <span className={`text-[9px] font-black px-2 py-0.5 rounded border uppercase tracking-wider ${t.status === 'Concluido' ? 'bg-emerald-50 text-emerald-600 border-emerald-200' : 'bg-amber-50 text-amber-600 border-amber-200'}`}>{t.status}</span>
+                                                                        <span className="text-[9px] font-black bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400 border border-indigo-100 dark:border-indigo-800/60 px-2 py-0.5 rounded uppercase tracking-wider">{t.categoria}</span>
+                                                                        <span className={`text-[9px] font-black px-2 py-0.5 rounded border uppercase tracking-wider ${t.status === 'Concluido' ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 border-emerald-200 dark:border-emerald-800/70' : 'bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 border-amber-200 dark:border-amber-800/70'}`}>{t.status}</span>
                                                                     </div>
                                                                     {t.hora && (
-                                                                        <div className="pt-2 text-xs text-slate-500 font-medium">
-                                                                            Horário de Início: <span className="font-bold text-slate-700 font-mono">{t.hora}</span>
+                                                                        <div className="pt-2 text-xs text-slate-500 dark:text-slate-400 font-medium">
+                                                                            Horário de Início: <span className="font-bold text-slate-700 dark:text-slate-200 font-mono">{t.hora}</span>
                                                                         </div>
                                                                     )}
                                                                     {t.observacoes && (
-                                                                        <div className="pt-2 border-t border-slate-100 mt-2">
+                                                                        <div className="pt-2 border-t border-slate-100 dark:border-slate-800 mt-2">
                                                                             <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Notas / Observações</p>
-                                                                            <p className="text-xs text-slate-600 mt-1 italic font-medium">{t.observacoes}</p>
+                                                                            <p className="text-xs text-slate-600 dark:text-slate-300 mt-1 italic font-medium">{t.observacoes}</p>
                                                                         </div>
                                                                     )}
                                                                 </div>
 
-                                                                <div className="bg-white p-4 rounded-2xl border border-slate-200/60 shadow-2xs">
+                                                                <div className="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/60 dark:border-slate-800 shadow-2xs">
                                                                     <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2">Equipe Escalada ({t.equipe?.length || 0})</p>
                                                                     <div className="space-y-1.5 max-h-[160px] overflow-y-auto no-scrollbar">
                                                                         {(t.equipe || []).map((m, idx) => (
-                                                                            <div key={idx} className="flex items-center justify-between p-2 rounded-xl bg-slate-50 border border-slate-100">
+                                                                            <div key={idx} className="flex items-center justify-between p-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
                                                                                 <div className="flex items-center gap-2">
-                                                                                    <div className="w-6 h-6 rounded-full bg-indigo-100 text-indigo-700 font-black text-[9px] flex items-center justify-center uppercase">{m.nome?.charAt(0)}</div>
+                                                                                    <div className="w-6 h-6 rounded-full bg-indigo-100 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300 font-black text-[9px] flex items-center justify-center uppercase">{m.nome?.charAt(0)}</div>
                                                                                     <div>
-                                                                                        <p className="text-xs font-bold text-slate-700">{m.nome}</p>
+                                                                                        <p className="text-xs font-bold text-slate-700 dark:text-slate-200">{m.nome}</p>
                                                                                         <p className="text-[9px] text-slate-400 uppercase font-semibold">{m.funcao_escala || 'Membro'}</p>
                                                                                     </div>
                                                                                 </div>
-                                                                                <span className={`text-[9px] font-black uppercase px-1.5 py-0.5 rounded ${m.status_presenca === 'confirmado' ? 'bg-emerald-50 text-emerald-600' : m.status_presenca === 'recusado' ? 'bg-rose-50 text-rose-600' : 'bg-slate-100 text-slate-400'}`}>
+                                                                                <span className={`text-[9px] font-black uppercase px-1.5 py-0.5 rounded ${m.status_presenca === 'confirmado' ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400' : m.status_presenca === 'recusado' ? 'bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400' : 'bg-slate-100 dark:bg-slate-800 text-slate-400'}`}>
                                                                                     {m.status_presenca || 'Pendente'}
                                                                                 </span>
                                                                             </div>
@@ -1183,7 +1183,7 @@ const PortalTarefas = ({ user, db }) => {
                                                             </div>
                                                             
                                                             {/* Histórico Inline */}
-                                                            <div className="bg-white p-4 rounded-2xl border border-slate-200/60 shadow-2xs">
+                                                            <div className="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/60 dark:border-slate-800 shadow-2xs">
                                                                 <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2">Histórico de Presenças nesta Atividade</p>
                                                                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2">
                                                                     {(() => {
@@ -1200,10 +1200,10 @@ const PortalTarefas = ({ user, db }) => {
                                                                         }
                                                                         
                                                                         return hist.slice(0, 6).map((item, hIdx) => (
-                                                                            <div key={hIdx} className="flex items-center gap-2 text-xs bg-slate-50 border border-slate-100 rounded-lg p-2 font-medium">
+                                                                            <div key={hIdx} className="flex items-center gap-2 text-xs bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800 rounded-lg p-2 font-medium">
                                                                                 <Calendar size={12} className="text-emerald-500" />
-                                                                                <span className="text-slate-700 font-bold">{formatDateLocal(item.data)}</span>
-                                                                                <span className="text-[9px] uppercase font-black text-emerald-600 bg-emerald-50 px-1 py-0.5 rounded ml-auto">Confirmado</span>
+                                                                                <span className="text-slate-700 dark:text-slate-200 font-bold">{formatDateLocal(item.data)}</span>
+                                                                                <span className="text-[9px] uppercase font-black text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 px-1 py-0.5 rounded ml-auto">Confirmado</span>
                                                                             </div>
                                                                         ));
                                                                     })()}
@@ -1220,12 +1220,12 @@ const PortalTarefas = ({ user, db }) => {
                         </table>
                     </div>
                 ) : (
-                    <div className="text-center p-10 flex flex-col items-center border-2 border-dashed border-slate-200 rounded-3xl bg-white/50">
-                        <div className="w-20 h-20 bg-indigo-50 rounded-full flex items-center justify-center mb-4 border border-indigo-100"><CheckSquare size={32} className="text-indigo-400"/></div>
-                        <p className="font-bold text-slate-700 text-lg mb-1">
+                    <div className="text-center p-10 flex flex-col items-center border-2 border-dashed border-slate-200 dark:border-slate-800 rounded-3xl bg-white/50">
+                        <div className="w-20 h-20 bg-indigo-50 dark:bg-indigo-950/40 rounded-full flex items-center justify-center mb-4 border border-indigo-100 dark:border-indigo-800/60"><CheckSquare size={32} className="text-indigo-400"/></div>
+                        <p className="font-bold text-slate-700 dark:text-slate-200 text-lg mb-1">
                             {filtroEstatistica !== 'todas' ? 'Nenhuma Escala Neste Filtro' : 'Agenda Livre!'}
                         </p>
-                        <p className="text-sm text-slate-500">
+                        <p className="text-sm text-slate-500 dark:text-slate-400">
                             {filtroEstatistica !== 'todas' 
                                 ? 'Nenhuma escala ou tarefa encontrada para a seleção ativa no mês atual.' 
                                 : 'Não possui escalas ou tarefas pendentes no momento.'}
@@ -1258,20 +1258,20 @@ const PortalTarefas = ({ user, db }) => {
                     defaultHeight={500}
                 >
                     <div className="p-6">
-                        <p className="text-xs text-slate-500 mb-4">
-                            Exibindo o registro histórico de escalas e tarefas com a descrição <span className="font-bold text-slate-700 font-mono">"{selectedTaskForHistory.descricao}"</span> que você confirmou presença.
+                        <p className="text-xs text-slate-500 dark:text-slate-400 mb-4">
+                            Exibindo o registro histórico de escalas e tarefas com a descrição <span className="font-bold text-slate-700 dark:text-slate-200 font-mono">"{selectedTaskForHistory.descricao}"</span> que você confirmou presença.
                         </p>
-                        <div className="overflow-hidden border border-slate-200 rounded-2xl bg-white shadow-xs">
+                        <div className="overflow-hidden border border-slate-200 dark:border-slate-800 rounded-2xl bg-white dark:bg-slate-900 shadow-xs">
                             <table className="w-full text-left border-collapse border-0">
                                 <thead>
-                                    <tr className="bg-slate-50 text-slate-400 text-[10px] uppercase font-bold tracking-wider border-b border-slate-200">
+                                    <tr className="bg-slate-50 dark:bg-slate-800/60 text-slate-400 text-[10px] uppercase font-bold tracking-wider border-b border-slate-200 dark:border-slate-800">
                                         <th className="p-4">Data</th>
                                         <th className="p-4">Categoria</th>
                                         <th className="p-4">Status</th>
                                         <th className="p-4 text-right">Ação</th>
                                     </tr>
                                 </thead>
-                                <tbody className="divide-y divide-slate-100">
+                                <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                                     {(() => {
                                         const presencas = (db.tarefas || []).filter(item => 
                                             item.descricao === selectedTaskForHistory.descricao && 
@@ -1292,16 +1292,16 @@ const PortalTarefas = ({ user, db }) => {
                                         }
 
                                         return presencas.map((item, idx) => (
-                                            <tr key={idx} className="hover:bg-slate-50 transition-colors">
-                                                <td className="p-4 text-xs font-semibold text-slate-700">{formatDateLocal(item.data)}</td>
-                                                <td className="p-4 text-[10px]"><span className="px-2 py-0.5 rounded bg-slate-100 text-slate-500 font-medium border border-slate-200">{item.categoria}</span></td>
-                                                <td className="p-4 text-[10px]"><span className="px-2 py-0.5 rounded bg-emerald-50 text-emerald-600 font-bold border border-emerald-100 uppercase">Confirmado</span></td>
+                                            <tr key={idx} className="hover:bg-slate-50 dark:hover:bg-slate-800/70 transition-colors">
+                                                <td className="p-4 text-xs font-semibold text-slate-700 dark:text-slate-200">{formatDateLocal(item.data)}</td>
+                                                <td className="p-4 text-[10px]"><span className="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 font-medium border border-slate-200 dark:border-slate-800">{item.categoria}</span></td>
+                                                <td className="p-4 text-[10px]"><span className="px-2 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 font-bold border border-emerald-100 dark:border-emerald-800/60 uppercase">Confirmado</span></td>
                                                 <td className="p-4 text-right">
                                                     <a 
                                                         href={getGoogleCalendarUrl(item)}
                                                         target="_blank"
                                                         rel="noopener noreferrer"
-                                                        className="text-[10px] text-indigo-600 hover:text-indigo-800 font-bold transition-all cursor-pointer bg-indigo-50 hover:bg-indigo-100 px-2 py-1 rounded inline-block"
+                                                        className="text-[10px] text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 font-bold transition-all cursor-pointer bg-indigo-50 dark:bg-indigo-950/40 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 px-2 py-1 rounded inline-block"
                                                     >
                                                         Google Agenda
                                                     </a>
@@ -1332,53 +1332,53 @@ const PortalTarefas = ({ user, db }) => {
                     defaultHeight={420}
                 >
                     <div className="p-6 space-y-4">
-                        <p className="text-xs text-slate-500">
-                            Configure um alarme local no seu navegador ou um lembrete personalizado para a tarefa <span className="font-bold text-slate-700">"{selectedTaskForReminder.descricao}"</span>.
+                        <p className="text-xs text-slate-500 dark:text-slate-400">
+                            Configure um alarme local no seu navegador ou um lembrete personalizado para a tarefa <span className="font-bold text-slate-700 dark:text-slate-200">"{selectedTaskForReminder.descricao}"</span>.
                         </p>
                         
                         <div className="space-y-3">
                             <label className="text-xs font-black uppercase text-slate-400 tracking-wider">Selecione o Tempo do Lembrete</label>
                             <div className="grid grid-cols-1 gap-2">
-                                <label className={`flex items-center gap-3 p-3 rounded-xl border cursor-pointer transition-all ${selectedReminderOption === '1hour' ? 'border-indigo-500 bg-indigo-50/50' : 'border-slate-200 bg-white hover:bg-slate-50'}`}>
+                                <label className={`flex items-center gap-3 p-3 rounded-xl border cursor-pointer transition-all ${selectedReminderOption === '1hour' ? 'border-indigo-500 bg-indigo-50/50 dark:bg-indigo-950/40' : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/70'}`}>
                                     <input 
                                         type="radio" 
                                         name="reminder_option" 
                                         value="1hour" 
                                         checked={selectedReminderOption === '1hour'}
                                         onChange={(e) => setSelectedReminderOption(e.target.value)}
-                                        className="text-indigo-600 focus:ring-indigo-500"
+                                        className="text-indigo-600 dark:text-indigo-400 focus:ring-indigo-500"
                                     />
                                     <div>
-                                        <p className="text-xs font-bold text-slate-800">1 hora antes</p>
-                                        <p className="text-[10px] text-slate-500">Receber um aviso 1 hora antes do horário programado.</p>
+                                        <p className="text-xs font-bold text-slate-800 dark:text-slate-100">1 hora antes</p>
+                                        <p className="text-[10px] text-slate-500 dark:text-slate-400">Receber um aviso 1 hora antes do horário programado.</p>
                                     </div>
                                 </label>
-                                <label className={`flex items-center gap-3 p-3 rounded-xl border cursor-pointer transition-all ${selectedReminderOption === '1day' ? 'border-indigo-500 bg-indigo-50/50' : 'border-slate-200 bg-white hover:bg-slate-50'}`}>
+                                <label className={`flex items-center gap-3 p-3 rounded-xl border cursor-pointer transition-all ${selectedReminderOption === '1day' ? 'border-indigo-500 bg-indigo-50/50 dark:bg-indigo-950/40' : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/70'}`}>
                                     <input 
                                         type="radio" 
                                         name="reminder_option" 
                                         value="1day" 
                                         checked={selectedReminderOption === '1day'}
                                         onChange={(e) => setSelectedReminderOption(e.target.value)}
-                                        className="text-indigo-600 focus:ring-indigo-500"
+                                        className="text-indigo-600 dark:text-indigo-400 focus:ring-indigo-500"
                                     />
                                     <div>
-                                        <p className="text-xs font-bold text-slate-800">1 dia antes</p>
-                                        <p className="text-[10px] text-slate-500">Receber um aviso 1 dia antes da tarefa.</p>
+                                        <p className="text-xs font-bold text-slate-800 dark:text-slate-100">1 dia antes</p>
+                                        <p className="text-[10px] text-slate-500 dark:text-slate-400">Receber um aviso 1 dia antes da tarefa.</p>
                                     </div>
                                 </label>
-                                <label className={`flex items-center gap-3 p-3 rounded-xl border cursor-pointer transition-all ${selectedReminderOption === 'custom' ? 'border-indigo-500 bg-indigo-50/50' : 'border-slate-200 bg-white hover:bg-slate-50'}`}>
+                                <label className={`flex items-center gap-3 p-3 rounded-xl border cursor-pointer transition-all ${selectedReminderOption === 'custom' ? 'border-indigo-500 bg-indigo-50/50 dark:bg-indigo-950/40' : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/70'}`}>
                                     <input 
                                         type="radio" 
                                         name="reminder_option" 
                                         value="custom" 
                                         checked={selectedReminderOption === 'custom'}
                                         onChange={(e) => setSelectedReminderOption(e.target.value)}
-                                        className="text-indigo-600 focus:ring-indigo-500"
+                                        className="text-indigo-600 dark:text-indigo-400 focus:ring-indigo-500"
                                     />
                                     <div>
-                                        <p className="text-xs font-bold text-slate-800">Horário específico da tarefa</p>
-                                        <p className="text-[10px] text-slate-500">Definir um dia e hora exatos para soar o alarme.</p>
+                                        <p className="text-xs font-bold text-slate-800 dark:text-slate-100">Horário específico da tarefa</p>
+                                        <p className="text-[10px] text-slate-500 dark:text-slate-400">Definir um dia e hora exatos para soar o alarme.</p>
                                     </div>
                                 </label>
                             </div>
@@ -1391,18 +1391,18 @@ const PortalTarefas = ({ user, db }) => {
                                     type="datetime-local" 
                                     value={customReminderTime}
                                     onChange={(e) => setCustomReminderTime(e.target.value)}
-                                    className="w-full text-xs font-bold bg-slate-50 border border-slate-200 rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                                    className="w-full text-xs font-bold bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-indigo-500"
                                 />
                             </div>
                         )}
 
-                        <div className="flex gap-2 justify-end pt-4 border-t border-slate-100">
+                        <div className="flex gap-2 justify-end pt-4 border-t border-slate-100 dark:border-slate-800">
                             <button 
                                 onClick={() => {
                                     setReminderModalOpen(false);
                                     setSelectedTaskForReminder(null);
                                 }}
-                                className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold rounded-xl text-xs transition-colors cursor-pointer"
+                                className="px-4 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 font-bold rounded-xl text-xs transition-colors cursor-pointer"
                             >
                                 Cancelar
                             </button>

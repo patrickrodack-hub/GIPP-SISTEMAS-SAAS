@@ -976,41 +976,41 @@ const ModuleConciliacaoBancaria = () => {
                 <div className="absolute inset-0 opacity-5 pointer-events-none" style={{ backgroundColor: theme.primary }}></div>
                 
                 {connectingPhase === 1 && (
-                    <div className="relative z-10 flex flex-col items-center text-center max-w-sm w-full p-10 bg-white/80 backdrop-blur-xl rounded-[3rem] border border-white shadow-[0_20px_50px_rgba(0,0,0,0.1)]">
-                        <div className="w-28 h-28 bg-white rounded-[2rem] shadow-xl flex items-center justify-center mb-8 p-5 border-4 border-slate-50 relative">
-                            <div className="absolute inset-0 rounded-[2rem] border-4 border-transparent border-t-current animate-spin opacity-20" style={{ color: theme.primary }}></div>
+                    <div className="relative z-10 flex flex-col items-center text-center max-w-sm w-full p-8 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xl">
+                        <div className="w-24 h-24 bg-white dark:bg-slate-800 rounded-2xl shadow-md flex items-center justify-center mb-6 p-4 border border-slate-100 dark:border-slate-700 relative">
+                            <div className="absolute inset-0 rounded-2xl border-4 border-transparent border-t-current animate-spin opacity-25" style={{ color: theme.primary }}></div>
                             <img src={logoBanco} alt="Logo Banco" className="w-full h-full object-contain relative z-10" onError={(e) => e.target.src = 'https://img.icons8.com/color/96/bank-building.png'} />
                         </div>
                         
-                        <h2 className="text-2xl font-black mb-2 tracking-tight" style={{ color: theme.primary }}>Conectando...</h2>
-                        <p className="text-[11px] font-bold text-slate-500 uppercase tracking-widest h-4 mb-8 transition-all">{connText}</p>
+                        <h2 className="text-xl font-bold mb-1.5 tracking-tight" style={{ color: theme.primary }}>Conectando...</h2>
+                        <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider h-4 mb-6 transition-all">{connText}</p>
                         
-                        <div className="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden shadow-inner">
+                        <div className="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
                             <div className="h-full rounded-full transition-all duration-100 ease-linear relative overflow-hidden" style={{ width: `${progress}%`, backgroundColor: theme.primary }}>
                                 <div className="absolute inset-0 bg-white/30 w-full h-full" style={{ animation: 'slideRight 1s infinite linear' }}></div>
                             </div>
                         </div>
-                        <p className="text-[10px] font-black text-slate-400 mt-4 tracking-wider">{progress}% CONCLUÍDO</p>
+                        <p className="text-[11px] font-bold text-slate-400 dark:text-slate-500 mt-3 tracking-wider tabular-nums">{progress}% CONCLUÍDO</p>
                     </div>
                 )}
 
                 {connectingPhase === 2 && (
-                    <div className="relative z-10 w-full max-w-3xl bg-[#0c0c0c] rounded-2xl border border-slate-800 shadow-[0_20px_60px_rgba(0,0,0,0.8)] flex flex-col overflow-hidden font-mono text-sm sm:text-base animate-scale-in">
-                        <div className="bg-[#1a1a1a] px-4 py-3 flex items-center gap-3 border-b border-slate-800">
+                    <div className="relative z-10 w-full max-w-3xl bg-slate-950 rounded-2xl border border-slate-800 shadow-2xl flex flex-col overflow-hidden font-mono text-sm sm:text-base animate-scale-in">
+                        <div className="bg-slate-900 px-4 py-3 flex items-center gap-3 border-b border-slate-800">
                             <div className="flex gap-2">
                                 <div className="w-3 h-3 rounded-full bg-rose-500"></div>
                                 <div className="w-3 h-3 rounded-full bg-amber-500"></div>
                                 <div className="w-3 h-3 rounded-full bg-emerald-500"></div>
                             </div>
-                            <span className="text-slate-400 font-bold ml-2 text-xs tracking-widest uppercase">Terminal Secure Shell - {theme.name}</span>
+                            <span className="text-slate-400 font-semibold ml-2 text-xs tracking-wider uppercase">Terminal Secure Shell — {theme.name}</span>
                         </div>
-                        <div className="p-8 text-emerald-400 h-80 overflow-y-auto flex flex-col gap-2">
+                        <div className="p-6 sm:p-8 text-emerald-400 h-80 overflow-y-auto flex flex-col gap-2">
                             {terminalLines.map((line, idx) => (
                                 <div key={idx} className="animate-fadeIn">
                                     {line}
                                 </div>
                             ))}
-                            <div className="w-2.5 h-5 bg-emerald-400 animate-pulse mt-1"></div>
+                            <div className="w-2.5 h-5 bg-emerald-400 mt-1"></div>
                         </div>
                     </div>
                 )}
@@ -1020,11 +1020,13 @@ const ModuleConciliacaoBancaria = () => {
 
     if (!db.igreja?.banco) {
         return (
-            <div className="glass-modern p-10 rounded-[2.5rem] animate-entrance max-w-3xl mx-auto text-center mt-10 border border-slate-200">
-                <Landmark size={64} className="mx-auto text-slate-300 mb-6"/>
-                <h2 className="text-2xl font-black text-slate-800 mb-2">Configure o Banco da Igreja</h2>
-                <p className="text-slate-500 mb-6 font-medium">Para aceder ao ambiente de conciliação e internet banking, defina primeiro a instituição bancária no "Cadastro da Igreja".</p>
-                <div className="p-4 bg-amber-50 text-amber-700 rounded-xl border border-amber-200 text-sm">
+            <div className="bg-white dark:bg-slate-900 p-10 rounded-2xl animate-entrance max-w-2xl mx-auto text-center mt-10 border border-slate-200/80 dark:border-slate-800 shadow-xs">
+                <div className="w-16 h-16 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-400 dark:text-slate-500 flex items-center justify-center mx-auto mb-5">
+                    <Landmark size={32} />
+                </div>
+                <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100 mb-2">Configure o Banco da Igreja</h2>
+                <p className="text-sm text-slate-500 dark:text-slate-400 mb-6">Para aceder ao ambiente de conciliação e internet banking, defina primeiro a instituição bancária no "Cadastro da Igreja".</p>
+                <div className="p-4 bg-amber-50 dark:bg-amber-950/30 text-amber-800 dark:text-amber-300 rounded-xl border border-amber-200/80 dark:border-amber-800/60 text-sm">
                     <strong>Dica:</strong> Vá a "Administrativo" &gt; "Igreja" e preencha os Dados Bancários.
                 </div>
             </div>
@@ -1032,125 +1034,133 @@ const ModuleConciliacaoBancaria = () => {
     }
 
     return (
-        <div className="w-full flex flex-col space-y-6 animate-entrance relative">
+        <div className="w-full flex flex-col space-y-5 animate-entrance relative">
             {/* Header Simulating Bank Internet Banking */}
-            <div className="px-8 py-5 flex justify-between items-center shadow-md relative z-20 rounded-3xl" style={{ backgroundColor: theme.primary, color: theme.text }}>
+            <div className="px-6 py-5 flex justify-between items-center shadow-sm relative z-20 rounded-2xl border border-black/10" style={{ backgroundColor: theme.primary, color: theme.text }}>
                 <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 bg-white rounded-xl shadow-inner flex items-center justify-center overflow-hidden p-1.5 shrink-0">
+                    <div className="w-12 h-12 bg-white rounded-xl shadow-xs flex items-center justify-center overflow-hidden p-1.5 shrink-0">
                         <img src={logoBanco} alt="Logo Banco" className="w-full h-full object-contain" onError={(e) => e.target.src = 'https://img.icons8.com/color/48/bank-building.png'} />
                     </div>
                     <div>
-                        <h2 className="font-black text-xl tracking-tight" style={{ color: theme.text }}>Internet Banking</h2>
-                        <p className="text-xs opacity-80 font-medium">Ambiente Seguro • {theme.name}</p>
+                        <h2 className="font-bold text-xl tracking-tight leading-tight" style={{ color: theme.text }}>Internet Banking & Conciliação</h2>
+                        <p className="text-xs opacity-85 font-medium mt-0.5">Ambiente Seguro • {theme.name}</p>
                     </div>
                 </div>
                 <div className="text-right hidden md:block">
-                    <p className="text-[10px] font-bold opacity-80 uppercase tracking-widest mb-1">Titular da Conta</p>
-                    <p className="font-black text-sm uppercase">{db.igreja.nome}</p>
-                    <p className="text-xs opacity-90 font-mono mt-0.5 font-bold">Ag: {db.igreja.agencia || '0000'} | CC: {db.igreja.conta || '00000-0'}</p>
+                    <p className="text-[10px] font-semibold opacity-80 uppercase tracking-wider mb-0.5">Titular da Conta</p>
+                    <p className="font-bold text-sm uppercase">{db.igreja.nome}</p>
+                    <p className="text-xs opacity-90 font-mono mt-0.5 font-semibold tabular-nums">Ag: {db.igreja.agencia || '0000'} | CC: {db.igreja.conta || '00000-0'}</p>
                 </div>
             </div>
 
-            {/* Bank Menu */}
-            <div className="bg-white border border-slate-200 px-6 py-0 flex gap-6 overflow-x-auto custom-scrollbar shadow-sm relative z-10 shrink-0 rounded-2xl animate-fadeIn">
+            {/* Bank Menu - Segmented Tabs */}
+            <div className="bg-slate-100/90 dark:bg-slate-800/80 p-1.5 rounded-2xl flex overflow-x-auto custom-scrollbar gap-1.5 border border-slate-200/80 dark:border-slate-700/80 relative z-10 shrink-0">
                 {[
                     { id: 1, label: 'Extrato & Conciliação', icon: FileText },
                     { id: 4, label: 'Validação Bancária', icon: CheckCircle },
                     { id: 2, label: 'Pagamentos (A Pagar)', icon: CheckSquare },
                     { id: 3, label: 'Encontro de Contas', icon: Activity }
-                ].map(item => (
-                    <button 
-                        key={item.id} 
-                        onClick={() => { setTab(item.id); setSelectedIds([]); }}
-                        className={`py-4 px-2 font-bold text-sm flex items-center gap-2 transition-all border-b-4 whitespace-nowrap ${tab === item.id ? 'border-current text-slate-800' : 'border-transparent text-slate-400 hover:text-slate-600'}`}
-                        style={{ borderBottomColor: tab === item.id ? theme.primary : 'transparent' }}
-                    >
-                        <item.icon size={18} style={{ color: tab === item.id ? theme.primary : '' }}/> {item.label}
-                        {item.id === 4 && pendentesValidacao.length > 0 && <span className="bg-rose-500 text-white text-[10px] px-2 py-0.5 rounded-full ml-1">{pendentesValidacao.length}</span>}
-                    </button>
-                ))}
+                ].map(item => {
+                    const active = tab === item.id;
+                    return (
+                        <button 
+                            key={item.id} 
+                            onClick={() => { setTab(item.id); setSelectedIds([]); }}
+                            className={`px-4 py-2.5 rounded-xl font-semibold text-xs flex items-center gap-2 transition-all whitespace-nowrap shrink-0 cursor-pointer border ${
+                                active
+                                    ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-xs border-slate-200/80 dark:border-slate-700'
+                                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 border-transparent'
+                            }`}
+                        >
+                            <item.icon size={15} style={active ? { color: theme.primary } : undefined}/> {item.label}
+                            {item.id === 4 && pendentesValidacao.length > 0 && (
+                                <span className="bg-rose-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-md tabular-nums">{pendentesValidacao.length}</span>
+                            )}
+                        </button>
+                    );
+                })}
             </div>
 
             {/* Main Content Area */}
-            <div className="flex-1 flex flex-col space-y-6">
+            <div className="flex-1 flex flex-col space-y-5">
                 
                 {/* Filtro Global do Módulo */}
-                <div className="bg-white border border-slate-200 px-6 md:px-8 py-4 flex flex-wrap gap-4 items-center justify-between shadow-sm relative z-10 shrink-0 rounded-2xl">
-                    <div className="flex items-center gap-2 text-xs font-black text-slate-600 uppercase tracking-widest">
-                        <Filter size={16} style={{ color: theme.primary }}/> Filtro Avançado
+                <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 px-5 py-3.5 flex flex-wrap gap-3 items-center justify-between shadow-xs relative z-10 shrink-0 rounded-2xl">
+                    <div className="flex items-center gap-2 text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
+                        <Filter size={15} style={{ color: theme.primary }}/> Filtro Avançado
                     </div>
-                    <div className="flex flex-wrap items-center gap-3">
-                        <select value={congregacaoFilter} onChange={e => setCongregacaoFilter(e.target.value)} className="bg-slate-50 p-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-700 outline-none shadow-sm focus-within:ring-2 transition-shadow" style={{ '--tw-ring-color': theme.primary }}>
+                    <div className="flex flex-wrap items-center gap-2.5">
+                        <select value={congregacaoFilter} onChange={e => setCongregacaoFilter(e.target.value)} className="bg-slate-50/80 dark:bg-slate-800/80 focus:bg-white dark:focus:bg-slate-800 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-800 dark:text-slate-100 outline-none transition-colors">
                             <option value="todas">Matriz e Filiais</option>
                             <option value="sede">Sede Principal</option>
                             {(db.congregacoes||[]).map(c=><option key={c.id} value={c.id}>{c.nome}</option>)}
                         </select>
-                        <div className="flex items-center bg-slate-50 border border-slate-200 rounded-xl overflow-hidden shadow-sm focus-within:ring-2 transition-shadow" style={{ '--tw-ring-color': theme.primary }}>
-                            <span className="px-3 text-[10px] font-bold text-slate-400 uppercase">De</span>
-                            <input type="date" value={startDate} onChange={e => setStartDate(e.target.value)} className="bg-transparent border-none py-2 pr-3 text-xs font-bold text-slate-700 outline-none" />
+                        <div className="flex items-center bg-slate-50/80 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl overflow-hidden">
+                            <span className="px-2.5 text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase">De</span>
+                            <input type="date" value={startDate} onChange={e => setStartDate(e.target.value)} className="bg-transparent border-none py-2 pr-3 text-xs font-semibold text-slate-800 dark:text-slate-100 outline-none tabular-nums" />
                         </div>
-                        <div className="flex items-center bg-slate-50 border border-slate-200 rounded-xl overflow-hidden shadow-sm focus-within:ring-2 transition-shadow" style={{ '--tw-ring-color': theme.primary }}>
-                            <span className="px-3 text-[10px] font-bold text-slate-400 uppercase">Até</span>
-                            <input type="date" value={endDate} onChange={e => setEndDate(e.target.value)} className="bg-transparent border-none py-2 pr-3 text-xs font-bold text-slate-700 outline-none" />
+                        <div className="flex items-center bg-slate-50/80 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl overflow-hidden">
+                            <span className="px-2.5 text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase">Até</span>
+                            <input type="date" value={endDate} onChange={e => setEndDate(e.target.value)} className="bg-transparent border-none py-2 pr-3 text-xs font-semibold text-slate-800 dark:text-slate-100 outline-none tabular-nums" />
                         </div>
                         {(startDate || endDate || congregacaoFilter !== 'todas') && (
-                            <button onClick={() => { setStartDate(''); setEndDate(''); setCongregacaoFilter('todas'); }} className="p-2.5 text-rose-500 hover:bg-rose-50 rounded-xl transition-colors border border-transparent hover:border-rose-200 shadow-sm" title="Limpar Filtros">
+                            <button onClick={() => { setStartDate(''); setEndDate(''); setCongregacaoFilter('todas'); }} className="p-2 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 rounded-xl transition-colors border border-transparent hover:border-rose-200 dark:hover:border-rose-800 cursor-pointer" title="Limpar Filtros">
                                 <X size={16}/>
                             </button>
                         )}
                     </div>
                 </div>
 
-                <div className="flex-1 overflow-y-auto custom-scrollbar p-6 md:p-8">
+                <div className="flex-1 space-y-5">
                     {tab === 1 && (
-                        <div className="w-full space-y-6 animate-fadeIn h-full flex flex-col">
-                            <div className="flex flex-wrap gap-4 shrink-0">
-                                <div className="flex-1 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm border-l-4" style={{ borderLeftColor: theme.primary }}>
-                                    <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1 flex justify-between">
-                                        Saldo Conta Corrente 
-                                        <span className="text-[9px] bg-slate-100 px-2 py-0.5 rounded text-slate-400">Até {endDate ? formatDateLocal(endDate) : 'Hoje'}</span>
-                                    </p>
-                                    <h3 className="text-3xl font-black" style={{ color: saldoAtualCalculado >= 0 ? theme.primary : '#ef4444' }}>R$ {saldoAtualCalculado.toFixed(2)}</h3>
+                        <div className="w-full space-y-5 animate-fadeIn h-full flex flex-col">
+                            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 shrink-0">
+                                <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs">
+                                    <div className="flex items-center justify-between gap-2 mb-2">
+                                        <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Saldo Conta Corrente</p>
+                                        <span className="text-[10px] font-semibold bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-md text-slate-600 dark:text-slate-400 tabular-nums">Até {endDate ? formatDateLocal(endDate) : 'Hoje'}</span>
+                                    </div>
+                                    <h3 className="text-2xl sm:text-3xl font-bold tracking-tight tabular-nums" style={{ color: saldoAtualCalculado >= 0 ? theme.primary : '#e11d48' }}>R$ {saldoAtualCalculado.toFixed(2)}</h3>
                                 </div>
-                                <div className="flex-1 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
-                                    <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1">Créditos (Visíveis)</p>
-                                    <h3 className="text-2xl font-black text-emerald-600">R$ {totalEntradasPeriodo.toFixed(2)}</h3>
+                                <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs">
+                                    <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">Créditos (Visíveis)</p>
+                                    <h3 className="text-2xl font-bold text-emerald-600 dark:text-emerald-400 tracking-tight tabular-nums">R$ {totalEntradasPeriodo.toFixed(2)}</h3>
                                 </div>
-                                <div className="flex-1 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
-                                    <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1">Débitos (Visíveis)</p>
-                                    <h3 className="text-2xl font-black text-rose-600">R$ {totalSaidasPeriodo.toFixed(2)}</h3>
+                                <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs">
+                                    <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">Débitos (Visíveis)</p>
+                                    <h3 className="text-2xl font-bold text-rose-600 dark:text-rose-400 tracking-tight tabular-nums">R$ {totalSaidasPeriodo.toFixed(2)}</h3>
                                 </div>
                             </div>
 
                             {/* SEÇÃO DE IMPORTAÇÃO E AUDITORIA DE EXTRATO VIA IA */}
-                            <div className="bg-gradient-to-r from-slate-50 to-indigo-50/30 border border-slate-200 rounded-[2rem] p-6 shadow-sm flex flex-col lg:flex-row items-center gap-6 animate-fadeIn shrink-0">
-                                <div className="lg:flex-1 space-y-2">
-                                    <div className="flex items-center gap-2">
-                                        <span className="bg-indigo-600 text-white text-[10px] font-black uppercase px-2.5 py-1 rounded-full tracking-wider animate-pulse">Auditoria Ativa</span>
-                                        <h4 className="font-black text-lg text-slate-800 tracking-tight flex items-center gap-1.5">
-                                            <Sparkles size={20} className="text-indigo-500" /> Conciliador e Auditor de Extratos por IA
+                            <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xs flex flex-col lg:flex-row items-center gap-6 animate-fadeIn shrink-0">
+                                <div className="lg:flex-1 space-y-2.5">
+                                    <div className="flex items-center gap-2.5 flex-wrap">
+                                        <span className="bg-indigo-600 text-white text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-md tracking-wider">Auditoria Ativa</span>
+                                        <h4 className="font-bold text-base sm:text-lg text-slate-900 dark:text-slate-100 tracking-tight flex items-center gap-2">
+                                            <Sparkles size={18} className="text-indigo-600 dark:text-indigo-400" /> Conciliador e Auditor de Extratos por IA
                                         </h4>
                                     </div>
-                                    <p className="text-xs text-slate-500 font-medium leading-relaxed max-w-2xl">
-                                        Carregue o extrato bancário oficial da igreja (<b>PDF ou Imagem/Foto</b>) do fechamento do mês. A Inteligência Artificial irá varrer todas as transações, cruzar os dados com o GIPP, apontar divergências e permitir que você lance lançamentos ausentes automaticamente de forma cirúrgica.
+                                    <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed max-w-2xl">
+                                        Carregue o extrato bancário oficial da igreja (<b className="text-slate-800 dark:text-slate-200">PDF ou Imagem/Foto</b>) do fechamento do mês. A Inteligência Artificial irá varrer todas as transações, cruzar os dados com o GIPP, apontar divergências e permitir que você lance lançamentos ausentes automaticamente de forma cirúrgica.
                                     </p>
-                                    <div className="p-3 bg-indigo-50/50 border border-indigo-100 rounded-xl text-[11px] text-indigo-700 font-semibold flex items-center gap-2 max-w-2xl">
-                                        <Info size={14} className="shrink-0" />
+                                    <div className="p-3 bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200/80 dark:border-indigo-800/60 rounded-xl text-xs text-indigo-800 dark:text-indigo-300 font-medium flex items-start gap-2 max-w-2xl">
+                                        <Info size={15} className="shrink-0 mt-0.5 text-indigo-600 dark:text-indigo-400" />
                                         <span><b>Importância Contábil:</b> É fundamental que as informações do extrato bancário sejam conferidas em todo fechamento mensal para garantir a transparência da tesouraria.</span>
                                     </div>
                                 </div>
 
                                 <div className="w-full lg:w-96 shrink-0">
                                     {isAnalyzingStatement ? (
-                                        <div className="bg-white border-2 border-dashed border-indigo-300 rounded-2xl p-6 text-center space-y-3 flex flex-col items-center justify-center h-44 animate-pulse shadow-inner">
-                                            <Loader2 size={36} className="text-indigo-600 animate-spin" />
+                                        <div className="bg-indigo-50/50 dark:bg-indigo-950/20 border-2 border-dashed border-indigo-300 dark:border-indigo-700 rounded-2xl p-6 text-center space-y-3 flex flex-col items-center justify-center h-44">
+                                            <Loader2 size={32} className="text-indigo-600 dark:text-indigo-400 animate-spin" />
                                             <div>
-                                                <p className="text-xs font-black text-slate-700 uppercase tracking-wider animate-bounce">Processando Extrato via IA...</p>
-                                                <p className="text-[10px] text-slate-400 font-medium mt-1 truncate max-w-[200px]">Arquivo: {statementFileName}</p>
+                                                <p className="text-xs font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wider">Processando Extrato via IA...</p>
+                                                <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium mt-1 truncate max-w-[220px]">Arquivo: {statementFileName}</p>
                                             </div>
                                         </div>
                                     ) : (
-                                        <label className="group cursor-pointer block border-2 border-dashed border-slate-300 hover:border-indigo-500 bg-white hover:bg-indigo-50/10 rounded-2xl p-6 text-center space-y-2 transition-all shadow-sm hover:shadow-md h-44 flex flex-col items-center justify-center relative overflow-hidden">
+                                        <label className="group cursor-pointer block border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-indigo-500 dark:hover:border-indigo-500 bg-slate-50/60 dark:bg-slate-800/40 hover:bg-indigo-50/30 dark:hover:bg-indigo-950/20 rounded-2xl p-6 text-center space-y-2.5 transition-all h-44 flex flex-col items-center justify-center relative overflow-hidden">
                                             <input 
                                                 type="file" 
                                                 accept=".pdf, image/*" 
@@ -1160,39 +1170,39 @@ const ModuleConciliacaoBancaria = () => {
                                                 }}
                                                 className="hidden" 
                                             />
-                                            <div className="p-3 bg-slate-50 group-hover:bg-indigo-50 rounded-full text-slate-400 group-hover:text-indigo-600 transition-colors">
-                                                <UploadCloud size={28} />
+                                            <div className="p-3 bg-white dark:bg-slate-800 group-hover:bg-indigo-50 dark:group-hover:bg-indigo-950/50 rounded-xl border border-slate-200/80 dark:border-slate-700 text-slate-500 dark:text-slate-400 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                                                <UploadCloud size={26} />
                                             </div>
                                             <div>
-                                                <p className="text-xs font-extrabold text-slate-700 uppercase tracking-wide group-hover:text-indigo-700 transition-colors">Importar Extrato (PDF ou Imagem)</p>
-                                                <p className="text-[9px] text-slate-400 font-bold uppercase mt-1 tracking-widest">Arraste ou clique para selecionar</p>
+                                                <p className="text-xs font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wide group-hover:text-indigo-700 dark:group-hover:text-indigo-300 transition-colors">Importar Extrato (PDF ou Imagem)</p>
+                                                <p className="text-[10px] text-slate-500 dark:text-slate-400 font-medium uppercase mt-1 tracking-wider">Arraste ou clique para selecionar</p>
                                             </div>
                                         </label>
                                     )}
                                 </div>
                             </div>
 
-                            <div className="flex-1 flex flex-col bg-white rounded-3xl overflow-hidden shadow-sm border border-slate-200 min-h-[500px]">
+                            <div className="flex-1 flex flex-col bg-white dark:bg-slate-900 rounded-2xl overflow-hidden shadow-xs border border-slate-200/80 dark:border-slate-800 min-h-[500px]">
                                 <GenericTable 
                                     title="Extrato de Lançamentos Confirmados" 
                                     type="financeiro" 
                                     data={extratoVisivel} 
                                     columns={[
-                                        {header:'Data', key:'data', render: item => formatDateLocal(item.data_pagamento || item.data_competencia || item.data_vencimento)},
+                                        {header:'Data', key:'data', render: item => <span className="tabular-nums font-semibold text-slate-700 dark:text-slate-300">{formatDateLocal(item.data_pagamento || item.data_competencia || item.data_vencimento)}</span>},
                                         {header:'Histórico / Descrição', key:'descricao', render: item => (
                                             <div>
-                                                <span className="font-bold text-slate-800 block leading-tight">{item.descricao}</span>
-                                                <span className="text-[9px] text-slate-400 uppercase font-black tracking-widest">{item.categoria || 'Geral'} • {!item.congregacao_id || item.congregacao_id === 'sede' ? 'Sede Principal' : db.congregacoes.find(c=>c.id===item.congregacao_id)?.nome}</span>
+                                                <span className="font-semibold text-slate-900 dark:text-slate-100 block leading-tight">{item.descricao}</span>
+                                                <span className="text-[10px] text-slate-500 dark:text-slate-400 uppercase font-semibold tracking-wider">{item.categoria || 'Geral'} • {!item.congregacao_id || item.congregacao_id === 'sede' ? 'Sede Principal' : db.congregacoes.find(c=>c.id===item.congregacao_id)?.nome}</span>
                                             </div>
                                         )},
-                                        {header:'Docto.', key:'doc', render: item => <span className="text-xs font-mono text-slate-400 uppercase">{item.id.substring(0,8)}</span>},
+                                        {header:'Docto.', key:'doc', render: item => <span className="text-xs font-mono text-slate-500 dark:text-slate-400 uppercase tabular-nums">{item.id.substring(0,8)}</span>},
                                         {header:'Valor (R$)', key:'valor', render: item => (
-                                            <span className={`font-black whitespace-nowrap ${item.tipo === 'entrada' ? 'text-emerald-600' : 'text-rose-600'}`}>
+                                            <span className={`font-bold whitespace-nowrap tabular-nums ${item.tipo === 'entrada' ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`}>
                                                 {item.tipo === 'entrada' ? '+' : '-'} {parseFloat(item.valor).toFixed(2)}
                                             </span>
                                         )},
                                         {header:'Saldo Após (R$)', key:'saldoApos', render: item => (
-                                            <span className="font-mono font-bold text-slate-700 whitespace-nowrap bg-slate-50 px-3 py-1 rounded-lg border border-slate-100">
+                                            <span className="font-mono font-semibold text-slate-700 dark:text-slate-200 whitespace-nowrap bg-slate-100/80 dark:bg-slate-800 px-2.5 py-1 rounded-lg border border-slate-200/80 dark:border-slate-700 tabular-nums">
                                                 {item.saldoApos.toFixed(2)}
                                             </span>
                                         )}
@@ -1203,67 +1213,67 @@ const ModuleConciliacaoBancaria = () => {
                     )}
 
                     {tab === 2 && (
-                        <div className="w-full space-y-6 animate-fadeIn h-full flex flex-col">
-                            <div className="bg-amber-50 border-l-4 border-amber-500 p-5 rounded-r-2xl shadow-sm shrink-0 flex flex-col sm:flex-row justify-between sm:items-center gap-4">
+                        <div className="w-full space-y-5 animate-fadeIn h-full flex flex-col">
+                            <div className="bg-amber-50/70 dark:bg-amber-950/25 border border-amber-200/80 dark:border-amber-800/60 p-5 rounded-2xl shadow-xs shrink-0 flex flex-col sm:flex-row justify-between sm:items-center gap-4">
                                 <div>
-                                    <h4 className="font-bold text-amber-800 flex items-center gap-2"><AlertTriangle size={18}/> Integração de Débitos Autorizados (DDA / Febraban)</h4>
-                                    <p className="text-sm text-amber-700 mt-1 font-medium">Você pode gerenciar os boletos varridos automaticamente via CPF/CNPJ (Febraban) ou os lançamentos manuais do contas a pagar.</p>
+                                    <h4 className="font-bold text-amber-900 dark:text-amber-300 flex items-center gap-2 text-sm sm:text-base"><AlertTriangle size={18} className="text-amber-600 dark:text-amber-400"/> Integração de Débitos Autorizados (DDA / Febraban)</h4>
+                                    <p className="text-xs sm:text-sm text-amber-800/90 dark:text-amber-200/80 mt-1">Você pode gerenciar os boletos varridos automaticamente via CPF/CNPJ (Febraban) ou os lançamentos manuais do contas a pagar.</p>
                                 </div>
                                 
                                 {/* Subtab Selector */}
-                                <div className="flex bg-amber-100/50 p-1 rounded-xl shrink-0 border border-amber-200">
+                                <div className="flex bg-amber-100/80 dark:bg-slate-900/70 p-1 rounded-xl shrink-0 border border-amber-200/80 dark:border-amber-800/50 gap-1">
                                     <button
                                         onClick={() => { setDdaViewMode('cnpj_dda'); setSelectedIds([]); }}
-                                        className={`py-2 px-3 rounded-lg text-xs font-black uppercase tracking-wider transition-all flex items-center gap-1.5 ${
+                                        className={`py-2 px-3 rounded-lg text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${
                                             ddaViewMode === 'cnpj_dda'
-                                                ? 'bg-amber-600 text-white shadow-sm'
-                                                : 'text-amber-800 hover:text-amber-950 font-bold'
+                                                ? 'bg-amber-600 text-white shadow-xs'
+                                                : 'text-amber-900 dark:text-amber-300 hover:bg-amber-200/50 dark:hover:bg-amber-900/40'
                                         }`}
                                     >
-                                        <Landmark size={12} /> Boletos DDA (Febraban)
+                                        <Landmark size={13} /> Boletos DDA (Febraban)
                                     </button>
                                     <button
                                         onClick={() => { setDdaViewMode('contas_pagar'); setSelectedIds([]); }}
-                                        className={`py-2 px-3 rounded-lg text-xs font-black uppercase tracking-wider transition-all flex items-center gap-1.5 ${
+                                        className={`py-2 px-3 rounded-lg text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${
                                             ddaViewMode === 'contas_pagar'
-                                                ? 'bg-amber-600 text-white shadow-sm'
-                                                : 'text-amber-800 hover:text-amber-950 font-bold'
+                                                ? 'bg-amber-600 text-white shadow-xs'
+                                                : 'text-amber-900 dark:text-amber-300 hover:bg-amber-200/50 dark:hover:bg-amber-900/40'
                                         }`}
                                     >
-                                        <FileText size={12} /> Contas a Pagar Ledger
+                                        <FileText size={13} /> Contas a Pagar Ledger
                                     </button>
                                 </div>
                             </div>
 
-                            <div className="bg-white rounded-[2.5rem] border border-slate-200 shadow-sm overflow-hidden flex flex-col flex-1 min-h-[500px]">
-                                <div className="p-5 bg-slate-50 border-b border-slate-200 flex justify-between items-center flex-wrap gap-4 shrink-0">
-                                    <div className="flex items-center gap-3 flex-wrap">
-                                        <span className="font-bold text-xs text-slate-500 uppercase tracking-wider bg-white px-4 py-2.5 rounded-xl shadow-sm border border-slate-100 flex items-center gap-2">
-                                            <CheckSquare size={16} className="text-slate-400"/> {selectedIds.length} título(s) selecionado(s)
+                            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs overflow-hidden flex flex-col flex-1 min-h-[500px]">
+                                <div className="p-4 sm:p-5 bg-slate-50/80 dark:bg-slate-800/50 border-b border-slate-200/80 dark:border-slate-800 flex justify-between items-center flex-wrap gap-3 shrink-0">
+                                    <div className="flex items-center gap-2.5 flex-wrap">
+                                        <span className="font-semibold text-xs text-slate-600 dark:text-slate-300 uppercase tracking-wider bg-white dark:bg-slate-900 px-3.5 py-2 rounded-xl border border-slate-200/80 dark:border-slate-700 flex items-center gap-2 tabular-nums">
+                                            <CheckSquare size={15} className="text-slate-400"/> {selectedIds.length} título(s) selecionado(s)
                                         </span>
 
                                         {ddaViewMode === 'cnpj_dda' && (
                                             <>
                                                 {/* INDICADOR VISUAL DDA DE ACORDO COM O REQUISITO */}
-                                                <div className="flex items-center gap-2 bg-white px-4 py-2 rounded-xl shadow-sm border border-slate-100 text-xs font-semibold">
-                                                    <span className="text-slate-400 font-bold uppercase tracking-wider text-[10px]">DDA STATUS:</span>
+                                                <div className="flex items-center gap-2 bg-white dark:bg-slate-900 px-3.5 py-1.5 rounded-xl border border-slate-200/80 dark:border-slate-700 text-xs font-semibold">
+                                                    <span className="text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wider text-[10px]">DDA STATUS:</span>
                                                     {(db.igreja?.dda_sync_state === 'Sincronizado' || db.igreja?.dda_sync_state === 'sincronizado') ? (
-                                                        <span className="text-emerald-700 font-black flex items-center gap-1 bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-100 text-[11px] uppercase">
-                                                            <span className="w-1.5 h-1.5 bg-emerald-500 rounded-full inline-block animate-pulse"></span>
+                                                        <span className="text-emerald-700 dark:text-emerald-300 font-bold flex items-center gap-1.5 bg-emerald-50 dark:bg-emerald-950/40 px-2.5 py-0.5 rounded-md border border-emerald-200/80 dark:border-emerald-800/60 text-[11px] uppercase">
+                                                            <span className="w-1.5 h-1.5 bg-emerald-500 rounded-full inline-block"></span>
                                                             Sincronizado
                                                         </span>
                                                     ) : (db.igreja?.dda_sync_state === 'Erro' || db.igreja?.dda_sync_state === 'erro') ? (
-                                                        <span className="text-rose-700 font-black flex items-center gap-1 bg-rose-50 px-2.5 py-1 rounded-lg border border-rose-100 text-[11px] uppercase">
+                                                        <span className="text-rose-700 dark:text-rose-300 font-bold flex items-center gap-1 bg-rose-50 dark:bg-rose-950/40 px-2.5 py-0.5 rounded-md border border-rose-200/80 dark:border-rose-800/60 text-[11px] uppercase">
                                                             <AlertCircle size={12} className="text-rose-500" />
                                                             Erro
                                                         </span>
                                                     ) : (
-                                                        <span className="text-amber-700 font-black flex items-center gap-1 bg-amber-50 px-2.5 py-1 rounded-lg border border-amber-100 text-[11px] uppercase">
+                                                        <span className="text-amber-700 dark:text-amber-300 font-bold flex items-center gap-1 bg-amber-50 dark:bg-amber-950/40 px-2.5 py-0.5 rounded-md border border-amber-200/80 dark:border-amber-800/60 text-[11px] uppercase">
                                                             <Clock size={12} className="text-amber-500" />
                                                             Pendente
                                                         </span>
                                                     )}
-                                                    <span className="text-slate-400 font-extrabold text-[10px]">
+                                                    <span className="text-slate-500 dark:text-slate-400 font-semibold text-[10px] tabular-nums">
                                                         (Última: {db.igreja?.dda_last_sync || 'Nunca'})
                                                     </span>
                                                 </div>
@@ -1273,7 +1283,7 @@ const ModuleConciliacaoBancaria = () => {
                                                     <Button 
                                                         onClick={() => triggerRealDdaSync(true)} 
                                                         disabled={ddaCheckingReal}
-                                                        className="bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs tracking-wide uppercase px-4 py-2.5 rounded-xl shadow-md transition-all flex items-center gap-2 border-0"
+                                                        className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs tracking-wide uppercase px-3.5 py-2 rounded-xl shadow-xs transition-colors flex items-center gap-1.5 border-0"
                                                     >
                                                         <RefreshCw size={14} className={ddaCheckingReal ? "animate-spin" : ""} />
                                                         {ddaCheckingReal ? 'Sondando...' : 'Atualizar DDA'}
@@ -1281,7 +1291,7 @@ const ModuleConciliacaoBancaria = () => {
 
                                                     <Button 
                                                         onClick={handleBatchAutoReconcileDda}
-                                                        className="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs tracking-wide uppercase px-4 py-2.5 rounded-xl shadow-md transition-all flex items-center gap-2 border-0"
+                                                        className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs tracking-wide uppercase px-3.5 py-2 rounded-xl shadow-xs transition-colors flex items-center gap-1.5 border-0"
                                                     >
                                                         <CheckCheck size={14} />
                                                         Auto-Conciliar Lote
@@ -1295,24 +1305,24 @@ const ModuleConciliacaoBancaria = () => {
                                         <Button 
                                             onClick={handlePaySelectedDda} 
                                             disabled={selectedIds.length === 0} 
-                                            style={{ backgroundColor: selectedIds.length > 0 ? '#059669' : '#cbd5e1', color: '#ffffff' }} 
-                                            className="shadow-lg !border-0 transition-colors py-3 px-6 flex items-center gap-2"
+                                            style={{ backgroundColor: selectedIds.length > 0 ? '#059669' : '#94a3b8', color: '#ffffff' }} 
+                                            className="shadow-xs !border-0 transition-colors py-2.5 px-5 rounded-xl flex items-center gap-2 text-xs font-bold"
                                         >
-                                            <CheckCircle size={18}/> Liquidar Selecionados DDA
+                                            <CheckCircle size={16}/> Liquidar Selecionados DDA
                                         </Button>
                                     ) : (
                                         <Button 
                                             onClick={handlePaySelected} 
                                             disabled={selectedIds.length === 0} 
-                                            style={{ backgroundColor: selectedIds.length > 0 ? theme.primary : '#cbd5e1', color: selectedIds.length > 0 ? theme.text : '#94a3b8' }} 
-                                            className="shadow-lg !border-0 transition-colors py-3.5 px-6 flex items-center gap-2"
+                                            style={{ backgroundColor: selectedIds.length > 0 ? theme.primary : '#94a3b8', color: selectedIds.length > 0 ? theme.text : '#ffffff' }} 
+                                            className="shadow-xs !border-0 transition-colors py-2.5 px-5 rounded-xl flex items-center gap-2 text-xs font-bold"
                                         >
-                                            <CheckSquare size={18}/> Imputar Quitação Selecionados
+                                            <CheckSquare size={16}/> Imputar Quitação Selecionados
                                         </Button>
                                     )}
                                 </div>
                                 
-                                <div className="flex-1 flex flex-col bg-slate-50/30">
+                                <div className="flex-1 flex flex-col">
                                     {ddaViewMode === 'cnpj_dda' ? (
                                         <GenericTable 
                                             title="" 
@@ -1326,10 +1336,10 @@ const ModuleConciliacaoBancaria = () => {
                                                     render: item => {
                                                         const isVencido = new Date(item.data_vencimento) < new Date();
                                                         return (
-                                                            <div className="whitespace-nowrap leading-tight">
-                                                                <span className={`font-black text-sm block ${isVencido ? 'text-rose-600' : 'text-slate-700'}`}>{formatDateLocal(item.data_vencimento)}</span>
-                                                                <span className="text-[10px] text-slate-400 font-bold uppercase tracking-wider block mt-0.5">Emissão: {formatDateLocal(item.data_emissao)}</span>
-                                                                {isVencido && <span className="inline-block bg-rose-100 text-rose-800 text-[8px] font-black uppercase px-1.5 py-0.5 rounded-full mt-1">Vencido</span>}
+                                                            <div className="whitespace-nowrap leading-tight tabular-nums">
+                                                                <span className={`font-bold text-sm block ${isVencido ? 'text-rose-600 dark:text-rose-400' : 'text-slate-800 dark:text-slate-200'}`}>{formatDateLocal(item.data_vencimento)}</span>
+                                                                <span className="text-[10px] text-slate-500 dark:text-slate-400 font-semibold uppercase tracking-wider block mt-0.5">Emissão: {formatDateLocal(item.data_emissao)}</span>
+                                                                {isVencido && <span className="inline-block bg-rose-100 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 text-[9px] font-bold uppercase px-1.5 py-0.5 rounded-md mt-1">Vencido</span>}
                                                             </div>
                                                         )
                                                     }
@@ -1339,8 +1349,8 @@ const ModuleConciliacaoBancaria = () => {
                                                     key: 'beneficiario', 
                                                     render: item => (
                                                         <div className="max-w-xs md:max-w-sm">
-                                                            <span className="font-extrabold text-slate-800 block text-xs md:text-sm truncate">{item.beneficiario}</span>
-                                                            <span className="text-[10px] text-slate-400 font-bold block mt-0.5 uppercase tracking-wide">CNPJ: {item.cnpj_beneficiario}</span>
+                                                            <span className="font-bold text-slate-900 dark:text-slate-100 block text-xs md:text-sm truncate">{item.beneficiario}</span>
+                                                            <span className="text-[10px] text-slate-500 dark:text-slate-400 font-semibold block mt-0.5 uppercase tracking-wide tabular-nums">CNPJ: {item.cnpj_beneficiario}</span>
                                                         </div>
                                                     )
                                                 },
@@ -1349,7 +1359,7 @@ const ModuleConciliacaoBancaria = () => {
                                                     key: 'tipo', 
                                                     render: item => (
                                                         <div className="whitespace-nowrap">
-                                                            <span className="bg-indigo-50 text-indigo-700 border border-indigo-100 text-[9px] font-black uppercase px-2 py-1 rounded-lg tracking-wider">
+                                                            <span className="bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 text-[10px] font-bold uppercase px-2 py-0.5 rounded-md tracking-wider">
                                                                 {item.tipo || 'Consumo'}
                                                             </span>
                                                         </div>
@@ -1362,14 +1372,14 @@ const ModuleConciliacaoBancaria = () => {
                                                         const match = calculateMatchScore(item);
                                                         return (
                                                             <div className="leading-none whitespace-nowrap">
-                                                                <span className={`inline-flex items-center gap-1.5 px-2 py-1 rounded-full text-[10px] font-extrabold border ${
+                                                                <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[10px] font-bold border tabular-nums ${
                                                                     match.score === 100 
-                                                                        ? 'bg-emerald-50 border-emerald-250 text-emerald-700' 
+                                                                        ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800/60 text-emerald-700 dark:text-emerald-300' 
                                                                         : match.score === 90
-                                                                            ? 'bg-indigo-50 border-indigo-250 text-indigo-700'
+                                                                            ? 'bg-indigo-50 dark:bg-indigo-950/40 border-indigo-200 dark:border-indigo-800/60 text-indigo-700 dark:text-indigo-300'
                                                                             : match.score === 70
-                                                                                ? 'bg-amber-50 border-amber-250 text-amber-700'
-                                                                                : 'bg-slate-50 border-slate-200 text-slate-500'
+                                                                                ? 'bg-amber-50 dark:bg-amber-950/40 border-amber-200 dark:border-amber-800/60 text-amber-700 dark:text-amber-300'
+                                                                                : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400'
                                                                 }`}>
                                                                     <span className={`w-1.5 h-1.5 rounded-full ${
                                                                         match.score >= 90 ? 'bg-emerald-500' : match.score === 70 ? 'bg-amber-500' : 'bg-slate-400'
@@ -1383,7 +1393,7 @@ const ModuleConciliacaoBancaria = () => {
                                                 {
                                                     header: 'Valor do Boleto', 
                                                     key: 'valor', 
-                                                    render: item => <span className="font-black text-rose-600 whitespace-nowrap text-base">R$ {parseFloat(item.valor).toFixed(2)}</span>
+                                                    render: item => <span className="font-bold text-rose-600 dark:text-rose-400 whitespace-nowrap text-sm tabular-nums">R$ {parseFloat(item.valor).toFixed(2)}</span>
                                                 },
                                                 {
                                                     header: 'Opções de Integração', 
@@ -1392,22 +1402,22 @@ const ModuleConciliacaoBancaria = () => {
                                                         <div className="flex items-center gap-1.5 flex-wrap">
                                                             <button
                                                                 onClick={(e) => { e.stopPropagation(); handleImportarEQuitarDda(item); }}
-                                                                className="px-2.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-black rounded-lg shadow-sm transition-all flex items-center gap-1 uppercase tracking-wider cursor-pointer"
+                                                                className="px-2.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-bold rounded-lg shadow-xs transition-colors flex items-center gap-1 uppercase tracking-wider cursor-pointer"
                                                             >
-                                                                <CheckCircle size={10} /> Pagar Direto
+                                                                <CheckCircle size={11} /> Pagar Direto
                                                             </button>
                                                             <button
                                                                 onClick={(e) => { e.stopPropagation(); handleImportarDdaPendente(item); }}
-                                                                className="px-2.5 py-1.5 bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-[10px] font-black rounded-lg transition-all flex items-center gap-1 uppercase tracking-wider cursor-pointer"
+                                                                className="px-2.5 py-1.5 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 text-[10px] font-bold rounded-lg transition-colors flex items-center gap-1 uppercase tracking-wider cursor-pointer"
                                                             >
-                                                                <FileInput size={10} /> Agenda
+                                                                <FileInput size={11} /> Agenda
                                                             </button>
                                                             <button
                                                                 onClick={(e) => { e.stopPropagation(); handleDescartarDda(item.id); }}
-                                                                className="p-1.5 text-slate-300 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-all cursor-pointer"
+                                                                className="p-1.5 text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 rounded-lg transition-colors cursor-pointer"
                                                                 title="Descartar"
                                                             >
-                                                                <Trash size={12} />
+                                                                <Trash size={13} />
                                                             </button>
                                                         </div>
                                                     )
@@ -1424,20 +1434,20 @@ const ModuleConciliacaoBancaria = () => {
                                                 {header:'Vencimento', key:'data_vencimento', render: item => {
                                                     const isVencido = new Date(item.data_vencimento) < new Date();
                                                     return (
-                                                        <div className="whitespace-nowrap">
-                                                            <span className={`font-bold ${isVencido ? 'text-rose-600' : 'text-slate-700'}`}>{formatDateLocal(item.data_vencimento)}</span>
-                                                            {isVencido && <span className="block text-[9px] font-black uppercase text-rose-500 mt-0.5">Vencido</span>}
+                                                        <div className="whitespace-nowrap tabular-nums">
+                                                            <span className={`font-bold ${isVencido ? 'text-rose-600 dark:text-rose-400' : 'text-slate-800 dark:text-slate-200'}`}>{formatDateLocal(item.data_vencimento)}</span>
+                                                            {isVencido && <span className="block text-[10px] font-bold uppercase text-rose-600 dark:text-rose-400 mt-0.5">Vencido</span>}
                                                         </div>
                                                     )
                                                 }},
                                                 {header:'Beneficiário / Histórico', key:'descricao', render: item => (
                                                     <div>
-                                                        <span className="font-bold text-slate-800 block leading-tight">{item.descricao}</span>
-                                                        {item.fornecedor_id && <span className="text-[9px] text-slate-500 font-bold uppercase tracking-widest">{db.fornecedores.find(f=>f.id===item.fornecedor_id)?.nome || 'Fornecedor'}</span>}
+                                                        <span className="font-semibold text-slate-900 dark:text-slate-100 block leading-tight">{item.descricao}</span>
+                                                        {item.fornecedor_id && <span className="text-[10px] text-slate-500 dark:text-slate-400 font-semibold uppercase tracking-wider">{db.fornecedores.find(f=>f.id===item.fornecedor_id)?.nome || 'Fornecedor'}</span>}
                                                     </div>
                                                 )},
-                                                {header:'Documento', key:'doc', render: item => <span className="text-xs font-mono text-slate-400 uppercase bg-slate-100 px-2 py-1 rounded">BOL-{item.id.substring(0,5)}</span>},
-                                                {header:'Valor (R$)', key:'valor', render: item => <span className="font-black text-rose-600 whitespace-nowrap text-base">R$ {parseFloat(item.valor).toFixed(2)}</span>}
+                                                {header:'Documento', key:'doc', render: item => <span className="text-xs font-mono text-slate-600 dark:text-slate-400 uppercase bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-md tabular-nums">BOL-{item.id.substring(0,5)}</span>},
+                                                {header:'Valor (R$)', key:'valor', render: item => <span className="font-bold text-rose-600 dark:text-rose-400 whitespace-nowrap text-sm tabular-nums">R$ {parseFloat(item.valor).toFixed(2)}</span>}
                                             ]}
                                         />
                                     )}
@@ -1447,56 +1457,56 @@ const ModuleConciliacaoBancaria = () => {
                     )}
 
                     {tab === 4 && (
-                        <div className="w-full space-y-6 animate-fadeIn h-full flex flex-col">
-                            <div className="bg-indigo-50 border-l-4 border-indigo-500 p-5 rounded-r-2xl shadow-sm shrink-0">
-                                <h4 className="font-bold text-indigo-800 flex items-center gap-2"><CheckCircle size={18}/> Validação Bancária (Lançamentos Pendentes)</h4>
-                                <p className="text-sm text-indigo-700 mt-1 font-medium">Os registros em <b>PIX ou Transferência</b> podem ser validados de imediato. Os registros em <b>Dinheiro ou Cartão</b> devem aguardar a confirmação de depósito/liquidação na conta bancária.</p>
+                        <div className="w-full space-y-5 animate-fadeIn h-full flex flex-col">
+                            <div className="bg-indigo-50/70 dark:bg-indigo-950/25 border border-indigo-200/80 dark:border-indigo-800/60 p-5 rounded-2xl shadow-xs shrink-0">
+                                <h4 className="font-bold text-indigo-900 dark:text-indigo-300 flex items-center gap-2 text-sm sm:text-base"><CheckCircle size={18} className="text-indigo-600 dark:text-indigo-400"/> Validação Bancária (Lançamentos Pendentes)</h4>
+                                <p className="text-xs sm:text-sm text-indigo-800/90 dark:text-indigo-200/80 mt-1">Os registros em <b>PIX ou Transferência</b> podem ser validados de imediato. Os registros em <b>Dinheiro ou Cartão</b> devem aguardar a confirmação de depósito/liquidação na conta bancária.</p>
                             </div>
 
-                            <div className="bg-white rounded-[2.5rem] border border-slate-200 shadow-sm overflow-hidden flex flex-col flex-1 min-h-[500px]">
-                                <div className="p-5 bg-slate-50 border-b border-slate-200 flex justify-between items-center flex-wrap gap-4 shrink-0">
-                                    <span className="font-bold text-sm text-slate-700 bg-white px-4 py-2.5 rounded-xl shadow-sm border border-slate-100 flex items-center gap-2">
-                                        <CheckSquare size={16} className="text-slate-400"/> {selectedIds.length} registro(s) selected(s)
+                            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs overflow-hidden flex flex-col flex-1 min-h-[500px]">
+                                <div className="p-4 sm:p-5 bg-slate-50/80 dark:bg-slate-800/50 border-b border-slate-200/80 dark:border-slate-800 flex justify-between items-center flex-wrap gap-3 shrink-0">
+                                    <span className="font-semibold text-xs text-slate-700 dark:text-slate-300 bg-white dark:bg-slate-900 px-3.5 py-2 rounded-xl border border-slate-200/80 dark:border-slate-700 flex items-center gap-2 tabular-nums">
+                                        <CheckSquare size={15} className="text-slate-400"/> {selectedIds.length} registro(s) selecionado(s)
                                     </span>
                                     <div className="flex flex-wrap items-center gap-2">
                                         <Button 
                                             type="button"
                                             onClick={handleAutoValidatePix}
-                                            style={{ backgroundColor: '#10b981', color: '#ffffff' }}
-                                            className="shadow-lg !border-0 transition-all py-3.5 px-6 animate-pulse flex items-center gap-1.5 cursor-pointer"
+                                            style={{ backgroundColor: '#059669', color: '#ffffff' }}
+                                            className="shadow-xs !border-0 transition-colors py-2.5 px-5 rounded-xl flex items-center gap-1.5 text-xs font-bold cursor-pointer"
                                         >
-                                            <Zap size={18} className="fill-white" /> Auto-validar PIX (Real-time)
+                                            <Zap size={15} className="fill-white" /> Auto-validar PIX (Real-time)
                                         </Button>
-                                        <Button onClick={handleValidateSelected} disabled={selectedIds.length === 0} style={{ backgroundColor: selectedIds.length > 0 ? theme.primary : '#cbd5e1', color: selectedIds.length > 0 ? theme.text : '#94a3b8' }} className="shadow-lg !border-0 transition-colors py-3.5 px-6">
-                                            <CheckCircle size={18}/> Validar e Conciliar
+                                        <Button onClick={handleValidateSelected} disabled={selectedIds.length === 0} style={{ backgroundColor: selectedIds.length > 0 ? theme.primary : '#94a3b8', color: selectedIds.length > 0 ? theme.text : '#ffffff' }} className="shadow-xs !border-0 transition-colors py-2.5 px-5 rounded-xl flex items-center gap-1.5 text-xs font-bold">
+                                            <CheckCircle size={15}/> Validar e Conciliar
                                         </Button>
                                     </div>
                                 </div>
                                 
-                                <div className="flex-1 flex flex-col bg-slate-50/30">
+                                <div className="flex-1 flex flex-col">
                                     <GenericTable 
                                         title="" 
                                         type="financeiro" 
                                         data={pendentesValidacao} 
                                         onSelectionChange={setSelectedIds}
                                         columns={[
-                                            {header:'Data', key:'data', render: item => <span className="font-bold text-slate-700">{formatDateLocal(item.data_competencia || item.data_pagamento || item.data_vencimento)}</span>},
-                                            {header:'E/S', key:'tipo', render: item => <span className={`text-[10px] font-black uppercase px-2 py-1 rounded ${item.tipo === 'entrada' ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}`}>{item.tipo}</span>},
+                                            {header:'Data', key:'data', render: item => <span className="font-semibold text-slate-700 dark:text-slate-300 tabular-nums">{formatDateLocal(item.data_competencia || item.data_pagamento || item.data_vencimento)}</span>},
+                                            {header:'E/S', key:'tipo', render: item => <span className={`text-[10px] font-bold uppercase px-2 py-0.5 rounded-md ${item.tipo === 'entrada' ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300' : 'bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300'}`}>{item.tipo}</span>},
                                             {header:'Descrição / Histórico', key:'descricao', render: item => (
                                                 <div>
-                                                    <span className="font-bold text-slate-800 block leading-tight">{item.descricao}</span>
-                                                    <span className="text-[9px] text-slate-500 font-bold uppercase tracking-widest">{item.categoria || 'Geral'}</span>
+                                                    <span className="font-semibold text-slate-900 dark:text-slate-100 block leading-tight">{item.descricao}</span>
+                                                    <span className="text-[10px] text-slate-500 dark:text-slate-400 font-semibold uppercase tracking-wider">{item.categoria || 'Geral'}</span>
                                                 </div>
                                             )},
                                             {header:'Forma de Pagto', key:'forma_pagamento', render: item => {
                                                 const isRapido = item.forma_pagamento === 'PIX' || item.forma_pagamento === 'Transferência';
                                                 return (
-                                                    <span className={`text-[10px] font-black uppercase px-2.5 py-1 rounded-lg border shadow-sm ${isRapido ? 'bg-indigo-50 text-indigo-700 border-indigo-200' : 'bg-amber-50 text-amber-700 border-amber-200'}`}>
+                                                    <span className={`text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-md border ${isRapido ? 'bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 border-indigo-200/80 dark:border-indigo-800/60' : 'bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border-amber-200/80 dark:border-amber-800/60'}`}>
                                                         {item.forma_pagamento || 'Indefinido'}
                                                     </span>
                                                 );
                                             }},
-                                            {header:'Valor (R$)', key:'valor', render: item => <span className={`font-black whitespace-nowrap text-base ${item.tipo === 'entrada' ? 'text-emerald-600' : 'text-rose-600'}`}>R$ {parseFloat(item.valor).toFixed(2)}</span>}
+                                            {header:'Valor (R$)', key:'valor', render: item => <span className={`font-bold whitespace-nowrap text-sm tabular-nums ${item.tipo === 'entrada' ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`}>R$ {parseFloat(item.valor).toFixed(2)}</span>}
                                         ]}
                                     />
                                 </div>
@@ -1504,11 +1514,11 @@ const ModuleConciliacaoBancaria = () => {
 
                             {/* Terminal Logs Popup de Auto-validação PIX - Admin Dashboard */}
                             {autoPixScanning && createPortal(
-                                <div className="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-[11000] flex items-center justify-center p-4">
-                                    <div className="bg-[#0c0c0e] text-emerald-400 w-full max-w-lg rounded-2xl border border-slate-800 shadow-2xl flex flex-col overflow-hidden font-mono text-xs sm:text-sm animate-scale-in">
-                                        <div className="bg-[#121215] px-4 py-3 flex items-center justify-between border-b border-slate-800">
-                                            <span className="font-extrabold text-slate-300 flex items-center gap-2 text-[11px] tracking-wider">
-                                                <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                                <div className="fixed inset-0 bg-slate-950/75 backdrop-blur-xs z-[11000] flex items-center justify-center p-4">
+                                    <div className="bg-slate-950 text-emerald-400 w-full max-w-lg rounded-2xl border border-slate-800 shadow-2xl flex flex-col overflow-hidden font-mono text-xs sm:text-sm animate-scale-in">
+                                        <div className="bg-slate-900 px-4 py-3 flex items-center justify-between border-b border-slate-800">
+                                            <span className="font-bold text-slate-200 flex items-center gap-2 text-[11px] tracking-wider">
+                                                <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
                                                 API CONCILIAÇÃO INTELIGENTE DE PIX
                                             </span>
                                             <div className="flex gap-1.5">
@@ -1524,8 +1534,8 @@ const ModuleConciliacaoBancaria = () => {
                                                 </div>
                                             ))}
                                         </div>
-                                        <div className="bg-[#121215] px-4 py-3 border-t border-slate-800 flex justify-end">
-                                            <span className="text-[10px] text-slate-500 font-extrabold uppercase tracking-widest">Enlace de segurança direto ativado</span>
+                                        <div className="bg-slate-900 px-4 py-3 border-t border-slate-800 flex justify-end">
+                                            <span className="text-[10px] text-slate-400 font-semibold uppercase tracking-wider">Enlace de segurança direto ativado</span>
                                         </div>
                                     </div>
                                 </div>,
@@ -1535,34 +1545,34 @@ const ModuleConciliacaoBancaria = () => {
                     )}
 
                     {tab === 3 && (
-                        <div className="w-full space-y-6 animate-scale-in">
-                            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                                <div className="bg-white p-6 rounded-3xl shadow-sm border-l-4 flex flex-col justify-center border border-slate-200" style={{ borderLeftColor: theme.primary }}>
-                                    <p className="text-xs font-bold text-slate-500 uppercase tracking-widest mb-2">Saldo Real (Apurado)</p>
-                                    <h3 className="text-3xl font-black" style={{ color: theme.primary }}>R$ {saldoAtualCalculado.toFixed(2)}</h3>
+                        <div className="w-full space-y-5 animate-scale-in">
+                            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl shadow-xs flex flex-col justify-center border border-slate-200/80 dark:border-slate-800">
+                                    <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">Saldo Real (Apurado)</p>
+                                    <h3 className="text-2xl sm:text-3xl font-bold tracking-tight tabular-nums" style={{ color: theme.primary }}>R$ {saldoAtualCalculado.toFixed(2)}</h3>
                                 </div>
-                                <div className="bg-white p-6 rounded-3xl shadow-sm border-l-4 border-l-amber-500 flex flex-col justify-center border border-slate-200">
-                                    <p className="text-xs font-bold text-slate-500 uppercase tracking-widest mb-2">Lançamentos Futuros (DDA)</p>
-                                    <h3 className="text-3xl font-black text-amber-500">R$ {totalPendentes.toFixed(2)}</h3>
+                                <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl shadow-xs flex flex-col justify-center border border-slate-200/80 dark:border-slate-800">
+                                    <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">Lançamentos Futuros (DDA)</p>
+                                    <h3 className="text-2xl sm:text-3xl font-bold text-amber-600 dark:text-amber-400 tracking-tight tabular-nums">R$ {totalPendentes.toFixed(2)}</h3>
                                 </div>
-                                <div className="bg-white p-6 rounded-3xl shadow-sm border-l-4 flex flex-col justify-center border border-slate-200" style={{ borderLeftColor: saldoProjetado >= 0 ? '#10b981' : '#ef4444' }}>
-                                    <p className="text-xs font-bold text-slate-500 uppercase tracking-widest mb-2">Saldo Projetado Final</p>
-                                    <h3 className="text-3xl font-black" style={{ color: saldoProjetado >= 0 ? '#10b981' : '#ef4444' }}>R$ {saldoProjetado.toFixed(2)}</h3>
+                                <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl shadow-xs flex flex-col justify-center border border-slate-200/80 dark:border-slate-800">
+                                    <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">Saldo Projetado Final</p>
+                                    <h3 className="text-2xl sm:text-3xl font-bold tracking-tight tabular-nums" style={{ color: saldoProjetado >= 0 ? '#059669' : '#e11d48' }}>R$ {saldoProjetado.toFixed(2)}</h3>
                                 </div>
                             </div>
 
-                            <div className="bg-white rounded-3xl shadow-sm border border-slate-200 p-10 text-center flex flex-col items-center mt-10">
-                                <div className="w-24 h-24 bg-emerald-50 text-emerald-500 rounded-full flex items-center justify-center mb-6 shadow-inner border-4 border-emerald-100">
-                                    <Activity size={48} />
+                            <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-xs border border-slate-200/80 dark:border-slate-800 p-8 sm:p-10 text-center flex flex-col items-center">
+                                <div className="w-16 h-16 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 rounded-2xl flex items-center justify-center mb-5 border border-emerald-200/80 dark:border-emerald-800/60">
+                                    <Activity size={32} />
                                 </div>
-                                <h2 className="text-3xl font-black text-slate-800 mb-3">Conciliação Perfeita</h2>
-                                <p className="text-slate-500 max-w-lg mb-8 font-medium leading-relaxed">Todos os dados refletem exatamente o espelho do livro caixa da igreja em tempo real com base no período que filtrou acima. Não existem divergências ativas.</p>
-                                <div className="flex flex-wrap justify-center gap-4">
-                                    <div className="bg-emerald-50 text-emerald-700 px-6 py-3 rounded-xl font-bold text-sm border border-emerald-200 shadow-sm flex items-center gap-2">
-                                        <CheckCircle size={18}/> {extratoVisivel.length} Registos Validados
+                                <h2 className="text-2xl font-bold text-slate-900 dark:text-slate-100 mb-2">Conciliação Perfeita</h2>
+                                <p className="text-sm text-slate-600 dark:text-slate-400 max-w-lg mb-6 leading-relaxed">Todos os dados refletem exatamente o espelho do livro caixa da igreja em tempo real com base no período que filtrou acima. Não existem divergências ativas.</p>
+                                <div className="flex flex-wrap justify-center gap-3">
+                                    <div className="bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 px-4 py-2.5 rounded-xl font-semibold text-xs border border-emerald-200/80 dark:border-emerald-800/60 flex items-center gap-2 tabular-nums">
+                                        <CheckCircle size={16}/> {extratoVisivel.length} Registos Validados
                                     </div>
-                                    <div className="bg-amber-50 text-amber-700 px-6 py-3 rounded-xl font-bold text-sm border border-amber-200 shadow-sm flex items-center gap-2">
-                                        <Clock size={18}/> {pendentes.length} Pendentes na Fila
+                                    <div className="bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 px-4 py-2.5 rounded-xl font-semibold text-xs border border-amber-200/80 dark:border-amber-800/60 flex items-center gap-2 tabular-nums">
+                                        <Clock size={16}/> {pendentes.length} Pendentes na Fila
                                     </div>
                                 </div>
                             </div>
@@ -1572,101 +1582,109 @@ const ModuleConciliacaoBancaria = () => {
             </div>
 
             {showAuditModal && createPortal(
-                <div className="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-[11000] flex items-center justify-center p-4">
-                    <div className="bg-white w-full max-w-5xl rounded-[2.5rem] overflow-hidden shadow-2xl animate-scale-in border border-slate-200 flex flex-col max-h-[90vh]">
+                <div className="fixed inset-0 bg-slate-950/75 backdrop-blur-xs z-[11000] flex items-center justify-center p-4">
+                    <div className="bg-white dark:bg-slate-900 w-full max-w-5xl rounded-2xl overflow-hidden shadow-2xl animate-scale-in border border-slate-200 dark:border-slate-800 flex flex-col max-h-[90vh]">
                         
                         {/* Header do Painel */}
-                        <div className="bg-slate-900 px-8 py-6 text-white flex justify-between items-center shrink-0">
+                        <div className="bg-slate-900 dark:bg-slate-950 px-6 py-5 text-white flex justify-between items-center shrink-0 border-b border-slate-800">
                             <div className="space-y-1">
-                                <div className="flex items-center gap-2">
-                                    <div className="p-1.5 bg-indigo-500 rounded-lg text-white">
-                                        <Sparkles size={20} />
+                                <div className="flex items-center gap-2.5">
+                                    <div className="p-1.5 bg-indigo-600 rounded-lg text-white">
+                                        <Sparkles size={18} />
                                     </div>
-                                    <h3 className="text-xl font-black tracking-tight">Painel de Auditoria e Fechamento Bancário por IA</h3>
+                                    <h3 className="text-lg font-bold tracking-tight">Painel de Auditoria e Fechamento Bancário por IA</h3>
                                 </div>
-                                <p className="text-xs text-slate-400 font-medium">Extrato analisado: <span className="font-bold text-slate-200">{statementFileName}</span></p>
+                                <p className="text-xs text-slate-400 font-medium">Extrato analisado: <span className="font-semibold text-slate-200">{statementFileName}</span></p>
                             </div>
                             <button 
                                 onClick={() => setShowAuditModal(false)}
-                                className="p-2 text-slate-400 hover:text-white bg-slate-800 hover:bg-slate-700 rounded-full transition-colors"
+                                className="p-2 text-slate-400 hover:text-white bg-slate-800 hover:bg-slate-700 rounded-xl transition-colors cursor-pointer"
                             >
-                                <X size={20} />
+                                <X size={18} />
                             </button>
                         </div>
 
                         {/* Indicadores / Estatísticas */}
-                        <div className="bg-slate-50 border-b border-slate-200 p-6 grid grid-cols-1 sm:grid-cols-4 gap-4 shrink-0">
-                            <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
-                                <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-1">Total no Extrato</span>
-                                <h4 className="text-2xl font-black text-slate-800">{auditMatches.length + auditDiscrepancies.length + auditMissing.length}</h4>
+                        <div className="bg-slate-50/80 dark:bg-slate-900/80 border-b border-slate-200/80 dark:border-slate-800 p-5 grid grid-cols-2 sm:grid-cols-4 gap-3 shrink-0">
+                            <div className="bg-white dark:bg-slate-800/80 p-4 rounded-xl border border-slate-200/80 dark:border-slate-700 shadow-xs">
+                                <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider block mb-1">Total no Extrato</span>
+                                <h4 className="text-2xl font-bold text-slate-900 dark:text-slate-100 tabular-nums">{auditMatches.length + auditDiscrepancies.length + auditMissing.length}</h4>
                             </div>
-                            <div className="bg-white p-4 rounded-2xl border border-emerald-100 shadow-sm border-l-4 border-l-emerald-500">
-                                <span className="text-[10px] font-bold text-emerald-600 uppercase tracking-wider block mb-1">Conciliados (Encontrados)</span>
-                                <h4 className="text-2xl font-black text-emerald-600">{auditMatches.length}</h4>
+                            <div className="bg-white dark:bg-slate-800/80 p-4 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 shadow-xs">
+                                <span className="text-[10px] font-semibold text-emerald-700 dark:text-emerald-400 uppercase tracking-wider block mb-1">Conciliados (Encontrados)</span>
+                                <h4 className="text-2xl font-bold text-emerald-600 dark:text-emerald-400 tabular-nums">{auditMatches.length}</h4>
                             </div>
-                            <div className="bg-white p-4 rounded-2xl border border-amber-100 shadow-sm border-l-4 border-l-amber-500">
-                                <span className="text-[10px] font-bold text-amber-600 uppercase tracking-wider block mb-1">Divergências Encontradas</span>
-                                <h4 className="text-2xl font-black text-amber-500">{auditDiscrepancies.length}</h4>
+                            <div className="bg-white dark:bg-slate-800/80 p-4 rounded-xl border border-amber-200/80 dark:border-amber-800/60 shadow-xs">
+                                <span className="text-[10px] font-semibold text-amber-700 dark:text-amber-400 uppercase tracking-wider block mb-1">Divergências Encontradas</span>
+                                <h4 className="text-2xl font-bold text-amber-600 dark:text-amber-400 tabular-nums">{auditDiscrepancies.length}</h4>
                             </div>
-                            <div className="bg-white p-4 rounded-2xl border border-rose-100 shadow-sm border-l-4 border-l-rose-500 animate-pulse">
-                                <span className="text-[10px] font-bold text-rose-600 uppercase tracking-wider block mb-1">Ausentes no Sistema (IA)</span>
-                                <h4 className="text-2xl font-black text-rose-600">{auditMissing.length}</h4>
+                            <div className="bg-white dark:bg-slate-800/80 p-4 rounded-xl border border-rose-200/80 dark:border-rose-800/60 shadow-xs">
+                                <span className="text-[10px] font-semibold text-rose-700 dark:text-rose-400 uppercase tracking-wider block mb-1">Ausentes no Sistema (IA)</span>
+                                <h4 className="text-2xl font-bold text-rose-600 dark:text-rose-400 tabular-nums">{auditMissing.length}</h4>
                             </div>
                         </div>
 
                         {/* Menu de Tabs da Auditoria */}
-                        <div className="bg-white border-b border-slate-200 px-6 py-2 flex gap-4 shrink-0 overflow-x-auto">
-                            <button
-                                onClick={() => setAuditTab('missing')}
-                                className={`px-4 py-3 font-extrabold text-sm flex items-center gap-2 border-b-2 transition-all ${
-                                    auditTab === 'missing' ? 'border-rose-500 text-rose-600' : 'border-transparent text-slate-500 hover:text-slate-800'
-                                }`}
-                            >
-                                <AlertTriangle size={16} /> Lançamentos Ausentes ({auditMissing.length})
-                            </button>
-                            <button
-                                onClick={() => setAuditTab('matched')}
-                                className={`px-4 py-3 font-extrabold text-sm flex items-center gap-2 border-b-2 transition-all ${
-                                    auditTab === 'matched' ? 'border-emerald-500 text-emerald-600' : 'border-transparent text-slate-500 hover:text-slate-800'
-                                }`}
-                            >
-                                <CheckCircle size={16} /> Itens Conciliados ({auditMatches.length})
-                            </button>
-                            <button
-                                onClick={() => setAuditTab('discrepancies')}
-                                className={`px-4 py-3 font-extrabold text-sm flex items-center gap-2 border-b-2 transition-all ${
-                                    auditTab === 'discrepancies' ? 'border-amber-500 text-amber-600' : 'border-transparent text-slate-500 hover:text-slate-800'
-                                }`}
-                            >
-                                <Info size={16} /> Divergências ({auditDiscrepancies.length})
-                            </button>
+                        <div className="bg-white dark:bg-slate-900 border-b border-slate-200/80 dark:border-slate-800 px-5 py-2.5 shrink-0 overflow-x-auto">
+                            <div className="inline-flex bg-slate-100/90 dark:bg-slate-800/80 p-1 rounded-xl gap-1 border border-slate-200/80 dark:border-slate-700/80">
+                                <button
+                                    onClick={() => setAuditTab('missing')}
+                                    className={`px-3.5 py-2 rounded-lg font-semibold text-xs flex items-center gap-1.5 transition-all whitespace-nowrap cursor-pointer tabular-nums ${
+                                        auditTab === 'missing'
+                                            ? 'bg-white dark:bg-slate-900 text-rose-600 dark:text-rose-400 shadow-xs'
+                                            : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+                                    }`}
+                                >
+                                    <AlertTriangle size={14} /> Lançamentos Ausentes ({auditMissing.length})
+                                </button>
+                                <button
+                                    onClick={() => setAuditTab('matched')}
+                                    className={`px-3.5 py-2 rounded-lg font-semibold text-xs flex items-center gap-1.5 transition-all whitespace-nowrap cursor-pointer tabular-nums ${
+                                        auditTab === 'matched'
+                                            ? 'bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 shadow-xs'
+                                            : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+                                    }`}
+                                >
+                                    <CheckCircle size={14} /> Itens Conciliados ({auditMatches.length})
+                                </button>
+                                <button
+                                    onClick={() => setAuditTab('discrepancies')}
+                                    className={`px-3.5 py-2 rounded-lg font-semibold text-xs flex items-center gap-1.5 transition-all whitespace-nowrap cursor-pointer tabular-nums ${
+                                        auditTab === 'discrepancies'
+                                            ? 'bg-white dark:bg-slate-900 text-amber-600 dark:text-amber-400 shadow-xs'
+                                            : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+                                    }`}
+                                >
+                                    <Info size={14} /> Divergências ({auditDiscrepancies.length})
+                                </button>
+                            </div>
                         </div>
 
                         {/* Conteúdo das Listas */}
-                        <div className="flex-1 overflow-y-auto p-6 md:p-8 bg-slate-50/50">
+                        <div className="flex-1 overflow-y-auto p-5 sm:p-6 bg-slate-50/50 dark:bg-slate-950/40">
                             
                             {auditTab === 'missing' && (
                                 <div className="space-y-4">
-                                    <div className="bg-rose-50/60 border border-rose-100 p-4 rounded-2xl flex items-start gap-3">
-                                        <AlertTriangle size={20} className="text-rose-500 shrink-0 mt-0.5" />
+                                    <div className="bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200/80 dark:border-rose-800/60 p-4 rounded-xl flex items-start gap-3">
+                                        <AlertTriangle size={18} className="text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />
                                         <div className="space-y-1">
-                                            <p className="text-xs font-bold text-rose-800 uppercase tracking-wide">Atenção Tesoureiro</p>
-                                            <p className="text-xs text-rose-700 font-medium leading-relaxed">
+                                            <p className="text-xs font-bold text-rose-900 dark:text-rose-300 uppercase tracking-wide">Atenção Tesoureiro</p>
+                                            <p className="text-xs text-rose-800/90 dark:text-rose-200/80 leading-relaxed">
                                                 Estes lançamentos foram detectados no extrato bancário oficial do mês, mas <b>NÃO</b> constam no livro caixa ou contas a pagar do sistema GIPP. Para efetivar a conciliação perfeita e fechar as contas com saldo real do banco, selecione e aprove esses lançamentos automáticos abaixo.
                                             </p>
                                         </div>
                                     </div>
 
                                     {auditMissing.length === 0 ? (
-                                        <div className="bg-white rounded-3xl p-10 border border-slate-200 text-center space-y-2">
-                                            <CheckCircle size={40} className="text-emerald-500 mx-auto" />
-                                            <h5 className="font-black text-slate-800">Parabéns! Nenhum Lançamento Ausente</h5>
-                                            <p className="text-xs text-slate-500 max-w-sm mx-auto font-medium">Todas as transações do seu extrato bancário já estão devidamente registradas no financeiro do GIPP.</p>
+                                        <div className="bg-white dark:bg-slate-900 rounded-2xl p-10 border border-slate-200/80 dark:border-slate-800 text-center space-y-2">
+                                            <CheckCircle size={36} className="text-emerald-500 mx-auto" />
+                                            <h5 className="font-bold text-slate-900 dark:text-slate-100">Parabéns! Nenhum Lançamento Ausente</h5>
+                                            <p className="text-xs text-slate-500 dark:text-slate-400 max-w-sm mx-auto">Todas as transações do seu extrato bancário já estão devidamente registradas no financeiro do GIPP.</p>
                                         </div>
                                     ) : (
                                         <div className="space-y-3">
-                                            <div className="flex justify-between items-center px-2">
-                                                <div className="flex items-center gap-2">
+                                            <div className="flex justify-between items-center px-1 flex-wrap gap-2">
+                                                <label className="flex items-center gap-2 cursor-pointer">
                                                     <input 
                                                         type="checkbox" 
                                                         checked={selectedMissingToImport.length === auditMissing.length}
@@ -1677,14 +1695,14 @@ const ModuleConciliacaoBancaria = () => {
                                                                 setSelectedMissingToImport([]);
                                                             }
                                                         }}
-                                                        className="w-4 h-4 text-indigo-600 rounded border-slate-300 focus:ring-indigo-500"
+                                                        className="w-4 h-4 text-indigo-600 rounded border-slate-300 dark:border-slate-600 focus:ring-indigo-500"
                                                     />
-                                                    <span className="text-xs font-bold text-slate-600">Selecionar Todos ({auditMissing.length})</span>
-                                                </div>
+                                                    <span className="text-xs font-semibold text-slate-700 dark:text-slate-300 tabular-nums">Selecionar Todos ({auditMissing.length})</span>
+                                                </label>
                                                 <button 
                                                     onClick={handleImportMissingTransactions}
                                                     disabled={isSavingAutoTransactions || selectedMissingToImport.length === 0}
-                                                    className="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs px-4 py-2 rounded-xl transition-all shadow-md flex items-center gap-1.5 disabled:opacity-50"
+                                                    className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-4 py-2 rounded-xl transition-colors shadow-xs flex items-center gap-1.5 disabled:opacity-50 cursor-pointer tabular-nums"
                                                 >
                                                     {isSavingAutoTransactions ? <Loader2 size={14} className="animate-spin" /> : <Plus size={14} />} 
                                                     Auto-Lançar e Reconciliar ({selectedMissingToImport.length})
@@ -1693,8 +1711,8 @@ const ModuleConciliacaoBancaria = () => {
 
                                             <div className="space-y-2">
                                                 {auditMissing.map((item) => (
-                                                    <div key={item.id} className="bg-white border border-slate-200 rounded-2xl p-4 flex items-center justify-between shadow-sm hover:border-rose-200 transition-colors">
-                                                        <div className="flex items-center gap-3">
+                                                    <div key={item.id} className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-xl p-4 flex items-center justify-between gap-4 shadow-xs hover:border-rose-300 dark:hover:border-rose-700 transition-colors">
+                                                        <div className="flex items-center gap-3 min-w-0">
                                                             <input 
                                                                 type="checkbox" 
                                                                 checked={selectedMissingToImport.includes(item.id)}
@@ -1705,25 +1723,25 @@ const ModuleConciliacaoBancaria = () => {
                                                                         setSelectedMissingToImport(prev => prev.filter(id => id !== item.id));
                                                                     }
                                                                 }}
-                                                                className="w-4 h-4 text-indigo-600 rounded border-slate-300 focus:ring-indigo-500"
+                                                                className="w-4 h-4 text-indigo-600 rounded border-slate-300 dark:border-slate-600 focus:ring-indigo-500 shrink-0"
                                                             />
-                                                            <div className="space-y-1">
-                                                                <div className="flex items-center gap-2">
-                                                                    <span className={`text-[9px] font-black uppercase px-2 py-0.5 rounded-full ${
-                                                                        item.tipo === 'entrada' ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'
+                                                            <div className="space-y-1 min-w-0">
+                                                                <div className="flex items-center gap-2 flex-wrap">
+                                                                    <span className={`text-[10px] font-bold uppercase px-2 py-0.5 rounded-md ${
+                                                                        item.tipo === 'entrada' ? 'bg-emerald-100 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300' : 'bg-rose-100 dark:bg-rose-950/50 text-rose-800 dark:text-rose-300'
                                                                     }`}>
                                                                         {item.tipo === 'entrada' ? 'Entrada' : 'Saída'}
                                                                     </span>
-                                                                    <span className="text-[10px] font-bold text-slate-400">{formatDateLocal(item.data)}</span>
-                                                                    <span className="text-[10px] bg-slate-100 text-slate-500 px-2 py-0.5 rounded font-extrabold">{item.forma_pagamento || 'PIX'}</span>
+                                                                    <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 tabular-nums">{formatDateLocal(item.data)}</span>
+                                                                    <span className="text-[10px] bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 px-2 py-0.5 rounded-md font-semibold">{item.forma_pagamento || 'PIX'}</span>
                                                                 </div>
-                                                                <p className="font-extrabold text-slate-800 text-sm">{item.descricao}</p>
-                                                                <p className="text-[10px] text-slate-400 font-bold">Categoria Estimada: <span className="text-indigo-600 font-black">{item.categoria || 'Dízimo'}</span></p>
+                                                                <p className="font-bold text-slate-900 dark:text-slate-100 text-sm truncate">{item.descricao}</p>
+                                                                <p className="text-[11px] text-slate-500 dark:text-slate-400">Categoria Estimada: <span className="text-indigo-600 dark:text-indigo-400 font-semibold">{item.categoria || 'Dízimo'}</span></p>
                                                             </div>
                                                         </div>
 
-                                                        <div className="text-right">
-                                                            <p className={`font-black text-base ${item.tipo === 'entrada' ? 'text-emerald-600' : 'text-rose-600'}`}>
+                                                        <div className="text-right shrink-0">
+                                                            <p className={`font-bold text-base tabular-nums ${item.tipo === 'entrada' ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`}>
                                                                 {item.tipo === 'entrada' ? '+' : '-'} R$ {parseFloat(item.valor).toFixed(2)}
                                                             </p>
                                                         </div>
@@ -1737,29 +1755,29 @@ const ModuleConciliacaoBancaria = () => {
 
                             {auditTab === 'matched' && (
                                 <div className="space-y-4">
-                                    <div className="bg-emerald-50/60 border border-emerald-100 p-4 rounded-2xl flex items-start gap-3">
-                                        <CheckCircle size={20} className="text-emerald-500 shrink-0 mt-0.5" />
+                                    <div className="bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/60 p-4 rounded-xl flex items-start gap-3">
+                                        <CheckCircle size={18} className="text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
                                         <div className="space-y-1">
-                                            <p className="text-xs font-bold text-emerald-800 uppercase tracking-wide">Conciliação Auditada com Sucesso</p>
-                                            <p className="text-xs text-emerald-700 font-medium leading-relaxed">
+                                            <p className="text-xs font-bold text-emerald-900 dark:text-emerald-300 uppercase tracking-wide">Conciliação Auditada com Sucesso</p>
+                                            <p className="text-xs text-emerald-800/90 dark:text-emerald-200/80 leading-relaxed">
                                                 Estes lançamentos existem exatamente iguais no extrato do banco e no livro caixa da igreja GIPP. Se houver itens na lista que constam como "Pendentes de Validação", você pode aprová-los para conciliação imediata em lote.
                                             </p>
                                         </div>
                                     </div>
 
                                     {auditMatches.length === 0 ? (
-                                        <div className="bg-white rounded-3xl p-10 border border-slate-200 text-center space-y-2">
-                                            <AlertCircle size={40} className="text-slate-400 mx-auto" />
-                                            <h5 className="font-black text-slate-800">Nenhum Match Encontrado</h5>
-                                            <p className="text-xs text-slate-500 max-w-sm mx-auto font-medium">As transações do extrato não bateram de forma idêntica com as transações cadastradas no sistema.</p>
+                                        <div className="bg-white dark:bg-slate-900 rounded-2xl p-10 border border-slate-200/80 dark:border-slate-800 text-center space-y-2">
+                                            <AlertCircle size={36} className="text-slate-400 mx-auto" />
+                                            <h5 className="font-bold text-slate-900 dark:text-slate-100">Nenhum Match Encontrado</h5>
+                                            <p className="text-xs text-slate-500 dark:text-slate-400 max-w-sm mx-auto">As transações do extrato não bateram de forma idêntica com as transações cadastradas no sistema.</p>
                                         </div>
                                     ) : (
                                         <div className="space-y-3">
                                             {auditMatches.some(m => !m.system.conciliado) && (
-                                                <div className="flex justify-end px-2">
+                                                <div className="flex justify-end px-1">
                                                     <button 
                                                         onClick={handleReconcileAllMatchedPending}
-                                                        className="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs px-4 py-2.5 rounded-xl transition-all shadow-md flex items-center gap-1.5"
+                                                        className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-4 py-2 rounded-xl transition-colors shadow-xs flex items-center gap-1.5 cursor-pointer"
                                                     >
                                                         <CheckCheck size={14} /> Reconciliar Todos os Pendentes Encontrados
                                                     </button>
@@ -1768,23 +1786,23 @@ const ModuleConciliacaoBancaria = () => {
 
                                             <div className="space-y-2">
                                                 {auditMatches.map((m, idx) => (
-                                                    <div key={idx} className="bg-white border border-slate-200 rounded-2xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-sm hover:border-emerald-200 transition-colors">
-                                                        <div className="flex-1 grid grid-cols-1 md:grid-cols-2 gap-4 divide-y md:divide-y-0 md:divide-x divide-slate-100">
-                                                            <div className="space-y-1">
-                                                                <span className="text-[9px] font-black uppercase text-indigo-500 tracking-wider block">No Extrato Bancário</span>
-                                                                <p className="font-black text-slate-800 text-sm truncate max-w-xs">{m.statement.descricao}</p>
-                                                                <p className="text-[10px] text-slate-400 font-bold">{formatDateLocal(m.statement.data)} • R$ {parseFloat(m.statement.valor).toFixed(2)}</p>
+                                                    <div key={idx} className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-xs hover:border-emerald-300 dark:hover:border-emerald-700 transition-colors">
+                                                        <div className="flex-1 grid grid-cols-1 md:grid-cols-2 gap-4 divide-y md:divide-y-0 md:divide-x divide-slate-100 dark:divide-slate-800">
+                                                            <div className="space-y-0.5">
+                                                                <span className="text-[10px] font-bold uppercase text-indigo-600 dark:text-indigo-400 tracking-wider block">No Extrato Bancário</span>
+                                                                <p className="font-bold text-slate-900 dark:text-slate-100 text-sm truncate max-w-xs">{m.statement.descricao}</p>
+                                                                <p className="text-[11px] text-slate-500 dark:text-slate-400 font-semibold tabular-nums">{formatDateLocal(m.statement.data)} • R$ {parseFloat(m.statement.valor).toFixed(2)}</p>
                                                             </div>
-                                                            <div className="space-y-1 pt-2 md:pt-0 md:pl-4">
-                                                                <span className="text-[9px] font-black uppercase text-emerald-500 tracking-wider block">No Sistema GIPP</span>
-                                                                <p className="font-black text-slate-800 text-sm truncate max-w-xs">{m.system.descricao}</p>
-                                                                <p className="text-[10px] text-slate-400 font-bold">{formatDateLocal(m.system.data_pagamento || m.system.data_competencia)} • R$ {parseFloat(m.system.valor).toFixed(2)}</p>
+                                                            <div className="space-y-0.5 pt-2 md:pt-0 md:pl-4">
+                                                                <span className="text-[10px] font-bold uppercase text-emerald-600 dark:text-emerald-400 tracking-wider block">No Sistema GIPP</span>
+                                                                <p className="font-bold text-slate-900 dark:text-slate-100 text-sm truncate max-w-xs">{m.system.descricao}</p>
+                                                                <p className="text-[11px] text-slate-500 dark:text-slate-400 font-semibold tabular-nums">{formatDateLocal(m.system.data_pagamento || m.system.data_competencia)} • R$ {parseFloat(m.system.valor).toFixed(2)}</p>
                                                             </div>
                                                         </div>
 
-                                                        <div className="flex items-center gap-3 justify-end">
+                                                        <div className="flex items-center gap-3 justify-end shrink-0">
                                                             {m.system.conciliado ? (
-                                                                <span className="bg-emerald-100 text-emerald-800 text-[10px] font-black uppercase px-2.5 py-1 rounded-full flex items-center gap-1">
+                                                                <span className="bg-emerald-100 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300 text-[10px] font-bold uppercase px-2.5 py-1 rounded-md flex items-center gap-1">
                                                                     <Check size={12} /> Conciliado
                                                                 </span>
                                                             ) : (
@@ -1799,7 +1817,7 @@ const ModuleConciliacaoBancaria = () => {
                                                                         addToast("Lançamento reconciliado!", "success");
                                                                         setShowAuditModal(false);
                                                                     }}
-                                                                    className="bg-amber-100 hover:bg-amber-200 text-amber-800 text-[10px] font-black uppercase px-2.5 py-1 rounded-full transition-colors flex items-center gap-1"
+                                                                    className="bg-amber-100 dark:bg-amber-950/50 hover:bg-amber-200 dark:hover:bg-amber-900/60 text-amber-800 dark:text-amber-300 text-[10px] font-bold uppercase px-2.5 py-1 rounded-md transition-colors flex items-center gap-1 cursor-pointer"
                                                                 >
                                                                     <AlertTriangle size={12} /> Reconciliar Item
                                                                 </button>
@@ -1815,41 +1833,41 @@ const ModuleConciliacaoBancaria = () => {
 
                             {auditTab === 'discrepancies' && (
                                 <div className="space-y-4">
-                                    <div className="bg-amber-50/60 border border-amber-100 p-4 rounded-2xl flex items-start gap-3">
-                                        <AlertTriangle size={20} className="text-amber-500 shrink-0 mt-0.5" />
+                                    <div className="bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-800/60 p-4 rounded-xl flex items-start gap-3">
+                                        <AlertTriangle size={18} className="text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
                                         <div className="space-y-1">
-                                            <p className="text-xs font-bold text-amber-800 uppercase tracking-wide">Divergências de Data ou Descrição</p>
-                                            <p className="text-xs text-amber-700 font-medium leading-relaxed">
+                                            <p className="text-xs font-bold text-amber-900 dark:text-amber-300 uppercase tracking-wide">Divergências de Data ou Descrição</p>
+                                            <p className="text-xs text-amber-800/90 dark:text-amber-200/80 leading-relaxed">
                                                 A IA detectou transações no extrato bancário com valores correspondentes no sistema GIPP, porém as datas ou descrições estão desalinhadas. Revise manualmente essas possíveis conciliações.
                                             </p>
                                         </div>
                                     </div>
 
                                     {auditDiscrepancies.length === 0 ? (
-                                        <div className="bg-white rounded-3xl p-10 border border-slate-200 text-center space-y-2">
-                                            <CheckCircle size={40} className="text-emerald-500 mx-auto" />
-                                            <h5 className="font-black text-slate-800">Nenhuma Divergência Encontrada</h5>
-                                            <p className="text-xs text-slate-500 max-w-sm mx-auto font-medium">Parabéns! Todas as transações com valores correspondentes possuem alinhamento contábil.</p>
+                                        <div className="bg-white dark:bg-slate-900 rounded-2xl p-10 border border-slate-200/80 dark:border-slate-800 text-center space-y-2">
+                                            <CheckCircle size={36} className="text-emerald-500 mx-auto" />
+                                            <h5 className="font-bold text-slate-900 dark:text-slate-100">Nenhuma Divergência Encontrada</h5>
+                                            <p className="text-xs text-slate-500 dark:text-slate-400 max-w-sm mx-auto">Parabéns! Todas as transações com valores correspondentes possuem alinhamento contábil.</p>
                                         </div>
                                     ) : (
-                                        <div className="space-y-2">
+                                        <div className="space-y-2.5">
                                             {auditDiscrepancies.map((item, idx) => (
-                                                <div key={idx} className="bg-white border border-slate-200 rounded-2xl p-4 space-y-3 shadow-sm hover:border-amber-200 transition-colors">
-                                                    <div className="flex justify-between items-center border-b border-slate-100 pb-2">
+                                                <div key={idx} className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-xl p-4 space-y-3 shadow-xs hover:border-amber-300 dark:hover:border-amber-700 transition-colors">
+                                                    <div className="flex justify-between items-center border-b border-slate-100 dark:border-slate-800 pb-2.5">
                                                         <div>
-                                                            <span className="text-[9px] font-black uppercase bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full">Possível Correspondência</span>
-                                                            <p className="text-xs text-slate-400 font-bold mt-1">Lançamento no Extrato: <b className="text-slate-700">{item.statement.descricao}</b> em <b>{formatDateLocal(item.statement.data)}</b> por <b>R$ {parseFloat(item.statement.valor).toFixed(2)}</b></p>
+                                                            <span className="text-[10px] font-bold uppercase bg-amber-100 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 px-2 py-0.5 rounded-md">Possível Correspondência</span>
+                                                            <p className="text-xs text-slate-500 dark:text-slate-400 font-medium mt-1.5 tabular-nums">Lançamento no Extrato: <b className="text-slate-900 dark:text-slate-100">{item.statement.descricao}</b> em <b className="text-slate-800 dark:text-slate-200">{formatDateLocal(item.statement.data)}</b> por <b className="text-slate-900 dark:text-slate-100">R$ {parseFloat(item.statement.valor).toFixed(2)}</b></p>
                                                         </div>
                                                     </div>
 
                                                     <div className="space-y-2">
-                                                        <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Selecione o registro do sistema para validar e conciliar:</p>
+                                                        <p className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Selecione o registro do sistema para validar e conciliar:</p>
                                                         <div className="grid grid-cols-1 gap-2">
                                                             {item.systemCandidates.map((cand: any) => (
-                                                                <div key={cand.id} className="bg-slate-50 hover:bg-amber-50/25 border border-slate-200 hover:border-amber-300 rounded-xl p-3 flex items-center justify-between transition-colors">
-                                                                    <div>
-                                                                        <p className="font-extrabold text-slate-800 text-xs">{cand.descricao}</p>
-                                                                        <p className="text-[10px] text-slate-400 font-medium">Data Lançamento: {formatDateLocal(cand.data_pagamento || cand.data_competencia)} • Categoria: {cand.categoria}</p>
+                                                                <div key={cand.id} className="bg-slate-50/80 dark:bg-slate-800/60 hover:bg-amber-50/40 dark:hover:bg-amber-950/20 border border-slate-200/80 dark:border-slate-700 hover:border-amber-300 dark:hover:border-amber-700 rounded-xl p-3 flex items-center justify-between gap-3 transition-colors">
+                                                                    <div className="min-w-0">
+                                                                        <p className="font-bold text-slate-900 dark:text-slate-100 text-xs truncate">{cand.descricao}</p>
+                                                                        <p className="text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">Data Lançamento: {formatDateLocal(cand.data_pagamento || cand.data_competencia)} • Categoria: {cand.categoria}</p>
                                                                     </div>
                                                                     <button
                                                                         onClick={async () => {
@@ -1863,7 +1881,7 @@ const ModuleConciliacaoBancaria = () => {
                                                                             addToast("Divergência resolvida e item conciliado!", "success");
                                                                             setShowAuditModal(false);
                                                                         }}
-                                                                        className="bg-amber-600 hover:bg-amber-700 text-white font-extrabold text-[10px] px-3 py-1.5 rounded-lg transition-colors shadow-sm"
+                                                                        className="bg-amber-600 hover:bg-amber-700 text-white font-bold text-[10px] uppercase tracking-wider px-3 py-1.5 rounded-lg transition-colors shadow-xs shrink-0 cursor-pointer"
                                                                     >
                                                                         Vincular e Conciliar
                                                                     </button>
@@ -1881,11 +1899,11 @@ const ModuleConciliacaoBancaria = () => {
                         </div>
 
                         {/* Footer */}
-                        <div className="bg-slate-50 border-t border-slate-200 px-8 py-5 flex justify-between items-center shrink-0">
-                            <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">GIPP Auditoria Integrada de Tesouraria</span>
+                        <div className="bg-slate-50/80 dark:bg-slate-900 border-t border-slate-200/80 dark:border-slate-800 px-6 py-4 flex justify-between items-center shrink-0">
+                            <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">GIPP Auditoria Integrada de Tesouraria</span>
                             <button 
                                 onClick={() => setShowAuditModal(false)}
-                                className="bg-slate-800 hover:bg-slate-900 text-white font-extrabold text-xs px-6 py-3 rounded-2xl transition-all shadow-md"
+                                className="bg-slate-900 dark:bg-slate-100 hover:bg-slate-800 dark:hover:bg-white text-white dark:text-slate-900 font-bold text-xs px-5 py-2.5 rounded-xl transition-colors shadow-xs cursor-pointer"
                             >
                                 Fechar Auditoria
                             </button>
