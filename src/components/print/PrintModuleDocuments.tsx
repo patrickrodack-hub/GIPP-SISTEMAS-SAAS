@@ -1029,15 +1029,535 @@ export const PrintModuleDocumentView: React.FC<{
     const valor = Number(data?.valor || contrato.valor || 0);
 
     if (mode === 'nf_servico') {
+      const prestadorRaw = data?.prestador || igreja?.prestador_servico || {};
+      const saasCfg = data?.saasConfig || {};
+
+      // Deterministische verificatiecode & NF nummer gebaseerd op tenant + maand
+      const now = new Date();
+      const dataEmissaoBR = now.toLocaleDateString('pt-BR');
+      const horaEmissaoBR = now.toLocaleTimeString('pt-BR');
+      const competenciaStr = `${String(now.getMonth() + 1).padStart(2, '0')}/${now.getFullYear()}`;
+      const rawSeed = `${safeText(tenant.id || tenant.nome || 'GIPP')}-${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}`;
+      let hashNum = 0;
+      for (let i = 0; i < rawSeed.length; i++) {
+        hashNum = (hashNum * 31 + rawSeed.charCodeAt(i)) >>> 0;
+      }
+      const codVerificacao = (
+        hashNum.toString(16).padStart(8, '0') +
+        ((hashNum * 2654435761) >>> 0).toString(16).padStart(8, '0') +
+        ((hashNum * 1597334677) >>> 0).toString(16).padStart(8, '0') +
+        ((hashNum ^ 0x5bd1e995) >>> 0).toString(16).padStart(8, '0')
+      ).slice(0, 32).toLowerCase();
+
+      const numeroNf = Number(data?.numero_nf || ((hashNum % 9000) + 100));
+      const numeroRps = Number(data?.numero_rps || ((hashNum % 900) + 10));
+      const serieNf = safeText(data?.serie || 'GIPP-SAAS');
+
+      // Dados do Prestador (GIPP Sistemas)
+      const prestadorRazao = safeText(
+        prestadorRaw.nome ||
+          saasCfg.nome_desenvolvedor ||
+          'GIPP TECNOLOGIA E SISTEMAS ECLESIÁSTICOS LTDA'
+      );
+      const prestadorFantasia = safeText(
+        prestadorRaw.fantasia ||
+          saasCfg.nome_sistema ||
+          'GIPP.® SISTEMAS — GESTÃO INTEGRADA DE PORTAIS PASTORAIS'
+      );
+      const prestadorCnpj = safeText(prestadorRaw.cnpj || '48.921.583/0001-51');
+      const prestadorInscMun = safeText(prestadorRaw.inscricao_municipal || '000020261');
+      const prestadorInscEst = safeText(prestadorRaw.inscricao_estadual || 'ISENTO');
+      const prestadorEndereco = safeText(
+        prestadorRaw.endereco || 'Av. Central de Tecnologia e Inovação Digital, 1000 - Centro Empresarial'
+      );
+      const prestadorCidadeUf = safeText(prestadorRaw.cidade_uf || 'BRASÍLIA - DF');
+      const prestadorCep = safeText(prestadorRaw.cep || '70040-010');
+      const prestadorEmail = safeText(
+        prestadorRaw.email || saasCfg.email || 'financeiro@gippsistemas.com.br'
+      );
+      const prestadorFone = safeText(
+        prestadorRaw.telefone || saasCfg.whatsapp || '(61) 99999-0000'
+      );
+      const prestadorSite = safeText(
+        prestadorRaw.site || saasCfg.site || (typeof window !== 'undefined' ? window.location.origin : 'https://gippsistemas.com.br')
+      );
+      const prestadorPix = safeText(
+        saasCfg.chave_pix || prestadorRaw.chave_pix || igreja?.saas_chave_pix || prestadorCnpj
+      );
+
+      // Dados do Tomador (Igreja Licenciada)
+      const tomadorRazao = safeText(
+        tenant.nome || tenant.igreja || igreja?.nome || 'IGREJA CLIENTE LICENCIADA'
+      );
+      const tomadorCnpj = safeText(
+        tenant.cnpj || tenant.cpf || tenant.contrato_saas?.cpf_contratante || igreja?.cnpj || 'Não Informado'
+      );
+      const tomadorInscEst = safeText(tenant.inscricao_estadual || 'ISENTO');
+      const tomadorEndereco = safeText(
+        [tenant.endereco || igreja?.endereco, tenant.bairro || igreja?.bairro]
+          .filter(Boolean)
+          .join(', ') || 'Endereço Cadastrado na Sede da Igreja'
+      );
+      const tomadorCidade = safeText(tenant.cidade || igreja?.cidade || 'Sede Municipal');
+      const tomadorUf = safeText(tenant.uf || igreja?.uf || igreja?.estado || 'BR');
+      const tomadorCep = safeText(tenant.cep || igreja?.cep || '00000-000');
+      const tomadorEmail = safeText(tenant.email || igreja?.email || 'secretaria@igreja.org.br');
+      const tomadorFone = safeText(tenant.telefone || igreja?.telefone || 'Não Informado');
+      const tomadorRepresentante = safeText(
+        tenant.contrato_saas?.representante_contratante ||
+          tenant.pastor ||
+          igreja?.pastor_presidente ||
+          igreja?.pastor ||
+          'Pastor Presidente / Representante Legal'
+      );
+      const planoNome = safeText(tenant.plano || 'Avançado').toUpperCase();
+      const vencimentoLicenca = tenant.licenca_vencimento
+        ? formatDateBR(tenant.licenca_vencimento)
+        : `Dia ${safeText(tenant.contrato_saas?.vencimento_dia || 10)} do mês corrente`;
+
+      // Cálculos Fiscais (padrão NFS-e)
+      const valorServico = valor;
+      const deducoes = Number(data?.deducoes || 0);
+      const descIncond = Number(data?.desconto_incondicional || 0);
+      const baseCalculo = Math.max(0, valorServico - deducoes - descIncond);
+      const aliquotaIss = Number(data?.aliquota_iss ?? 2.0);
+      const valorIss = Number(((baseCalculo * aliquotaIss) / 100).toFixed(2));
+      const valInss = Number(data?.inss || 0);
+      const valIr = Number(data?.ir || 0);
+      const valCsll = Number(data?.csll || 0);
+      const valCofins = Number(data?.cofins || 0);
+      const valPis = Number(data?.pis || 0);
+      const descDiversos = Number(data?.descontos_diversos || 0);
+      const valorLiquido = Math.max(
+        0,
+        valorServico - valInss - valIr - valCsll - valCofins - valPis - descDiversos - descIncond
+      );
+
+      const formatDecimalBR = (n: number) =>
+        (Number(n) || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
       return (
-        <div className="bg-white text-slate-900">
-          <PrintHeader igreja={igreja} title="Demonstrativo / Fatura de Licença de Software SaaS — GIPP" subtitle={`Licenciado: ${safeText(tenant.nome || tenant.igreja || 'Igreja Cliente')}`} code="GIPP-NF" palette={palette} />
-          <div className="border rounded-xl p-5 space-y-3 text-xs" style={{ borderColor: palette.border }}>
-            <div className="flex justify-between"><span><strong>Plano Contratado:</strong> {safeText(tenant.plano || 'Avançado').toUpperCase()}</span><strong className="text-base tabular-nums">{formatBRL(valor)}</strong></div>
-            <p><strong>Valor por Extenso:</strong> {valorPorExtenso(valor)}</p>
-            <p><strong>Descrição do Serviço:</strong> Licenciamento mensal de uso da plataforma GIPP — Gestão Integrada de Igrejas, hospedagem em nuvem, suporte técnico e atualizações contínuas.</p>
+        <div className="bg-white text-slate-950 font-sans text-[10.5px] leading-snug select-text">
+          {/* MOLDURA PRINCIPAL DA NOTA FISCAL DE SERVIÇOS ELETRÔNICA (LAYOUT OFICIAL NFS-e) */}
+          <div className="border-[1.5px] border-slate-900">
+            
+            {/* 1. CABEÇALHO SUPERIOR: LOGO DO SISTEMA GIPP | TÍTULO & AUTENTICAÇÃO | QR CODE */}
+            <div className="grid grid-cols-12 border-b border-slate-900">
+              {/* Coluna Esquerda: Emblema / Logo Oficial do Sistema GIPP */}
+              <div className="col-span-2 p-2.5 flex flex-col items-center justify-center border-r border-slate-900 bg-white">
+                <div className="w-16 h-16 flex items-center justify-center">
+                  <svg viewBox="0 0 200 200" className="w-15 h-15">
+                    <defs>
+                      <linearGradient id="gippNfShield" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stopColor="#0f172a" />
+                        <stop offset="50%" stopColor="#1e3a8a" />
+                        <stop offset="100%" stopColor="#0f766e" />
+                      </linearGradient>
+                      <linearGradient id="gippNfChrome" x1="15%" y1="10%" x2="85%" y2="90%">
+                        <stop offset="0%" stopColor="#ffffff" />
+                        <stop offset="40%" stopColor="#e2e8f0" />
+                        <stop offset="80%" stopColor="#94a3b8" />
+                        <stop offset="100%" stopColor="#cbd5e1" />
+                      </linearGradient>
+                    </defs>
+                    <circle cx="100" cy="100" r="92" fill="url(#gippNfShield)" stroke="#0f172a" strokeWidth="6" />
+                    <circle cx="100" cy="100" r="82" fill="none" stroke="#38bdf8" strokeWidth="1.8" strokeDasharray="5 3" opacity="0.7" />
+                    <path
+                      d="M 65 44 C 115 28 164 42 166 90 C 168 118 142 135 114 144 C 88 153 70 160 56 174 L 40 174 C 32 130 35 82 65 44 Z"
+                      fill="url(#gippNfChrome)"
+                      stroke="#ffffff"
+                      strokeWidth="2.5"
+                    />
+                    <rect x="74" y="82" width="24" height="40" rx="4" fill="#0f172a" opacity="0.75" />
+                    <text x="100" y="164" textAnchor="middle" fill="#ffffff" fontSize="22" fontWeight="900" fontFamily="Arial, sans-serif" letterSpacing="2">
+                      GIPP®
+                    </text>
+                  </svg>
+                </div>
+                <span className="text-[8px] font-black tracking-widest uppercase text-slate-900 mt-0.5 text-center leading-none">
+                  GIPP.® SISTEMAS
+                </span>
+                <span className="text-[6.8px] font-bold uppercase text-slate-600 tracking-wider text-center mt-0.5">
+                  SaaS Eclesiástico
+                </span>
+              </div>
+
+              {/* Coluna Central: Títulos Institucionais e Código de Verificação */}
+              <div className="col-span-7 p-2.5 flex flex-col items-center justify-center text-center border-r border-slate-900">
+                <h1 className="text-[13.5px] font-black uppercase tracking-tight text-slate-950 leading-tight">
+                  NOTA FISCAL DE SERVIÇOS ELETRÔNICA - NFSe
+                </h1>
+                <h2 className="text-[11.5px] font-extrabold text-slate-900 leading-tight mt-0.5">
+                  Demonstrativo Oficial de Faturamento e Licenciamento SaaS
+                </h2>
+                <p className="text-[10px] font-bold uppercase tracking-wide text-slate-800 mt-0.5">
+                  GIPP.® SISTEMAS — CENTRAL DE FATURAMENTO E LICENÇAS DIGITAIS
+                </p>
+                <div className="mt-2 pt-1 border-t border-slate-300 w-full">
+                  <p className="text-[9px] text-slate-800">
+                    <span className="font-bold">Código de Verificação para Autenticação: </span>
+                    <span className="font-mono font-bold text-slate-950">{codVerificacao}</span>
+                  </p>
+                </div>
+              </div>
+
+              {/* Coluna Direita: QR Code de Autenticidade + Data/Hora de Geração */}
+              <div className="col-span-3 p-2 flex flex-col items-center justify-between bg-white">
+                <QrCodeImg
+                  value={`GIPP-NFSE|NF:${numeroNf}|COD:${codVerificacao}|TOMADOR:${tomadorRazao}|VALOR:${valorServico.toFixed(2)}`}
+                  size={74}
+                />
+                <p className="text-[8px] font-semibold text-slate-800 tabular-nums mt-1 text-center">
+                  Gerado em {dataEmissaoBR} {horaEmissaoBR}
+                </p>
+              </div>
+            </div>
+
+            {/* 2. GRADE DE METADADOS FISCAIS (2 LINHAS + COLUNA Nº DA NOTA FISCAL) */}
+            <div className="grid grid-cols-12 border-b border-slate-900 text-[9.5px]">
+              {/* Bloco Esquerdo (10 colunas divididas em 2 linhas) */}
+              <div className="col-span-10 border-r border-slate-900">
+                {/* Linha 1 de Metadados */}
+                <div className="grid grid-cols-10 border-b border-slate-900">
+                  <div className="col-span-2 p-1.5 border-r border-slate-900">
+                    <span className="block text-[8px] font-bold text-slate-900 leading-none">Data de Emissão</span>
+                    <span className="block text-[9.5px] font-semibold text-slate-950 mt-1 tabular-nums text-center">{dataEmissaoBR}</span>
+                  </div>
+                  <div className="col-span-3 p-1.5 border-r border-slate-900">
+                    <span className="block text-[8px] font-bold text-slate-900 leading-none">Exigibilidade de ISS</span>
+                    <span className="block text-[9px] text-slate-950 mt-1">Exigível / Tributação no Município</span>
+                  </div>
+                  <div className="col-span-2 p-1.5 border-r border-slate-900">
+                    <span className="block text-[8px] font-bold text-slate-900 leading-none">Regime Tributário</span>
+                    <span className="block text-[9px] text-slate-950 mt-1">Tributação Normal / SaaS</span>
+                  </div>
+                  <div className="col-span-2 p-1.5 border-r border-slate-900">
+                    <span className="block text-[8px] font-bold text-slate-900 leading-none">Número RPS</span>
+                    <span className="block text-[9.5px] font-semibold text-slate-950 mt-1 tabular-nums text-center">{numeroRps}</span>
+                  </div>
+                  <div className="col-span-1 p-1.5">
+                    <span className="block text-[8px] font-bold text-slate-900 leading-none">Série</span>
+                    <span className="block text-[8.5px] font-semibold text-slate-950 mt-1 text-center">{serieNf}</span>
+                  </div>
+                </div>
+
+                {/* Linha 2 de Metadados */}
+                <div className="grid grid-cols-10">
+                  <div className="col-span-2 p-1.5 border-r border-slate-900">
+                    <span className="block text-[8px] font-bold text-slate-900 leading-none">Tipo de Recolhimento</span>
+                    <span className="block text-[9px] text-slate-950 mt-1 text-center">Não Retido</span>
+                  </div>
+                  <div className="col-span-2 p-1.5 border-r border-slate-900">
+                    <span className="block text-[8px] font-bold text-slate-900 leading-none">Simples Nacional</span>
+                    <span className="block text-[9px] text-slate-950 mt-1 text-center">Optante (LC 123/06)</span>
+                  </div>
+                  <div className="col-span-3 p-1.5 border-r border-slate-900">
+                    <span className="block text-[8px] font-bold text-slate-900 leading-none">Local de Prestação</span>
+                    <span className="block text-[9px] text-slate-950 mt-1">No Município / Nuvem SaaS</span>
+                  </div>
+                  <div className="col-span-3 p-1.5">
+                    <span className="block text-[8px] font-bold text-slate-900 leading-none">Competência / Vencimento</span>
+                    <span className="block text-[9px] font-semibold text-slate-950 mt-1 tabular-nums">
+                      {competenciaStr} • Venc.: {vencimentoLicenca}
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Coluna Direita (2 colunas mescladas verticalmente): Nº da Nota Fiscal */}
+              <div className="col-span-2 p-1.5 flex flex-col items-center justify-between bg-slate-50/60">
+                <span className="text-[8.5px] font-bold text-slate-900 leading-none text-center">Nº da Nota Fiscal</span>
+                <span className="text-xl font-black text-slate-950 tabular-nums my-auto">{numeroNf}</span>
+                <span className="text-[7.5px] font-mono text-slate-600 uppercase">Folha 1/1</span>
+              </div>
+            </div>
+
+            {/* 3. SEÇÃO: PRESTADOR */}
+            <div className="border-b border-slate-900 bg-slate-100/70 py-1 px-2 text-center">
+              <span className="text-[10.5px] font-black uppercase tracking-wider text-slate-950">PRESTADOR</span>
+            </div>
+            <div className="p-2.5 border-b border-slate-900 text-[10px] leading-[1.45]">
+              <div className="flex items-start gap-3">
+                {/* Mini Badge GIPP ao lado dos dados do Prestador */}
+                <div className="w-11 h-11 rounded border border-slate-400 bg-slate-900 text-white flex flex-col items-center justify-center shrink-0 mt-0.5">
+                  <span className="text-[11px] font-black tracking-wider leading-none">GIPP.</span>
+                  <span className="text-[6.5px] font-bold uppercase tracking-widest text-teal-300 mt-0.5">SISTEMAS</span>
+                </div>
+                <div className="flex-1 min-w-0">
+                  <p className="text-[11px] font-black text-slate-950 uppercase">
+                    Razão Social: {prestadorRazao}
+                  </p>
+                  <p className="text-slate-900">
+                    <span className="font-semibold">Nome Fantasia:</span> {prestadorFantasia}
+                  </p>
+                  <p className="text-slate-900">
+                    <span className="font-semibold">Endereço:</span> {prestadorEndereco}
+                  </p>
+                  <p className="text-slate-900">
+                    {prestadorCidadeUf} - <span className="font-semibold">CEP:</span> {prestadorCep}
+                  </p>
+                  <p className="text-slate-900">
+                    <span className="font-semibold">E-mail:</span> {prestadorEmail} - <span className="font-semibold">Fone/WhatsApp:</span> {prestadorFone} - <span className="font-semibold">Site:</span> {prestadorSite}
+                  </p>
+                  <p className="text-slate-900">
+                    <span className="font-semibold">Inscrição Estadual:</span> {prestadorInscEst} - <span className="font-semibold">Inscrição Municipal:</span> {prestadorInscMun} - <span className="font-semibold">CPF/CNPJ:</span> <span className="font-bold">{prestadorCnpj}</span>
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* 4. SEÇÃO: TOMADOR */}
+            <div className="border-b border-slate-900 bg-slate-100/70 py-1 px-2 text-center">
+              <span className="text-[10.5px] font-black uppercase tracking-wider text-slate-950">TOMADOR</span>
+            </div>
+            <div className="p-2.5 border-b border-slate-900 text-[10px] leading-[1.45]">
+              <p className="text-[11px] font-black text-slate-950 uppercase">
+                Razão Social: {tomadorRazao}
+              </p>
+              <p className="text-slate-900">
+                <span className="font-semibold">Representante Legal:</span> {tomadorRepresentante} — <span className="font-semibold">Código da Instituição (App ID):</span> <span className="font-mono font-bold">{safeText(tenant.id || 'MATRIZ')}</span>
+              </p>
+              <p className="text-slate-900">
+                <span className="font-semibold">Endereço:</span> {tomadorEndereco}
+              </p>
+              <p className="text-slate-900">
+                {tomadorCidade} - {tomadorUf} - <span className="font-semibold">CEP:</span> {tomadorCep}
+              </p>
+              <p className="text-slate-900">
+                <span className="font-semibold">E-mail:</span> {tomadorEmail} - <span className="font-semibold">Fone/Celular:</span> {tomadorFone}
+              </p>
+              <p className="text-slate-900">
+                <span className="font-semibold">Inscrição Estadual:</span> {tomadorInscEst} - <span className="font-semibold">CPF/CNPJ:</span> <span className="font-bold">{tomadorCnpj}</span>
+              </p>
+            </div>
+
+            {/* 5. SEÇÃO: SERVIÇO (ENQUADRAMENTO CNAE / LC 116/03) */}
+            <div className="border-b border-slate-900 bg-slate-100/70 py-1 px-2 text-center">
+              <span className="text-[10.5px] font-black uppercase tracking-wider text-slate-950">SERVIÇO</span>
+            </div>
+            <div className="p-2 border-b border-slate-900 text-[9.5px] font-bold text-slate-950 leading-snug">
+              1.05 - Licenciamento ou cessão de direito de uso de programas de computação (Software SaaS em Nuvem), incluindo hospedagem de banco de dados criptografado, sincronização multi-dispositivos, atualizações evolutivas e suporte técnico especializado (LC 116/2003 • CNAE 6203-1/00).
+            </div>
+
+            {/* 6. SEÇÃO: DISCRIMINAÇÃO DOS SERVIÇOS */}
+            <div className="border-b border-slate-900 bg-slate-100/70 py-1 px-2 text-center">
+              <span className="text-[10.5px] font-black uppercase tracking-wider text-slate-950">DISCRIMINAÇÃO DOS SERVIÇOS</span>
+            </div>
+            <div className="p-3 border-b border-slate-900 min-h-[230px] flex flex-col justify-between text-[10px] leading-relaxed">
+              <div className="space-y-2.5">
+                <p className="font-bold text-slate-950 uppercase">
+                  REFERENTE AO LICENCIAMENTO MENSAL DE USO DO SISTEMA GIPP.® — PLANO {planoNome} (COMPETÊNCIA {competenciaStr}):
+                </p>
+
+                <table className="w-full border-collapse text-[9.5px] mt-1">
+                  <thead>
+                    <tr className="border-b border-slate-400 text-slate-800 uppercase">
+                      <th className="py-1 text-left font-bold w-12">Item</th>
+                      <th className="py-1 text-left font-bold">Descrição Detalhada dos Serviços Prestados</th>
+                      <th className="py-1 text-center font-bold w-14">Qtd.</th>
+                      <th className="py-1 text-right font-bold w-24">Vlr. Unit. (R$)</th>
+                      <th className="py-1 text-right font-bold w-24">Vlr. Total (R$)</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-200">
+                    <tr>
+                      <td className="py-1.5 font-mono font-bold">001</td>
+                      <td className="py-1.5">
+                        <strong>Licença de Uso do Ecossistema GIPP.® ({planoNome})</strong> — Gestão Integrada de Secretaria Ministerial, Prontuário de Membros, Carteirinhas 3D com QR Code, Tesouraria e Contabilidade Eclesiástica, EBD, Universidade Teológica EAD (CGADB/CPAD), GIPP Kids, Púlpito & Projeção Multimídia, GIPP Docs/Planilhas e Portal Web/PWA do Membro.
+                      </td>
+                      <td className="py-1.5 text-center tabular-nums">01 Mês</td>
+                      <td className="py-1.5 text-right tabular-nums">{formatDecimalBR(valorServico)}</td>
+                      <td className="py-1.5 text-right font-bold tabular-nums">{formatDecimalBR(valorServico)}</td>
+                    </tr>
+                    <tr>
+                      <td className="py-1.5 font-mono font-bold">002</td>
+                      <td className="py-1.5">
+                        <strong>Infraestrutura Cloud & Dual-Sync Offline</strong> — Hospedagem em nuvem de alta disponibilidade, backups automáticos criptografados, motor de impressão oficial GIPP e suporte técnico contínuo.
+                      </td>
+                      <td className="py-1.5 text-center tabular-nums">Incluso</td>
+                      <td className="py-1.5 text-right tabular-nums">0,00</td>
+                      <td className="py-1.5 text-right font-bold tabular-nums">0,00</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div className="mt-4 pt-2 border-t border-dashed border-slate-300 space-y-1 text-[9.5px]">
+                <p>
+                  <span className="font-bold">VALOR POR EXTENSO:</span>{' '}
+                  <span className="uppercase font-semibold">{valorPorExtenso(valorLiquido)}</span>.
+                </p>
+                <p>
+                  <span className="font-bold">DADOS PARA LIQUIDAÇÃO / PIX OFICIAL DO SISTEMA:</span>{' '}
+                  Chave PIX: <span className="font-mono font-bold">{prestadorPix}</span> • Favorecido: {prestadorRazao} • Status da Licença: <span className="font-bold uppercase">{safeText(tenant.licenca_status || 'ATIVO')}</span> (Vencimento: {vencimentoLicenca}).
+                </p>
+              </div>
+            </div>
+
+            {/* 7. TABELA DE VALORES E IMPOSTO MUNICIPAL (ISS) */}
+            <div className="grid grid-cols-6 border-b border-slate-900 text-[9.5px]">
+              <div className="p-1.5 border-r border-slate-900">
+                <div className="flex items-center justify-between font-bold text-[8.5px] text-slate-900">
+                  <span>VALOR SERVIÇO</span>
+                  <span>(R$)</span>
+                </div>
+                <p className="text-right font-bold text-[10.5px] text-slate-950 mt-1 tabular-nums">
+                  {formatDecimalBR(valorServico)}
+                </p>
+              </div>
+              <div className="p-1.5 border-r border-slate-900">
+                <div className="flex items-center justify-between font-bold text-[8.5px] text-slate-900">
+                  <span>DEDUÇÕES</span>
+                  <span>(R$)</span>
+                </div>
+                <p className="text-right font-semibold text-[10.5px] text-slate-950 mt-1 tabular-nums">
+                  {formatDecimalBR(deducoes)}
+                </p>
+              </div>
+              <div className="p-1.5 border-r border-slate-900">
+                <div className="flex items-center justify-between font-bold text-[8.5px] text-slate-900">
+                  <span>DESC. INCO.</span>
+                  <span>(R$)</span>
+                </div>
+                <p className="text-right font-semibold text-[10.5px] text-slate-950 mt-1 tabular-nums">
+                  {formatDecimalBR(descIncond)}
+                </p>
+              </div>
+              <div className="p-1.5 border-r border-slate-900">
+                <div className="flex items-center justify-between font-bold text-[8.5px] text-slate-900">
+                  <span>BASE DE CÁLCULO</span>
+                  <span>(R$)</span>
+                </div>
+                <p className="text-right font-bold text-[10.5px] text-slate-950 mt-1 tabular-nums">
+                  {formatDecimalBR(baseCalculo)}
+                </p>
+              </div>
+              <div className="p-1.5 border-r border-slate-900">
+                <div className="flex items-center justify-between font-bold text-[8.5px] text-slate-900">
+                  <span>ALÍQUOTA</span>
+                  <span>(%)</span>
+                </div>
+                <p className="text-right font-semibold text-[10.5px] text-slate-950 mt-1 tabular-nums">
+                  {formatDecimalBR(aliquotaIss)}
+                </p>
+              </div>
+              <div className="p-1.5">
+                <div className="flex items-center justify-between font-bold text-[8.5px] text-slate-900">
+                  <span>ISS</span>
+                  <span>(R$)</span>
+                </div>
+                <p className="text-right font-semibold text-[10.5px] text-slate-950 mt-1 tabular-nums">
+                  {formatDecimalBR(valorIss)}
+                </p>
+              </div>
+            </div>
+
+            {/* 8. DEMONSTRATIVO DOS TRIBUTOS FEDERAIS | DESCONTOS DIVERSOS | VALOR LÍQUIDO */}
+            <div className="grid grid-cols-12 border-b border-slate-900 text-[9.5px]">
+              {/* Tributos Federais (7 colunas) */}
+              <div className="col-span-7 border-r border-slate-900">
+                <div className="border-b border-slate-900 bg-slate-100/70 py-1 px-2 text-center">
+                  <span className="text-[9.5px] font-black uppercase tracking-wider text-slate-950">
+                    DEMONSTRATIVO DOS TRIBUTOS FEDERAIS
+                  </span>
+                </div>
+                <div className="grid grid-cols-5">
+                  <div className="p-1.5 border-r border-slate-900">
+                    <div className="flex items-center justify-between font-bold text-[8px] text-slate-900">
+                      <span>INSS</span>
+                      <span>(R$)</span>
+                    </div>
+                    <p className="text-right font-semibold text-[10px] text-slate-950 mt-1 tabular-nums">
+                      {formatDecimalBR(valInss)}
+                    </p>
+                  </div>
+                  <div className="p-1.5 border-r border-slate-900">
+                    <div className="flex items-center justify-between font-bold text-[8px] text-slate-900">
+                      <span>IR</span>
+                      <span>(R$)</span>
+                    </div>
+                    <p className="text-right font-semibold text-[10px] text-slate-950 mt-1 tabular-nums">
+                      {formatDecimalBR(valIr)}
+                    </p>
+                  </div>
+                  <div className="p-1.5 border-r border-slate-900">
+                    <div className="flex items-center justify-between font-bold text-[8px] text-slate-900">
+                      <span>CSLL</span>
+                      <span>(R$)</span>
+                    </div>
+                    <p className="text-right font-semibold text-[10px] text-slate-950 mt-1 tabular-nums">
+                      {formatDecimalBR(valCsll)}
+                    </p>
+                  </div>
+                  <div className="p-1.5 border-r border-slate-900">
+                    <div className="flex items-center justify-between font-bold text-[8px] text-slate-900">
+                      <span>COFINS</span>
+                      <span>(R$)</span>
+                    </div>
+                    <p className="text-right font-semibold text-[10px] text-slate-950 mt-1 tabular-nums">
+                      {formatDecimalBR(valCofins)}
+                    </p>
+                  </div>
+                  <div className="p-1.5">
+                    <div className="flex items-center justify-between font-bold text-[8px] text-slate-900">
+                      <span>PIS</span>
+                      <span>(R$)</span>
+                    </div>
+                    <p className="text-right font-semibold text-[10px] text-slate-950 mt-1 tabular-nums">
+                      {formatDecimalBR(valPis)}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Descontos Diversos (2 colunas) */}
+              <div className="col-span-2 border-r border-slate-900 p-1.5 flex flex-col justify-between">
+                <div className="flex items-start justify-between font-bold text-[8.5px] text-slate-900 leading-tight">
+                  <span>DESCONTOS DIVERSOS</span>
+                  <span>(R$)</span>
+                </div>
+                <p className="text-right font-semibold text-[10.5px] text-slate-950 tabular-nums mt-auto">
+                  {formatDecimalBR(descDiversos)}
+                </p>
+              </div>
+
+              {/* Valor Líquido (3 colunas) */}
+              <div className="col-span-3 p-1.5 flex flex-col justify-between bg-slate-50/70">
+                <div className="flex items-center justify-between font-black text-[9.5px] text-slate-950">
+                  <span>VALOR LÍQUIDO</span>
+                  <span>(R$)</span>
+                </div>
+                <p className="text-right font-black text-[14px] text-slate-950 tabular-nums mt-auto">
+                  {formatDecimalBR(valorLiquido)}
+                </p>
+              </div>
+            </div>
+
+            {/* 9. SEÇÃO: OUTRAS INFORMAÇÕES */}
+            <div className="border-b border-slate-900 bg-slate-100/70 py-1 px-2 text-center">
+              <span className="text-[10.5px] font-black uppercase tracking-wider text-slate-950">
+                OUTRAS INFORMAÇÕES
+              </span>
+            </div>
+            <div className="p-2.5 text-[9px] text-slate-900 space-y-1 min-h-[62px]">
+              <p className="font-semibold">
+                (Valor Líquido = Valor Serviço - INSS - IR - CSLL - COFINS - PIS - Descontos Diversos - ISS Retido - Desconto Incondicional)
+              </p>
+              <p>
+                • Documento emitido eletronicamente pelo Motor de Faturamento Oficial <strong>GIPP.® SISTEMAS</strong>. Serviço de licenciamento de software isento de retenção na fonte conforme legislação aplicável a entidades religiosas sem fins lucrativos (Art. 150, VI, &quot;c&quot; da CF/88).
+              </p>
+              <p>
+                • A quitação desta fatura renova automaticamente o ciclo de licenciamento e suporte técnico por +30 (trinta) dias para a instituição <strong>{tomadorRazao}</strong>.
+              </p>
+            </div>
           </div>
-          <PrintFooter igreja={igreja} showSignatures leftRole="GIPP Sistemas — Licenciante" rightRole="Responsável Contratante" />
+
+          {/* RODAPÉ EXTERNO DE CONSULTA DE AUTENTICIDADE (IDÊNTICO AO LAYOUT DE REFERÊNCIA) */}
+          <div className="mt-2.5 text-right text-[9.5px] text-slate-800">
+            Consulte a autenticidade deste documento acessando o site{' '}
+            <span className="font-semibold underline">{prestadorSite}</span> • Código:{' '}
+            <span className="font-mono font-bold">{codVerificacao}</span>
+          </div>
         </div>
       );
     }

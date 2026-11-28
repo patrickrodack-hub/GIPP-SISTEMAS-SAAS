@@ -1387,8 +1387,22 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
         // Procura o valor no banco atual. Se não existir usa os valores padrões definidos no state.
         const valor = planosValores[p] || defaultValores[p] || 197;
         
-        // Atribui os dados ao sistema de impressão global (Faltava passar a igreja: db.igreja!)
-        setPrintData({ tenant: t, valor, igreja: db.igreja });
+        // Atribui os dados completos ao sistema de impressão global (Prestador GIPP + Tomador Igreja)
+        setPrintData({ 
+            tenant: t, 
+            valor, 
+            igreja: db.igreja,
+            prestador: data?.prestador_servico || db?.igreja?.prestador_servico || {},
+            saasConfig: {
+                nome_desenvolvedor: data?.saas_nome_desenvolvedor || db?.igreja?.saas_nome_desenvolvedor,
+                email: data?.saas_email || db?.igreja?.saas_email,
+                whatsapp: data?.saas_whatsapp || db?.igreja?.saas_whatsapp,
+                site: data?.saas_site || db?.igreja?.saas_site,
+                chave_pix: data?.saas_chave_pix || db?.igreja?.saas_chave_pix,
+                nome_sistema: data?.saas_nome_sistema || db?.igreja?.saas_nome_sistema,
+                versao_sistema: data?.saas_versao_sistema || db?.igreja?.saas_versao_sistema,
+            }
+        });
         setPrintMode('nf_servico');
         setPreviewOpen(true);
     };
