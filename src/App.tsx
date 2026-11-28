@@ -34,6 +34,7 @@ import {
 
 import { preprocessImage, storeMedia, getMedia, clearMedia, fetchAndCacheEbdCoverFromEscolaBiblica, EBDCoverCandidate } from './lib/indexedDbService';
 import { serializeForLocalCache } from './utils/safeStorage';
+import { enforceSystemBranding, resolveOfficialSystemIcon, resolveOfficialSystemName } from './utils/systemBranding';
 import { GippDocsIcon, GippSheetsIcon } from './components/GippOfficeIcons';
 import { 
     GoogleGLogo, GoogleMeetIcon, GoogleSheetsIcon, GoogleDocsIcon, 
@@ -7780,33 +7781,30 @@ const AppLayout = () => {
     );
 };
 
-// Utility function to clear browser caches and service worker registrations
+// Utility function to refresh browser caches and update service worker registrations without breaking PWA installability
 const clearBrowserAppCache = () => {
     try {
-        // 1. Clear Cache Storage API used heavily by browsers & PWAs
+        // 1. Clear stale asset Cache Storage while preserving the official system branding cache
         if ('caches' in window) {
             caches.keys().then((names) => {
                 for (let name of names) {
-                    caches.delete(name);
+                    if (!name.startsWith('gipp-branding-')) {
+                        caches.delete(name);
+                    }
                 }
             }).catch(() => {});
         }
         
-        // 2. Unregister active service workers to bypass offline assets
+        // 2. Update active service workers (never unregister, so PWA installability and branding interception remain active)
         if ('serviceWorker' in navigator) {
             navigator.serviceWorker.getRegistrations().then((registrations) => {
                 for (let registration of registrations) {
-                    registration.unregister();
+                    registration.update().catch(() => {});
                 }
             }).catch(() => {});
         }
 
-        // 3. Clear sessionStorage
-        try {
-            sessionStorage.clear();
-        } catch (e) {}
-
-        console.log("GIPP OS Info: Caches do navegador e Service Worker limpos com sucesso para garantir arquivos atualizados.");
+        console.log("GIPP OS Info: Caches do navegador e Service Worker verificados com sucesso.");
     } catch (err) {
         console.warn("GIPP Storage Error:", err);
     }
@@ -8397,6 +8395,14 @@ export default function App() {
           }
       } catch (e) {
           console.warn("Erro ao restaurar loja virtual inicial do localStorage:", e);
+      }
+
+      if (initialDb && initialDb.igreja) {
+          initialDb.igreja = {
+              ...initialDb.igreja,
+              icone_sistema: resolveOfficialSystemIcon(initialDb.igreja.icone_sistema),
+              saas_nome_sistema: resolveOfficialSystemName(initialDb.igreja.saas_nome_sistema),
+          };
       }
 
       return initialDb;
@@ -9240,37 +9246,13 @@ export default function App() {
       }
   }, []);
 
-  // NOVO: Atualiza dinamicamente o Favicon, Apple Touch Icon e Manifest PWA com o logotipo da igreja
+  // NOVO: Força e protege o Ícone Oficial do Sistema (icone_sistema) e o Nome do Sistema (saas_nome_sistema)
+  // impedindo que a logo da igreja ou temas sobrescrevam o ícone ou o título do aplicativo em qualquer SO/navegador.
   useEffect(() => {
-      const logoUrl = db.igreja?.logo || "https://cdn-icons-png.flaticon.com/512/3223/3223605.png";
-      const nomeIgreja = db.igreja?.nome || "GIPP - Gestão de Igreja";
-
-      // 1. Atualizar Favicon e Apple Touch Icon em tempo real
-      let linkIcon = document.querySelector("link[rel~='icon']") as HTMLLinkElement | null;
-      if (!linkIcon) {
-          linkIcon = document.createElement('link');
-          linkIcon.rel = 'icon';
-          linkIcon.type = 'image/png';
-          document.head.appendChild(linkIcon);
-      }
-      linkIcon.href = logoUrl;
-
-      let appleIcon = document.querySelector("link[rel='apple-touch-icon']") as HTMLLinkElement | null;
-      if (!appleIcon) {
-          appleIcon = document.createElement('link');
-          appleIcon.rel = 'apple-touch-icon';
-          document.head.appendChild(appleIcon);
-      }
-      appleIcon.href = logoUrl;
-
-      let manifestLink = document.querySelector("link[rel='manifest']") as HTMLLinkElement | null;
-      if (!manifestLink) {
-          manifestLink = document.createElement('link');
-          manifestLink.rel = 'manifest';
-          document.head.appendChild(manifestLink);
-      }
-      manifestLink.href = '/manifest.json';
-  }, [db.igreja?.logo, db.igreja?.nome, theme]);
+      const officialIcon = resolveOfficialSystemIcon(db.igreja?.icone_sistema);
+      const officialName = resolveOfficialSystemName(db.igreja?.saas_nome_sistema);
+      enforceSystemBranding(officialIcon, officialName, false);
+  }, [db.igreja?.icone_sistema, db.igreja?.saas_nome_sistema, db.igreja?.logo, db.igreja?.nome, theme]);
 
   useEffect(() => {
       localStorage.setItem('gipp-theme', theme);
@@ -9644,8 +9626,52 @@ export default function App() {
 
       const unsubConfig = onSnapshot(
           doc(dbFirestore, 'artifacts', appId, 'public', 'data', 'settings', 'config'), 
-          (docSnap) => { if (docSnap.exists()) setDbState(prev => ({ ...prev, igreja: { ...prev.igreja, ...docSnap.data() } })); },
+          (docSnap) => {
+              if (docSnap.exists()) {
+                  const cfgData = docSnap.data() || {};
+                  setDbState(prev => {
+                      const nextIcon = resolveOfficialSystemIcon(cfgData.icone_sistema, prev.igreja?.icone_sistema);
+                      const nextName = resolveOfficialSystemName(cfgData.saas_nome_sistema, prev.igreja?.saas_nome_sistema);
+                      return {
+                          ...prev,
+                          igreja: {
+                              ...prev.igreja,
+                              ...cfgData,
+                              icone_sistema: nextIcon,
+                              saas_nome_sistema: nextName,
+                          }
+                      };
+                  });
+              }
+          },
           (error) => console.warn("Sincronização em nuvem (config) em modo local:", error?.message || error)
+      );
+
+      // Sincronização Global com GIPP_MASTER para garantir que o Ícone e Nome do Sistema do Modo Desenvolvedor
+      // sejam respeitados em qualquer tenant, Vercel ou GitHub
+      const unsubMasterBranding = onSnapshot(
+          doc(dbFirestore, 'artifacts', 'GIPP_MASTER', 'public', 'data', 'settings', 'config'),
+          (masterSnap) => {
+              if (masterSnap.exists()) {
+                  const masterData = masterSnap.data() || {};
+                  if (masterData.icone_sistema || masterData.saas_nome_sistema) {
+                      setDbState(prev => {
+                          const officialIcon = resolveOfficialSystemIcon(masterData.icone_sistema, prev.igreja?.icone_sistema);
+                          const officialName = resolveOfficialSystemName(masterData.saas_nome_sistema, prev.igreja?.saas_nome_sistema);
+                          enforceSystemBranding(officialIcon, officialName, true);
+                          return {
+                              ...prev,
+                              igreja: {
+                                  ...prev.igreja,
+                                  icone_sistema: officialIcon,
+                                  saas_nome_sistema: officialName,
+                              }
+                          };
+                      });
+                  }
+              }
+          },
+          () => {}
       );
       
       const unsubs = collectionsToSync.map(key => {
@@ -9803,6 +9829,7 @@ export default function App() {
       return () => {
           if (updateTimeout) clearTimeout(updateTimeout);
           unsubConfig();
+          unsubMasterBranding();
           unsubs.forEach(unsub => unsub());
       };
   }, [authUser, user]);
@@ -9941,42 +9968,7 @@ export default function App() {
       }
       metaViewport.content = 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover';
 
-      // 3. Manifest PWA
-      let manifestLink = document.querySelector("link[rel='manifest']") as HTMLLinkElement | null;
-      if (!manifestLink) {
-          manifestLink = document.createElement('link');
-          manifestLink.rel = 'manifest';
-          manifestLink.id = 'gipp-pwa-manifest';
-          document.head.appendChild(manifestLink);
-      } else {
-          manifestLink.id = 'gipp-pwa-manifest';
-      }
-
-      const activeLaunchUrl = window.location.origin + window.location.pathname + window.location.search;
-
-      const manifest = {
-          name: "GIPP",
-          short_name: "GIPP",
-          description: "Sistema Inteligente de Gestão Eclesiástica",
-          start_url: activeLaunchUrl,
-          display: "standalone", // Executa como app nativo independente sem barra ou extensões do navegador
-          background_color: "#0f172a",
-          theme_color: "#4f46e5",
-          icons: [
-              {
-                  src: "https://cdn-icons-png.flaticon.com/512/3004/3004613.png", 
-                  sizes: "512x512",
-                  type: "image/png",
-                  purpose: "any maskable"
-              }
-          ]
-      };
-
-      const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
-      const manifestUrl = URL.createObjectURL(manifestBlob);
-      manifestLink.href = manifestUrl;
-
-      // Meta tags adicionais para Apple/Android de alta fidelidade
+      // 3. Meta tags adicionais para Windows, Apple (iOS/iPadOS) e Android de alta fidelidade
       let metaThemeColor = document.querySelector('meta[name="theme-color"]') as HTMLMetaElement | null;
       if (!metaThemeColor) {
           metaThemeColor = document.createElement('meta');
@@ -10001,63 +9993,39 @@ export default function App() {
       }
       metaAppleStatus.content = 'black-translucent';
 
-      let appleIcon = document.querySelector('link[rel="apple-touch-icon"]') as HTMLLinkElement | null;
-      if (!appleIcon) {
-          appleIcon = document.createElement('link');
-          appleIcon.rel = 'apple-touch-icon';
-          document.head.appendChild(appleIcon);
-      }
-      appleIcon.href = "https://cdn-icons-png.flaticon.com/512/3004/3004613.png";
+      // Sincroniza com o endpoint de branding do servidor caso exista cache persistido no servidor
+      fetch('/api/system-branding')
+          .then(r => r.ok ? r.json() : null)
+          .then(serverBranding => {
+              if (serverBranding && (serverBranding.icone_sistema || serverBranding.saas_nome_sistema)) {
+                  setDbState((prev: any) => {
+                      const nextIcon = resolveOfficialSystemIcon(prev?.igreja?.icone_sistema, serverBranding.icone_sistema);
+                      const nextName = resolveOfficialSystemName(prev?.igreja?.saas_nome_sistema, serverBranding.saas_nome_sistema);
+                      enforceSystemBranding(nextIcon, nextName, false);
+                      return {
+                          ...prev,
+                          igreja: {
+                              ...(prev?.igreja || {}),
+                              icone_sistema: nextIcon,
+                              saas_nome_sistema: nextName,
+                          }
+                      };
+                  });
+              }
+          })
+          .catch(() => {});
 
       return () => {
           document.removeEventListener('contextmenu', handleContextMenu);
       };
   }, []);
 
-  // NOVO: Atualizar Ícone do Sistema Dinamicamente
+  // NOVO: Atualizar e Blindar Ícone e Nome do Sistema Dinamicamente em todos os SOs e Navegadores
   useEffect(() => {
-      const iconeOficial = db.igreja?.icone_sistema || "https://cdn-icons-png.flaticon.com/512/3004/3004613.png";
-
-      // Favicon Padrão
-      let favicon = document.querySelector("link[rel~='icon']") as HTMLLinkElement | null;
-      if (!favicon) {
-          favicon = document.createElement('link');
-          favicon.rel = 'icon';
-          document.head.appendChild(favicon);
-      }
-      favicon.href = iconeOficial;
-
-      // Apple Touch Icon
-      let appleIcon = document.querySelector("link[rel='apple-touch-icon']") as HTMLLinkElement | null;
-      if (appleIcon) {
-          appleIcon.href = iconeOficial;
-      }
-
-      // Atualizar o Manifest existente (se houver)
-      const manifestLink = document.getElementById('gipp-pwa-manifest') as HTMLLinkElement | null;
-      if (manifestLink) {
-          const activeLaunchUrl = window.location.origin + window.location.pathname + window.location.search;
-          const manifest = {
-            name: "GIPP",
-            short_name: "GIPP",
-            description: "Sistema Inteligente de Gestão Eclesiástica",
-            start_url: activeLaunchUrl,
-            display: "standalone",
-            background_color: "#0f172a",
-            theme_color: "#4f46e5",
-            icons: [
-                {
-                    src: iconeOficial, 
-                    sizes: "512x512",
-                    type: "image/png",
-                    purpose: "any maskable"
-                }
-            ]
-          };
-          const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
-          manifestLink.href = URL.createObjectURL(manifestBlob);
-      }
-  }, [db.igreja?.icone_sistema]);
+      const iconeOficial = resolveOfficialSystemIcon(db.igreja?.icone_sistema);
+      const nomeOficial = resolveOfficialSystemName(db.igreja?.saas_nome_sistema);
+      enforceSystemBranding(iconeOficial, nomeOficial, true);
+  }, [db.igreja?.icone_sistema, db.igreja?.saas_nome_sistema]);
 
   const handleLogin = async (e) => {
       e.preventDefault();

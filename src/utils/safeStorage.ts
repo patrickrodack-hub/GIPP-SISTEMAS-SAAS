@@ -12,8 +12,11 @@ export function serializeForLocalCache(data: any, stripDuplicateKeys: string[] =
       return undefined;
     }
     if (typeof value === 'string') {
-      // Preserve iglesia logo up to 40KB for projection/header quick load, strip heavier Base64 payloads
+      // Preserve system icon and church logo for immediate boot, strip heavier Base64 payloads
       if (value.startsWith('data:')) {
+        if (key === 'icone_sistema' && value.length <= 150000) {
+          return value;
+        }
         if ((key === 'logo' || key === 'logo_url') && value.length <= 40000) {
           return value;
         }
@@ -54,6 +57,7 @@ export function installGlobalStorageQuotaGuard(): void {
           if (
             k &&
             k !== key &&
+            !k.startsWith('gipp_official_system_') &&
             (k.includes('cache') ||
               k.includes('Cache') ||
               k.includes('preview') ||
@@ -96,6 +100,7 @@ export function installGlobalStorageQuotaGuard(): void {
             if (
               k &&
               k !== key &&
+              !k.startsWith('gipp_official_system_') &&
               !k.includes('auth') &&
               !k.includes('login') &&
               !k.includes('theme') &&

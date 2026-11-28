@@ -7,6 +7,7 @@ import { sanitizeHtml } from '../utils/sanitizeHtml';
 import { getAdminAuthHeaders } from '../services/adminSession';
 import { AdminAuthGate } from './AdminAuthGate';
 import { appAlert, appConfirm } from '../utils/appDialogs';
+import { enforceSystemBranding, STORAGE_KEY_SYSTEM_ICON, STORAGE_KEY_SYSTEM_NAME } from '../utils/systemBranding';
 import { 
   PieChart, Pie, Cell, AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip, ResponsiveContainer, BarChart, Bar, Legend, LineChart, Line
 } from 'recharts';
@@ -1650,6 +1651,7 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
             if (data.saas_nome_sistema !== undefined) payload.saas_nome_sistema = data.saas_nome_sistema;
             if (data.saas_versao_sistema !== undefined) payload.saas_versao_sistema = data.saas_versao_sistema;
             if (data.saas_descricao_sistema !== undefined) payload.saas_descricao_sistema = data.saas_descricao_sistema;
+            if (data.icone_sistema !== undefined && data.icone_sistema) payload.icone_sistema = data.icone_sistema;
             
             // Novos campos de Comunicados Globais
             if (data.saas_announcement_active !== undefined) payload.saas_announcement_active = data.saas_announcement_active;
@@ -1678,15 +1680,26 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                 }
             }
 
+            // Blinda e sincroniza o Ícone e Nome do Sistema imediatamente em todos os SOs e Navegadores
+            try {
+                if (payload.icone_sistema) {
+                    localStorage.setItem(STORAGE_KEY_SYSTEM_ICON, payload.icone_sistema);
+                }
+                if (payload.saas_nome_sistema) {
+                    localStorage.setItem(STORAGE_KEY_SYSTEM_NAME, payload.saas_nome_sistema);
+                }
+            } catch {}
+            enforceSystemBranding(payload.icone_sistema || data.icone_sistema, payload.saas_nome_sistema || data.saas_nome_sistema, true);
+
             // Guarda na base de dados do Tenant atual
             await setDoc(doc(dbFirestore, 'artifacts', appId, 'public', 'data', 'settings', 'config'), payload, { merge: true });
             
-            // Sincroniza com a base de dados GIPP_MASTER (Para que a nota fiscal puxe globalmente)
+            // Sincroniza com a base de dados GIPP_MASTER (Para que a nota fiscal e o ícone/nome global puxem em qualquer instância)
             try {
                 await setDoc(doc(dbFirestore, 'artifacts', 'GIPP_MASTER', 'public', 'data', 'settings', 'config'), payload, { merge: true });
             } catch (err) { console.warn("Erro ao sincronizar com master", err); }
 
-            addToast("Dados Fiscais e Configurações salvos com sucesso!", "success");
+            addToast("Dados Fiscais e Configurações do Sistema salvos e sincronizados com sucesso!", "success");
         } catch (e) { 
             console.error("Erro detalhado ao salvar config:", e);
             addToast("Erro ao salvar os dados.", "error"); 
@@ -1717,9 +1730,17 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
              const reader = new FileReader();
              reader.onloadend = async () => {
                  try {
-                     setData({...data, icone_sistema: reader.result});
-                     await setDoc(doc(dbFirestore, 'artifacts', appId, 'public', 'data', 'settings', 'config'), { icone_sistema: reader.result }, { merge: true });
-                     addToast("Ícone PWA atualizado!", "success");
+                     const iconResult = String(reader.result || '');
+                     setData((prev: any) => ({ ...prev, icone_sistema: iconResult }));
+                     try {
+                         localStorage.setItem(STORAGE_KEY_SYSTEM_ICON, iconResult);
+                     } catch {}
+                     await enforceSystemBranding(iconResult, data.saas_nome_sistema, true);
+                     await setDoc(doc(dbFirestore, 'artifacts', appId, 'public', 'data', 'settings', 'config'), { icone_sistema: iconResult }, { merge: true });
+                     try {
+                         await setDoc(doc(dbFirestore, 'artifacts', 'GIPP_MASTER', 'public', 'data', 'settings', 'config'), { icone_sistema: iconResult }, { merge: true });
+                     } catch (err) {}
+                     addToast("Ícone Oficial do Sistema atualizado e fixado em todas as plataformas!", "success");
                  } catch (err) {}
              };
              reader.readAsDataURL(file);

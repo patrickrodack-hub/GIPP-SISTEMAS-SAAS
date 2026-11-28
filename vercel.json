@@ -9,11 +9,31 @@
   },
   "rewrites": [
     {
+      "source": "/manifest.json",
+      "destination": "/api/index"
+    },
+    {
+      "source": "/apple-touch-icon.png",
+      "destination": "/api/index"
+    },
+    {
+      "source": "/pwa-192x192.png",
+      "destination": "/api/index"
+    },
+    {
+      "source": "/pwa-512x512.png",
+      "destination": "/api/index"
+    },
+    {
+      "source": "/favicon.ico",
+      "destination": "/api/index"
+    },
+    {
       "source": "/api/(.*)",
       "destination": "/api/index"
     },
     {
-      "source": "/((?!api/).*)",
+      "source": "/((?!api/|manifest\\.json|sw\\.js|firebase-messaging-sw\\.js|telao\\.html|apple-touch-icon\\.png|pwa-192x192\\.png|pwa-512x512\\.png|favicon\\.ico|assets/).*)",
       "destination": "/index.html"
     }
   ]

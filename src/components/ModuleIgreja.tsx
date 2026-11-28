@@ -237,7 +237,8 @@ const ModuleIgreja = () => {
 
     const handleSave = async () => {
         try {
-            await setDoc(doc(dbFirestore, 'artifacts', appId, 'public', 'data', 'settings', 'config'), data, { merge: true });
+            const { icone_sistema: _ignoreSysIcon, saas_nome_sistema: _ignoreSysName, ...churchDataPayload } = data || {};
+            await setDoc(doc(dbFirestore, 'artifacts', appId, 'public', 'data', 'settings', 'config'), churchDataPayload, { merge: true });
             
             // --- REGISTO MASTER PARA O DESENVOLVEDOR ---
             try {

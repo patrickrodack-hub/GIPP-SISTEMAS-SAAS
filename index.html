@@ -1,24 +1,77 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" translate="no">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="google" content="notranslate" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="GIPP" />
     <meta name="application-name" content="GIPP" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="theme-color" content="#0f172a" />
-    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/3004/3004613.png" />
-    <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/3004/3004613.png" />
-    <link rel="manifest" href="/manifest.json" />
+    <meta name="msapplication-TileColor" content="#0f172a" />
+    <meta name="msapplication-TileImage" content="/pwa-192x192.png" />
+    <meta name="msapplication-tooltip" content="GIPP - Gestão Eclesiástica Integrada" />
+    <link rel="icon" type="image/png" href="/pwa-192x192.png" />
+    <link rel="shortcut icon" type="image/png" href="/pwa-192x192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" id="gipp-pwa-manifest" href="/manifest.json" />
     <meta name="description" content="Sistema de gestão eclesiástica GIPP v14.0.0 com projeção independente multitelas estilo Holyrics, repertório e cifras 100% integrais, revista EBD com metadados e exegese, auditoria de aparelhos SaaS em tempo real, telemetria de hardware, teologia CGADB/CPAD, loja virtual e Google Workspace." />
     <meta property="og:title" content="Gestão de Igreja - GIPP" />
+    <meta property="og:site_name" content="GIPP" />
+    <meta property="og:image" content="/pwa-512x512.png" />
     <meta property="og:description" content="Sistema de gestão eclesiástica GIPP v14.0.0 com projeção independente multitelas estilo Holyrics, repertório e cifras 100% integrais, revista EBD com metadados e exegese, auditoria de aparelhos SaaS em tempo real, telemetria de hardware, teologia CGADB/CPAD, loja virtual e Google Workspace." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <title>Gestão de Igreja - GIPP</title>
+    <script>
+      (function () {
+        try {
+          var savedIcon =
+            localStorage.getItem('gipp_official_system_icon_192') ||
+            localStorage.getItem('gipp_official_system_icon');
+          var savedAppleIcon =
+            localStorage.getItem('gipp_official_system_icon_180') ||
+            savedIcon;
+          var savedName = localStorage.getItem('gipp_official_system_name');
+
+          if (savedIcon && savedIcon.length > 10) {
+            var icons = document.querySelectorAll("link[rel='icon'], link[rel='shortcut icon']");
+            for (var i = 0; i < icons.length; i++) {
+              icons[i].setAttribute('href', savedIcon);
+            }
+            var tileMeta = document.querySelector("meta[name='msapplication-TileImage']");
+            if (tileMeta) tileMeta.setAttribute('content', savedIcon);
+            var ogImg = document.querySelector("meta[property='og:image']");
+            if (ogImg) ogImg.setAttribute('content', savedIcon);
+          }
+
+          if (savedAppleIcon && savedAppleIcon.length > 10) {
+            var appleIcons = document.querySelectorAll("link[rel='apple-touch-icon']");
+            for (var j = 0; j < appleIcons.length; j++) {
+              appleIcons[j].setAttribute('href', savedAppleIcon);
+            }
+          }
+
+          if (savedName && savedName.trim().length > 0) {
+            var clean = savedName.trim();
+            var shortName = clean.length <= 12 ? clean : (clean.split(/[\s\-–—]+/)[0].slice(0, 12) || 'GIPP');
+            var pageTitle = clean.toUpperCase() === 'GIPP' ? 'Gestão de Igreja - GIPP' : clean;
+            document.title = pageTitle;
+            var appTitle = document.querySelector("meta[name='apple-mobile-web-app-title']");
+            if (appTitle) appTitle.setAttribute('content', shortName);
+            var appName = document.querySelector("meta[name='application-name']");
+            if (appName) appName.setAttribute('content', shortName);
+            var ogTitle = document.querySelector("meta[property='og:title']");
+            if (ogTitle) ogTitle.setAttribute('content', pageTitle);
+            var ogSite = document.querySelector("meta[property='og:site_name']");
+            if (ogSite) ogSite.setAttribute('content', shortName);
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
@@ -38,4 +91,3 @@
     </script>
   </body>
 </html>
-

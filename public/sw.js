@@ -1,9 +1,75 @@
-const CACHE_NAME = 'gipp-cache-v3';
+const CACHE_NAME = 'gipp-cache-v4';
+const BRANDING_CACHE_NAME = 'gipp-branding-v1';
+const DEFAULT_ICON_URL = 'https://cdn-icons-png.flaticon.com/512/3004/3004613.png';
+
+let swCustomIconUrl = DEFAULT_ICON_URL;
+let swCustomAppName = 'GIPP';
+
 const urlsToCache = [
   '/',
   '/index.html',
   '/manifest.json'
 ];
+
+function dataUrlToResponse(dataUrl) {
+  try {
+    const match = String(dataUrl || '').match(/^data:(image\/[a-zA-Z0-9.+-]+);base64,(.+)$/);
+    if (!match || !match[2]) return null;
+    const mime = match[1] || 'image/png';
+    const binaryStr = atob(match[2]);
+    const len = binaryStr.length;
+    const bytes = new Uint8Array(len);
+    for (let i = 0; i < len; i++) {
+      bytes[i] = binaryStr.charCodeAt(i);
+    }
+    return new Response(bytes.buffer, {
+      status: 200,
+      headers: {
+        'Content-Type': mime,
+        'Cache-Control': 'no-cache, must-revalidate'
+      }
+    });
+  } catch (e) {
+    return null;
+  }
+}
+
+self.addEventListener('message', event => {
+  const data = event.data;
+  if (!data || data.type !== 'GIPP_UPDATE_BRANDING') return;
+
+  if (data.icon) swCustomIconUrl = data.icon;
+  if (data.shortName) swCustomAppName = data.shortName;
+
+  event.waitUntil(
+    caches.open(BRANDING_CACHE_NAME).then(async cache => {
+      if (data.manifest) {
+        const manifestResp = new Response(JSON.stringify(data.manifest), {
+          status: 200,
+          headers: {
+            'Content-Type': 'application/manifest+json; charset=utf-8',
+            'Cache-Control': 'no-cache, must-revalidate'
+          }
+        });
+        await cache.put('/manifest.json', manifestResp);
+      }
+      const resp180 = dataUrlToResponse(data.icon180 || data.icon);
+      if (resp180) {
+        await cache.put('/apple-touch-icon.png', resp180);
+      }
+      const resp192 = dataUrlToResponse(data.icon192 || data.icon);
+      if (resp192) {
+        await cache.put('/pwa-192x192.png', resp192.clone());
+        await cache.put('/favicon.ico', resp192);
+      }
+      const resp512 = dataUrlToResponse(data.icon);
+      if (resp512) {
+        await cache.put('/pwa-512x512.png', resp512.clone());
+        await cache.put('/api/system-icon.png', resp512);
+      }
+    }).catch(() => {})
+  );
+});
 
 // Importar scripts do Firebase compat para suporte a FCM em segundo plano
 try {
@@ -23,8 +89,8 @@ try {
 
   messaging.onBackgroundMessage((payload) => {
     console.log('[sw.js FCM] Mensagem recebida em segundo plano: ', payload);
-    const notificationTitle = payload.notification?.title || 'Mensagem do GIPP';
-    const systemIcon = payload.notification?.icon || 'https://cdn-icons-png.flaticon.com/512/3004/3004613.png';
+    const notificationTitle = payload.notification?.title || `Mensagem do ${swCustomAppName}`;
+    const systemIcon = payload.notification?.icon || swCustomIconUrl || DEFAULT_ICON_URL;
     const systemBadge = payload.notification?.badge || systemIcon;
 
     const notificationOptions = {
@@ -46,8 +112,6 @@ self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE_NAME)
       .then(cache => {
-        console.log('Opened cache');
-        // addAll will ignore failures so the SW installs even if some resources fail to cache
         return Promise.allSettled(urlsToCache.map(url => cache.add(url)));
       })
   );
@@ -59,7 +123,7 @@ self.addEventListener('activate', event => {
     caches.keys().then(cacheNames => {
       return Promise.all(
         cacheNames.map(cacheName => {
-          if (cacheName !== CACHE_NAME) {
+          if (cacheName !== CACHE_NAME && cacheName !== BRANDING_CACHE_NAME) {
             return caches.delete(cacheName);
           }
         })
@@ -70,7 +134,31 @@ self.addEventListener('activate', event => {
 });
 
 self.addEventListener('fetch', event => {
+  if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
+
+  // Intercept official system branding assets (manifest & icons) across all hosts (Vercel, GitHub, Cloud Run, Localhost)
+  const brandingPaths = [
+    '/manifest.json',
+    '/apple-touch-icon.png',
+    '/pwa-192x192.png',
+    '/pwa-512x512.png',
+    '/favicon.ico',
+    '/api/system-icon.png'
+  ];
+
+  if (url.origin === self.location.origin && brandingPaths.includes(url.pathname)) {
+    event.respondWith(
+      caches.open(BRANDING_CACHE_NAME).then(async cache => {
+        const cachedBranding = await cache.match(url.pathname);
+        if (cachedBranding) {
+          return cachedBranding;
+        }
+        return fetch(event.request);
+      })
+    );
+    return;
+  }
   
   // Nunca interceptar requisições em ambiente de desenvolvimento, Vite, APIs ou serviços externos
   if (url.hostname === 'localhost' ||
@@ -81,24 +169,19 @@ self.addEventListener('fetch', event => {
       url.pathname.startsWith('/api/') ||
       url.hostname.includes('firestore.googleapis.com') ||
       url.hostname.includes('firebase') ||
-      url.hostname.includes('google') ||
-      event.request.method !== 'GET') {
+      url.hostname.includes('google')) {
       return;
   }
   
   event.respondWith(
     caches.match(event.request)
       .then(response => {
-        // Cache hit - return response
         if (response) {
-          // You can also update the cache in the background (stale-while-revalidate)
-          // mas para um PWA offline de base isso é o suficiente.
           return response;
         }
         
         return fetch(event.request).then(
           response => {
-            // Verifica se a resposta é válida
             if(!response || response.status !== 200 || response.type !== 'basic') {
               return response;
             }
@@ -113,8 +196,6 @@ self.addEventListener('fetch', event => {
             return response;
           }
         ).catch(() => {
-          // Fallback final quando estiver de todo sem rede
-          // Se for pedida navegação, retornar o index.html principal
           if (event.request.mode === 'navigate') {
             return caches.match('/index.html');
           }
@@ -125,24 +206,22 @@ self.addEventListener('fetch', event => {
 
 // --- PUSH NOTIFICATION LISTENERS ---
 self.addEventListener('push', event => {
-  let data = { title: 'Alerta GIPP', body: 'Mensagem urgente da secretaria' };
+  let data = { title: `Alerta ${swCustomAppName}`, body: 'Mensagem urgente da secretaria' };
   if (event.data) {
     try {
       data = event.data.json();
     } catch (e) {
-      data = { title: 'Alerta GIPP', body: event.data.text() };
+      data = { title: `Alerta ${swCustomAppName}`, body: event.data.text() };
     }
   }
 
-  // Extrair campos de forma segura aceitando formato plano ou envelopado em data.notification (FCM/WebPush padrão)
-  let title = data.title || 'Alerta GIPP';
+  let title = data.title || `Alerta ${swCustomAppName}`;
   let body = data.body || 'Mensagem urgente da secretaria';
   let customIcon = data.icon || (data.notification && data.notification.icon);
   let customBadge = data.badge || (data.notification && data.notification.badge);
   let clickUrl = data.url || (data.notification && data.notification.data && data.notification.data.url) || '/';
 
-  // Forçar preferencialmente os ícones oficiais do GIPP para evitar ícones genéricos da empresa de hospedagem do site
-  const systemIcon = customIcon || "https://cdn-icons-png.flaticon.com/512/3004/3004613.png";
+  const systemIcon = customIcon || swCustomIconUrl || DEFAULT_ICON_URL;
   const systemBadge = customBadge || systemIcon;
 
   const options = {
@@ -167,18 +246,15 @@ self.addEventListener('notificationclick', event => {
   event.waitUntil(
     self.clients.matchAll({ type: 'window', includeUncontrolled: true })
       .then(windowClients => {
-        // Se hover uma aba aberta, foca nela
         for (let i = 0; i < windowClients.length; i++) {
           const client = windowClients[i];
           if (client.url.includes(urlToOpen) && 'focus' in client) {
             return client.focus();
           }
         }
-        // Caso contrário, abre uma nova
         if (self.clients.openWindow) {
           return self.clients.openWindow(urlToOpen);
         }
       })
   );
 });
-

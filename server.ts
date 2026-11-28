@@ -8,7 +8,7 @@ import fs from "fs";
 import webpush from "web-push";
 import { GoogleGenAI, Type } from "@google/genai";
 import { initializeApp } from "firebase/app";
-import { getFirestore, collectionGroup, getDocs, doc, setDoc, query, limit, setLogLevel } from "firebase/firestore/lite";
+import { getFirestore, collectionGroup, getDocs, getDoc, doc, setDoc, query, limit, setLogLevel } from "firebase/firestore/lite";
 import { PDFDocument } from 'pdf-lib';
 import QRCode from 'qrcode';
 import { findAuthenticSong, transposeChordsInText } from './src/data/christianSongsDatabase.js';
@@ -180,6 +180,228 @@ app.get("/api/system/health-stats", (_req, res) => {
         memoryUsage: process.memoryUsage(),
         firestoreConfigured: !isFirestoreDisabled
     });
+});
+
+// --- AUTORIDADE CENTRAL DE BRANDING DO SISTEMA (ÍCONE E NOME OFICIAL DO SISTEMA EM TODAS AS PLATAFORMAS) ---
+const DEFAULT_GIPP_ICON_URL = "https://cdn-icons-png.flaticon.com/512/3004/3004613.png";
+const DEFAULT_GIPP_SYSTEM_NAME = "GIPP";
+const BRANDING_FILE_PATH = path.join(process.cwd(), "data", "system_branding.json");
+
+let cachedSystemBranding: {
+    icone_sistema: string;
+    saas_nome_sistema: string;
+    updatedAt: number;
+} = {
+    icone_sistema: "",
+    saas_nome_sistema: "",
+    updatedAt: 0,
+};
+
+function readLocalBrandingFile(): { icone_sistema?: string; saas_nome_sistema?: string } {
+    try {
+        if (fs.existsSync(BRANDING_FILE_PATH)) {
+            const raw = fs.readFileSync(BRANDING_FILE_PATH, "utf8");
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === "object") return parsed;
+        }
+    } catch {}
+    return {};
+}
+
+function writeLocalBrandingFile(data: { icone_sistema?: string; saas_nome_sistema?: string }): void {
+    if (IS_VERCEL) return;
+    try {
+        const dir = path.dirname(BRANDING_FILE_PATH);
+        if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+        const existing = readLocalBrandingFile();
+        fs.writeFileSync(
+            BRANDING_FILE_PATH,
+            JSON.stringify({ ...existing, ...data, updatedAt: new Date().toISOString() }, null, 2),
+            "utf8"
+        );
+    } catch {}
+}
+
+async function resolveServerSystemBranding(): Promise<{ icone_sistema: string; saas_nome_sistema: string }> {
+    const now = Date.now();
+    if (cachedSystemBranding.icone_sistema && now - cachedSystemBranding.updatedAt < 60000) {
+        return {
+            icone_sistema: cachedSystemBranding.icone_sistema,
+            saas_nome_sistema: cachedSystemBranding.saas_nome_sistema || DEFAULT_GIPP_SYSTEM_NAME,
+        };
+    }
+
+    const localData = readLocalBrandingFile();
+    let resolvedIcon = localData.icone_sistema || cachedSystemBranding.icone_sistema || "";
+    let resolvedName = localData.saas_nome_sistema || cachedSystemBranding.saas_nome_sistema || "";
+
+    if (dbFirestore && !isFirestoreDisabled) {
+        const candidateTenants = ["GIPP_MASTER", "7d6ea89b-f5a3-4dc4-bfe3-3c0605ffdaa0", "gipp-default"];
+        for (const tenantId of candidateTenants) {
+            try {
+                const snap = await getDoc(doc(dbFirestore, "artifacts", tenantId, "public", "data", "settings", "config"));
+                if (snap.exists()) {
+                    const d: any = snap.data() || {};
+                    if (!resolvedIcon && typeof d.icone_sistema === "string" && d.icone_sistema.trim().length > 10) {
+                        resolvedIcon = d.icone_sistema.trim();
+                    }
+                    if (!resolvedName && typeof d.saas_nome_sistema === "string" && d.saas_nome_sistema.trim().length > 0) {
+                        resolvedName = d.saas_nome_sistema.trim();
+                    }
+                    if (resolvedIcon && resolvedName) break;
+                }
+            } catch {}
+        }
+    }
+
+    const finalIcon = resolvedIcon || DEFAULT_GIPP_ICON_URL;
+    const finalName = resolvedName || DEFAULT_GIPP_SYSTEM_NAME;
+    cachedSystemBranding = {
+        icone_sistema: finalIcon,
+        saas_nome_sistema: finalName,
+        updatedAt: now,
+    };
+    if (resolvedIcon || resolvedName) {
+        writeLocalBrandingFile({ icone_sistema: finalIcon, saas_nome_sistema: finalName });
+    }
+    return { icone_sistema: finalIcon, saas_nome_sistema: finalName };
+}
+
+app.get("/api/system-branding", async (_req, res) => {
+    try {
+        const branding = await resolveServerSystemBranding();
+        res.json(branding);
+    } catch {
+        res.json({
+            icone_sistema: cachedSystemBranding.icone_sistema || DEFAULT_GIPP_ICON_URL,
+            saas_nome_sistema: cachedSystemBranding.saas_nome_sistema || DEFAULT_GIPP_SYSTEM_NAME,
+        });
+    }
+});
+
+app.post("/api/system-branding", async (req, res) => {
+    try {
+        const { icone_sistema, saas_nome_sistema } = req.body || {};
+        if (typeof icone_sistema === "string" && icone_sistema.trim().length > 10) {
+            cachedSystemBranding.icone_sistema = icone_sistema.trim();
+        }
+        if (typeof saas_nome_sistema === "string" && saas_nome_sistema.trim().length > 0) {
+            cachedSystemBranding.saas_nome_sistema = saas_nome_sistema.trim();
+        }
+        cachedSystemBranding.updatedAt = Date.now();
+        writeLocalBrandingFile({
+            icone_sistema: cachedSystemBranding.icone_sistema || DEFAULT_GIPP_ICON_URL,
+            saas_nome_sistema: cachedSystemBranding.saas_nome_sistema || DEFAULT_GIPP_SYSTEM_NAME,
+        });
+        res.json({
+            success: true,
+            icone_sistema: cachedSystemBranding.icone_sistema || DEFAULT_GIPP_ICON_URL,
+            saas_nome_sistema: cachedSystemBranding.saas_nome_sistema || DEFAULT_GIPP_SYSTEM_NAME,
+        });
+    } catch (err: any) {
+        res.status(500).json({ success: false, error: err?.message || "Erro ao salvar branding" });
+    }
+});
+
+app.get(["/api/system-icon.png", "/apple-touch-icon.png", "/pwa-192x192.png", "/pwa-512x512.png", "/favicon.ico"], async (_req, res) => {
+    try {
+        const { icone_sistema } = await resolveServerSystemBranding();
+        if (icone_sistema.startsWith("data:image/")) {
+            const matches = icone_sistema.match(/^data:(image\/[a-zA-Z0-9.+-]+);base64,(.+)$/);
+            if (matches && matches[2]) {
+                const mimeType = matches[1] || "image/png";
+                const imgBuffer = Buffer.from(matches[2], "base64");
+                res.setHeader("Content-Type", mimeType);
+                res.setHeader("Cache-Control", "public, max-age=60, must-revalidate");
+                return res.send(imgBuffer);
+            }
+        }
+        if (isSafePublicHttpUrl(icone_sistema)) {
+            const upstream = await fetchWithTimeout(icone_sistema, {}, 5000);
+            if (upstream.ok) {
+                const arrayBuf = await upstream.arrayBuffer();
+                res.setHeader("Content-Type", upstream.headers.get("content-type") || "image/png");
+                res.setHeader("Cache-Control", "public, max-age=300, must-revalidate");
+                return res.send(Buffer.from(arrayBuf));
+            }
+        }
+        return res.redirect(302, DEFAULT_GIPP_ICON_URL);
+    } catch {
+        return res.redirect(302, DEFAULT_GIPP_ICON_URL);
+    }
+});
+
+app.get(["/api/manifest.json", "/manifest.json"], async (_req, res) => {
+    try {
+        const { icone_sistema, saas_nome_sistema } = await resolveServerSystemBranding();
+        const cleanName = (saas_nome_sistema || DEFAULT_GIPP_SYSTEM_NAME).trim();
+        const shortName = cleanName.length <= 12
+            ? cleanName
+            : cleanName.split(/[\s\-–—]+/)[0].slice(0, 12) || DEFAULT_GIPP_SYSTEM_NAME;
+        const fullName = cleanName.toUpperCase().includes("GIPP") && cleanName.length > 6
+            ? cleanName
+            : `${cleanName} - Gestão Eclesiástica Integrada`;
+        const iconUrl = icone_sistema.startsWith("data:image/") ? "/api/system-icon.png" : (icone_sistema || "/api/system-icon.png");
+
+        res.setHeader("Content-Type", "application/manifest+json; charset=utf-8");
+        res.setHeader("Cache-Control", "no-cache, must-revalidate");
+        return res.json({
+            id: "/",
+            name: fullName,
+            short_name: shortName,
+            start_url: "/",
+            scope: "/",
+            display: "standalone",
+            display_override: ["window-controls-overlay", "standalone", "minimal-ui"],
+            background_color: "#0f172a",
+            theme_color: "#0f172a",
+            orientation: "any",
+            description: "Sistema de Gestão Eclesiástica Integrada GIPP para Igrejas e Membros",
+            categories: ["productivity", "business", "utilities"],
+            icons: [
+                {
+                    src: "/pwa-192x192.png",
+                    sizes: "192x192",
+                    type: "image/png",
+                    purpose: "any"
+                },
+                {
+                    src: "/pwa-192x192.png",
+                    sizes: "192x192",
+                    type: "image/png",
+                    purpose: "maskable"
+                },
+                {
+                    src: "/pwa-512x512.png",
+                    sizes: "512x512",
+                    type: "image/png",
+                    purpose: "any"
+                },
+                {
+                    src: "/pwa-512x512.png",
+                    sizes: "512x512",
+                    type: "image/png",
+                    purpose: "maskable"
+                },
+                {
+                    src: iconUrl,
+                    sizes: "512x512",
+                    type: "image/png",
+                    purpose: "any"
+                }
+            ],
+            shortcuts: [
+                {
+                    name: "Portal de Acesso",
+                    url: "/",
+                    icons: [{ src: "/pwa-192x192.png", sizes: "192x192", type: "image/png" }]
+                }
+            ]
+        });
+    } catch {
+        res.setHeader("Content-Type", "application/manifest+json; charset=utf-8");
+        return res.sendFile(path.join(process.cwd(), "public", "manifest.json"));
+    }
 });
 
 // Load or generate VAPID keys
