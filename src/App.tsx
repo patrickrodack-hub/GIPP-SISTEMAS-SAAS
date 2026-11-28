@@ -32,7 +32,7 @@ import {
   getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged 
 } from 'firebase/auth';
 
-import { preprocessImage, storeMedia, getMedia, clearMedia, fetchAndCacheEbdCoverFromEscolaBiblica, EBDCoverCandidate } from './lib/indexedDbService';
+import { preprocessImage, storeMedia, getMedia, clearMedia, fetchAndCacheEbdCoverFromEscolaBiblica, EBDCoverCandidate, preloadAndOptimizePortalMedia } from './lib/indexedDbService';
 import { serializeForLocalCache } from './utils/safeStorage';
 import { enforceSystemBranding, resolveOfficialSystemIcon, resolveOfficialSystemName } from './utils/systemBranding';
 import { GippDocsIcon, GippSheetsIcon } from './components/GippOfficeIcons';
@@ -4896,6 +4896,23 @@ const MemberPortalLayout = () => {
         startPortalMemberPreload(allowedModules);
     }, [allowedModules.join(',')]);
 
+    // Pré-carrega e otimiza no IndexedDB + Cache L1 o logotipo da igreja, ícone do sistema
+    // e as fotos de perfil do membro autenticado e demais membros para carregamento 0ms no telemóvel.
+    useEffect(() => {
+        preloadAndOptimizePortalMedia({
+            igreja: db?.igreja,
+            currentUser: currentUserNav,
+            membros: db?.membros,
+        }).catch(() => {});
+    }, [
+        db?.igreja?.logo,
+        db?.igreja?.icone_sistema,
+        currentUserNav?.id,
+        currentUserNav?.foto,
+        currentUserNav?.fotoUrl,
+        db?.membros?.length,
+    ]);
+
     const baseNavItems = [
         { id: 'portal_home', icon: LayoutDashboard, label: 'Início', hoverColor: 'group-hover:text-blue-500' },
         { id: 'portal_mural', icon: MessageSquare, label: 'Mural', hoverColor: 'group-hover:text-rose-500' },
@@ -5041,7 +5058,7 @@ const MemberPortalLayout = () => {
             {!isInterativoMode && (
                 <aside className="hidden md:flex w-72 glass-modern h-full flex-col border-r border-slate-200/60 z-50 shrink-0">
                     <div className="p-8 text-center border-b border-slate-200/60">
-                         {db.igreja.logo ? <img src={db.igreja.logo} className="h-16 mx-auto object-contain mb-4 bg-white rounded-2xl shadow-sm p-2" /> : <div className="h-16 w-16 bg-gradient-to-br from-emerald-500 to-teal-600 text-white rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg shadow-emerald-500/30"><Building2 size={32}/></div>}
+                         {db.igreja.logo ? <CachedImage src={db.igreja.logo} cacheKey="church_logo_main" mediaType="logo" priority className="h-16 mx-auto object-contain mb-4 bg-white rounded-2xl shadow-sm p-2" /> : <div className="h-16 w-16 bg-gradient-to-br from-emerald-500 to-teal-600 text-white rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg shadow-emerald-500/30"><Building2 size={32}/></div>}
                          <h2 className="font-black text-lg text-slate-800 tracking-tight leading-tight">{db.igreja.nome}</h2>
                          <p className="text-[10px] text-emerald-600 font-black uppercase tracking-widest mt-1 bg-emerald-50 py-1 px-3 rounded-full inline-block">Portal do Membro</p>
                     </div>
@@ -5091,7 +5108,7 @@ const MemberPortalLayout = () => {
                         <div className="flex items-center gap-3 mb-6 p-2 rounded-2xl bg-white/60 dark:bg-slate-800/60 border border-white/50 dark:border-white/10 shadow-sm backdrop-blur-xs">
                             <div className="w-10 h-10 bg-emerald-100 text-emerald-700 rounded-xl flex items-center justify-center font-bold overflow-hidden shrink-0">
                               {user?.fotoUrl || user?.foto ? (
-                                <img src={user.fotoUrl || user.foto} alt={user?.nome || 'Usuário'} className="w-full h-full object-cover" />
+                                <CachedImage src={user.fotoUrl || user.foto} cacheKey={`user_${user?.id || 'current'}_foto`} mediaType="avatar" priority alt={user?.nome || 'Usuário'} className="w-full h-full object-cover" />
                               ) : (
                                 (user?.nome || '?').charAt(0).toUpperCase()
                               )}
@@ -5112,7 +5129,7 @@ const MemberPortalLayout = () => {
             {!isInterativoMode && (
                 <header className={`md:hidden shrink-0 backdrop-blur-md py-2.5 px-3 sm:px-4 flex justify-between items-center shadow-xs z-40 transition-all duration-300 ${getHeaderStyles()}`}>
                     <div className="flex items-center gap-2 sm:gap-2.5 flex-1 min-w-0 mr-2">
-                        {db.igreja.logo ? <img src={db.igreja.logo} className="h-8 w-8 object-contain rounded-lg shrink-0" /> : <div className="w-8 h-8 bg-emerald-600 text-white rounded-lg flex items-center justify-center font-bold text-xs shrink-0"><Building2 size={16}/></div>}
+                        {db.igreja.logo ? <CachedImage src={db.igreja.logo} cacheKey="church_logo_main" mediaType="logo" priority className="h-8 w-8 object-contain rounded-lg shrink-0" /> : <div className="w-8 h-8 bg-emerald-600 text-white rounded-lg flex items-center justify-center font-bold text-xs shrink-0"><Building2 size={16}/></div>}
                         <span className={`font-black text-xs sm:text-sm tracking-tight truncate leading-tight flex-1 min-w-0 ${isThemeDark || osTheme === 'win95' ? 'text-white' : 'text-slate-800'}`} title={db.igreja.nome}>{db.igreja.nome}</span>
                     </div>
                     <div className="flex items-center gap-1.5 shrink-0">
@@ -5291,7 +5308,7 @@ const MemberPortalLayout = () => {
                             <div className="flex items-center gap-3 p-3 rounded-2xl bg-slate-500/5 border border-slate-200/20">
                                 <div className="w-10 h-10 bg-emerald-100 text-emerald-700 rounded-xl flex items-center justify-center font-bold font-mono overflow-hidden shrink-0">
                                   {user?.fotoUrl || user?.foto ? (
-                                    <img src={user.fotoUrl || user.foto} alt={user?.nome || 'Usuário'} className="w-full h-full object-cover" />
+                                    <CachedImage src={user.fotoUrl || user.foto} cacheKey={`user_${user?.id || 'current'}_foto`} mediaType="avatar" priority alt={user?.nome || 'Usuário'} className="w-full h-full object-cover" />
                                   ) : (
                                     (user?.nome || '?').charAt(0).toUpperCase()
                                   )}

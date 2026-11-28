@@ -99,23 +99,82 @@ function dispatchOfflineEvent(event: TheologyOfflineEvent) {
   });
 }
 
+// Cache em memória L1 para leitura síncrona (0ms) de fotos de perfil e logotipos já pré-carregados
+const MAX_MEMORY_CACHE_ENTRIES = 160;
+const memoryMediaCache = new Map<string, string>();
+let cachedDbInstance: IDBDatabase | null = null;
+let cachedDbPromise: Promise<IDBDatabase> | null = null;
+
+function setMemoryCache(key: string, data: string) {
+  if (!key || !data) return;
+  if (memoryMediaCache.has(key)) {
+    memoryMediaCache.delete(key);
+  } else if (memoryMediaCache.size >= MAX_MEMORY_CACHE_ENTRIES) {
+    const oldestKey = memoryMediaCache.keys().next().value;
+    if (oldestKey) memoryMediaCache.delete(oldestKey);
+  }
+  memoryMediaCache.set(key, data);
+}
+
 /**
- * Inicializa a ligação ao banco de dados IndexedDB
+ * Gera uma chave determinística e compacta para armazenamento de imagem no IndexedDB
+ */
+export function buildMediaCacheKey(src: string, customKey?: string): string {
+  if (customKey) return customKey;
+  if (!src) return '';
+  if (src.startsWith('data:')) {
+    const len = src.length;
+    const head = src.substring(0, 48);
+    const tail = src.substring(Math.max(0, len - 32));
+    return `data_hash_${len}_${head}_${tail}`;
+  }
+  return src;
+}
+
+/**
+ * Recupera sincronamente do cache em memória L1 (0ms) se já estiver pré-carregado
+ */
+export function getMediaSync(key: string): string | null {
+  if (!key) return null;
+  return memoryMediaCache.get(key) || null;
+}
+
+/**
+ * Inicializa (ou reutiliza) a ligação singleton ao banco de dados IndexedDB
  */
 export function initDb(): Promise<IDBDatabase> {
-  return new Promise((resolve, reject) => {
+  if (cachedDbInstance) {
+    return Promise.resolve(cachedDbInstance);
+  }
+  if (cachedDbPromise) {
+    return cachedDbPromise;
+  }
+
+  cachedDbPromise = new Promise((resolve, reject) => {
     const request = indexedDB.open(DB_NAME, DB_VERSION);
 
     request.onerror = () => {
+      cachedDbPromise = null;
       console.error("Erro ao inicializar IndexedDB:", request.error);
       reject(request.error);
     };
 
     request.onsuccess = () => {
-      resolve(request.result);
+      const db = request.result;
+      db.onclose = () => {
+        cachedDbInstance = null;
+        cachedDbPromise = null;
+      };
+      db.onversionchange = () => {
+        db.close();
+        cachedDbInstance = null;
+        cachedDbPromise = null;
+      };
+      cachedDbInstance = db;
+      resolve(db);
     };
 
-    request.onupgradeneeded = (event) => {
+    request.onupgradeneeded = () => {
       const db = request.result;
       
       // Store 1: Mídia e imagens em cache
@@ -131,13 +190,16 @@ export function initDb(): Promise<IDBDatabase> {
       }
     };
   });
+
+  return cachedDbPromise;
 }
 
 /**
- * Armazena uma imagem (em Base64 ou Data URI) no IndexedDB sob uma chave
+ * Armazena uma imagem (em Base64 ou Data URI) no IndexedDB e no cache L1 em memória sob uma chave
  */
 export async function storeMedia(key: string, base64Data: string): Promise<void> {
   if (!key || !base64Data) return;
+  setMemoryCache(key, base64Data);
   try {
     const db = await initDb();
     return new Promise((resolve, reject) => {
@@ -154,10 +216,13 @@ export async function storeMedia(key: string, base64Data: string): Promise<void>
 }
 
 /**
- * Recupera uma imagem em Base64 do IndexedDB
+ * Recupera uma imagem em Base64 do cache L1 em memória ou do IndexedDB
  */
 export async function getMedia(key: string): Promise<string | null> {
   if (!key) return null;
+  const inMemory = memoryMediaCache.get(key);
+  if (inMemory) return inMemory;
+
   try {
     const db = await initDb();
     return new Promise((resolve, reject) => {
@@ -166,7 +231,9 @@ export async function getMedia(key: string): Promise<string | null> {
       const request = store.get(key);
 
       request.onsuccess = () => {
-        resolve(request.result ? request.result.data : null);
+        const data = request.result ? request.result.data : null;
+        if (data) setMemoryCache(key, data);
+        resolve(data);
       };
       request.onerror = () => reject(request.error);
     });
@@ -177,10 +244,11 @@ export async function getMedia(key: string): Promise<string | null> {
 }
 
 /**
- * Remove uma imagem do cache IndexedDB
+ * Remove uma imagem do cache IndexedDB e da memória L1
  */
 export async function clearMedia(key: string): Promise<void> {
   if (!key) return;
+  memoryMediaCache.delete(key);
   try {
     const db = await initDb();
     return new Promise((resolve, reject) => {
@@ -269,6 +337,222 @@ export function preprocessImage(
     };
     reader.readAsDataURL(file);
   });
+}
+
+export type MobileMediaCategory = 'avatar' | 'logo' | 'general';
+
+/**
+ * Redimensiona e comprime imagens (Base64 ou URL remota) para dimensões otimizadas de telemóvel
+ * antes de persistir no IndexedDB:
+ * - 'avatar': máx 240x240px (JPEG/WebP 0.78)
+ * - 'logo': máx 320x320px (WebP/PNG mantendo transparência)
+ * - 'general': máx 600x600px (JPEG/WebP 0.82)
+ */
+export async function optimizeImageForMobileCache(
+  src: string,
+  category: MobileMediaCategory = 'general'
+): Promise<string> {
+  if (!src || typeof document === 'undefined') return src;
+  // SVGs vetoriais já são leves e não devem ser rasterizados
+  if (src.startsWith('data:image/svg+xml')) return src;
+
+  // Se já for um data URI pequeno (< 28 KB), evita reprocessamento desnecessário na CPU do telemóvel
+  if (src.startsWith('data:image/') && src.length < 28000) {
+    return src;
+  }
+
+  let dataUriToProcess = src;
+
+  if (src.startsWith('http://') || src.startsWith('https://') || src.startsWith('/')) {
+    try {
+      const response = await fetch(src, { mode: 'cors', credentials: 'omit' });
+      if (!response.ok) return src;
+      const blob = await response.blob();
+      if (blob.type.includes('svg')) {
+        return await new Promise<string>((res) => {
+          const r = new FileReader();
+          r.onloadend = () => res((r.result as string) || src);
+          r.onerror = () => res(src);
+          r.readAsDataURL(blob);
+        });
+      }
+      dataUriToProcess = await new Promise<string>((res) => {
+        const r = new FileReader();
+        r.onloadend = () => res((r.result as string) || src);
+        r.onerror = () => res(src);
+        r.readAsDataURL(blob);
+      });
+    } catch {
+      return src;
+    }
+  }
+
+  if (!dataUriToProcess.startsWith('data:image/')) {
+    return dataUriToProcess;
+  }
+
+  const maxDim = category === 'avatar' ? 240 : category === 'logo' ? 320 : 600;
+  const quality = category === 'avatar' ? 0.78 : category === 'logo' ? 0.88 : 0.82;
+  const preserveAlpha = category === 'logo' || dataUriToProcess.startsWith('data:image/png') || dataUriToProcess.startsWith('data:image/webp');
+
+  return new Promise<string>((resolve) => {
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = () => {
+      try {
+        let w = img.naturalWidth || img.width || maxDim;
+        let h = img.naturalHeight || img.height || maxDim;
+
+        if (w > maxDim || h > maxDim) {
+          const ratio = Math.min(maxDim / w, maxDim / h);
+          w = Math.max(1, Math.round(w * ratio));
+          h = Math.max(1, Math.round(h * ratio));
+        }
+
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) {
+          resolve(dataUriToProcess);
+          return;
+        }
+
+        ctx.clearRect(0, 0, w, h);
+        ctx.drawImage(img, 0, 0, w, h);
+
+        // Tenta WebP primeiro (suporta transparência e é ~35% menor que PNG/JPEG)
+        let optimized = canvas.toDataURL('image/webp', quality);
+        if (!optimized.startsWith('data:image/webp')) {
+          optimized = preserveAlpha
+            ? canvas.toDataURL('image/png')
+            : canvas.toDataURL('image/jpeg', quality);
+        }
+
+        // Usa a versão otimizada se ela for efetivamente menor que a original
+        resolve(optimized.length < dataUriToProcess.length ? optimized : dataUriToProcess);
+      } catch {
+        resolve(dataUriToProcess);
+      }
+    };
+    img.onerror = () => resolve(dataUriToProcess);
+    img.src = dataUriToProcess;
+  });
+}
+
+const preloadedSignatures = new Set<string>();
+
+/**
+ * Garante que uma imagem específica esteja otimizada e pré-carregada no IndexedDB + Cache L1
+ */
+export async function ensureOptimizedMediaCached(
+  key: string,
+  src: string | undefined | null,
+  category: MobileMediaCategory = 'general'
+): Promise<string | null> {
+  if (!key || !src) return null;
+
+  const signature = `${key}::${src.length}::${src.substring(0, 40)}`;
+  const inMemory = getMediaSync(key);
+  if (inMemory && preloadedSignatures.has(signature)) {
+    return inMemory;
+  }
+
+  try {
+    const existing = await getMedia(key);
+    if (existing && preloadedSignatures.has(signature)) {
+      return existing;
+    }
+
+    const optimized = await optimizeImageForMobileCache(src, category);
+    await storeMedia(key, optimized);
+    // Mapeia também pela chave padrão do src para que qualquer <CachedImage src={...} /> sem cacheKey explícita acerte o cache L1 em 0ms
+    const defaultKey = buildMediaCacheKey(src);
+    if (defaultKey && defaultKey !== key) {
+      setMemoryCache(defaultKey, optimized);
+    }
+    preloadedSignatures.add(signature);
+    return optimized;
+  } catch {
+    return src;
+  }
+}
+
+/**
+ * Estratégia de Pré-carregamento e Otimização no IndexedDB para o Portal e Sistema Mobile:
+ * 1. Prioridade Imediata (Alta): Logotipo da igreja, ícone do sistema e foto do membro autenticado.
+ * 2. Segundo Plano (Idle Micro-batches): Fotos de perfil dos demais membros para listagens, mural e escalas.
+ */
+export async function preloadAndOptimizePortalMedia(params: {
+  igreja?: any;
+  currentUser?: any;
+  membros?: any[];
+}): Promise<void> {
+  if (typeof window === 'undefined') return;
+
+  const { igreja, currentUser, membros } = params;
+
+  // Fase 1: Ativos Críticos do Cabeçalho e do Perfil Ativo
+  const criticalTasks: Array<Promise<any>> = [];
+
+  if (igreja?.logo) {
+    criticalTasks.push(ensureOptimizedMediaCached('church_logo_main', igreja.logo, 'logo'));
+  }
+  if (igreja?.icone_sistema) {
+    criticalTasks.push(ensureOptimizedMediaCached('church_system_icon', igreja.icone_sistema, 'logo'));
+  }
+  if (igreja?.assinatura_pastor) {
+    criticalTasks.push(ensureOptimizedMediaCached('church_pastor_signature', igreja.assinatura_pastor, 'logo'));
+  }
+
+  const activeUserPhoto = currentUser?.foto || currentUser?.fotoUrl;
+  if (activeUserPhoto) {
+    const userKey = `user_${currentUser?.id || 'current'}_foto`;
+    criticalTasks.push(ensureOptimizedMediaCached(userKey, activeUserPhoto, 'avatar'));
+  }
+
+  if (criticalTasks.length > 0) {
+    await Promise.allSettled(criticalTasks);
+  }
+
+  // Fase 2: Pré-carregamento em lotes ociosos (requestIdleCallback) dos avatares de membros
+  if (!Array.isArray(membros) || membros.length === 0) return;
+
+  const membersWithPhotos = membros
+    .filter((m) => m && (m.foto || m.fotoUrl) && m.id !== currentUser?.id)
+    .slice(0, 80); // Limita aos 80 perfis mais recentes/ativos para poupar memória em telemóveis de entrada
+
+  if (membersWithPhotos.length === 0) return;
+
+  const scheduleIdle = (cb: () => void) => {
+    const win = window as any;
+    if (typeof win.requestIdleCallback === 'function') {
+      win.requestIdleCallback(cb, { timeout: 2500 });
+    } else {
+      setTimeout(cb, 140);
+    }
+  };
+
+  const BATCH_SIZE = 4;
+  let index = 0;
+
+  const processNextBatch = () => {
+    const slice = membersWithPhotos.slice(index, index + BATCH_SIZE);
+    index += BATCH_SIZE;
+
+    Promise.allSettled(
+      slice.map((m) => {
+        const photoSrc = m.foto || m.fotoUrl;
+        return ensureOptimizedMediaCached(`user_${m.id}_foto`, photoSrc, 'avatar');
+      })
+    ).then(() => {
+      if (index < membersWithPhotos.length) {
+        scheduleIdle(processNextBatch);
+      }
+    });
+  };
+
+  scheduleIdle(processNextBatch);
 }
 
 export interface EBDCoverCandidate {

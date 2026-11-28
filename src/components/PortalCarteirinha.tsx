@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { ChurchContext } from '../context/ChurchContext';
 import { Button, formatDateLocal, playNotificationSound } from '../utils/sharedHelpers';
+import { CachedImage } from './CachedImage';
 
 interface PortalCarteirinhaProps {
   user: any;
@@ -476,8 +477,11 @@ export const PortalCarteirinha: React.FC<PortalCarteirinhaProps> = ({ user, igre
               <div className="flex flex-col items-center text-center pb-4 border-b border-white/10">
                 <div className="relative mb-2">
                   {igreja?.logo ? (
-                    <img 
+                    <CachedImage 
                       src={igreja.logo} 
+                      cacheKey="church_logo_main"
+                      mediaType="logo"
+                      priority
                       alt="Logo da Igreja" 
                       className="h-16 w-16 object-contain bg-white rounded-2xl p-1.5 shadow-xl border border-amber-400/40"
                     />
@@ -506,8 +510,11 @@ export const PortalCarteirinha: React.FC<PortalCarteirinhaProps> = ({ user, igre
                 {/* Member Photo */}
                 <div className="w-28 h-36 bg-slate-900 rounded-2xl overflow-hidden border-2 border-amber-400 shadow-2xl shrink-0 relative group/photo">
                   {user?.foto ? (
-                    <img 
+                    <CachedImage 
                       src={user.foto} 
+                      cacheKey={`user_${user?.id || 'current'}_foto`}
+                      mediaType="avatar"
+                      priority
                       alt={user?.nome} 
                       className="w-full h-full object-cover"
                     />

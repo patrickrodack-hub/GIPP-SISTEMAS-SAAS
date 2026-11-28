@@ -1,57 +1,105 @@
 import React, { useState, useEffect, memo } from 'react';
-import { storeMedia, getMedia } from '../lib/indexedDbService';
+import {
+  getMedia,
+  getMediaSync,
+  buildMediaCacheKey,
+  ensureOptimizedMediaCached,
+  MobileMediaCategory,
+} from '../lib/indexedDbService';
 
-export const CachedImage = memo(({ src, cacheKey, className, alt = '', referrerPolicy = 'no-referrer', ...props }: any) => {
-  const [localSrc, setLocalSrc] = useState<string | null>(src);
+export interface CachedImageProps {
+  src?: string | null;
+  cacheKey?: string;
+  mediaType?: MobileMediaCategory;
+  priority?: boolean;
+  className?: string;
+  alt?: string;
+  referrerPolicy?: React.HTMLAttributeReferrerPolicy;
+  decoding?: 'sync' | 'async' | 'auto';
+  loading?: 'eager' | 'lazy';
+  [key: string]: any;
+}
 
-  useEffect(() => {
-    if (!src) {
-      setLocalSrc(null);
-      return;
-    }
+export const CachedImage = memo(
+  ({
+    src,
+    cacheKey,
+    mediaType,
+    priority = false,
+    className,
+    alt = '',
+    referrerPolicy = 'no-referrer',
+    decoding = 'async',
+    loading,
+    ...props
+  }: CachedImageProps) => {
+    const finalKey = buildMediaCacheKey(src || '', cacheKey);
+    const inferredCategory: MobileMediaCategory =
+      mediaType ||
+      (finalKey.includes('logo') || finalKey.includes('icon') || finalKey.includes('assinatura')
+        ? 'logo'
+        : finalKey.includes('user_') || finalKey.includes('foto') || finalKey.includes('avatar')
+          ? 'avatar'
+          : 'general');
 
-    let isMounted = true;
-    const finalKey = cacheKey || (src.startsWith('data:') ? `data_hash_${src.substring(0, 80)}` : src);
+    // Leitura síncrona (0ms) do cache L1 se a imagem já tiver sido pré-carregada no IndexedDB
+    const [localSrc, setLocalSrc] = useState<string | null>(() => {
+      if (!src) return null;
+      return getMediaSync(finalKey) || getMediaSync(buildMediaCacheKey(src)) || src;
+    });
 
-    if (src.startsWith('data:')) {
-      setLocalSrc(src);
-      storeMedia(finalKey, src).catch(() => {});
-      return;
-    }
+    useEffect(() => {
+      if (!src) {
+        setLocalSrc(null);
+        return;
+      }
 
-    getMedia(finalKey)
-      .then((cached) => {
-        if (!isMounted) return;
-        if (cached) {
-          setLocalSrc(cached);
-        } else {
-          setLocalSrc(src);
-          if (src.startsWith('http')) {
-            fetch(src, { mode: 'cors' })
-              .then((res) => res.blob())
-              .then((blob) => {
-                const reader = new FileReader();
-                reader.onloadend = () => {
-                  if (reader.result && isMounted) {
-                    storeMedia(finalKey, reader.result as string).catch(() => {});
-                  }
-                };
-                reader.readAsDataURL(blob);
+      const syncHit = getMediaSync(finalKey) || getMediaSync(buildMediaCacheKey(src));
+      if (syncHit) {
+        setLocalSrc(syncHit);
+        return;
+      }
+
+      let isMounted = true;
+
+      getMedia(finalKey)
+        .then((cached) => {
+          if (!isMounted) return;
+          if (cached) {
+            setLocalSrc(cached);
+          } else {
+            setLocalSrc(src);
+            ensureOptimizedMediaCached(finalKey, src, inferredCategory)
+              .then((optimized) => {
+                if (isMounted && optimized) {
+                  setLocalSrc(optimized);
+                }
               })
               .catch(() => {});
           }
-        }
-      })
-      .catch((err) => {
-        console.error('Erro ao carregar do cache IndexedDB:', err);
-        if (isMounted) setLocalSrc(src);
-      });
+        })
+        .catch(() => {
+          if (isMounted) setLocalSrc(src);
+        });
 
-    return () => {
-      isMounted = false;
-    };
-  }, [src, cacheKey]);
+      return () => {
+        isMounted = false;
+      };
+    }, [src, finalKey, inferredCategory]);
 
-  if (!localSrc) return null;
-  return <img src={localSrc} className={className} alt={alt} referrerPolicy={referrerPolicy} {...props} />;
-});
+    if (!localSrc) return null;
+
+    return (
+      <img
+        src={localSrc}
+        className={className}
+        alt={alt}
+        referrerPolicy={referrerPolicy}
+        decoding={decoding}
+        loading={loading || (priority ? 'eager' : 'lazy')}
+        {...props}
+      />
+    );
+  }
+);
+

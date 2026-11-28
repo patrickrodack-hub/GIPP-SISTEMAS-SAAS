@@ -1,6 +1,7 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
+import { visualizer } from 'rollup-plugin-visualizer';
 import { fileURLToPath } from 'url';
 import { defineConfig } from 'vite';
 
@@ -9,7 +10,17 @@ const __dirname = path.dirname(__filename);
 
 export default defineConfig(() => {
   return {
-    plugins: [react(), tailwindcss()],
+    plugins: [
+      react(),
+      tailwindcss(),
+      visualizer({
+        filename: 'dist/stats.html',
+        open: false,
+        gzipSize: true,
+        brotliSize: true,
+        template: 'treemap',
+      }),
+    ],
     build: {
       outDir: 'dist',
       emptyOutDir: true,
@@ -20,7 +31,10 @@ export default defineConfig(() => {
             if (id.includes('node_modules')) {
               if (id.includes('@fortune-sheet')) return 'vendor-sheets';
               if (id.includes('xlsx') || id.includes('docx') || id.includes('mammoth')) return 'vendor-docs';
-              if (id.includes('jspdf') || id.includes('pdf-lib') || id.includes('html2canvas') || id.includes('html-to-image')) return 'vendor-pdf';
+              if (id.includes('jspdf') || id.includes('pdf-lib') || id.includes('html2canvas') || id.includes('html-to-image') || id.includes('html2pdf')) return 'vendor-pdf';
+              if (id.includes('@google/genai')) return 'vendor-genai';
+              if (id.includes('jszip') || id.includes('fflate')) return 'vendor-compression';
+              if (id.includes('qrcode') || id.includes('jsqr')) return 'vendor-qr';
               if (id.includes('firebase')) return 'vendor-firebase';
               if (id.includes('recharts')) return 'vendor-recharts';
               if (id.includes('lucide-react')) return 'vendor-icons';

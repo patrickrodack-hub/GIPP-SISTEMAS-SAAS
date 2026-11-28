@@ -47,5 +47,7 @@
     "web-push": "^3.6.7",
     "xlsx": "^0.18.5"
   },
-  "devDependencies": {}
+  "devDependencies": {
+    "rollup-plugin-visualizer": "^7.3.0"
+  }
 }
