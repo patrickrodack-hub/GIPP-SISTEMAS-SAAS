@@ -279,27 +279,39 @@ const ModuleMembros = memo(() => {
             </div>
 
             {/* MODAL / VIEW: PRONTUÁRIO HISTÓRICO MINISTERIAL */}
-            {prontuarioModalMembroId && (
-                <div className="fixed inset-0 bg-slate-950/70 z-[11000] overflow-y-auto p-4 md:p-8 backdrop-blur-xs flex justify-center items-start">
+            {prontuarioModalMembroId && typeof document !== 'undefined' && createPortal(
+                <div 
+                    className="fixed inset-0 bg-slate-950/80 z-[11000] overflow-y-auto p-3 sm:p-5 md:p-8 backdrop-blur-xs flex justify-center items-start"
+                    onClick={(e) => {
+                        if (e.target === e.currentTarget) setProntuarioModalMembroId(null);
+                    }}
+                >
                     <div className="w-full max-w-5xl bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-2xl p-4 md:p-6 my-auto">
                         <ProntuarioMinisterial 
                             initialMembroId={prontuarioModalMembroId === 'geral' ? undefined : prontuarioModalMembroId} 
                             onClose={() => setProntuarioModalMembroId(null)} 
                         />
                     </div>
-                </div>
+                </div>,
+                document.body
             )}
 
             {/* MODAL / VIEW: INFORME DE RENDIMENTOS IRPF */}
-            {informeIrpfMembroId && (
-                <div className="fixed inset-0 bg-slate-950/70 z-[11000] overflow-y-auto p-4 md:p-8 backdrop-blur-xs flex justify-center items-start">
+            {informeIrpfMembroId && typeof document !== 'undefined' && createPortal(
+                <div 
+                    className="fixed inset-0 bg-slate-950/80 z-[11000] overflow-y-auto p-3 sm:p-5 md:p-8 backdrop-blur-xs flex justify-center items-start"
+                    onClick={(e) => {
+                        if (e.target === e.currentTarget) setInformeIrpfMembroId(null);
+                    }}
+                >
                     <div className="w-full max-w-5xl bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-2xl p-4 md:p-6 my-auto">
                         <InformeRendimentosIRPF 
                             initialMembroId={informeIrpfMembroId === 'geral' ? undefined : informeIrpfMembroId} 
                             onClose={() => setInformeIrpfMembroId(null)} 
                         />
                     </div>
-                </div>
+                </div>,
+                document.body
             )}
 
             {/* MODAL / VIEW: CARTA DE TRANSFERÊNCIA */}

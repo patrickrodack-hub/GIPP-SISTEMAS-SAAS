@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useRef, useContext } from 'react';
+import { createPortal } from 'react-dom';
 import jsPDF from 'jspdf';
 import html2canvas from 'html2canvas';
 import { 
@@ -794,7 +795,7 @@ export const ProntuarioMinisterial: React.FC<ProntuarioMinisterialProps> = ({
       </div>
 
       {/* MODAL: NOVA ORDENAÇÃO */}
-      {modalNovaOrdenacao && (
+      {modalNovaOrdenacao && typeof document !== 'undefined' && createPortal(
         <div className="fixed inset-0 bg-slate-900/60 z-[12000] flex items-center justify-center p-4 backdrop-blur-xs">
           <div className="bg-white dark:bg-slate-900 rounded-3xl max-w-lg w-full p-6 space-y-4 border border-slate-200 dark:border-slate-800 shadow-2xl animate-entrance">
             <div className="flex justify-between items-center border-b border-slate-100 dark:border-slate-800 pb-3">
@@ -892,11 +893,12 @@ export const ProntuarioMinisterial: React.FC<ProntuarioMinisterialProps> = ({
               </button>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
 
       {/* MODAL: NOVO CARGO EXERCIDO */}
-      {modalNovoCargo && (
+      {modalNovoCargo && typeof document !== 'undefined' && createPortal(
         <div className="fixed inset-0 bg-slate-900/60 z-[12000] flex items-center justify-center p-4 backdrop-blur-xs">
           <div className="bg-white dark:bg-slate-900 rounded-3xl max-w-lg w-full p-6 space-y-4 border border-slate-200 dark:border-slate-800 shadow-2xl animate-entrance">
             <div className="flex justify-between items-center border-b border-slate-100 dark:border-slate-800 pb-3">
@@ -982,11 +984,12 @@ export const ProntuarioMinisterial: React.FC<ProntuarioMinisterialProps> = ({
               </button>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
 
       {/* MODAL: NOVA FORMAÇÃO TEOLÓGICA */}
-      {modalNovaFormacao && (
+      {modalNovaFormacao && typeof document !== 'undefined' && createPortal(
         <div className="fixed inset-0 bg-slate-900/60 z-[12000] flex items-center justify-center p-4 backdrop-blur-xs">
           <div className="bg-white dark:bg-slate-900 rounded-3xl max-w-lg w-full p-6 space-y-4 border border-slate-200 dark:border-slate-800 shadow-2xl animate-entrance">
             <div className="flex justify-between items-center border-b border-slate-100 dark:border-slate-800 pb-3">
@@ -1049,7 +1052,8 @@ export const ProntuarioMinisterial: React.FC<ProntuarioMinisterialProps> = ({
               </button>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </div>
   );

@@ -1,6 +1,7 @@
 import { generatePixPayload } from "../utils/pixHelper";
 import { InformeRendimentosIRPF } from "./InformeRendimentosIRPF";
 import React, { useState, useContext, useMemo } from "react";
+import { createPortal } from "react-dom";
 import { 
   DollarSign, TrendingUp, TrendingDown, ArrowUpCircle, ArrowDownCircle, 
   Printer, Download, Calendar, CheckCircle, AlertCircle, FileText, 
@@ -501,12 +502,18 @@ const PortalFinanceiro = ({ user, db, isTesoureiro }) => {
             </div>
 
             {/* MODAL INFORME ANUAL DE RENDIMENTOS / IRPF NO PORTAL DO MEMBRO */}
-            {showInformeIRPF && (
-                <div className="fixed inset-0 bg-slate-950/70 z-[11000] overflow-y-auto p-4 md:p-8 backdrop-blur-xs flex justify-center items-start">
-                    <div className="w-full max-w-5xl bg-slate-100 dark:bg-slate-900 rounded-2xl shadow-2xl p-4 md:p-6 my-auto border border-slate-200/80 dark:border-slate-800">
+            {showInformeIRPF && typeof document !== 'undefined' && createPortal(
+                <div 
+                    className="fixed inset-0 bg-slate-950/80 z-[11000] overflow-y-auto p-3 sm:p-5 md:p-8 backdrop-blur-xs flex justify-center items-start"
+                    onClick={(e) => {
+                        if (e.target === e.currentTarget) setShowInformeIRPF(false);
+                    }}
+                >
+                    <div className="w-full max-w-5xl bg-white dark:bg-slate-900 rounded-2xl shadow-2xl p-4 md:p-6 my-auto border border-slate-200/80 dark:border-slate-800">
                         <InformeRendimentosIRPF isPortalView={true} initialMembroId={user?.id} onClose={() => setShowInformeIRPF(false)} />
                     </div>
-                </div>
+                </div>,
+                document.body
             )}
         </div>
     );
