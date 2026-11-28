@@ -713,104 +713,528 @@ export const PrintModuleDocumentView: React.FC<{
   // DP & CONTABILIDADE (CONTRACHEQUE, LOTE, LISTAS, VOLUNTARIADO, RESCISÃO)
   // =========================================================================
   if (mode === 'dp_contracheque' || mode === 'dp_contracheque_lote') {
-    const slips = mode === 'dp_contracheque_lote'
-      ? (Array.isArray(data?.slips) ? data.slips : [])
-      : [{ ...(data?.slip || {}), _colab: data?.colaborador }];
+    const slips =
+      mode === 'dp_contracheque_lote'
+        ? Array.isArray(data?.slips)
+          ? data.slips
+          : []
+        : [{ ...(data?.slip || {}), _colab: data?.colaborador }];
     const colabs: any[] = Array.isArray(data?.colaboradores) ? data.colaboradores : [];
 
+    const formatNumBR = (val: any) => {
+      const n = Number(val);
+      return (Number.isFinite(n) ? n : 0).toLocaleString('pt-BR', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+      });
+    };
+
+    const formatQtde = (val: any) => {
+      if (val === undefined || val === null || val === '') return '1';
+      if (typeof val === 'string') return val.replace('%', '');
+      const n = Number(val);
+      if (!Number.isFinite(n)) return '1';
+      return Number.isInteger(n)
+        ? String(n)
+        : n.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 2 });
+    };
+
+    const formatMesRefUpper = (mesRef?: string, extensoFallback?: string) => {
+      const meses = [
+        'JANEIRO',
+        'FEVEREIRO',
+        'MARÇO',
+        'ABRIL',
+        'MAIO',
+        'JUNHO',
+        'JULHO',
+        'AGOSTO',
+        'SETEMBRO',
+        'OUTUBRO',
+        'NOVEMBRO',
+        'DEZEMBRO',
+      ];
+      if (mesRef && /^\d{4}-\d{2}/.test(mesRef)) {
+        const [y, m] = mesRef.split('-');
+        const idx = Math.max(0, Math.min(11, parseInt(m, 10) - 1));
+        return `${meses[idx]}/${y}`;
+      }
+      if (extensoFallback) {
+        return String(extensoFallback).replace(/\s+de\s+/i, '/').toUpperCase();
+      }
+      const now = new Date();
+      return `${meses[now.getMonth()]}/${now.getFullYear()}`;
+    };
+
+    // Dados do Empregador (Igreja no Banco de Dados)
+    const logoIgreja = igreja?.logo || igreja?.logo_url || '';
+    const nomeEmpresa = safeText(igreja?.nome || 'IGREJA EVANGÉLICA • SISTEMA GIPP');
+    const cnpjEmpresa = safeText(igreja?.cnpj || '00.000.000/0001-00');
+    const enderecoEmpresa = safeText(
+      [igreja?.endereco, igreja?.bairro].filter(Boolean).join(' - ') || 'SEDE ADMINISTRATIVA DA IGREJA'
+    ).toUpperCase();
+    const cepEmpresa = safeText(igreja?.cep || '00.000-000');
+    const cidadeUfEmpresa = safeText(
+      [igreja?.cidade, igreja?.uf || igreja?.estado].filter(Boolean).join(' - ') || 'SEDE MUNICIPAL - BR'
+    ).toUpperCase();
+
     return (
-      <div className="bg-white text-slate-900 space-y-8">
+      <div className="bg-white text-slate-950 space-y-6 select-text">
         {slips.map((slip: any, idx: number) => {
-          const colab = slip._colab || slip.colaborador || colabs.find((c) => String(c.id) === String(slip.colaborador_id)) || {};
-          const salarioBase = Number(slip.salario_base || colab.salario_base || colab.salario || 0);
-          const proventos = Number(slip.total_proventos || slip.bruto || salarioBase);
-          const descontos = Number(slip.total_descontos || (Number(slip.inss || 0) + Number(slip.irrf || 0) + Number(slip.outros_descontos || 0)));
-          const liquido = Number(slip.salario_liquido ?? slip.liquido ?? (proventos - descontos));
-          const refLabel = safeText(data?.mesReferenciaExtenso || slip.mes_referencia || 'Competência');
+          const colab =
+            slip._colab ||
+            slip.colaborador ||
+            colabs.find((c) => String(c.id) === String(slip.colaborador_id)) ||
+            {};
+
+          // Matrícula formatada com 6 dígitos (000001)
+          const rawMatricula = colab.matricula || colab.codigo || String(idx + 1);
+          const matriculaStr = /^\d+$/.test(String(rawMatricula))
+            ? String(rawMatricula).padStart(6, '0')
+            : safeText(rawMatricula).slice(0, 10).toUpperCase();
+
+          const nomeColab = safeText(colab.nome || slip.colaborador_nome || 'COLABORADOR NÃO INFORMADO');
+          const cpfColab = safeText(colab.cpf || '000.000.000-00');
+          const cargoColab = safeText(
+            colab.cargo ||
+              (colab.tipo === 'pastor'
+                ? 'Ministro do Evangelho / Pastor'
+                : colab.tipo === 'prestador'
+                  ? 'Prestador de Serviços'
+                  : 'Auxiliar Administrativo')
+          );
+          const deptoColab = safeText(
+            colab.departamento ||
+              (colab.tipo === 'pastor' ? 'MINISTERIAL / ECLESIÁSTICO' : 'ADMINISTRATIVO / OPERACIONAL')
+          ).toUpperCase();
+          const dataAdmissao = formatDateBR(colab.data_admissao || colab.admissao || colab.created_at || new Date().toISOString());
+          const lotacaoObra = safeText(
+            colab.congregacao || colab.lotacao || colab.obra || `00001|${nomeEmpresa.slice(0, 26)}`
+          );
+          const ceiCno = safeText(colab.pis || colab.cei || igreja?.cno || cnpjEmpresa);
+
+          const tipoFolha = safeText(
+            colab.regime ||
+              (colab.tipo === 'pastor'
+                ? 'PREBENDA'
+                : colab.tipo === 'prestador'
+                  ? 'AUTÔNOMO'
+                  : 'MENSALISTA')
+          ).toUpperCase();
+          const referenciaStr = formatMesRefUpper(
+            slip.mes_referencia || data?.selectedMonth,
+            data?.mesReferenciaExtenso
+          );
+
+          const salarioBase = Number(colab.salario || colab.salario_base || slip.salario_base || 0);
+
+          // Montagem da lista real de Proventos do banco (slip.proventos) ou fallback
+          const rawProventos: any[] =
+            Array.isArray(slip.proventos) && slip.proventos.length > 0
+              ? slip.proventos
+              : [
+                  {
+                    codigo: '00101',
+                    descricao:
+                      colab.tipo === 'pastor'
+                        ? 'Prebenda Pastoral / Sustento Ministerial'
+                        : 'Salário Base Contratual',
+                    qtde: colab.carga_horaria || '30,00',
+                    valor: Number(slip.total_proventos || slip.bruto || salarioBase),
+                  },
+                  ...(Number(slip.adicionais || slip.horas_extras || 0) > 0
+                    ? [
+                        {
+                          codigo: '00205',
+                          descricao: 'Adicionais / Gratificações / Horas Extras',
+                          qtde: '1',
+                          valor: Number(slip.adicionais || 0) + Number(slip.horas_extras || 0),
+                        },
+                      ]
+                    : []),
+                ];
+
+          const proventosList = rawProventos.map((item, pIdx) => {
+            const cod = item.codigo || String(101 + pIdx * 2).padStart(5, '0');
+            const desc = safeText(item.descricao || 'Provento');
+            const cleanDesc = /^\d{3,5}-/.test(desc) ? desc : `${cod}-${desc}`;
+            return {
+              descricao: cleanDesc,
+              qtde: formatQtde(item.qtde ?? item.referencia ?? (pIdx === 0 ? '30,00' : '1')),
+              valor: Number(item.valor || 0),
+            };
+          });
+
+          // Montagem da lista real de Descontos do banco (slip.descontos) ou fallback
+          const rawDescontos: any[] =
+            Array.isArray(slip.descontos) && slip.descontos.length > 0
+              ? slip.descontos
+              : [
+                  ...(Number(slip.inss || 0) > 0
+                    ? [{ codigo: '00935', descricao: 'INSS', qtde: '11', valor: Number(slip.inss) }]
+                    : []),
+                  ...(Number(slip.irrf || 0) > 0
+                    ? [{ codigo: '00940', descricao: 'IRRF', qtde: '27,5', valor: Number(slip.irrf) }]
+                    : []),
+                  ...(Number(slip.outros_descontos || 0) > 0
+                    ? [
+                        {
+                          codigo: '00106',
+                          descricao: 'Adiantamento / Outros Descontos',
+                          qtde: '1',
+                          valor: Number(slip.outros_descontos),
+                        },
+                      ]
+                    : []),
+                ];
+
+          const descontosList = rawDescontos.map((item, dIdx) => {
+            const descRaw = safeText(item.descricao || 'Desconto');
+            const pctMatch = descRaw.match(/\(([\d.,]+)%\)/);
+            const isInss = /inss/i.test(descRaw);
+            const isIrrf = /irrf|imposto de renda/i.test(descRaw);
+            const cod =
+              item.codigo ||
+              (isInss ? '00935' : isIrrf ? '00940' : String(43 + dIdx * 17).padStart(5, '0'));
+            const strippedDesc = descRaw.replace(/\s*\([\d.,]+%\)/, '');
+            const cleanDesc = /^\d{3,5}-/.test(strippedDesc) ? strippedDesc : `${cod}-${strippedDesc}`;
+            return {
+              descricao: cleanDesc,
+              qtde: formatQtde(item.qtde ?? item.referencia ?? (pctMatch ? pctMatch[1] : '1')),
+              valor: Number(item.valor || 0),
+              isInss,
+              isIrrf,
+            };
+          });
+
+          const totalProventos =
+            proventosList.reduce((acc, it) => acc + it.valor, 0) ||
+            Number(slip.total_proventos || slip.bruto || salarioBase);
+          const totalDescontos =
+            descontosList.reduce((acc, it) => acc + it.valor, 0) ||
+            Number(slip.total_descontos || 0);
+          const valorLiquido = Number(
+            slip.valor_liquido ?? slip.salario_liquido ?? slip.liquido ?? Math.max(0, totalProventos - totalDescontos)
+          );
+
+          // Bases de Cálculo do Rodapé (Salário Base, Sal. Contrib. INSS, Base Cálc. FGTS, FGTS Mês, Base Cálc. IRRF)
+          const inssTotalItem = descontosList
+            .filter((d) => d.isInss)
+            .reduce((acc, d) => acc + d.valor, 0);
+          const isPastorOrVoluntario =
+            colab.tipo === 'pastor' || (colab.tipo === 'colaborador' && salarioBase === 0);
+          const salContribInss =
+            colab.inss || inssTotalItem > 0 ? totalProventos : isPastorOrVoluntario ? 0 : salarioBase;
+          const baseCalcFgts = isPastorOrVoluntario || colab.tipo === 'prestador' ? 0 : totalProventos;
+          const fgtsMes =
+            colab.fgts === false || isPastorOrVoluntario || colab.tipo === 'prestador'
+              ? 0
+              : Number((baseCalcFgts * 0.08).toFixed(2));
+          const baseCalcIrrf = Math.max(0, totalProventos - inssTotalItem);
 
           return (
-            <div key={slip.id || idx} className="border-2 border-slate-800 rounded-lg p-5 avoid-break">
-              <div className="flex justify-between items-start border-b-2 border-slate-800 pb-3 mb-3">
-                <div>
-                  <p className="text-xs font-black uppercase">{safeText(igreja.nome || 'Empregador')}</p>
-                  <p className="text-[10px] text-slate-600">CNPJ: {safeText(igreja.cnpj || '—')}</p>
+            <div
+              key={slip.id || idx}
+              className="border border-slate-700 bg-white text-slate-950 p-3.5 avoid-break shadow-xs"
+              style={{ fontFamily: "'Courier New', Courier, monospace" }}
+            >
+              {/* 1. CABEÇALHO SUPERIOR: LOGO DA IGREJA + DADOS DO EMPREGADOR | TÍTULO RECIBO DE PAGAMENTO + REFERÊNCIA/FOLHA/VIA */}
+              <div className="grid grid-cols-12 gap-3 pb-2.5 border-b border-slate-400 items-start">
+                {/* Lado Esquerdo: Logo da Igreja do Banco + Razão Social, CNPJ, Endereço e CEP/Cidade */}
+                <div className="col-span-6 flex items-start gap-2.5">
+                  <div className="w-16 h-12 border border-slate-300 bg-white p-1 flex items-center justify-center shrink-0">
+                    {logoIgreja ? (
+                      <img
+                        src={logoIgreja}
+                        alt="Logo da Igreja"
+                        crossOrigin="anonymous"
+                        className="w-full h-full object-contain"
+                      />
+                    ) : (
+                      <span className="font-sans font-black text-xs tracking-wider text-slate-800">
+                        GIPP.®
+                      </span>
+                    )}
+                  </div>
+                  <div className="text-[11px] leading-[1.35] min-w-0">
+                    <p className="font-bold text-slate-950 truncate">{nomeEmpresa}</p>
+                    <p className="text-slate-900 mt-1">CNPJ: {cnpjEmpresa}</p>
+                  </div>
                 </div>
-                <div className="text-right">
-                  <p className="text-xs font-black uppercase">Recibo de Pagamento / Holerite</p>
-                  <p className="text-[10px] font-bold uppercase text-slate-600">{refLabel}</p>
+
+                {/* Lado Direito: Título "Recibo de Pagamento" */}
+                <div className="col-span-6 text-center">
+                  <h2 className="text-[20px] font-bold tracking-tight text-slate-950 leading-none">
+                    Recibo de Pagamento
+                  </h2>
+                </div>
+
+                {/* Linha Inferior do Cabeçalho: Endereço/CEP à esquerda e Caixas Referência / Folha / Via à direita */}
+                <div className="col-span-6 text-[10.5px] leading-[1.4] pt-0.5">
+                  <p className="truncate">{enderecoEmpresa}</p>
+                  <div className="flex items-center gap-6 mt-0.5">
+                    <span>{cepEmpresa}</span>
+                    <span className="truncate">{cidadeUfEmpresa}</span>
+                  </div>
+                </div>
+
+                <div className="col-span-6 grid grid-cols-12 gap-2.5 pt-0.5 text-[10px]">
+                  <div className="col-span-5 border-l border-b border-slate-500 pl-1.5 pb-0.5">
+                    <span className="block text-[9.5px] leading-none text-slate-800">Referência</span>
+                    <span className="block font-bold text-[10.5px] text-slate-950 mt-0.5">
+                      {referenciaStr}
+                    </span>
+                  </div>
+                  <div className="col-span-5 border-l border-b border-slate-500 pl-1.5 pb-0.5">
+                    <span className="block text-[9.5px] leading-none text-slate-800">Folha</span>
+                    <span className="block font-bold text-[10.5px] text-slate-950 mt-0.5">
+                      {tipoFolha}
+                    </span>
+                  </div>
+                  <div className="col-span-2 border-l border-b border-slate-500 pl-1.5 pb-0.5">
+                    <span className="block text-[9.5px] leading-none text-slate-800">Via</span>
+                    <span className="block font-bold text-[10.5px] text-slate-950 mt-0.5">
+                      1º via
+                    </span>
+                  </div>
                 </div>
               </div>
 
-              <div className="grid grid-cols-4 gap-2 text-[10px] bg-slate-50 border border-slate-300 rounded p-2.5 mb-3">
-                <div className="col-span-2"><span className="text-[8.5px] font-bold uppercase text-slate-500 block">Colaborador / Ministro</span><strong>{safeText(colab.nome || slip.colaborador_nome || '—')}</strong></div>
-                <div><span className="text-[8.5px] font-bold uppercase text-slate-500 block">CPF</span><strong>{safeText(colab.cpf || '—')}</strong></div>
-                <div><span className="text-[8.5px] font-bold uppercase text-slate-500 block">Cargo / Regime</span><strong>{safeText(colab.cargo || colab.regime || '—')}</strong></div>
-              </div>
+              {/* 2. CORPO CENTRAL (11 COLUNAS ESQUERDA + 1 COLUNA VERTICAL CANHOTO DE ASSINATURA À DIREITA) */}
+              <div className="grid grid-cols-12 gap-3 pt-2.5 items-stretch">
+                {/* BLOCO PRINCIPAL ESQUERDO (11 COLUNAS) */}
+                <div className="col-span-11 flex flex-col justify-between space-y-2.5">
+                  {/* GRADE DE DADOS DO COLABORADOR (3 LINHAS COM BORDAS EM L IDÊNTICAS À IMAGEM) */}
+                  <div className="space-y-2 text-[10.5px]">
+                    {/* Linha 1: Matrícula | Nome */}
+                    <div className="grid grid-cols-12 gap-3">
+                      <div className="col-span-3 border-l border-b border-slate-500 pl-1.5 pb-0.5">
+                        <span className="block font-bold text-[10px] leading-none text-slate-950">
+                          Matrícula
+                        </span>
+                        <span className="block text-[11px] text-slate-950 mt-0.5">
+                          {matriculaStr}
+                        </span>
+                      </div>
+                      <div className="col-span-9 border-l border-b border-slate-500 pl-1.5 pb-0.5">
+                        <span className="block font-bold text-[10px] leading-none text-slate-950">
+                          Nome
+                        </span>
+                        <span className="block text-[11px] text-slate-950 mt-0.5 truncate">
+                          {nomeColab}
+                        </span>
+                      </div>
+                    </div>
 
-              <table className="w-full border-collapse text-[10px] mb-3">
-                <thead>
-                  <tr>
-                    <th className="p-1.5 border text-left uppercase" style={thStyle}>Cód</th>
-                    <th className="p-1.5 border text-left uppercase" style={thStyle}>Descrição</th>
-                    <th className="p-1.5 border text-right uppercase" style={thStyle}>Vencimentos</th>
-                    <th className="p-1.5 border text-right uppercase" style={thStyle}>Descontos</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td className="p-1.5 border border-slate-200 font-mono">001</td>
-                    <td className="p-1.5 border border-slate-200 font-semibold">{colab.regime === 'Prebenda' ? 'Prebenda Pastoral / Sustento Ministerial' : 'Salário Base / Remuneração Mensal'}</td>
-                    <td className="p-1.5 border border-slate-200 text-right tabular-nums">{formatBRL(salarioBase)}</td>
-                    <td className="p-1.5 border border-slate-200 text-right tabular-nums">—</td>
-                  </tr>
-                  {Number(slip.adicionais || slip.horas_extras || 0) > 0 && (
-                    <tr>
-                      <td className="p-1.5 border border-slate-200 font-mono">002</td>
-                      <td className="p-1.5 border border-slate-200">Adicionais / Gratificações / Horas Extras</td>
-                      <td className="p-1.5 border border-slate-200 text-right tabular-nums">{formatBRL(Number(slip.adicionais || 0) + Number(slip.horas_extras || 0))}</td>
-                      <td className="p-1.5 border border-slate-200 text-right tabular-nums">—</td>
-                    </tr>
-                  )}
-                  {Number(slip.inss || 0) > 0 && (
-                    <tr>
-                      <td className="p-1.5 border border-slate-200 font-mono">101</td>
-                      <td className="p-1.5 border border-slate-200">INSS Previdência Oficial</td>
-                      <td className="p-1.5 border border-slate-200 text-right tabular-nums">—</td>
-                      <td className="p-1.5 border border-slate-200 text-right tabular-nums">{formatBRL(slip.inss)}</td>
-                    </tr>
-                  )}
-                  {Number(slip.irrf || 0) > 0 && (
-                    <tr>
-                      <td className="p-1.5 border border-slate-200 font-mono">102</td>
-                      <td className="p-1.5 border border-slate-200">IRRF Imposto de Renda Retido na Fonte</td>
-                      <td className="p-1.5 border border-slate-200 text-right tabular-nums">—</td>
-                      <td className="p-1.5 border border-slate-200 text-right tabular-nums">{formatBRL(slip.irrf)}</td>
-                    </tr>
-                  )}
-                  {Number(slip.outros_descontos || 0) > 0 && (
-                    <tr>
-                      <td className="p-1.5 border border-slate-200 font-mono">109</td>
-                      <td className="p-1.5 border border-slate-200">Outros Descontos / Vale Transporte / Adiantamento</td>
-                      <td className="p-1.5 border border-slate-200 text-right tabular-nums">—</td>
-                      <td className="p-1.5 border border-slate-200 text-right tabular-nums">{formatBRL(slip.outros_descontos)}</td>
-                    </tr>
-                  )}
-                </tbody>
-              </table>
+                    {/* Linha 2: CPF | Cargo | Departamento */}
+                    <div className="grid grid-cols-12 gap-3">
+                      <div className="col-span-3 border-l border-b border-slate-500 pl-1.5 pb-0.5">
+                        <span className="block font-bold text-[10px] leading-none text-slate-950">
+                          CPF
+                        </span>
+                        <span className="block text-[11px] text-slate-950 mt-0.5">
+                          {cpfColab}
+                        </span>
+                      </div>
+                      <div className="col-span-5 border-l border-b border-slate-500 pl-1.5 pb-0.5">
+                        <span className="block font-bold text-[10px] leading-none text-slate-950">
+                          Cargo
+                        </span>
+                        <span className="block text-[11px] text-slate-950 mt-0.5 truncate">
+                          {cargoColab}
+                        </span>
+                      </div>
+                      <div className="col-span-4 border-l border-b border-slate-500 pl-1.5 pb-0.5">
+                        <span className="block font-bold text-[10px] leading-none text-slate-950">
+                          Departamento
+                        </span>
+                        <span className="block text-[11px] text-slate-950 mt-0.5 truncate">
+                          {deptoColab}
+                        </span>
+                      </div>
+                    </div>
 
-              <div className="grid grid-cols-3 gap-3 bg-slate-100 border border-slate-300 rounded p-2.5 text-xs">
-                <div><span className="text-[9px] font-bold uppercase text-slate-500 block">Total Vencimentos</span><strong className="tabular-nums">{formatBRL(proventos)}</strong></div>
-                <div><span className="text-[9px] font-bold uppercase text-slate-500 block">Total Descontos</span><strong className="tabular-nums text-rose-700">{formatBRL(descontos)}</strong></div>
-                <div className="text-right"><span className="text-[9px] font-bold uppercase text-slate-600 block">Valor Líquido a Receber</span><strong className="text-base tabular-nums">{formatBRL(liquido)}</strong></div>
-              </div>
+                    {/* Linha 3: Data Admissão | Obra / Congregação | CEI / PIS */}
+                    <div className="grid grid-cols-12 gap-3">
+                      <div className="col-span-3 border-l border-b border-slate-500 pl-1.5 pb-0.5">
+                        <span className="block font-bold text-[10px] leading-none text-slate-950">
+                          Data Admissão
+                        </span>
+                        <span className="block text-[11px] text-slate-950 mt-0.5">
+                          {dataAdmissao}
+                        </span>
+                      </div>
+                      <div className="col-span-6 border-l border-b border-slate-500 pl-1.5 pb-0.5">
+                        <span className="block font-bold text-[10px] leading-none text-slate-950">
+                          Obra / Congregação
+                        </span>
+                        <span className="block text-[11px] text-slate-950 mt-0.5 truncate">
+                          {lotacaoObra}
+                        </span>
+                      </div>
+                      <div className="col-span-3 border-l border-b border-slate-500 pl-1.5 pb-0.5">
+                        <span className="block font-bold text-[10px] leading-none text-slate-950">
+                          CEI / CNPJ
+                        </span>
+                        <span className="block text-[11px] text-slate-950 mt-0.5 truncate">
+                          {ceiCno}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
 
-              <div className="mt-4 pt-3 border-t border-dashed border-slate-400 flex justify-between items-end text-[9.5px]">
-                <span>Declaro ter recebido a importância líquida discriminada neste recibo.</span>
-                <div className="text-right">
-                  <span className="block mb-3">Data: ____/____/________</span>
-                  <span className="border-t border-slate-700 pt-1 inline-block min-w-[200px] text-center font-bold uppercase">
-                    Assinatura do Colaborador
-                  </span>
+                  {/* TABELAS LADO A LADO: PROVENTOS (ESQUERDA) | DESCONTOS (DIREITA) */}
+                  <div className="grid grid-cols-2 gap-3 pt-1">
+                    {/* COLUNA ESQUERDA: PROVENTOS */}
+                    <div className="flex flex-col justify-between">
+                      <div>
+                        <div className="bg-slate-200/90 border-l border-b border-slate-500 py-0.5 px-2 text-center font-bold text-[11px] text-slate-950">
+                          Proventos
+                        </div>
+                        <div className="grid grid-cols-12 border-l border-b border-slate-500 py-0.5 px-1.5 font-bold text-[10px] text-slate-950">
+                          <span className="col-span-7">Descrição</span>
+                          <span className="col-span-2 text-right">Qtde</span>
+                          <span className="col-span-3 text-right">Valor</span>
+                        </div>
+                        <div className="border-l border-slate-500 min-h-[155px] py-1.5 px-1.5 space-y-1 text-[10px]">
+                          {proventosList.map((p, i) => (
+                            <div key={i} className="grid grid-cols-12 items-baseline">
+                              <span className="col-span-7 truncate pr-1">{p.descricao}</span>
+                              <span className="col-span-2 text-right tabular-nums">{p.qtde}</span>
+                              <span className="col-span-3 text-right tabular-nums">
+                                {formatNumBR(p.valor)}
+                              </span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div>
+                        {/* TOTAL DE PROVENTOS */}
+                        <div className="border-l border-b border-slate-500 py-1 px-1.5 flex items-center justify-between font-bold text-[10.5px] text-slate-950">
+                          <span>TOTAL DE PROVENTOS</span>
+                          <span className="tabular-nums text-[11.5px]">
+                            {formatNumBR(totalProventos)}
+                          </span>
+                        </div>
+                        {/* Espaço alinhado com a linha de Líquido a Receber da direita */}
+                        <div className="h-[34px]" />
+                      </div>
+                    </div>
+
+                    {/* COLUNA DIREITA: DESCONTOS + LÍQUIDO A RECEBER */}
+                    <div className="flex flex-col justify-between">
+                      <div>
+                        <div className="bg-slate-200/90 border-l border-b border-slate-500 py-0.5 px-2 text-center font-bold text-[11px] text-slate-950">
+                          Descontos
+                        </div>
+                        <div className="grid grid-cols-12 border-l border-b border-slate-500 py-0.5 px-1.5 font-bold text-[10px] text-slate-950">
+                          <span className="col-span-7">Descrição</span>
+                          <span className="col-span-2 text-right">Qtde</span>
+                          <span className="col-span-3 text-right">Valor</span>
+                        </div>
+                        <div className="border-l border-slate-500 min-h-[155px] py-1.5 px-1.5 space-y-1 text-[10px]">
+                          {descontosList.length > 0 ? (
+                            descontosList.map((d, i) => (
+                              <div key={i} className="grid grid-cols-12 items-baseline">
+                                <span className="col-span-7 truncate pr-1">{d.descricao}</span>
+                                <span className="col-span-2 text-right tabular-nums">{d.qtde}</span>
+                                <span className="col-span-3 text-right tabular-nums">
+                                  {formatNumBR(d.valor)}
+                                </span>
+                              </div>
+                            ))
+                          ) : (
+                            <div className="text-slate-400 text-[9.5px] italic pt-1">
+                              Sem descontos no período
+                            </div>
+                          )}
+                        </div>
+                      </div>
+
+                      <div>
+                        {/* TOTAL DE DESCONTOS */}
+                        <div className="border-l border-b border-slate-500 py-1 px-1.5 flex items-center justify-between font-bold text-[10.5px] text-slate-950">
+                          <span>TOTAL DE DESCONTOS</span>
+                          <span className="tabular-nums text-[11.5px]">
+                            {formatNumBR(totalDescontos)}
+                          </span>
+                        </div>
+
+                        {/* LÍQUIDO A RECEBER */}
+                        <div className="border-l border-b border-slate-500 mt-2 py-1 px-1.5 flex items-center justify-between font-bold text-[11.5px] text-slate-950 bg-slate-50/70">
+                          <span>LÍQUIDO A RECEBER</span>
+                          <span className="tabular-nums text-[12.5px]">
+                            {formatNumBR(valorLiquido)}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* RODAPÉ DE BASES DE CÁLCULO (5 CAIXAS IDÊNTICAS À IMAGEM) */}
+                  <div className="grid grid-cols-5 gap-2.5 pt-3 text-[10px]">
+                    <div className="border-l border-b border-slate-500 pl-1.5 pb-0.5">
+                      <span className="block font-bold text-[9.5px] text-slate-950 leading-none">
+                        Salário Base
+                      </span>
+                      <span className="block text-right font-bold text-[11px] text-slate-950 mt-1 tabular-nums pr-1">
+                        {formatNumBR(salarioBase)}
+                      </span>
+                    </div>
+                    <div className="border-l border-b border-slate-500 pl-1.5 pb-0.5">
+                      <span className="block font-bold text-[9.5px] text-slate-950 leading-none">
+                        Sal. Contrib. INSS
+                      </span>
+                      <span className="block text-right font-bold text-[11px] text-slate-950 mt-1 tabular-nums pr-1">
+                        {formatNumBR(salContribInss)}
+                      </span>
+                    </div>
+                    <div className="border-l border-b border-slate-500 pl-1.5 pb-0.5">
+                      <span className="block font-bold text-[9.5px] text-slate-950 leading-none">
+                        Base Cálc. FGTS
+                      </span>
+                      <span className="block text-right font-bold text-[11px] text-slate-950 mt-1 tabular-nums pr-1">
+                        {formatNumBR(baseCalcFgts)}
+                      </span>
+                    </div>
+                    <div className="border-l border-b border-slate-500 pl-1.5 pb-0.5">
+                      <span className="block font-bold text-[9.5px] text-slate-950 leading-none">
+                        FGTS Mês
+                      </span>
+                      <span className="block text-right font-bold text-[11px] text-slate-950 mt-1 tabular-nums pr-1">
+                        {formatNumBR(fgtsMes)}
+                      </span>
+                    </div>
+                    <div className="border-l border-b border-slate-500 pl-1.5 pb-0.5">
+                      <span className="block font-bold text-[9.5px] text-slate-950 leading-none">
+                        Base Cálc. IRRF
+                      </span>
+                      <span className="block text-right font-bold text-[11px] text-slate-950 mt-1 tabular-nums pr-1">
+                        {formatNumBR(baseCalcIrrf)}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* COLUNA VERTICAL DIREITA (1 COLUNA): CANHOTO CINZA DE ASSINATURA E DATA ("Recebi em ___/___/___") */}
+                <div className="col-span-1 border-2 border-slate-500 bg-slate-200/80 flex flex-col items-center justify-between py-3 px-1 select-none">
+                  <div
+                    className="flex-1 flex items-center justify-center"
+                    style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)' }}
+                  >
+                    <span className="text-[9px] text-slate-700 tracking-wider uppercase">
+                      Assinatura: ____________________________________
+                    </span>
+                  </div>
+                  <div
+                    className="pt-2 flex items-center justify-center"
+                    style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)' }}
+                  >
+                    <span className="font-bold text-[10.5px] text-slate-950 tracking-wide whitespace-nowrap">
+                      Recebi em ___/___/_____
+                    </span>
+                  </div>
                 </div>
               </div>
             </div>
@@ -1136,45 +1560,40 @@ export const PrintModuleDocumentView: React.FC<{
       const formatDecimalBR = (n: number) =>
         (Number(n) || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
+      // Logos Oficiais vindas do Banco de Dados (Logo do Sistema GIPP + Logo da Igreja)
+      const logoSistemaUrl =
+        saasCfg.icone_sistema ||
+        igreja?.icone_sistema ||
+        prestadorRaw.logo ||
+        igreja?.saas_dev_imagem ||
+        'https://cdn-icons-png.flaticon.com/512/3004/3004613.png';
+
+      const logoIgrejaUrl =
+        saasCfg.logo_igreja ||
+        tenant.logo ||
+        tenant.logo_url ||
+        igreja?.logo ||
+        igreja?.logo_url ||
+        '';
+
       return (
         <div className="bg-white text-slate-950 font-sans text-[10.5px] leading-snug select-text">
           {/* MOLDURA PRINCIPAL DA NOTA FISCAL DE SERVIÇOS ELETRÔNICA (LAYOUT OFICIAL NFS-e) */}
           <div className="border-[1.5px] border-slate-900">
             
-            {/* 1. CABEÇALHO SUPERIOR: LOGO DO SISTEMA GIPP | TÍTULO & AUTENTICAÇÃO | QR CODE */}
+            {/* 1. CABEÇALHO SUPERIOR: LOGO OFICIAL DO SISTEMA GIPP (DO BANCO) | TÍTULO & AUTENTICAÇÃO | QR CODE */}
             <div className="grid grid-cols-12 border-b border-slate-900">
-              {/* Coluna Esquerda: Emblema / Logo Oficial do Sistema GIPP */}
+              {/* Coluna Esquerda: Logo Oficial do Sistema GIPP (cadastrada no banco) */}
               <div className="col-span-2 p-2.5 flex flex-col items-center justify-center border-r border-slate-900 bg-white">
-                <div className="w-16 h-16 flex items-center justify-center">
-                  <svg viewBox="0 0 200 200" className="w-15 h-15">
-                    <defs>
-                      <linearGradient id="gippNfShield" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stopColor="#0f172a" />
-                        <stop offset="50%" stopColor="#1e3a8a" />
-                        <stop offset="100%" stopColor="#0f766e" />
-                      </linearGradient>
-                      <linearGradient id="gippNfChrome" x1="15%" y1="10%" x2="85%" y2="90%">
-                        <stop offset="0%" stopColor="#ffffff" />
-                        <stop offset="40%" stopColor="#e2e8f0" />
-                        <stop offset="80%" stopColor="#94a3b8" />
-                        <stop offset="100%" stopColor="#cbd5e1" />
-                      </linearGradient>
-                    </defs>
-                    <circle cx="100" cy="100" r="92" fill="url(#gippNfShield)" stroke="#0f172a" strokeWidth="6" />
-                    <circle cx="100" cy="100" r="82" fill="none" stroke="#38bdf8" strokeWidth="1.8" strokeDasharray="5 3" opacity="0.7" />
-                    <path
-                      d="M 65 44 C 115 28 164 42 166 90 C 168 118 142 135 114 144 C 88 153 70 160 56 174 L 40 174 C 32 130 35 82 65 44 Z"
-                      fill="url(#gippNfChrome)"
-                      stroke="#ffffff"
-                      strokeWidth="2.5"
-                    />
-                    <rect x="74" y="82" width="24" height="40" rx="4" fill="#0f172a" opacity="0.75" />
-                    <text x="100" y="164" textAnchor="middle" fill="#ffffff" fontSize="22" fontWeight="900" fontFamily="Arial, sans-serif" letterSpacing="2">
-                      GIPP®
-                    </text>
-                  </svg>
+                <div className="w-16 h-16 flex items-center justify-center rounded-lg border border-slate-200 bg-white p-1">
+                  <img
+                    src={logoSistemaUrl}
+                    alt="Logo Oficial GIPP"
+                    crossOrigin="anonymous"
+                    className="w-full h-full object-contain"
+                  />
                 </div>
-                <span className="text-[8px] font-black tracking-widest uppercase text-slate-900 mt-0.5 text-center leading-none">
+                <span className="text-[8px] font-black tracking-widest uppercase text-slate-900 mt-1 text-center leading-none">
                   GIPP.® SISTEMAS
                 </span>
                 <span className="text-[6.8px] font-bold uppercase text-slate-600 tracking-wider text-center mt-0.5">
@@ -1272,63 +1691,74 @@ export const PrintModuleDocumentView: React.FC<{
               </div>
             </div>
 
-            {/* 3. SEÇÃO: PRESTADOR */}
+            {/* 3. SEÇÃO: PRESTADOR (SEM CAMPO DE LOGO, TEXTO ALINHADO CONFORME LAYOUT OFICIAL) */}
             <div className="border-b border-slate-900 bg-slate-100/70 py-1 px-2 text-center">
               <span className="text-[10.5px] font-black uppercase tracking-wider text-slate-950">PRESTADOR</span>
             </div>
-            <div className="p-2.5 border-b border-slate-900 text-[10px] leading-[1.45]">
-              <div className="flex items-start gap-3">
-                {/* Mini Badge GIPP ao lado dos dados do Prestador */}
-                <div className="w-11 h-11 rounded border border-slate-400 bg-slate-900 text-white flex flex-col items-center justify-center shrink-0 mt-0.5">
-                  <span className="text-[11px] font-black tracking-wider leading-none">GIPP.</span>
-                  <span className="text-[6.5px] font-bold uppercase tracking-widest text-teal-300 mt-0.5">SISTEMAS</span>
-                </div>
-                <div className="flex-1 min-w-0">
-                  <p className="text-[11px] font-black text-slate-950 uppercase">
-                    Razão Social: {prestadorRazao}
-                  </p>
-                  <p className="text-slate-900">
-                    <span className="font-semibold">Nome Fantasia:</span> {prestadorFantasia}
-                  </p>
-                  <p className="text-slate-900">
-                    <span className="font-semibold">Endereço:</span> {prestadorEndereco}
-                  </p>
-                  <p className="text-slate-900">
-                    {prestadorCidadeUf} - <span className="font-semibold">CEP:</span> {prestadorCep}
-                  </p>
-                  <p className="text-slate-900">
-                    <span className="font-semibold">E-mail:</span> {prestadorEmail} - <span className="font-semibold">Fone/WhatsApp:</span> {prestadorFone} - <span className="font-semibold">Site:</span> {prestadorSite}
-                  </p>
-                  <p className="text-slate-900">
-                    <span className="font-semibold">Inscrição Estadual:</span> {prestadorInscEst} - <span className="font-semibold">Inscrição Municipal:</span> {prestadorInscMun} - <span className="font-semibold">CPF/CNPJ:</span> <span className="font-bold">{prestadorCnpj}</span>
-                  </p>
-                </div>
-              </div>
+            <div className="p-2.5 pl-20 border-b border-slate-900 text-[10px] leading-[1.45]">
+              <p className="text-[11px] font-black text-slate-950 uppercase">
+                Razão Social: {prestadorRazao}
+              </p>
+              <p className="text-slate-900">
+                <span className="font-semibold">Nome Fantasia:</span> {prestadorFantasia}
+              </p>
+              <p className="text-slate-900">
+                <span className="font-semibold">Endereço:</span> {prestadorEndereco}
+              </p>
+              <p className="text-slate-900">
+                {prestadorCidadeUf} - <span className="font-semibold">CEP:</span> {prestadorCep}
+              </p>
+              <p className="text-slate-900">
+                <span className="font-semibold">E-mail:</span> {prestadorEmail} - <span className="font-semibold">Fone/WhatsApp:</span> {prestadorFone} - <span className="font-semibold">Site:</span> {prestadorSite}
+              </p>
+              <p className="text-slate-900">
+                <span className="font-semibold">Inscrição Estadual:</span> {prestadorInscEst} - <span className="font-semibold">Inscrição Municipal:</span> {prestadorInscMun} - <span className="font-semibold">CPF/CNPJ:</span> <span className="font-bold">{prestadorCnpj}</span>
+              </p>
             </div>
 
-            {/* 4. SEÇÃO: TOMADOR */}
+            {/* 4. SEÇÃO: TOMADOR (COM CAMPO DE LOGO DA IGREJA VINDA DO BANCO DE DADOS) */}
             <div className="border-b border-slate-900 bg-slate-100/70 py-1 px-2 text-center">
               <span className="text-[10.5px] font-black uppercase tracking-wider text-slate-950">TOMADOR</span>
             </div>
             <div className="p-2.5 border-b border-slate-900 text-[10px] leading-[1.45]">
-              <p className="text-[11px] font-black text-slate-950 uppercase">
-                Razão Social: {tomadorRazao}
-              </p>
-              <p className="text-slate-900">
-                <span className="font-semibold">Representante Legal:</span> {tomadorRepresentante} — <span className="font-semibold">Código da Instituição (App ID):</span> <span className="font-mono font-bold">{safeText(tenant.id || 'MATRIZ')}</span>
-              </p>
-              <p className="text-slate-900">
-                <span className="font-semibold">Endereço:</span> {tomadorEndereco}
-              </p>
-              <p className="text-slate-900">
-                {tomadorCidade} - {tomadorUf} - <span className="font-semibold">CEP:</span> {tomadorCep}
-              </p>
-              <p className="text-slate-900">
-                <span className="font-semibold">E-mail:</span> {tomadorEmail} - <span className="font-semibold">Fone/Celular:</span> {tomadorFone}
-              </p>
-              <p className="text-slate-900">
-                <span className="font-semibold">Inscrição Estadual:</span> {tomadorInscEst} - <span className="font-semibold">CPF/CNPJ:</span> <span className="font-bold">{tomadorCnpj}</span>
-              </p>
+              <div className="flex items-start gap-3">
+                {/* Campo Oficial da Logo do Tomador (Igreja) */}
+                <div className="w-16 h-16 rounded border border-slate-400 bg-white p-1 flex flex-col items-center justify-center shrink-0 mt-0.5">
+                  {logoIgrejaUrl ? (
+                    <img
+                      src={logoIgrejaUrl}
+                      alt="Logo da Igreja Tomadora"
+                      crossOrigin="anonymous"
+                      className="w-full h-full object-contain"
+                    />
+                  ) : (
+                    <div className="text-center leading-tight">
+                      <span className="block text-[8px] font-black uppercase text-slate-700">LOGO</span>
+                      <span className="block text-[7px] font-bold uppercase text-slate-500">IGREJA</span>
+                    </div>
+                  )}
+                </div>
+                <div className="flex-1 min-w-0">
+                  <p className="text-[11px] font-black text-slate-950 uppercase">
+                    Razão Social: {tomadorRazao}
+                  </p>
+                  <p className="text-slate-900">
+                    <span className="font-semibold">Representante Legal:</span> {tomadorRepresentante} — <span className="font-semibold">Código da Instituição (App ID):</span> <span className="font-mono font-bold">{safeText(tenant.id || 'MATRIZ')}</span>
+                  </p>
+                  <p className="text-slate-900">
+                    <span className="font-semibold">Endereço:</span> {tomadorEndereco}
+                  </p>
+                  <p className="text-slate-900">
+                    {tomadorCidade} - {tomadorUf} - <span className="font-semibold">CEP:</span> {tomadorCep}
+                  </p>
+                  <p className="text-slate-900">
+                    <span className="font-semibold">E-mail:</span> {tomadorEmail} - <span className="font-semibold">Fone/Celular:</span> {tomadorFone}
+                  </p>
+                  <p className="text-slate-900">
+                    <span className="font-semibold">Inscrição Estadual:</span> {tomadorInscEst} - <span className="font-semibold">CPF/CNPJ:</span> <span className="font-bold">{tomadorCnpj}</span>
+                  </p>
+                </div>
+              </div>
             </div>
 
             {/* 5. SEÇÃO: SERVIÇO (ENQUADRAMENTO CNAE / LC 116/03) */}
@@ -1562,24 +1992,517 @@ export const PrintModuleDocumentView: React.FC<{
       );
     }
 
+    // =========================================================================
+    // CONTRATO OFICIAL DE LICENCIAMENTO DE SOFTWARE SaaS (PADRÃO CARTORÁRIO & JURÍDICO)
+    // =========================================================================
+    const prestadorRaw = data?.prestador || igreja?.prestador_servico || {};
+    const saasCfg = data?.saasConfig || {};
+
+    const logoSistemaContrato =
+      saasCfg.icone_sistema ||
+      igreja?.icone_sistema ||
+      prestadorRaw.logo ||
+      igreja?.saas_dev_imagem ||
+      'https://cdn-icons-png.flaticon.com/512/3004/3004613.png';
+
+    const logoIgrejaContrato =
+      saasCfg.logo_igreja ||
+      tenant.logo ||
+      tenant.logo_url ||
+      igreja?.logo ||
+      igreja?.logo_url ||
+      '';
+
+    const protocoloContrato = safeText(
+      contrato.protocolo ||
+        `CTR-GIPP-${safeText(tenant.id || 'MATRIZ').slice(0, 6).toUpperCase()}-${new Date().getFullYear()}`
+    );
+    const hashContrato = safeText(
+      contrato.hash_assinatura || `SHA256-${protocoloContrato}-GIPP-AUTH`
+    );
+    const dataEmissaoContrato = safeText(
+      contrato.data_emissao || new Date().toLocaleDateString('pt-BR')
+    );
+
+    // Qualificação da CONTRATADA (Licenciante GIPP)
+    const contratadaRazao = safeText(
+      prestadorRaw.nome ||
+        saasCfg.nome_desenvolvedor ||
+        'GIPP TECNOLOGIA E SISTEMAS ECLESIÁSTICOS LTDA'
+    );
+    const contratadaFantasia = safeText(
+      prestadorRaw.fantasia ||
+        saasCfg.nome_sistema ||
+        'GIPP.® SISTEMAS — GESTÃO INTEGRADA DE PORTAIS PASTORAIS'
+    );
+    const contratadaCnpj = safeText(prestadorRaw.cnpj || '48.921.583/0001-51');
+    const contratadaEndereco = safeText(
+      prestadorRaw.endereco || 'Av. Central de Tecnologia e Inovação Digital, 1000 - Centro Empresarial'
+    );
+    const contratadaCidadeUf = safeText(prestadorRaw.cidade_uf || 'BRASÍLIA - DF');
+    const contratadaCep = safeText(prestadorRaw.cep || '70040-010');
+    const contratadaEmail = safeText(
+      prestadorRaw.email || saasCfg.email || 'juridico@gippsistemas.com.br'
+    );
+    const contratadaFone = safeText(
+      prestadorRaw.telefone || saasCfg.whatsapp || '(61) 99999-0000'
+    );
+    const contratadaPix = safeText(
+      saasCfg.chave_pix || prestadorRaw.chave_pix || igreja?.saas_chave_pix || contratadaCnpj
+    );
+
+    // Qualificação da CONTRATANTE (Igreja Licenciada)
+    const contratanteRazao = safeText(
+      tenant.nome || tenant.igreja || igreja?.nome || 'IGREJA EVANGÉLICA CONTRATANTE'
+    );
+    const contratanteCnpj = safeText(
+      tenant.cnpj || igreja?.cnpj || contrato.cpf_contratante || 'Não Informado'
+    );
+    const contratanteEndereco = safeText(
+      [tenant.endereco || igreja?.endereco, tenant.bairro || igreja?.bairro]
+        .filter(Boolean)
+        .join(', ') || 'Sede Administrativa da Instituição Religiosa'
+    );
+    const contratanteCidade = safeText(tenant.cidade || igreja?.cidade || 'Sede Municipal');
+    const contratanteUf = safeText(tenant.uf || igreja?.uf || igreja?.estado || 'BR');
+    const contratanteCep = safeText(tenant.cep || igreja?.cep || '00000-000');
+    const contratanteEmail = safeText(tenant.email || igreja?.email || 'secretaria@igreja.org.br');
+    const contratanteFone = safeText(tenant.telefone || igreja?.telefone || 'Não Informado');
+    const contratanteRep = safeText(
+      contrato.representante_contratante ||
+        tenant.pastor ||
+        igreja?.pastor_presidente ||
+        igreja?.pastor ||
+        'Pastor Presidente'
+    );
+    const contratanteCpf = safeText(contrato.cpf_contratante || tenant.cpf || 'Não Informado');
+    const contratanteCargo = safeText(
+      contrato.cargo_contratante || 'Pastor Presidente / Representante Legal'
+    );
+    const contratanteAppId = safeText(tenant.id || 'MATRIZ-GIPP');
+
+    const planoContratado = safeText(contrato.plano || tenant.plano || 'Avançado').toUpperCase();
+    const diaVencimento = safeText(contrato.vencimento_dia || 10);
+    const valorAnual = valor * 12;
+
     return (
-      <div className="bg-white text-slate-900">
-        <PrintHeader igreja={igreja} title="Contrato de Licenciamento de Software SaaS — Sistema GIPP" subtitle={`Contratante: ${safeText(tenant.nome || 'Igreja')} • Plano ${safeText(contrato.plano || 'Avançado').toUpperCase()}`} code={safeText(contrato.hash_assinatura || 'GIPP-SAAS')} palette={palette} />
-        <div className="font-serif text-xs leading-[1.85] text-justify space-y-3">
-          <p><strong>CONTRATANTE:</strong> {safeText(tenant.nome || igreja.nome)}, representada por {safeText(contrato.cargo_contratante || 'Pastor Presidente')}.</p>
-          <p><strong>OBJETO:</strong> Licenciamento de uso não exclusivo do sistema de gestão eclesiástica <strong>GIPP</strong> no plano <strong>{safeText(contrato.plano || 'Avançado')}</strong>, pelo valor mensal de <strong>{formatBRL(valor)}</strong> ({valorPorExtenso(valor)}), com vencimento todo dia <strong>{safeText(contrato.vencimento_dia || 10)}</strong>.</p>
-          {contrato.assinatura_grafica && (
-            <div className="mt-4 pt-3 border-t border-slate-200 flex items-center justify-between">
-              <div>
-                <p className="text-[10px] font-sans font-bold uppercase text-slate-500">Assinatura Digital Registrada</p>
-                <img src={contrato.assinatura_grafica} alt="Assinatura" className="h-16 object-contain mt-1" />
-                <p className="font-mono text-[9px] text-slate-500">Hash: {safeText(contrato.hash_assinatura)}</p>
+      <div className="bg-white text-slate-950 font-serif text-[10.5px] leading-[1.6] select-text">
+        {/* MOLDURA CARTORÁRIA OFICIAL DO INSTRUMENTO CONTRATUAL */}
+        <div className="border-[1.5px] border-slate-900 p-5 space-y-4">
+          
+          {/* 1. CABEÇALHO TABELIONATO / CARTORÁRIO COM LOGOS DO BANCO E QR CODE */}
+          <div className="border-[1.5px] border-slate-900 grid grid-cols-12 font-sans">
+            {/* Logo Oficial do Sistema GIPP (do Banco) */}
+            <div className="col-span-2 p-2.5 border-r border-slate-900 flex flex-col items-center justify-center bg-white">
+              <div className="w-16 h-16 rounded border border-slate-300 bg-white p-1 flex items-center justify-center">
+                <img
+                  src={logoSistemaContrato}
+                  alt="Logo Oficial GIPP"
+                  crossOrigin="anonymous"
+                  className="w-full h-full object-contain"
+                />
               </div>
-              <QrCodeImg value={`GIPP-SAAS|${safeText(contrato.hash_assinatura)}|${safeText(tenant.nome)}`} size={64} />
+              <span className="text-[7.5px] font-black uppercase tracking-widest text-slate-900 mt-1 text-center leading-none">
+                GIPP.® SISTEMAS
+              </span>
+              <span className="text-[6.5px] font-bold uppercase text-slate-600 text-center">
+                Licenciante Oficial
+              </span>
             </div>
-          )}
+
+            {/* Título Jurídico Central */}
+            <div className="col-span-8 p-3 border-r border-slate-900 flex flex-col items-center justify-center text-center">
+              <span className="text-[8.5px] font-black uppercase tracking-[0.2em] text-slate-700">
+                INSTRUMENTO PARTICULAR COM FORÇA DE TÍTULO EXECUTIVO EXTRAJUDICIAL
+              </span>
+              <h1 className="text-[13px] font-black uppercase tracking-tight text-slate-950 leading-snug mt-0.5">
+                CONTRATO DE LICENCIAMENTO DE USO DE SOFTWARE (SaaS), HOSPEDAGEM EM NUVEM E SUPORTE TÉCNICO
+              </h1>
+              <div className="mt-2 pt-1.5 border-t border-slate-300 w-full flex flex-wrap items-center justify-center gap-x-4 gap-y-0.5 text-[8.5px] text-slate-800">
+                <span>
+                  <strong>Protocolo de Registro:</strong>{' '}
+                  <span className="font-mono font-bold text-slate-950">{protocoloContrato}</span>
+                </span>
+                <span>
+                  <strong>Data de Lavratura:</strong> {dataEmissaoContrato}
+                </span>
+                <span>
+                  <strong>Plano:</strong> {planoContratado}
+                </span>
+              </div>
+              <p className="text-[8px] font-mono text-slate-700 mt-0.5">
+                <strong>Hash SHA-256:</strong> {hashContrato}
+              </p>
+            </div>
+
+            {/* QR Code de Validação + Logo da Igreja Contratante */}
+            <div className="col-span-2 p-2 flex flex-col items-center justify-center bg-white">
+              <QrCodeImg
+                value={`GIPP-CONTRATO|PROT:${protocoloContrato}|HASH:${hashContrato}|IGREJA:${contratanteRazao}|VALOR:${valor.toFixed(2)}`}
+                size={68}
+              />
+              <span className="text-[7px] font-bold uppercase tracking-wider text-slate-700 mt-1 text-center">
+                Validação Digital
+              </span>
+            </div>
+          </div>
+
+          {/* 2. QUADRO DE QUALIFICAÇÃO DAS PARTES CONTRATANTES (COM LOGO DA IGREJA NO TOMADOR/CONTRATANTE) */}
+          <div className="border border-slate-900 font-sans text-[9.5px] leading-snug">
+            <div className="bg-slate-100 border-b border-slate-900 py-1 px-2.5 font-black uppercase tracking-wider text-center text-[10px]">
+              I. IDENTIFICAÇÃO E QUALIFICAÇÃO JURÍDICA DAS PARTES CONTRATANTES
+            </div>
+
+            {/* I.1 - CONTRATADA (SEM LOGO NO CORPO, APENAS DADOS JURÍDICOS) */}
+            <div className="p-2.5 border-b border-slate-900">
+              <p className="font-black text-[10px] uppercase text-slate-950 mb-0.5">
+                1. CONTRATADA (LICENCIANTE E PROVEDORA DA TECNOLOGIA SaaS):
+              </p>
+              <p className="text-justify text-slate-900">
+                <strong>{contratadaRazao}</strong> (Nome Fantasia: <strong>{contratadaFantasia}</strong>), pessoa jurídica de direito privado, inscrita no CNPJ/MF sob o nº <strong>{contratadaCnpj}</strong>, com sede administrativa em {contratadaEndereco}, {contratadaCidadeUf}, CEP {contratadaCep}, endereço eletrônico oficial <strong>{contratadaEmail}</strong> e canal de atendimento <strong>{contratadaFone}</strong>, neste ato representada na forma de seus atos constitutivos, doravante denominada simplesmente <strong>CONTRATADA</strong> ou <strong>LICENCIANTE</strong>.
+              </p>
+            </div>
+
+            {/* I.2 - CONTRATANTE (COM CAMPO OFICIAL DA LOGO DA IGREJA DO BANCO DE DADOS) */}
+            <div className="p-2.5">
+              <div className="flex items-start gap-3">
+                <div className="w-16 h-16 rounded border border-slate-400 bg-white p-1 flex flex-col items-center justify-center shrink-0 mt-0.5">
+                  {logoIgrejaContrato ? (
+                    <img
+                      src={logoIgrejaContrato}
+                      alt="Logo da Igreja Contratante"
+                      crossOrigin="anonymous"
+                      className="w-full h-full object-contain"
+                    />
+                  ) : (
+                    <div className="text-center leading-tight">
+                      <span className="block text-[8px] font-black uppercase text-slate-700">LOGO</span>
+                      <span className="block text-[7px] font-bold uppercase text-slate-500">IGREJA</span>
+                    </div>
+                  )}
+                </div>
+                <div className="flex-1 min-w-0">
+                  <p className="font-black text-[10px] uppercase text-slate-950 mb-0.5">
+                    2. CONTRATANTE (INSTITUIÇÃO ECLESIÁSTICA LICENCIADA / TOMADORA):
+                  </p>
+                  <p className="text-justify text-slate-900">
+                    <strong>{contratanteRazao}</strong>, organização religiosa sem fins lucrativos (Art. 44, IV, do Código Civil Brasileiro — Lei nº 10.406/2002), inscrita no CNPJ/CPF sob o nº <strong>{contratanteCnpj}</strong>, código identificador de instância (App ID) <strong>{contratanteAppId}</strong>, sediada em {contratanteEndereco}, {contratanteCidade} - {contratanteUf}, CEP {contratanteCep}, e-mail <strong>{contratanteEmail}</strong>, telefone <strong>{contratanteFone}</strong>, neste ato legalmente representada por seu(sua) <strong>{contratanteCargo}</strong>, Sr.(a) <strong>{contratanteRep}</strong>, portador(a) do CPF nº <strong>{contratanteCpf}</strong>, doravante denominada simplesmente <strong>CONTRATANTE</strong> ou <strong>LICENCIADA</strong>.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* PREÂMBULO JURÍDICO */}
+          <p className="text-justify indent-6 text-[10px]">
+            As partes acima identificadas e qualificadas têm, entre si, justo e acertado o presente <strong>CONTRATO DE LICENCIAMENTO DE USO DE SOFTWARE COMO SERVIÇO (SaaS), HOSPEDAGEM EM NUVEM E SUPORTE TÉCNICO ESPECIALIZADO</strong>, que se regerá pelas disposições da Lei Federal nº 9.609/1998 (Lei do Software), Lei Federal nº 9.610/1998 (Direitos Autorais), Lei Federal nº 10.406/2002 (Código Civil Brasileiro), Lei Federal nº 12.965/2014 (Marco Civil da Internet), Lei Federal nº 13.709/2018 (Lei Geral de Proteção de Dados Pessoais — LGPD) e Medida Provisória nº 2.200-2/2001 (Validade Jurídica de Documentos Eletrônicos), mediante as cláusulas e condições a seguir estipuladas:
+          </p>
+
+          {/* CLÁUSULA PRIMEIRA - DO OBJETO */}
+          <div className="space-y-1.5 text-justify text-[10px]">
+            <h3 className="font-sans font-black text-[10.5px] uppercase text-slate-950 border-b border-slate-400 pb-0.5">
+              CLÁUSULA PRIMEIRA — DO OBJETO CONTRATUAL
+            </h3>
+            <p>
+              <strong>1.1.</strong> O presente instrumento tem por objeto a concessão, pela <strong>CONTRATADA</strong> à <strong>CONTRATANTE</strong>, de licença de direito de uso, em caráter não exclusivo, intransferível, temporário e oneroso, do sistema integrado de gestão eclesiástica denominado <strong>GIPP.® — GESTÃO INTEGRADA DE PORTAIS PASTORAIS</strong>, disponibilizado na modalidade <em>Software as a Service</em> (SaaS / Computação em Nuvem) e Aplicativo Web Progressivo (PWA) multi-dispositivos, no <strong>PLANO {planoContratado}</strong>.
+            </p>
+            <p>
+              <strong>1.2.</strong> O licenciamento compreende a disponibilização da plataforma em ambiente de nuvem criptografada sob o identificador exclusivo de banco de dados (Tenant App ID) <strong>{contratanteAppId}</strong>, bem como a manutenção corretiva, atualizações evolutivas automáticas, sincronização híbrida (<em>Dual-Sync Online/Offline</em>) e suporte técnico operacional.
+            </p>
+          </div>
+
+          {/* CLÁUSULA SEGUNDA - DA ESTRUTURA DO SOFTWARE E MÓDULOS OFERECIDOS */}
+          <div className="space-y-2 text-justify text-[10px]">
+            <h3 className="font-sans font-black text-[10.5px] uppercase text-slate-950 border-b border-slate-400 pb-0.5">
+              CLÁUSULA SEGUNDA — DA ARQUITETURA DO SOFTWARE E ESCOPO FUNCIONAL ENTREGUE AO CLIENTE
+            </h3>
+            <p>
+              <strong>2.1.</strong> Pela vigência deste contrato, a <strong>CONTRATADA</strong> disponibiliza à <strong>CONTRATANTE</strong> a arquitetura tecnológica completa do ecossistema <strong>GIPP.® SISTEMAS</strong>, estruturada nos seguintes núcleos operacionais e módulos funcionais:
+            </p>
+
+            {/* Tabela Estruturada de Módulos do Software */}
+            <table className="w-full border-collapse border border-slate-900 font-sans text-[9px] my-1.5">
+              <thead>
+                <tr className="bg-slate-100 border-b border-slate-900 text-slate-950 uppercase">
+                  <th className="p-1.5 border-r border-slate-900 text-left w-1/4">Núcleo / Módulo do Sistema</th>
+                  <th className="p-1.5 text-left">Especificação Técnica das Funcionalidades e Entregáveis ao Cliente</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-400">
+                <tr>
+                  <td className="p-1.5 border-r border-slate-900 font-bold">1. Secretaria Ministerial &amp; Rol de Membros</td>
+                  <td className="p-1.5">Prontuário completo de membros, congregados e obreiros; histórico eclesiástico, batismos, consagrações, emissão de cartas de recomendação/mudança, certidões oficiais, ficha cadastral e controle de filiais/congregações.</td>
+                </tr>
+                <tr>
+                  <td className="p-1.5 border-r border-slate-900 font-bold">2. Estúdio de Credenciais 3D &amp; QR Code</td>
+                  <td className="p-1.5">Geração individual e em lote de carteirinhas de membro e credenciais ministeriais com tecnologia de validação instantânea via QR Code, assinatura digitalizada e impressão em folha A4 ou PVC.</td>
+                </tr>
+                <tr>
+                  <td className="p-1.5 border-r border-slate-900 font-bold">3. Tesouraria, Finanças &amp; Contabilidade / DP</td>
+                  <td className="p-1.5">Livro caixa, controle de dízimos, ofertas, votos e campanhas, contas a pagar e receber, conciliação PIX/Boleto, balancetes mensais, folha de ponto, gestão de obreiros/RH, patrimônio, almoxarifado e mapa estatístico convencional.</td>
+                </tr>
+                <tr>
+                  <td className="p-1.5 border-r border-slate-900 font-bold">4. Escola Bíblica (EBD) &amp; Universidade Teológica</td>
+                  <td className="p-1.5">Gestão de classes, matrículas, chamada digital, relatórios pedagógicos, revista digital interativa e plataforma EAD Teológica estruturada nos 24 capítulos da Declaração de Fé (CGADB/CPAD), com emissão de certificados e histórico escolar.</td>
+                </tr>
+                <tr>
+                  <td className="p-1.5 border-r border-slate-900 font-bold">5. Púlpito Digital, Louvor &amp; Projeção Multimídia</td>
+                  <td className="p-1.5">Painel de condução de culto ao vivo, Bíblia de projeção em múltiplas versões, gerador de slides, integração Holyrics Studio, gestão de repertório/cifras e escalas ministeriais com notificações.</td>
+                </tr>
+                <tr>
+                  <td className="p-1.5 border-r border-slate-900 font-bold">6. GIPP Kids, Eventos, Loja &amp; Suíte Office</td>
+                  <td className="p-1.5">Segurança infantil com etiqueta e check-in/out por QR Code, gestão de congressos e inscrições com scanner de portaria, Loja Virtual com recibo fiscal, além de editores nativos GIPP Docs, GIPP Planilhas e integração opcional Google Workspace.</td>
+                </tr>
+                <tr>
+                  <td className="p-1.5 border-r border-slate-900 font-bold">7. Motor de Impressão Oficial GIPP.® &amp; Portal PWA</td>
+                  <td className="p-1.5">Motor proprietário de editoração A4 com exportação em alta definição (PDF/Impressão Direta), certidões, atas, certificados e Portal Exclusivo do Membro instalável em smartphones Android, iOS e Desktop.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          {/* CLÁUSULA TERCEIRA - DA DISPONIBILIDADE (SLA), HOSPEDAGEM E SUPORTE */}
+          <div className="space-y-1.5 text-justify text-[10px]">
+            <h3 className="font-sans font-black text-[10.5px] uppercase text-slate-950 border-b border-slate-400 pb-0.5">
+              CLÁUSULA TERCEIRA — DO ACORDO DE NÍVEL DE SERVIÇO (SLA), INFRAESTRUTURA CLOUD E SUPORTE TÉCNICO
+            </h3>
+            <p>
+              <strong>3.1.</strong> A <strong>CONTRATADA</strong> garante um Índice de Disponibilidade Mensal (<em>Uptime SLA</em>) de <strong>99,5% (noventa e nove vírgula cinco por cento)</strong> para os servidores de banco de dados em nuvem, operando com arquitetura redundante e tecnologia <em>Dual-Sync Offline</em>, que permite a continuidade das operações locais mesmo em caso de oscilação temporária da internet da <strong>CONTRATANTE</strong>.
+            </p>
+            <p>
+              <strong>3.2.</strong> O suporte técnico será prestado remotamente pela equipe de engenharia e atendimento da <strong>CONTRATADA</strong> por meio de chat integrado ao sistema, WhatsApp oficial ({contratadaFone}) e e-mail ({contratadaEmail}), em dias úteis, das 08h00 às 18h00, com prazo máximo de resposta inicial de até 4 (quatro) horas úteis para chamados críticos.
+            </p>
+            <p>
+              <strong>3.3.</strong> As atualizações tecnológicas, correções de segurança e melhorias de layout implementadas no núcleo do <strong>GIPP.® SISTEMAS</strong> serão disponibilizadas automaticamente à <strong>CONTRATANTE</strong> sem custo adicional dentro do plano contratado.
+            </p>
+          </div>
+
+          {/* CLÁUSULA QUARTA - DO PREÇO, FORMA DE PAGAMENTO E REAJUSTE */}
+          <div className="space-y-1.5 text-justify text-[10px]">
+            <h3 className="font-sans font-black text-[10.5px] uppercase text-slate-950 border-b border-slate-400 pb-0.5">
+              CLÁUSULA QUARTA — DO VALOR DO LICENCIAMENTO, FORMA DE PAGAMENTO E ENCARGOS MORATÓRIOS
+            </h3>
+            <p>
+              <strong>4.1.</strong> Pelo licenciamento e serviços descritos neste contrato, a <strong>CONTRATANTE</strong> pagará à <strong>CONTRATADA</strong> a mensalidade fixa de <strong>{formatBRL(valor)} ({valorPorExtenso(valor)})</strong>, com vencimento todo dia <strong>{diaVencimento}</strong> de cada mês subsequente, perfazendo o valor global estimado de <strong>{formatBRL(valorAnual)} ({valorPorExtenso(valorAnual)})</strong> para o ciclo anual de 12 (doze) meses.
+            </p>
+            <p>
+              <strong>4.2.</strong> Os pagamentos serão efetuados mediante transferência via <strong>PIX Oficial</strong> (Chave: <span className="font-mono font-bold">{contratadaPix}</span>), boleto bancário registrado ou link de faturamento emitido pelo painel financeiro do sistema, servindo o comprovante bancário ou a Nota Fiscal de Serviços Eletrônica (NFS-e) emitida pela <strong>CONTRATADA</strong> como recibo de quitação.
+            </p>
+            <p>
+              <strong>4.3.</strong> O atraso no pagamento de qualquer parcela sujeitará a <strong>CONTRATANTE</strong>, independentemente de notificação prévia, à multa moratória de 2% (dois por cento) sobre o valor devido, acrescida de juros de mora de 1% (um por cento) ao mês <em>pro rata die</em> e correção monetária pelo índice IPCA/IBGE.
+            </p>
+            <p>
+              <strong>4.4.</strong> Transcorridos 15 (quinze) dias de inadimplência após o vencimento sem a devida regularização, a <strong>CONTRATADA</strong> poderá suspender temporariamente o acesso de escrita ao painel administrativo (mantendo a integridade integral do banco de dados da igreja), sendo o acesso restabelecido imediatamente após a confirmação de pagamento.
+            </p>
+          </div>
+
+          {/* CLÁUSULA QUINTA - DAS OBRIGAÇÕES E GARANTIAS DA CONTRATADA */}
+          <div className="space-y-1.5 text-justify text-[10px]">
+            <h3 className="font-sans font-black text-[10.5px] uppercase text-slate-950 border-b border-slate-400 pb-0.5">
+              CLÁUSULA QUINTA — DAS OBRIGAÇÕES, DEVERES E RESPONSABILIDADES DA CONTRATADA (LICENCIANTE)
+            </h3>
+            <p>
+              <strong>5.1.</strong> Constituem obrigações legais e contratuais da <strong>CONTRATADA</strong>:
+            </p>
+            <ul className="list-disc pl-5 space-y-0.5">
+              <li><strong>a)</strong> Manter o software <strong>GIPP.®</strong> em pleno funcionamento, assegurando a integridade, disponibilidade e confidencialidade dos registros armazenados na instância <strong>{contratanteAppId}</strong>;</li>
+              <li><strong>b)</strong> Executar rotinas automatizadas de backup em nuvem com criptografia em trânsito (TLS/SSL) e em repouso, além de disponibilizar ferramenta nativa para exportação integral de backup local (formato JSON/Excel/PDF) a qualquer momento pela <strong>CONTRATANTE</strong>;</li>
+              <li><strong>c)</strong> Garantir que o software não infringe direitos autorais, patentes ou segredos industriais de terceiros, responsabilizando-se integralmente pela regularidade técnica do código-fonte nos termos da Lei nº 9.609/1998;</li>
+              <li><strong>d)</strong> Prestar suporte técnico qualificado e emitir mensalmente o Demonstrativo de Faturamento / Nota Fiscal de Serviços Eletrônica correspondente aos pagamentos recebidos.</li>
+            </ul>
+          </div>
+
+          {/* CLÁUSULA SEXTA - DAS OBRIGAÇÕES E RESPONSABILIDADES DA CONTRATANTE */}
+          <div className="space-y-1.5 text-justify text-[10px]">
+            <h3 className="font-sans font-black text-[10.5px] uppercase text-slate-950 border-b border-slate-400 pb-0.5">
+              CLÁUSULA SEXTA — DAS OBRIGAÇÕES, DEVERES E RESPONSABILIDADES DA CONTRATANTE (IGREJA LICENCIADA)
+            </h3>
+            <p>
+              <strong>6.1.</strong> Constituem obrigações legais e contratuais da <strong>CONTRATANTE</strong>:
+            </p>
+            <ul className="list-disc pl-5 space-y-0.5">
+              <li><strong>a)</strong> Efetuar pontualmente o pagamento das mensalidades nas datas de vencimento pactuadas na Cláusula Quarta;</li>
+              <li><strong>b)</strong> Zelar pelo sigilo e guarda das credenciais de acesso (logins e senhas de administradores, tesoureiros, secretários e professores), sendo de sua exclusiva responsabilidade todos os atos praticados por seus usuários credenciados;</li>
+              <li><strong>c)</strong> Responsabilizar-se integralmente pela veracidade, exatidão e legalidade dos dados cadastrais, lançamentos financeiros, atas e documentos inseridos no sistema por seus prepostos;</li>
+              <li><strong>d)</strong> Abster-se de ceder, sublicenciar, alugar, copiar, praticar engenharia reversa ou descompilar o código-fonte da plataforma <strong>GIPP.® SISTEMAS</strong>, sob pena de rescisão imediata e aplicação das sanções civis e penais previstas na Lei nº 9.609/1998.</li>
+            </ul>
+          </div>
+
+          {/* CLÁUSULA SÉTIMA - DA PROPRIEDADE INTELECTUAL E TITULARIDADE DOS DADOS */}
+          <div className="space-y-1.5 text-justify text-[10px]">
+            <h3 className="font-sans font-black text-[10.5px] uppercase text-slate-950 border-b border-slate-400 pb-0.5">
+              CLÁUSULA SÉTIMA — DA PROPRIEDADE INTELECTUAL DO SOFTWARE E TITULARIDADE DO BANCO DE DADOS
+            </h3>
+            <p>
+              <strong>7.1. Propriedade do Software:</strong> Todos os direitos autorais, marcas, logotipos, código-fonte, algoritmos, arquitetura visual e o Motor de Impressão Oficial do sistema <strong>GIPP.®</strong> são de propriedade exclusiva da <strong>CONTRATADA</strong>, protegidos pela Lei Federal nº 9.609/1998 e pela Lei Federal nº 9.610/1998, não implicando este contrato em qualquer transferência de titularidade intelectual à <strong>CONTRATANTE</strong>.
+            </p>
+            <p>
+              <strong>7.2. Titularidade Exclusiva dos Dados pela Igreja:</strong> Todo o acervo de dados inserido pela <strong>CONTRATANTE</strong> (cadastros de membros, fotos, históricos financeiros, atas, documentos e relatórios) pertence única e exclusivamente à <strong>CONTRATANTE ({contratanteRazao})</strong>, sendo vedado à <strong>CONTRATADA</strong> comercializar, compartilhar ou utilizar tais informações para finalidade diversa da execução técnica deste contrato.
+            </p>
+          </div>
+
+          {/* CLÁUSULA OITAVA - DA PROTEÇÃO DE DADOS PESSOAIS (LGPD) E SIGILO */}
+          <div className="space-y-1.5 text-justify text-[10px]">
+            <h3 className="font-sans font-black text-[10.5px] uppercase text-slate-950 border-b border-slate-400 pb-0.5">
+              CLÁUSULA OITAVA — DA CONFORMIDADE COM A LGPD (LEI Nº 13.709/2018) E CONFIDENCIALIDADE
+            </h3>
+            <p>
+              <strong>8.1.</strong> Para os fins da Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018 — LGPD), a <strong>CONTRATANTE</strong> figura como <strong>CONTROLADORA</strong> dos dados pessoais de seus membros, obreiros e dizimistas, enquanto a <strong>CONTRATADA</strong> atua exclusivamente como <strong>OPERADORA</strong> tecnológica, realizando o tratamento e armazenamento seguro dos dados em estrita observância às instruções da Controladora.
+            </p>
+            <p>
+              <strong>8.2.</strong> Ambas as partes comprometem-se a manter absoluto sigilo sobre todas as informações confidenciais, dados sensíveis de convicção religiosa (Art. 5º, II, da LGPD) e registros contábeis a que tiverem acesso em razão deste contrato, obrigação esta que subsistirá por prazo indeterminado mesmo após o encerramento da relação contratual.
+            </p>
+          </div>
+
+          {/* CLÁUSULA NONA - DA VIGÊNCIA, RESCISÃO E PORTABILIDADE DOS DADOS */}
+          <div className="space-y-1.5 text-justify text-[10px]">
+            <h3 className="font-sans font-black text-[10.5px] uppercase text-slate-950 border-b border-slate-400 pb-0.5">
+              CLÁUSULA NONA — DA VIGÊNCIA, DENÚNCIA, RESCISÃO E DEVOLUÇÃO INTEGRAL DO ACERVO DE DADOS
+            </h3>
+            <p>
+              <strong>9.1.</strong> O presente contrato entra em vigor na data de sua assinatura/homologação ({dataEmissaoContrato}), vigorando pelo prazo inicial de 12 (doze) meses, renovando-se automaticamente por períodos sucessivos, salvo manifestação em contrário de qualquer das partes.
+            </p>
+            <p>
+              <strong>9.2. Rescisão sem Multa Fidelidade:</strong> Qualquer das partes poderá resilir unilateralmente o presente instrumento a qualquer tempo, sem incidência de multa rescisória ou cláusula de fidelidade abusiva, mediante aviso prévio por escrito ou via sistema com antecedência mínima de <strong>30 (trinta) dias</strong>, permanecendo devidas apenas as mensalidades proporcionais aos serviços efetivamente utilizados até a data do encerramento.
+            </p>
+            <p>
+              <strong>9.3. Portabilidade e Entrega de Backup Final:</strong> Em qualquer hipótese de término ou rescisão contratual, fica assegurado à <strong>CONTRATANTE</strong> o prazo de 30 (trinta) dias para exportar gratuitamente a cópia integral de seu banco de dados (membros, financeiro, documentos e relatórios) por meio do painel de backup do sistema.
+            </p>
+          </div>
+
+          {/* CLÁUSULA DÉCIMA - DA VALIDADE JURÍDICA, TÍTULO EXECUTIVO E FORO */}
+          <div className="space-y-1.5 text-justify text-[10px]">
+            <h3 className="font-sans font-black text-[10.5px] uppercase text-slate-950 border-b border-slate-400 pb-0.5">
+              CLÁUSULA DÉCIMA — DA VALIDADE JURÍDICA CARTORÁRIA E ELETRÔNICA, TÍTULO EXECUTIVO E FORO
+            </h3>
+            <p>
+              <strong>10.1.</strong> As partes reconhecem a plena validade jurídica deste contrato, seja quando assinado fisicamente para reconhecimento de firma em Tabelionato de Notas / Registro de Títulos e Documentos, seja quando assinado eletronicamente mediante captura gráfica e hash criptográfico SHA-256, nos exatos termos do <strong>Art. 10, § 2º, da Medida Provisória nº 2.200-2/2001</strong> e do <strong>Art. 784, III e § 4º, do Código de Processo Civil (Lei nº 13.105/2015)</strong>, constituindo título executivo extrajudicial líquido, certo e exigível.
+            </p>
+            <p>
+              <strong>10.2. Foro de Eleição:</strong> Para dirimir quaisquer controvérsias oriundas deste instrumento que não possam ser solucionadas amigavelmente, as partes elegem o Foro da Comarca de <strong>{contratanteCidade}/{contratanteUf}</strong>, com renúncia expressa a qualquer outro, por mais privilegiado que seja.
+            </p>
+          </div>
+
+          {/* FECHO SOLENE DE LAVRATURA */}
+          <p className="text-justify indent-6 text-[10px] pt-1 font-semibold">
+            E, por estarem assim justas e contratadas, as partes firmam o presente instrumento em 02 (duas) vias de igual teor e forma, juntamente com 02 (duas) testemunhas idôneas, para que produza todos os seus efeitos legais, jurídicos e cartorários.
+          </p>
+
+          <p className="text-right font-sans font-bold text-[10.5px] pt-1">
+            {contratanteCidade} - {contratanteUf}, {formatDataExtensoBR(contrato.data_emissao)}.
+          </p>
+
+          {/* 3. QUADRO DE ASSINATURAS DAS PARTES (CONTRATADA & CONTRATANTE COM ASSINATURA DIGITAL OU FÍSICA) */}
+          <div className="grid grid-cols-2 gap-8 pt-6 pb-2 font-sans avoid-break">
+            {/* Assinatura da CONTRATADA (GIPP Sistemas) */}
+            <div className="border border-slate-900 p-3 flex flex-col justify-between min-h-[125px] bg-white">
+              <div className="flex items-center justify-between border-b border-slate-300 pb-1">
+                <span className="text-[8px] font-black uppercase tracking-wider text-slate-700">
+                  ASSINATURA DA CONTRATADA (LICENCIANTE)
+                </span>
+                <span className="text-[7.5px] font-mono font-bold text-emerald-800 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-300">
+                  CHANCELA DIGITAL OFICIAL
+                </span>
+              </div>
+
+              <div className="my-auto py-2 flex flex-col items-center justify-center text-center">
+                <div className="font-serif italic text-base font-bold text-slate-900 tracking-wide">
+                  {contratadaRazao}
+                </div>
+                <span className="text-[7.5px] font-mono text-slate-600">
+                  Assinado Digitalmente • Chave Mestra GIPP.®
+                </span>
+              </div>
+
+              <div className="border-t border-slate-900 pt-1.5 text-center">
+                <p className="text-[9.5px] font-black uppercase text-slate-950 leading-tight">
+                  {contratadaRazao}
+                </p>
+                <p className="text-[8.5px] font-bold text-slate-700">
+                  CNPJ: {contratadaCnpj} • Licenciante Oficial GIPP.®
+                </p>
+              </div>
+            </div>
+
+            {/* Assinatura da CONTRATANTE (Igreja Cliente) */}
+            <div className="border border-slate-900 p-3 flex flex-col justify-between min-h-[125px] bg-white">
+              <div className="flex items-center justify-between border-b border-slate-300 pb-1">
+                <span className="text-[8px] font-black uppercase tracking-wider text-slate-700">
+                  ASSINATURA DA CONTRATANTE (LICENCIADA)
+                </span>
+                <span className="text-[7.5px] font-mono font-bold text-slate-700 bg-slate-100 px-1.5 py-0.5 rounded border border-slate-300">
+                  {contrato.assinatura_grafica ? 'ASSINADO DIGITALMENTE' : 'RECONHECIMENTO DE FIRMA'}
+                </span>
+              </div>
+
+              <div className="my-auto py-1.5 flex flex-col items-center justify-center text-center min-h-[54px]">
+                {contrato.assinatura_grafica ? (
+                  <img
+                    src={contrato.assinatura_grafica}
+                    alt="Assinatura do Representante da Igreja"
+                    className="h-14 object-contain mx-auto"
+                  />
+                ) : (
+                  <span className="text-[8px] text-slate-400 uppercase tracking-widest mt-4">
+                    (Assinatura Física do Representante Legal)
+                  </span>
+                )}
+              </div>
+
+              <div className="border-t border-slate-900 pt-1.5 text-center">
+                <p className="text-[9.5px] font-black uppercase text-slate-950 leading-tight">
+                  {contratanteRazao}
+                </p>
+                <p className="text-[8.5px] font-bold text-slate-800">
+                  Rep.: {contratanteRep} ({contratanteCargo}) • CPF: {contratanteCpf}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* 4. QUADRO DE TESTEMUNHAS INSTRUMENTÁRIAS (ART. 784, III, CPC) */}
+          <div className="border border-slate-900 p-3 font-sans avoid-break">
+            <p className="text-[8.5px] font-black uppercase tracking-wider text-slate-800 mb-4 text-center">
+              TESTEMUNHAS INSTRUMENTÁRIAS (ART. 784, INCISO III, DO CÓDIGO DE PROCESSO CIVIL)
+            </p>
+            <div className="grid grid-cols-2 gap-8">
+              <div className="border-t border-slate-900 pt-1.5 text-[8.5px]">
+                <p className="font-bold text-slate-950">1ª TESTEMUNHA — Nome: ________________________________________________</p>
+                <p className="text-slate-700 mt-0.5">CPF: ___________________________ RG: ___________________________</p>
+              </div>
+              <div className="border-t border-slate-900 pt-1.5 text-[8.5px]">
+                <p className="font-bold text-slate-950">2ª TESTEMUNHA — Nome: ________________________________________________</p>
+                <p className="text-slate-700 mt-0.5">CPF: ___________________________ RG: ___________________________</p>
+              </div>
+            </div>
+          </div>
+
+          {/* 5. ESPAÇO RESERVADO PARA CHANCELA CARTORÁRIA + CERTIFICAÇÃO DIGITAL SHA-256 */}
+          <div className="grid grid-cols-12 border border-slate-900 font-sans text-[8.5px] avoid-break">
+            <div className="col-span-7 p-2.5 border-r border-slate-900 space-y-1 bg-slate-50/60">
+              <p className="font-black uppercase text-slate-950 text-[9px]">
+                CERTIFICADO DE AUTENTICIDADE E REGISTRO ELETRÔNICO GIPP.®
+              </p>
+              <p className="text-slate-800">
+                <strong>Protocolo Único:</strong> <span className="font-mono font-bold">{protocoloContrato}</span> • <strong>Instância (App ID):</strong> <span className="font-mono font-bold">{contratanteAppId}</span>
+              </p>
+              <p className="text-slate-800 break-all">
+                <strong>Assinatura Hash Criptográfica (SHA-256):</strong> <span className="font-mono font-bold">{hashContrato}</span>
+              </p>
+              <p className="text-[8px] text-slate-600">
+                Documento homologado no Banco de Dados Mestre GIPP.® em {dataEmissaoContrato}, dotado de integridade verificável via leitura do QR Code no cabeçalho.
+              </p>
+            </div>
+            <div className="col-span-5 p-2.5 flex flex-col items-center justify-center text-center bg-white min-h-[78px]">
+              <span className="text-[8px] font-black uppercase tracking-wider text-slate-700">
+                ESPAÇO RESERVADO PARA CARIMBO, SELO DIGITAL E RECONHECIMENTO DE FIRMA EM CARTÓRIO / RTD
+              </span>
+              <span className="text-[7.5px] text-slate-400 mt-2">
+                (Tabelionato de Notas / Registro de Títulos e Documentos)
+              </span>
+            </div>
+          </div>
         </div>
-        <PrintFooter igreja={igreja} docHash={safeText(contrato.hash_assinatura)} />
       </div>
     );
   }

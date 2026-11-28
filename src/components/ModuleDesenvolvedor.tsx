@@ -1387,7 +1387,7 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
         // Procura o valor no banco atual. Se não existir usa os valores padrões definidos no state.
         const valor = planosValores[p] || defaultValores[p] || 197;
         
-        // Atribui os dados completos ao sistema de impressão global (Prestador GIPP + Tomador Igreja)
+        // Atribui os dados completos ao sistema de impressão global (Prestador GIPP + Tomador Igreja + Logos do Banco)
         setPrintData({ 
             tenant: t, 
             valor, 
@@ -1401,6 +1401,8 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                 chave_pix: data?.saas_chave_pix || db?.igreja?.saas_chave_pix,
                 nome_sistema: data?.saas_nome_sistema || db?.igreja?.saas_nome_sistema,
                 versao_sistema: data?.saas_versao_sistema || db?.igreja?.saas_versao_sistema,
+                icone_sistema: data?.icone_sistema || db?.igreja?.icone_sistema || data?.saas_dev_imagem || db?.igreja?.saas_dev_imagem || '',
+                logo_igreja: t?.logo || t?.logo_url || db?.igreja?.logo || db?.igreja?.logo_url || data?.logo || '',
             }
         });
         setPrintMode('nf_servico');
@@ -1605,7 +1607,19 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
             tenant: selectedTenantContrato,
             valor: contratoForm.valor,
             igreja: db.igreja,
-            contrato: contratoPayload
+            contrato: contratoPayload,
+            prestador: data?.prestador_servico || db?.igreja?.prestador_servico || {},
+            saasConfig: {
+                nome_desenvolvedor: data?.saas_nome_desenvolvedor || db?.igreja?.saas_nome_desenvolvedor,
+                email: data?.saas_email || db?.igreja?.saas_email,
+                whatsapp: data?.saas_whatsapp || db?.igreja?.saas_whatsapp,
+                site: data?.saas_site || db?.igreja?.saas_site,
+                chave_pix: data?.saas_chave_pix || db?.igreja?.saas_chave_pix,
+                nome_sistema: data?.saas_nome_sistema || db?.igreja?.saas_nome_sistema,
+                versao_sistema: data?.saas_versao_sistema || db?.igreja?.saas_versao_sistema,
+                icone_sistema: data?.icone_sistema || db?.igreja?.icone_sistema || data?.saas_dev_imagem || db?.igreja?.saas_dev_imagem || '',
+                logo_igreja: selectedTenantContrato?.logo || selectedTenantContrato?.logo_url || db?.igreja?.logo || db?.igreja?.logo_url || data?.logo || '',
+            }
         });
         setPrintMode('contrato_saas');
         setPreviewOpen(true);
@@ -6231,13 +6245,13 @@ Agende uma demonstração gratuita agora mesmo!
                             </div>
 
                             {/* PREVIEW DE TERMOS E CLAUSULAS */}
-                            <div className="bg-slate-900 text-white p-4 rounded-2xl space-y-2 text-xs max-h-48 overflow-y-auto font-mono leading-relaxed border border-slate-800">
-                                <p className="text-[10px] font-bold text-indigo-400 uppercase tracking-widest border-b border-slate-800 pb-1">Resumo das Cláusulas do Contrato Oficial (SaaS GIPP)</p>
-                                <p><strong>1. Objeto:</strong> Licenciamento não exclusivo de uso do sistema GIPP no plano {contratoForm.plano.toUpperCase()}.</p>
-                                <p><strong>2. Valor:</strong> R$ {parseFloat(contratoForm.valor || 0).toFixed(2)} / mês com vencimento no dia {contratoForm.vencimentoDia}.</p>
-                                <p><strong>3. Suporte & SLA:</strong> Garantia de 99% de disponibilidade e suporte técnico via canais oficiais em horário comercial.</p>
-                                <p><strong>4. Segurança e LGPD:</strong> Proteção de dados e conformidade total com a Lei nº 13.709/2018.</p>
-                                <p><strong>5. Assinatura Eletrônica:</strong> Homologado digitalmente com protocolo único de validação criptográfica.</p>
+                            <div className="bg-slate-900 text-white p-4 rounded-2xl space-y-2 text-xs max-h-52 overflow-y-auto font-mono leading-relaxed border border-slate-800">
+                                <p className="text-[10px] font-bold text-indigo-400 uppercase tracking-widest border-b border-slate-800 pb-1">Sumário das Cláusulas do Instrumento Particular Oficial (Padrão Cartorário)</p>
+                                <p><strong>Cláusula 1ª e 2ª (Objeto e Arquitetura):</strong> Licenciamento SaaS não exclusivo do Ecossistema GIPP.® no plano {contratoForm.plano.toUpperCase()} com descrição integral dos módulos (Secretaria, Tesouraria/DP, EBD, Universidade Teológica CGADB/CPAD, Púlpito/Projeção, GIPP Kids, Loja, Eventos, GIPP Docs/Planilhas e Motor de Impressão).</p>
+                                <p><strong>Cláusula 3ª e 4ª (SLA, Nuvem e Preço):</strong> Disponibilidade 99,5% (Cloud + Dual-Sync Offline) • Mensalidade de R$ {parseFloat(contratoForm.valor || 0).toFixed(2)} com vencimento todo dia {contratoForm.vencimentoDia}.</p>
+                                <p><strong>Cláusula 5ª e 6ª (Obrigações Bilaterais):</strong> Direitos, deveres e garantias técnicas e jurídicas da CONTRATADA e da CONTRATANTE.</p>
+                                <p><strong>Cláusula 7ª e 8ª (Propriedade Intelectual e LGPD):</strong> Lei do Software (9.609/98), titularidade exclusiva do banco pela Igreja e proteção de dados (Lei 13.709/18).</p>
+                                <p><strong>Cláusula 9ª a 12ª (Vigência, Rescisão, Validade MP 2.200-2/01 e Foro):</strong> Assinatura física/eletrônica com hash SHA-256, quadro de testemunhas e selo para reconhecimento de firma em Cartório.</p>
                             </div>
 
                             {/* HOMOLOGAÇÃO E CHECKBOX */}
