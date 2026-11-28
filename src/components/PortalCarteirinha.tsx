@@ -476,20 +476,19 @@ export const PortalCarteirinha: React.FC<PortalCarteirinhaProps> = ({ user, igre
               {/* Institutional Header */}
               <div className="flex flex-col items-center text-center pb-4 border-b border-white/10">
                 <div className="relative mb-2">
-                  {igreja?.logo ? (
-                    <CachedImage 
-                      src={igreja.logo} 
-                      cacheKey="church_logo_main"
-                      mediaType="logo"
-                      priority
-                      alt="Logo da Igreja" 
-                      className="h-16 w-16 object-contain bg-white rounded-2xl p-1.5 shadow-xl border border-amber-400/40"
-                    />
-                  ) : (
-                    <div className="w-16 h-16 bg-white/10 rounded-2xl flex items-center justify-center backdrop-blur-md border border-white/20 shadow-xl">
-                      <Building2 size={32} className="text-amber-400" />
-                    </div>
-                  )}
+                  <CachedImage 
+                    src={igreja?.logo} 
+                    cacheKey="church_logo_main"
+                    mediaType="logo"
+                    priority
+                    alt="Logo da Igreja" 
+                    className="h-16 w-16 object-contain bg-white rounded-2xl p-1.5 shadow-xl border border-amber-400/40"
+                    fallback={
+                      <div className="w-16 h-16 bg-white/10 rounded-2xl flex items-center justify-center backdrop-blur-md border border-white/20 shadow-xl">
+                        <Building2 size={32} className="text-amber-400" />
+                      </div>
+                    }
+                  />
                   <div className="absolute -bottom-1 -right-1 bg-amber-500 text-slate-950 rounded-full p-1 shadow-md">
                     <ShieldCheck size={12} />
                   </div>
@@ -509,21 +508,20 @@ export const PortalCarteirinha: React.FC<PortalCarteirinhaProps> = ({ user, igre
               <div className="flex gap-4 my-auto items-center">
                 {/* Member Photo */}
                 <div className="w-28 h-36 bg-slate-900 rounded-2xl overflow-hidden border-2 border-amber-400 shadow-2xl shrink-0 relative group/photo">
-                  {user?.foto ? (
-                    <CachedImage 
-                      src={user.foto} 
-                      cacheKey={`user_${user?.id || 'current'}_foto`}
-                      mediaType="avatar"
-                      priority
-                      alt={user?.nome} 
-                      className="w-full h-full object-cover"
-                    />
-                  ) : (
-                    <div className="w-full h-full flex flex-col items-center justify-center text-slate-500 bg-slate-800">
-                      <User size={48} className="text-slate-400 mb-1" />
-                      <span className="text-[9px] font-bold text-slate-400">Sem Foto</span>
-                    </div>
-                  )}
+                  <CachedImage 
+                    src={user?.foto || user?.fotoUrl} 
+                    cacheKey={`user_${user?.id || 'current'}_foto`}
+                    mediaType="avatar"
+                    priority
+                    alt={user?.nome} 
+                    className="w-full h-full object-cover"
+                    fallback={
+                      <div className="w-full h-full flex flex-col items-center justify-center text-slate-500 bg-slate-800">
+                        <User size={48} className="text-slate-400 mb-1" />
+                        <span className="text-[9px] font-bold text-slate-400">Sem Foto</span>
+                      </div>
+                    }
+                  />
                   <div className="absolute top-1 left-1 bg-slate-950/80 px-1.5 py-0.5 rounded text-[7px] font-bold text-amber-400 uppercase tracking-widest border border-amber-400/30">
                     Ativo
                   </div>

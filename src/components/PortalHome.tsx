@@ -465,11 +465,15 @@ const PortalHome = ({ user, db, setView }) => {
                 {/* FOTO DO USUÁRIO AMPLIADA À ESQUERDA PARA MELHOR EXPOSIÇÃO */}
                 <div className="relative z-10 shrink-0 flex items-center justify-center p-0.5">
                     <div className="w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32 rounded-full border-2 border-emerald-400/80 overflow-hidden bg-slate-800 flex items-center justify-center shadow-lg relative group/foto shrink-0 ring-4 ring-emerald-500/15">
-                        {currentUser.foto ? (
-                            <CachedImage src={currentUser.foto} cacheKey={`user_${currentUser.id || 'current'}_foto`} className="w-full h-full object-cover"/>
-                        ) : (
-                            <User size={48} className="text-slate-400"/>
-                        )}
+                        <CachedImage
+                            src={currentUser.foto || currentUser.fotoUrl}
+                            cacheKey={`user_${currentUser.id || 'current'}_foto`}
+                            mediaType="avatar"
+                            priority
+                            alt={currentUser.nome || 'Membro'}
+                            className="w-full h-full object-cover"
+                            fallback={<User size={48} className="text-slate-400"/>}
+                        />
                         <button onClick={() => setView('portal_perfil')} className="absolute inset-0 bg-slate-950/65 flex flex-col items-center justify-center opacity-0 group-hover/foto:opacity-100 transition-opacity cursor-pointer">
                             <Camera size={20} className="text-white mb-0.5"/>
                             <span className="text-[9px] font-bold uppercase tracking-wider text-white">Editar</span>

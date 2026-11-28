@@ -2722,17 +2722,17 @@ function HeavenlyVictoryCutscene({
         className="w-full h-full object-contain block absolute inset-0"
       />
 
-      {/* CABEÇALHO CINEMATOGRÁFICO DECORATIVO */}
-      <div className="relative z-10 p-4 md:p-6 flex items-center justify-between bg-gradient-to-b from-slate-950/85 via-slate-950/40 to-transparent">
+      {/* CABEÇALHO CINEMATOGRÁFICO DECORATIVO (FUNDO TRANSPARENTE) */}
+      <div className="relative z-10 p-4 md:p-6 flex items-center justify-between bg-gradient-to-b from-slate-950/40 via-transparent to-transparent">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-2xl bg-amber-400/20 border border-amber-400/40 text-amber-300 flex items-center justify-center shadow-lg shadow-amber-500/20">
             <Crown size={22} className="animate-pulse" />
           </div>
           <div>
-            <span className="text-[10px] md:text-xs font-black uppercase tracking-widest text-amber-400 drop-shadow">
+            <span className="text-[10px] md:text-xs font-black uppercase tracking-widest text-amber-400 drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]">
               FILME DA VITÓRIA ETERNA · O RESGATE CONSUMADO
             </span>
-            <h2 className="text-sm md:text-lg font-black text-white tracking-wide leading-none mt-0.5">
+            <h2 className="text-sm md:text-lg font-black text-white tracking-wide leading-none mt-0.5 drop-shadow-[0_2px_6px_rgba(0,0,0,0.95)]">
               Jesus Cristo Recebe os Redimidos nos Céus
             </h2>
           </div>
@@ -2741,14 +2741,14 @@ function HeavenlyVictoryCutscene({
         <div className="flex items-center gap-2">
           <button
             onClick={toggleAudio}
-            className="p-2.5 rounded-xl bg-slate-900/80 hover:bg-slate-800 text-amber-300 border border-amber-400/30 cursor-pointer shadow-md"
+            className="p-2.5 rounded-xl bg-slate-950/35 hover:bg-slate-900/60 text-amber-300 border border-amber-400/40 cursor-pointer shadow-md backdrop-blur-[2px]"
             title={muted ? 'Ativar Harpa Celestial' : 'Silenciar'}
           >
             {muted ? <VolumeX size={16} /> : <Volume2 size={16} />}
           </button>
           <button
             onClick={() => setReplayKey(k => k + 1)}
-            className="px-3 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-400/40 text-xs font-black flex items-center gap-1.5 cursor-pointer shadow-md"
+            className="px-3 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 text-amber-200 border border-amber-400/50 text-xs font-black flex items-center gap-1.5 cursor-pointer shadow-md backdrop-blur-[2px]"
             title="Assistir à cena celestial novamente"
           >
             <RotateCcw size={13} /> Assistir Novamente
@@ -2756,38 +2756,38 @@ function HeavenlyVictoryCutscene({
         </div>
       </div>
 
-      {/* PLACA DA PROMESSA SAGRADA E CONTROLES FINAIS */}
-      <div className="relative z-10 p-4 md:p-6 bg-gradient-to-t from-slate-950/95 via-slate-950/85 to-transparent flex flex-col items-center max-w-4xl mx-auto w-full text-center space-y-3">
-        {/* FRASE SOLICITADA PELO USUÁRIO EM DESTAQUE COM MOLDURA DOURADA */}
-        <div className="p-4 md:p-5 rounded-2xl bg-slate-950/80 border-2 border-amber-400/70 backdrop-blur-md shadow-2xl shadow-amber-500/20 w-full max-w-3xl">
-          <div className="flex items-center justify-center gap-2 mb-1.5">
-            <Sparkles size={16} className="text-amber-400 animate-spin" />
-            <span className="text-[10px] font-black uppercase tracking-widest text-amber-300">
+      {/* PLACA DA PROMESSA SAGRADA E CONTROLES FINAIS (FUNDO TRANSPARENTE PARA EXIBIR A ANIMAÇÃO) */}
+      <div className="relative z-10 p-3 md:p-5 bg-transparent flex flex-col items-center max-w-4xl mx-auto w-full text-center space-y-2.5">
+        {/* FRASE SOLICITADA PELO USUÁRIO EM DESTAQUE COM MOLDURA DOURADA E FUNDO TRANSPARENTE */}
+        <div className="p-3.5 md:p-4 rounded-2xl bg-slate-950/15 border-2 border-amber-400/65 shadow-xl shadow-black/30 w-full max-w-3xl">
+          <div className="flex items-center justify-center gap-2 mb-1">
+            <Sparkles size={16} className="text-amber-400 animate-spin drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]" />
+            <span className="text-[10px] font-black uppercase tracking-widest text-amber-300 drop-shadow-[0_2px_6px_rgba(0,0,0,0.95)]">
               A PROMESSA ETERNA AO VENCEDOR
             </span>
-            <Sparkles size={16} className="text-amber-400 animate-spin" />
+            <Sparkles size={16} className="text-amber-400 animate-spin drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]" />
           </div>
-          <h3 className="text-base sm:text-xl md:text-2xl font-black text-amber-300 tracking-wide font-serif leading-snug drop-shadow-lg">
+          <h3 className="text-base sm:text-xl md:text-2xl font-black text-amber-300 tracking-wide font-serif leading-snug drop-shadow-[0_2px_8px_rgba(0,0,0,0.98)]">
             “Aquele que perseverar até o fim, receberá o seu galardão e herdará os céus.”
           </h3>
-          <p className="text-[11px] md:text-xs text-amber-100/90 font-medium italic mt-2">
+          <p className="text-[11px] md:text-xs text-white font-semibold italic mt-1.5 drop-shadow-[0_2px_6px_rgba(0,0,0,0.98)]">
             “Ao que vencer, dar-lhe-ei que se assente comigo no meu trono; assim como eu venci e me assentei com meu Pai no seu trono.” (Apocalipse 3:21 · Mateus 24:13 · Apocalipse 2:10)
           </p>
         </div>
 
-        {/* ESTATÍSTICAS DO GALARDÃO */}
-        <div className="flex flex-wrap items-center justify-center gap-4 text-xs font-mono">
-          <div className="bg-slate-900/80 px-4 py-1.5 rounded-xl border border-sky-400/40 flex items-center gap-2">
+        {/* ESTATÍSTICAS DO GALARDÃO COM FUNDO TRANSPARENTE */}
+        <div className="flex flex-wrap items-center justify-center gap-3 text-xs font-mono">
+          <div className="bg-slate-950/25 px-3.5 py-1.5 rounded-xl border border-sky-400/50 flex items-center gap-2 drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]">
             <Users size={14} className="text-sky-400" />
-            <span className="text-slate-300">Almas Entrando no Céu:</span>
+            <span className="text-white font-semibold">Almas Entrando no Céu:</span>
             <strong className="text-sky-300 text-sm">{totalSouls}</strong>
           </div>
-          <div className="bg-slate-900/80 px-4 py-1.5 rounded-xl border border-amber-400/40 flex items-center gap-2">
+          <div className="bg-slate-950/25 px-3.5 py-1.5 rounded-xl border border-amber-400/50 flex items-center gap-2 drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]">
             <Trophy size={14} className="text-amber-400" />
-            <span className="text-slate-300">Galardão Conquistado:</span>
+            <span className="text-white font-semibold">Galardão Conquistado:</span>
             <strong className="text-amber-300 text-sm">{score.toLocaleString('pt-BR')} Pts</strong>
           </div>
-          <div className="bg-slate-900/80 px-4 py-1.5 rounded-xl border border-emerald-400/40 flex items-center gap-2">
+          <div className="bg-slate-950/25 px-3.5 py-1.5 rounded-xl border border-emerald-400/50 flex items-center gap-2 drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]">
             <Crown size={14} className="text-emerald-400" />
             <span className="text-emerald-300 font-bold uppercase">Coroa da Vida Concedida</span>
           </div>

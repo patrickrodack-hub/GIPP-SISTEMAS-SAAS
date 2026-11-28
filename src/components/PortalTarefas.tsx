@@ -13,9 +13,20 @@ import { collection, doc, onSnapshot, getDocs, query, setDoc } from "firebase/fi
 import { ChurchContext } from "../context/ChurchContext";
 import { Button, formatDateLocal, getTodayDate, playNotificationSound } from "../utils/sharedHelpers";
 import { showSafeNotification } from "../utils/safeNotification";
+import { CachedImage } from "./CachedImage";
 
 const PortalTarefas = ({ user, db }) => {
     const { setDoc, doc, dbFirestore, appId, addToast, setPrintMode, setPrintData, setPreviewOpen } = useContext(ChurchContext);
+
+    const membrosLookup = useMemo(() => {
+        const byId = new Map<string, any>();
+        const byName = new Map<string, any>();
+        (db?.membros || []).forEach((m: any) => {
+            if (m?.id) byId.set(m.id, m);
+            if (m?.nome) byName.set(String(m.nome).trim().toLowerCase(), m);
+        });
+        return { byId, byName };
+    }, [db?.membros]);
     
     const [activeAlarms, setActiveAlarms] = useState<any[]>(() => {
         try {
@@ -1164,20 +1175,34 @@ const PortalTarefas = ({ user, db }) => {
                                                                 <div className="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/60 dark:border-slate-800 shadow-2xs">
                                                                     <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2">Equipe Escalada ({t.equipe?.length || 0})</p>
                                                                     <div className="space-y-1.5 max-h-[160px] overflow-y-auto no-scrollbar">
-                                                                        {(t.equipe || []).map((m, idx) => (
-                                                                            <div key={idx} className="flex items-center justify-between p-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
-                                                                                <div className="flex items-center gap-2">
-                                                                                    <div className="w-6 h-6 rounded-full bg-indigo-100 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300 font-black text-[9px] flex items-center justify-center uppercase">{m.nome?.charAt(0)}</div>
-                                                                                    <div>
-                                                                                        <p className="text-xs font-bold text-slate-700 dark:text-slate-200">{m.nome}</p>
-                                                                                        <p className="text-[9px] text-slate-400 uppercase font-semibold">{m.funcao_escala || 'Membro'}</p>
+                                                                        {(t.equipe || []).map((m, idx) => {
+                                                                            const matchedMember = (m.id && membrosLookup.byId.get(m.id)) || (m.nome && membrosLookup.byName.get(String(m.nome).trim().toLowerCase()));
+                                                                            const memberId = m.id || matchedMember?.id;
+                                                                            const memberPhoto = m.foto || m.fotoUrl || matchedMember?.foto || matchedMember?.fotoUrl;
+                                                                            return (
+                                                                                <div key={idx} className="flex items-center justify-between p-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
+                                                                                    <div className="flex items-center gap-2">
+                                                                                        <div className="w-7 h-7 rounded-full overflow-hidden bg-indigo-100 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300 font-black text-[10px] flex items-center justify-center uppercase shrink-0 border border-indigo-200/60 dark:border-indigo-800">
+                                                                                            <CachedImage
+                                                                                                src={memberPhoto}
+                                                                                                cacheKey={memberId ? `user_${memberId}_foto` : undefined}
+                                                                                                mediaType="avatar"
+                                                                                                className="w-full h-full object-cover"
+                                                                                                alt={m.nome || 'Membro'}
+                                                                                                fallback={<span>{m.nome?.charAt(0)}</span>}
+                                                                                            />
+                                                                                        </div>
+                                                                                        <div>
+                                                                                            <p className="text-xs font-bold text-slate-700 dark:text-slate-200">{m.nome}</p>
+                                                                                            <p className="text-[9px] text-slate-400 uppercase font-semibold">{m.funcao_escala || 'Membro'}</p>
+                                                                                        </div>
                                                                                     </div>
+                                                                                    <span className={`text-[9px] font-black uppercase px-1.5 py-0.5 rounded ${m.status_presenca === 'confirmado' ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400' : m.status_presenca === 'recusado' ? 'bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400' : 'bg-slate-100 dark:bg-slate-800 text-slate-400'}`}>
+                                                                                        {m.status_presenca || 'Pendente'}
+                                                                                    </span>
                                                                                 </div>
-                                                                                <span className={`text-[9px] font-black uppercase px-1.5 py-0.5 rounded ${m.status_presenca === 'confirmado' ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400' : m.status_presenca === 'recusado' ? 'bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400' : 'bg-slate-100 dark:bg-slate-800 text-slate-400'}`}>
-                                                                                    {m.status_presenca || 'Pendente'}
-                                                                                </span>
-                                                                            </div>
-                                                                        ))}
+                                                                            );
+                                                                        })}
                                                                     </div>
                                                                 </div>
                                                             </div>

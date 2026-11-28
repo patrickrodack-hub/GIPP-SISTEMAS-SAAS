@@ -1,14 +1,32 @@
-import React, { useState, useContext } from "react";
+import React, { useState, useContext, useMemo } from "react";
 import { Heart, MessageCircle, Send, Trash2, Clock, User, Sparkles, RefreshCw, MessageSquare, AlertCircle, Loader2, Send as SendIcon } from "lucide-react";
 import { ChurchContext } from "../context/ChurchContext";
 import { Button, formatDateLocal } from "../utils/sharedHelpers";
+import { CachedImage } from "./CachedImage";
 
 const PortalMural = ({ user, db }) => {
     const { addToast, dbFirestore, appId, collection, addDoc, setDoc, doc, deleteDoc, setConfirmDialog } = useContext(ChurchContext);
     const [novoPost, setNovoPost] = useState('');
     const [isSaving, setIsSaving] = useState(false);
 
-    const posts = (db.mural || []).sort((a, b) => new Date(b.data || 0).getTime() - new Date(a.data || 0).getTime());
+    // Mapa memoizado O(1) para localizar instantaneamente a foto e ID de qualquer membro da igreja
+    const membrosLookup = useMemo(() => {
+        const byId = new Map<string, any>();
+        const byName = new Map<string, any>();
+        (db?.membros || []).forEach((m: any) => {
+            if (!m) return;
+            if (m.id) byId.set(m.id, m);
+            if (m.nome) byName.set(String(m.nome).toLowerCase().trim(), m);
+        });
+        return { byId, byName };
+    }, [db?.membros]);
+
+    const currentMember = (user?.id && membrosLookup.byId.get(user.id)) || user;
+    const currentMemberPhoto = currentMember?.foto || currentMember?.fotoUrl || user?.foto || user?.fotoUrl || null;
+
+    const posts = useMemo(() => {
+        return [...(db.mural || [])].sort((a, b) => new Date(b.data || 0).getTime() - new Date(a.data || 0).getTime());
+    }, [db.mural]);
 
     const handlePost = async () => {
         if (!novoPost.trim()) return addToast("Escreva algo antes de publicar.", "warning");
@@ -19,7 +37,7 @@ const PortalMural = ({ user, db }) => {
                 texto: novoPost,
                 autor_id: user?.id || 'membro_anonimo',
                 autor_nome: user?.nome || 'Membro do Portal',
-                autor_foto: user?.foto || null,
+                autor_foto: currentMemberPhoto || null,
                 data: new Date().toISOString(),
                 oradores: [] 
             };
@@ -78,7 +96,15 @@ const PortalMural = ({ user, db }) => {
             <div className="bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-2xl shadow-xs border border-slate-200/80 dark:border-slate-800">
                 <div className="flex gap-4">
                     <div className="w-10 h-10 bg-slate-100 dark:bg-slate-800 rounded-full flex items-center justify-center font-bold text-slate-600 dark:text-slate-300 shrink-0 overflow-hidden border border-slate-200 dark:border-slate-700">
-                        {user?.foto ? <img src={user.foto} className="w-full h-full object-cover" referrerPolicy="no-referrer" alt={user?.nome || 'Membro'} /> : (user?.nome ? user.nome.charAt(0) : '?')}
+                        <CachedImage
+                            src={currentMemberPhoto}
+                            cacheKey={`user_${user?.id || 'current'}_foto`}
+                            mediaType="avatar"
+                            priority
+                            className="w-full h-full object-cover"
+                            alt={user?.nome || 'Membro'}
+                            fallback={<span>{user?.nome ? user.nome.charAt(0) : '?'}</span>}
+                        />
                     </div>
                     <div className="flex-1 min-w-0">
                         <textarea 
@@ -101,6 +127,11 @@ const PortalMural = ({ user, db }) => {
                     {posts.map(post => {
                         const oradores = post.oradores || [];
                         const isPraying = user?.id ? oradores.includes(user.id) : false;
+                        const matchedAuthor =
+                            (post.autor_id && membrosLookup.byId.get(post.autor_id)) ||
+                            (post.autor_nome && membrosLookup.byName.get(String(post.autor_nome).toLowerCase().trim()));
+                        const authorId = post.autor_id || matchedAuthor?.id;
+                        const authorPhoto = matchedAuthor?.foto || matchedAuthor?.fotoUrl || post.autor_foto || null;
                         
                         // Formatação ultra defensiva de data
                         let dataFormatada = 'Data Indefinida';
@@ -121,7 +152,14 @@ const PortalMural = ({ user, db }) => {
                                     <div className="flex justify-between items-start mb-4 gap-2">
                                         <div className="flex items-center gap-3 min-w-0">
                                             <div className="w-11 h-11 bg-slate-100 dark:bg-slate-800 rounded-full flex items-center justify-center font-bold text-slate-600 dark:text-slate-300 shrink-0 overflow-hidden border border-slate-200 dark:border-slate-700">
-                                                {post.autor_foto ? <img src={post.autor_foto} className="w-full h-full object-cover" referrerPolicy="no-referrer" alt={post.autor_nome || 'Membro'} /> : (post.autor_nome ? post.autor_nome.charAt(0) : '?')}
+                                                <CachedImage
+                                                    src={authorPhoto}
+                                                    cacheKey={authorId ? `user_${authorId}_foto` : undefined}
+                                                    mediaType="avatar"
+                                                    className="w-full h-full object-cover"
+                                                    alt={post.autor_nome || 'Membro'}
+                                                    fallback={<span>{post.autor_nome ? post.autor_nome.charAt(0) : '?'}</span>}
+                                                />
                                             </div>
                                             <div className="min-w-0">
                                                 <p className="text-sm font-bold text-slate-900 dark:text-white leading-tight mb-0.5 truncate">{post.autor_nome || 'Membro do Portal'}</p>

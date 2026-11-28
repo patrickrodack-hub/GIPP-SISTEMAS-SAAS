@@ -4831,7 +4831,16 @@ const MemberPortalLayout = () => {
     const portalPastorRolesStr = db.igreja?.portal_pastor_lideres_funcoes || ['PASTOR PRESIDENTE', 'PASTOR AUXILIAR'];
     const portalTesoureiroRolesStr = db.igreja?.portal_tesoureiro_lideres_funcoes || ['TESOUREIRO', 'CONTADOR', 'ADMINISTRADOR'];
 
-    const currentUserNav = db.membros.find((m: any) => m.id === user?.id) || user;
+    const currentUserNav = useMemo(() => {
+        const found = (db.membros || []).find((m: any) => m.id === user?.id);
+        if (!found) return user;
+        return {
+            ...user,
+            ...found,
+            foto: found.foto || found.fotoUrl || user?.foto || user?.fotoUrl || '',
+            fotoUrl: found.fotoUrl || found.foto || user?.fotoUrl || user?.foto || '',
+        };
+    }, [db.membros, user]);
     const userRolesNav = getMemberFuncoesAdm(currentUserNav);
     const portalAcessosFuncao = db.igreja?.portal_acessos_funcao || {};
     const defaultModules = getMemberPortalAllowedModules(currentUserNav, portalAcessosFuncao);
@@ -4997,17 +5006,17 @@ const MemberPortalLayout = () => {
 
     const renderView = () => {
         switch(view) {
-            case 'portal_perfil': return <PortalPerfil user={user} db={db} setView={setView} />;
-            case 'portal_mural': return <PortalMural user={user} db={db} />;
+            case 'portal_perfil': return <PortalPerfil user={currentUserNav} db={db} setView={setView} />;
+            case 'portal_mural': return <PortalMural user={currentUserNav} db={db} />;
             case 'portal_biblia': return <ModuleBiblia />;
-            case 'portal_email': return <ModuleEmailMember user={user} />;
-            case 'portal_carteirinha': return <PortalCarteirinha user={user} igreja={db.igreja} />;
+            case 'portal_email': return <ModuleEmailMember user={currentUserNav} />;
+            case 'portal_carteirinha': return <PortalCarteirinha user={currentUserNav} igreja={db.igreja} />;
             case 'portal_pastor': return <ModulePortalPastor />;
             case 'portal_tesoureiro': return <ModulePortalTesoureiro />;
-            case 'portal_financas': return <PortalFinanceiro user={user} db={db} isTesoureiro={isTesoureiro} />;
-            case 'portal_ebd': return <PortalEBD user={user} db={db} />;
+            case 'portal_financas': return <PortalFinanceiro user={currentUserNav} db={db} isTesoureiro={isTesoureiro} />;
+            case 'portal_ebd': return <PortalEBD user={currentUserNav} db={db} />;
             case 'portal_professor_ebd': return <ModuleEBD isProfessorOnly={true} />;
-            case 'portal_frequencia': return <PortalFrequencia user={user} db={db} />;
+            case 'portal_frequencia': return <PortalFrequencia user={currentUserNav} db={db} />;
             case 'portal_salinha_kids': return <ModuleSalinhaKids mode="portal" />;
             case 'portal_meet': return <ModuleGoogleMeet />;
             case 'portal_sheets': return <ModuleGoogleSheets />;
@@ -5017,23 +5026,23 @@ const MemberPortalLayout = () => {
             case 'portal_gmail': return <ModuleGmail />;
             case 'portal_forms': return <ModuleGoogleForms />;
             case 'portal_classroom': return <ModuleGoogleClassroom />;
-            case 'portal_agenda': return <PortalAgenda user={user} db={db} />;
-            case 'portal_tarefas': return <PortalTarefas user={user} db={db} />;
+            case 'portal_agenda': return <PortalAgenda user={currentUserNav} db={db} />;
+            case 'portal_tarefas': return <PortalTarefas user={currentUserNav} db={db} />;
             case 'portal_candidato': return (
                 <Suspense fallback={<div className="p-8 text-center"><Loader2 className="animate-spin text-emerald-600 mx-auto" size={32}/></div>}>
-                    <ModuleFormacaoObreiros initialViewMode="candidato" candidateUser={user} onClose={() => setView('portal_home')} />
+                    <ModuleFormacaoObreiros initialViewMode="candidato" candidateUser={currentUserNav} onClose={() => setView('portal_home')} />
                 </Suspense>
             );
-            case 'portal_cursos': return <PortalCursos user={user} />;
+            case 'portal_cursos': return <PortalCursos user={currentUserNav} />;
             case 'portal_informativo': return <ModuleBoletim />;
             case 'portal_loja': return (
                 <Suspense fallback={<div className="p-8 text-center"><Loader2 className="animate-spin text-amber-600 mx-auto" size={32}/></div>}>
-                    <PortalLojaMembro user={user} db={db} setView={setView} onClose={() => setView('portal_home')} />
+                    <PortalLojaMembro user={currentUserNav} db={db} setView={setView} onClose={() => setView('portal_home')} />
                 </Suspense>
             );
             case 'portal_repertorio': return (
                 <Suspense fallback={<div className="p-8 text-center"><Loader2 className="animate-spin text-violet-600 mx-auto" size={32}/></div>}>
-                    <PortalRepertorio user={user} db={db} setView={setView} onClose={() => setView('portal_home')} />
+                    <PortalRepertorio user={currentUserNav} db={db} setView={setView} onClose={() => setView('portal_home')} />
                 </Suspense>
             );
             case 'portal_inscricoes': return (
@@ -5107,16 +5116,20 @@ const MemberPortalLayout = () => {
                     <div className="p-6 border-t border-slate-200/60 shrink-0">
                         <div className="flex items-center gap-3 mb-6 p-2 rounded-2xl bg-white/60 dark:bg-slate-800/60 border border-white/50 dark:border-white/10 shadow-sm backdrop-blur-xs">
                             <div className="w-10 h-10 bg-emerald-100 text-emerald-700 rounded-xl flex items-center justify-center font-bold overflow-hidden shrink-0">
-                              {user?.fotoUrl || user?.foto ? (
-                                <CachedImage src={user.fotoUrl || user.foto} cacheKey={`user_${user?.id || 'current'}_foto`} mediaType="avatar" priority alt={user?.nome || 'Usuário'} className="w-full h-full object-cover" />
-                              ) : (
-                                (user?.nome || '?').charAt(0).toUpperCase()
-                              )}
+                              <CachedImage
+                                src={currentUserNav?.fotoUrl || currentUserNav?.foto}
+                                cacheKey={`user_${currentUserNav?.id || 'current'}_foto`}
+                                mediaType="avatar"
+                                priority
+                                alt={currentUserNav?.nome || 'Usuário'}
+                                className="w-full h-full object-cover"
+                                fallback={<span>{(currentUserNav?.nome || '?').charAt(0).toUpperCase()}</span>}
+                              />
                             </div>
                             <div className="flex-1 min-w-0">
-                                <p className="text-sm font-bold text-slate-800 truncate">{(user?.nome || 'Usuário').split(' ')[0]}</p>
+                                <p className="text-sm font-bold text-slate-800 truncate">{(currentUserNav?.nome || 'Usuário').split(' ')[0]}</p>
                                 <p className="text-[10px] font-bold text-slate-400 uppercase truncate">
-                                    {user.funcao_administrativa && user.funcao_administrativa !== 'NENHUMA' ? user.funcao_administrativa : (user.cargo || 'Membro')}
+                                    {currentUserNav?.funcao_administrativa && currentUserNav.funcao_administrativa !== 'NENHUMA' ? currentUserNav.funcao_administrativa : (currentUserNav?.cargo || 'Membro')}
                                 </p>
                             </div>
                         </div>
@@ -5188,7 +5201,7 @@ const MemberPortalLayout = () => {
                     {/* PortalHome fica montado em cache para retorno instantâneo (0ms) no celular */}
                     <div className={view === 'portal_home' ? 'block w-full' : 'hidden'}>
                         <Suspense fallback={<div className="p-8 text-center flex flex-col items-center justify-center gap-2"><Loader2 className="animate-spin text-emerald-600" size={28}/><span className="text-xs font-bold text-slate-400">Carregando início...</span></div>}>
-                            <PortalHome user={user} db={db} setView={setView} />
+                            <PortalHome user={currentUserNav} db={db} setView={setView} />
                         </Suspense>
                     </div>
 
@@ -5307,11 +5320,15 @@ const MemberPortalLayout = () => {
                         <div className="mt-6 pt-5 border-t border-slate-200/50 flex flex-col gap-3">
                             <div className="flex items-center gap-3 p-3 rounded-2xl bg-slate-500/5 border border-slate-200/20">
                                 <div className="w-10 h-10 bg-emerald-100 text-emerald-700 rounded-xl flex items-center justify-center font-bold font-mono overflow-hidden shrink-0">
-                                  {user?.fotoUrl || user?.foto ? (
-                                    <CachedImage src={user.fotoUrl || user.foto} cacheKey={`user_${user?.id || 'current'}_foto`} mediaType="avatar" priority alt={user?.nome || 'Usuário'} className="w-full h-full object-cover" />
-                                  ) : (
-                                    (user?.nome || '?').charAt(0).toUpperCase()
-                                  )}
+                                  <CachedImage
+                                    src={currentUserNav?.fotoUrl || currentUserNav?.foto}
+                                    cacheKey={`user_${currentUserNav?.id || 'current'}_foto`}
+                                    mediaType="avatar"
+                                    priority
+                                    alt={currentUserNav?.nome || 'Usuário'}
+                                    className="w-full h-full object-cover"
+                                    fallback={<span>{(currentUserNav?.nome || '?').charAt(0).toUpperCase()}</span>}
+                                  />
                                 </div>
                                 <div className="flex-1 min-w-0">
                                     <p className="text-sm font-extrabold text-slate-800 dark:text-slate-200 truncate">{user?.nome || 'Usuário'}</p>

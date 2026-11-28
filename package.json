@@ -40,6 +40,7 @@
     "react": "^19.0.1",
     "react-dom": "^19.0.1",
     "recharts": "^3.8.1",
+    "rollup-plugin-visualizer": "^7.3.0",
     "tailwindcss": "^4.1.14",
     "tsx": "^4.21.0",
     "typescript": "~5.8.2",
@@ -47,7 +48,5 @@
     "web-push": "^3.6.7",
     "xlsx": "^0.18.5"
   },
-  "devDependencies": {
-    "rollup-plugin-visualizer": "^7.3.0"
-  }
+  "devDependencies": {}
 }

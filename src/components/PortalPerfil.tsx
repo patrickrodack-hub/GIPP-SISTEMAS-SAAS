@@ -3,6 +3,7 @@ import { User, Mail, Phone, Calendar, Lock, Bell, Save, Check, RefreshCw, Send, 
 import { ChurchContext } from "../context/ChurchContext";
 import { Button, FormInput, formatDateLocal, playNotificationSound } from "../utils/sharedHelpers";
 import { showSafeNotification } from "../utils/safeNotification";
+import { CachedImage } from "./CachedImage";
 
 const PortalPerfil = ({ user, db, setView }) => {
     const { setDoc, doc, dbFirestore, appId, addToast, logAction } = useContext(ChurchContext);
@@ -88,8 +89,16 @@ const PortalPerfil = ({ user, db, setView }) => {
                 <div className="lg:col-span-4 bg-white dark:bg-slate-900 p-6 sm:p-7 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col items-center justify-between min-h-[460px]">
                     <div className="w-full text-center space-y-5 flex-1 flex flex-col justify-center">
                         <div className="relative inline-block mx-auto">
-                            <div className="w-24 h-24 bg-gradient-to-br from-emerald-500 to-teal-600 text-white rounded-2xl flex items-center justify-center font-extrabold text-3xl mx-auto ring-4 ring-slate-100 dark:ring-slate-800 shadow-sm">
-                                {formData.nome ? formData.nome.charAt(0) : '?'}
+                            <div className="w-24 h-24 bg-gradient-to-br from-emerald-500 to-teal-600 text-white rounded-2xl overflow-hidden flex items-center justify-center font-extrabold text-3xl mx-auto ring-4 ring-slate-100 dark:ring-slate-800 shadow-sm">
+                                <CachedImage
+                                    src={user?.foto || user?.fotoUrl}
+                                    cacheKey={`user_${user?.id || 'current'}_foto`}
+                                    mediaType="avatar"
+                                    priority
+                                    className="w-full h-full object-cover"
+                                    alt={formData.nome || 'Membro'}
+                                    fallback={<span>{formData.nome ? formData.nome.charAt(0) : '?'}</span>}
+                                />
                             </div>
                         </div>
                         

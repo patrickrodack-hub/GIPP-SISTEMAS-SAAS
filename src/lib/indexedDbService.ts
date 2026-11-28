@@ -100,7 +100,7 @@ function dispatchOfflineEvent(event: TheologyOfflineEvent) {
 }
 
 // Cache em memória L1 para leitura síncrona (0ms) de fotos de perfil e logotipos já pré-carregados
-const MAX_MEMORY_CACHE_ENTRIES = 160;
+const MAX_MEMORY_CACHE_ENTRIES = 400;
 const memoryMediaCache = new Map<string, string>();
 let cachedDbInstance: IDBDatabase | null = null;
 let cachedDbPromise: Promise<IDBDatabase> | null = null;
@@ -492,61 +492,71 @@ export async function preloadAndOptimizePortalMedia(params: {
 
   const { igreja, currentUser, membros } = params;
 
-  // Fase 1: Ativos Críticos do Cabeçalho e do Perfil Ativo
+  // Fase 1: Ativos Críticos do Cabeçalho e do Perfil Ativo (aquece do IndexedDB mesmo antes do Firestore responder)
   const criticalTasks: Array<Promise<any>> = [];
 
   if (igreja?.logo) {
     criticalTasks.push(ensureOptimizedMediaCached('church_logo_main', igreja.logo, 'logo'));
+  } else {
+    criticalTasks.push(getMedia('church_logo_main'));
   }
+
   if (igreja?.icone_sistema) {
     criticalTasks.push(ensureOptimizedMediaCached('church_system_icon', igreja.icone_sistema, 'logo'));
+  } else {
+    criticalTasks.push(getMedia('church_system_icon'));
   }
+
   if (igreja?.assinatura_pastor) {
     criticalTasks.push(ensureOptimizedMediaCached('church_pastor_signature', igreja.assinatura_pastor, 'logo'));
   }
 
+  const userKey = `user_${currentUser?.id || 'current'}_foto`;
   const activeUserPhoto = currentUser?.foto || currentUser?.fotoUrl;
   if (activeUserPhoto) {
-    const userKey = `user_${currentUser?.id || 'current'}_foto`;
     criticalTasks.push(ensureOptimizedMediaCached(userKey, activeUserPhoto, 'avatar'));
+  } else if (currentUser?.id) {
+    criticalTasks.push(getMedia(userKey));
   }
 
   if (criticalTasks.length > 0) {
     await Promise.allSettled(criticalTasks);
   }
 
-  // Fase 2: Pré-carregamento em lotes ociosos (requestIdleCallback) dos avatares de membros
+  // Fase 2: Pré-carregamento em lotes ociosos (requestIdleCallback) dos avatares de todos os demais membros
   if (!Array.isArray(membros) || membros.length === 0) return;
 
-  const membersWithPhotos = membros
-    .filter((m) => m && (m.foto || m.fotoUrl) && m.id !== currentUser?.id)
-    .slice(0, 80); // Limita aos 80 perfis mais recentes/ativos para poupar memória em telemóveis de entrada
-
-  if (membersWithPhotos.length === 0) return;
+  const otherMembers = membros.filter((m) => m && m.id && m.id !== currentUser?.id);
+  if (otherMembers.length === 0) return;
 
   const scheduleIdle = (cb: () => void) => {
     const win = window as any;
     if (typeof win.requestIdleCallback === 'function') {
       win.requestIdleCallback(cb, { timeout: 2500 });
     } else {
-      setTimeout(cb, 140);
+      setTimeout(cb, 120);
     }
   };
 
-  const BATCH_SIZE = 4;
+  const BATCH_SIZE = 3;
   let index = 0;
 
   const processNextBatch = () => {
-    const slice = membersWithPhotos.slice(index, index + BATCH_SIZE);
+    const slice = otherMembers.slice(index, index + BATCH_SIZE);
     index += BATCH_SIZE;
 
     Promise.allSettled(
       slice.map((m) => {
         const photoSrc = m.foto || m.fotoUrl;
-        return ensureOptimizedMediaCached(`user_${m.id}_foto`, photoSrc, 'avatar');
+        const memberKey = `user_${m.id}_foto`;
+        if (photoSrc) {
+          return ensureOptimizedMediaCached(memberKey, photoSrc, 'avatar');
+        }
+        // Se o registro veio do cache local sem Base64, aquece o cache L1 a partir do IndexedDB
+        return getMedia(memberKey);
       })
     ).then(() => {
-      if (index < membersWithPhotos.length) {
+      if (index < otherMembers.length) {
         scheduleIdle(processNextBatch);
       }
     });

@@ -16,8 +16,8 @@ export default defineConfig(() => {
       visualizer({
         filename: 'dist/stats.html',
         open: false,
-        gzipSize: true,
-        brotliSize: true,
+        gzipSize: process.env.ANALYZE_COMPRESSION === 'true',
+        brotliSize: process.env.ANALYZE_COMPRESSION === 'true',
         template: 'treemap',
       }),
     ],
