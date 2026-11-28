@@ -87,49 +87,90 @@ const PortalHome = ({ user, db, setView }) => {
     const [selectedHistoryFilter, setSelectedHistoryFilter] = useState<'all' | 'with_medals'>('with_medals');
     const [medalViewMode, setMedalViewMode] = useState<'timeline' | 'categories'>('timeline');
 
-    const getMonthAchievements = (monthStr: string) => {
-        const unlocked = [];
-
-        // 1. Semeador (Dízimos e Ofertas) - Mensal
-        const dizimos = (db.financeiro || []).filter(f => f.membro_id === currentUser.id && f.status === 'pago' && (f.data_competencia || f.data_pagamento || '').startsWith(monthStr));
-        if (dizimos.length > 0) unlocked.push('dizimista');
-
-        // 2. Servo Ativo (Tarefas Concluídas) - Mensal
-        const tarefasConcluidas = (db.tarefas || []).filter(t => t.status === 'Concluido' && (t.data || '').startsWith(monthStr) && (t.equipe || []).some(m => m.id === currentUser.id || m.nome === currentUser.nome));
-        if (tarefasConcluidas.length > 0) unlocked.push('servo');
-
-        // 3. Estudo da EBD - Mensal
-        const isEbd = (currentUser.estudos_ebd_concluidos || []).some(e => e.mes === monthStr);
-        if (isEbd) unlocked.push('ebd');
-
-        // 4. Coração Missionário - Mensal
-        const isMissao = (db.carnes || []).some(c => c.membro_id === currentUser.id && c.titulo.toLowerCase().includes('miss') && (c.parcelas || []).some(p => p.status === 'pago' && (p.data_pagamento || '').startsWith(monthStr))) || 
-                         (db.financeiro || []).some(f => f.membro_id === currentUser.id && f.categoria === 'Missões' && f.status === 'pago' && (f.data_competencia || f.data_pagamento || '').startsWith(monthStr));
-        if (isMissao) unlocked.push('missao');
-        
-        // 5. Comunhão Ativa - Mensal
-        const isMural = (db.mural || []).some(m => m.autor_id === currentUser.id && (m.data || '').startsWith(monthStr));
-        if (isMural) unlocked.push('comunhao');
-
-        // Cursos concluídos neste mês
-        const cursosNoMes = (currentUser.cursos_concluidos || []).filter(c => c.mes === monthStr);
-
-        return {
-            monthStr,
-            badges: unlocked,
-            cursos: cursosNoMes
-        };
-    };
-
-    const getPast12MonthsList = () => {
-        const list = [];
+    const past12MonthsList = useMemo(() => {
+        const list: string[] = [];
         const d = new Date();
         for (let i = 0; i < 12; i++) {
             const m = new Date(d.getFullYear(), d.getMonth() - i, 1);
-            const mStr = m.toISOString().slice(0, 7); // "YYYY-MM"
-            list.push(mStr);
+            list.push(m.toISOString().slice(0, 7)); // "YYYY-MM"
         }
         return list;
+    }, []);
+
+    const getPast12MonthsList = () => past12MonthsList;
+
+    // Pré-calcula todas as conquistas dos últimos 12 meses em uma única passagem memoizada
+    // para evitar 36 varreduras completas em financeiro, tarefas, carnês e mural a cada renderização no celular.
+    const achievementsByMonthMap = useMemo(() => {
+        const map: Record<string, { monthStr: string; badges: string[]; cursos: any[] }> = {};
+        const userId = currentUser.id;
+        const userName = currentUser.nome;
+
+        const userFinPagos = (db.financeiro || []).filter((f: any) => f.membro_id === userId && f.status === 'pago');
+        const userTarefasConcluidas = (db.tarefas || []).filter(
+            (t: any) => t.status === 'Concluido' && (t.equipe || []).some((m: any) => m.id === userId || m.nome === userName)
+        );
+        const userCarnesMissao = (db.carnes || []).filter(
+            (c: any) => c.membro_id === userId && (c.titulo || '').toLowerCase().includes('miss')
+        );
+        const userMuralPosts = (db.mural || []).filter((m: any) => m.autor_id === userId);
+        const userEstudosEbd = currentUser.estudos_ebd_concluidos || [];
+        const userCursos = currentUser.cursos_concluidos || [];
+
+        for (const monthStr of past12MonthsList) {
+            const unlocked: string[] = [];
+
+            if (userFinPagos.some((f: any) => (f.data_competencia || f.data_pagamento || '').startsWith(monthStr))) {
+                unlocked.push('dizimista');
+            }
+            if (userTarefasConcluidas.some((t: any) => (t.data || '').startsWith(monthStr))) {
+                unlocked.push('servo');
+            }
+            if (userEstudosEbd.some((e: any) => e.mes === monthStr)) {
+                unlocked.push('ebd');
+            }
+            const hasCarneMissao = userCarnesMissao.some((c: any) =>
+                (c.parcelas || []).some((p: any) => p.status === 'pago' && (p.data_pagamento || '').startsWith(monthStr))
+            );
+            const hasFinMissao = userFinPagos.some(
+                (f: any) => f.categoria === 'Missões' && (f.data_competencia || f.data_pagamento || '').startsWith(monthStr)
+            );
+            if (hasCarneMissao || hasFinMissao) {
+                unlocked.push('missao');
+            }
+            if (userMuralPosts.some((m: any) => (m.data || '').startsWith(monthStr))) {
+                unlocked.push('comunhao');
+            }
+
+            map[monthStr] = {
+                monthStr,
+                badges: unlocked,
+                cursos: userCursos.filter((c: any) => c.mes === monthStr),
+            };
+        }
+
+        return map;
+    }, [
+        db.financeiro,
+        db.tarefas,
+        db.carnes,
+        db.mural,
+        currentUser.id,
+        currentUser.nome,
+        currentUser.estudos_ebd_concluidos,
+        currentUser.cursos_concluidos,
+        past12MonthsList,
+    ]);
+
+    const getMonthAchievements = (monthStr: string) => {
+        if (achievementsByMonthMap[monthStr]) {
+            return achievementsByMonthMap[monthStr];
+        }
+        return {
+            monthStr,
+            badges: [] as string[],
+            cursos: [] as any[],
+        };
     };
 
     const formatMonthLabel = (monthStr: string) => {
@@ -144,30 +185,26 @@ const PortalHome = ({ user, db, setView }) => {
 
     const totalHistoricalBadgesCount = useMemo(() => {
         let total = 0;
-        const months = getPast12MonthsList();
-        months.forEach(m => {
-            total += getMonthAchievements(m).badges.length;
+        past12MonthsList.forEach(m => {
+            total += (achievementsByMonthMap[m]?.badges.length || 0);
         });
         return total;
-    }, [db, currentUser]);
+    }, [achievementsByMonthMap, past12MonthsList]);
 
     const totalHistoricalCoursesCount = (currentUser.cursos_concluidos || []).length;
 
     const totalActiveMonthsCount = useMemo(() => {
         let count = 0;
-        const months = getPast12MonthsList();
-        months.forEach(m => {
-            const ach = getMonthAchievements(m);
-            if (ach.badges.length > 0 || ach.cursos.length > 0) {
+        past12MonthsList.forEach(m => {
+            const ach = achievementsByMonthMap[m];
+            if (ach && (ach.badges.length > 0 || ach.cursos.length > 0)) {
                 count++;
             }
         });
         return count;
-    }, [db, currentUser]);
+    }, [achievementsByMonthMap, past12MonthsList]);
 
-    const getMedalsByCategory = () => {
-        const months = getPast12MonthsList();
-        
+    const medalsByCategoryMemo = useMemo(() => {
         const results = {
             'Financeiro': [
                 {
@@ -227,8 +264,9 @@ const PortalHome = ({ user, db, setView }) => {
             ]
         };
 
-        months.forEach(m => {
-            const ach = getMonthAchievements(m);
+        past12MonthsList.forEach(m => {
+            const ach = achievementsByMonthMap[m];
+            if (!ach) return;
             ach.badges.forEach(bid => {
                 if (bid === 'dizimista') results['Financeiro'][0].monthsWon.push(m);
                 if (bid === 'missao') results['Financeiro'][1].monthsWon.push(m);
@@ -239,7 +277,9 @@ const PortalHome = ({ user, db, setView }) => {
         });
 
         return results;
-    };
+    }, [achievementsByMonthMap, past12MonthsList]);
+
+    const getMedalsByCategory = () => medalsByCategoryMemo;
 
     const horaAtual = hojeObj.getHours();
     let saudacaoTempo = "Boa noite";

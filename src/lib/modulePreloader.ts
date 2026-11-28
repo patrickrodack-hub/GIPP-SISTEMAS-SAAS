@@ -2,6 +2,39 @@
 type ModuleLoader = () => Promise<any>;
 
 const MODULE_IMPORT_MAP: Record<string, ModuleLoader> = {
+  // --- MÓDULOS DO PORTAL DO MEMBRO (PRIORIDADE MOBILE) ---
+  'portal_home': () => import('../components/PortalHome'),
+  'portal_financas': () => import('../components/PortalFinanceiro'),
+  'portal_mural': () => import('../components/PortalMural'),
+  'portal_agenda': () => import('../components/PortalAgenda'),
+  'portal_tarefas': () => import('../components/PortalTarefas'),
+  'portal_ebd': () => import('../components/PortalEBD'),
+  'portal_cursos': () => import('../components/PortalCursos'),
+  'portal_carteirinha': () => import('../components/PortalCarteirinha'),
+  'portal_frequencia': () => import('../components/PortalFrequencia'),
+  'portal_perfil': () => import('../components/PortalPerfil'),
+  'portal_email': () => import('../components/ModuleEmailMember'),
+  'portal_biblia': () => import('../components/ModuleBiblia'),
+  'portal_loja': () => import('../components/PortalLojaMembro'),
+  'portal_repertorio': () => import('../components/PortalRepertorio'),
+  'portal_inscricoes': () => import('../components/ModuleInscricoesEventos'),
+  'portal_informativo': () => import('../components/ModuleBoletim'),
+  'portal_salinha_kids': () => import('../components/ModuleSalinhaKids'),
+  'portal_professor_ebd': () => import('../components/ModuleEBD'),
+  'portal_candidato': () => import('../components/ModuleFormacaoObreiros'),
+  'portal_interativo': () => import('../components/ModuleInterativo'),
+  'portal_pastor': () => import('../components/ModulePortalPastor'),
+  'portal_tesoureiro': () => import('../components/ModulePortalTesoureiro'),
+  'portal_meet': () => import('../components/ModuleGoogleMeet'),
+  'portal_sheets': () => import('../components/ModuleGoogleSheets'),
+  'portal_docs': () => import('../components/ModuleGoogleDocs'),
+  'portal_google_tasks': () => import('../components/ModuleGoogleTasks'),
+  'portal_calendar': () => import('../components/ModuleGoogleCalendar'),
+  'portal_gmail': () => import('../components/ModuleGmail'),
+  'portal_forms': () => import('../components/ModuleGoogleForms'),
+  'portal_classroom': () => import('../components/ModuleGoogleClassroom'),
+
+  // --- MÓDULOS ADMINISTRATIVOS ---
   'cad_membro': () => import('../components/ModuleMembros'),
   'fin_entrada': () => import('../components/ModuleFinanceiro'),
   'fin_saida': () => import('../components/ModuleFinanceiro'),
@@ -56,8 +89,6 @@ const MODULE_IMPORT_MAP: Record<string, ModuleLoader> = {
   'manual': () => import('../components/ModuleManualUsuario'),
   'amparo_legal': () => import('../components/ModuleAmparoLegal'),
   'registro_software': () => import('../components/ModuleRegistroSoftware'),
-  'portal_pastor': () => import('../components/ModulePortalPastor'),
-  'portal_tesoureiro': () => import('../components/ModulePortalTesoureiro'),
   'desenvolvedor': () => import('../components/ModuleDesenvolvedor'),
   'config_visual': () => import('../components/ModuleConfigVisual'),
   'config_sistema': () => import('../components/ModuleConfiguracoesGerais'),
@@ -71,9 +102,10 @@ const MODULE_IMPORT_MAP: Record<string, ModuleLoader> = {
 
 const preloadedSet = new Set<string>();
 let isBackgroundPreloadRunning = false;
+let isPortalPreloadRunning = false;
 
 /**
- * Pré-carrega um módulo específico sob demanda (ex: ao passar o mouse sobre o menu/ícone)
+ * Pré-carrega um módulo específico sob demanda (ex: ao tocar ou passar o mouse sobre o menu/ícone)
  */
 export function preloadModule(moduleId: string): void {
   if (!moduleId || preloadedSet.has(moduleId)) return;
@@ -81,21 +113,88 @@ export function preloadModule(moduleId: string): void {
   if (loader) {
     preloadedSet.add(moduleId);
     loader().catch(() => {
-      // Se falhar (ex: rede instável), permite nova tentativa posterior
       preloadedSet.delete(moduleId);
     });
   }
 }
 
 /**
+ * Pré-carregamento exclusivo e ultra-rápido para o Portal do Membro (focado em Celular).
+ * Carrega apenas os módulos do Portal sem desperdiçar memória ou internet com módulos administrativos.
+ */
+export function startPortalMemberPreload(allowedModules?: string[]): void {
+  if (typeof window === 'undefined' || isPortalPreloadRunning) return;
+  isPortalPreloadRunning = true;
+
+  // Módulos essenciais do Portal carregados imediatamente em lote paralelo leve
+  const immediateCore = [
+    'portal_home',
+    'portal_financas',
+    'portal_tarefas',
+    'portal_agenda',
+    'portal_mural',
+    'portal_carteirinha',
+    'portal_ebd',
+    'portal_biblia',
+  ];
+
+  const secondaryPortal = [
+    'portal_frequencia',
+    'portal_loja',
+    'portal_repertorio',
+    'portal_cursos',
+    'portal_email',
+    'portal_perfil',
+    'portal_informativo',
+    'portal_inscricoes',
+    'portal_salinha_kids',
+    'portal_interativo',
+    ...(allowedModules || []),
+  ].filter((k) => MODULE_IMPORT_MAP[k] && !immediateCore.includes(k));
+
+  // Dispara o núcleo principal imediatamente após o primeiro frame
+  setTimeout(() => {
+    immediateCore.forEach((key) => preloadModule(key));
+  }, 60);
+
+  // Carrega os demais módulos do portal em segundo plano sem bloquear a UI
+  let idx = 0;
+  const loadNextSecondary = () => {
+    if (idx >= secondaryPortal.length) return;
+    const batch = secondaryPortal.slice(idx, idx + 2);
+    idx += 2;
+    batch.forEach((key) => preloadModule(key));
+
+    if ('requestIdleCallback' in window) {
+      (window as any).requestIdleCallback(() => {
+        setTimeout(loadNextSecondary, 40);
+      }, { timeout: 600 });
+    } else {
+      setTimeout(loadNextSecondary, 60);
+    }
+  };
+
+  setTimeout(loadNextSecondary, 300);
+}
+
+/**
  * Inicia o pré-carregamento em segundo plano durante o tempo ocioso do navegador
- * Prioriza os módulos mais acessados da igreja (Secretaria, Membros, Financeiro, Mídia, Teologia)
+ * para o painel administrativo desktop.
  */
 export function startBackgroundModulePreload(): void {
   if (typeof window === 'undefined' || isBackgroundPreloadRunning) return;
   isBackgroundPreloadRunning = true;
 
-  // Lista com ordem de prioridade de uso
+  const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
+    navigator.userAgent || ''
+  );
+
+  // Se estiver no celular, prioriza primeiro os módulos do Portal do Membro
+  if (isMobile) {
+    startPortalMemberPreload();
+    return;
+  }
+
   const priorityKeys = [
     'cad_membro',
     'fin_entrada',
@@ -127,7 +226,6 @@ export function startBackgroundModulePreload(): void {
     'manual'
   ];
 
-  // Restante dos módulos
   const remainingKeys = Object.keys(MODULE_IMPORT_MAP).filter(k => !priorityKeys.includes(k));
   const fullQueue = [...priorityKeys, ...remainingKeys];
 
@@ -150,7 +248,6 @@ export function startBackgroundModulePreload(): void {
     }
   };
 
-  // Dá um respiro inicial de 1.2s para priorizar a renderização limpa da tela inicial
   if ('requestIdleCallback' in window) {
     (window as any).requestIdleCallback(() => {
       setTimeout(processNextChunk, 800);

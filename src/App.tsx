@@ -185,7 +185,7 @@ import { isProdutoExemplo, EXEMPLO_PRODUTO_IDS } from './data/lojaVirtualData';
 const LockScreenModal = lazy(() => import('./components/LockScreenModal').then(m => ({ default: m.LockScreenModal })));
 import { MobileBottomDock } from './components/MobileBottomDock';
 import { requestAppFullscreen } from './lib/performanceHelpers';
-import { preloadModule, startBackgroundModulePreload } from './lib/modulePreloader';
+import { preloadModule, startBackgroundModulePreload, startPortalMemberPreload } from './lib/modulePreloader';
 const ModalInstalacaoApp = lazy(() => import('./components/ModalInstalacaoApp').then(m => ({ default: m.ModalInstalacaoApp })));
 const ModalUpdateNovidades = lazy(() => import('./components/ModalUpdateNovidades').then(m => ({ default: m.ModalUpdateNovidades })));
 import { shouldShowUpdateModal, SYSTEM_CURRENT_VERSION } from './data/systemUpdatesData';
@@ -4890,6 +4890,12 @@ const MemberPortalLayout = () => {
         return checkIsMusicoOuLouvor(user, db);
     }, [user, db]);
 
+    // Pré-carrega imediatamente os módulos do Portal do Membro em segundo plano
+    // para que qualquer clique no menu abra o módulo instantaneamente (0ms).
+    useEffect(() => {
+        startPortalMemberPreload(allowedModules);
+    }, [allowedModules.join(',')]);
+
     const baseNavItems = [
         { id: 'portal_home', icon: LayoutDashboard, label: 'Início', hoverColor: 'group-hover:text-blue-500' },
         { id: 'portal_mural', icon: MessageSquare, label: 'Mural', hoverColor: 'group-hover:text-rose-500' },
@@ -5019,7 +5025,8 @@ const MemberPortalLayout = () => {
                 </Suspense>
             );
             case 'portal_interativo': return <ModuleInterativo onClose={() => setView('portal_home')} />;
-            default: return <PortalHome user={user} db={db} setView={setView} />;
+            case 'portal_home': return null; // Mantido montado em cache permanente abaixo para troca 0ms
+            default: return null;
         }
     };
 
@@ -5040,7 +5047,13 @@ const MemberPortalLayout = () => {
                     </div>
                     <nav className="flex-1 p-3.5 space-y-1.5 overflow-y-auto no-scrollbar">
                         {navItems.map(item => (
-                            <button key={item.id} onClick={() => setView(item.id)} className={`w-full flex items-center gap-3.5 p-3 rounded-xl font-bold transition-all group ${view === item.id ? 'bg-emerald-600 text-white shadow-md shadow-emerald-500/30 transform scale-[1.01]' : 'text-slate-500 hover:bg-emerald-50 hover:text-slate-800'}`}>
+                            <button
+                                key={item.id}
+                                onMouseEnter={() => preloadModule(item.id)}
+                                onTouchStart={() => preloadModule(item.id)}
+                                onClick={() => setView(item.id)}
+                                className={`w-full flex items-center gap-3.5 p-3 rounded-xl font-bold transition-all group ${view === item.id ? 'bg-emerald-600 text-white shadow-md shadow-emerald-500/30 transform scale-[1.01]' : 'text-slate-500 hover:bg-emerald-50 hover:text-slate-800'}`}
+                            >
                                 <item.icon size={18} className={`transition-transform duration-300 ${view === item.id ? 'text-white' : `${item.hoverColor || ''} group-hover:scale-110`}`}/> <span className="text-xs">{item.label}</span>
                             </button>
                         ))}
@@ -5061,6 +5074,8 @@ const MemberPortalLayout = () => {
                                     {filteredGoogleNavItems.map(item => (
                                         <button 
                                             key={item.id} 
+                                            onMouseEnter={() => preloadModule(item.id)}
+                                            onTouchStart={() => preloadModule(item.id)}
                                             onClick={() => setView(item.id)} 
                                             className={`w-full flex items-center gap-3.5 p-3 rounded-2xl font-bold transition-all group ${view === item.id ? 'bg-emerald-600 text-white shadow-lg shadow-emerald-500/30 transform scale-[1.02]' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'}`}
                                         >
@@ -5153,20 +5168,20 @@ const MemberPortalLayout = () => {
                         </header>
                     )}
 
-                    <AnimatePresence mode="wait">
-                        <motion.div
-                            key={view}
-                            initial={{ opacity: 0, y: 15 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, y: -15 }}
-                            transition={{ duration: 0.25, ease: "easeInOut" }}
-                            className="w-full"
-                        >
-                            <Suspense fallback={<div className="p-12 text-center flex flex-col items-center justify-center gap-3"><Loader2 className="animate-spin text-emerald-600" size={32}/><span className="text-xs font-bold text-slate-400">Carregando portal...</span></div>}>
+                    {/* PortalHome fica montado em cache para retorno instantâneo (0ms) no celular */}
+                    <div className={view === 'portal_home' ? 'block w-full' : 'hidden'}>
+                        <Suspense fallback={<div className="p-8 text-center flex flex-col items-center justify-center gap-2"><Loader2 className="animate-spin text-emerald-600" size={28}/><span className="text-xs font-bold text-slate-400">Carregando início...</span></div>}>
+                            <PortalHome user={user} db={db} setView={setView} />
+                        </Suspense>
+                    </div>
+
+                    {view !== 'portal_home' && (
+                        <div key={view} className="w-full animate-fadeIn">
+                            <Suspense fallback={<div className="p-8 text-center flex flex-col items-center justify-center gap-2"><Loader2 className="animate-spin text-emerald-600" size={28}/><span className="text-xs font-bold text-slate-400">Abrindo módulo...</span></div>}>
                                 {renderView()}
                             </Suspense>
-                        </motion.div>
-                    </AnimatePresence>
+                        </div>
+                    )}
                 </div>
             </main>
 
@@ -5182,6 +5197,8 @@ const MemberPortalLayout = () => {
                         return (
                             <button 
                                 key={item.id} 
+                                onTouchStart={() => { if (item.id !== 'portal_more') preloadModule(item.id); }}
+                                onMouseEnter={() => { if (item.id !== 'portal_more') preloadModule(item.id); }}
                                 onClick={() => {
                                     if (item.id === 'portal_more') {
                                         setShowMoreMenu(!showMoreMenu);
@@ -5227,6 +5244,8 @@ const MemberPortalLayout = () => {
                                 return (
                                     <button 
                                         key={item.id} 
+                                        onTouchStart={() => preloadModule(item.id)}
+                                        onMouseEnter={() => preloadModule(item.id)}
                                         onClick={() => { setView(item.id); setShowMoreMenu(false); }} 
                                         className={`flex flex-col items-center justify-center gap-2 p-3.5 rounded-2xl transition-all border ${isSelected ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-600 dark:text-emerald-400 font-extrabold shadow-xs' : 'bg-slate-500/5 border-transparent text-slate-600 dark:text-slate-300 hover:bg-slate-500/10'}`}
                                     >
@@ -5255,6 +5274,8 @@ const MemberPortalLayout = () => {
                                         return (
                                             <button 
                                                 key={item.id} 
+                                                onTouchStart={() => preloadModule(item.id)}
+                                                onMouseEnter={() => preloadModule(item.id)}
                                                 onClick={() => { setView(item.id); setShowMoreMenu(false); }} 
                                                 className={`flex flex-col items-center justify-center gap-2 p-3.5 rounded-2xl transition-all border ${isSelected ? 'bg-blue-500/10 border-blue-500/30 text-blue-600 dark:text-blue-400 font-extrabold shadow-xs' : 'bg-slate-500/5 border-transparent text-slate-600 dark:text-slate-300 hover:bg-slate-500/10'}`}
                                             >
@@ -8424,33 +8445,37 @@ export default function App() {
   };
 
   useEffect(() => {
-      try {
-          if (db && db !== MOCK_DB && db.igreja) {
-              // Salva apenas um cache leve de metadados no localStorage (sem fotos Base64 pesadas e sem duplicar coleções da loja),
-              // pois o banco completo já é sincronizado online via Firebase Firestore + IndexedDB.
-              const compactCache = serializeForLocalCache(db, [
-                  'loja_pedidos',
-                  'loja_produtos',
-                  'loja_movimentacoes',
-                  'loja_transferencias'
-              ]);
-              localStorage.setItem('gipp_portal_db_cache', compactCache);
+      // Debounce de 1.5s para evitar que múltiplos snapshots seguidos do Firestore
+      // travem a thread principal do celular com JSON.stringify síncrono no localStorage
+      const timer = setTimeout(() => {
+          try {
+              if (db && db !== MOCK_DB && db.igreja) {
+                  const compactCache = serializeForLocalCache(db, [
+                      'loja_pedidos',
+                      'loja_produtos',
+                      'loja_movimentacoes',
+                      'loja_transferencias'
+                  ]);
+                  localStorage.setItem('gipp_portal_db_cache', compactCache);
+              }
+              if (db?.loja_pedidos && Array.isArray(db.loja_pedidos)) {
+                  localStorage.setItem('gipp_loja_pedidos', serializeForLocalCache(db.loja_pedidos));
+              }
+              if (db?.loja_produtos && Array.isArray(db.loja_produtos)) {
+                  localStorage.setItem('gipp_loja_produtos', serializeForLocalCache(db.loja_produtos));
+              }
+              if (db?.loja_movimentacoes && Array.isArray(db.loja_movimentacoes)) {
+                  localStorage.setItem('gipp_loja_movimentacoes', serializeForLocalCache(db.loja_movimentacoes));
+              }
+              if (db?.loja_transferencias && Array.isArray(db.loja_transferencias)) {
+                  localStorage.setItem('gipp_loja_transferencias', serializeForLocalCache(db.loja_transferencias));
+              }
+          } catch (err) {
+              console.warn("Could not sync DB state to localStorage cache:", err);
           }
-          if (db?.loja_pedidos && Array.isArray(db.loja_pedidos)) {
-              localStorage.setItem('gipp_loja_pedidos', serializeForLocalCache(db.loja_pedidos));
-          }
-          if (db?.loja_produtos && Array.isArray(db.loja_produtos)) {
-              localStorage.setItem('gipp_loja_produtos', serializeForLocalCache(db.loja_produtos));
-          }
-          if (db?.loja_movimentacoes && Array.isArray(db.loja_movimentacoes)) {
-              localStorage.setItem('gipp_loja_movimentacoes', serializeForLocalCache(db.loja_movimentacoes));
-          }
-          if (db?.loja_transferencias && Array.isArray(db.loja_transferencias)) {
-              localStorage.setItem('gipp_loja_transferencias', serializeForLocalCache(db.loja_transferencias));
-          }
-      } catch (err) {
-          console.warn("Could not sync DB state to localStorage cache:", err);
-      }
+      }, 1500);
+
+      return () => clearTimeout(timer);
   }, [db]);
 
   useEffect(() => {
@@ -9618,7 +9643,49 @@ export default function App() {
 
       let collectionsToSync = [...baseCollections];
       if (user) {
-          collectionsToSync = [...baseCollections, ...systemCollections];
+          if (user.tipo === 'membro') {
+              // Otimização Mobile para Portal de Membros: sincroniza apenas as coleções utilizadas no Portal,
+              // evitando abrir dezenas de listeners pesados de retaguarda administrativa (DP, Frotas, Auditoria, Patrimônio) no celular.
+              const userRolesSync = getMemberFuncoesAdm(user);
+              const portalPastorRolesSync = db.igreja?.portal_pastor_lideres_funcoes || ['PASTOR PRESIDENTE', 'PASTOR AUXILIAR'];
+              const portalTesoureiroRolesSync = db.igreja?.portal_tesoureiro_lideres_funcoes || ['TESOUREIRO', 'CONTADOR', 'ADMINISTRADOR'];
+              const isMemberPastor =
+                  user?.cargo?.toLowerCase().includes('pastor') ||
+                  user?.funcao?.toLowerCase().includes('pastor') ||
+                  user?.nivel === 'master' ||
+                  user?.nivel === 'pastor' ||
+                  userRolesSync.some((r: string) => portalPastorRolesSync.includes(r));
+              const isMemberTesoureiro =
+                  user?.cargo?.toLowerCase().includes('tesour') ||
+                  user?.funcao?.toLowerCase().includes('tesour') ||
+                  user?.nivel === 'master' ||
+                  user?.nivel === 'tesour' ||
+                  userRolesSync.some((r: string) => portalTesoureiroRolesSync.includes(r));
+
+              const portalMemberCollections = [
+                  'usuarios', 'membros', 'congregacoes', 'departamentos',
+                  'loja_produtos', 'loja_pedidos', 'loja_movimentacoes', 'loja_transferencias',
+                  'financeiro', 'carnes', 'celulas', 'agenda', 'tarefas',
+                  'ebd_turmas', 'ebd_alunos', 'ebd_licoes', 'ebd_escalas',
+                  'projetos_midia', 'solicitacoes', 'emails', 'mural',
+                  'kids_criancas', 'kids_presencas', 'kids_ocorrencias'
+              ];
+
+              if (isMemberPastor) {
+                  portalMemberCollections.push(
+                      'pastor_agenda', 'pastor_mensagens', 'pastor_esbocos',
+                      'pastor_atas', 'pastor_liturgias', 'visitantes', 'celulas_relatorios',
+                      'missoes_missionarios', 'missoes_agencias', 'missoes_colaboradores', 'missoes_agenda'
+                  );
+              }
+              if (isMemberTesoureiro) {
+                  portalMemberCollections.push('fornecedores', 'centro_custo', 'orcamentos');
+              }
+
+              collectionsToSync = Array.from(new Set(portalMemberCollections));
+          } else {
+              collectionsToSync = [...baseCollections, ...systemCollections];
+          }
       }
       
       let pendingUpdates = {};
