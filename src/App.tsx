@@ -4956,7 +4956,7 @@ const MemberPortalLayout = () => {
     ];
 
     const filteredBaseNavItems = baseNavItems.filter(item => {
-        if (item.id === 'portal_home' || item.id === 'portal_interativo' || item.id === 'portal_loja' || item.id === 'portal_inscricoes') return true;
+        if (item.id === 'portal_home' || item.id === 'portal_cursos' || item.id === 'portal_interativo' || item.id === 'portal_loja' || item.id === 'portal_inscricoes') return true;
         if (item.id === 'portal_professor_ebd') {
             return isProfessor;
         }

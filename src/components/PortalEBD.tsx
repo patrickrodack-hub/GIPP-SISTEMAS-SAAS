@@ -12,6 +12,17 @@ import {
 import { ChurchContext } from "../context/ChurchContext";
 import { Button, formatDateLocal } from "../utils/sharedHelpers";
 import { CachedImage } from "./CachedImage";
+import { CATALOGO_OFICIAL_REVISTAS_EBD } from "../data/ebdCatalogDatabase";
+
+const findCatalogCoverForRevista = (revistaTitle?: string): string | null => {
+    if (!revistaTitle) return CATALOGO_OFICIAL_REVISTAS_EBD[0]?.capa || null;
+    const norm = revistaTitle.toLowerCase().trim();
+    const match = CATALOGO_OFICIAL_REVISTAS_EBD.find(item =>
+        norm.includes(item.titulo.toLowerCase()) ||
+        item.titulo.toLowerCase().includes(norm)
+    );
+    return match?.capa || CATALOGO_OFICIAL_REVISTAS_EBD[0]?.capa || null;
+};
 
 const PortalEBD = ({ user, db }) => {
     const { addToast, setDoc, doc, dbFirestore, appId, isOnline, callGeminiAI, setPrintMode, setPrintData, setPreviewOpen } = useContext(ChurchContext);
@@ -156,7 +167,8 @@ const PortalEBD = ({ user, db }) => {
             if (l.capa && l.capa !== 'null') return l.capa;
             const licoes = db.ebd?.licoes || [];
             const licaoComCapa = licoes.find((x: any) => x.revista === l.revista && x.capa && x.capa !== 'null');
-            return licaoComCapa ? licaoComCapa.capa : null;
+            if (licaoComCapa?.capa) return licaoComCapa.capa;
+            return findCatalogCoverForRevista(l.revista);
         };
 
         const manualCapa = getManualCapa(licao);
@@ -408,17 +420,21 @@ const PortalEBD = ({ user, db }) => {
                         {licoesDisponiveis.map((l, i) => {
                             const isCached = downloadedLessons.includes(l.id || l.licao_numero);
                             const isDownloading = downloadingIds.includes(l.id || l.licao_numero);
-                            const manualOrMagazineCapa = l.capa && l.capa !== 'null' ? l.capa : ((db.ebd?.licoes || []).find((x: any) => x.revista === l.revista && x.capa && x.capa !== 'null')?.capa || null);
+                            const manualOrMagazineCapa = l.capa && l.capa !== 'null'
+                                ? l.capa
+                                : ((db.ebd?.licoes || []).find((x: any) => x.revista === l.revista && x.capa && x.capa !== 'null')?.capa || findCatalogCoverForRevista(l.revista));
                             
                             return (
                                 <div key={i} className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-xl bg-slate-50/60 dark:bg-slate-800/40 border border-slate-200/70 dark:border-slate-800 hover:border-emerald-300 dark:hover:border-emerald-500/40 hover:bg-emerald-50/30 dark:hover:bg-emerald-500/5 transition-colors group">
                                     <div className="flex items-center gap-4 flex-1 min-w-0">
                                         <div className="w-12 h-16 bg-white dark:bg-slate-800 text-slate-400 dark:text-slate-500 group-hover:bg-emerald-50 dark:group-hover:bg-emerald-500/15 rounded-xl flex items-center justify-center transition-colors shrink-0 border border-slate-200 dark:border-slate-700 group-hover:border-emerald-200 dark:group-hover:border-emerald-500/30 overflow-hidden">
-                                            {manualOrMagazineCapa ? (
-                                                <CachedImage src={manualOrMagazineCapa} cacheKey={`ebd_capa_${l.revista}`} className="w-full h-full object-cover" alt="Capa" />
-                                            ) : (
-                                                <BookOpen size={20} className="group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors" />
-                                            )}
+                                            <CachedImage
+                                                src={manualOrMagazineCapa}
+                                                cacheKey={`ebd_capa_${l.revista}`}
+                                                className="w-full h-full object-cover"
+                                                alt="Capa"
+                                                fallback={<BookOpen size={20} className="group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors" />}
+                                            />
                                         </div>
                                         <div className="flex-1 min-w-0">
                                             <div className="flex items-center gap-1.5 flex-wrap mb-1">

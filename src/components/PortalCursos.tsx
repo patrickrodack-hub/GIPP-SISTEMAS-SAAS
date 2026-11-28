@@ -7,7 +7,8 @@ import {
 } from "lucide-react";
 import { ChurchContext } from "../context/ChurchContext";
 import { Button, formatDateLocal } from "../utils/sharedHelpers";
-import { COURSES as IMPORTED_COURSES, CURSOS_DISPONIVEIS as IMPORTED_CURSOS_DISPONIVEIS } from "./ModuleCoursesData";
+import { COURSES as IMPORTED_COURSES, CURSOS_DISPONIVEIS as IMPORTED_CURSOS_DISPONIVEIS, getCourseCoverImage } from "./ModuleCoursesData";
+import { CachedImage } from "./CachedImage";
 
 const PortalCursos = ({ user }) => {
     const { db, setPrintMode, setPrintData, setPreviewOpen, setDoc, doc, dbFirestore, appId, addToast } = useContext(ChurchContext); // Adicionado para impressão e salvamento
@@ -143,22 +144,62 @@ const PortalCursos = ({ user }) => {
             {/* VISTA 1: LISTA DE CURSOS */}
             {!selectedCourse && (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                    {COURSES.map(course => (
-                        <div key={course.id} className="bg-white dark:bg-slate-900 rounded-2xl shadow-xs border border-slate-200/80 dark:border-slate-800 p-6 flex flex-col hover:border-indigo-300 dark:hover:border-indigo-500/50 transition-colors group">
-                            <div className="flex justify-between items-start mb-4">
-                                <div className="p-3 bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 border border-indigo-200/60 dark:border-indigo-500/30 rounded-xl">
-                                    <course.icon size={24}/>
+                    {COURSES.map(course => {
+                        const coverImg = course.image || getCourseCoverImage(course.id);
+                        const completedCount = course.modules.filter(m => completedModules.includes(m.id)).length;
+                        const progressPerc = Math.round((completedCount / course.modules.length) * 100);
+                        return (
+                        <div key={course.id} onClick={() => setSelectedCourse(course)} className="bg-white dark:bg-slate-900 rounded-2xl shadow-xs border border-slate-200/80 dark:border-slate-800 overflow-hidden flex flex-col hover:border-indigo-400 dark:hover:border-indigo-500/60 hover:shadow-md transition-all group cursor-pointer">
+                            <div className="h-44 sm:h-48 w-full relative overflow-hidden bg-slate-900">
+                                <CachedImage
+                                    src={coverImg}
+                                    cacheKey={`curso_cap_${course.id}`}
+                                    priority
+                                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                    alt={course.title}
+                                />
+                                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent pointer-events-none" />
+                                <div className="absolute top-3 left-3 right-3 flex justify-between items-start">
+                                    <div className="p-2.5 bg-white/95 dark:bg-slate-900/90 backdrop-blur-md text-indigo-600 dark:text-indigo-400 border border-white/40 dark:border-indigo-500/30 rounded-xl shadow-md">
+                                        <course.icon size={20}/>
+                                    </div>
+                                    <span className="bg-emerald-500/95 backdrop-blur-md text-white border border-emerald-400/40 text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-lg shadow-md">
+                                        {course.badge}
+                                    </span>
                                 </div>
-                                <span className="bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-200/70 dark:border-emerald-500/30 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md">{course.badge}</span>
+                                <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-white">
+                                    <span className="text-[11px] font-bold bg-black/50 backdrop-blur-md px-2.5 py-1 rounded-lg border border-white/15 flex items-center gap-1.5 tabular-nums">
+                                        <Layers size={13} className="text-indigo-300"/> {course.modules.length} Módulos
+                                    </span>
+                                    {completedCount > 0 && (
+                                        <span className="text-[11px] font-black bg-emerald-600/90 backdrop-blur-md px-2.5 py-1 rounded-lg border border-emerald-400/30 flex items-center gap-1 tabular-nums">
+                                            <CheckCircle size={12}/> {progressPerc}% Concluído
+                                        </span>
+                                    )}
+                                </div>
                             </div>
-                            <h3 className="font-extrabold text-lg text-slate-900 dark:text-white mb-2 tracking-tight">{course.title}</h3>
-                            <p className="text-sm text-slate-500 dark:text-slate-400 mb-6 flex-1 leading-relaxed">{course.description}</p>
-                            <div className="flex items-center justify-between border-t border-slate-100 dark:border-slate-800 pt-4">
-                                <span className="text-xs font-bold text-slate-500 dark:text-slate-400 flex items-center gap-1.5 tabular-nums"><Layers size={14}/> {course.modules.length} Módulos</span>
-                                <Button onClick={() => setSelectedCourse(course)} variant="primary" className="py-2 px-4 text-xs">Acessar Curso</Button>
+                            <div className="p-5 sm:p-6 flex-1 flex flex-col">
+                                <h3 className="font-extrabold text-lg text-slate-900 dark:text-white mb-2 tracking-tight group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">{course.title}</h3>
+                                <p className="text-sm text-slate-500 dark:text-slate-400 mb-5 flex-1 leading-relaxed">{course.description}</p>
+                                {completedCount > 0 && (
+                                    <div className="mb-4">
+                                        <div className="w-full h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                                            <div className="h-full bg-emerald-500 rounded-full transition-all duration-500" style={{ width: `${progressPerc}%` }} />
+                                        </div>
+                                    </div>
+                                )}
+                                <div className="flex items-center justify-between border-t border-slate-100 dark:border-slate-800 pt-4">
+                                    <span className="text-xs font-bold text-slate-500 dark:text-slate-400 flex items-center gap-1.5 tabular-nums">
+                                        <Award size={14} className="text-amber-500"/> Certificado Oficial
+                                    </span>
+                                    <Button onClick={(e) => { e.stopPropagation(); setSelectedCourse(course); }} variant="primary" className="py-2 px-4 text-xs">
+                                        {completedCount > 0 ? 'Continuar Curso' : 'Acessar Curso'}
+                                    </Button>
+                                </div>
                             </div>
                         </div>
-                    ))}
+                        );
+                    })}
                 </div>
             )}
 
@@ -166,22 +207,38 @@ const PortalCursos = ({ user }) => {
             {selectedCourse && !selectedModule && (() => {
                 const completedCount = selectedCourse.modules.filter(m => completedModules.includes(m.id)).length;
                 const progressPerc = Math.round((completedCount / selectedCourse.modules.length) * 100);
+                const coverImg = selectedCourse.image || getCourseCoverImage(selectedCourse.id);
 
                 return (
                 <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-xs border border-slate-200/80 dark:border-slate-800 overflow-hidden">
-                    <div className="bg-gradient-to-br from-indigo-600 via-indigo-700 to-slate-900 p-6 sm:p-8 text-white relative overflow-hidden">
-                        <div className="relative z-10">
-                            <h2 className="text-2xl sm:text-3xl font-black mb-2 tracking-tight">{selectedCourse.title}</h2>
-                            <p className="text-indigo-100/90 text-sm font-medium max-w-2xl leading-relaxed">{selectedCourse.description}</p>
-                            
-                            {/* NOVO: BARRA DE PROGRESSO DO CURSO */}
-                            <div className="mt-6">
-                                <div className="flex justify-between text-xs font-bold text-indigo-100 mb-1.5 tabular-nums">
-                                    <span className="uppercase tracking-wider flex items-center gap-1.5"><Activity size={14}/> Progresso do Curso</span>
-                                    <span>{progressPerc}% ({completedCount}/{selectedCourse.modules.length})</span>
+                    <div className="bg-gradient-to-br from-indigo-900 via-indigo-800 to-slate-900 text-white relative overflow-hidden">
+                        <div className="flex flex-col md:flex-row items-stretch">
+                            <div className="md:w-72 lg:w-80 h-48 md:h-auto relative shrink-0 overflow-hidden bg-slate-950">
+                                <CachedImage
+                                    src={coverImg}
+                                    cacheKey={`curso_cap_${selectedCourse.id}`}
+                                    priority
+                                    className="w-full h-full object-cover"
+                                    alt={selectedCourse.title}
+                                />
+                                <div className="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-transparent to-indigo-900/80 pointer-events-none" />
+                            </div>
+                            <div className="p-6 sm:p-8 flex-1 relative z-10 flex flex-col justify-center">
+                                <div className="inline-flex items-center gap-2 self-start bg-white/10 backdrop-blur-md border border-white/15 px-3 py-1 rounded-lg text-[10px] font-black uppercase tracking-widest text-indigo-200 mb-3">
+                                    <GraduationCap size={13} /> {selectedCourse.badge || 'Curso de Capacitação'}
                                 </div>
-                                <div className="w-full h-2.5 bg-white/15 rounded-full overflow-hidden border border-white/15">
-                                    <div className="h-full bg-emerald-400 transition-all duration-700 rounded-full" style={{width: `${progressPerc}%`}}></div>
+                                <h2 className="text-2xl sm:text-3xl font-black mb-2 tracking-tight">{selectedCourse.title}</h2>
+                                <p className="text-indigo-100/90 text-sm font-medium max-w-2xl leading-relaxed">{selectedCourse.description}</p>
+                                
+                                {/* BARRA DE PROGRESSO DO CURSO */}
+                                <div className="mt-6">
+                                    <div className="flex justify-between text-xs font-bold text-indigo-100 mb-1.5 tabular-nums">
+                                        <span className="uppercase tracking-wider flex items-center gap-1.5"><Activity size={14}/> Progresso do Curso</span>
+                                        <span>{progressPerc}% ({completedCount}/{selectedCourse.modules.length})</span>
+                                    </div>
+                                    <div className="w-full h-2.5 bg-white/15 rounded-full overflow-hidden border border-white/15">
+                                        <div className="h-full bg-emerald-400 transition-all duration-700 rounded-full" style={{width: `${progressPerc}%`}}></div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -244,12 +301,27 @@ const PortalCursos = ({ user }) => {
             {/* VISTA 3 e 4: ESTUDO E QUIZ */}
             {selectedModule && (
                 <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-xs border border-slate-200/80 dark:border-slate-800 overflow-hidden">
-                    <div className="bg-slate-50/70 dark:bg-slate-800/50 border-b border-slate-200/80 dark:border-slate-800 p-5 sm:p-6 flex flex-wrap justify-between items-center gap-3">
-                        <h3 className="font-extrabold text-lg sm:text-xl text-slate-900 dark:text-white">{selectedModule.title}</h3>
-                        <span className={`text-[11px] font-bold px-3 py-1 rounded-md uppercase tracking-wider border ${quizMode ? 'bg-amber-50 dark:bg-amber-500/15 text-amber-700 dark:text-amber-400 border-amber-200/70 dark:border-amber-500/30' : 'bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-400 border-indigo-200/70 dark:border-indigo-500/30'}`}>
-                            {quizMode ? 'Questionário (Quiz)' : 'Material de Estudo'}
-                        </span>
-                    </div>
+                    {selectedCourse && (
+                        <div className="h-36 sm:h-44 w-full relative overflow-hidden bg-slate-900">
+                            <CachedImage
+                                src={selectedCourse.image || getCourseCoverImage(selectedCourse.id)}
+                                cacheKey={`curso_cap_${selectedCourse.id}`}
+                                priority
+                                className="w-full h-full object-cover"
+                                alt={selectedCourse.title}
+                            />
+                            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/40 to-transparent" />
+                            <div className="absolute bottom-4 left-5 right-5 flex flex-wrap justify-between items-end gap-3">
+                                <div>
+                                    <p className="text-[10px] font-black uppercase tracking-widest text-indigo-300 mb-1">{selectedCourse.title}</p>
+                                    <h3 className="font-extrabold text-lg sm:text-2xl text-white drop-shadow-sm">{selectedModule.title}</h3>
+                                </div>
+                                <span className={`text-[11px] font-bold px-3 py-1 rounded-lg uppercase tracking-wider border shadow-sm ${quizMode ? 'bg-amber-500 text-white border-amber-400' : 'bg-indigo-600 text-white border-indigo-400'}`}>
+                                    {quizMode ? 'Questionário (Quiz)' : 'Material de Estudo'}
+                                </span>
+                            </div>
+                        </div>
+                    )}
 
                     {!quizMode ? (
                         /* VISTA 3: TEXTO DE ESTUDO */

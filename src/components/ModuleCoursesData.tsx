@@ -1,11 +1,246 @@
 import { Flame, BookOpenText, Shield, ScrollText, BookOpen, Sparkles, Award } from 'lucide-react';
 
-export const COURSES =      [
+const encodeCourseSvg = (svg: string): string =>
+    `data:image/svg+xml;utf8,${encodeURIComponent(svg.trim())}`;
+
+export const COURSE_COVER_SVGS: Record<string, string> = {
+    fundamentos_pentecostais: encodeCourseSvg(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420">
+            <defs>
+                <linearGradient id="bg_fp" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#7c2d12"/>
+                    <stop offset="50%" stop-color="#b45309"/>
+                    <stop offset="100%" stop-color="#1e1b4b"/>
+                </linearGradient>
+                <radialGradient id="glow_fp" cx="75%" cy="35%" r="45%">
+                    <stop offset="0%" stop-color="#fde047" stop-opacity="0.45"/>
+                    <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+                </radialGradient>
+            </defs>
+            <rect width="800" height="420" fill="url(#bg_fp)"/>
+            <rect width="800" height="420" fill="url(#glow_fp)"/>
+            <circle cx="630" cy="180" r="130" fill="none" stroke="#fbbf24" stroke-width="2" opacity="0.25"/>
+            <circle cx="630" cy="180" r="95" fill="none" stroke="#fde047" stroke-width="2" opacity="0.35"/>
+            <!-- Chama Pentecostal e Bíblia Aberta -->
+            <g transform="translate(565, 85)">
+                <path d="M65 15 C85 48, 115 72, 102 115 C94 140, 72 156, 65 156 C58 156, 36 140, 28 115 C15 72, 45 48, 65 15 Z" fill="#fbbf24" opacity="0.9"/>
+                <path d="M65 50 C77 72, 92 88, 84 116 C79 132, 70 142, 65 142 C60 142, 51 132, 46 116 C38 88, 53 72, 65 50 Z" fill="#fef08a"/>
+                <path d="M10 165 Q37 152 65 168 Q93 152 120 165 L120 192 Q93 179 65 195 Q37 179 10 192 Z" fill="#ffffff" opacity="0.95"/>
+            </g>
+            <rect x="44" y="42" width="175" height="32" rx="16" fill="#fef3c7" fill-opacity="0.18" stroke="#fbbf24" stroke-opacity="0.5"/>
+            <text x="131" y="63" fill="#fde68a" font-family="sans-serif" font-size="13" font-weight="800" text-anchor="middle" letter-spacing="1.5">CGADB / CPAD • BÁSICO</text>
+            <text x="44" y="155" fill="#ffffff" font-family="sans-serif" font-size="36" font-weight="900" letter-spacing="0.5">FUNDAMENTOS DA</text>
+            <text x="44" y="198" fill="#fde047" font-family="sans-serif" font-size="36" font-weight="900" letter-spacing="0.5">FÉ PENTECOSTAL</text>
+            <text x="44" y="242" fill="#fed7aa" font-family="sans-serif" font-size="16" font-weight="600">Declaração de Fé das Assembleias de Deus &amp; Stanley Horton</text>
+            <line x1="44" y1="275" x2="430" y2="275" stroke="#fbbf24" stroke-width="2" opacity="0.4"/>
+            <text x="44" y="310" fill="#fef3c7" font-family="sans-serif" font-size="14" font-weight="700">10 MÓDULOS • BIBLIOLOGIA • TRINDADE • DONS • ESCATOLOGIA</text>
+        </svg>
+    `),
+    teologia_avancada: encodeCourseSvg(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420">
+            <defs>
+                <linearGradient id="bg_ta" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#1e1b4b"/>
+                    <stop offset="55%" stop-color="#312e81"/>
+                    <stop offset="100%" stop-color="#0f172a"/>
+                </linearGradient>
+                <radialGradient id="glow_ta" cx="78%" cy="40%" r="45%">
+                    <stop offset="0%" stop-color="#818cf8" stop-opacity="0.4"/>
+                    <stop offset="100%" stop-color="#4338ca" stop-opacity="0"/>
+                </radialGradient>
+            </defs>
+            <rect width="800" height="420" fill="url(#bg_ta)"/>
+            <rect width="800" height="420" fill="url(#glow_ta)"/>
+            <!-- Diagrama Trinitário / Escudo Teológico -->
+            <g transform="translate(555, 80)">
+                <circle cx="80" cy="105" r="95" fill="none" stroke="#a5b4fc" stroke-width="2" opacity="0.3"/>
+                <polygon points="80,20 155,155 5,155" fill="none" stroke="#fbbf24" stroke-width="3.5" opacity="0.85"/>
+                <polygon points="80,180 155,45 5,45" fill="none" stroke="#818cf8" stroke-width="3.5" opacity="0.75"/>
+                <circle cx="80" cy="102" r="28" fill="#fbbf24" opacity="0.9"/>
+                <text x="80" y="108" fill="#1e1b4b" font-family="serif" font-size="18" font-weight="900" text-anchor="middle">ΑΩ</text>
+            </g>
+            <rect x="44" y="42" width="195" height="32" rx="16" fill="#e0e7ff" fill-opacity="0.15" stroke="#818cf8" stroke-opacity="0.5"/>
+            <text x="141" y="63" fill="#c7d2fe" font-family="sans-serif" font-size="13" font-weight="800" text-anchor="middle" letter-spacing="1.5">TEOLOGIA SISTEMÁTICA</text>
+            <text x="44" y="155" fill="#ffffff" font-family="sans-serif" font-size="35" font-weight="900">TEOLOGIA PENTECOSTAL</text>
+            <text x="44" y="198" fill="#a5b4fc" font-family="sans-serif" font-size="35" font-weight="900">AVANÇADA &amp; EXEGESE</text>
+            <text x="44" y="242" fill="#cbd5e1" font-family="sans-serif" font-size="16" font-weight="600">Soteriologia Arminiana, Pneumatologia e Dispensacionalismo</text>
+            <line x1="44" y1="275" x2="450" y2="275" stroke="#818cf8" stroke-width="2" opacity="0.4"/>
+            <text x="44" y="310" fill="#e0e7ff" font-family="sans-serif" font-size="14" font-weight="700">10 MÓDULOS • HERMENÊUTICA • TIPOLOGIA • APOLOGÉTICA</text>
+        </svg>
+    `),
+    obreiro_de_valor: encodeCourseSvg(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420">
+            <defs>
+                <linearGradient id="bg_ov" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#064e3b"/>
+                    <stop offset="55%" stop-color="#0f766e"/>
+                    <stop offset="100%" stop-color="#0f172a"/>
+                </linearGradient>
+                <radialGradient id="glow_ov" cx="78%" cy="40%" r="45%">
+                    <stop offset="0%" stop-color="#34d399" stop-opacity="0.35"/>
+                    <stop offset="100%" stop-color="#059669" stop-opacity="0"/>
+                </radialGradient>
+            </defs>
+            <rect width="800" height="420" fill="url(#bg_ov)"/>
+            <rect width="800" height="420" fill="url(#glow_ov)"/>
+            <!-- Escudo Ministerial & Coroa -->
+            <g transform="translate(565, 80)">
+                <path d="M75 15 L140 42 L140 110 C140 160, 75 195, 75 195 C75 195, 10 160, 10 110 L10 42 Z" fill="#065f46" stroke="#fbbf24" stroke-width="4"/>
+                <path d="M48 105 L68 125 L105 82" fill="none" stroke="#fde047" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+            <rect x="44" y="42" width="210" height="32" rx="16" fill="#d1fae5" fill-opacity="0.15" stroke="#34d399" stroke-opacity="0.5"/>
+            <text x="149" y="63" fill="#a7f3d0" font-family="sans-serif" font-size="13" font-weight="800" text-anchor="middle" letter-spacing="1.5">LIDERANÇA &amp; MINISTÉRIO</text>
+            <text x="44" y="155" fill="#ffffff" font-family="sans-serif" font-size="35" font-weight="900">EXCELÊNCIA MINISTERIAL:</text>
+            <text x="44" y="198" fill="#6ee7b7" font-family="sans-serif" font-size="36" font-weight="900">OBREIRO DE VALOR</text>
+            <text x="44" y="242" fill="#d1fae5" font-family="sans-serif" font-size="16" font-weight="600">Pr. Abrahão Cipriano • Ética, Liturgia, Diaconato e Presbitério</text>
+            <line x1="44" y1="275" x2="450" y2="275" stroke="#34d399" stroke-width="2" opacity="0.4"/>
+            <text x="44" y="310" fill="#ecfdf5" font-family="sans-serif" font-size="14" font-weight="700">10 MÓDULOS • CARÁTER • SANTA CEIA • BATISMO • CAPELANIA</text>
+        </svg>
+    `),
+    historia_igreja: encodeCourseSvg(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420">
+            <defs>
+                <linearGradient id="bg_hi" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#451a03"/>
+                    <stop offset="55%" stop-color="#78350f"/>
+                    <stop offset="100%" stop-color="#1c1917"/>
+                </linearGradient>
+            </defs>
+            <rect width="800" height="420" fill="url(#bg_hi)"/>
+            <!-- Pergaminho Histórico & Cruz -->
+            <g transform="translate(565, 80)">
+                <rect x="20" y="20" width="110" height="160" rx="12" fill="#fef3c7" opacity="0.92" stroke="#f59e0b" stroke-width="4"/>
+                <line x1="75" y1="48" x2="75" y2="145" stroke="#92400e" stroke-width="7" stroke-linecap="round"/>
+                <line x1="45" y1="78" x2="105" y2="78" stroke="#92400e" stroke-width="7" stroke-linecap="round"/>
+            </g>
+            <rect x="44" y="42" width="190" height="32" rx="16" fill="#fef3c7" fill-opacity="0.16" stroke="#f59e0b" stroke-opacity="0.5"/>
+            <text x="139" y="63" fill="#fde68a" font-family="sans-serif" font-size="13" font-weight="800" text-anchor="middle" letter-spacing="1.5">HISTÓRIA ECLESIÁSTICA</text>
+            <text x="44" y="155" fill="#ffffff" font-family="sans-serif" font-size="35" font-weight="900">HISTÓRIA DA IGREJA</text>
+            <text x="44" y="198" fill="#fbbf24" font-family="sans-serif" font-size="35" font-weight="900">&amp; PENTECOSTALISMO</text>
+            <text x="44" y="242" fill="#fde68a" font-family="sans-serif" font-size="16" font-weight="600">Da Igreja Primitiva e Reforma ao Avivamento em Belém do Pará</text>
+            <line x1="44" y1="275" x2="450" y2="275" stroke="#f59e0b" stroke-width="2" opacity="0.4"/>
+            <text x="44" y="310" fill="#fef3c7" font-family="sans-serif" font-size="14" font-weight="700">10 MÓDULOS • ATOS • REFORMA • AZUSA • GUNNAR VINGREN &amp; DANIEL BERG</text>
+        </svg>
+    `),
+    conhecendo_doutrinas: encodeCourseSvg(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420">
+            <defs>
+                <linearGradient id="bg_cd" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#0c4a6e"/>
+                    <stop offset="55%" stop-color="#0369a1"/>
+                    <stop offset="100%" stop-color="#0f172a"/>
+                </linearGradient>
+            </defs>
+            <rect width="800" height="420" fill="url(#bg_cd)"/>
+            <!-- Livro Aberto e Estrela Doutrinária -->
+            <g transform="translate(555, 85)">
+                <circle cx="80" cy="95" r="88" fill="#38bdf8" opacity="0.15"/>
+                <path d="M15 65 Q48 50 80 68 Q112 50 145 65 L145 155 Q112 140 80 158 Q48 140 15 155 Z" fill="#ffffff" opacity="0.95"/>
+                <line x1="80" y1="68" x2="80" y2="158" stroke="#0284c7" stroke-width="4"/>
+                <circle cx="80" cy="32" r="14" fill="#fde047"/>
+            </g>
+            <rect x="44" y="42" width="195" height="32" rx="16" fill="#e0f2fe" fill-opacity="0.16" stroke="#38bdf8" stroke-opacity="0.5"/>
+            <text x="141" y="63" fill="#bae6fd" font-family="sans-serif" font-size="13" font-weight="800" text-anchor="middle" letter-spacing="1.5">MYER PEARLMAN • MÉDIO</text>
+            <text x="44" y="155" fill="#ffffff" font-family="sans-serif" font-size="35" font-weight="900">CONHECENDO AS</text>
+            <text x="44" y="198" fill="#7dd3fc" font-family="sans-serif" font-size="35" font-weight="900">DOUTRINAS DA BÍBLIA</text>
+            <text x="44" y="242" fill="#e0f2fe" font-family="sans-serif" font-size="16" font-weight="600">Síntese Sistemática das Dez Grandes Doutrinas das Escrituras</text>
+            <line x1="44" y1="275" x2="450" y2="275" stroke="#38bdf8" stroke-width="2" opacity="0.4"/>
+            <text x="44" y="310" fill="#f0f9ff" font-family="sans-serif" font-size="14" font-weight="700">10 MÓDULOS • DEUS • CRISTO • ESPÍRITO SANTO • SALVAÇÃO • IGREJA</text>
+        </svg>
+    `),
+    jesus_cristo: encodeCourseSvg(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420">
+            <defs>
+                <linearGradient id="bg_jc" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#581c87"/>
+                    <stop offset="50%" stop-color="#7e22ce"/>
+                    <stop offset="100%" stop-color="#1e1b4b"/>
+                </linearGradient>
+                <radialGradient id="glow_jc" cx="76%" cy="42%" r="42%">
+                    <stop offset="0%" stop-color="#fde047" stop-opacity="0.5"/>
+                    <stop offset="100%" stop-color="#a855f7" stop-opacity="0"/>
+                </radialGradient>
+            </defs>
+            <rect width="800" height="420" fill="url(#bg_jc)"/>
+            <rect width="800" height="420" fill="url(#glow_jc)"/>
+            <!-- Coroa Real & Cruz Gloriosa -->
+            <g transform="translate(565, 70)">
+                <circle cx="75" cy="110" r="85" fill="none" stroke="#fde047" stroke-width="3" opacity="0.5"/>
+                <line x1="75" y1="45" x2="75" y2="175" stroke="#fde047" stroke-width="10" stroke-linecap="round"/>
+                <line x1="35" y1="88" x2="115" y2="88" stroke="#fde047" stroke-width="10" stroke-linecap="round"/>
+            </g>
+            <rect x="44" y="42" width="215" height="32" rx="16" fill="#fae8ff" fill-opacity="0.16" stroke="#e879f9" stroke-opacity="0.5"/>
+            <text x="151" y="63" fill="#f5d0fe" font-family="sans-serif" font-size="13" font-weight="800" text-anchor="middle" letter-spacing="1.5">CRISTOLOGIA • MANOEL FERREIRA</text>
+            <text x="44" y="155" fill="#ffffff" font-family="sans-serif" font-size="36" font-weight="900">JESUS CRISTO: O MAIOR</text>
+            <text x="44" y="198" fill="#fde047" font-family="sans-serif" font-size="34" font-weight="900">PERSONAGEM DA HISTÓRIA</text>
+            <text x="44" y="242" fill="#f3e8ff" font-family="sans-serif" font-size="16" font-weight="600">Encarnação, Milagres, Sacrifício Vicário, Ressurreição e Glória</text>
+            <line x1="44" y1="275" x2="450" y2="275" stroke="#e879f9" stroke-width="2" opacity="0.4"/>
+            <text x="44" y="310" fill="#faf5ff" font-family="sans-serif" font-size="14" font-weight="700">10 MÓDULOS • VERBO ETERNO • SERMÃO DO MONTE • CALVÁRIO • RETORNO</text>
+        </svg>
+    `),
+    manual_biblico_macarthur: encodeCourseSvg(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420">
+            <defs>
+                <linearGradient id="bg_mb" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#1e293b"/>
+                    <stop offset="50%" stop-color="#334155"/>
+                    <stop offset="100%" stop-color="#0f172a"/>
+                </linearGradient>
+            </defs>
+            <rect width="800" height="420" fill="url(#bg_mb)"/>
+            <!-- 66 Livros / Cânon Sagrado -->
+            <g transform="translate(555, 85)">
+                <rect x="15" y="15" width="130" height="165" rx="14" fill="#1e1b4b" stroke="#fbbf24" stroke-width="4"/>
+                <text x="80" y="95" fill="#fde047" font-family="sans-serif" font-size="42" font-weight="900" text-anchor="middle">66</text>
+                <text x="80" y="128" fill="#ffffff" font-family="sans-serif" font-size="13" font-weight="800" text-anchor="middle" letter-spacing="1.5">LIVROS</text>
+            </g>
+            <rect x="44" y="42" width="215" height="32" rx="16" fill="#fef3c7" fill-opacity="0.14" stroke="#fbbf24" stroke-opacity="0.5"/>
+            <text x="151" y="63" fill="#fde68a" font-family="sans-serif" font-size="13" font-weight="800" text-anchor="middle" letter-spacing="1.5">PANORAMA BÍBLICO EXEGÉTICO</text>
+            <text x="44" y="155" fill="#ffffff" font-family="sans-serif" font-size="35" font-weight="900">MANUAL BÍBLICO</text>
+            <text x="44" y="198" fill="#fbbf24" font-family="sans-serif" font-size="35" font-weight="900">LIVRO POR LIVRO</text>
+            <text x="44" y="242" fill="#cbd5e1" font-family="sans-serif" font-size="16" font-weight="600">John MacArthur • Pentateuco, Profetas, Evangelhos e Apocalipse</text>
+            <line x1="44" y1="275" x2="450" y2="275" stroke="#fbbf24" stroke-width="2" opacity="0.4"/>
+            <text x="44" y="310" fill="#f8fafc" font-family="sans-serif" font-size="14" font-weight="700">10 MÓDULOS • AUTORIA • CONTEXTO HISTÓRICO • CRISTO EM TODA A BÍBLIA</text>
+        </svg>
+    `),
+    licoes_biblicas_defesa_fe: encodeCourseSvg(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420">
+            <defs>
+                <linearGradient id="bg_df" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#881337"/>
+                    <stop offset="55%" stop-color="#9f1239"/>
+                    <stop offset="100%" stop-color="#1e1b4b"/>
+                </linearGradient>
+            </defs>
+            <rect width="800" height="420" fill="url(#bg_df)"/>
+            <!-- Escudo da Fé Apologética -->
+            <g transform="translate(565, 80)">
+                <path d="M75 15 L140 42 L140 110 C140 160, 75 195, 75 195 C75 195, 10 160, 10 110 L10 42 Z" fill="#4c0519" stroke="#fde047" stroke-width="4"/>
+                <line x1="75" y1="48" x2="75" y2="152" stroke="#fde047" stroke-width="7" stroke-linecap="round"/>
+                <line x1="42" y1="84" x2="108" y2="84" stroke="#fde047" stroke-width="7" stroke-linecap="round"/>
+            </g>
+            <rect x="44" y="42" width="210" height="32" rx="16" fill="#ffe4e6" fill-opacity="0.16" stroke="#fda4af" stroke-opacity="0.5"/>
+            <text x="149" y="63" fill="#fecdd3" font-family="sans-serif" font-size="13" font-weight="800" text-anchor="middle" letter-spacing="1.5">APOLOGÉTICA CRISTÃ • CPAD</text>
+            <text x="44" y="155" fill="#ffffff" font-family="sans-serif" font-size="35" font-weight="900">LIÇÕES BÍBLICAS EM</text>
+            <text x="44" y="198" fill="#fde047" font-family="sans-serif" font-size="35" font-weight="900">DEFESA DA FÉ (CPAD)</text>
+            <text x="44" y="242" fill="#ffe4e6" font-family="sans-serif" font-size="16" font-weight="600">Pr. Esequias Soares • Resposta Bíblica às Seitas e Heresias</text>
+            <line x1="44" y1="275" x2="450" y2="275" stroke="#fda4af" stroke-width="2" opacity="0.4"/>
+            <text x="44" y="310" fill="#fff1f2" font-family="sans-serif" font-size="14" font-weight="700">10 MÓDULOS • 1 PEDRO 3:15 • INERRÂNCIA • TRINDADE • SÃ DOUTRINA</text>
+        </svg>
+    `),
+};
+
+export const getCourseCoverImage = (courseId: string): string => {
+    return COURSE_COVER_SVGS[courseId] || COURSE_COVER_SVGS.fundamentos_pentecostais;
+};
+
+export const COURSES = [
         {
             id: 'fundamentos_pentecostais',
             title: 'Fundamentos da Fé Pentecostal',
             badge: 'Básico',
             icon: Flame,
+            image: COURSE_COVER_SVGS.fundamentos_pentecostais,
             description: 'Curso baseado na Declaração de Fé das Assembleias de Deus no Brasil, Bíblia de Estudo Pentecostal (CPAD) e Teologia Sistemática de Stanley Horton.',
             modules: [
                 {
@@ -135,6 +370,7 @@ export const COURSES =      [
             title: 'Teologia Pentecostal Avançada',
             badge: 'Avançado',
             icon: Award,
+            image: COURSE_COVER_SVGS.teologia_avancada,
             description: 'Aprofundamento doutrinário focado em Soteriologia, Pneumatologia e Escatologia, com base em Stanley Horton e documentos oficiais das ADs.',
             modules: [
                 {
@@ -264,6 +500,7 @@ export const COURSES =      [
             title: 'Excelência no Ministério: Obreiro de Valor',
             badge: 'Liderança',
             icon: Shield,
+            image: COURSE_COVER_SVGS.obreiro_de_valor,
             description: 'Capacitação prática, ética e litúrgica para oficiais da igreja (Diáconos, Presbíteros e Auxiliares) baseada na obra "Obreiro de Valor" do Pr. Abrahão Cipriano.',
             modules: [
                 {
@@ -393,6 +630,7 @@ export const COURSES =      [
             title: 'História da Igreja e Pentecostalismo',
             badge: 'História',
             icon: ScrollText,
+            image: COURSE_COVER_SVGS.historia_igreja,
             description: 'Conheça a trajetória da Igreja desde os apóstolos até o avivamento pentecostal, com base na obra "A Igreja Cristã na História" (Franklin Ferreira).',
             modules: [
                 {
@@ -504,6 +742,7 @@ export const COURSES =      [
             title: 'Conhecendo as Doutrinas da Bíblia',
             badge: 'Médio',
             icon: BookOpen,
+            image: COURSE_COVER_SVGS.conhecendo_doutrinas,
             description: 'Curso teológico baseado na clássica obra de Myer Pearlman (Editora Vida Acadêmica), abordando de forma sistemática as dez grandes doutrinas fundamentais das Escrituras.',
             modules: [
                 {
@@ -633,6 +872,7 @@ export const COURSES =      [
             title: 'Jesus Cristo: O Maior Personagem da História',
             badge: 'Manoel Ferreira',
             icon: Sparkles,
+            image: COURSE_COVER_SVGS.jesus_cristo,
             description: 'Curso baseado na consagrada obra literária "Jesus Cristo o Maior Personagem da História" do Bispo Manoel Ferreira (Editora Betel), analisando o impacto teológico, histórico, divino e humano do Messias.',
             modules: [
                 {
@@ -762,6 +1002,7 @@ export const COURSES =      [
             title: 'Manual Bíblico MacArthur: Livro por Livro',
             badge: 'Thomas Nelson Brasil',
             icon: BookOpenText,
+            image: COURSE_COVER_SVGS.manual_biblico_macarthur,
             description: 'Curso teológico analítico baseado no consagrado "Manual Bíblico MacArthur" de John MacArthur (Editora Thomas Nelson Brasil), estudando a autoria, conteúdo, história e temas centrais de cada livro da Bíblia sagrada.',
             modules: [
                 {
@@ -891,6 +1132,7 @@ export const COURSES =      [
             title: 'Lições Bíblicas em Defesa da Fé (Editora CPAD)',
             badge: 'Apologética',
             icon: Shield,
+            image: COURSE_COVER_SVGS.licoes_biblicas_defesa_fe,
             description: 'Curso baseado na consagrada obra de apologética cristã do comentarista Pr. Esequias Soares.',
             modules: [
                 {
@@ -1018,23 +1260,23 @@ export const COURSES =      [
     ];;
 
 export const COURSES_METADATA = [
-  { id: 'fundamentos_pentecostais', title: 'Fundamentos da Fé Pentecostal', icon: Flame, modulesCount: 10, pfx: 'm' },
-  { id: 'teologia_avancada', title: 'Teologia Sistemática Avançada', icon: BookOpenText, modulesCount: 10, pfx: 'adv_m' },
-  { id: 'obreiro_de_valor', title: 'Obreiro de Valor (Liderança)', icon: Shield, modulesCount: 10, pfx: 'obr_m' },
-  { id: 'historia_igreja', title: 'História da Igreja Cristã', icon: ScrollText, modulesCount: 10, pfx: 'hist_m' },
-  { id: 'conhecendo_doutrinas', title: 'Conhecendo as Doutrinas Bíblicas', icon: BookOpen, modulesCount: 10, pfx: 'dout_m' },
-  { id: 'jesus_cristo', title: 'Jesus Cristo: O Maior Personagem da História', icon: Sparkles, modulesCount: 10, pfx: 'jc_m' },
-  { id: 'manual_biblico_macarthur', title: 'Manual Bíblico MacArthur: Livro por Livro', icon: BookOpenText, modulesCount: 10, pfx: 'mb_m' },
-  { id: 'licoes_biblicas_defesa_fe', title: 'Lições Bíblicas em Defesa da Fé (CPAD)', icon: Shield, modulesCount: 10, pfx: 'df_m' }
+  { id: 'fundamentos_pentecostais', title: 'Fundamentos da Fé Pentecostal', icon: Flame, image: COURSE_COVER_SVGS.fundamentos_pentecostais, modulesCount: 10, pfx: 'm' },
+  { id: 'teologia_avancada', title: 'Teologia Sistemática Avançada', icon: BookOpenText, image: COURSE_COVER_SVGS.teologia_avancada, modulesCount: 10, pfx: 'adv_m' },
+  { id: 'obreiro_de_valor', title: 'Obreiro de Valor (Liderança)', icon: Shield, image: COURSE_COVER_SVGS.obreiro_de_valor, modulesCount: 10, pfx: 'obr_m' },
+  { id: 'historia_igreja', title: 'História da Igreja Cristã', icon: ScrollText, image: COURSE_COVER_SVGS.historia_igreja, modulesCount: 10, pfx: 'hist_m' },
+  { id: 'conhecendo_doutrinas', title: 'Conhecendo as Doutrinas Bíblicas', icon: BookOpen, image: COURSE_COVER_SVGS.conhecendo_doutrinas, modulesCount: 10, pfx: 'dout_m' },
+  { id: 'jesus_cristo', title: 'Jesus Cristo: O Maior Personagem da História', icon: Sparkles, image: COURSE_COVER_SVGS.jesus_cristo, modulesCount: 10, pfx: 'jc_m' },
+  { id: 'manual_biblico_macarthur', title: 'Manual Bíblico MacArthur: Livro por Livro', icon: BookOpenText, image: COURSE_COVER_SVGS.manual_biblico_macarthur, modulesCount: 10, pfx: 'mb_m' },
+  { id: 'licoes_biblicas_defesa_fe', title: 'Lições Bíblicas em Defesa da Fé (CPAD)', icon: Shield, image: COURSE_COVER_SVGS.licoes_biblicas_defesa_fe, modulesCount: 10, pfx: 'df_m' }
 ];
 
 export const CURSOS_DISPONIVEIS = [
-    { id: 'fundamentos_pentecostais', title: 'Fundamentos', desc: 'Curso Básico', icon: Flame },
-    { id: 'teologia_avancada', title: 'Teologia Adv.', desc: 'Curso Avançado', icon: BookOpenText },
-    { id: 'obreiro_de_valor', title: 'Liderança', desc: 'Obreiro de Valor', icon: Shield },
-    { id: 'historia_igreja', title: 'História', desc: 'A Igreja Cristã', icon: ScrollText },
-    { id: 'conhecendo_doutrinas', title: 'Doutrinas', desc: 'Doutrinas Bíblicas', icon: BookOpen },
-    { id: 'jesus_cristo', title: 'Jesus Cristo', desc: 'O Maior Personagem', icon: Sparkles },
-    { id: 'manual_biblico_macarthur', title: 'Manual Bíblico', desc: 'MacArthur Livro por Livro', icon: BookOpenText },
-    { id: 'licoes_biblicas_defesa_fe', title: 'Defesa da Fé', desc: 'Lições Bíblicas CPAD', icon: Shield }
+    { id: 'fundamentos_pentecostais', title: 'Fundamentos', desc: 'Curso Básico', icon: Flame, image: COURSE_COVER_SVGS.fundamentos_pentecostais },
+    { id: 'teologia_avancada', title: 'Teologia Adv.', desc: 'Curso Avançado', icon: BookOpenText, image: COURSE_COVER_SVGS.teologia_avancada },
+    { id: 'obreiro_de_valor', title: 'Liderança', desc: 'Obreiro de Valor', icon: Shield, image: COURSE_COVER_SVGS.obreiro_de_valor },
+    { id: 'historia_igreja', title: 'História', desc: 'A Igreja Cristã', icon: ScrollText, image: COURSE_COVER_SVGS.historia_igreja },
+    { id: 'conhecendo_doutrinas', title: 'Doutrinas', desc: 'Doutrinas Bíblicas', icon: BookOpen, image: COURSE_COVER_SVGS.conhecendo_doutrinas },
+    { id: 'jesus_cristo', title: 'Jesus Cristo', desc: 'O Maior Personagem', icon: Sparkles, image: COURSE_COVER_SVGS.jesus_cristo },
+    { id: 'manual_biblico_macarthur', title: 'Manual Bíblico', desc: 'MacArthur Livro por Livro', icon: BookOpenText, image: COURSE_COVER_SVGS.manual_biblico_macarthur },
+    { id: 'licoes_biblicas_defesa_fe', title: 'Defesa da Fé', desc: 'Lições Bíblicas CPAD', icon: Shield, image: COURSE_COVER_SVGS.licoes_biblicas_defesa_fe }
 ];

@@ -6,6 +6,7 @@ import {
 } from 'lucide-react';
 import { CandidatoObreiro, NivelMinisterial, EncontroAula, AvisoTurma } from '../../data/ModuleFormacaoObreirosData';
 import { formatDateLocal } from '../../utils/sharedHelpers';
+import { CachedImage } from '../CachedImage';
 
 interface TabAlunoPainelProps {
     candidato?: CandidatoObreiro;
@@ -103,11 +104,13 @@ export const TabAlunoPainel: React.FC<TabAlunoPainelProps> = ({
                 <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-6">
                     <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 text-center sm:text-left">
                         <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-700 text-white flex items-center justify-center shadow-lg shadow-emerald-900/50 shrink-0 border border-emerald-400/40 overflow-hidden">
-                            {safeCandidato.foto ? (
-                                <img src={safeCandidato.foto} alt={safeCandidato.nome} className="w-full h-full object-cover rounded-2xl" />
-                            ) : (
-                                <GraduationCap size={40} className="text-emerald-200" />
-                            )}
+                            <CachedImage
+                                src={safeCandidato.foto}
+                                cacheKey={safeCandidato.id ? `membro_foto_${safeCandidato.id}` : undefined}
+                                alt={safeCandidato.nome}
+                                className="w-full h-full object-cover rounded-2xl"
+                                fallback={<GraduationCap size={40} className="text-emerald-200" />}
+                            />
                         </div>
                         <div>
                             <div className="flex items-center gap-2 justify-center sm:justify-start flex-wrap">

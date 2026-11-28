@@ -43,6 +43,8 @@ import { TabBancoQuestoesProvas } from './formacao/TabBancoQuestoesProvas';
 import { TabDossiePastoral } from './formacao/TabDossiePastoral';
 import { TabDocumentosOficiais } from './formacao/TabDocumentosOficiais';
 import { TabEstagioSupervisionado } from './formacao/TabEstagioSupervisionado';
+import { CachedImage } from './CachedImage';
+import { getTheologicalModuleIllustrations } from '../lib/indexedDbService';
 import { TabAlunoPainel } from './formacao/TabAlunoPainel';
 import { TabAlunoFrequencia } from './formacao/TabAlunoFrequencia';
 import { TabProfessorCorrecoes } from './formacao/TabProfessorCorrecoes';
@@ -1497,12 +1499,14 @@ export default function ModuleFormacaoObreiros({ initialViewMode = 'coordenador'
                     <div className="relative z-10 max-w-5xl mx-auto">
                         <div className="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-slate-800">
                             <div className="flex items-center gap-4 text-center md:text-left">
-                                <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-700 text-white flex items-center justify-center shadow-xl shadow-emerald-900/40 shrink-0 border border-emerald-400/30">
-                                    {candidatoAtivo.foto ? (
-                                        <img src={candidatoAtivo.foto} alt={candidatoAtivo.nome} className="w-full h-full object-cover rounded-2xl" />
-                                    ) : (
-                                        <GraduationCap size={42} className="text-emerald-200" />
-                                    )}
+                                <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-700 text-white flex items-center justify-center shadow-xl shadow-emerald-900/40 shrink-0 border border-emerald-400/30 overflow-hidden">
+                                    <CachedImage
+                                        src={candidatoAtivo.foto}
+                                        cacheKey={candidatoAtivo.id ? `membro_foto_${candidatoAtivo.id}` : undefined}
+                                        alt={candidatoAtivo.nome}
+                                        className="w-full h-full object-cover rounded-2xl"
+                                        fallback={<GraduationCap size={42} className="text-emerald-200" />}
+                                    />
                                 </div>
                                 <div>
                                     <div className="flex items-center gap-2 justify-center md:justify-start flex-wrap">
@@ -2228,29 +2232,47 @@ export default function ModuleFormacaoObreiros({ initialViewMode = 'coordenador'
                 <div className="space-y-4">
                     {!selectedLicao ? (
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            {disciplinasDoNivel.map((disc) => (
+                            {disciplinasDoNivel.map((disc, dIdx) => {
+                                const coverKey = dIdx % 3 === 0 ? 'mod_bib_01' : dIdx % 3 === 1 ? 'mod_teo_01' : 'mod_pne_01';
+                                const illustrations = getTheologicalModuleIllustrations(coverKey, disc.titulo);
+                                const discCover = illustrations[0]?.dataBase64;
+                                return (
                                 <div
                                     key={disc.id}
-                                    className="bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col justify-between space-y-4"
+                                    className="bg-white dark:bg-slate-900 rounded-3xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col justify-between"
                                 >
                                     <div>
-                                        <div className="flex items-center justify-between mb-2">
-                                            <span className="text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
-                                                {disc.capituloCGADB}
-                                            </span>
-                                            <span className="text-xs font-bold text-slate-400">
-                                                {disc.cargaHoraria}h/aula
-                                            </span>
+                                        <div className="h-36 w-full relative overflow-hidden bg-slate-900">
+                                            <CachedImage
+                                                src={discCover}
+                                                cacheKey={`teo_illustration_${coverKey}`}
+                                                priority
+                                                className="w-full h-full object-cover"
+                                                alt={disc.titulo}
+                                            />
+                                            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/25 to-transparent" />
+                                            <div className="absolute top-3 left-3 right-3 flex items-center justify-between">
+                                                <span className="text-[10px] font-black uppercase px-2.5 py-1 rounded-full bg-emerald-500/90 text-white backdrop-blur-md shadow-xs">
+                                                    {disc.capituloCGADB}
+                                                </span>
+                                                <span className="text-xs font-bold text-white bg-black/50 backdrop-blur-md px-2.5 py-0.5 rounded-full border border-white/15">
+                                                    {disc.cargaHoraria}h/aula
+                                                </span>
+                                            </div>
+                                            <div className="absolute bottom-3 left-4 right-4">
+                                                <h3 className="text-base font-black text-white leading-snug drop-shadow-xs">
+                                                    {disc.titulo}
+                                                </h3>
+                                            </div>
                                         </div>
-                                        <h3 className="text-base font-black text-slate-900 dark:text-white leading-snug">
-                                            {disc.titulo}
-                                        </h3>
-                                        <p className="text-xs text-slate-500 dark:text-slate-400 mt-2 leading-relaxed">
-                                            {disc.ementa}
-                                        </p>
+                                        <div className="p-5 pb-3">
+                                            <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                                                {disc.ementa}
+                                            </p>
+                                        </div>
                                     </div>
 
-                                    <div className="border-t border-slate-100 dark:border-slate-800 pt-4 space-y-2">
+                                    <div className="px-5 pb-5 border-t border-slate-100 dark:border-slate-800 pt-4 space-y-2">
                                         <span className="text-[10px] font-black uppercase text-slate-400">Lições Doutrinárias:</span>
                                         {disc.licoes.map((lic) => (
                                             <button
@@ -2276,7 +2298,8 @@ export default function ModuleFormacaoObreiros({ initialViewMode = 'coordenador'
                                         ))}
                                     </div>
                                 </div>
-                            ))}
+                                );
+                            })}
                         </div>
                     ) : (
                         /* Leitor Completo da Lição com 5 Páginas Exegéticas */

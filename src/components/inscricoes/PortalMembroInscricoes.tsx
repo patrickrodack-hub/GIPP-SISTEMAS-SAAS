@@ -10,6 +10,7 @@ import {
   EventoItem, InscricaoItem, TIPOS_EVENTO_CONFIG, 
   IMAGENS_BANNER_PRESET, formatEventDates, generateEventCheckinToken 
 } from '../../data/eventosInscricoesData';
+import { CachedImage } from '../CachedImage';
 
 interface PortalMembroInscricoesProps {
   user: any;
@@ -214,8 +215,9 @@ export const PortalMembroInscricoes: React.FC<PortalMembroInscricoesProps> = ({
                   <div>
                     {/* Banner */}
                     <div className="relative h-48 w-full bg-slate-900 overflow-hidden">
-                      <img
+                      <CachedImage
                         src={evt.imagem || IMAGENS_BANNER_PRESET[0]}
+                        cacheKey={`evento_img_${evt.id}`}
                         alt={evt.nome}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90"
                       />
@@ -350,11 +352,21 @@ export const PortalMembroInscricoes: React.FC<PortalMembroInscricoesProps> = ({
                   >
                     <div>
                       <div className="flex items-start justify-between gap-3">
-                        <div>
-                          <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-violet-100 dark:bg-violet-900/40 text-violet-800 dark:text-violet-200">
-                            {evt?.tipo || 'Evento'}
-                          </span>
-                          <h3 className="text-base font-black text-slate-800 dark:text-slate-100 mt-1.5">{evt?.nome || 'Evento'}</h3>
+                        <div className="flex items-center gap-3 min-w-0">
+                          <div className="w-14 h-14 rounded-2xl overflow-hidden bg-slate-900 shrink-0 border border-slate-200 dark:border-slate-700">
+                            <CachedImage
+                              src={evt?.imagem || IMAGENS_BANNER_PRESET[0]}
+                              cacheKey={evt?.id ? `evento_img_${evt.id}` : undefined}
+                              alt={evt?.nome || 'Evento'}
+                              className="w-full h-full object-cover"
+                            />
+                          </div>
+                          <div className="min-w-0">
+                            <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-violet-100 dark:bg-violet-900/40 text-violet-800 dark:text-violet-200">
+                              {evt?.tipo || 'Evento'}
+                            </span>
+                            <h3 className="text-base font-black text-slate-800 dark:text-slate-100 mt-1.5 truncate">{evt?.nome || 'Evento'}</h3>
+                          </div>
                         </div>
 
                         <span

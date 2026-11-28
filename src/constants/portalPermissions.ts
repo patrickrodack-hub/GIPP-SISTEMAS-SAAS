@@ -1,6 +1,6 @@
 // Constantes de Mapeamento do Portal de Membros por Função Administrativa
 export const DEFAULT_PORTAL_PERMISSIONS: Record<string, string[]> = {
-    'NENHUMA': ['portal_home', 'portal_mural', 'portal_informativo', 'portal_biblia', 'portal_agenda', 'portal_candidato', 'portal_frequencia', 'portal_carteirinha', 'portal_inscricoes'],
+    'NENHUMA': ['portal_home', 'portal_mural', 'portal_informativo', 'portal_biblia', 'portal_agenda', 'portal_cursos', 'portal_candidato', 'portal_frequencia', 'portal_carteirinha', 'portal_inscricoes'],
     'PASTOR PRESIDENTE': ['portal_home', 'portal_mural', 'portal_informativo', 'portal_biblia', 'portal_email', 'portal_agenda', 'portal_tarefas', 'portal_financas', 'portal_ebd', 'portal_cursos', 'portal_candidato', 'portal_frequencia', 'portal_salinha_kids', 'portal_carteirinha', 'portal_pastor', 'portal_repertorio'],
     'PASTOR AUXILIAR': ['portal_home', 'portal_mural', 'portal_informativo', 'portal_biblia', 'portal_email', 'portal_agenda', 'portal_tarefas', 'portal_financas', 'portal_ebd', 'portal_cursos', 'portal_candidato', 'portal_frequencia', 'portal_salinha_kids', 'portal_carteirinha', 'portal_pastor', 'portal_repertorio'],
     'COORDENADOR': ['portal_home', 'portal_mural', 'portal_informativo', 'portal_biblia', 'portal_email', 'portal_agenda', 'portal_tarefas', 'portal_cursos', 'portal_candidato', 'portal_frequencia', 'portal_salinha_kids', 'portal_carteirinha'],
@@ -32,15 +32,15 @@ export const DEFAULT_PORTAL_PERMISSIONS: Record<string, string[]> = {
     'COZINHA': ['portal_home', 'portal_mural', 'portal_informativo', 'portal_biblia', 'portal_agenda', 'portal_candidato', 'portal_carteirinha'],
     'MANUTENCAO': ['portal_home', 'portal_mural', 'portal_informativo', 'portal_biblia', 'portal_agenda', 'portal_candidato', 'portal_carteirinha'],
     'SEGURANCA': ['portal_home', 'portal_mural', 'portal_informativo', 'portal_biblia', 'portal_agenda', 'portal_candidato', 'portal_carteirinha'],
-    'OBREIRO': ['portal_home', 'portal_mural', 'portal_informativo', 'portal_biblia', 'portal_agenda', 'portal_candidato', 'portal_carteirinha'],
+    'OBREIRO': ['portal_home', 'portal_mural', 'portal_informativo', 'portal_biblia', 'portal_agenda', 'portal_cursos', 'portal_candidato', 'portal_carteirinha'],
     'EVANGELISTA': ['portal_home', 'portal_mural', 'portal_informativo', 'portal_biblia', 'portal_agenda', 'portal_cursos', 'portal_candidato', 'portal_frequencia', 'portal_carteirinha'],
     'MISSIONARIO': ['portal_home', 'portal_mural', 'portal_informativo', 'portal_biblia', 'portal_agenda', 'portal_cursos', 'portal_candidato', 'portal_frequencia', 'portal_carteirinha'],
     'PRESBITERO': ['portal_home', 'portal_mural', 'portal_informativo', 'portal_biblia', 'portal_agenda', 'portal_cursos', 'portal_candidato', 'portal_frequencia', 'portal_carteirinha'],
-    'DIACONO': ['portal_home', 'portal_mural', 'portal_informativo', 'portal_biblia', 'portal_agenda', 'portal_candidato', 'portal_carteirinha'],
-    'COOPERADOR': ['portal_home', 'portal_mural', 'portal_informativo', 'portal_biblia', 'portal_agenda', 'portal_candidato', 'portal_carteirinha'],
-    'MEMBRO': ['portal_home', 'portal_mural', 'portal_informativo', 'portal_biblia', 'portal_agenda', 'portal_candidato', 'portal_carteirinha'],
-    'VISITANTE': ['portal_home', 'portal_mural', 'portal_informativo', 'portal_biblia', 'portal_agenda', 'portal_carteirinha'],
-    'CONGREGADO': ['portal_home', 'portal_mural', 'portal_informativo', 'portal_biblia', 'portal_agenda', 'portal_carteirinha'],
+    'DIACONO': ['portal_home', 'portal_mural', 'portal_informativo', 'portal_biblia', 'portal_agenda', 'portal_cursos', 'portal_candidato', 'portal_carteirinha'],
+    'COOPERADOR': ['portal_home', 'portal_mural', 'portal_informativo', 'portal_biblia', 'portal_agenda', 'portal_cursos', 'portal_candidato', 'portal_carteirinha'],
+    'MEMBRO': ['portal_home', 'portal_mural', 'portal_informativo', 'portal_biblia', 'portal_agenda', 'portal_cursos', 'portal_candidato', 'portal_carteirinha'],
+    'VISITANTE': ['portal_home', 'portal_mural', 'portal_informativo', 'portal_biblia', 'portal_agenda', 'portal_cursos', 'portal_carteirinha'],
+    'CONGREGADO': ['portal_home', 'portal_mural', 'portal_informativo', 'portal_biblia', 'portal_agenda', 'portal_cursos', 'portal_carteirinha'],
 };
 
 /**

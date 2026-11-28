@@ -1,5 +1,5 @@
 import { callGeminiAI } from "../services/geminiService";
-import { CURSOS_DISPONIVEIS as IMPORTED_CURSOS_DISPONIVEIS } from "./ModuleCoursesData";
+import { CURSOS_DISPONIVEIS as IMPORTED_CURSOS_DISPONIVEIS, getCourseCoverImage } from "./ModuleCoursesData";
 import React, { useState, useEffect, useContext, useMemo, useRef } from "react";
 import { appAlert } from "../utils/appDialogs";
 import { motion, AnimatePresence } from "motion/react";
@@ -645,6 +645,11 @@ const PortalHome = ({ user, db, setView }) => {
                         <span className="text-[9px] font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-tight truncate max-w-full">Lições</span>
                     </button>
                 )}
+                <button onClick={() => setView('portal_cursos')} className="bg-white dark:bg-slate-900 p-2.5 sm:p-3 rounded-2xl border border-indigo-200/80 dark:border-indigo-900/60 shadow-xs hover:shadow-sm hover:border-indigo-400 dark:hover:border-indigo-700 transition-all flex flex-col items-center text-center group cursor-pointer">
+                    <div className="w-8 h-8 sm:w-9 sm:h-9 bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 rounded-xl flex items-center justify-center mb-1.5 group-hover:bg-indigo-600 group-hover:text-white transition-colors"><BookOpen size={17} className="sm:w-5 sm:h-5"/></div>
+                    <span className="font-bold text-slate-800 dark:text-slate-100 text-[11px] sm:text-xs truncate max-w-full leading-tight">Cursos</span>
+                    <span className="text-[9px] font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-tight truncate max-w-full">Capacitação</span>
+                </button>
                 <button onClick={() => setView('portal_meet')} className="bg-white dark:bg-slate-900 p-2.5 sm:p-3 rounded-2xl border border-emerald-200/80 dark:border-emerald-900/60 shadow-xs hover:shadow-sm hover:border-emerald-400 dark:hover:border-emerald-700 transition-all flex flex-col items-center text-center group cursor-pointer relative overflow-hidden">
                     <div className="w-8 h-8 sm:w-9 sm:h-9 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 rounded-xl flex items-center justify-center mb-1.5 group-hover:bg-emerald-600 group-hover:text-white transition-colors"><Video size={17} className="sm:w-5 sm:h-5"/></div>
                     <span className="font-bold text-slate-800 dark:text-slate-100 text-[11px] sm:text-xs truncate max-w-full leading-tight">Meet</span>
@@ -857,37 +862,52 @@ const PortalHome = ({ user, db, setView }) => {
                     {CURSOS_DISPONIVEIS.map(curso => {
                         const isUnlocked = cursosConcluidosMes.some(c => c.id === curso.id);
                         const CIcon = curso.icon || GraduationCap;
+                        const courseCover = (curso as any).image || getCourseCoverImage(curso.id);
+                        const progress = getCourseProgress(curso.id, currentUser.modulos_concluidos);
                         return (
-                            <div key={curso.id} className="relative group cursor-default">
-                                <div className={`relative flex flex-col items-center justify-center p-4 rounded-2xl border transition-all duration-300 ${isUnlocked ? 'bg-indigo-50/40 dark:bg-indigo-950/25 border-indigo-200/80 dark:border-indigo-800/60 shadow-xs hover:shadow-md hover:-translate-y-0.5' : 'bg-slate-50/70 dark:bg-slate-800/30 border-slate-200/70 dark:border-slate-800 opacity-80 grayscale'}`}>
-                                    {/* Troféu de Ouro/Prata */}
-                                    <div className={`w-12 h-12 sm:w-16 sm:h-16 rounded-2xl flex items-center justify-center mb-3 relative transition-transform duration-300 ${isUnlocked ? 'bg-gradient-to-br from-amber-400 via-yellow-400 to-orange-500 shadow-md group-hover:scale-105' : 'bg-gradient-to-br from-slate-200 to-slate-300 dark:from-slate-700 dark:to-slate-800'}`}>
-                                        <CIcon className={`w-6 h-6 sm:w-8 sm:h-8 ${isUnlocked ? 'text-white' : 'text-slate-400 dark:text-slate-500'}`} strokeWidth={2}/>
-                                        {isUnlocked && <Star className="w-4 h-4 absolute -top-1.5 -right-1.5 text-yellow-500 fill-yellow-400 drop-shadow-xs"/>}
+                            <div key={curso.id} onClick={() => setView('portal_cursos')} className="relative group cursor-pointer">
+                                <div className={`relative flex flex-col rounded-2xl border overflow-hidden transition-all duration-300 ${isUnlocked ? 'bg-indigo-50/40 dark:bg-indigo-950/25 border-indigo-300 dark:border-indigo-700 shadow-xs hover:shadow-md hover:-translate-y-0.5' : 'bg-white dark:bg-slate-800/40 border-slate-200/80 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-700 hover:shadow-sm'}`}>
+                                    {/* Capa Ilustrada do Curso */}
+                                    <div className="h-24 sm:h-28 w-full relative overflow-hidden bg-slate-900">
+                                        <CachedImage
+                                            src={courseCover}
+                                            cacheKey={`curso_cap_${curso.id}`}
+                                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                            alt={curso.title}
+                                        />
+                                        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent" />
+                                        <div className={`absolute top-2 left-2 w-7 h-7 rounded-lg flex items-center justify-center shadow-sm ${isUnlocked ? 'bg-gradient-to-br from-amber-400 via-yellow-400 to-orange-500 text-white' : 'bg-white/90 dark:bg-slate-900/90 text-indigo-600 dark:text-indigo-400'}`}>
+                                            <CIcon className="w-4 h-4" strokeWidth={2.2}/>
+                                        </div>
+                                        {isUnlocked ? (
+                                            <span className="absolute top-2 right-2 bg-amber-400 text-slate-950 text-[9px] font-black uppercase px-2 py-0.5 rounded-md shadow-xs flex items-center gap-1">
+                                                <Star className="w-2.5 h-2.5 fill-slate-950"/> Concluído
+                                            </span>
+                                        ) : (
+                                            <span className="absolute top-2 right-2 bg-indigo-600/90 backdrop-blur-xs text-white text-[9px] font-bold uppercase px-2 py-0.5 rounded-md">
+                                                Acessar
+                                            </span>
+                                        )}
                                     </div>
 
-                                    <h4 className={`text-[11px] font-bold uppercase tracking-wide mb-1 text-center truncate w-full ${isUnlocked ? 'text-indigo-800 dark:text-indigo-300' : 'text-slate-600 dark:text-slate-400'}`}>{curso.title}</h4>
-                                    
-                                    {/* Progress Bar para cursos não concluídos mas iniciados */}
-                                    {(!isUnlocked && getCourseProgress(curso.id, currentUser.modulos_concluidos) > 0) ? (
-                                        <div className="w-full mt-1 px-1 z-20">
-                                            <div className="flex justify-between text-[9px] font-bold text-slate-500 dark:text-slate-400 mb-1 tabular-nums">
-                                                <span>Progresso</span>
-                                                <span>{getCourseProgress(curso.id, currentUser.modulos_concluidos)}%</span>
+                                    <div className="p-3 flex flex-col items-center justify-center flex-1">
+                                        <h4 className={`text-[11px] font-bold uppercase tracking-wide mb-1 text-center truncate w-full ${isUnlocked ? 'text-indigo-800 dark:text-indigo-300' : 'text-slate-800 dark:text-slate-200 group-hover:text-indigo-600 dark:group-hover:text-indigo-400'}`}>{curso.title}</h4>
+                                        
+                                        {/* Progress Bar para cursos não concluídos mas iniciados */}
+                                        {(!isUnlocked && progress > 0) ? (
+                                            <div className="w-full mt-1 px-1 z-20">
+                                                <div className="flex justify-between text-[9px] font-bold text-slate-500 dark:text-slate-400 mb-1 tabular-nums">
+                                                    <span>Progresso</span>
+                                                    <span>{progress}%</span>
+                                                </div>
+                                                <div className="w-full h-1.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                                                    <div className="h-full bg-indigo-500 rounded-full" style={{width: `${progress}%`}}></div>
+                                                </div>
                                             </div>
-                                            <div className="w-full h-1.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
-                                                <div className="h-full bg-indigo-500 rounded-full" style={{width: `${getCourseProgress(curso.id, currentUser.modulos_concluidos)}%`}}></div>
-                                            </div>
-                                        </div>
-                                    ) : (
-                                        <p className="text-[10px] font-medium text-slate-500 dark:text-slate-400 text-center leading-tight line-clamp-2 z-20">{isUnlocked ? 'Concluído no mês' : curso.desc}</p>
-                                    )}
-                                    
-                                    {!isUnlocked && getCourseProgress(curso.id, currentUser.modulos_concluidos) === 0 && (
-                                        <div className="absolute inset-0 bg-slate-900/5 dark:bg-slate-950/35 backdrop-blur-[1px] rounded-2xl flex items-center justify-center z-10">
-                                            <div className="bg-white/95 dark:bg-slate-900/95 p-2 rounded-full shadow-xs border border-slate-200/70 dark:border-slate-700"><Lock size={13} className="text-slate-400"/></div>
-                                        </div>
-                                    )}
+                                        ) : (
+                                            <p className="text-[10px] font-medium text-slate-500 dark:text-slate-400 text-center leading-tight line-clamp-2 z-20">{isUnlocked ? 'Concluído no mês' : curso.desc}</p>
+                                        )}
+                                    </div>
                                 </div>
                             </div>
                         );
@@ -1483,7 +1503,7 @@ const PortalHome = ({ user, db, setView }) => {
                                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                                                 {(currentUser.cursos_concluidos || []).map((c: any, idx: number) => {
                                                     const cursoOriginal = CURSOS_DISPONIVEIS.find(cur => cur.id === c.id);
-                                                    const CIcon = cursoOriginal?.icon || GraduationCap;
+                                                    const courseCover = (cursoOriginal as any)?.image || getCourseCoverImage(c.id);
                                                     return (
                                                         <div key={c.id || idx} className="flex items-center gap-3.5 bg-slate-50/80 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700 p-3.5 rounded-xl">
                                                             <motion.div
@@ -1491,9 +1511,14 @@ const PortalHome = ({ user, db, setView }) => {
                                                                 animate={{ opacity: 1, scale: 1 }}
                                                                 transition={{ type: 'spring', stiffness: 240, damping: 18, delay: idx * 0.06 }}
                                                                 whileHover={{ scale: 1.08 }}
-                                                                className="w-10 h-10 bg-amber-400 text-slate-950 rounded-full flex items-center justify-center shrink-0 shadow-xs border-2 border-white dark:border-slate-900"
+                                                                className="w-12 h-12 rounded-xl overflow-hidden shrink-0 shadow-xs border border-slate-200 dark:border-slate-700 relative bg-slate-900"
                                                             >
-                                                                <Star size={17} className="fill-slate-950 text-slate-950" />
+                                                                <CachedImage
+                                                                    src={courseCover}
+                                                                    cacheKey={`curso_cap_${c.id}`}
+                                                                    className="w-full h-full object-cover"
+                                                                    alt={c.title || cursoOriginal?.title || 'Curso'}
+                                                                />
                                                             </motion.div>
                                                             <div className="min-w-0">
                                                                 <h5 className="text-xs font-bold text-slate-900 dark:text-white uppercase tracking-wide truncate">{c.title || cursoOriginal?.title}</h5>
