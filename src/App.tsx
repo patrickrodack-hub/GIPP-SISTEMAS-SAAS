@@ -185,7 +185,7 @@ import { isProdutoExemplo, EXEMPLO_PRODUTO_IDS } from './data/lojaVirtualData';
 const LockScreenModal = lazy(() => import('./components/LockScreenModal').then(m => ({ default: m.LockScreenModal })));
 import { MobileBottomDock } from './components/MobileBottomDock';
 import { requestAppFullscreen } from './lib/performanceHelpers';
-import { preloadModule, startBackgroundModulePreload, startPortalMemberPreload } from './lib/modulePreloader';
+import { preloadModule, prefetchPermittedRoutes, startBackgroundModulePreload, startPortalMemberPreload } from './lib/modulePreloader';
 const ModalInstalacaoApp = lazy(() => import('./components/ModalInstalacaoApp').then(m => ({ default: m.ModalInstalacaoApp })));
 const ModalUpdateNovidades = lazy(() => import('./components/ModalUpdateNovidades').then(m => ({ default: m.ModalUpdateNovidades })));
 import { shouldShowUpdateModal, SYSTEM_CURRENT_VERSION } from './data/systemUpdatesData';
@@ -3476,17 +3476,47 @@ const Sidebar = ({ view, setView, open, setOpen, user }) => {
     const MenuItem = ({ id, icon: Icon, label }) => {
         const active = view === id;
         const hoverColor = iconColors[id] || 'group-hover:text-indigo-600';
+        const btnRef = useRef<HTMLButtonElement | null>(null);
 
         const isMary = user?.usuario?.toLowerCase() === 'mary';
         const isAllowedForMary = id === 'suporte_dev' || id === 'marketing_social' || id === 'changelog' || id === 'sobre';
         const isMaryDisabled = isMary && !isAllowedForMary;
 
+        // Route Prefetching: pré-carrega o componente do módulo assim que o item de menu permitido entra na área visível do menu
+        useEffect(() => {
+            if (isMaryDisabled) return;
+            const el = btnRef.current;
+            if (!el || typeof IntersectionObserver === 'undefined') return;
+            const observer = new IntersectionObserver(
+                (entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            preloadModule(id);
+                            observer.disconnect();
+                        }
+                    });
+                },
+                { rootMargin: '120px' }
+            );
+            observer.observe(el);
+            return () => observer.disconnect();
+        }, [id, isMaryDisabled]);
+
+        const triggerPrefetch = () => {
+            if (!isMaryDisabled) {
+                preloadModule(id);
+            }
+        };
+
         return (
             <button 
+                ref={btnRef}
                 id={`sidebar-nav-${id}`}
                 type="button"
-                onMouseEnter={() => preloadModule(id)}
-                onFocus={() => preloadModule(id)}
+                onMouseEnter={triggerPrefetch}
+                onFocus={triggerPrefetch}
+                onTouchStart={triggerPrefetch}
+                onPointerDown={triggerPrefetch}
                 onClick={() => { 
                     if (isMaryDisabled) {
                         addToast("Acesso inativo para o Assistente Virtual Mary.", "warning");
@@ -4899,7 +4929,7 @@ const MemberPortalLayout = () => {
         return checkIsMusicoOuLouvor(user, db);
     }, [user, db]);
 
-    // Pré-carrega imediatamente os módulos do Portal do Membro em segundo plano
+    // Pré-carrega imediatamente os módulos permitidos do Portal do Membro em segundo plano
     // para que qualquer clique no menu abra o módulo instantaneamente (0ms).
     useEffect(() => {
         startPortalMemberPreload(allowedModules);
@@ -5004,6 +5034,41 @@ const MemberPortalLayout = () => {
 
     mobileBottomItems.push({ id: 'portal_more', icon: Menu, label: 'Mais', hoverColor: 'group-hover:text-slate-500' });
 
+    // Route Prefetching (Portal do Membro): pré-carrega os componentes de todas as rotas que o membro tem permissão para acessar,
+    // priorizando a rota ativa, os itens da barra inferior (mobile), os itens do menu principal e o perfil.
+    const permittedPortalRouteIds = useMemo(() => {
+        const prioritized = [
+            view,
+            ...mobileBottomItems.map(item => item.id).filter(id => id !== 'portal_more'),
+            'portal_perfil',
+            ...navItems.map(item => item.id),
+            ...filteredGoogleNavItems.map(item => item.id),
+        ];
+        return Array.from(new Set(prioritized.filter(Boolean)));
+    }, [
+        view,
+        mobileBottomItems.map(i => i.id).join(','),
+        navItems.map(i => i.id).join(','),
+        filteredGoogleNavItems.map(i => i.id).join(','),
+    ]);
+
+    useEffect(() => {
+        prefetchPermittedRoutes(permittedPortalRouteIds, {
+            immediateCount: 6,
+            batchSize: 3,
+        });
+    }, [permittedPortalRouteIds.join(',')]);
+
+    // Quando o usuário abre a gaveta "Mais" no celular, pré-carrega imediatamente todos os itens visíveis nela
+    useEffect(() => {
+        if (showMoreMenu) {
+            prefetchPermittedRoutes(
+                [...navItems.map(i => i.id), ...filteredGoogleNavItems.map(i => i.id)],
+                { immediateCount: 8, batchSize: 4 }
+            );
+        }
+    }, [showMoreMenu, navItems.map(i => i.id).join(','), filteredGoogleNavItems.map(i => i.id).join(',')]);
+
     const renderView = () => {
         switch(view) {
             case 'portal_perfil': return <PortalPerfil user={currentUserNav} db={db} setView={setView} />;
@@ -5076,7 +5141,9 @@ const MemberPortalLayout = () => {
                             <button
                                 key={item.id}
                                 onMouseEnter={() => preloadModule(item.id)}
+                                onFocus={() => preloadModule(item.id)}
                                 onTouchStart={() => preloadModule(item.id)}
+                                onPointerDown={() => preloadModule(item.id)}
                                 onClick={() => setView(item.id)}
                                 className={`w-full flex items-center gap-3.5 p-3 rounded-xl font-bold transition-all group ${view === item.id ? 'bg-emerald-600 text-white shadow-md shadow-emerald-500/30 transform scale-[1.01]' : 'text-slate-500 hover:bg-emerald-50 hover:text-slate-800'}`}
                             >
@@ -5101,7 +5168,9 @@ const MemberPortalLayout = () => {
                                         <button 
                                             key={item.id} 
                                             onMouseEnter={() => preloadModule(item.id)}
+                                            onFocus={() => preloadModule(item.id)}
                                             onTouchStart={() => preloadModule(item.id)}
+                                            onPointerDown={() => preloadModule(item.id)}
                                             onClick={() => setView(item.id)} 
                                             className={`w-full flex items-center gap-3.5 p-3 rounded-2xl font-bold transition-all group ${view === item.id ? 'bg-emerald-600 text-white shadow-lg shadow-emerald-500/30 transform scale-[1.02]' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'}`}
                                         >
@@ -5228,7 +5297,9 @@ const MemberPortalLayout = () => {
                             <button 
                                 key={item.id} 
                                 onTouchStart={() => { if (item.id !== 'portal_more') preloadModule(item.id); }}
+                                onPointerDown={() => { if (item.id !== 'portal_more') preloadModule(item.id); }}
                                 onMouseEnter={() => { if (item.id !== 'portal_more') preloadModule(item.id); }}
+                                onFocus={() => { if (item.id !== 'portal_more') preloadModule(item.id); }}
                                 onClick={() => {
                                     if (item.id === 'portal_more') {
                                         setShowMoreMenu(!showMoreMenu);
@@ -5372,10 +5443,8 @@ const AppLayout = () => {
     const { view, setView, sidebarOpen, setSidebarOpen, user, db, logout, handleLogoutRequest, setDoc, doc, dbFirestore, appId, addToast, osTheme, setOsTheme, animBgEnabled, setAnimBgEnabled, hasPermission, dismissedAnnouncement, setDismissedAnnouncement, theme, setTheme, setIsScreenLocked, lockScreen } = useContext(ChurchContext);
     const [verificandoPix, setVerificandoPix] = useState(false);
 
-    // Pré-carregamento automático e ultra-rápido dos módulos do GIPP em segundo plano
-    useEffect(() => {
-        startBackgroundModulePreload();
-    }, []);
+    // O pré-carregamento das rotas permitidas (Route Prefetching) é executado abaixo
+    // assim que as permissões do usuário e do plano são resolvidas em isModuleAllowed.
 
     // --- LINUX UBUNTU / GNOME DESKTOP ARCHITECTURE & WINDOWS 11 ---
     const [openedModules, setOpenedModules] = useState<string[]>(['dashboard']);
@@ -6217,6 +6286,56 @@ const AppLayout = () => {
         const reqAccess = mapping[moduleId] || 'public';
         return hasPermission(reqAccess) && checkPlanLocal(moduleId);
     };
+
+    // Route Prefetching (Painel Administrativo / Obreiros):
+    // Pré-carrega proativamente os componentes apenas dos módulos que o usuário autenticado tem permissão para acessar,
+    // priorizando a rota atual, os módulos fixados na barra de tarefas/iniciar e o restante do menu permitido.
+    const permittedAdminRouteIds = useMemo(() => {
+        const isMary = user?.usuario?.toLowerCase() === 'mary';
+        const maryAllowed = new Set(['suporte_dev', 'marketing_social', 'changelog', 'sobre']);
+
+        const isAllowedForCurrentUser = (moduleId: string) => {
+            if (!moduleId) return false;
+            if (isMary && !maryAllowed.has(moduleId)) return false;
+            return isModuleAllowed(moduleId);
+        };
+
+        const highPriorityIds = [
+            view,
+            ...(Array.isArray(win11PinnedTaskbar) ? win11PinnedTaskbar : []),
+            ...(Array.isArray(win11PinnedStart) ? win11PinnedStart : []),
+            'dashboard',
+            'cad_membro',
+            'fin_entrada',
+            'fin_saida',
+            'secretaria_ebd',
+            'curso_teologia',
+            'formacao_obreiros',
+            'gestao_cursos',
+            'secretaria_integrada',
+        ].filter(isAllowedForCurrentUser);
+
+        const allPermittedIds = ALL_AVAILABLE_MODULES
+            .map(m => m.id)
+            .filter(isAllowedForCurrentUser);
+
+        return Array.from(new Set([...highPriorityIds, ...allPermittedIds]));
+    }, [
+        view,
+        user?.id,
+        user?.nivel,
+        user?.usuario,
+        db?.igreja?.plano,
+        win11PinnedTaskbar.join(','),
+        win11PinnedStart.join(','),
+    ]);
+
+    useEffect(() => {
+        prefetchPermittedRoutes(permittedAdminRouteIds, {
+            immediateCount: 6,
+            batchSize: 3,
+        });
+    }, [permittedAdminRouteIds.join(',')]);
 
     const handleDockItemClick = (mid: string) => {
         if (view !== mid) {
@@ -11564,7 +11683,12 @@ export default function App() {
 
         {/* Mobile Navigation Dock */}
         {user && user.tipo !== 'membro' && (
-            <MobileBottomDock activeView={view} onViewChange={setView} isAllowed={(id: string) => hasPermission(id)} />
+            <MobileBottomDock
+                activeView={view}
+                onViewChange={setView}
+                onOpenMenu={() => setSidebarOpen(true)}
+                isAllowed={(id: string) => hasPermission(id)}
+            />
         )}
 
         {/* PIN / Password Lock Screen Modal */}

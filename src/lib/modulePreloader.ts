@@ -1,4 +1,4 @@
-// src/lib/modulePreloader.ts - Gerenciador de Pré-carregamento Inteligente de Módulos para Ultra-Velocidade
+// src/lib/modulePreloader.ts - Gerenciador de Route Prefetching Baseado em Permissões para Navegação 0ms
 type ModuleLoader = () => Promise<any>;
 
 const MODULE_IMPORT_MAP: Record<string, ModuleLoader> = {
@@ -35,6 +35,7 @@ const MODULE_IMPORT_MAP: Record<string, ModuleLoader> = {
   'portal_classroom': () => import('../components/ModuleGoogleClassroom'),
 
   // --- MÓDULOS ADMINISTRATIVOS ---
+  'dashboard': () => import('../components/DashboardModule'),
   'cad_membro': () => import('../components/ModuleMembros'),
   'fin_entrada': () => import('../components/ModuleFinanceiro'),
   'fin_saida': () => import('../components/ModuleFinanceiro'),
@@ -48,6 +49,7 @@ const MODULE_IMPORT_MAP: Record<string, ModuleLoader> = {
   'formacao_obreiros': () => import('../components/ModuleFormacaoObreiros'),
   'biblia': () => import('../components/ModuleBiblia'),
   'loja_virtual': () => import('../components/ModuleLojaVirtualAdmin'),
+  'inscricoes_eventos': () => import('../components/ModuleInscricoesEventos'),
   'relatorios': () => import('../components/ModuleRelatorios'),
   'salinha_kids': () => import('../components/ModuleSalinhaKids'),
   'gestao_cursos': () => import('../components/ModuleGestaoCursos'),
@@ -101,17 +103,32 @@ const MODULE_IMPORT_MAP: Record<string, ModuleLoader> = {
 };
 
 const preloadedSet = new Set<string>();
-let isBackgroundPreloadRunning = false;
-let isPortalPreloadRunning = false;
+const pendingQueueSet = new Set<string>();
+let activeQueueWorker = false;
+const routeQueue: string[] = [];
+
+export interface RoutePrefetchOptions {
+  immediateCount?: number;
+  batchSize?: number;
+  delayMs?: number;
+}
 
 /**
- * Pré-carrega um módulo específico sob demanda (ex: ao tocar ou passar o mouse sobre o menu/ícone)
+ * Verifica se o módulo já foi pré-carregado na sessão atual
+ */
+export function isModulePreloaded(moduleId: string): boolean {
+  return preloadedSet.has(moduleId);
+}
+
+/**
+ * Pré-carrega um módulo específico sob demanda (ex: ao tocar, focar ou passar o mouse sobre o menu/ícone)
  */
 export function preloadModule(moduleId: string): void {
   if (!moduleId || preloadedSet.has(moduleId)) return;
   const loader = MODULE_IMPORT_MAP[moduleId];
   if (loader) {
     preloadedSet.add(moduleId);
+    pendingQueueSet.delete(moduleId);
     loader().catch(() => {
       preloadedSet.delete(moduleId);
     });
@@ -119,83 +136,164 @@ export function preloadModule(moduleId: string): void {
 }
 
 /**
- * Pré-carregamento exclusivo e ultra-rápido para o Portal do Membro (focado em Celular).
- * Carrega apenas os módulos do Portal sem desperdiçar memória ou internet com módulos administrativos.
+ * Processa a fila de route prefetching em segundo plano durante períodos ociosos da thread principal
+ */
+function drainPrefetchQueue(batchSize = 2, intervalMs = 50): void {
+  if (activeQueueWorker || typeof window === 'undefined') return;
+  activeQueueWorker = true;
+
+  const scheduleNext = (cb: () => void) => {
+    if ('requestIdleCallback' in window) {
+      (window as any).requestIdleCallback(() => {
+        setTimeout(cb, intervalMs);
+      }, { timeout: 800 });
+    } else {
+      setTimeout(cb, intervalMs + 20);
+    }
+  };
+
+  const step = () => {
+    if (routeQueue.length === 0) {
+      activeQueueWorker = false;
+      return;
+    }
+
+    const batch = routeQueue.splice(0, batchSize);
+    for (const routeId of batch) {
+      pendingQueueSet.delete(routeId);
+      if (!preloadedSet.has(routeId)) {
+        preloadModule(routeId);
+      }
+    }
+
+    if (routeQueue.length > 0) {
+      scheduleNext(step);
+    } else {
+      activeQueueWorker = false;
+    }
+  };
+
+  scheduleNext(step);
+}
+
+/**
+ * Mecanismo principal de Route Prefetching baseado nas permissões reais do usuário.
+ * Pré-carrega prioritariamente os módulos que o usuário tem permissão para acessar,
+ * eliminando o tempo de carregamento visual ao navegar no menu.
+ */
+export function prefetchPermittedRoutes(
+  permittedRouteIds: string[],
+  options: RoutePrefetchOptions = {}
+): void {
+  if (typeof window === 'undefined' || !Array.isArray(permittedRouteIds) || permittedRouteIds.length === 0) {
+    return;
+  }
+
+  const {
+    immediateCount = 6,
+    batchSize = 2,
+    delayMs = 45,
+  } = options;
+
+  // Filtra apenas rotas válidas ainda não carregadas, preservando a ordem de prioridade
+  const uniqueValidRoutes: string[] = [];
+  const seen = new Set<string>();
+
+  for (const id of permittedRouteIds) {
+    if (!id || seen.has(id) || !MODULE_IMPORT_MAP[id] || preloadedSet.has(id)) continue;
+    seen.add(id);
+    uniqueValidRoutes.push(id);
+  }
+
+  if (uniqueValidRoutes.length === 0) return;
+
+  // Se o navegador estiver com economia extrema de dados ativa, carrega apenas o lote prioritário imediato
+  const saveData = Boolean((navigator as any)?.connection?.saveData);
+  const immediateRoutes = uniqueValidRoutes.slice(0, immediateCount);
+  const backgroundRoutes = saveData ? [] : uniqueValidRoutes.slice(immediateCount);
+
+  // 1. Dispara o lote prioritário imediatamente após o frame atual
+  setTimeout(() => {
+    for (const routeId of immediateRoutes) {
+      preloadModule(routeId);
+    }
+  }, delayMs);
+
+  // 2. Enfileira os demais módulos permitidos para carregamento assíncrono em idle time
+  if (backgroundRoutes.length > 0) {
+    for (const routeId of backgroundRoutes) {
+      if (!preloadedSet.has(routeId) && !pendingQueueSet.has(routeId)) {
+        pendingQueueSet.add(routeId);
+        routeQueue.push(routeId);
+      }
+    }
+    drainPrefetchQueue(batchSize, delayMs);
+  }
+}
+
+/**
+ * Pré-carregamento inteligente para o Portal do Membro baseado nos módulos permitidos ao membro.
  */
 export function startPortalMemberPreload(allowedModules?: string[]): void {
-  if (typeof window === 'undefined' || isPortalPreloadRunning) return;
-  isPortalPreloadRunning = true;
-
-  // Módulos essenciais do Portal carregados imediatamente em lote paralelo leve
-  const immediateCore = [
+  const defaultCorePortal = [
     'portal_home',
     'portal_financas',
     'portal_tarefas',
     'portal_agenda',
     'portal_mural',
     'portal_carteirinha',
+    'portal_cursos',
     'portal_ebd',
     'portal_biblia',
   ];
 
-  const secondaryPortal = [
-    'portal_frequencia',
-    'portal_loja',
-    'portal_repertorio',
-    'portal_cursos',
-    'portal_email',
-    'portal_perfil',
-    'portal_informativo',
-    'portal_inscricoes',
-    'portal_salinha_kids',
-    'portal_interativo',
-    ...(allowedModules || []),
-  ].filter((k) => MODULE_IMPORT_MAP[k] && !immediateCore.includes(k));
+  const permittedList = Array.isArray(allowedModules) && allowedModules.length > 0
+    ? [
+        ...defaultCorePortal.filter((id) => allowedModules.includes(id) || id === 'portal_home' || id === 'portal_cursos'),
+        ...allowedModules,
+        'portal_loja',
+        'portal_inscricoes',
+        'portal_interativo',
+        'portal_perfil',
+      ]
+    : [
+        ...defaultCorePortal,
+        'portal_frequencia',
+        'portal_loja',
+        'portal_repertorio',
+        'portal_email',
+        'portal_perfil',
+        'portal_informativo',
+        'portal_inscricoes',
+        'portal_salinha_kids',
+        'portal_interativo',
+      ];
 
-  // Dispara o núcleo principal imediatamente após o primeiro frame
-  setTimeout(() => {
-    immediateCore.forEach((key) => preloadModule(key));
-  }, 60);
-
-  // Carrega os demais módulos do portal em segundo plano sem bloquear a UI
-  let idx = 0;
-  const loadNextSecondary = () => {
-    if (idx >= secondaryPortal.length) return;
-    const batch = secondaryPortal.slice(idx, idx + 2);
-    idx += 2;
-    batch.forEach((key) => preloadModule(key));
-
-    if ('requestIdleCallback' in window) {
-      (window as any).requestIdleCallback(() => {
-        setTimeout(loadNextSecondary, 40);
-      }, { timeout: 600 });
-    } else {
-      setTimeout(loadNextSecondary, 60);
-    }
-  };
-
-  setTimeout(loadNextSecondary, 300);
+  prefetchPermittedRoutes(permittedList, {
+    immediateCount: 6,
+    batchSize: 2,
+    delayMs: 40,
+  });
 }
 
 /**
- * Inicia o pré-carregamento em segundo plano durante o tempo ocioso do navegador
- * para o painel administrativo desktop.
+ * Inicia o pré-carregamento em segundo plano para o painel administrativo,
+ * filtrando pelos módulos que o usuário tem permissão de acessar quando fornecidos.
  */
-export function startBackgroundModulePreload(): void {
-  if (typeof window === 'undefined' || isBackgroundPreloadRunning) return;
-  isBackgroundPreloadRunning = true;
+export function startBackgroundModulePreload(allowedModules?: string[]): void {
+  if (typeof window === 'undefined') return;
 
   const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
     navigator.userAgent || ''
   );
 
-  // Se estiver no celular, prioriza primeiro os módulos do Portal do Membro
-  if (isMobile) {
-    startPortalMemberPreload();
+  if (isMobile && (!allowedModules || allowedModules.some((m) => m.startsWith('portal_')))) {
+    startPortalMemberPreload(allowedModules);
     return;
   }
 
   const priorityKeys = [
+    'dashboard',
     'cad_membro',
     'fin_entrada',
     'fin_saida',
@@ -204,8 +302,11 @@ export function startBackgroundModulePreload(): void {
     'ministerio_louvor',
     'secretaria_ebd',
     'curso_teologia',
+    'formacao_obreiros',
+    'gestao_cursos',
     'biblia',
     'loja_virtual',
+    'inscricoes_eventos',
     'relatorios',
     'config_sistema',
     'config_visual',
@@ -223,36 +324,27 @@ export function startBackgroundModulePreload(): void {
     'mensagens_lote',
     'portal_pastor',
     'sobre',
-    'manual'
+    'manual',
   ];
 
-  const remainingKeys = Object.keys(MODULE_IMPORT_MAP).filter(k => !priorityKeys.includes(k));
-  const fullQueue = [...priorityKeys, ...remainingKeys];
-
-  let queueIndex = 0;
-
-  const processNextChunk = () => {
-    if (queueIndex >= fullQueue.length) return;
-    const currentKey = fullQueue[queueIndex++];
-    
-    if (!preloadedSet.has(currentKey)) {
-      preloadModule(currentKey);
-    }
-
-    if ('requestIdleCallback' in window) {
-      (window as any).requestIdleCallback(() => {
-        setTimeout(processNextChunk, 80);
-      }, { timeout: 1500 });
-    } else {
-      setTimeout(processNextChunk, 100);
-    }
-  };
-
-  if ('requestIdleCallback' in window) {
-    (window as any).requestIdleCallback(() => {
-      setTimeout(processNextChunk, 800);
-    }, { timeout: 2500 });
-  } else {
-    setTimeout(processNextChunk, 1200);
+  if (Array.isArray(allowedModules) && allowedModules.length > 0) {
+    const allowedSet = new Set(allowedModules);
+    const prioritizedPermitted = [
+      ...priorityKeys.filter((k) => allowedSet.has(k)),
+      ...allowedModules.filter((k) => !priorityKeys.includes(k)),
+    ];
+    prefetchPermittedRoutes(prioritizedPermitted, {
+      immediateCount: 6,
+      batchSize: 2,
+      delayMs: 60,
+    });
+    return;
   }
+
+  const remainingKeys = Object.keys(MODULE_IMPORT_MAP).filter((k) => !priorityKeys.includes(k) && !k.startsWith('portal_'));
+  prefetchPermittedRoutes([...priorityKeys, ...remainingKeys], {
+    immediateCount: 5,
+    batchSize: 2,
+    delayMs: 80,
+  });
 }

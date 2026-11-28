@@ -24,55 +24,556 @@ export const PrintModuleDocumentView: React.FC<{
   };
 
   // =========================================================================
-  // FOLHA DE PONTO (DP & CONTABILIDADE — setPrintMode(true) ou data.tipo === 'Ponto')
+  // FOLHA DE PONTO (DP & CONTABILIDADE — dp_folha_ponto, dp_folha_ponto_lote, mode === true ou data.tipo === 'Ponto')
   // =========================================================================
-  if (mode === true || data?.tipo === 'Ponto') {
-    const rows: any[] = Array.isArray(data?.rows) ? data.rows : [];
+  if (
+    mode === true ||
+    mode === 'dp_folha_ponto' ||
+    mode === 'dp_folha_ponto_lote' ||
+    data?.tipo === 'Ponto'
+  ) {
+    const mesesExtenso = [
+      'Janeiro',
+      'Fevereiro',
+      'Março',
+      'Abril',
+      'Maio',
+      'Junho',
+      'Julho',
+      'Agosto',
+      'Setembro',
+      'Outubro',
+      'Novembro',
+      'Dezembro',
+    ];
+
+    const formatCompetencia = (mesRaw?: string) => {
+      if (!mesRaw) return 'Mês Atual';
+      if (/^\d{4}-\d{2}/.test(mesRaw)) {
+        const [y, m] = mesRaw.split('-');
+        const mIdx = Math.max(0, Math.min(11, parseInt(m, 10) - 1));
+        return `${m}/${y} (${mesesExtenso[mIdx]} de ${y})`;
+      }
+      return safeText(mesRaw);
+    };
+
+    const sheets: any[] =
+      Array.isArray(data?.sheets) && data.sheets.length > 0
+        ? data.sheets
+        : [
+            {
+              colaboradorObj: data?.colaboradorObj || {},
+              colaborador: data?.colaborador || data?.colaboradorObj?.nome || 'Colaborador',
+              escala: data?.escala || 'Escala Padrão (08:00 às 12:00 / 13:00 às 17:00)',
+              mes: data?.mes || data?.selectedMonth || '',
+              modo: data?.modo || 'preenchido',
+              rows: Array.isArray(data?.rows) ? data.rows : [],
+              summary: data?.summary || null,
+            },
+          ];
+
     return (
-      <div className="bg-white text-slate-900">
-        <PrintHeader
-          igreja={igreja}
-          title="Folha Individual de Registro de Ponto"
-          subtitle={`Colaborador(a): ${safeText(data?.colaborador || '—')} • Escala: ${safeText(data?.escala || 'Padrão')} • Competência: ${safeText(data?.mes || '—')}`}
-          code="DP-PONTO"
-          palette={palette}
-          compact
-        />
+      <div className="bg-white text-slate-900 space-y-6 select-text">
+        {sheets.map((sheet: any, sheetIdx: number) => {
+          const isBlank = sheet.modo === 'em_branco';
+          const colabObj = sheet.colaboradorObj || {};
+          const colabNome = safeText(
+            colabObj.nome || sheet.colaborador || 'COLABORADOR NÃO IDENTIFICADO'
+          );
+          const colabCargo = safeText(
+            colabObj.cargo ||
+              (colabObj.tipo === 'pastor'
+                ? 'Ministro do Evangelho / Pastor'
+                : 'Colaborador / Obreiro')
+          );
+          const colabCpf = safeText(colabObj.cpf || '000.000.000-00');
+          const colabMatricula = colabObj.matricula || colabObj.codigo || String(sheetIdx + 1).padStart(6, '0');
+          const colabDepto = safeText(
+            colabObj.departamento ||
+              (colabObj.tipo === 'pastor' ? 'MINISTERIAL / ECLESIÁSTICO' : 'ADMINISTRATIVO / OPERACIONAL')
+          ).toUpperCase();
+          const colabRegime = safeText(
+            colabObj.regime || (colabObj.tipo === 'pastor' ? 'PREBENDA MINISTERIAL' : 'CLT / MENSALISTA')
+          ).toUpperCase();
+          const colabAdmissao = colabObj.data_admissao || colabObj.admissao
+            ? formatDateBR(colabObj.data_admissao || colabObj.admissao)
+            : '—';
+          const colabLotacao = safeText(
+            colabObj.congregacao_nome || colabObj.lotacao || igreja?.nome || 'SEDE ADMINISTRATIVA'
+          ).toUpperCase();
+          const escalaStr = safeText(
+            sheet.escala || colabObj.horario_trabalho || '08:00 às 12:00 • 13:00 às 17:00 (44h Semanais)'
+          );
+          const competenciaStr = formatCompetencia(sheet.mes || data?.mes);
 
-        <table className="w-full border-collapse text-[9.5px]">
-          <thead>
-            <tr>
-              <th className="p-1.5 border text-center uppercase w-12" style={thStyle}>Dia</th>
-              <th className="p-1.5 border text-center uppercase w-16" style={thStyle}>Sem.</th>
-              <th className="p-1.5 border text-center uppercase" style={thStyle}>Entrada</th>
-              <th className="p-1.5 border text-center uppercase" style={thStyle}>Saída Almoço</th>
-              <th className="p-1.5 border text-center uppercase" style={thStyle}>Retorno</th>
-              <th className="p-1.5 border text-center uppercase" style={thStyle}>Saída</th>
-              <th className="p-1.5 border text-left uppercase" style={thStyle}>Assinatura / Observação</th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((r, idx) => (
-              <tr key={idx}>
-                <td className="p-1 border border-slate-300 text-center font-bold tabular-nums">{String(r.dia).padStart(2, '0')}</td>
-                <td className="p-1 border border-slate-300 text-center uppercase text-slate-600">{safeText(r.diaSemana)}</td>
-                <td className="p-1 border border-slate-300 text-center tabular-nums">{safeText(r.entrada)}</td>
-                <td className="p-1 border border-slate-300 text-center tabular-nums">{safeText(r.alm_saida)}</td>
-                <td className="p-1 border border-slate-300 text-center tabular-nums">{safeText(r.alm_retorno)}</td>
-                <td className="p-1 border border-slate-300 text-center tabular-nums">{safeText(r.saida)}</td>
-                <td className="p-1 border border-slate-300">{safeText(r.assinatura)}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+          const rows: any[] = Array.isArray(sheet.rows) ? sheet.rows : [];
 
-        <PrintFooter
-          igreja={igreja}
-          showSignatures
-          leftName={safeText(data?.colaborador || 'Colaborador')}
-          leftRole="Assinatura do Colaborador"
-          rightRole="Departamento Pessoal / Responsável"
-        />
+          // Consolidação automática dos indicadores do mês (idêntico aos 5 cards da tela)
+          let calcTrabalhados = 0;
+          let calcFaltas = 0;
+          let calcAtestados = 0;
+          let calcExtras = 0;
+          let calcNegativas = 0;
+          let calcHorasTotais = 0;
+
+          rows.forEach((r) => {
+            const tipo = r.tipo_registro || '';
+            const hrs = Number(r.horas_trabalhadas ?? r.workedHours ?? 0);
+            const isSun = Boolean(r.isSunday);
+
+            if (tipo === 'falta') {
+              calcFaltas += 1;
+              calcNegativas += 8;
+            } else if (tipo === 'atestado') {
+              calcAtestados += 1;
+            } else if (tipo === 'folga') {
+              if (hrs > 0) {
+                calcExtras += hrs;
+                calcHorasTotais += hrs;
+              }
+            } else if (tipo === 'trabalhado' || (r.entrada && r.saida && !r.entrada.includes('_'))) {
+              calcTrabalhados += 1;
+              calcHorasTotais += hrs;
+              if (isSun) {
+                calcExtras += hrs;
+              } else if (hrs > 8) {
+                calcExtras += hrs - 8;
+              } else if (hrs > 0 && hrs < 8) {
+                calcNegativas += 8 - hrs;
+              }
+            }
+          });
+
+          const sum = sheet.summary || {
+            totalTrabalhados: calcTrabalhados,
+            totalFaltas: calcFaltas,
+            totalAtestados: calcAtestados,
+            totalExtras: calcExtras,
+            totalNegativas: calcNegativas,
+            totalHorasTrabalhadas: calcHorasTotais,
+          };
+
+          const totalHorasMes = Number(sum.totalHorasTrabalhadas ?? calcHorasTotais ?? 0);
+
+          return (
+            <div
+              key={colabObj.id || sheetIdx}
+              className={sheetIdx > 0 ? 'break-before-page pt-2' : ''}
+            >
+              <PrintHeader
+                igreja={igreja}
+                title={
+                  isBlank
+                    ? 'Folha Individual de Ponto — Formulário para Preenchimento'
+                    : 'Relatório de Folha Individual de Ponto (Espelho Mensal)'
+                }
+                subtitle={`Competência: ${competenciaStr} • Modalidade: ${
+                  isBlank ? 'Formulário em Branco p/ Apontamento Manual' : 'Folha Consolidada com Dados Preenchidos'
+                }`}
+                code={isBlank ? 'REL-DP-PONTO-FORM' : 'REL-DP-PONTO'}
+                palette={palette}
+                compact
+              />
+
+              {/* QUADRO DE IDENTIFICAÇÃO DO COLABORADOR E ESCALA */}
+              <div
+                className="border rounded-lg p-2.5 mb-2.5 text-[9.5px] avoid-break"
+                style={{ borderColor: palette.border, backgroundColor: palette.primaryLight }}
+              >
+                <div className="grid grid-cols-12 gap-x-3 gap-y-1.5">
+                  <div className="col-span-2">
+                    <span className="text-[8px] font-bold uppercase text-slate-500 block leading-none">
+                      Matrícula
+                    </span>
+                    <strong className="text-[10px] text-slate-900 font-mono">
+                      {safeText(String(colabMatricula).padStart(6, '0'))}
+                    </strong>
+                  </div>
+                  <div className="col-span-5">
+                    <span className="text-[8px] font-bold uppercase text-slate-500 block leading-none">
+                      Colaborador(a) / Obreiro(a)
+                    </span>
+                    <strong className="text-[10.5px] text-slate-950 uppercase truncate block">
+                      {colabNome}
+                    </strong>
+                  </div>
+                  <div className="col-span-3">
+                    <span className="text-[8px] font-bold uppercase text-slate-500 block leading-none">
+                      Cargo / Função
+                    </span>
+                    <strong className="text-[10px] text-slate-900 truncate block">
+                      {colabCargo}
+                    </strong>
+                  </div>
+                  <div className="col-span-2">
+                    <span className="text-[8px] font-bold uppercase text-slate-500 block leading-none">
+                      CPF
+                    </span>
+                    <strong className="text-[10px] text-slate-900 tabular-nums">
+                      {colabCpf}
+                    </strong>
+                  </div>
+
+                  <div className="col-span-3 pt-1 border-t border-slate-200/80">
+                    <span className="text-[8px] font-bold uppercase text-slate-500 block leading-none">
+                      Departamento / Lotação
+                    </span>
+                    <span className="text-[9.5px] font-semibold text-slate-800 truncate block">
+                      {colabDepto} • {colabLotacao}
+                    </span>
+                  </div>
+                  <div className="col-span-2 pt-1 border-t border-slate-200/80">
+                    <span className="text-[8px] font-bold uppercase text-slate-500 block leading-none">
+                      Regime / Vínculo
+                    </span>
+                    <span className="text-[9.5px] font-semibold text-slate-800">
+                      {colabRegime}
+                    </span>
+                  </div>
+                  <div className="col-span-2 pt-1 border-t border-slate-200/80">
+                    <span className="text-[8px] font-bold uppercase text-slate-500 block leading-none">
+                      Data Admissão
+                    </span>
+                    <span className="text-[9.5px] font-semibold text-slate-800 tabular-nums">
+                      {colabAdmissao}
+                    </span>
+                  </div>
+                  <div className="col-span-5 pt-1 border-t border-slate-200/80">
+                    <span className="text-[8px] font-bold uppercase text-slate-500 block leading-none">
+                      Jornada / Escala Contratual
+                    </span>
+                    <span className="text-[9.5px] font-semibold text-slate-800 truncate block">
+                      {escalaStr}
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              {/* 5 CARDS DE RESUMO DA COMPETÊNCIA (IDÊNTICOS AO PAINEL DA IMAGEM) + CARGA HORÁRIA TOTAL */}
+              <div className="grid grid-cols-6 gap-2 mb-2.5 avoid-break">
+                <div
+                  className="p-2 rounded-lg border bg-white"
+                  style={{ borderColor: palette.border }}
+                >
+                  <span className="text-[7.5px] font-black uppercase text-slate-500 block leading-none">
+                    Dias Trabalhados
+                  </span>
+                  <div className="flex items-baseline gap-1 mt-1">
+                    <span className="text-xs font-black text-slate-900 tabular-nums">
+                      {isBlank ? '_____' : sum.totalTrabalhados}
+                    </span>
+                    <span className="text-[8px] text-slate-500 font-semibold">dias</span>
+                  </div>
+                </div>
+
+                <div
+                  className="p-2 rounded-lg border bg-white"
+                  style={{ borderColor: palette.border }}
+                >
+                  <span className="text-[7.5px] font-black uppercase text-rose-600 block leading-none">
+                    Total Faltas
+                  </span>
+                  <div className="flex items-baseline gap-1 mt-1">
+                    <span className="text-xs font-black text-rose-700 tabular-nums">
+                      {isBlank ? '_____' : sum.totalFaltas}
+                    </span>
+                    <span className="text-[8px] text-rose-600 font-semibold">faltas</span>
+                  </div>
+                </div>
+
+                <div
+                  className="p-2 rounded-lg border bg-white"
+                  style={{ borderColor: palette.border }}
+                >
+                  <span className="text-[7.5px] font-black uppercase text-blue-600 block leading-none">
+                    Atestados Médicos
+                  </span>
+                  <div className="flex items-baseline gap-1 mt-1">
+                    <span className="text-xs font-black text-blue-700 tabular-nums">
+                      {isBlank ? '_____' : sum.totalAtestados}
+                    </span>
+                    <span className="text-[8px] text-blue-600 font-semibold">abonos</span>
+                  </div>
+                </div>
+
+                <div
+                  className="p-2 rounded-lg border bg-white"
+                  style={{ borderColor: palette.border }}
+                >
+                  <span className="text-[7.5px] font-black uppercase text-emerald-700 block leading-none">
+                    Total Horas Extras
+                  </span>
+                  <div className="flex items-baseline gap-1 mt-1">
+                    <span className="text-xs font-black text-emerald-700 tabular-nums">
+                      {isBlank ? '+_____' : `+${Number(sum.totalExtras || 0).toFixed(1)}`}
+                    </span>
+                    <span className="text-[8px] text-emerald-600 font-semibold">horas</span>
+                  </div>
+                </div>
+
+                <div
+                  className="p-2 rounded-lg border bg-white"
+                  style={{ borderColor: palette.border }}
+                >
+                  <span className="text-[7.5px] font-black uppercase text-amber-700 block leading-none">
+                    Saldo Negativo
+                  </span>
+                  <div className="flex items-baseline gap-1 mt-1">
+                    <span className="text-xs font-black text-amber-700 tabular-nums">
+                      {isBlank ? '-_____' : `-${Number(sum.totalNegativas || 0).toFixed(1)}`}
+                    </span>
+                    <span className="text-[8px] text-amber-600 font-semibold">horas</span>
+                  </div>
+                </div>
+
+                <div
+                  className="p-2 rounded-lg border"
+                  style={{ borderColor: palette.primary, backgroundColor: palette.accentBg }}
+                >
+                  <span className="text-[7.5px] font-black uppercase text-slate-700 block leading-none">
+                    Total Hrs Cumpridas
+                  </span>
+                  <div className="flex items-baseline gap-1 mt-1">
+                    <span
+                      className="text-xs font-black tabular-nums"
+                      style={{ color: palette.primaryDark }}
+                    >
+                      {isBlank ? '______' : `${totalHorasMes.toFixed(1)}`}
+                    </span>
+                    <span className="text-[8px] text-slate-600 font-semibold">horas</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* TABELA DE APONTAMENTO INDIVIDUAL DIÁRIO (30 / 31 DIAS) */}
+              <table className="w-full border-collapse text-[8.8px]">
+                <thead>
+                  <tr>
+                    <th
+                      className="py-1 px-1.5 border text-left font-bold uppercase w-[68px]"
+                      style={thStyle}
+                    >
+                      Dia / Sem.
+                    </th>
+                    <th
+                      className="py-1 px-1.5 border text-left font-bold uppercase w-[122px]"
+                      style={thStyle}
+                    >
+                      Tipo Registro
+                    </th>
+                    <th
+                      className="py-1 px-1 border text-center font-bold uppercase w-[58px]"
+                      style={thStyle}
+                    >
+                      Entrada
+                    </th>
+                    <th
+                      className="py-1 px-1 border text-center font-bold uppercase w-[62px]"
+                      style={thStyle}
+                    >
+                      Saída Alm.
+                    </th>
+                    <th
+                      className="py-1 px-1 border text-center font-bold uppercase w-[62px]"
+                      style={thStyle}
+                    >
+                      Ret. Alm.
+                    </th>
+                    <th
+                      className="py-1 px-1 border text-center font-bold uppercase w-[58px]"
+                      style={thStyle}
+                    >
+                      Saída
+                    </th>
+                    <th
+                      className="py-1 px-1 border text-center font-bold uppercase w-[52px]"
+                      style={thStyle}
+                    >
+                      Hrs Trab.
+                    </th>
+                    <th
+                      className="py-1 px-1 border text-center font-bold uppercase w-[58px]"
+                      style={thStyle}
+                    >
+                      Créd./Déb.
+                    </th>
+                    <th
+                      className="py-1 px-2 border text-left font-bold uppercase"
+                      style={thStyle}
+                    >
+                      {isBlank
+                        ? 'Rubrica do Colaborador / Justificativa / Ocorrência'
+                        : 'Justificativa / Motivo de Ausência / Rubrica'}
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {rows.map((r, idx) => {
+                    const diaStr = String(r.dia || idx + 1).padStart(2, '0');
+                    const semStr = safeText(r.diaSemana || '');
+                    const isSun =
+                      Boolean(r.isSunday) ||
+                      semStr.toLowerCase().startsWith('dom');
+                    const isSat = semStr.toLowerCase().startsWith('sáb') || semStr.toLowerCase().startsWith('sab');
+                    const tipoReg = r.tipo_registro || (isSun ? 'folga' : 'trabalhado');
+
+                    // Formatação de rótulo do Tipo Registro idêntico à tela
+                    let tipoLabel = safeText(r.tipoLabel || '');
+                    if (!tipoLabel) {
+                      if (isBlank) {
+                        tipoLabel = isSun
+                          ? 'DSR / Folga Semanal'
+                          : '[  ] Regular  [  ] Falta/Abono';
+                      } else if (tipoReg === 'folga') {
+                        tipoLabel = 'DSR / Folga Semanal';
+                      } else if (tipoReg === 'trabalhado') {
+                        tipoLabel = 'Trabalhado (Regular)';
+                      } else if (tipoReg === 'falta') {
+                        tipoLabel = 'Falta (Descontar)';
+                      } else if (tipoReg === 'atestado') {
+                        tipoLabel = 'Atestado / Abono';
+                      } else {
+                        tipoLabel = 'Não Batido / Vazio';
+                      }
+                    }
+
+                    const isNoPunchDay =
+                      !isBlank &&
+                      (tipoReg === 'folga' ||
+                        tipoReg === 'falta' ||
+                        tipoReg === 'atestado' ||
+                        tipoReg === 'pendente') &&
+                      !r.entrada;
+
+                    const entradaVal = isBlank
+                      ? isSun
+                        ? '— : —'
+                        : ''
+                      : isNoPunchDay
+                        ? '--:--'
+                        : safeText(r.entrada || '--:--');
+                    const almSaidaVal = isBlank
+                      ? isSun
+                        ? '— : —'
+                        : ''
+                      : isNoPunchDay
+                        ? '--:--'
+                        : safeText(r.alm_saida || '--:--');
+                    const almRetVal = isBlank
+                      ? isSun
+                        ? '— : —'
+                        : ''
+                      : isNoPunchDay
+                        ? '--:--'
+                        : safeText(r.alm_retorno || '--:--');
+                    const saidaVal = isBlank
+                      ? isSun
+                        ? '— : —'
+                        : ''
+                      : isNoPunchDay
+                        ? '--:--'
+                        : safeText(r.saida || '--:--');
+
+                    const hrsVal = isBlank
+                      ? ''
+                      : safeText(r.workedHoursStr || (r.horas_trabalhadas ? `${Number(r.horas_trabalhadas).toFixed(1)}h` : '0h'));
+                    const credDebVal = isBlank
+                      ? isSun
+                        ? 'Folga'
+                        : ''
+                      : safeText(r.balanceStr || (isSun ? 'Folga' : 'Salvo'));
+
+                    const obsVal = isBlank
+                      ? ''
+                      : safeText(r.justificativa || r.assinatura || '');
+
+                    const rowBgClass = isSun
+                      ? 'bg-amber-50/60'
+                      : tipoReg === 'falta' && !isBlank
+                        ? 'bg-rose-50/50'
+                        : tipoReg === 'atestado' && !isBlank
+                          ? 'bg-blue-50/50'
+                          : isSat
+                            ? 'bg-slate-50/60'
+                            : idx % 2 === 1
+                              ? 'bg-slate-50/30'
+                              : 'bg-white';
+
+                    return (
+                      <tr key={idx} className={rowBgClass}>
+                        <td className="py-[2.5px] px-1.5 border border-slate-300 font-semibold whitespace-nowrap">
+                          <span className="inline-block font-extrabold bg-slate-100 border border-slate-300 px-1 rounded text-[8px] tabular-nums mr-1">
+                            {diaStr}
+                          </span>
+                          <span className="lowercase text-slate-700">{semStr}</span>
+                        </td>
+                        <td
+                          className={`py-[2.5px] px-1.5 border border-slate-300 font-semibold truncate ${
+                            isSun
+                              ? 'text-amber-800'
+                              : tipoReg === 'falta' && !isBlank
+                                ? 'text-rose-700 font-bold'
+                                : tipoReg === 'atestado' && !isBlank
+                                  ? 'text-blue-700 font-bold'
+                                  : 'text-slate-800'
+                          }`}
+                        >
+                          {tipoLabel}
+                        </td>
+                        <td className="py-[2.5px] px-1 border border-slate-300 text-center tabular-nums font-semibold text-slate-900">
+                          {entradaVal}
+                        </td>
+                        <td className="py-[2.5px] px-1 border border-slate-300 text-center tabular-nums font-semibold text-slate-900">
+                          {almSaidaVal}
+                        </td>
+                        <td className="py-[2.5px] px-1 border border-slate-300 text-center tabular-nums font-semibold text-slate-900">
+                          {almRetVal}
+                        </td>
+                        <td className="py-[2.5px] px-1 border border-slate-300 text-center tabular-nums font-semibold text-slate-900">
+                          {saidaVal}
+                        </td>
+                        <td className="py-[2.5px] px-1 border border-slate-300 text-center tabular-nums font-bold text-slate-900">
+                          {hrsVal}
+                        </td>
+                        <td
+                          className={`py-[2.5px] px-1 border border-slate-300 text-center tabular-nums font-bold ${
+                            String(credDebVal).startsWith('+')
+                              ? 'text-emerald-700'
+                              : String(credDebVal).startsWith('-')
+                                ? 'text-rose-700'
+                                : credDebVal === 'Abonado'
+                                  ? 'text-blue-700'
+                                  : 'text-slate-600'
+                          }`}
+                        >
+                          {credDebVal}
+                        </td>
+                        <td className="py-[2.5px] px-2 border border-slate-300 text-slate-700">
+                          {obsVal}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+
+              {/* DECLARAÇÃO DE CONCORDÂNCIA E ASSINATURAS */}
+              <div className="mt-2 text-[8.5px] text-slate-600 leading-snug avoid-break">
+                <p>
+                  <strong>Declaração de Reconhecimento de Jornada:</strong> Confirmo a exatidão dos horários de entrada, intervalo para repouso/alimentação, saída e ocorrências apontados nesta Folha Individual de Ponto referente à competência <strong>{competenciaStr}</strong>, para todos os efeitos trabalhistas, contábeis e eclesiásticos.
+                </p>
+              </div>
+
+              <PrintFooter
+                igreja={igreja}
+                showSignatures
+                leftName={colabNome}
+                leftRole={`Colaborador(a) • CPF: ${colabCpf}`}
+                rightRole="Departamento Pessoal / Pastor Presidente"
+              />
+            </div>
+          );
+        })}
       </div>
     );
   }

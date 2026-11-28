@@ -1624,6 +1624,204 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
     addToast(`Planilha de pontualidade de "${colabNome}" consolidada no servidor!`, 'success');
   };
 
+  // Gera o Relatório Oficial da Folha de Ponto no Motor de Impressão GIPP
+  // Suporta tanto o Formulário em Branco para preenchimento manual quanto a Folha Preenchida (individual ou em lote)
+  const handlePrintFolhaPonto = (
+    modo: 'preenchido' | 'em_branco' = 'preenchido',
+    targetColabId: string = planilhaColabId
+  ) => {
+    const activeColabs = colaboradores.filter((c: any) => !c.deleted);
+    const colabsToPrint =
+      targetColabId === 'todos'
+        ? activeColabs.filter((c: any) => c.status !== 'inativo')
+        : activeColabs.filter((c: any) => String(c.id) === String(targetColabId || planilhaColabId));
+
+    if (colabsToPrint.length === 0) {
+      addToast('Selecione um colaborador válido para gerar a Folha de Ponto.', 'warning');
+      return;
+    }
+
+    const days = getDaysInMonth(selectedMonth);
+
+    const buildSheetForColab = (colab: any) => {
+      const coEscala = pontoEscalas.find((e: any) => String(e.colaborador_id) === String(colab.id));
+      const escalaDesc = coEscala
+        ? `${coEscala.tipo_escala || 'Escala Padrão'} (${coEscala.entrada || '08:00'} às 12:00 / 13:00 às ${coEscala.saida || '17:00'})`
+        : 'Escala Padrão (08:00 às 12:00 • 13:00 às 17:00 • 44h Semanais)';
+
+      const isCurrentGridColab =
+        String(colab.id) === String(planilhaColabId) && Object.keys(gridEntries || {}).length > 0;
+
+      let totalTrabalhados = 0;
+      let totalFaltas = 0;
+      let totalAtestados = 0;
+      let totalExtras = 0;
+      let totalNegativas = 0;
+      let totalHorasTrabalhadas = 0;
+
+      const rows = days.map((dayDate: Date) => {
+        const y = dayDate.getFullYear();
+        const m = String(dayDate.getMonth() + 1).padStart(2, '0');
+        const d = String(dayDate.getDate()).padStart(2, '0');
+        const dStr = `${y}-${m}-${d}`;
+        const isSun = isSundayOrHoliday(dStr);
+        const weekdayLabel = dayDate.toLocaleDateString('pt-BR', { weekday: 'short' });
+
+        // Se for o colaborador aberto na planilha rápida, usa os dados em tempo real da grade (gridEntries)
+        let rowSource: any = null;
+        if (isCurrentGridColab && gridEntries[dStr]) {
+          rowSource = gridEntries[dStr];
+        } else {
+          const punch = pontoPunches.find(
+            (p: any) => String(p.colaborador_id) === String(colab.id) && p.data === dStr
+          );
+          if (punch) {
+            rowSource = {
+              entrada: punch.entrada || '',
+              alm_saida: punch.alm_saida || '',
+              alm_retorno: punch.alm_retorno || '',
+              saida: punch.saida || '',
+              tipo_registro:
+                punch.status === 'Falta'
+                  ? 'falta'
+                  : punch.status === 'Justificado'
+                    ? 'atestado'
+                    : isSun && !punch.entrada
+                      ? 'folga'
+                      : 'trabalhado',
+              justificativa: punch.justificativa || '',
+            };
+          } else {
+            // Caso não tenha batida gravada e não esteja na planilha aberta, usa a escala padrão nos dias úteis se modo === 'preenchido'
+            rowSource = {
+              entrada: !isSun && modo === 'preenchido' ? coEscala?.entrada || '08:00' : '',
+              alm_saida: !isSun && modo === 'preenchido' ? '12:00' : '',
+              alm_retorno: !isSun && modo === 'preenchido' ? '13:00' : '',
+              saida: !isSun && modo === 'preenchido' ? coEscala?.saida || '17:00' : '',
+              tipo_registro: isSun ? 'folga' : modo === 'preenchido' ? 'trabalhado' : 'pendente',
+              justificativa: '',
+            };
+          }
+        }
+
+        const tipoReg = rowSource.tipo_registro || (isSun ? 'folga' : 'pendente');
+        let workedHours = 0;
+        let workedHoursStr = '0h';
+        let balanceStr = isSun ? 'Folga' : '0.0h';
+        let tipoLabel = 'Não Batido / Vazio';
+
+        if (tipoReg === 'folga') {
+          tipoLabel = 'DSR / Folga Semanal';
+          if (rowSource.entrada && rowSource.saida) {
+            workedHours = calculateRowWorkedHours(rowSource);
+            workedHoursStr = `${workedHours.toFixed(1)}h`;
+            balanceStr = `+${workedHours.toFixed(1)}h`;
+            totalExtras += workedHours;
+            totalHorasTrabalhadas += workedHours;
+            totalTrabalhados += 1;
+          } else {
+            workedHoursStr = '0h';
+            balanceStr = 'Folga';
+          }
+        } else if (tipoReg === 'trabalhado' || (rowSource.entrada && rowSource.saida)) {
+          tipoLabel = 'Trabalhado (Regular)';
+          workedHours = calculateRowWorkedHours(rowSource);
+          workedHoursStr = `${workedHours.toFixed(1)}h`;
+          if (workedHours > 0) {
+            totalTrabalhados += 1;
+            totalHorasTrabalhadas += workedHours;
+          }
+          if (isSun) {
+            balanceStr = `+${workedHours.toFixed(1)}h`;
+            totalExtras += workedHours;
+          } else if (workedHours > 8) {
+            const diff = workedHours - 8;
+            balanceStr = `+${diff.toFixed(1)}h`;
+            totalExtras += diff;
+          } else if (workedHours > 0 && workedHours < 8) {
+            const diff = 8 - workedHours;
+            balanceStr = `-${diff.toFixed(1)}h`;
+            totalNegativas += diff;
+          } else if (workedHours === 8) {
+            balanceStr = 'Salvo';
+          }
+        } else if (tipoReg === 'falta') {
+          tipoLabel = 'Falta (Descontar)';
+          workedHoursStr = '0h';
+          balanceStr = '-8.0h';
+          totalFaltas += 1;
+          totalNegativas += 8;
+        } else if (tipoReg === 'atestado') {
+          tipoLabel = 'Atestado / Abono';
+          workedHoursStr = '0h';
+          balanceStr = 'Abonado';
+          totalAtestados += 1;
+        }
+
+        return {
+          dia: dayDate.getDate(),
+          data: dStr,
+          diaSemana: weekdayLabel,
+          isSunday: isSun,
+          tipo_registro: tipoReg,
+          tipoLabel:
+            modo === 'em_branco'
+              ? isSun
+                ? 'DSR / Folga Semanal'
+                : '[  ] Regular  [  ] Falta/Abono'
+              : tipoLabel,
+          entrada: modo === 'em_branco' ? '' : rowSource.entrada || '',
+          alm_saida: modo === 'em_branco' ? '' : rowSource.alm_saida || '',
+          alm_retorno: modo === 'em_branco' ? '' : rowSource.alm_retorno || '',
+          saida: modo === 'em_branco' ? '' : rowSource.saida || '',
+          horas_trabalhadas: modo === 'em_branco' ? 0 : workedHours,
+          workedHoursStr: modo === 'em_branco' ? '' : workedHoursStr,
+          balanceStr: modo === 'em_branco' ? (isSun ? 'Folga' : '') : balanceStr,
+          justificativa: modo === 'em_branco' ? '' : rowSource.justificativa || '',
+        };
+      });
+
+      return {
+        colaboradorObj: {
+          ...colab,
+          congregacao_nome: getCongregacaoNome(colab.congregacao_id),
+        },
+        colaborador: colab.nome,
+        escala: escalaDesc,
+        mes: selectedMonth,
+        modo,
+        rows,
+        summary: {
+          totalTrabalhados,
+          totalFaltas,
+          totalAtestados,
+          totalExtras,
+          totalNegativas,
+          totalHorasTrabalhadas,
+        },
+      };
+    };
+
+    const sheets = colabsToPrint.map(buildSheetForColab);
+    const firstSheet = sheets[0];
+
+    setPrintData({
+      tipo: 'Ponto',
+      modo,
+      mes: selectedMonth,
+      selectedMonth,
+      igreja: db?.igreja,
+      colaboradorObj: firstSheet.colaboradorObj,
+      colaborador: firstSheet.colaborador,
+      escala: firstSheet.escala,
+      rows: firstSheet.rows,
+      summary: firstSheet.summary,
+      sheets,
+    });
+    setPrintMode(sheets.length > 1 ? 'dp_folha_ponto_lote' : 'dp_folha_ponto');
+    setPreviewOpen(true);
+  };
+
   // Helper: Format values to BRLcurrency
   const formatBRL = (val: any) => {
     const parsed = parseFloat(val);
@@ -5313,7 +5511,7 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
                     <button
                       type="button"
                       onClick={handleAutoFillPlanilha}
@@ -5321,6 +5519,24 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                       title="Preenche automaticamente todos os dias de semana com os horários padrão da escala"
                     >
                       <Sparkles size={14} className="text-amber-500" /> Autopreencher Escala
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => handlePrintFolhaPonto('em_branco', planilhaColabId)}
+                      className="bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs px-3 py-2 rounded-xl transition-all shadow-xs flex items-center gap-1.5 cursor-pointer"
+                      title="Imprimir formulário da folha de ponto em branco para preenchimento manual e assinatura"
+                    >
+                      <Printer size={14} className="text-slate-600 dark:text-slate-300" /> Formulário p/ Preencher
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => handlePrintFolhaPonto('preenchido', planilhaColabId)}
+                      className="bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs px-3.5 py-2 rounded-xl transition-all shadow-xs flex items-center gap-1.5 cursor-pointer"
+                      title="Gerar e imprimir relatório da folha de ponto com os dados preenchidos no motor GIPP"
+                    >
+                      <Printer size={14} /> Imprimir Folha Preenchida
                     </button>
 
                     <button
@@ -5546,17 +5762,33 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                     </table>
                   </div>
 
-                  <div className="p-4 border-t border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row justify-between items-center bg-slate-50/50 dark:bg-slate-800/50 gap-2">
+                  <div className="p-4 border-t border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row justify-between items-center bg-slate-50/50 dark:bg-slate-800/50 gap-3">
                     <span className="text-[10px] text-slate-400 font-semibold flex items-center gap-1.5">
                       <ShieldAlert size={12} className="text-indigo-600 dark:text-indigo-400" /> Transmissão direta para o portal de ponto consolidada e monitoramento de horas negativas ativo.
                     </span>
-                    <button
-                      type="button"
-                      onClick={handleSavePlanilhaToDB}
-                      className="bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs px-5 py-2 rounded-xl transition-all shadow-md flex items-center gap-1.5 cursor-pointer"
-                    >
-                      <Check size={14} /> Fechar e Gravar Planilha Mensal
-                    </button>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => handlePrintFolhaPonto('em_branco', planilhaColabId)}
+                        className="bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs px-3.5 py-2 rounded-xl transition-all flex items-center gap-1.5 cursor-pointer"
+                      >
+                        <Printer size={13} /> Imprimir Formulário em Branco
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handlePrintFolhaPonto('preenchido', planilhaColabId)}
+                        className="bg-slate-800 hover:bg-slate-900 dark:bg-slate-700 dark:hover:bg-slate-600 text-white font-bold text-xs px-3.5 py-2 rounded-xl transition-all flex items-center gap-1.5 cursor-pointer"
+                      >
+                        <Printer size={13} /> Relatório Preenchido (PDF)
+                      </button>
+                      <button
+                        type="button"
+                        onClick={handleSavePlanilhaToDB}
+                        className="bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs px-5 py-2 rounded-xl transition-all shadow-md flex items-center gap-1.5 cursor-pointer"
+                      >
+                        <Check size={14} /> Fechar e Gravar Planilha Mensal
+                      </button>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -6079,100 +6311,50 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                 </div>
 
                 {/* Printable Section Option */}
-                <div className="border border-indigo-200 dark:border-indigo-800/70 p-6 rounded-2xl bg-[#faf5ff] flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                <div className="border border-indigo-200 dark:border-indigo-800/70 p-6 rounded-2xl bg-[#faf5ff] dark:bg-indigo-950/30 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4">
                   <div className="space-y-1">
                     <h5 className="font-bold text-xs text-indigo-900 dark:text-indigo-200 uppercase flex items-center gap-1.5">
                       <Printer size={14} className="text-indigo-600 dark:text-indigo-400" /> Folha de Ponto Ocupacional Pronta para Impressão Manual ou Assinatura
                     </h5>
                     <p className="text-[11px] text-indigo-700 dark:text-indigo-300 max-w-4xl leading-relaxed">
-                      Emita a folha de ponto mensal de qualquer trabalhador ativa em segundos! Você pode emitir a <strong>Folha Preenchida</strong> (com todos os registros e saldos automatizados) ou a <strong>Folha em Branco</strong> (para preenchimento de manuscrito e assinaturas holísticas para pregações avulsas nos cultos locais).
+                      Emita o relatório oficial da folha de ponto mensal no Motor de Impressão GIPP! Você pode emitir a <strong>Folha Preenchida</strong> (com todos os registros, horários e saldos automatizados) ou o <strong>Formulário em Branco</strong> (para preenchimento manual e assinaturas).
                     </p>
                   </div>
                   
-                  <div className="flex gap-2">
-                    <button 
-                      onClick={() => {
-                        const colSelected = prompt("Selecione qual Colaborador deseja imprimir:\n" + pontoEscalas.map((e, index) => `${index+1}. ${e.colaborador}`).join('\n'));
-                        if (colSelected) {
-                          const idx = Number(colSelected) - 1;
-                          if (pontoEscalas[idx]) {
-                            const emp = pontoEscalas[idx];
-                            const days = getDaysInMonth(selectedMonth);
-                            const printableRows = days.map((dayDate: Date) => {
-                              const dStr = dayDate.toISOString().split('T')[0];
-                              const p = pontoPunches.find(p => p.colaborador_id === emp.colaborador_id && p.data === dStr);
-                              return {
-                                dia: dayDate.getDate(),
-                                diaSemana: dayDate.toLocaleDateString('pt-BR', { weekday: 'short' }),
-                                entrada: p ? p.entrada || '' : '',
-                                alm_saida: p ? p.alm_saida || '' : '',
-                                alm_retorno: p ? p.alm_retorno || '' : '',
-                                saida: p ? p.saida || '' : '',
-                                assinatura: p ? (p.status === 'Justificado' ? `JUSTIFICADO: ${p.justificativa}` : 'Eletrônico') : ''
-                              };
-                            });
-
-                            // Setup global printable printData
-                            setPrintMode(true);
-                            setPrintData({
-                              tipo: 'Ponto',
-                              colaborador: emp.colaborador,
-                              escala: emp.tipo_escala,
-                              mes: selectedMonth,
-                              rows: printableRows,
-                              modo: 'preenchido'
-                            });
-                            // Open Preview
-                            setPreviewOpen(true);
-                          } else {
-                            addToast('Opção inválida selecionada.', 'error');
-                          }
-                        }
-                      }}
-                      className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-[10px] uppercase. tracking-wider px-3 py-2 rounded-xl cursor-pointer transition-all"
+                  <div className="flex flex-wrap items-center gap-2 shrink-0">
+                    <select
+                      value={planilhaColabId}
+                      onChange={(e) => setPlanilhaColabId(e.target.value)}
+                      className="bg-white dark:bg-slate-900 border border-indigo-200 dark:border-indigo-800 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 dark:text-slate-100 outline-none focus:border-indigo-500"
                     >
-                      Imprimir Preenchida
+                      {colaboradores.filter((c: any) => !c.deleted).map((c: any) => (
+                        <option key={c.id} value={c.id}>{c.nome} ({c.cargo || 'Funcional'})</option>
+                      ))}
+                    </select>
+
+                    <button
+                      type="button"
+                      onClick={() => handlePrintFolhaPonto('preenchido', planilhaColabId)}
+                      className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-[10px] uppercase tracking-wider px-3.5 py-2.5 rounded-xl cursor-pointer transition-all flex items-center gap-1.5 shadow-xs"
+                    >
+                      <Printer size={13} /> Imprimir Preenchida
                     </button>
-                    <button 
-                      onClick={() => {
-                        const colSelected = prompt("Selecione qual Colaborador deseja imprimir em branco:\n" + pontoEscalas.map((e, index) => `${index+1}. ${e.colaborador}`).join('\n'));
-                        if (colSelected) {
-                          const idx = Number(colSelected) - 1;
-                          if (pontoEscalas[idx]) {
-                            const emp = pontoEscalas[idx];
-                            const days = getDaysInMonth(selectedMonth);
-                            const printableRows = days.map((dayDate: Date) => {
-                              return {
-                                dia: dayDate.getDate(),
-                                diaSemana: dayDate.toLocaleDateString('pt-BR', { weekday: 'short' }),
-                                entrada: '__________________',
-                                alm_saida: '__________',
-                                alm_retorno: '__________',
-                                saida: '__________________',
-                                assinatura: '___________________________'
-                              };
-                            });
 
-                            // Setup global printable printData
-                            setPrintMode(true);
-                            setPrintData({
-                              tipo: 'Ponto',
-                              colaborador: emp.colaborador,
-                              escala: emp.tipo_escala,
-                              mes: selectedMonth,
-                              rows: printableRows,
-                              modo: 'em_branco'
-                            });
-                            // Open Preview
-                            setPreviewOpen(true);
-                          } else {
-                            addToast('Opção inválida selecionada.', 'error');
-                          }
-                        }
-                      }}
-                      className="bg-slate-700 hover:bg-slate-800 text-white font-bold text-[10px] uppercase tracking-wider px-3 py-2 rounded-xl cursor-pointer transition-all"
+                    <button
+                      type="button"
+                      onClick={() => handlePrintFolhaPonto('em_branco', planilhaColabId)}
+                      className="bg-slate-700 hover:bg-slate-800 text-white font-bold text-[10px] uppercase tracking-wider px-3.5 py-2.5 rounded-xl cursor-pointer transition-all flex items-center gap-1.5 shadow-xs"
                     >
-                      Imprimir em Branco
+                      <Printer size={13} /> Imprimir em Branco
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => handlePrintFolhaPonto('preenchido', 'todos')}
+                      className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[10px] uppercase tracking-wider px-3.5 py-2.5 rounded-xl cursor-pointer transition-all flex items-center gap-1.5 shadow-xs"
+                      title="Gerar todas as folhas de ponto preenchidas dos colaboradores ativos em um único lote"
+                    >
+                      <Printer size={13} /> Lote (Todos)
                     </button>
                   </div>
                 </div>
