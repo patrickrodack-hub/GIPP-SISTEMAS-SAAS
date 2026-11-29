@@ -10,6 +10,7 @@ import {
   valorPorExtenso,
   QrCodeImg,
 } from './printConfig';
+import { SeloOficialGipp } from './SeloOficialGipp';
 
 export const PrintModuleDocumentView: React.FC<{
   mode: string | boolean;
@@ -654,15 +655,30 @@ export const PrintModuleDocumentView: React.FC<{
           {safeText(igreja.cidade || 'Brasil')}, {dataRecibo}.
         </p>
 
-        <div className="grid grid-cols-2 gap-10 pt-2">
-          <div className="text-center border-t border-slate-700 pt-1">
-            <p className="text-[10px] font-bold uppercase text-slate-800">{isSaida ? pessoa : 'Tesouraria / Recebedor'}</p>
-            <p className="text-[8.5px] text-slate-500 uppercase">{isSaida ? 'Assinatura do Favorecido' : safeText(igreja.nome || 'Igreja')}</p>
+        <div className="flex items-end justify-between gap-4 pt-2">
+          <div className="flex-1 grid grid-cols-2 gap-6">
+            <div className="text-center border-t border-slate-700 pt-1">
+              <p className="text-[10px] font-bold uppercase text-slate-800">{isSaida ? pessoa : 'Tesouraria / Recebedor'}</p>
+              <p className="text-[8.5px] text-slate-500 uppercase">{isSaida ? 'Assinatura do Favorecido' : safeText(igreja.nome || 'Igreja')}</p>
+            </div>
+            <div className="text-center border-t border-slate-700 pt-1">
+              <p className="text-[10px] font-bold uppercase text-slate-800">Conferência / Visto</p>
+              <p className="text-[8.5px] text-slate-500 uppercase">Motor de Impressão GIPP</p>
+            </div>
           </div>
-          <div className="text-center border-t border-slate-700 pt-1">
-            <p className="text-[10px] font-bold uppercase text-slate-800">Conferência / Visto</p>
-            <p className="text-[8.5px] text-slate-500 uppercase">Motor de Impressão GIPP</p>
-          </div>
+          {viaLabel.startsWith('1ª') && (
+            <div className="shrink-0">
+              <SeloOficialGipp
+                igreja={igreja}
+                tipoDocumento={isSaida ? 'Recibo de Pagamento' : 'Recibo de Contribuição'}
+                protocolo={`REC-${numRecibo}`}
+                titular={pessoa}
+                cargoResponsavel="Tesouraria Geral"
+                dataEmissao={item.data_pagamento || item.data || item.created_at}
+                size="compact"
+              />
+            </div>
+          )}
         </div>
       </div>
     );
@@ -1134,8 +1150,24 @@ export const PrintModuleDocumentView: React.FC<{
           code={hash}
           palette={palette}
         />
-        <div className="font-serif text-[13px] leading-[1.95] text-justify whitespace-pre-wrap px-2 min-h-[380px]">
+        <div className="font-serif text-[13px] leading-[1.95] text-justify whitespace-pre-wrap px-2 min-h-[340px]">
           {corpo}
+        </div>
+        <div className="mt-6 flex justify-end avoid-break">
+          <SeloOficialGipp
+            igreja={igreja}
+            tipoDocumento="Livro de Atas"
+            codigoSelo={item.hash_validacao || hash}
+            protocolo={hash}
+            titular={titulo}
+            responsavel={safeText(item.secretario || item.moderador || igreja.pastor_presidente || igreja.pastor)}
+            cargoResponsavel={item.secretario ? 'Secretário(a) da Mesa' : 'Secretaria Eclesiástica'}
+            dataEmissao={item.data_registro || item.data || item.created_at}
+            livro={safeText(item.livro || item.livro_id || '')}
+            folha={safeText(item.folha || item.pagina_numero || '')}
+            termo={safeText(item.termo || '')}
+            size="standard"
+          />
         </div>
         <PrintFooter igreja={igreja} docHash={hash} showSignatures leftRole="Pastor Presidente" rightRole="Secretário(a) da Mesa" />
       </div>
@@ -1835,6 +1867,16 @@ export const PrintModuleDocumentView: React.FC<{
             {safeText(igreja.cidade || 'Brasil')}, {formatDataExtensoBR()}.
           </p>
         </div>
+        <div className="mt-5 flex justify-end avoid-break">
+          <SeloOficialGipp
+            igreja={igreja}
+            tipoDocumento="Termo de Voluntariado"
+            protocolo="DP-VOL-9608"
+            titular={safeText(colab.nome || 'Voluntário')}
+            cargoResponsavel="Secretaria / DP"
+            size="compact"
+          />
+        </div>
         <PrintFooter igreja={igreja} showSignatures leftName={safeText(colab.nome)} leftRole="Assinatura do Voluntário(a)" rightRole="Representante Legal da Igreja" />
       </div>
     );
@@ -1887,6 +1929,16 @@ export const PrintModuleDocumentView: React.FC<{
               ))}
           </tbody>
         </table>
+        <div className="mt-5 flex justify-end avoid-break">
+          <SeloOficialGipp
+            igreja={igreja}
+            tipoDocumento="Termo Rescisório TRCT"
+            protocolo="DP-TRCT"
+            titular={safeText(colab.nome || 'Colaborador')}
+            cargoResponsavel="Departamento Pessoal"
+            size="compact"
+          />
+        </div>
         <PrintFooter igreja={igreja} showSignatures leftName={safeText(colab.nome)} leftRole="Assinatura do Empregado" rightRole="Empregador / DP" />
       </div>
     );
@@ -2994,13 +3046,16 @@ export const PrintModuleDocumentView: React.FC<{
                 Documento homologado no Banco de Dados Mestre GIPP.® em {dataEmissaoContrato}, dotado de integridade verificável via leitura do QR Code no cabeçalho.
               </p>
             </div>
-            <div className="col-span-5 p-2.5 flex flex-col items-center justify-center text-center bg-white min-h-[78px]">
-              <span className="text-[8px] font-black uppercase tracking-wider text-slate-700">
-                ESPAÇO RESERVADO PARA CARIMBO, SELO DIGITAL E RECONHECIMENTO DE FIRMA EM CARTÓRIO / RTD
-              </span>
-              <span className="text-[7.5px] text-slate-400 mt-2">
-                (Tabelionato de Notas / Registro de Títulos e Documentos)
-              </span>
+            <div className="col-span-5 p-2 flex flex-col items-center justify-center bg-white">
+              <SeloOficialGipp
+                igreja={igreja}
+                tipoDocumento="Contrato Oficial GIPP"
+                codigoSelo={protocoloContrato}
+                protocolo={protocoloContrato}
+                titular={safeText(igreja.nome || 'Contratante')}
+                cargoResponsavel="Registro Eletrônico GIPP"
+                size="compact"
+              />
             </div>
           </div>
         </div>

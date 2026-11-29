@@ -2,8 +2,15 @@ import React, { useEffect, useRef, useState, useCallback } from 'react';
 import {
   Play, Pause, RotateCcw, Volume2, VolumeX, Trophy, Heart, Users,
   Zap, Shield, Sparkles, Maximize2, Minimize2, Smartphone, ArrowLeft,
-  ArrowRight, ArrowDown, ArrowUp, Flame, Crown, CheckCircle2
+  ArrowRight, ArrowDown, ArrowUp, Flame, Crown, CheckCircle2, Check
 } from 'lucide-react';
+import {
+  BIBLICAL_HEROES,
+  HeroId,
+  HeroPortraitSvg,
+  drawHeroOnCanvas,
+  getHeroById
+} from './sonicHeroes';
 
 interface SonicCristaoGameProps {
   onGameOver: (score: number) => void;
@@ -365,6 +372,8 @@ export default function SonicCristaoGame({ onGameOver, highScore }: SonicCristao
   const containerRef = useRef<HTMLDivElement | null>(null);
 
   const [gameState, setGameState] = useState<'menu' | 'playing' | 'paused' | 'zone_clear' | 'gameover' | 'victory'>('menu');
+  const [selectedHeroId, setSelectedHeroId] = useState<HeroId>('jesus');
+  const selectedHeroRef = useRef<HeroId>('jesus');
   const [currentZoneIdx, setCurrentZoneIdx] = useState(0);
   const [score, setScore] = useState(0);
   const [rescuedSouls, setRescuedSouls] = useState(0);
@@ -376,6 +385,13 @@ export default function SonicCristaoGame({ onGameOver, highScore }: SonicCristao
   const [isPortraitMobile, setIsPortraitMobile] = useState(false);
   const [bossActiveUI, setBossActiveUI] = useState(false);
   const [bossHpUI, setBossHpUI] = useState({ current: 6, max: 6, name: '' });
+
+  const selectHero = (id: HeroId) => {
+    setSelectedHeroId(id);
+    selectedHeroRef.current = id;
+  };
+
+  const selectedHero = getHeroById(selectedHeroId);
 
   // Detectar se o dispositivo está na vertical para exibir modo horizontal forçado ou aviso
   useEffect(() => {
@@ -526,13 +542,14 @@ export default function SonicCristaoGame({ onGameOver, highScore }: SonicCristao
   const buildZoneLevel = useCallback((zoneIndex: number, resetScoreAndLives: boolean) => {
     const zone = ZONES[zoneIndex];
     const st = engineRef.current;
+    const hero = getHeroById(selectedHeroRef.current);
 
     if (resetScoreAndLives) {
       st.scoreCount = 0;
-      st.livesCount = 3;
+      st.livesCount = hero.perks.startingLives;
       st.totalSoulsCount = 0;
       setScore(0);
-      setLives(3);
+      setLives(hero.perks.startingLives);
       setTotalRescuedAllZones(0);
     }
 
@@ -557,7 +574,7 @@ export default function SonicCristaoGame({ onGameOver, highScore }: SonicCristao
       crouching: false,
       spinDashCharge: 0,
       invulnerableTimer: 0,
-      shield: st.player.shield,
+      shield: resetScoreAndLives ? hero.perks.startingShield : (st.player.shield || hero.perks.startingShield),
       speedBoostTimer: 0,
       animFrame: 0,
       checkpointX: 160,
@@ -816,12 +833,13 @@ export default function SonicCristaoGame({ onGameOver, highScore }: SonicCristao
   const triggerSpinDashAction = () => {
     const st = engineRef.current;
     const p = st.player;
+    const hero = getHeroById(selectedHeroRef.current);
     if (p.grounded) {
       p.crouching = true;
       p.spinDashCharge = Math.min(10, p.spinDashCharge + 3.5);
       soundFX.playSpinDashCharge(p.spinDashCharge);
       // Soltar imediatamente um impulso supersônico se já carregou
-      const boostSpeed = 13.5 + p.spinDashCharge * 0.65;
+      const boostSpeed = 13.5 + hero.perks.dashBonus + p.spinDashCharge * 0.65;
       p.vx = p.facing * boostSpeed;
       p.spinning = true;
       p.crouching = false;
@@ -835,13 +853,24 @@ export default function SonicCristaoGame({ onGameOver, highScore }: SonicCristao
           vy: -Math.random() * 4,
           life: 24,
           maxLife: 24,
-          color: '#fbbf24',
+          color: hero.trailColor,
           size: 5
         });
       }
+      st.particles.push({
+        x: p.x + p.w / 2,
+        y: p.y - 8,
+        vx: 0,
+        vy: -1.3,
+        life: 36,
+        maxLife: 36,
+        color: hero.trailColor,
+        size: 13,
+        text: hero.dashCallout
+      });
     } else {
       // Air Dash de Luz no ar
-      p.vx = p.facing * 12;
+      p.vx = p.facing * (12 + hero.perks.dashBonus * 0.7);
       p.spinning = true;
       soundFX.playSpinDashRelease();
     }
@@ -891,12 +920,13 @@ export default function SonicCristaoGame({ onGameOver, highScore }: SonicCristao
     const damagePlayer = () => {
       const st = engineRef.current;
       const p = st.player;
+      const hero = getHeroById(selectedHeroRef.current);
       if (p.invulnerableTimer > 0) return;
 
       // Se tiver Escudo da Fé, perde apenas o escudo
       if (p.shield) {
         p.shield = false;
-        p.invulnerableTimer = 95;
+        p.invulnerableTimer = 95 + hero.perks.extraInvulnFrames;
         p.vy = -8;
         p.vx = -p.facing * 6;
         soundFX.playHurt();
@@ -906,10 +936,10 @@ export default function SonicCristaoGame({ onGameOver, highScore }: SonicCristao
 
       // Se tiver Pessoas Resgatadas (> 0), espalha algumas como as argolas do Sonic
       if (st.soulsCount > 0) {
-        const lostCount = Math.min(st.soulsCount, 8);
+        const lostCount = Math.min(st.soulsCount, hero.perks.maxLostSouls);
         st.soulsCount = Math.max(0, st.soulsCount - lostCount);
         setRescuedSouls(st.soulsCount);
-        p.invulnerableTimer = 110;
+        p.invulnerableTimer = 110 + hero.perks.extraInvulnFrames;
         p.vy = -9.5;
         p.vx = -p.facing * 7;
         p.spinning = false;
@@ -958,6 +988,7 @@ export default function SonicCristaoGame({ onGameOver, highScore }: SonicCristao
       const p = st.player;
       const keys = keysRef.current;
       const zone = ZONES[currentZoneIdx];
+      const hero = getHeroById(selectedHeroRef.current);
       const bossArenaStart = zone.length - 1150;
 
       st.timeFrames++;
@@ -968,9 +999,9 @@ export default function SonicCristaoGame({ onGameOver, highScore }: SonicCristao
       if (p.invulnerableTimer > 0) p.invulnerableTimer--;
       if (p.speedBoostTimer > 0) p.speedBoostTimer--;
 
-      // Parâmetros de velocidade estilo Sonic 2
-      const maxSpeed = p.speedBoostTimer > 0 ? 15.5 : 11.5;
-      const accel = p.grounded ? 0.52 : 0.36;
+      // Parâmetros de velocidade estilo Sonic 2 + atributos do personagem bíblico
+      const maxSpeed = (p.speedBoostTimer > 0 ? 15.5 : 11.5) + hero.perks.maxSpeedBonus;
+      const accel = p.grounded ? 0.52 + hero.perks.maxSpeedBonus * 0.05 : 0.36;
       const friction = p.spinning ? 0.985 : 0.89;
       const gravity = 0.66;
 
@@ -983,17 +1014,17 @@ export default function SonicCristaoGame({ onGameOver, highScore }: SonicCristao
           keys.dash = false;
           p.spinDashCharge = Math.min(10, p.spinDashCharge + 2.5);
           soundFX.playSpinDashCharge(p.spinDashCharge);
-          spawnParticles(p.x + p.w / 2, p.y + p.h - 6, '#fbbf24', 4);
+          spawnParticles(p.x + p.w / 2, p.y + p.h - 6, hero.trailColor, 4);
         }
       } else {
         if (p.crouching && p.spinDashCharge > 0) {
           // Soltou o botão de baixo: Dispara Spin Dash!
-          const dashVelocity = 12.5 + p.spinDashCharge * 0.75;
+          const dashVelocity = 12.5 + hero.perks.dashBonus + p.spinDashCharge * 0.75;
           p.vx = p.facing * dashVelocity;
           p.spinning = true;
           p.spinDashCharge = 0;
           soundFX.playSpinDashRelease();
-          spawnParticles(p.x + p.w / 2, p.y + p.h / 2, '#fef08a', 15, 'INVESTIDA DE LUZ!');
+          spawnParticles(p.x + p.w / 2, p.y + p.h / 2, hero.trailColor, 15, hero.dashCallout);
         }
         p.crouching = false;
       }
@@ -1026,7 +1057,7 @@ export default function SonicCristaoGame({ onGameOver, highScore }: SonicCristao
       // Pulo (Salto Giratório de Luz)
       if (keys.jump && p.grounded && !p.crouching) {
         keys.jump = false;
-        p.vy = -14.2;
+        p.vy = -14.2 - hero.perks.jumpBonus;
         p.grounded = false;
         p.spinning = true;
         soundFX.playJump();
@@ -1082,7 +1113,7 @@ export default function SonicCristaoGame({ onGameOver, highScore }: SonicCristao
           vy: (Math.random() - 0.5) * 1.5,
           life: 16,
           maxLife: 16,
-          color: '#fde047',
+          color: hero.trailColor,
           size: 7
         });
       }
@@ -1184,16 +1215,32 @@ export default function SonicCristaoGame({ onGameOver, highScore }: SonicCristao
 
         const dx = p.x + p.w / 2 - soul.x;
         const dy = p.y + p.h / 2 - soul.y;
-        if (Math.hypot(dx, dy) < 42 && p.invulnerableTimer < 85) {
+        const dist = Math.hypot(dx, dy);
+
+        // Atração espiritual de almas (ex.: João, Abraão, José)
+        if (!soul.scattered && dist > 38 && dist < hero.perks.soulMagnetRadius) {
+          soul.x += (dx / dist) * 5.2;
+          soul.baseY += (dy / dist) * 5.2;
+          soul.y = soul.baseY;
+        }
+
+        if (dist < 44 && p.invulnerableTimer < 85) {
           soul.rescued = true;
           st.soulsCount += 1;
           if (!soul.scattered) st.totalSoulsCount += 1;
-          st.scoreCount += 100;
+          const pts = Math.round(100 * hero.perks.soulScoreMultiplier);
+          st.scoreCount += pts;
           setRescuedSouls(st.soulsCount);
           setTotalRescuedAllZones(st.totalSoulsCount);
           setScore(st.scoreCount);
           soundFX.playRescueSoul();
-          spawnParticles(soul.x, soul.y, '#fef08a', 8, '+1 ALMA');
+          spawnParticles(
+            soul.x,
+            soul.y,
+            hero.trailColor,
+            8,
+            hero.perks.soulScoreMultiplier > 1 ? `+1 ALMA (+${pts})` : '+1 ALMA'
+          );
         }
       }
 
@@ -1290,7 +1337,8 @@ export default function SonicCristaoGame({ onGameOver, highScore }: SonicCristao
         if (distBoss < 64 && boss.hitFlash === 0) {
           const playerAttacking = p.spinning || p.vy < -2 || p.vy > 1 || Math.abs(p.vx) > 9;
           if (playerAttacking) {
-            boss.hp -= 1;
+            const bossDmg = hero.perks.bossBonusDamage ? 2 : 1;
+            boss.hp = Math.max(0, boss.hp - bossDmg);
             boss.hitFlash = 38;
             // Rebote clássico do Sonic 2 ao acertar o chefe
             p.vy = -10.5;
@@ -1298,7 +1346,7 @@ export default function SonicCristaoGame({ onGameOver, highScore }: SonicCristao
             p.spinning = true;
             soundFX.playBossHit();
             setBossHpUI({ current: Math.max(0, boss.hp), max: boss.maxHp, name: zone.bossName });
-            spawnParticles(bCenterX, bCenterY, '#fef08a', 22, 'GOLPE DE LUZ!');
+            spawnParticles(bCenterX, bCenterY, hero.trailColor, 22, hero.bossHitCallout);
 
             if (boss.hp <= 0) {
               boss.defeated = true;
@@ -1659,116 +1707,11 @@ export default function SonicCristaoGame({ onGameOver, highScore }: SonicCristao
         }
       }
 
-      // 11. Personagem Principal: Avatar Inspirado em Jesus Cristo
+      // 11. Personagem Principal Bíblico Selecionado
       const px = p.x - camX;
       const py = p.y;
-
-      ctx.save();
-      if (p.invulnerableTimer > 0 && Math.floor(p.invulnerableTimer / 4) % 2 === 0) {
-        ctx.globalAlpha = 0.45;
-      }
-
-      // Escudo da Fé ativo
-      if (p.shield) {
-        ctx.save();
-        ctx.strokeStyle = 'rgba(56, 189, 248, 0.85)';
-        ctx.fillStyle = 'rgba(56, 189, 248, 0.18)';
-        ctx.lineWidth = 3;
-        ctx.beginPath();
-        ctx.arc(px + p.w / 2, py + p.h / 2, 38, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
-        ctx.restore();
-      }
-
-      if (p.spinning) {
-        // Modo Salto Giratório / Spin Dash de Luz Celestial (Esfera radiante com Cruz giratória)
-        const cx = px + p.w / 2;
-        const cy = py + p.h / 2 + 4;
-        const grad = ctx.createRadialGradient(cx, cy, 4, cx, cy, 30);
-        grad.addColorStop(0, '#ffffff');
-        grad.addColorStop(0.55, '#fef08a');
-        grad.addColorStop(1, '#f59e0b');
-        ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.arc(cx, cy, 26, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.translate(cx, cy);
-        ctx.rotate(st.timeFrames * 0.45 * p.facing);
-        ctx.strokeStyle = '#ffffff';
-        ctx.lineWidth = 4;
-        ctx.beginPath();
-        ctx.moveTo(-16, 0);
-        ctx.lineTo(16, 0);
-        ctx.moveTo(0, -16);
-        ctx.lineTo(0, 16);
-        ctx.stroke();
-      } else {
-        // Avatar de Jesus Cristo correndo/parado
-        const cx = px + p.w / 2;
-        const crouchOffset = p.crouching ? 12 : 0;
-
-        // Auréola Dourada Luminosa
-        ctx.strokeStyle = '#fde047';
-        ctx.lineWidth = 3.5;
-        ctx.shadowColor = '#facc15';
-        ctx.shadowBlur = 12;
-        ctx.beginPath();
-        ctx.ellipse(cx, py - 4 + crouchOffset, 15, 5, 0, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.shadowBlur = 0;
-
-        // Cabelos castanhos longos esvoaçando com a velocidade
-        const hairFlow = -p.facing * Math.min(12, Math.abs(p.vx) * 1.1);
-        ctx.fillStyle = '#5c2d16';
-        ctx.beginPath();
-        ctx.arc(cx - p.facing * 3 + hairFlow * 0.4, py + 12 + crouchOffset, 12, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Rosto sereno e barba
-        ctx.fillStyle = '#fed7aa';
-        ctx.beginPath();
-        ctx.arc(cx + p.facing * 2, py + 11 + crouchOffset, 10, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Barba
-        ctx.fillStyle = '#5c2d16';
-        ctx.beginPath();
-        ctx.arc(cx + p.facing * 3, py + 15 + crouchOffset, 8, 0.1, Math.PI - 0.1);
-        ctx.fill();
-
-        // Olho
-        ctx.fillStyle = '#1e293b';
-        ctx.fillRect(cx + p.facing * 6, py + 8 + crouchOffset, 2.5, 3.5);
-
-        // Túnica Branca Radiante
-        ctx.fillStyle = '#f8fafc';
-        ctx.beginPath();
-        ctx.moveTo(cx - 11, py + 21 + crouchOffset);
-        ctx.lineTo(cx + 11, py + 21 + crouchOffset);
-        ctx.lineTo(cx + 16, py + 48);
-        ctx.lineTo(cx - 16, py + 48);
-        ctx.closePath();
-        ctx.fill();
-
-        // Faixa Vermelha/Real Transversal no Manto
-        ctx.strokeStyle = '#dc2626';
-        ctx.lineWidth = 5;
-        ctx.beginPath();
-        ctx.moveTo(cx - 8 * p.facing, py + 22 + crouchOffset);
-        ctx.lineTo(cx + 10 * p.facing, py + 44);
-        ctx.stroke();
-
-        // Pés com sandálias em movimento de corrida estilo Sonic
-        const stride = Math.abs(p.vx) > 0.3 ? Math.sin(p.animFrame * 2.2) * 11 : 0;
-        ctx.fillStyle = '#92400e';
-        ctx.beginPath();
-        ctx.ellipse(cx + stride, py + 52, 8, 4.5, 0, 0, Math.PI * 2);
-        ctx.ellipse(cx - stride, py + 52, 8, 4.5, 0, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      ctx.restore();
+      const activeHero = getHeroById(selectedHeroRef.current);
+      drawHeroOnCanvas(ctx, activeHero, p, px, py, st.timeFrames);
 
       // 12. Partículas e Textos Flutuantes
       for (const pt of st.particles) {
@@ -1831,7 +1774,7 @@ export default function SonicCristaoGame({ onGameOver, highScore }: SonicCristao
 
   const startNewGame = (zoneIdx = 0) => {
     setCurrentZoneIdx(zoneIdx);
-    buildZoneLevel(zoneIdx, zoneIdx === 0);
+    buildZoneLevel(zoneIdx, true);
     setGameState('playing');
   };
 
@@ -1907,13 +1850,19 @@ export default function SonicCristaoGame({ onGameOver, highScore }: SonicCristao
                     </span>
                   </div>
 
-                  {/* VIDAS DE JESUS INTEGRADAS AO TOPO (LIVRE DA ÁREA DOS COMANDOS) */}
-                  <div className="flex items-center gap-1.5 bg-slate-950/75 backdrop-blur-md px-3 py-1.5 rounded-xl border border-amber-400/30">
-                    <div className="w-5 h-5 rounded-full bg-amber-400/20 border border-amber-300 flex items-center justify-center text-amber-300 font-black text-[10px]">
-                      ✝
-                    </div>
-                    <span className="text-[10px] font-black text-amber-300 uppercase leading-none">JESUS</span>
-                    <span className="text-xs font-black text-white leading-tight">× {lives}</span>
+                  {/* VIDAS DO PERSONAGEM BÍBLICO SELECIONADO */}
+                  <div
+                    className="flex items-center gap-2 bg-slate-950/75 backdrop-blur-md px-3 py-1 rounded-xl border"
+                    style={{ borderColor: `${selectedHero.accentHex}55` }}
+                  >
+                    <HeroPortraitSvg heroId={selectedHero.id} size={22} className="rounded-md shrink-0" />
+                    <span
+                      className="text-[11px] font-black uppercase leading-none"
+                      style={{ color: selectedHero.accentHex }}
+                    >
+                      {selectedHero.shortName}
+                    </span>
+                    <span className="text-xs font-black text-white leading-tight tabular-nums">× {lives}</span>
                   </div>
                 </div>
               </div>
@@ -2064,94 +2013,199 @@ export default function SonicCristaoGame({ onGameOver, highScore }: SonicCristao
             </>
           )}
 
-          {/* TELA INICIAL (MENU PRINCIPAL HORIZONTAL ESTILO SONIC 2) */}
+          {/* TELA INICIAL (MENU PRINCIPAL HORIZONTAL COM SELEÇÃO DOS 8 PERSONAGENS BÍBLICOS) */}
           {gameState === 'menu' && (
-            <div className="absolute inset-0 z-30 bg-gradient-to-br from-slate-950/95 via-indigo-950/90 to-slate-900/95 flex flex-col justify-between p-6 md:p-10">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <span className="text-xs font-bold uppercase tracking-widest text-amber-400">
-                    Plataforma Horizontal 16-Bit · Inspirado em Sonic 2
+            <div className="absolute inset-0 z-30 bg-gradient-to-br from-slate-950/96 via-indigo-950/92 to-slate-900/96 flex flex-col justify-between p-4 sm:p-6 md:p-7 overflow-y-auto">
+              {/* Cabeçalho enxuto */}
+              <div className="flex flex-wrap items-center justify-between gap-3 shrink-0 pb-2 border-b border-slate-800/80">
+                <div className="flex items-baseline gap-3">
+                  <h1 className="text-xl sm:text-2xl md:text-3xl font-black tracking-tight text-white leading-none">
+                    CORRIDA DA SALVAÇÃO
+                  </h1>
+                  <span className="hidden sm:inline text-xs font-bold text-amber-400">
+                    O Resgate das Almas · 16-Bit Horizontal
                   </span>
                 </div>
-                <div className="flex items-center gap-4 text-xs text-slate-300">
-                  <span>Recorde: <strong className="text-amber-400">{highScore.toLocaleString('pt-BR')} Pts</strong></span>
+                <div className="flex items-center gap-3 text-xs text-slate-300">
+                  <span className="tabular-nums">
+                    Recorde: <strong className="text-amber-400">{highScore.toLocaleString('pt-BR')} Pts</strong>
+                  </span>
                   <button
+                    type="button"
                     onClick={enterHorizontalFullscreen}
-                    className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 flex items-center gap-1.5 cursor-pointer"
+                    className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
                   >
-                    <Maximize2 size={13} /> Tela Horizontal Cheia
+                    <Maximize2 size={13} /> Tela Cheia
                   </button>
                 </div>
               </div>
 
-              <div className="grid md:grid-cols-12 gap-6 items-center my-auto">
-                <div className="md:col-span-7 space-y-4">
-                  <h1 className="text-3xl md:text-5xl font-black tracking-tight text-white leading-none">
-                    CORRIDA DA SALVAÇÃO
-                    <span className="block text-xl md:text-2xl text-amber-400 mt-1">
-                      O Resgate das Almas · Edição Horizontal
-                    </span>
-                  </h1>
-                  <p className="text-xs md:text-sm text-slate-300 leading-relaxed max-w-xl">
-                    Percorra as fases em alta velocidade com o avatar inspirado em Jesus Cristo! Em vez de argolas, resgate as <strong className="text-sky-300">pessoas pelo caminho</strong>, utilize molas, rampas e o <strong className="text-amber-300">Spin Dash de Luz</strong>, e derrote os <strong className="text-rose-400">chefes demônios</strong> ao final de cada zona!
-                  </p>
+              {/* Miolo Principal: Grade dos 8 Personagens (Esquerda) + Ficha & Iniciar (Direita) */}
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 md:gap-5 items-stretch my-auto py-3">
+                {/* Coluna Esquerda: Seleção do Personagem Bíblico + Escolha de Zona */}
+                <div className="lg:col-span-7 flex flex-col justify-between gap-3">
+                  <div>
+                    <div className="flex items-center justify-between mb-2">
+                      <h2 className="text-xs sm:text-sm font-black uppercase tracking-wider text-amber-300">
+                        Escolha seu Personagem Bíblico (8 Heróis da Fé)
+                      </h2>
+                      <span className="text-[11px] text-slate-400">
+                        Clique para selecionar
+                      </span>
+                    </div>
 
-                  {/* Seleção rápida da Zona Inicial */}
-                  <div className="grid grid-cols-3 gap-2.5 pt-1 max-w-xl">
-                    {ZONES.map((z, idx) => (
-                      <button
-                        key={z.id}
-                        onClick={() => startNewGame(idx)}
-                        className="p-3 rounded-xl bg-slate-900/90 hover:bg-indigo-950/80 border border-slate-700/80 hover:border-amber-400/60 text-left transition-all cursor-pointer group"
-                      >
-                        <p className="text-[10px] font-bold text-amber-400 uppercase">Zona {z.id}</p>
-                        <p className="text-xs font-black text-white truncate group-hover:text-amber-200">{z.name}</p>
-                        <p className="text-[10px] text-rose-400 truncate mt-0.5">Chefe: {z.bossName}</p>
-                      </button>
-                    ))}
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                      {BIBLICAL_HEROES.map((hero) => {
+                        const isSelected = hero.id === selectedHero.id;
+                        return (
+                          <button
+                            key={hero.id}
+                            type="button"
+                            onClick={() => selectHero(hero.id)}
+                            className={`relative flex flex-col items-center text-center p-2.5 rounded-xl border transition-all cursor-pointer ${
+                              isSelected
+                                ? 'bg-slate-800/95 shadow-lg scale-[1.02]'
+                                : 'bg-slate-900/75 border-slate-800 hover:border-slate-600 hover:bg-slate-800/60'
+                            }`}
+                            style={
+                              isSelected
+                                ? {
+                                    borderColor: hero.accentHex,
+                                    boxShadow: `0 0 0 1px ${hero.accentHex}66, 0 8px 20px -6px ${hero.accentHex}44`
+                                  }
+                                : undefined
+                            }
+                          >
+                            {isSelected && (
+                              <span
+                                className="absolute top-1.5 right-1.5 w-4 h-4 rounded-full flex items-center justify-center text-slate-950"
+                                style={{ backgroundColor: hero.accentHex }}
+                              >
+                                <Check size={11} strokeWidth={3} />
+                              </span>
+                            )}
+                            <HeroPortraitSvg heroId={hero.id} size={46} className="rounded-lg mb-1.5 shadow-md" />
+                            <span className="text-xs font-black text-white leading-tight truncate w-full">
+                              {hero.name}
+                            </span>
+                            <span className="text-[10px] text-slate-400 leading-tight truncate w-full mt-0.5">
+                              {hero.title}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-3 pt-2">
-                    <button
-                      onClick={() => startNewGame(0)}
-                      className="px-7 py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-black text-sm uppercase tracking-wider flex items-center gap-2 shadow-xl shadow-amber-500/25 cursor-pointer active:scale-95 transition-all"
-                    >
-                      <Play size={18} fill="currentColor" /> Iniciar Jornada (Ato 1)
-                    </button>
+                  {/* Seleção rápida da Zona Inicial */}
+                  <div>
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">
+                      Ou inicie direto em uma Zona com {selectedHero.shortName}:
+                    </p>
+                    <div className="grid grid-cols-3 gap-2">
+                      {ZONES.map((z, idx) => (
+                        <button
+                          key={z.id}
+                          type="button"
+                          onClick={() => startNewGame(idx)}
+                          className="p-2.5 rounded-xl bg-slate-900/85 hover:bg-indigo-950/80 border border-slate-700/80 hover:border-amber-400/60 text-left transition-all cursor-pointer group"
+                        >
+                          <p className="text-[10px] font-bold text-amber-400 uppercase">Zona {z.id}</p>
+                          <p className="text-xs font-black text-white truncate group-hover:text-amber-200">{z.name}</p>
+                          <p className="text-[10px] text-rose-400 truncate mt-0.5">Chefe: {z.bossName}</p>
+                        </button>
+                      ))}
+                    </div>
                   </div>
                 </div>
 
-                {/* Painel Explicativo das Mecânicas Sonic 2 Adaptadas */}
-                <div className="md:col-span-5 bg-slate-900/80 border border-slate-800 rounded-2xl p-5 space-y-3">
-                  <h3 className="text-xs font-black uppercase tracking-wider text-amber-400">
-                    Mecânicas Clássicas & Controles
-                  </h3>
-                  <div className="space-y-2.5 text-xs text-slate-300">
-                    <div className="flex items-start gap-2.5">
-                      <Users size={16} className="text-sky-400 shrink-0 mt-0.5" />
-                      <div>
-                        <strong className="text-white">Resgate de Pessoas (Substitui as Argolas):</strong> Colete pessoas ao longo das plataformas. Enquanto tiver pelo menos 1 pessoa resgatada com você, estará protegido da derrota!
+                {/* Coluna Direita: Detalhes Bíblicos do Personagem Selecionado + Botão Jogar */}
+                <div
+                  className="lg:col-span-5 bg-slate-900/90 border rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-3"
+                  style={{ borderColor: `${selectedHero.accentHex}55` }}
+                >
+                  <div className="space-y-3">
+                    {/* Identidade do Herói */}
+                    <div className="flex items-center gap-3.5">
+                      <HeroPortraitSvg heroId={selectedHero.id} size={64} className="rounded-xl shrink-0 shadow-lg" />
+                      <div className="min-w-0">
+                        <p
+                          className="text-[11px] font-bold uppercase tracking-wider"
+                          style={{ color: selectedHero.accentHex }}
+                        >
+                          {selectedHero.title}
+                        </p>
+                        <h3 className="text-xl sm:text-2xl font-black text-white leading-tight truncate">
+                          {selectedHero.name}
+                        </h3>
+                        <p className="text-[11px] text-slate-400 italic leading-snug mt-0.5">
+                          {selectedHero.verse}
+                        </p>
                       </div>
                     </div>
-                    <div className="flex items-start gap-2.5">
-                      <Zap size={16} className="text-amber-400 shrink-0 mt-0.5" />
+
+                    {/* Características Bíblicas e Habilidade */}
+                    <div className="space-y-2 text-xs border-t border-slate-800 pt-2.5">
                       <div>
-                        <strong className="text-white">Spin Dash de Luz (Investida Supersônica):</strong> Pressione <kbd className="px-1.5 py-0.5 bg-slate-800 rounded text-amber-300">Shift</kbd> ou <kbd className="px-1.5 py-0.5 bg-slate-800 rounded text-amber-300">↓ + Espaço</kbd> para disparar em velocidade máxima!
+                        <span className="font-bold text-slate-400 uppercase text-[10px] tracking-wider block">
+                          Características Bíblicas
+                        </span>
+                        <p className="text-slate-200 leading-relaxed mt-0.5">
+                          {selectedHero.biblicalTrait}
+                        </p>
+                      </div>
+                      <div className="bg-slate-950/70 rounded-xl p-2.5 border border-slate-800">
+                        <div className="flex items-center gap-1.5 font-black text-xs" style={{ color: selectedHero.accentHex }}>
+                          <Sparkles size={13} />
+                          <span>Dom Especial: {selectedHero.abilityName}</span>
+                        </div>
+                        <p className="text-[11px] text-slate-300 leading-snug mt-1">
+                          {selectedHero.abilityDesc}
+                        </p>
                       </div>
                     </div>
-                    <div className="flex items-start gap-2.5">
-                      <Flame size={16} className="text-rose-400 shrink-0 mt-0.5" />
-                      <div>
-                        <strong className="text-white">Chefes Demônios no Final da Fase:</strong> Salte girando em luz sobre o chefe demônio quando ele não estiver piscando para vencê-lo.
-                      </div>
+
+                    {/* Barras de Atributos */}
+                    <div className="space-y-1.5 pt-0.5">
+                      {[
+                        { label: 'Velocidade', val: selectedHero.stats.speed },
+                        { label: 'Salto', val: selectedHero.stats.jump },
+                        { label: 'Fé & Proteção', val: selectedHero.stats.faith }
+                      ].map((attr) => (
+                        <div key={attr.label} className="flex items-center gap-2.5 text-[11px]">
+                          <span className="w-24 text-slate-400 font-semibold">{attr.label}</span>
+                          <div className="flex-1 h-2 bg-slate-800 rounded-full overflow-hidden">
+                            <div
+                              className="h-full rounded-full transition-all duration-300"
+                              style={{
+                                width: `${(attr.val / 5) * 100}%`,
+                                backgroundColor: selectedHero.accentHex
+                              }}
+                            />
+                          </div>
+                          <span className="w-6 text-right font-mono font-bold text-slate-200 tabular-nums">
+                            {attr.val}/5
+                          </span>
+                        </div>
+                      ))}
                     </div>
                   </div>
+
+                  {/* Ação Principal */}
+                  <button
+                    type="button"
+                    onClick={() => startNewGame(0)}
+                    className="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-black text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-xl shadow-amber-500/20 cursor-pointer active:scale-[0.98] transition-all"
+                  >
+                    <Play size={17} fill="currentColor" /> Jogar com {selectedHero.name}
+                  </button>
                 </div>
               </div>
 
-              <div className="text-[11px] text-slate-400 flex items-center justify-between border-t border-slate-800/80 pt-3">
-                <span>Teclado: Setas ou WASD para Correr · Espaço para Saltar · Shift para Spin Dash</span>
-                <span>Formato Widescreen 16:9 Horizontal</span>
+              {/* Rodapé de Controles */}
+              <div className="text-[11px] text-slate-400 flex flex-wrap items-center justify-between gap-2 border-t border-slate-800/80 pt-2 shrink-0">
+                <span>Teclado: Setas ou WASD (Correr) · Espaço (Saltar) · Shift ou ↓+Espaço (Spin Dash)</span>
+                <span>Resgate pessoas pelo caminho e derrote os chefes demônios</span>
               </div>
             </div>
           )}
@@ -2159,9 +2213,12 @@ export default function SonicCristaoGame({ onGameOver, highScore }: SonicCristao
           {/* MODAL DE PAUSA */}
           {gameState === 'paused' && (
             <div className="absolute inset-0 z-30 bg-slate-950/85 backdrop-blur-md flex flex-col items-center justify-center p-6 text-center">
-              <h2 className="text-3xl font-black text-white mb-2">JOGO PAUSADO</h2>
-              <p className="text-xs text-slate-400 mb-6">Zona {currentZone.id}: {currentZone.name}</p>
-              <div className="flex items-center gap-3">
+              <HeroPortraitSvg heroId={selectedHero.id} size={56} className="rounded-xl mb-3 shadow-lg" />
+              <h2 className="text-3xl font-black text-white mb-1">JOGO PAUSADO</h2>
+              <p className="text-xs text-slate-300 mb-6">
+                {selectedHero.name} · Zona {currentZone.id}: {currentZone.name}
+              </p>
+              <div className="flex flex-wrap items-center justify-center gap-3">
                 <button
                   onClick={() => setGameState('playing')}
                   className="px-6 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs uppercase tracking-wider flex items-center gap-2 cursor-pointer"
@@ -2178,7 +2235,7 @@ export default function SonicCristaoGame({ onGameOver, highScore }: SonicCristao
                   onClick={() => setGameState('menu')}
                   className="px-5 py-3 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 font-bold text-xs uppercase tracking-wider cursor-pointer"
                 >
-                  Menu Inicial
+                  Trocar Personagem
                 </button>
               </div>
             </div>
@@ -2187,11 +2244,14 @@ export default function SonicCristaoGame({ onGameOver, highScore }: SonicCristao
           {/* TELA DE FASE CONCLUÍDA (ACT CLEAR TALLY ESTILO SONIC 2) */}
           {gameState === 'zone_clear' && (
             <div className="absolute inset-0 z-30 bg-slate-950/90 backdrop-blur-md flex flex-col items-center justify-center p-6 text-center">
-              <div className="w-14 h-14 rounded-2xl bg-amber-400/20 border border-amber-400/40 text-amber-300 flex items-center justify-center mb-3">
-                <CheckCircle2 size={30} />
+              <div className="mb-3 flex items-center gap-3">
+                <HeroPortraitSvg heroId={selectedHero.id} size={56} className="rounded-xl shadow-lg" />
+                <div className="w-12 h-12 rounded-2xl bg-amber-400/20 border border-amber-400/40 text-amber-300 flex items-center justify-center">
+                  <CheckCircle2 size={28} />
+                </div>
               </div>
               <h2 className="text-3xl md:text-4xl font-black text-white tracking-tight">
-                JESUS VENCEU O ATO {currentZone.id}!
+                {selectedHero.shortName.toUpperCase()} VENCEU O ATO {currentZone.id}!
               </h2>
               <p className="text-xs text-amber-300 font-bold uppercase tracking-widest mt-1 mb-6">
                 {currentZone.bossName} Foi Derrotado · {currentZone.name} Libertada
@@ -2199,16 +2259,20 @@ export default function SonicCristaoGame({ onGameOver, highScore }: SonicCristao
 
               <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 w-full max-w-md space-y-2.5 text-sm mb-6">
                 <div className="flex justify-between text-slate-300">
+                  <span>Personagem:</span>
+                  <strong className="text-white">{selectedHero.name}</strong>
+                </div>
+                <div className="flex justify-between text-slate-300">
                   <span>Pessoas Resgatadas no Ato:</span>
-                  <strong className="text-sky-400">{rescuedSouls} Almas</strong>
+                  <strong className="text-sky-400 tabular-nums">{rescuedSouls} Almas</strong>
                 </div>
                 <div className="flex justify-between text-slate-300">
                   <span>Bônus de Resgate:</span>
-                  <strong className="text-amber-400">+{(rescuedSouls * 100).toLocaleString('pt-BR')} Pts</strong>
+                  <strong className="text-amber-400 tabular-nums">+{(rescuedSouls * 100).toLocaleString('pt-BR')} Pts</strong>
                 </div>
                 <div className="flex justify-between text-slate-300 border-t border-slate-800 pt-2">
                   <span>Pontuação Total:</span>
-                  <strong className="text-emerald-400 text-base">{score.toLocaleString('pt-BR')} Pts</strong>
+                  <strong className="text-emerald-400 text-base tabular-nums">{score.toLocaleString('pt-BR')} Pts</strong>
                 </div>
               </div>
 

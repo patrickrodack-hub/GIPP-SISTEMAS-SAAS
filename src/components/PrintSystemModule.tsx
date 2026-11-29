@@ -17,6 +17,7 @@ import {
   RotateCcw,
   Check,
   Sparkles,
+  ShieldCheck,
 } from 'lucide-react';
 import { safeText } from '../utils/appFormatters';
 import {
@@ -29,6 +30,25 @@ import {
 import { PrintCertificateView, PrintCardView, PrintCarneView } from './print/PrintCertificates';
 import { PrintOfficialReportView } from './print/PrintOfficialReports';
 import { PrintModuleDocumentView } from './print/PrintModuleDocuments';
+import {
+  SeloOficialGipp,
+  SeloVisibilityContext,
+  usePrintSealOverride,
+} from './print/SeloOficialGipp';
+
+// Modos que já incluem o Selo Oficial GIPP embutido nativamente no layout
+const NATIVE_SEAL_MODES = new Set([
+  'livro_ata_registro',
+  'secretaria_livro_atas',
+  'pastor_ata',
+  'rel_ata_reuniao',
+  'rel_carta_desligamento_recomendacao',
+  'rel_carta_convite',
+  'recibo',
+  'dp_termo_voluntariado',
+  'dp_rescisao_trct',
+  'contrato_saas',
+]);
 
 const A4_PORTRAIT_PX = 794;
 const A4_LANDSCAPE_PX = 1123;
@@ -164,6 +184,7 @@ export const PrintSystem: React.FC<{
   contentScale = 100,
   orientation = 'portrait',
 }) => {
+  const [sealOverride] = usePrintSealOverride();
   if (!mode) return null;
 
   const modeStr = typeof mode === 'string' ? mode : '';
@@ -173,6 +194,10 @@ export const PrintSystem: React.FC<{
     modeStr === 'carteirinha_custom' ||
     modeStr === 'credenciais_lote' ||
     modeStr === 'carne_print';
+  const hasNativeSeal = isCert || NATIVE_SEAL_MODES.has(modeStr);
+  const defaultSealEnabled =
+    typeof data?.incluirSelo === 'boolean' ? data.incluirSelo : hasNativeSeal;
+  const effectiveSealEnabled = sealOverride !== null ? sealOverride : defaultSealEnabled;
 
   const theme = getPaletteTheme(palette);
   const scaleFactor = normalizeScaleFactor(contentScale);
@@ -181,17 +206,19 @@ export const PrintSystem: React.FC<{
   // Certificados possuem dimensões fixas A4 Paisagem 1123x794 sem margem externa
   if (isCert) {
     return (
-      <div
-        className="bg-white text-slate-900 print-block"
-        style={{
-          width: `${A4_LANDSCAPE_PX}px`,
-          minHeight: `${A4_PORTRAIT_PX}px`,
-          transform: scaleFactor !== 1 ? `scale(${scaleFactor})` : undefined,
-          transformOrigin: 'top left',
-        }}
-      >
-        <PrintCertificateView mode={modeStr} data={data} />
-      </div>
+      <SeloVisibilityContext.Provider value={effectiveSealEnabled}>
+        <div
+          className="bg-white text-slate-900 print-block"
+          style={{
+            width: `${A4_LANDSCAPE_PX}px`,
+            minHeight: `${A4_PORTRAIT_PX}px`,
+            transform: scaleFactor !== 1 ? `scale(${scaleFactor})` : undefined,
+            transformOrigin: 'top left',
+          }}
+        >
+          <PrintCertificateView mode={modeStr} data={data} />
+        </div>
+      </SeloVisibilityContext.Provider>
     );
   }
 
@@ -276,15 +303,28 @@ export const PrintSystem: React.FC<{
         paddingRight: isCardOrCarne ? '12px' : `${margins.right}mm`,
       }}
     >
-      <div
-        style={{
-          transform: scaleFactor !== 1 ? `scale(${scaleFactor})` : undefined,
-          transformOrigin: 'top left',
-          width: scaleFactor !== 1 ? `${(100 / scaleFactor).toFixed(2)}%` : '100%',
-        }}
-      >
-        {renderInnerContent()}
-      </div>
+      <SeloVisibilityContext.Provider value={effectiveSealEnabled}>
+        <div
+          style={{
+            transform: scaleFactor !== 1 ? `scale(${scaleFactor})` : undefined,
+            transformOrigin: 'top left',
+            width: scaleFactor !== 1 ? `${(100 / scaleFactor).toFixed(2)}%` : '100%',
+          }}
+        >
+          {renderInnerContent()}
+          {effectiveSealEnabled && !hasNativeSeal && !isCardOrCarne && (
+            <div className="mt-6 pt-3 border-t border-slate-200 flex justify-end avoid-break">
+              <SeloOficialGipp
+                igreja={data?.igreja}
+                tipoDocumento={MODE_LABELS[modeStr] || safeText(data?.titulo || 'Documento Oficial GIPP')}
+                titular={safeText(data?.membro?.nome || data?.colaborador?.nome || data?.titulo || '')}
+                protocolo={`GIPP-${(modeStr || 'DOC').replace(/[^a-z0-9]/gi, '').slice(0, 6).toUpperCase()}-${new Date().getFullYear()}`}
+                size="standard"
+              />
+            </div>
+          )}
+        </div>
+      </SeloVisibilityContext.Provider>
     </div>
   );
 };
@@ -327,8 +367,27 @@ export const DocumentPreviewModal: React.FC<{
   const [pdfSuccess, setPdfSuccess] = useState<boolean>(false);
   const [customMargins, setCustomMargins] = useState({ top: 15, bottom: 15, left: 15, right: 15 });
 
+  const [sealOverride, setSealOverride] = usePrintSealOverride();
+
   const modeStr = typeof mode === 'string' ? mode : '';
   const isCert = modeStr.startsWith('cert_');
+  const isCardOrCarne =
+    modeStr === 'carteirinha' ||
+    modeStr === 'carteirinha_custom' ||
+    modeStr === 'credenciais_lote' ||
+    modeStr === 'carne_print';
+  const hasNativeSeal = isCert || NATIVE_SEAL_MODES.has(modeStr);
+  const defaultSealEnabled =
+    typeof data?.incluirSelo === 'boolean' ? data.incluirSelo : hasNativeSeal;
+  const effectiveSealEnabled = sealOverride !== null ? sealOverride : defaultSealEnabled;
+
+  // Reinicia o override sempre que abrir um novo documento para respeitar a preferência padrão ou escolhida na tela anterior
+  useEffect(() => {
+    if (isOpen) {
+      setSealOverride(null);
+    }
+  }, [isOpen, mode, data, setSealOverride]);
+
   const docTitle =
     (mode === true || data?.tipo === 'Ponto' ? 'Folha de Registro de Ponto' : MODE_LABELS[modeStr]) ||
     safeText(data?.titulo || 'Documento Oficial GIPP');
@@ -678,8 +737,38 @@ export const DocumentPreviewModal: React.FC<{
           )}
         </div>
 
-        {/* Zoom de Pré-visualização + Guias de Página */}
+        {/* Selo Oficial GIPP (Com Selo / Sem Selo) + Zoom de Pré-visualização + Guias de Página */}
         <div className="flex items-center gap-2">
+          {!isCardOrCarne && (
+            <div
+              className="inline-flex items-center rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-0.5"
+              title="Escolha gerar este documento com ou sem o Selo Oficial GIPP"
+            >
+              <button
+                type="button"
+                onClick={() => setSealOverride(true)}
+                className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-bold cursor-pointer transition-colors ${
+                  effectiveSealEnabled
+                    ? 'bg-sky-600 text-white shadow-2xs'
+                    : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700'
+                }`}
+              >
+                <ShieldCheck size={12} /> Com Selo
+              </button>
+              <button
+                type="button"
+                onClick={() => setSealOverride(false)}
+                className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-bold cursor-pointer transition-colors ${
+                  !effectiveSealEnabled
+                    ? 'bg-slate-700 text-white shadow-2xs'
+                    : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700'
+                }`}
+              >
+                Sem Selo
+              </button>
+            </div>
+          )}
+
           {!isCert && (
             <button
               type="button"

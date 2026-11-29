@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { ChurchContext } from '../context/ChurchContext';
 import { playMenuSound, formatDateLocal, getTodayDate } from '../utils/sharedHelpers';
+import { SeloOficialGipp } from './print/SeloOficialGipp';
 
 // Seed data to make the app beautiful immediately if database is empty
 const INITIAL_LIVROS_SEED = [
@@ -163,6 +164,7 @@ export default function ModuleLivroAtas() {
   // Selected Book for virtualization
   const [selectedLivroId, setSelectedLivroId] = useState<string>('');
   const [virtualPage, setVirtualPage] = useState<number>(0);
+  const [incluirSeloLivro, setIncluirSeloLivro] = useState<boolean>(true);
 
   // Modals / Editors
   const [showBookModal, setShowBookModal] = useState(false);
@@ -1278,6 +1280,31 @@ Retorne o texto corrido direto, limpo, sem introduções ou observações, pront
                     ))}
                   </select>
 
+                  <div className="inline-flex items-center rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 p-0.5">
+                    <button
+                      type="button"
+                      onClick={() => setIncluirSeloLivro(true)}
+                      className={`px-3 py-2 rounded-lg text-[11px] font-bold flex items-center gap-1 cursor-pointer transition-colors ${
+                        incluirSeloLivro
+                          ? 'bg-sky-600 text-white shadow-2xs'
+                          : 'text-slate-600 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-slate-700'
+                      }`}
+                    >
+                      <ShieldCheck size={13} /> Com Selo
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setIncluirSeloLivro(false)}
+                      className={`px-3 py-2 rounded-lg text-[11px] font-bold cursor-pointer transition-colors ${
+                        !incluirSeloLivro
+                          ? 'bg-slate-700 text-white shadow-2xs'
+                          : 'text-slate-600 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-slate-700'
+                      }`}
+                    >
+                      Sem Selo
+                    </button>
+                  </div>
+
                   <button
                     onClick={makePrintable}
                     className="px-4 py-2.5 bg-slate-900 dark:bg-amber-600 hover:bg-slate-800 dark:hover:bg-amber-700 text-white font-semibold text-xs rounded-xl transition-colors shadow-xs flex items-center gap-1.5 cursor-pointer"
@@ -1442,22 +1469,38 @@ Retorne o texto corrido direto, limpo, sem introduções ou observações, pront
                               </div>
                             </div>
 
-                            {/* Tamper proof barcode / validate key */}
-                            <div className="pt-6 font-sans border-t border-slate-100 flex flex-col sm:flex-row justify-between items-center gap-4 text-slate-500 text-[9px] uppercase tracking-wide leading-none">
-                              <div className="flex items-center gap-2">
-                                <span className="p-2 bg-slate-100 rounded-lg text-slate-600 block">
-                                  <QrCode size={24} />
-                                </span>
-                                <div>
-                                  <p className="font-black text-slate-800">CÓDIGO DE AUTENTICIDADE ECLESIÁSTICA</p>
-                                  <p className="font-bold text-slate-400 mt-1">{activeBookRegistros[virtualPage].hash_validacao}</p>
+                            {/* Selo Oficial GIPP de Autenticação Eclesiástica (opcional: Com Selo / Sem Selo) */}
+                            {incluirSeloLivro && (
+                              <div className="pt-6 font-sans border-t border-slate-200 flex flex-col sm:flex-row justify-between items-center gap-4">
+                                <div className="space-y-1 text-left">
+                                  <div className="flex items-center gap-1.5 text-[10px] font-black uppercase text-emerald-700 tracking-wider">
+                                    <ShieldCheck size={14} className="text-emerald-600 shrink-0" />
+                                    <span>ASSENTAMENTO AUTENTICADO — SISTEMA GIPP</span>
+                                  </div>
+                                  <p className="text-[10px] text-slate-500 max-w-xs leading-relaxed">
+                                    Livro oficial registrado eletronicamente com código de verificação rastreável e QR Code de autenticidade.
+                                  </p>
                                 </div>
+                                <SeloOficialGipp
+                                  igreja={db.igreja}
+                                  tipoDocumento="Livro de Atas"
+                                  codigoSelo={activeBookRegistros[virtualPage].hash_validacao}
+                                  titular={activeBookRegistros[virtualPage].titulo}
+                                  responsavel={
+                                    activeBookRegistros[virtualPage].secretario ||
+                                    activeBookRegistros[virtualPage].moderador ||
+                                    db.igreja?.pastor_presidente ||
+                                    db.igreja?.pastor
+                                  }
+                                  cargoResponsavel="Secretário Executivo"
+                                  dataEmissao={activeBookRegistros[virtualPage].data_registro}
+                                  livro={selectedLivroData.numero || selectedLivroData.nome}
+                                  folha={String(activeBookRegistros[virtualPage].pagina_numero || '01')}
+                                  size="standard"
+                                  forceVisible
+                                />
                               </div>
-                              <div className="text-right flex items-center gap-1.5 text-[9px] font-bold text-slate-400 mt-2 sm:mt-0">
-                                <ShieldCheck size={14} className="text-emerald-600 shrink-0" />
-                                <span>DOCUMENTO COM ASSINATURA DIGITAL GIPP CERTIFICADA</span>
-                              </div>
-                            </div>
+                            )}
 
                           </div>
                         ) : null}

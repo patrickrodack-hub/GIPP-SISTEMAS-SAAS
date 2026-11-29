@@ -11,12 +11,14 @@ import {
   ChurchContext, Button, FormInput, FormSelect,
   getTodayDate, formatDateLocal, copyToClipboard
 } from '../App';
+import { SeloOficialGipp } from './print/SeloOficialGipp';
 
 export const ModuleCertificados = () => {
     const { db, setPrintMode, setPrintData, setPreviewOpen, dbFirestore, appId, addToast, logAction } = useContext(ChurchContext); 
     const [selectedType, setSelectedType] = useState<string | null>('cert_batismo');
     const [viewTab, setViewTab] = useState<'emitir' | 'historico'>('emitir');
     const [searchTerm, setSearchTerm] = useState('');
+    const [incluirSeloOficial, setIncluirSeloOficial] = useState<boolean>(true);
     
     // Estado consolidado para os dados do certificado
     const [certData, setCertData] = useState({
@@ -141,6 +143,7 @@ export const ModuleCertificados = () => {
                 pastor: certData.pastor_oficiante?.trim() || db.igreja?.pastor || 'Pastor Presidente'
             }, 
             membro: effectiveMembro, 
+            incluirSelo: incluirSeloOficial,
             extra: {
                 titular: titularNome,
                 cargo: certData.cargo || 'Obreiro(a)',
@@ -740,17 +743,66 @@ export const ModuleCertificados = () => {
                                         </div>
                                     )}
 
-                                    {/* Digital Authenticity Explanation Banner */}
-                                    <div className="bg-slate-50/80 dark:bg-slate-800/60 p-4 rounded-xl border border-slate-200/80 dark:border-slate-700/80 flex items-center gap-3.5 text-xs">
-                                        <div className="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 border border-indigo-200/70 dark:border-indigo-800/60 flex items-center justify-center shrink-0">
-                                            <ShieldCheck size={20} />
+                                    {/* Opção Com Selo / Sem Selo + Pré-visualização ao vivo do Selo Oficial GIPP */}
+                                    <div className="bg-slate-50/90 dark:bg-slate-800/60 p-4 rounded-xl border border-slate-200/80 dark:border-slate-700/80 flex flex-col xl:flex-row items-center justify-between gap-4 text-xs">
+                                        <div className="flex items-start gap-3 min-w-0 flex-1">
+                                            <div className={`w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 transition-colors ${incluirSeloOficial ? 'bg-sky-50 dark:bg-sky-950/50 text-sky-600 dark:text-sky-400 border-sky-200/70 dark:border-sky-800/60' : 'bg-slate-100 dark:bg-slate-800 text-slate-400 border-slate-200 dark:border-slate-700'}`}>
+                                                <ShieldCheck size={20} />
+                                            </div>
+                                            <div className="space-y-2">
+                                                <div>
+                                                    <strong className="text-slate-900 dark:text-slate-100 block font-bold">
+                                                        {incluirSeloOficial ? 'Gerar com Selo Oficial GIPP' : 'Gerar sem o Selo Oficial GIPP'}
+                                                    </strong>
+                                                    <span className="text-slate-500 dark:text-slate-400 text-[11px] leading-relaxed block mt-0.5">
+                                                        {incluirSeloOficial
+                                                            ? 'O certificado será emitido com o Selo Oficial GIPP (faixa holográfica, QR Code rastreável e código único de autenticidade).'
+                                                            : 'O certificado será emitido em layout limpo, apenas com as assinaturas oficiais e sem o bloco do selo cartorário.'}
+                                                    </span>
+                                                </div>
+                                                <div className="inline-flex items-center rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-0.5">
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => setIncluirSeloOficial(true)}
+                                                        className={`px-3 py-1 rounded-md text-[11px] font-bold flex items-center gap-1.5 cursor-pointer transition-colors ${
+                                                            incluirSeloOficial
+                                                                ? 'bg-sky-600 text-white shadow-2xs'
+                                                                : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+                                                        }`}
+                                                    >
+                                                        <ShieldCheck size={12} /> Com Selo Oficial
+                                                    </button>
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => setIncluirSeloOficial(false)}
+                                                        className={`px-3 py-1 rounded-md text-[11px] font-bold cursor-pointer transition-colors ${
+                                                            !incluirSeloOficial
+                                                                ? 'bg-slate-700 text-white shadow-2xs'
+                                                                : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+                                                        }`}
+                                                    >
+                                                        Sem Selo
+                                                    </button>
+                                                </div>
+                                            </div>
                                         </div>
-                                        <div>
-                                            <strong className="text-slate-900 dark:text-slate-100 block font-semibold">Selo de Autenticidade Criptográfica</strong>
-                                            <span className="text-slate-500 dark:text-slate-400 text-[11px] leading-relaxed">
-                                                O documento é gerado em alta definição com QR Code dinâmico rastreável e código alfanumérico único para conferência pública.
-                                            </span>
-                                        </div>
+                                        {incluirSeloOficial && (
+                                            <div className="shrink-0 overflow-x-auto max-w-full">
+                                                <SeloOficialGipp
+                                                    igreja={db.igreja}
+                                                    tipoDocumento={certTypes.find(c => c.id === selectedType)?.label || 'Certificado Oficial'}
+                                                    titular={certData.nome_titular || certData.nome_crianca || certData.nome_noivo || 'Titular do Certificado'}
+                                                    responsavel={certData.pastor_oficiante || db.igreja?.pastor_presidente || db.igreja?.pastor}
+                                                    cargoResponsavel="Pastor / Secretaria"
+                                                    dataEmissao={certData.data_evento}
+                                                    livro={certData.livro}
+                                                    folha={certData.folha}
+                                                    termo={certData.termo}
+                                                    size="compact"
+                                                    forceVisible
+                                                />
+                                            </div>
+                                        )}
                                     </div>
                                 </div>
 

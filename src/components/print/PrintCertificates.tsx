@@ -1,6 +1,7 @@
 import React from 'react';
 import { safeText } from '../../utils/appFormatters';
 import { formatBRL, formatDateBR, formatDataExtensoBR, QrCodeImg } from './printConfig';
+import { SeloOficialGipp } from './SeloOficialGipp';
 
 interface CertTheme {
   accent: string;
@@ -184,15 +185,26 @@ export const PrintCertificateView: React.FC<{ mode: string; data: any }> = ({ mo
           </tbody>
         </table>
 
-        <div className="grid grid-cols-2 gap-16 pt-8 mt-auto">
-          <div className="text-center border-t border-slate-800 pt-2">
-            <p className="text-xs font-bold uppercase">{safeText(igreja.pastor_presidente || igreja.pastor || 'Pastor Presidente')}</p>
-            <p className="text-[10px] text-slate-500 uppercase">Diretor Geral / Pastor Presidente</p>
+        <div className="flex items-end justify-between gap-6 pt-6 mt-auto">
+          <div className="flex-1 grid grid-cols-2 gap-10 pb-2">
+            <div className="text-center border-t border-slate-800 pt-2">
+              <p className="text-xs font-bold uppercase">{safeText(igreja.pastor_presidente || igreja.pastor || 'Pastor Presidente')}</p>
+              <p className="text-[10px] text-slate-500 uppercase">Diretor Geral / Pastor Presidente</p>
+            </div>
+            <div className="text-center border-t border-slate-800 pt-2">
+              <p className="text-xs font-bold uppercase">Secretaria Acadêmica GIPP</p>
+              <p className="text-[10px] text-slate-500 uppercase">Emitido em {formatDataExtensoBR()}</p>
+            </div>
           </div>
-          <div className="text-center border-t border-slate-800 pt-2">
-            <p className="text-xs font-bold uppercase">Secretaria Acadêmica GIPP</p>
-            <p className="text-[10px] text-slate-500 uppercase">Emitido em {formatDataExtensoBR()}</p>
-          </div>
+          <SeloOficialGipp
+            igreja={igreja}
+            tipoDocumento="Histórico Escolar"
+            titular={safeText(membro.nome || 'Aluno')}
+            responsavel={safeText(igreja.pastor_presidente || igreja.pastor || 'Secretaria Acadêmica')}
+            cargoResponsavel="Secretaria Acadêmica"
+            protocolo={`HIST-${safeText(membro.id || '001').slice(-6).toUpperCase()}`}
+            size="compact"
+          />
         </div>
       </div>
     );
@@ -511,32 +523,10 @@ export const PrintCertificateView: React.FC<{ mode: string; data: any }> = ({ mo
             </div>
           </div>
 
-          {/* Bottom Signatures + Seal + QR Authenticity */}
+          {/* Bottom Signatures + Selo Oficial GIPP */}
           <div className="relative z-10 flex items-end justify-between gap-6 pt-2">
-            {/* Left Registry / QR Block */}
-            <div className="flex items-center gap-3 min-w-[220px]">
-              <div className="p-1 bg-white border border-slate-300 rounded">
-                <QrCodeImg
-                  value={`GIPP-CERT|${docHash}|${titular}|${mode}|${dataExtenso}`}
-                  size={66}
-                />
-              </div>
-              <div className="text-left text-[9.5px] text-slate-600 leading-snug">
-                <p className="font-extrabold uppercase tracking-wider text-slate-800">Registro Oficial</p>
-                <p className="font-mono font-bold text-[10px]" style={{ color: theme.accent }}>
-                  {docHash}
-                </p>
-                {(livro || folha || termo) && (
-                  <p className="font-semibold text-slate-700 mt-0.5">
-                    {livro ? `Liv: ${livro}` : ''} {folha ? `• Fl: ${folha}` : ''} {termo ? `• Termo: ${termo}` : ''}
-                  </p>
-                )}
-                <p className="text-[8.5px] text-slate-500 mt-0.5">Motor de Impressão GIPP</p>
-              </div>
-            </div>
-
             {/* Signatures */}
-            <div className="flex-1 grid grid-cols-2 gap-12 px-4">
+            <div className="flex-1 grid grid-cols-2 gap-10 pr-2 pb-1">
               <div className="text-center">
                 <p className="text-[10px] text-slate-500 mb-7">
                   {cidadeUf}, {dataExtenso}
@@ -563,20 +553,21 @@ export const PrintCertificateView: React.FC<{ mode: string; data: any }> = ({ mo
               </div>
             </div>
 
-            {/* Golden Seal Emblem */}
-            <div className="shrink-0 flex flex-col items-center">
-              <div
-                className="w-20 h-20 rounded-full flex flex-col items-center justify-center text-center shadow-sm"
-                style={{
-                  border: `3px double ${theme.gold}`,
-                  background: 'radial-gradient(circle, #fef3c7 0%, #f59e0b 85%, #b45309 100%)',
-                  color: '#451a03',
-                }}
-              >
-                <span className="text-[8px] font-black uppercase tracking-widest leading-none">SELO</span>
-                <span className="text-[12px] font-black font-serif leading-tight mt-0.5">OFICIAL</span>
-                <span className="text-[7.5px] font-extrabold uppercase tracking-wider leading-none mt-0.5">GIPP</span>
-              </div>
+            {/* Selo Oficial GIPP (Padrão Cartorário com QR Code e Faixa Holográfica) */}
+            <div className="shrink-0">
+              <SeloOficialGipp
+                igreja={igreja}
+                tipoDocumento={theme.title.replace('CERTIFICADO DE ', 'Cert. ').replace('CERTIFICADO DA ', 'Cert. ')}
+                codigoSelo={docHash}
+                titular={titular}
+                responsavel={pastor}
+                cargoResponsavel="Pastor / Secretaria"
+                dataEmissao={extra.data_evento || data?.dataConsagracao}
+                livro={livro}
+                folha={folha}
+                termo={termo}
+                size="compact"
+              />
             </div>
           </div>
         </div>

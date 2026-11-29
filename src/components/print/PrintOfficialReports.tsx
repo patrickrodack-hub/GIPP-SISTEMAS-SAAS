@@ -9,6 +9,7 @@ import {
   formatDataExtensoBR,
   QrCodeImg,
 } from './printConfig';
+import { SeloOficialGipp } from './SeloOficialGipp';
 
 const MESES_PT = [
   'Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho',
@@ -645,6 +646,16 @@ export const PrintOfficialReportView: React.FC<{
           <p>Fraternalmente em Cristo Jesus,</p>
         </div>
 
+        <div className="mt-6 flex justify-end avoid-break">
+          <SeloOficialGipp
+            igreja={igreja}
+            tipoDocumento="Carta Convite Oficial"
+            titular={safeText(cfg.igreja_convidada || 'Igreja Coirmã')}
+            protocolo={`CNV-${new Date().getFullYear()}`}
+            size="compact"
+          />
+        </div>
+
         <PrintFooter igreja={igreja} showSignatures leftRole="Pastor Presidente" rightRole="Secretaria / Coordenação" />
       </div>
     );
@@ -866,9 +877,18 @@ export const PrintOfficialReportView: React.FC<{
           {safeText(cfg.texto_ata || 'Nenhum texto de ata foi informado.')}
         </div>
 
-        <p className="font-serif text-xs text-right mt-8 text-slate-600">
-          {safeText(igreja.cidade || 'Brasil')}, {formatDataExtensoBR()}.
-        </p>
+        <div className="mt-6 flex flex-wrap items-end justify-between gap-4 avoid-break">
+          <SeloOficialGipp
+            igreja={igreja}
+            tipoDocumento="Ata Oficial de Reunião"
+            protocolo={`ATA-REU-${new Date().getFullYear()}`}
+            cargoResponsavel="1º Secretário(a)"
+            size="standard"
+          />
+          <p className="font-serif text-xs text-right text-slate-600">
+            {safeText(igreja.cidade || 'Brasil')}, {formatDataExtensoBR()}.
+          </p>
+        </div>
 
         <PrintFooter igreja={igreja} showSignatures leftRole="Pastor Presidente" rightRole="1º Secretário(a)" />
       </div>
@@ -1037,18 +1057,21 @@ export const PrintOfficialReportView: React.FC<{
           {safeText(cfg.texto_carta || 'Texto oficial da carta.')}
         </div>
 
-        <div className="mt-6 flex items-center justify-between border-t border-slate-200 pt-4">
-          <div className="flex items-center gap-3">
-            <QrCodeImg value={`GIPP-CARTA|${docHash}|${safeText(membro.nome)}`} size={58} />
-            <div className="text-[9.5px] text-slate-600">
-              <p className="font-bold uppercase text-slate-800">Autenticação da Secretaria</p>
-              <p className="font-mono">{docHash}</p>
-              <p>Válida por 30 dias a partir da emissão</p>
-            </div>
+        <div className="mt-6 flex flex-wrap items-end justify-between gap-4 border-t border-slate-200 pt-4 avoid-break">
+          <SeloOficialGipp
+            igreja={igreja}
+            tipoDocumento={isRec ? 'Carta de Recomendação' : 'Carta de Desligamento'}
+            codigoSelo={docHash}
+            titular={safeText(membro.nome || 'Membro')}
+            cargoResponsavel="Secretaria Geral"
+            size="standard"
+          />
+          <div className="text-right">
+            <p className="font-serif text-xs text-slate-700">
+              {safeText(igreja.cidade || 'Brasil')}, {formatDataExtensoBR()}.
+            </p>
+            <p className="text-[9.5px] text-slate-500 mt-1">Válida por 30 dias a partir da emissão</p>
           </div>
-          <p className="font-serif text-xs text-slate-700">
-            {safeText(igreja.cidade || 'Brasil')}, {formatDataExtensoBR()}.
-          </p>
         </div>
 
         <PrintFooter igreja={igreja} docHash={docHash} showSignatures leftRole="Pastor Presidente" rightRole="Secretaria Geral" />

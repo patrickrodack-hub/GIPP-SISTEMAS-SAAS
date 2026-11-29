@@ -16,6 +16,7 @@ import {
 } from '../App';
 
 import { COURSES_METADATA } from './ModuleCoursesData';
+import { SeloOficialGipp } from './print/SeloOficialGipp';
 
 export default function ModuleGestaoCursos() {
   const { db, user, dbFirestore, appId, addToast, setPrintMode, setPrintData, setPreviewOpen } = useContext(ChurchContext);
@@ -23,6 +24,7 @@ export default function ModuleGestaoCursos() {
   const [search, setSearch] = useState('');
   const [selectedCourse, setSelectedCourse] = useState('todos');
   const [selectedStatus, setSelectedStatus] = useState('todos'); // todos, ativos, pausados, concluidos
+  const [incluirSeloCertEad, setIncluirSeloCertEad] = useState<boolean>(true);
   
   // Modals management
   const [incentiveModal, setIncentiveModal] = useState<any>(null); // student data
@@ -834,30 +836,36 @@ export default function ModuleGestaoCursos() {
                   </p>
                 </div>
 
-                {/* Signatures */}
-                <div className="flex justify-around items-end w-full mt-10 text-center gap-6">
-                  <div className="flex flex-col items-center w-1/3">
-                    <div className="w-32 h-[1px] bg-slate-300 mb-1" />
-                    <p className="text-[10px] font-black text-slate-800">Direção Acadêmica</p>
-                    <p className="text-[8px] text-slate-400 uppercase">Coord. Geral EBD</p>
-                  </div>
-                  
-                  <div className="flex items-center justify-center pb-2">
-                    <div className="w-12 h-12 border-2 border-double border-amber-600 rounded-full flex items-center justify-center text-amber-600 text-[10px] font-black tracking-widest uppercase scale-110">
-                      SELO
+                {/* Signatures + Selo Oficial GIPP */}
+                <div className="flex flex-wrap justify-between items-end w-full mt-8 text-center gap-4">
+                  <div className="flex-1 grid grid-cols-2 gap-6 pb-2">
+                    <div className="flex flex-col items-center">
+                      <div className="w-full max-w-[140px] h-[1px] bg-slate-400 mb-1" />
+                      <p className="text-[10px] font-black text-slate-800">Direção Acadêmica</p>
+                      <p className="text-[8px] text-slate-400 uppercase">Coord. Geral EBD</p>
+                    </div>
+
+                    <div className="flex flex-col items-center">
+                      <div className="w-full max-w-[140px] h-[1px] bg-slate-400 mb-1" />
+                      <p className="text-[10px] font-black text-slate-800">{db.igreja?.pastor || "Pastor Presidente"}</p>
+                      <p className="text-[8px] text-slate-400 uppercase">Pastor Presidente</p>
                     </div>
                   </div>
 
-                  <div className="flex flex-col items-center w-1/3">
-                    <div className="w-32 h-[1px] bg-slate-300 mb-1" />
-                    <p className="text-[10px] font-black text-slate-800">{db.igreja?.pastor || "Pastor Presidente"}</p>
-                    <p className="text-[8px] text-slate-400 uppercase">Pastor Presidente</p>
-                  </div>
-                </div>
-
-                {/* Footer */}
-                <div className="absolute bottom-3 text-[8px] text-slate-400 tracking-wider">
-                  ID do Registro: SYS-{certificateModal.student.id.substring(0,6).toUpperCase()}-{certificateModal.course.id.substring(0,4).toUpperCase()}
+                  {incluirSeloCertEad && (
+                    <div className="shrink-0">
+                      <SeloOficialGipp
+                        igreja={db.igreja}
+                        tipoDocumento="Certificado EAD"
+                        codigoSelo={`SYS-${certificateModal.student.id.substring(0, 6).toUpperCase()}-${certificateModal.course.id.substring(0, 4).toUpperCase()}`}
+                        titular={certificateModal.student.nome}
+                        responsavel={db.igreja?.pastor || 'Direção Acadêmica'}
+                        cargoResponsavel="Coord. Geral EBD"
+                        size="compact"
+                        forceVisible
+                      />
+                    </div>
+                  )}
                 </div>
 
               </div>
@@ -869,25 +877,51 @@ export default function ModuleGestaoCursos() {
             </div>
 
             {/* Modal Actions Footer */}
-            <div className="px-6 py-4 border-t border-slate-200/80 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/90 flex flex-wrap justify-end gap-3 print:hidden shrink-0">
-              <Button onClick={() => setCertificateModal(null)} variant="ghost" className="border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 cursor-pointer px-5">Fechar</Button>
-              <Button 
-                onClick={handlePrintCertificate}
-                variant="secondary"
-                className="gap-1.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 cursor-pointer text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 px-5"
-              >
-                <Printer size={15} /> Imprimir A4
-              </Button>
-              <Button 
-                onClick={async () => {
-                  playMenuSound();
-                  await handleSendCertificateEmail(certificateModal.student, certificateModal.course);
-                }}
-                variant="success"
-                className="gap-1.5 bg-emerald-600 hover:bg-emerald-700 shadow-xs cursor-pointer text-white px-5"
-              >
-                <Send size={15} /> Enviar p/ Webmail
-              </Button>
+            <div className="px-6 py-4 border-t border-slate-200/80 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/90 flex flex-wrap justify-between items-center gap-3 print:hidden shrink-0">
+              <div className="inline-flex items-center rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-0.5">
+                <button
+                  type="button"
+                  onClick={() => setIncluirSeloCertEad(true)}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-colors ${
+                    incluirSeloCertEad
+                      ? 'bg-sky-600 text-white shadow-2xs'
+                      : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700'
+                  }`}
+                >
+                  <Shield size={13} /> Com Selo
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setIncluirSeloCertEad(false)}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition-colors ${
+                    !incluirSeloCertEad
+                      ? 'bg-slate-700 text-white shadow-2xs'
+                      : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700'
+                  }`}
+                >
+                  Sem Selo
+                </button>
+              </div>
+              <div className="flex flex-wrap justify-end gap-3">
+                <Button onClick={() => setCertificateModal(null)} variant="ghost" className="border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 cursor-pointer px-5">Fechar</Button>
+                <Button 
+                  onClick={handlePrintCertificate}
+                  variant="secondary"
+                  className="gap-1.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 cursor-pointer text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 px-5"
+                >
+                  <Printer size={15} /> Imprimir A4
+                </Button>
+                <Button 
+                  onClick={async () => {
+                    playMenuSound();
+                    await handleSendCertificateEmail(certificateModal.student, certificateModal.course);
+                  }}
+                  variant="success"
+                  className="gap-1.5 bg-emerald-600 hover:bg-emerald-700 shadow-xs cursor-pointer text-white px-5"
+                >
+                  <Send size={15} /> Enviar p/ Webmail
+                </Button>
+              </div>
             </div>
 
           </div>
