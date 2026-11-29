@@ -14,6 +14,8 @@ import {
   MoreHorizontal,
   Folder,
   FolderOpen,
+  FolderPlus,
+  FolderInput,
   Tag,
   Plus,
   X,
@@ -27,14 +29,17 @@ import {
   Columns,
   Rows,
   Maximize2,
+  Minimize2,
   UserCheck,
-  Clock,
   FileText,
-  Sparkles,
   RefreshCw,
   ShieldCheck,
-  ExternalLink,
-  Upload,
+  Pencil,
+  Calendar,
+  ArrowUp,
+  ArrowDown,
+  GripVertical,
+  RotateCcw,
 } from 'lucide-react';
 import { ChurchContext } from '../context/ChurchContext';
 
@@ -144,6 +149,13 @@ interface SharedEmailModuleProps {
   isAdmin?: boolean;
 }
 
+interface EmailFolderItem {
+  id: string;
+  label: string;
+  color: string;
+  isCustom?: boolean;
+}
+
 interface NormalizedEmail {
   id: string;
   raw: any;
@@ -156,6 +168,8 @@ interface NormalizedEmail {
   recipientName: string;
   recipientEmail: string;
   timestamp: string;
+  parsedTime: number;
+  isoDateOnly: string;
   formattedDate: string;
   isRead: boolean;
   isStarred: boolean;
@@ -170,19 +184,30 @@ interface NormalizedEmail {
 }
 
 const EMAIL_TAGS = [
-  { id: 'importante', label: 'Importante', color: '#e11d48', bg: 'bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-500/30', dot: 'text-rose-600' },
-  { id: 'ministerial', label: 'Ministerial / Pastoral', color: '#f97316', bg: 'bg-orange-500/15 text-orange-700 dark:text-orange-300 border-orange-500/30', dot: 'text-orange-500' },
-  { id: 'pessoal', label: 'Pessoal / Membro', color: '#16a34a', bg: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30', dot: 'text-emerald-600' },
-  { id: 'tarefa', label: 'Ação / Pendência', color: '#2563eb', bg: 'bg-blue-500/15 text-blue-700 dark:text-blue-300 border-blue-500/30', dot: 'text-blue-600' },
-  { id: 'depois', label: 'Para Depois', color: '#9333ea', bg: 'bg-purple-500/15 text-purple-700 dark:text-purple-300 border-purple-500/30', dot: 'text-purple-600' },
+  { id: 'importante', label: 'Importante', color: '#e11d48', bg: 'bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-500/30' },
+  { id: 'ministerial', label: 'Ministerial / Pastoral', color: '#f97316', bg: 'bg-orange-500/15 text-orange-700 dark:text-orange-300 border-orange-500/30' },
+  { id: 'pessoal', label: 'Pessoal / Membro', color: '#16a34a', bg: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30' },
+  { id: 'tarefa', label: 'Ação / Pendência', color: '#2563eb', bg: 'bg-blue-500/15 text-blue-700 dark:text-blue-300 border-blue-500/30' },
+  { id: 'depois', label: 'Para Depois', color: '#9333ea', bg: 'bg-purple-500/15 text-purple-700 dark:text-purple-300 border-purple-500/30' },
 ];
 
-const SUBFOLDERS = [
-  { id: 'comunicados', label: 'COMUNICADOS OFICIAIS' },
-  { id: 'financeiro', label: 'FINANCEIRO & TESOURARIA' },
-  { id: 'secretaria', label: 'SECRETARIA & ATAS' },
-  { id: 'ministerios', label: 'MINISTÉRIOS & ESCALAS' },
-  { id: 'ensino', label: 'ENSINO, EBD & CURSOS' },
+const DEFAULT_SUBFOLDERS: EmailFolderItem[] = [
+  { id: 'comunicados', label: 'COMUNICADOS OFICIAIS', color: '#f59e0b' },
+  { id: 'financeiro', label: 'FINANCEIRO & TESOURARIA', color: '#10b981' },
+  { id: 'secretaria', label: 'SECRETARIA & ATAS', color: '#2563eb' },
+  { id: 'ministerios', label: 'MINISTÉRIOS & ESCALAS', color: '#8b5cf6' },
+  { id: 'ensino', label: 'ENSINO, EBD & CURSOS', color: '#f97316' },
+];
+
+const FOLDER_COLOR_PALETTE = [
+  { label: 'Âmbar', value: '#f59e0b' },
+  { label: 'Azul', value: '#2563eb' },
+  { label: 'Esmeralda', value: '#10b981' },
+  { label: 'Roxo', value: '#8b5cf6' },
+  { label: 'Laranja', value: '#f97316' },
+  { label: 'Rosa', value: '#e11d48' },
+  { label: 'Ciano', value: '#06b6d4' },
+  { label: 'Grafite', value: '#64748b' },
 ];
 
 const slugifyEmailHandle = (name: string, domain = 'igreja.gipp.org.br'): string => {
@@ -214,13 +239,35 @@ const detectEmailSubfolder = (subject: string, body: string, sender: string): st
   return 'comunicados';
 };
 
+const parseEmailTimestamp = (rawDate?: string): Date => {
+  if (!rawDate) return new Date();
+  const direct = new Date(rawDate);
+  if (!isNaN(direct.getTime())) return direct;
+  // Suporte ao formato brasileiro DD/MM/YYYY ou DD/MM/YYYY, HH:mm
+  const brMatch = String(rawDate).match(/^(\d{2})\/(\d{2})\/(\d{4})(?:[,\s]+(\d{2}):(\d{2}))?/);
+  if (brMatch) {
+    const [, dd, mm, yyyy, hh = '00', min = '00'] = brMatch;
+    const parsed = new Date(Number(yyyy), Number(mm) - 1, Number(dd), Number(hh), Number(min));
+    if (!isNaN(parsed.getTime())) return parsed;
+  }
+  return new Date(0);
+};
+
+const toLocalIsoDate = (d: Date): string => {
+  if (isNaN(d.getTime()) || d.getTime() === 0) return '';
+  const yyyy = d.getFullYear();
+  const mm = String(d.getMonth() + 1).padStart(2, '0');
+  const dd = String(d.getDate()).padStart(2, '0');
+  return `${yyyy}-${mm}-${dd}`;
+};
+
 const formatOutlookDate = (rawDate?: string): string => {
   if (!rawDate) {
     const now = new Date();
     return `${now.toLocaleDateString('pt-BR')}, ${now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}`;
   }
-  const d = new Date(rawDate);
-  if (isNaN(d.getTime())) return String(rawDate);
+  const d = parseEmailTimestamp(rawDate);
+  if (isNaN(d.getTime()) || d.getTime() === 0) return String(rawDate);
   return `${d.toLocaleDateString('pt-BR')}, ${d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}`;
 };
 
@@ -228,6 +275,8 @@ export const SharedEmailModule: React.FC<SharedEmailModuleProps> = ({ user, isAd
   const ctx = useContext(ChurchContext);
   const rawEmails: any[] = Array.isArray(ctx?.db?.emails) ? ctx.db.emails : [];
   const igrejaNome = ctx?.db?.igreja?.nome || 'Igreja Evangélica';
+  const foldersStorageKey = `gipp_email_folders_${ctx?.appId || 'default'}`;
+
   const churchDomain = useMemo(() => {
     const slug = igrejaNome
       .normalize('NFD')
@@ -244,24 +293,63 @@ export const SharedEmailModule: React.FC<SharedEmailModuleProps> = ({ user, isAd
     return slugifyEmailHandle(baseName, churchDomain);
   }, [user, isAdmin, churchDomain]);
 
+  // Pastas dinâmicas (Adicionar, Editar, Excluir) persistidas no navegador
+  const [folders, setFolders] = useState<EmailFolderItem[]>(() => {
+    try {
+      const saved = localStorage.getItem(foldersStorageKey);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      }
+    } catch {
+      // ignora erro de leitura do localStorage
+    }
+    return DEFAULT_SUBFOLDERS;
+  });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(foldersStorageKey, JSON.stringify(folders));
+    } catch {
+      // ignora erro de escrita do localStorage
+    }
+  }, [folders, foldersStorageKey]);
+
+  // Modal de Criar / Editar Pasta
+  const [folderModalOpen, setFolderModalOpen] = useState<boolean>(false);
+  const [editingFolderId, setEditingFolderId] = useState<string | null>(null);
+  const [folderNameInput, setFolderNameInput] = useState<string>('');
+  const [folderColorInput, setFolderColorInput] = useState<string>('#f59e0b');
+
+  // Modo Tela Cheia
+  const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
+
   // Estados de navegação estilo Outlook / Thunderbird
   const [activeFolder, setActiveFolder] = useState<string>('inbox');
   const [activeSubfolder, setActiveSubfolder] = useState<string | null>(null);
   const [activeTagFilter, setActiveTagFilter] = useState<string | null>(null);
-  const [expandedTree, setExpandedTree] = useState<{ account: boolean; inbox: boolean; local: boolean }>({
+  const [expandedTree, setExpandedTree] = useState<{ account: boolean; inbox: boolean }>({
     account: true,
     inbox: true,
-    local: true,
   });
 
-  // Filtros rápidos da barra superior (Idêntico ao Thunderbird/Outlook da imagem)
+  // Estados de Drag & Drop (Arrastar mensagem para pasta ou etiqueta)
+  const [draggingEmailId, setDraggingEmailId] = useState<string | null>(null);
+  const [dragOverTarget, setDragOverTarget] = useState<string | null>(null);
+
+  // Filtros rápidos e Ordenação (Assunto, Correspondentes, Data, Favorito)
   const [showQuickFilterBar, setShowQuickFilterBar] = useState<boolean>(true);
   const [searchQuery, setSearchQuery] = useState<string>('');
+  const [searchField, setSearchField] = useState<'all' | 'subject' | 'correspondent' | 'date'>('all');
+  const [dateFilterPreset, setDateFilterPreset] = useState<'all' | 'today' | '7d' | '30d' | 'custom'>('all');
+  const [customDateFilter, setCustomDateFilter] = useState<string>('');
   const [quickUnreadOnly, setQuickUnreadOnly] = useState<boolean>(false);
   const [quickStarredOnly, setQuickStarredOnly] = useState<boolean>(false);
   const [quickContactsOnly, setQuickContactsOnly] = useState<boolean>(false);
   const [quickTagsOnly, setQuickTagsOnly] = useState<boolean>(false);
   const [quickAttachmentsOnly, setQuickAttachmentsOnly] = useState<boolean>(false);
+  const [sortField, setSortField] = useState<'date' | 'subject' | 'correspondent' | 'starred'>('date');
+  const [sortDirection, setSortDirection] = useState<'asc' | 'desc'>('desc');
 
   // Estado de seleção e abas abertas
   const [selectedEmailId, setSelectedEmailId] = useState<string | null>(null);
@@ -271,7 +359,7 @@ export const SharedEmailModule: React.FC<SharedEmailModuleProps> = ({ user, isAd
   const [dismissedPrivacyBanner, setDismissedPrivacyBanner] = useState<Record<string, boolean>>({});
   const [showMoreActionsMenu, setShowMoreActionsMenu] = useState<boolean>(false);
 
-  // Modal / Gaveta de Nova Mensagem / Responder / Encaminhar
+  // Modal de Nova Mensagem / Responder / Encaminhar
   const [composeOpen, setComposeOpen] = useState<boolean>(false);
   const [composeMode, setComposeMode] = useState<'new' | 'reply' | 'forward'>('new');
   const [destinatario, setDestinatario] = useState<string>('');
@@ -285,6 +373,23 @@ export const SharedEmailModule: React.FC<SharedEmailModuleProps> = ({ user, isAd
   // Resposta rápida inline no painel inferior
   const [quickReplyOpen, setQuickReplyOpen] = useState<boolean>(false);
   const [quickReplyText, setQuickReplyText] = useState<string>('');
+
+  // Atalho ESC para sair da tela cheia ou fechar modais
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        if (folderModalOpen) {
+          setFolderModalOpen(false);
+        } else if (composeOpen) {
+          setComposeOpen(false);
+        } else if (isFullscreen) {
+          setIsFullscreen(false);
+        }
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isFullscreen, composeOpen, folderModalOpen]);
 
   // Normaliza todos os e-mails do banco (compatível com registros antigos e novos)
   const normalizedEmails: NormalizedEmail[] = useMemo(() => {
@@ -304,7 +409,6 @@ export const SharedEmailModule: React.FC<SharedEmailModuleProps> = ({ user, isAd
           raw.descricao ||
           'Comunicado oficial emitido pela Central de E-mails e Comunicados da Igreja. Confira os detalhes desta notificação administrativa e ministerial.';
 
-        // Se o registro antigo não tinha campo `assunto` preenchido, extrai um título inteligente do corpo ou do tipo de comunicado
         let resolvedSubject = String(raw.subject || raw.assunto || raw.titulo || '').trim();
         if (!resolvedSubject) {
           const firstLine = String(rawBody).split('\n')[0]?.trim();
@@ -338,6 +442,10 @@ export const SharedEmailModule: React.FC<SharedEmailModuleProps> = ({ user, isAd
           : String(rawRecipient);
 
         const ts = raw.timestamp || raw.data || raw.createdAt || raw.created_at || raw.sentAt || '';
+        const parsedDateObj = parseEmailTimestamp(ts);
+        const parsedTime = isNaN(parsedDateObj.getTime()) ? 0 : parsedDateObj.getTime();
+        const isoDateOnly = toLocalIsoDate(parsedDateObj);
+
         const isSentByMe =
           (myId && String(raw.senderId || '') === myId) ||
           (myName && cleanSenderName.toLowerCase() === myName);
@@ -380,6 +488,8 @@ export const SharedEmailModule: React.FC<SharedEmailModuleProps> = ({ user, isAd
           recipientName: cleanRecipientName,
           recipientEmail,
           timestamp: ts,
+          parsedTime,
+          isoDateOnly,
           formattedDate: formatOutlookDate(ts),
           isRead,
           isStarred,
@@ -394,7 +504,6 @@ export const SharedEmailModule: React.FC<SharedEmailModuleProps> = ({ user, isAd
         };
       })
       .filter((item) => {
-        // Se não for admin, exibe mensagens enviadas para todos, para o membro logado ou enviadas por ele
         if (isAdmin) return true;
         const myId = String(user?.id || '');
         const myName = String(user?.nome || '').toLowerCase();
@@ -409,15 +518,10 @@ export const SharedEmailModule: React.FC<SharedEmailModuleProps> = ({ user, isAd
           return true;
         }
         return true;
-      })
-      .sort((a, b) => {
-        const da = a.timestamp ? new Date(a.timestamp).getTime() : 0;
-        const dbTime = b.timestamp ? new Date(b.timestamp).getTime() : 0;
-        return dbTime - da;
       });
   }, [rawEmails, user, isAdmin, churchDomain]);
 
-  // Persistência de alterações no e-mail (lido, estrela, arquivar, excluir, etiqueta)
+  // Persistência de alterações no e-mail (lido, estrela, arquivar, pasta, excluir, etiqueta)
   const updateEmailRecord = async (emailId: string, patch: Record<string, any>) => {
     try {
       if (ctx?.setDbState) {
@@ -438,6 +542,198 @@ export const SharedEmailModule: React.FC<SharedEmailModuleProps> = ({ user, isAd
     }
   };
 
+  // Gerenciamento de Pastas (Criar, Editar, Excluir)
+  const openCreateFolderModal = () => {
+    setEditingFolderId(null);
+    setFolderNameInput('');
+    setFolderColorInput('#f59e0b');
+    setFolderModalOpen(true);
+  };
+
+  const openEditFolderModal = (folder: EmailFolderItem, e: React.MouseEvent) => {
+    e.stopPropagation();
+    setEditingFolderId(folder.id);
+    setFolderNameInput(folder.label);
+    setFolderColorInput(folder.color || '#f59e0b');
+    setFolderModalOpen(true);
+  };
+
+  const handleSaveFolder = (e: React.FormEvent) => {
+    e.preventDefault();
+    const cleanName = folderNameInput.trim().toUpperCase();
+    if (!cleanName) {
+      ctx?.addToast?.('Informe o nome da pasta.', 'warning');
+      return;
+    }
+
+    if (editingFolderId) {
+      setFolders((prev) =>
+        prev.map((f) => (f.id === editingFolderId ? { ...f, label: cleanName, color: folderColorInput } : f))
+      );
+      ctx?.addToast?.(`Pasta atualizada para "${cleanName}".`, 'success');
+    } else {
+      const slug = cleanName
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '_')
+        .replace(/^_+|_+$/g, '');
+      const newId = `${slug || 'pasta'}_${Date.now().toString(36).slice(-4)}`;
+      setFolders((prev) => [...prev, { id: newId, label: cleanName, color: folderColorInput, isCustom: true }]);
+      setExpandedTree((prev) => ({ ...prev, account: true, inbox: true }));
+      ctx?.addToast?.(`Pasta "${cleanName}" criada com sucesso!`, 'success');
+    }
+    setFolderModalOpen(false);
+  };
+
+  const handleDeleteFolder = (folder: EmailFolderItem, e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (folders.length <= 1) {
+      ctx?.addToast?.('Mantenha pelo menos uma pasta ativa na Caixa de Entrada.', 'warning');
+      return;
+    }
+    const remaining = folders.filter((f) => f.id !== folder.id);
+    const fallbackFolderId = remaining[0]?.id || 'comunicados';
+
+    // Reatribui e-mails dessa pasta para a pasta padrão restante
+    normalizedEmails
+      .filter((em) => em.subfolder === folder.id)
+      .forEach((em) => {
+        updateEmailRecord(em.id, { subfolder: fallbackFolderId, categoria: fallbackFolderId });
+      });
+
+    setFolders(remaining);
+    if (activeSubfolder === folder.id) {
+      setActiveSubfolder(null);
+    }
+    ctx?.addToast?.(`Pasta "${folder.label}" removida. Mensagens preservadas na Entrada.`, 'info');
+  };
+
+  // Drag & Drop: Arrastar mensagem para qualquer pasta ou etiqueta
+  const handleRowDragStart = (e: React.DragEvent, email: NormalizedEmail) => {
+    setDraggingEmailId(email.id);
+    e.dataTransfer.setData('text/plain', email.id);
+    e.dataTransfer.effectAllowed = 'move';
+  };
+
+  const handleRowDragEnd = () => {
+    setDraggingEmailId(null);
+    setDragOverTarget(null);
+  };
+
+  const handleDragOverTarget = (e: React.DragEvent, targetKey: string) => {
+    e.preventDefault();
+    e.dataTransfer.dropEffect = 'move';
+    if (dragOverTarget !== targetKey) {
+      setDragOverTarget(targetKey);
+    }
+  };
+
+  const handleDropOnTarget = (
+    e: React.DragEvent,
+    targetType: 'inbox' | 'subfolder' | 'starred' | 'archived' | 'spam' | 'trash' | 'tag',
+    targetId?: string
+  ) => {
+    e.preventDefault();
+    e.stopPropagation();
+    const emailId = e.dataTransfer.getData('text/plain') || draggingEmailId;
+    setDraggingEmailId(null);
+    setDragOverTarget(null);
+
+    if (!emailId) return;
+    const item = normalizedEmails.find((em) => em.id === emailId);
+    if (!item) return;
+
+    if (targetType === 'inbox') {
+      updateEmailRecord(item.id, {
+        deleted: false,
+        deletedByRecipient: false,
+        archived: false,
+        arquivado: false,
+        spam: false,
+      });
+      ctx?.addToast?.(`"${item.subject}" movida para a Caixa de Entrada.`, 'success');
+    } else if (targetType === 'subfolder' && targetId) {
+      const folderObj = folders.find((f) => f.id === targetId);
+      updateEmailRecord(item.id, {
+        subfolder: targetId,
+        categoria: targetId,
+        deleted: false,
+        deletedByRecipient: false,
+        archived: false,
+        arquivado: false,
+        spam: false,
+      });
+      ctx?.addToast?.(`Mensagem movida para a pasta "${folderObj?.label || targetId}".`, 'success');
+    } else if (targetType === 'starred') {
+      updateEmailRecord(item.id, { starred: true, favorito: true });
+      ctx?.addToast?.('Mensagem marcada como Favorita (Com estrela).', 'success');
+    } else if (targetType === 'archived') {
+      updateEmailRecord(item.id, { archived: true, arquivado: true, deleted: false, spam: false });
+      ctx?.addToast?.('Mensagem movida para Arquivadas.', 'info');
+    } else if (targetType === 'spam') {
+      updateEmailRecord(item.id, { spam: true, deleted: false });
+      ctx?.addToast?.('Mensagem movida para Spam.', 'warning');
+    } else if (targetType === 'trash') {
+      updateEmailRecord(item.id, { deleted: true, deletedByRecipient: true });
+      ctx?.addToast?.('Mensagem movida para a Lixeira.', 'info');
+    } else if (targetType === 'tag' && targetId) {
+      const tagObj = EMAIL_TAGS.find((t) => t.id === targetId);
+      const nextTags = item.tags.includes(targetId) ? item.tags : [...item.tags, targetId];
+      updateEmailRecord(item.id, { tags: nextTags, etiqueta: nextTags[0] || '' });
+      ctx?.addToast?.(`Etiqueta "${tagObj?.label || targetId}" aplicada à mensagem.`, 'success');
+    }
+  };
+
+  const handleMoveEmailToSubfolder = (item: NormalizedEmail, folderId: string) => {
+    const folderObj = folders.find((f) => f.id === folderId);
+    updateEmailRecord(item.id, {
+      subfolder: folderId,
+      categoria: folderId,
+      deleted: false,
+      deletedByRecipient: false,
+      archived: false,
+      arquivado: false,
+      spam: false,
+    });
+    setShowMoreActionsMenu(false);
+    ctx?.addToast?.(`Mensagem movida para "${folderObj?.label || folderId}".`, 'success');
+  };
+
+  // Alternar ordenação ao clicar no cabeçalho da coluna
+  const handleToggleSort = (field: 'date' | 'subject' | 'correspondent' | 'starred') => {
+    if (sortField === field) {
+      setSortDirection((prev) => (prev === 'asc' ? 'desc' : 'asc'));
+    } else {
+      setSortField(field);
+      setSortDirection(field === 'date' || field === 'starred' ? 'desc' : 'asc');
+    }
+  };
+
+  const hasActiveFilters = Boolean(
+    searchQuery.trim() ||
+      dateFilterPreset !== 'all' ||
+      quickUnreadOnly ||
+      quickStarredOnly ||
+      quickContactsOnly ||
+      quickTagsOnly ||
+      quickAttachmentsOnly ||
+      activeTagFilter
+  );
+
+  const handleClearAllFilters = () => {
+    setSearchQuery('');
+    setSearchField('all');
+    setDateFilterPreset('all');
+    setCustomDateFilter('');
+    setQuickUnreadOnly(false);
+    setQuickStarredOnly(false);
+    setQuickContactsOnly(false);
+    setQuickTagsOnly(false);
+    setQuickAttachmentsOnly(false);
+    setActiveTagFilter(null);
+  };
+
   // Contadores de pastas e subpastas
   const folderCounts = useMemo(() => {
     const inboxItems = normalizedEmails.filter((e) => !e.isDeleted && !e.isArchived && !e.isSpam && !e.isDraft);
@@ -450,7 +746,7 @@ export const SharedEmailModule: React.FC<SharedEmailModuleProps> = ({ user, isAd
     const draftItems = normalizedEmails.filter((e) => !e.isDeleted && e.isDraft);
 
     const subfolders: Record<string, number> = {};
-    SUBFOLDERS.forEach((sf) => {
+    folders.forEach((sf) => {
       subfolders[sf.id] = inboxItems.filter((e) => e.subfolder === sf.id).length;
     });
 
@@ -465,14 +761,17 @@ export const SharedEmailModule: React.FC<SharedEmailModuleProps> = ({ user, isAd
       drafts: draftItems.length,
       subfolders,
     };
-  }, [normalizedEmails]);
+  }, [normalizedEmails, folders]);
 
-  // Filtragem de e-mails conforme pasta ativa, subpasta, etiqueta e barra de Filtro Rápido
+  // Filtragem e Ordenação (Assunto, Correspondentes, Data, Favorito)
   const filteredEmails = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
+    const today = new Date();
+    const todayIso = toLocalIsoDate(today);
+    const nowMs = today.getTime();
 
-    return normalizedEmails.filter((item) => {
-      // 1. Filtro por Pasta Principal
+    const filtered = normalizedEmails.filter((item) => {
+      // 1. Pasta Principal e Subpasta
       if (activeFolder === 'trash') {
         if (!item.isDeleted) return false;
       } else if (activeFolder === 'spam') {
@@ -486,30 +785,68 @@ export const SharedEmailModule: React.FC<SharedEmailModuleProps> = ({ user, isAd
       } else if (activeFolder === 'starred') {
         if (item.isDeleted || !item.isStarred) return false;
       } else {
-        // inbox
         if (item.isDeleted || item.isArchived || item.isSpam || item.isDraft) return false;
         if (activeSubfolder && item.subfolder !== activeSubfolder) return false;
       }
 
-      // 2. Filtro por Etiqueta na Barra Lateral
+      // 2. Etiqueta na Barra Lateral
       if (activeTagFilter && !item.tags.includes(activeTagFilter)) {
         return false;
       }
 
-      // 3. Filtros Rápidos da Barra Superior
+      // 3. Botões de Filtro Rápido
       if (quickUnreadOnly && item.isRead) return false;
       if (quickStarredOnly && !item.isStarred) return false;
       if (quickTagsOnly && item.tags.length === 0) return false;
       if (quickAttachmentsOnly && item.attachments.length === 0) return false;
       if (quickContactsOnly && item.senderName.toLowerCase().includes('sistema')) return false;
 
-      // 4. Busca textual
+      // 4. Filtro de Data (Hoje, 7 dias, 30 dias, Data específica)
+      if (dateFilterPreset === 'today') {
+        if (item.isoDateOnly !== todayIso) return false;
+      } else if (dateFilterPreset === '7d') {
+        if (!item.parsedTime || nowMs - item.parsedTime > 7 * 24 * 60 * 60 * 1000) return false;
+      } else if (dateFilterPreset === '30d') {
+        if (!item.parsedTime || nowMs - item.parsedTime > 30 * 24 * 60 * 60 * 1000) return false;
+      } else if (dateFilterPreset === 'custom' && customDateFilter) {
+        if (item.isoDateOnly !== customDateFilter) return false;
+      }
+
+      // 5. Busca textual direcionada (Todos, Assunto, Correspondentes, Data)
       if (q) {
-        const hay = `${item.subject} ${item.body} ${item.senderName} ${item.senderEmail} ${item.recipientName} ${item.recipientEmail}`.toLowerCase();
-        if (!hay.includes(q)) return false;
+        if (searchField === 'subject') {
+          if (!item.subject.toLowerCase().includes(q)) return false;
+        } else if (searchField === 'correspondent') {
+          const corr = `${item.senderName} ${item.senderEmail} ${item.recipientName} ${item.recipientEmail}`.toLowerCase();
+          if (!corr.includes(q)) return false;
+        } else if (searchField === 'date') {
+          const dateText = `${item.formattedDate} ${item.isoDateOnly}`.toLowerCase();
+          if (!dateText.includes(q)) return false;
+        } else {
+          const hay = `${item.subject} ${item.body} ${item.senderName} ${item.senderEmail} ${item.recipientName} ${item.recipientEmail} ${item.formattedDate}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
       }
 
       return true;
+    });
+
+    // 6. Ordenação dinâmica por coluna
+    return [...filtered].sort((a, b) => {
+      let cmp = 0;
+      if (sortField === 'subject') {
+        cmp = a.subject.localeCompare(b.subject, 'pt-BR', { sensitivity: 'base' });
+      } else if (sortField === 'correspondent') {
+        const ca = activeFolder === 'sent' ? a.recipientName : a.senderName;
+        const cb = activeFolder === 'sent' ? b.recipientName : b.senderName;
+        cmp = ca.localeCompare(cb, 'pt-BR', { sensitivity: 'base' });
+      } else if (sortField === 'starred') {
+        cmp = Number(a.isStarred) - Number(b.isStarred);
+        if (cmp === 0) cmp = a.parsedTime - b.parsedTime;
+      } else {
+        cmp = a.parsedTime - b.parsedTime;
+      }
+      return sortDirection === 'asc' ? cmp : -cmp;
     });
   }, [
     normalizedEmails,
@@ -521,10 +858,15 @@ export const SharedEmailModule: React.FC<SharedEmailModuleProps> = ({ user, isAd
     quickTagsOnly,
     quickAttachmentsOnly,
     quickContactsOnly,
+    dateFilterPreset,
+    customDateFilter,
     searchQuery,
+    searchField,
+    sortField,
+    sortDirection,
   ]);
 
-  // Garante que ao entrar na caixa de entrada ou trocar de pasta haja uma mensagem selecionada no painel de leitura
+  // Garante seleção automática quando troca de pasta/filtro
   useEffect(() => {
     if (filteredEmails.length > 0) {
       const stillVisible = filteredEmails.some((e) => e.id === selectedEmailId);
@@ -543,7 +885,7 @@ export const SharedEmailModule: React.FC<SharedEmailModuleProps> = ({ user, isAd
     return normalizedEmails.find((e) => e.id === selectedEmailId) || null;
   }, [normalizedEmails, selectedEmailId, activeTopTab]);
 
-  // Ao clicar em uma linha da tabela: seleciona a mensagem para exibir no painel inferior e marca como lida
+  // Selecionar mensagem na lista (destaca toda a linha + exibe no painel de leitura + marca como lida)
   const handleSelectEmailRow = (item: NormalizedEmail) => {
     setSelectedEmailId(item.id);
     setQuickReplyOpen(false);
@@ -556,7 +898,7 @@ export const SharedEmailModule: React.FC<SharedEmailModuleProps> = ({ user, isAd
     }
   };
 
-  // Duplo clique: abre a mensagem em uma aba dedicada no topo (igual ao Thunderbird/Outlook da imagem 2)
+  // Duplo clique abre a mensagem em aba dedicada no topo
   const handleOpenEmailInTab = (item: NormalizedEmail) => {
     handleSelectEmailRow(item);
     setOpenedTabs((prev) => {
@@ -598,7 +940,6 @@ export const SharedEmailModule: React.FC<SharedEmailModuleProps> = ({ user, isAd
 
   const handleDeleteEmail = (item: NormalizedEmail) => {
     if (item.isDeleted) {
-      // Exclusão definitiva se já estiver na lixeira
       if (ctx?.setDbState) {
         ctx.setDbState((prev: any) => ({
           ...prev,
@@ -627,7 +968,7 @@ export const SharedEmailModule: React.FC<SharedEmailModuleProps> = ({ user, isAd
     setShowMoreActionsMenu(false);
   };
 
-  // Ações de Responder / Encaminhar / Nova Mensagem
+  // Ações de Composição (Nova Mensagem, Responder, Encaminhar)
   const openNewMessageModal = () => {
     setComposeMode('new');
     setDestinatario('');
@@ -635,7 +976,7 @@ export const SharedEmailModule: React.FC<SharedEmailModuleProps> = ({ user, isAd
     setAssunto('');
     setMensagem('');
     setSelectedComposeTag('');
-    setSelectedComposeSubfolder('comunicados');
+    setSelectedComposeSubfolder(activeSubfolder || folders[0]?.id || 'comunicados');
     setComposeAttachments([]);
     setComposeOpen(true);
   };
@@ -649,7 +990,7 @@ export const SharedEmailModule: React.FC<SharedEmailModuleProps> = ({ user, isAd
       `\n\n----------------------------------------\nEm ${item.formattedDate}, ${item.senderName} <${item.senderEmail}> escreveu:\n\n${item.body}`
     );
     setSelectedComposeTag(item.tags[0] || '');
-    setSelectedComposeSubfolder(item.subfolder || 'comunicados');
+    setSelectedComposeSubfolder(item.subfolder || folders[0]?.id || 'comunicados');
     setComposeAttachments([]);
     setComposeOpen(true);
   };
@@ -663,7 +1004,7 @@ export const SharedEmailModule: React.FC<SharedEmailModuleProps> = ({ user, isAd
       `\n\n---------- Mensagem encaminhada ----------\nDe: ${item.senderName} <${item.senderEmail}>\nData: ${item.formattedDate}\nAssunto: ${item.subject}\nPara: ${item.recipientName} <${item.recipientEmail}>\n\n${item.body}`
     );
     setSelectedComposeTag(item.tags[0] || '');
-    setSelectedComposeSubfolder(item.subfolder || 'comunicados');
+    setSelectedComposeSubfolder(item.subfolder || folders[0]?.id || 'comunicados');
     setComposeAttachments(item.attachments.map((a) => ({ name: a.name, size: a.size || '120 KB' })));
     setComposeOpen(true);
   };
@@ -681,7 +1022,6 @@ export const SharedEmailModule: React.FC<SharedEmailModuleProps> = ({ user, isAd
     }
   };
 
-  // Envio de mensagem (modal ou resposta rápida)
   const submitEmailMessage = async (payload: {
     toText: string;
     toObj?: any;
@@ -693,7 +1033,8 @@ export const SharedEmailModule: React.FC<SharedEmailModuleProps> = ({ user, isAd
   }) => {
     const nowIso = new Date().toISOString();
     const senderName = user?.nome || user?.usuario || (isAdmin ? 'Administração GIPP' : 'Membro');
-    const cleanRecipientName = payload.toObj?.nome || (payload.toText.includes('<') ? payload.toText.split('<')[0].trim() : payload.toText.trim());
+    const cleanRecipientName =
+      payload.toObj?.nome || (payload.toText.includes('<') ? payload.toText.split('<')[0].trim() : payload.toText.trim());
     const cleanRecipientEmail =
       payload.toObj?.email ||
       (payload.toText.includes('<')
@@ -702,7 +1043,6 @@ export const SharedEmailModule: React.FC<SharedEmailModuleProps> = ({ user, isAd
 
     const newEmailDoc: Record<string, any> = {
       id: `em_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
-      // Campos padrão inglês (usados pelas notificações e módulos do GIPP)
       senderId: user?.id || (isAdmin ? 'admin_system' : 'member_user'),
       senderName,
       senderEmail: currentUserMailbox,
@@ -717,7 +1057,6 @@ export const SharedEmailModule: React.FC<SharedEmailModuleProps> = ({ user, isAd
       readByRecipient: false,
       deletedBySender: false,
       deletedByRecipient: false,
-      // Campos padrão português (compatibilidade total)
       remetente: senderName,
       remetente_email: currentUserMailbox,
       destinatario: cleanRecipientName,
@@ -796,7 +1135,7 @@ export const SharedEmailModule: React.FC<SharedEmailModuleProps> = ({ user, isAd
   const activeFolderLabel = useMemo(() => {
     if (activeFolder === 'inbox') {
       if (activeSubfolder) {
-        const sf = SUBFOLDERS.find((s) => s.id === activeSubfolder);
+        const sf = folders.find((s) => s.id === activeSubfolder);
         return sf ? `Entrada / ${sf.label}` : 'Entrada';
       }
       return 'Entrada';
@@ -810,18 +1149,40 @@ export const SharedEmailModule: React.FC<SharedEmailModuleProps> = ({ user, isAd
       trash: 'Lixeira',
     };
     return map[activeFolder] || 'Entrada';
-  }, [activeFolder, activeSubfolder]);
+  }, [activeFolder, activeSubfolder, folders]);
+
+  const searchPlaceholder = useMemo(() => {
+    if (searchField === 'subject') return 'Filtrar por Assunto...';
+    if (searchField === 'correspondent') return 'Filtrar por Correspondente (nome ou e-mail)...';
+    if (searchField === 'date') return 'Filtrar por Data (ex: 15/06/2026)...';
+    return 'Filtrar mensagens... (Assunto, Correspondente, Data ou Texto)';
+  }, [searchField]);
+
+  const renderSortIcon = (field: 'date' | 'subject' | 'correspondent' | 'starred') => {
+    if (sortField !== field) return null;
+    return sortDirection === 'asc' ? (
+      <ArrowUp size={11} className="text-[#0060df] dark:text-sky-400 shrink-0" />
+    ) : (
+      <ArrowDown size={11} className="text-[#0060df] dark:text-sky-400 shrink-0" />
+    );
+  };
 
   return (
-    <div className="flex flex-col h-[calc(100dvh-115px)] min-h-[640px] bg-[#f4f5f7] dark:bg-slate-950 rounded-xl border border-slate-300 dark:border-slate-800 shadow-sm overflow-hidden select-none font-sans">
-      {/* 1. BARRA SUPERIOR DE ABAS ESTILO OUTLOOK / THUNDERBIRD (IDÊNTICA À IMAGEM 2) */}
-      <div className="flex items-center justify-between bg-[#e8e8ed] dark:bg-slate-900 border-b border-slate-300 dark:border-slate-800 px-2 pt-1.5 shrink-0">
-        <div className="flex items-center gap-1 overflow-x-auto no-scrollbar">
+    <div
+      className={`flex flex-col bg-[#f4f5f7] dark:bg-slate-950 overflow-hidden select-none font-sans transition-all ${
+        isFullscreen
+          ? 'fixed inset-0 z-[9990] w-screen h-[100dvh] rounded-none border-0 shadow-2xl'
+          : 'h-[calc(100dvh-115px)] min-h-[640px] rounded-xl border border-slate-300 dark:border-slate-800 shadow-sm'
+      }`}
+    >
+      {/* 1. BARRA SUPERIOR DE ABAS + CONTROLES DE PAINEL + TELA CHEIA */}
+      <div className="flex items-center justify-between bg-[#e8e8ed] dark:bg-slate-900 border-b border-slate-300 dark:border-slate-800 px-2 pt-1.5 gap-2 shrink-0">
+        <div className="flex items-center gap-1 overflow-x-auto no-scrollbar min-w-0">
           {/* Aba Principal da Caixa de Entrada */}
           <button
             type="button"
             onClick={() => setActiveTopTab('main_inbox')}
-            className={`group relative flex items-center gap-2 px-3.5 py-1.5 rounded-t-lg text-xs font-semibold transition-all cursor-pointer max-w-[260px] ${
+            className={`group relative flex items-center gap-2 px-3.5 py-1.5 rounded-t-lg text-xs font-semibold transition-all cursor-pointer max-w-[260px] shrink-0 ${
               activeTopTab === 'main_inbox'
                 ? 'bg-white dark:bg-slate-950 text-slate-900 dark:text-white shadow-xs border-t-2 border-t-[#0060df]'
                 : 'bg-transparent text-slate-600 dark:text-slate-400 hover:bg-white/60 dark:hover:bg-slate-800/60'
@@ -839,7 +1200,7 @@ export const SharedEmailModule: React.FC<SharedEmailModuleProps> = ({ user, isAd
               key={tabItem.id}
               type="button"
               onClick={() => setActiveTopTab(tabItem.id)}
-              className={`group relative flex items-center gap-2 px-3 py-1.5 rounded-t-lg text-xs font-semibold transition-all cursor-pointer max-w-[240px] ${
+              className={`group relative flex items-center gap-2 px-3 py-1.5 rounded-t-lg text-xs font-semibold transition-all cursor-pointer max-w-[240px] shrink-0 ${
                 activeTopTab === tabItem.id
                   ? 'bg-white dark:bg-slate-950 text-slate-900 dark:text-white shadow-xs border-t-2 border-t-[#0060df]'
                   : 'bg-transparent text-slate-600 dark:text-slate-400 hover:bg-white/60 dark:hover:bg-slate-800/60'
@@ -858,41 +1219,60 @@ export const SharedEmailModule: React.FC<SharedEmailModuleProps> = ({ user, isAd
           ))}
         </div>
 
-        {/* Alternador de Layout do Painel de Leitura (Inferior / Lateral / Oculto) */}
-        <div className="hidden sm:flex items-center gap-1 pb-1 pr-1">
-          <span className="text-[10px] font-bold uppercase text-slate-500 dark:text-slate-400 mr-1">
-            Painel de Leitura:
-          </span>
+        {/* Alternador de Layout do Painel de Leitura + Botão Tela Cheia */}
+        <div className="flex items-center gap-1.5 pb-1 pr-1 shrink-0">
+          <div className="hidden md:flex items-center gap-1">
+            <span className="text-[10px] font-bold uppercase text-slate-500 dark:text-slate-400 mr-0.5">
+              Painel de Leitura:
+            </span>
+            <button
+              type="button"
+              onClick={() => setReadingPaneLayout('bottom')}
+              className={`px-2 py-1 rounded text-[11px] font-semibold flex items-center gap-1 cursor-pointer transition-colors ${
+                readingPaneLayout === 'bottom'
+                  ? 'bg-[#0060df] text-white'
+                  : 'text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800'
+              }`}
+              title="Painel de Leitura Inferior (Padrão Outlook)"
+            >
+              <Rows size={12} /> Inferior
+            </button>
+            <button
+              type="button"
+              onClick={() => setReadingPaneLayout('right')}
+              className={`px-2 py-1 rounded text-[11px] font-semibold flex items-center gap-1 cursor-pointer transition-colors ${
+                readingPaneLayout === 'right'
+                  ? 'bg-[#0060df] text-white'
+                  : 'text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800'
+              }`}
+              title="Painel de Leitura Lateral"
+            >
+              <Columns size={12} /> Lateral
+            </button>
+          </div>
+
+          <div className="hidden md:block h-4 w-px bg-slate-300 dark:bg-slate-700 mx-0.5" />
+
+          {/* Botão Tela Cheia */}
           <button
             type="button"
-            onClick={() => setReadingPaneLayout('bottom')}
-            className={`px-2 py-1 rounded text-[11px] font-semibold flex items-center gap-1 cursor-pointer transition-colors ${
-              readingPaneLayout === 'bottom'
-                ? 'bg-[#0060df] text-white'
-                : 'text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800'
+            onClick={() => setIsFullscreen((prev) => !prev)}
+            className={`px-2.5 py-1 rounded text-[11px] font-bold flex items-center gap-1.5 cursor-pointer transition-colors border ${
+              isFullscreen
+                ? 'bg-slate-800 text-white border-slate-700 hover:bg-slate-700 dark:bg-sky-600 dark:border-sky-500'
+                : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700'
             }`}
-            title="Painel de Leitura Inferior (Padrão Outlook)"
+            title={isFullscreen ? 'Sair do modo Tela Cheia (ESC)' : 'Abrir módulo de e-mail em Tela Cheia'}
           >
-            <Rows size={12} /> Inferior
-          </button>
-          <button
-            type="button"
-            onClick={() => setReadingPaneLayout('right')}
-            className={`px-2 py-1 rounded text-[11px] font-semibold flex items-center gap-1 cursor-pointer transition-colors ${
-              readingPaneLayout === 'right'
-                ? 'bg-[#0060df] text-white'
-                : 'text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800'
-            }`}
-            title="Painel de Leitura Lateral"
-          >
-            <Columns size={12} /> Lateral
+            {isFullscreen ? <Minimize2 size={12} /> : <Maximize2 size={12} />}
+            <span>{isFullscreen ? 'Sair da Tela Cheia' : 'Tela Cheia'}</span>
           </button>
         </div>
       </div>
 
-      {/* 2. ÁREA PRINCIPAL DO CLIENTE DE E-MAIL (BARRA LATERAL DE PASTAS + DIVISÃO LISTA / PAINEL DE LEITURA) */}
+      {/* 2. ÁREA PRINCIPAL DO CLIENTE DE E-MAIL */}
       <div className="flex-1 flex min-h-0 overflow-hidden bg-white dark:bg-slate-950">
-        {/* COLUNA ESQUERDA: ÁRVORE DE PASTAS E ETIQUETAS (IDÊNTICA À IMAGEM 2) */}
+        {/* COLUNA ESQUERDA: ÁRVORE DE PASTAS (COM CRIAR/EDITAR/DRAG-DROP) E ETIQUETAS */}
         <aside className="w-60 sm:w-64 border-r border-slate-300 dark:border-slate-800 bg-[#f9f9fb] dark:bg-slate-900 flex flex-col shrink-0">
           {/* Topo da Sidebar: Botão "+ Nova mensagem" */}
           <div className="p-2.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
@@ -913,6 +1293,14 @@ export const SharedEmailModule: React.FC<SharedEmailModuleProps> = ({ user, isAd
             </button>
           </div>
 
+          {/* Aviso visual durante arraste de mensagem */}
+          {draggingEmailId && (
+            <div className="mx-2 mt-2 px-2.5 py-1.5 rounded-md bg-blue-50 dark:bg-blue-950/60 border border-blue-300 dark:border-blue-700 text-[11px] font-semibold text-[#0060df] dark:text-sky-300 flex items-center gap-1.5 animate-pulse">
+              <FolderInput size={13} className="shrink-0" />
+              <span>Solte na pasta ou etiqueta desejada</span>
+            </div>
+          )}
+
           {/* Árvore "Todas as pastas" */}
           <div className="flex-1 overflow-y-auto px-2 py-2.5 space-y-3 custom-scrollbar">
             <div>
@@ -920,6 +1308,14 @@ export const SharedEmailModule: React.FC<SharedEmailModuleProps> = ({ user, isAd
                 <span className="text-[11px] font-bold text-slate-700 dark:text-slate-200">
                   Todas as pastas
                 </span>
+                <button
+                  type="button"
+                  onClick={openCreateFolderModal}
+                  className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10.5px] font-bold text-[#0060df] dark:text-sky-400 hover:bg-[#0060df]/10 cursor-pointer transition-colors"
+                  title="Adicionar nova pasta personalizada"
+                >
+                  <FolderPlus size={12} /> Nova pasta
+                </button>
               </div>
 
               {/* Conta Principal da Igreja / Usuário */}
@@ -936,7 +1332,7 @@ export const SharedEmailModule: React.FC<SharedEmailModuleProps> = ({ user, isAd
 
                 {expandedTree.account && (
                   <div className="pl-3 space-y-0.5">
-                    {/* Entrada + Subpastas */}
+                    {/* Entrada + Subpastas (com Drop Zone) */}
                     <div>
                       <div
                         onClick={() => {
@@ -944,10 +1340,15 @@ export const SharedEmailModule: React.FC<SharedEmailModuleProps> = ({ user, isAd
                           setActiveSubfolder(null);
                           setActiveTopTab('main_inbox');
                         }}
-                        className={`w-full flex items-center justify-between px-2 py-1 rounded text-xs cursor-pointer transition-colors ${
-                          activeFolder === 'inbox' && !activeSubfolder
-                            ? 'bg-[#0060df]/12 text-[#0060df] dark:bg-[#0060df]/25 dark:text-sky-300 font-bold'
-                            : 'text-slate-700 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-slate-800 font-medium'
+                        onDragOver={(e) => handleDragOverTarget(e, 'folder:inbox')}
+                        onDragLeave={() => setDragOverTarget(null)}
+                        onDrop={(e) => handleDropOnTarget(e, 'inbox')}
+                        className={`w-full flex items-center justify-between px-2 py-1 rounded text-xs cursor-pointer transition-all ${
+                          dragOverTarget === 'folder:inbox'
+                            ? 'ring-2 ring-[#0060df] bg-[#0060df]/20 text-[#0060df] dark:text-sky-200 font-bold'
+                            : activeFolder === 'inbox' && !activeSubfolder
+                              ? 'bg-[#0060df]/12 text-[#0060df] dark:bg-[#0060df]/25 dark:text-sky-300 font-bold'
+                              : 'text-slate-700 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-slate-800 font-medium'
                         }`}
                       >
                         <div className="flex items-center gap-1.5 min-w-0">
@@ -970,48 +1371,83 @@ export const SharedEmailModule: React.FC<SharedEmailModuleProps> = ({ user, isAd
                         )}
                       </div>
 
-                      {/* Subpastas temáticas estilo Thunderbird (pastas amarelas) */}
+                      {/* Subpastas temáticas editáveis e com suporte a Drag & Drop */}
                       {expandedTree.inbox && (
-                        <div className="pl-5 mt-0.5 space-y-0.5">
-                          {SUBFOLDERS.map((sf) => {
+                        <div className="pl-4 mt-0.5 space-y-0.5">
+                          {folders.map((sf) => {
                             const count = folderCounts.subfolders[sf.id] || 0;
                             const isSelected = activeFolder === 'inbox' && activeSubfolder === sf.id;
+                            const isDropHover = dragOverTarget === `subfolder:${sf.id}`;
+
                             return (
-                              <button
+                              <div
                                 key={sf.id}
-                                type="button"
                                 onClick={() => {
                                   setActiveFolder('inbox');
                                   setActiveSubfolder(sf.id);
                                   setActiveTopTab('main_inbox');
                                 }}
-                                className={`w-full flex items-center justify-between px-2 py-1 rounded text-[11px] cursor-pointer transition-colors ${
-                                  isSelected
-                                    ? 'bg-[#0060df]/15 text-[#0060df] dark:text-sky-300 font-bold'
-                                    : 'text-slate-600 dark:text-slate-400 hover:bg-slate-200/60 dark:hover:bg-slate-800'
+                                onDragOver={(e) => handleDragOverTarget(e, `subfolder:${sf.id}`)}
+                                onDragLeave={() => setDragOverTarget(null)}
+                                onDrop={(e) => handleDropOnTarget(e, 'subfolder', sf.id)}
+                                className={`group w-full flex items-center justify-between px-2 py-1 rounded text-[11px] cursor-pointer transition-all ${
+                                  isDropHover
+                                    ? 'ring-2 ring-[#0060df] bg-[#0060df]/20 text-[#0060df] dark:text-sky-200 font-bold scale-[1.01]'
+                                    : isSelected
+                                      ? 'bg-[#0060df]/15 text-[#0060df] dark:text-sky-300 font-bold'
+                                      : 'text-slate-600 dark:text-slate-400 hover:bg-slate-200/60 dark:hover:bg-slate-800'
                                 }`}
                               >
-                                <div className="flex items-center gap-1.5 min-w-0">
-                                  {isSelected ? (
-                                    <FolderOpen size={13} className="text-amber-500 shrink-0 fill-amber-400/30" />
+                                <div className="flex items-center gap-1.5 min-w-0 flex-1">
+                                  {isSelected || isDropHover ? (
+                                    <FolderOpen
+                                      size={13}
+                                      style={{ color: sf.color || '#f59e0b' }}
+                                      className="shrink-0"
+                                    />
                                   ) : (
-                                    <Folder size={13} className="text-amber-500 shrink-0 fill-amber-400/20" />
+                                    <Folder
+                                      size={13}
+                                      style={{ color: sf.color || '#f59e0b' }}
+                                      className="shrink-0"
+                                    />
                                   )}
                                   <span className="truncate">{sf.label}</span>
                                 </div>
-                                {count > 0 && (
-                                  <span className="px-1.5 rounded-full text-[9.5px] font-bold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
-                                    {count}
-                                  </span>
-                                )}
-                              </button>
+
+                                <div className="flex items-center gap-0.5 shrink-0 ml-1">
+                                  <button
+                                    type="button"
+                                    onClick={(e) => openEditFolderModal(sf, e)}
+                                    className="opacity-0 group-hover:opacity-100 p-0.5 rounded hover:bg-slate-300/70 dark:hover:bg-slate-700 text-slate-500 hover:text-[#0060df] cursor-pointer transition-opacity"
+                                    title="Editar pasta"
+                                  >
+                                    <Pencil size={10} />
+                                  </button>
+                                  {folders.length > 1 && (
+                                    <button
+                                      type="button"
+                                      onClick={(e) => handleDeleteFolder(sf, e)}
+                                      className="opacity-0 group-hover:opacity-100 p-0.5 rounded hover:bg-rose-100 dark:hover:bg-rose-950 text-slate-500 hover:text-rose-600 cursor-pointer transition-opacity"
+                                      title="Excluir pasta"
+                                    >
+                                      <Trash2 size={10} />
+                                    </button>
+                                  )}
+                                  {count > 0 && (
+                                    <span className="px-1.5 rounded-full text-[9.5px] font-bold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 ml-0.5">
+                                      {count}
+                                    </span>
+                                  )}
+                                </div>
+                              </div>
                             );
                           })}
                         </div>
                       )}
                     </div>
 
-                    {/* Com Estrela */}
+                    {/* Com Estrela (Drop Zone) */}
                     <button
                       type="button"
                       onClick={() => {
@@ -1019,10 +1455,15 @@ export const SharedEmailModule: React.FC<SharedEmailModuleProps> = ({ user, isAd
                         setActiveSubfolder(null);
                         setActiveTopTab('main_inbox');
                       }}
-                      className={`w-full flex items-center justify-between px-2 py-1 rounded text-xs cursor-pointer transition-colors ${
-                        activeFolder === 'starred'
-                          ? 'bg-[#0060df]/12 text-[#0060df] dark:text-sky-300 font-bold'
-                          : 'text-slate-700 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-slate-800'
+                      onDragOver={(e) => handleDragOverTarget(e, 'folder:starred')}
+                      onDragLeave={() => setDragOverTarget(null)}
+                      onDrop={(e) => handleDropOnTarget(e, 'starred')}
+                      className={`w-full flex items-center justify-between px-2 py-1 rounded text-xs cursor-pointer transition-all ${
+                        dragOverTarget === 'folder:starred'
+                          ? 'ring-2 ring-amber-500 bg-amber-500/15 text-amber-700 dark:text-amber-300 font-bold'
+                          : activeFolder === 'starred'
+                            ? 'bg-[#0060df]/12 text-[#0060df] dark:text-sky-300 font-bold'
+                            : 'text-slate-700 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-slate-800'
                       }`}
                     >
                       <div className="flex items-center gap-2 pl-4">
@@ -1057,7 +1498,7 @@ export const SharedEmailModule: React.FC<SharedEmailModuleProps> = ({ user, isAd
                       )}
                     </button>
 
-                    {/* Arquivadas */}
+                    {/* Arquivadas (Drop Zone) */}
                     <button
                       type="button"
                       onClick={() => {
@@ -1065,10 +1506,15 @@ export const SharedEmailModule: React.FC<SharedEmailModuleProps> = ({ user, isAd
                         setActiveSubfolder(null);
                         setActiveTopTab('main_inbox');
                       }}
-                      className={`w-full flex items-center justify-between px-2 py-1 rounded text-xs cursor-pointer transition-colors ${
-                        activeFolder === 'archived'
-                          ? 'bg-[#0060df]/12 text-[#0060df] dark:text-sky-300 font-bold'
-                          : 'text-slate-700 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-slate-800'
+                      onDragOver={(e) => handleDragOverTarget(e, 'folder:archived')}
+                      onDragLeave={() => setDragOverTarget(null)}
+                      onDrop={(e) => handleDropOnTarget(e, 'archived')}
+                      className={`w-full flex items-center justify-between px-2 py-1 rounded text-xs cursor-pointer transition-all ${
+                        dragOverTarget === 'folder:archived'
+                          ? 'ring-2 ring-indigo-500 bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 font-bold'
+                          : activeFolder === 'archived'
+                            ? 'bg-[#0060df]/12 text-[#0060df] dark:text-sky-300 font-bold'
+                            : 'text-slate-700 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-slate-800'
                       }`}
                     >
                       <div className="flex items-center gap-2 pl-4">
@@ -1080,7 +1526,7 @@ export const SharedEmailModule: React.FC<SharedEmailModuleProps> = ({ user, isAd
                       )}
                     </button>
 
-                    {/* Spam */}
+                    {/* Spam (Drop Zone) */}
                     <button
                       type="button"
                       onClick={() => {
@@ -1088,10 +1534,15 @@ export const SharedEmailModule: React.FC<SharedEmailModuleProps> = ({ user, isAd
                         setActiveSubfolder(null);
                         setActiveTopTab('main_inbox');
                       }}
-                      className={`w-full flex items-center justify-between px-2 py-1 rounded text-xs cursor-pointer transition-colors ${
-                        activeFolder === 'spam'
-                          ? 'bg-[#0060df]/12 text-[#0060df] dark:text-sky-300 font-bold'
-                          : 'text-slate-700 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-slate-800'
+                      onDragOver={(e) => handleDragOverTarget(e, 'folder:spam')}
+                      onDragLeave={() => setDragOverTarget(null)}
+                      onDrop={(e) => handleDropOnTarget(e, 'spam')}
+                      className={`w-full flex items-center justify-between px-2 py-1 rounded text-xs cursor-pointer transition-all ${
+                        dragOverTarget === 'folder:spam'
+                          ? 'ring-2 ring-orange-500 bg-orange-500/15 text-orange-700 dark:text-orange-300 font-bold'
+                          : activeFolder === 'spam'
+                            ? 'bg-[#0060df]/12 text-[#0060df] dark:text-sky-300 font-bold'
+                            : 'text-slate-700 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-slate-800'
                       }`}
                     >
                       <div className="flex items-center gap-2 pl-4">
@@ -1103,7 +1554,7 @@ export const SharedEmailModule: React.FC<SharedEmailModuleProps> = ({ user, isAd
                       )}
                     </button>
 
-                    {/* Lixeira */}
+                    {/* Lixeira (Drop Zone) */}
                     <button
                       type="button"
                       onClick={() => {
@@ -1111,10 +1562,15 @@ export const SharedEmailModule: React.FC<SharedEmailModuleProps> = ({ user, isAd
                         setActiveSubfolder(null);
                         setActiveTopTab('main_inbox');
                       }}
-                      className={`w-full flex items-center justify-between px-2 py-1 rounded text-xs cursor-pointer transition-colors ${
-                        activeFolder === 'trash'
-                          ? 'bg-[#0060df]/12 text-[#0060df] dark:text-sky-300 font-bold'
-                          : 'text-slate-700 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-slate-800'
+                      onDragOver={(e) => handleDragOverTarget(e, 'folder:trash')}
+                      onDragLeave={() => setDragOverTarget(null)}
+                      onDrop={(e) => handleDropOnTarget(e, 'trash')}
+                      className={`w-full flex items-center justify-between px-2 py-1 rounded text-xs cursor-pointer transition-all ${
+                        dragOverTarget === 'folder:trash'
+                          ? 'ring-2 ring-rose-500 bg-rose-500/15 text-rose-700 dark:text-rose-300 font-bold'
+                          : activeFolder === 'trash'
+                            ? 'bg-[#0060df]/12 text-[#0060df] dark:text-sky-300 font-bold'
+                            : 'text-slate-700 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-slate-800'
                       }`}
                     >
                       <div className="flex items-center gap-2 pl-4">
@@ -1130,7 +1586,7 @@ export const SharedEmailModule: React.FC<SharedEmailModuleProps> = ({ user, isAd
               </div>
             </div>
 
-            {/* SEÇÃO ETIQUETAS (IDÊNTICA AO CANTO INFERIOR ESQUERDO DA IMAGEM 2) */}
+            {/* SEÇÃO ETIQUETAS (COM SUPORTE A DROP PARA ETIQUETAR MENSAGENS) */}
             <div className="pt-3 border-t border-slate-200 dark:border-slate-800">
               <div className="flex items-center justify-between px-1.5 mb-1.5">
                 <span className="text-[11px] font-bold text-slate-700 dark:text-slate-200">
@@ -1149,15 +1605,21 @@ export const SharedEmailModule: React.FC<SharedEmailModuleProps> = ({ user, isAd
               <div className="space-y-0.5">
                 {EMAIL_TAGS.map((tag) => {
                   const isTagSelected = activeTagFilter === tag.id;
+                  const isTagDropHover = dragOverTarget === `tag:${tag.id}`;
                   return (
                     <button
                       key={tag.id}
                       type="button"
                       onClick={() => setActiveTagFilter(isTagSelected ? null : tag.id)}
-                      className={`w-full flex items-center gap-2 px-2 py-1 rounded text-xs cursor-pointer transition-colors ${
-                        isTagSelected
-                          ? 'bg-[#0060df]/15 text-[#0060df] dark:text-sky-300 font-bold'
-                          : 'text-slate-700 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-slate-800'
+                      onDragOver={(e) => handleDragOverTarget(e, `tag:${tag.id}`)}
+                      onDragLeave={() => setDragOverTarget(null)}
+                      onDrop={(e) => handleDropOnTarget(e, 'tag', tag.id)}
+                      className={`w-full flex items-center gap-2 px-2 py-1 rounded text-xs cursor-pointer transition-all ${
+                        isTagDropHover
+                          ? 'ring-2 ring-[#0060df] bg-[#0060df]/20 text-[#0060df] dark:text-sky-200 font-bold'
+                          : isTagSelected
+                            ? 'bg-[#0060df]/15 text-[#0060df] dark:text-sky-300 font-bold'
+                            : 'text-slate-700 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-slate-800'
                       }`}
                     >
                       <Tag size={13} style={{ color: tag.color }} className="shrink-0" />
@@ -1170,10 +1632,9 @@ export const SharedEmailModule: React.FC<SharedEmailModuleProps> = ({ user, isAd
           </div>
         </aside>
 
-        {/* COLUNA DIREITA PRINCIPAL: BARRA DE FILTRO RÁPIDO + LISTA DE MENSAGENS + PAINEL DE LEITURA INFERIOR */}
+        {/* COLUNA DIREITA PRINCIPAL: FILTROS + LISTA DE MENSAGENS + PAINEL DE LEITURA */}
         <div className="flex-1 flex flex-col min-w-0 min-h-0 bg-white dark:bg-slate-950">
           {activeTopTab !== 'main_inbox' && selectedEmail ? (
-            /* MODO ABA DEDICADA DE LEITURA (QUANDO O USUÁRIO DÁ DUPLO CLIQUE NA MENSAGEM) */
             <div className="flex-1 flex flex-col min-h-0 overflow-hidden">
               <div className="px-4 py-2 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
                 <button
@@ -1189,23 +1650,32 @@ export const SharedEmailModule: React.FC<SharedEmailModuleProps> = ({ user, isAd
             </div>
           ) : (
             <>
-              {/* CABEÇALHO DA PASTA + BOTÃO FILTRO RÁPIDO (IDÊNTICO À IMAGEM 2) */}
+              {/* CABEÇALHO DA PASTA + BOTÃO FILTRO RÁPIDO */}
               <div className="px-3.5 py-2 border-b border-slate-200 dark:border-slate-800 bg-[#f9f9fb] dark:bg-slate-900 flex items-center justify-between gap-2 shrink-0">
-                <div className="flex items-baseline gap-2.5">
-                  <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+                <div className="flex items-baseline gap-2.5 min-w-0">
+                  <h3 className="text-sm font-bold text-slate-900 dark:text-white truncate">
                     {activeFolderLabel}
                   </h3>
-                  <span className="text-xs text-slate-500 dark:text-slate-400">
+                  <span className="text-xs text-slate-500 dark:text-slate-400 shrink-0">
                     {filteredEmails.length} {filteredEmails.length === 1 ? 'mensagem' : 'mensagens'}
                   </span>
                   {folderCounts.unreadInbox > 0 && activeFolder === 'inbox' && (
-                    <span className="text-[11px] font-semibold text-[#0060df] dark:text-sky-400">
+                    <span className="text-[11px] font-semibold text-[#0060df] dark:text-sky-400 shrink-0">
                       ({folderCounts.unreadInbox} não {folderCounts.unreadInbox === 1 ? 'lida' : 'lidas'})
                     </span>
                   )}
                 </div>
 
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 shrink-0">
+                  {hasActiveFilters && (
+                    <button
+                      type="button"
+                      onClick={handleClearAllFilters}
+                      className="px-2 py-1 rounded border border-rose-300 dark:border-rose-800 bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-300 text-[11px] font-semibold flex items-center gap-1 cursor-pointer hover:bg-rose-100"
+                    >
+                      <RotateCcw size={11} /> Limpar filtros
+                    </button>
+                  )}
                   <button
                     type="button"
                     onClick={() => setShowQuickFilterBar(!showQuickFilterBar)}
@@ -1220,52 +1690,95 @@ export const SharedEmailModule: React.FC<SharedEmailModuleProps> = ({ user, isAd
                 </div>
               </div>
 
-              {/* BARRA DE FILTRO RÁPIDO (SEARCH + NÃO LIDAS / COM ESTRELA / CONTATOS / ETIQUETAS / ANEXOS) */}
+              {/* BARRA DE FILTRO RÁPIDO (CAMPO ESPECÍFICO + DATA + FAVORITO + NÃO LIDAS + ETIQUETAS + ANEXOS) */}
               {showQuickFilterBar && (
                 <div className="px-3 py-1.5 border-b border-slate-300 dark:border-slate-800 bg-[#f0f0f4] dark:bg-slate-900/80 flex flex-wrap items-center gap-1.5 shrink-0">
-                  <div className="relative flex-1 min-w-[200px] max-w-md">
-                    <Search size={13} className="text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
-                    <input
-                      type="text"
-                      value={searchQuery}
-                      onChange={(e) => setSearchQuery(e.target.value)}
-                      placeholder="Filtrar mensagens... (Assunto, Correspondente ou Texto)"
-                      className="w-full pl-8 pr-6 py-1 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:border-[#0060df]"
-                    />
-                    {searchQuery && (
-                      <button
-                        type="button"
-                        onClick={() => setSearchQuery('')}
-                        className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer"
+                  {/* Seletor de Campo + Input de Busca */}
+                  <div className="flex items-center flex-1 min-w-[240px] max-w-lg rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 overflow-hidden focus-within:border-[#0060df] focus-within:ring-1 focus-within:ring-[#0060df]">
+                    <select
+                      value={searchField}
+                      onChange={(e) => setSearchField(e.target.value as any)}
+                      className="bg-slate-100 dark:bg-slate-900 border-r border-slate-300 dark:border-slate-700 px-2 py-1 text-[11px] font-bold text-slate-700 dark:text-slate-200 focus:outline-none cursor-pointer"
+                      title="Escolher campo de filtro"
+                    >
+                      <option value="all">Todos</option>
+                      <option value="subject">Assunto</option>
+                      <option value="correspondent">Correspondentes</option>
+                      <option value="date">Data</option>
+                    </select>
+                    <div className="relative flex-1 flex items-center">
+                      <Search size={13} className="text-slate-400 ml-2 shrink-0" />
+                      <input
+                        type="text"
+                        value={searchQuery}
+                        onChange={(e) => setSearchQuery(e.target.value)}
+                        placeholder={searchPlaceholder}
+                        className="w-full px-2 py-1 bg-transparent text-xs text-slate-900 dark:text-slate-100 focus:outline-none"
+                      />
+                      {searchQuery && (
+                        <button
+                          type="button"
+                          onClick={() => setSearchQuery('')}
+                          className="pr-2 text-slate-400 hover:text-slate-600 cursor-pointer"
+                          title="Limpar busca"
+                        >
+                          <X size={12} />
+                        </button>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Filtro de Data */}
+                  <div className="flex items-center gap-1">
+                    <div className="flex items-center rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-2 py-0.5">
+                      <Calendar size={11} className="text-slate-500 mr-1 shrink-0" />
+                      <select
+                        value={dateFilterPreset}
+                        onChange={(e) => setDateFilterPreset(e.target.value as any)}
+                        className="bg-transparent text-[11px] font-semibold text-slate-700 dark:text-slate-200 focus:outline-none cursor-pointer"
+                        title="Filtrar por data"
                       >
-                        <X size={12} />
-                      </button>
+                        <option value="all">Todas as datas</option>
+                        <option value="today">Hoje</option>
+                        <option value="7d">Últimos 7 dias</option>
+                        <option value="30d">Últimos 30 dias</option>
+                        <option value="custom">Data específica</option>
+                      </select>
+                    </div>
+                    {dateFilterPreset === 'custom' && (
+                      <input
+                        type="date"
+                        value={customDateFilter}
+                        onChange={(e) => setCustomDateFilter(e.target.value)}
+                        className="rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-2 py-0.5 text-[11px] text-slate-800 dark:text-slate-200 focus:outline-none focus:border-[#0060df]"
+                      />
                     )}
                   </div>
 
+                  {/* Botões de Filtro Rápido */}
                   <div className="flex flex-wrap items-center gap-1">
+                    <button
+                      type="button"
+                      onClick={() => setQuickStarredOnly(!quickStarredOnly)}
+                      className={`px-2.5 py-1 rounded border text-[11px] font-semibold flex items-center gap-1 cursor-pointer transition-colors ${
+                        quickStarredOnly
+                          ? 'bg-amber-500 border-amber-600 text-white'
+                          : 'bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700'
+                      }`}
+                    >
+                      <Star size={11} className={quickStarredOnly ? 'fill-white' : ''} /> Favoritos
+                    </button>
+
                     <button
                       type="button"
                       onClick={() => setQuickUnreadOnly(!quickUnreadOnly)}
                       className={`px-2.5 py-1 rounded border text-[11px] font-semibold flex items-center gap-1 cursor-pointer transition-colors ${
                         quickUnreadOnly
                           ? 'bg-[#0060df] border-[#0060df] text-white'
-                          : 'bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100'
+                          : 'bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700'
                       }`}
                     >
                       <Mail size={11} /> Não lidas
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => setQuickStarredOnly(!quickStarredOnly)}
-                      className={`px-2.5 py-1 rounded border text-[11px] font-semibold flex items-center gap-1 cursor-pointer transition-colors ${
-                        quickStarredOnly
-                          ? 'bg-[#0060df] border-[#0060df] text-white'
-                          : 'bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100'
-                      }`}
-                    >
-                      <Star size={11} /> Com estrela
                     </button>
 
                     <button
@@ -1274,10 +1787,10 @@ export const SharedEmailModule: React.FC<SharedEmailModuleProps> = ({ user, isAd
                       className={`px-2.5 py-1 rounded border text-[11px] font-semibold flex items-center gap-1 cursor-pointer transition-colors ${
                         quickContactsOnly
                           ? 'bg-[#0060df] border-[#0060df] text-white'
-                          : 'bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100'
+                          : 'bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700'
                       }`}
                     >
-                      <UserCheck size={11} /> CardBook / Membros
+                      <UserCheck size={11} /> Membros
                     </button>
 
                     <button
@@ -1286,7 +1799,7 @@ export const SharedEmailModule: React.FC<SharedEmailModuleProps> = ({ user, isAd
                       className={`px-2.5 py-1 rounded border text-[11px] font-semibold flex items-center gap-1 cursor-pointer transition-colors ${
                         quickTagsOnly
                           ? 'bg-[#0060df] border-[#0060df] text-white'
-                          : 'bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100'
+                          : 'bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700'
                       }`}
                     >
                       <Tag size={11} /> Etiquetas
@@ -1298,7 +1811,7 @@ export const SharedEmailModule: React.FC<SharedEmailModuleProps> = ({ user, isAd
                       className={`px-2.5 py-1 rounded border text-[11px] font-semibold flex items-center gap-1 cursor-pointer transition-colors ${
                         quickAttachmentsOnly
                           ? 'bg-[#0060df] border-[#0060df] text-white'
-                          : 'bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100'
+                          : 'bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700'
                       }`}
                     >
                       <Paperclip size={11} /> Anexos
@@ -1307,14 +1820,16 @@ export const SharedEmailModule: React.FC<SharedEmailModuleProps> = ({ user, isAd
                 </div>
               )}
 
-              {/* CONTAINER DIVIDIDO: LISTA DE MENSAGENS (TOPO) + PAINEL DE LEITURA (EMBAIXO OU LATERAL) */}
+              {/* CONTAINER DIVIDIDO: LISTA DE MENSAGENS (CSS GRID IMUNE A REGRAS DE TABELA GLOBAL) + PAINEL DE LEITURA */}
               <div
                 className={`flex-1 flex min-h-0 overflow-hidden ${
                   readingPaneLayout === 'right' ? 'flex-row' : 'flex-col'
                 }`}
               >
-                {/* PAINEL SUPERIOR: TABELA DE MENSAGENS DA CAIXA DE ENTRADA */}
+                {/* PAINEL SUPERIOR: LISTA DE MENSAGENS COM DESTAQUE DE LINHA INTEIRA E DRAG-AND-DROP */}
                 <div
+                  role="table"
+                  aria-label="Lista de mensagens"
                   className={`overflow-y-auto custom-scrollbar bg-white dark:bg-slate-950 ${
                     readingPaneLayout === 'bottom'
                       ? 'h-[44%] min-h-[190px] border-b-2 border-slate-300 dark:border-slate-700 shrink-0'
@@ -1323,147 +1838,214 @@ export const SharedEmailModule: React.FC<SharedEmailModuleProps> = ({ user, isAd
                         : 'flex-1'
                   }`}
                 >
-                  <table className="w-full border-collapse text-left table-fixed">
-                    <thead className="sticky top-0 z-10 bg-[#f0f0f4] dark:bg-slate-800 border-b border-slate-300 dark:border-slate-700 text-[11px] font-semibold text-slate-700 dark:text-slate-200">
-                      <tr>
-                        <th className="py-1.5 px-2 w-8 text-center" title="Com estrela">
-                          <Star size={12} className="mx-auto text-slate-500" />
-                        </th>
-                        <th className="py-1.5 px-1 w-7 text-center" title="Anexos">
-                          <Paperclip size={12} className="mx-auto text-slate-500" />
-                        </th>
-                        <th className="py-1.5 px-2.5 w-[44%] border-l border-slate-300/70 dark:border-slate-700">
-                          Assunto
-                        </th>
-                        <th
-                          className="py-1.5 px-1 w-8 text-center border-l border-slate-300/70 dark:border-slate-700"
-                          title="Status de leitura"
-                        >
-                          <Mail size={12} className="mx-auto text-slate-500" />
-                        </th>
-                        <th className="py-1.5 px-2.5 w-[33%] border-l border-slate-300/70 dark:border-slate-700">
-                          Correspondentes
-                        </th>
-                        <th className="py-1.5 px-3 w-[135px] text-right border-l border-slate-300/70 dark:border-slate-700">
-                          Data
-                        </th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {filteredEmails.length === 0 ? (
-                        <tr>
-                          <td colSpan={6} className="py-12 text-center text-xs text-slate-500">
-                            Nenhuma mensagem encontrada nesta pasta ou filtro.
-                          </td>
-                        </tr>
-                      ) : (
-                        filteredEmails.map((item) => {
-                          const isSelected = selectedEmail?.id === item.id;
-                          const isUnread = !item.isRead;
-                          const correspondentText =
-                            activeFolder === 'sent'
-                              ? `→ ${item.recipientName} <${item.recipientEmail}>`
-                              : `${item.senderName} <${item.senderEmail}>`;
+                  {/* Cabeçalho Ordenável das Colunas */}
+                  <div
+                    role="row"
+                    className="sticky top-0 z-10 grid grid-cols-[22px_32px_26px_minmax(0,1fr)_30px_minmax(0,0.75fr)_138px] items-center bg-[#f0f0f4] dark:bg-slate-800 border-b border-slate-300 dark:border-slate-700 text-[11px] font-semibold text-slate-700 dark:text-slate-200"
+                  >
+                    <div role="columnheader" className="py-1.5 text-center" title="Arrastar mensagem para pasta" />
 
-                          return (
-                            <tr
-                              key={item.id}
-                              onClick={() => handleSelectEmailRow(item)}
-                              onDoubleClick={() => handleOpenEmailInTab(item)}
-                              className={`border-b border-slate-100 dark:border-slate-800/70 text-xs cursor-pointer transition-colors ${
-                                isSelected
-                                  ? 'bg-[#0060df] text-white font-semibold'
-                                  : isUnread
-                                    ? 'bg-sky-50/40 dark:bg-sky-950/20 hover:bg-sky-100/50 dark:hover:bg-slate-800 font-bold text-slate-950 dark:text-white'
-                                    : 'hover:bg-slate-100 dark:hover:bg-slate-900 text-slate-700 dark:text-slate-300'
+                    <button
+                      type="button"
+                      role="columnheader"
+                      onClick={() => handleToggleSort('starred')}
+                      className="py-1.5 px-1 flex items-center justify-center gap-0.5 hover:bg-slate-200/70 dark:hover:bg-slate-700 cursor-pointer"
+                      title="Ordenar por Favorito"
+                    >
+                      <Star size={12} className="text-slate-500 dark:text-slate-300" />
+                      {renderSortIcon('starred')}
+                    </button>
+
+                    <div role="columnheader" className="py-1.5 flex items-center justify-center" title="Anexos">
+                      <Paperclip size={12} className="text-slate-500 dark:text-slate-300" />
+                    </div>
+
+                    <button
+                      type="button"
+                      role="columnheader"
+                      onClick={() => handleToggleSort('subject')}
+                      className="py-1.5 px-2.5 text-left border-l border-slate-300/70 dark:border-slate-700 flex items-center justify-between gap-1 hover:bg-slate-200/70 dark:hover:bg-slate-700 cursor-pointer truncate"
+                      title="Ordenar por Assunto"
+                    >
+                      <span className="truncate">Assunto</span>
+                      {renderSortIcon('subject')}
+                    </button>
+
+                    <div
+                      role="columnheader"
+                      className="py-1.5 flex items-center justify-center border-l border-slate-300/70 dark:border-slate-700"
+                      title="Status de leitura"
+                    >
+                      <Mail size={12} className="text-slate-500 dark:text-slate-300" />
+                    </div>
+
+                    <button
+                      type="button"
+                      role="columnheader"
+                      onClick={() => handleToggleSort('correspondent')}
+                      className="py-1.5 px-2.5 text-left border-l border-slate-300/70 dark:border-slate-700 flex items-center justify-between gap-1 hover:bg-slate-200/70 dark:hover:bg-slate-700 cursor-pointer truncate"
+                      title="Ordenar por Correspondentes"
+                    >
+                      <span className="truncate">Correspondentes</span>
+                      {renderSortIcon('correspondent')}
+                    </button>
+
+                    <button
+                      type="button"
+                      role="columnheader"
+                      onClick={() => handleToggleSort('date')}
+                      className="py-1.5 px-3 text-right border-l border-slate-300/70 dark:border-slate-700 flex items-center justify-end gap-1 hover:bg-slate-200/70 dark:hover:bg-slate-700 cursor-pointer"
+                      title="Ordenar por Data"
+                    >
+                      {renderSortIcon('date')}
+                      <span>Data</span>
+                    </button>
+                  </div>
+
+                  {/* Linhas da Lista de E-mails */}
+                  <div role="rowgroup" className="divide-y divide-slate-100 dark:divide-slate-800/70">
+                    {filteredEmails.length === 0 ? (
+                      <div className="py-12 px-4 text-center text-xs text-slate-500">
+                        Nenhuma mensagem encontrada nesta pasta ou filtro.
+                      </div>
+                    ) : (
+                      filteredEmails.map((item) => {
+                        const isSelected = selectedEmail?.id === item.id;
+                        const isUnread = !item.isRead;
+                        const isBeingDragged = draggingEmailId === item.id;
+                        const correspondentText =
+                          activeFolder === 'sent'
+                            ? `→ ${item.recipientName} <${item.recipientEmail}>`
+                            : `${item.senderName} <${item.senderEmail}>`;
+
+                        return (
+                          <div
+                            key={item.id}
+                            role="row"
+                            aria-selected={isSelected}
+                            draggable
+                            onDragStart={(e) => handleRowDragStart(e, item)}
+                            onDragEnd={handleRowDragEnd}
+                            onClick={() => handleSelectEmailRow(item)}
+                            onDoubleClick={() => handleOpenEmailInTab(item)}
+                            className={`group grid grid-cols-[22px_32px_26px_minmax(0,1fr)_30px_minmax(0,0.75fr)_138px] items-center text-xs cursor-pointer transition-colors ${
+                              isBeingDragged ? 'opacity-50 ring-2 ring-inset ring-dashed ring-[#0060df]' : ''
+                            } ${
+                              isSelected
+                                ? 'bg-[#0060df] text-white font-semibold shadow-2xs'
+                                : isUnread
+                                  ? 'bg-sky-50/70 dark:bg-sky-950/30 hover:bg-sky-100/80 dark:hover:bg-slate-800 font-bold text-slate-950 dark:text-white'
+                                  : 'bg-white dark:bg-slate-950 hover:bg-slate-100 dark:hover:bg-slate-900 text-slate-700 dark:text-slate-300'
+                            }`}
+                          >
+                            {/* Alça de Arraste */}
+                            <div
+                              role="cell"
+                              className="py-2 flex items-center justify-center cursor-grab active:cursor-grabbing"
+                              title="Arraste para mover esta mensagem para uma pasta"
+                            >
+                              <GripVertical
+                                size={12}
+                                className={
+                                  isSelected
+                                    ? 'text-white/75'
+                                    : 'text-slate-300 dark:text-slate-600 opacity-0 group-hover:opacity-100 transition-opacity'
+                                }
+                              />
+                            </div>
+
+                            {/* Coluna Estrela / Favorito */}
+                            <div
+                              role="cell"
+                              onClick={(e) => handleToggleStar(item, e)}
+                              className="py-2 flex items-center justify-center"
+                              title={item.isStarred ? 'Remover dos favoritos' : 'Marcar como favorito'}
+                            >
+                              <Star
+                                size={13}
+                                className={`transition-transform hover:scale-110 ${
+                                  item.isStarred
+                                    ? isSelected
+                                      ? 'text-amber-300 fill-amber-300'
+                                      : 'text-amber-500 fill-amber-400'
+                                    : isSelected
+                                      ? 'text-white/70 hover:text-white'
+                                      : 'text-slate-300 dark:text-slate-600 hover:text-amber-400'
+                                }`}
+                              />
+                            </div>
+
+                            {/* Coluna Ícone Anexo */}
+                            <div role="cell" className="py-2 flex items-center justify-center">
+                              {item.attachments.length > 0 && (
+                                <Paperclip
+                                  size={12}
+                                  className={isSelected ? 'text-white' : 'text-slate-500'}
+                                />
+                              )}
+                            </div>
+
+                            {/* Coluna Assunto + Pontinhos de Etiqueta */}
+                            <div role="cell" className="py-2 px-2.5 min-w-0">
+                              <div className="flex items-center gap-1.5 min-w-0">
+                                {item.tags.map((tId) => {
+                                  const tObj = EMAIL_TAGS.find((t) => t.id === tId);
+                                  if (!tObj) return null;
+                                  return (
+                                    <span
+                                      key={tId}
+                                      style={{ backgroundColor: isSelected ? '#ffffff' : tObj.color }}
+                                      className="w-2 h-2 rounded-full shrink-0"
+                                      title={tObj.label}
+                                    />
+                                  );
+                                })}
+                                <span className="truncate">{item.subject}</span>
+                              </div>
+                            </div>
+
+                            {/* Coluna Status Lida/Não Lida */}
+                            <div
+                              role="cell"
+                              onClick={(e) => handleToggleRead(item, e)}
+                              className="py-2 flex items-center justify-center"
+                              title={isUnread ? 'Marcar como lida' : 'Marcar como não lida'}
+                            >
+                              <span
+                                className={`inline-block w-2 h-2 rounded-full ${
+                                  isUnread
+                                    ? isSelected
+                                      ? 'bg-white'
+                                      : 'bg-emerald-500 ring-2 ring-emerald-500/20'
+                                    : isSelected
+                                      ? 'border border-white/80'
+                                      : 'border border-slate-400 dark:border-slate-600'
+                                }`}
+                              />
+                            </div>
+
+                            {/* Coluna Correspondentes */}
+                            <div role="cell" className="py-2 px-2.5 min-w-0 truncate">
+                              {correspondentText}
+                            </div>
+
+                            {/* Coluna Data */}
+                            <div
+                              role="cell"
+                              className={`py-2 px-3 text-right tabular-nums whitespace-nowrap text-[11px] ${
+                                isSelected ? 'text-white/95 font-semibold' : ''
                               }`}
                             >
-                              {/* Coluna Estrela */}
-                              <td
-                                onClick={(e) => handleToggleStar(item, e)}
-                                className="py-1.5 px-2 text-center"
-                                title={item.isStarred ? 'Remover estrela' : 'Marcar com estrela'}
-                              >
-                                <Star
-                                  size={13}
-                                  className={`mx-auto transition-transform hover:scale-110 ${
-                                    item.isStarred
-                                      ? isSelected
-                                        ? 'text-amber-300 fill-amber-300'
-                                        : 'text-amber-500 fill-amber-400'
-                                      : isSelected
-                                        ? 'text-white/60'
-                                        : 'text-slate-300 dark:text-slate-600'
-                                  }`}
-                                />
-                              </td>
-
-                              {/* Coluna Ícone Anexo */}
-                              <td className="py-1.5 px-1 text-center">
-                                {item.attachments.length > 0 && (
-                                  <Paperclip
-                                    size={12}
-                                    className={`mx-auto ${isSelected ? 'text-white' : 'text-slate-500'}`}
-                                  />
-                                )}
-                              </td>
-
-                              {/* Coluna Assunto + Badges de Etiqueta */}
-                              <td className="py-1.5 px-2.5 truncate">
-                                <div className="flex items-center gap-1.5 truncate">
-                                  {item.tags.map((tId) => {
-                                    const tObj = EMAIL_TAGS.find((t) => t.id === tId);
-                                    if (!tObj) return null;
-                                    return (
-                                      <span
-                                        key={tId}
-                                        style={{ backgroundColor: isSelected ? '#ffffff' : tObj.color }}
-                                        className="w-2 h-2 rounded-full shrink-0"
-                                        title={tObj.label}
-                                      />
-                                    );
-                                  })}
-                                  <span className="truncate">{item.subject}</span>
-                                </div>
-                              </td>
-
-                              {/* Coluna Bolinha Lida/Não Lida (Clicável) */}
-                              <td
-                                onClick={(e) => handleToggleRead(item, e)}
-                                className="py-1.5 px-1 text-center"
-                                title={isUnread ? 'Marcar como lida' : 'Marcar como não lida'}
-                              >
-                                <span
-                                  className={`inline-block w-2 h-2 rounded-full ${
-                                    isUnread
-                                      ? isSelected
-                                        ? 'bg-white'
-                                        : 'bg-emerald-500 ring-2 ring-emerald-500/20'
-                                      : isSelected
-                                        ? 'border border-white/70'
-                                        : 'border border-slate-400 dark:border-slate-600'
-                                  }`}
-                                />
-                              </td>
-
-                              {/* Coluna Correspondentes */}
-                              <td className="py-1.5 px-2.5 truncate">
-                                <span className="truncate">{correspondentText}</span>
-                              </td>
-
-                              {/* Coluna Data */}
-                              <td className="py-1.5 px-3 text-right tabular-nums whitespace-nowrap text-[11px]">
-                                {item.formattedDate}
-                              </td>
-                            </tr>
-                          );
-                        })
-                      )}
-                    </tbody>
-                  </table>
+                              {item.formattedDate}
+                            </div>
+                          </div>
+                        );
+                      })
+                    )}
+                  </div>
                 </div>
 
-                {/* PAINEL INFERIOR: PAINEL DE LEITURA DA MENSAGEM (READING PANE — ESTILO OUTLOOK / THUNDERBIRD) */}
+                {/* PAINEL INFERIOR / LATERAL: PAINEL DE LEITURA DA MENSAGEM */}
                 {readingPaneLayout !== 'hidden' && (
                   <div className="flex-1 flex flex-col min-h-[250px] overflow-hidden bg-white dark:bg-slate-950">
                     {selectedEmail ? (
@@ -1484,23 +2066,112 @@ export const SharedEmailModule: React.FC<SharedEmailModuleProps> = ({ user, isAd
         </div>
       </div>
 
-      {/* 3. RODAPÉ DE STATUS DO CLIENTE DE E-MAIL (IDÊNTICO AO CANTO INFERIOR DA IMAGEM 2) */}
+      {/* 3. RODAPÉ DE STATUS DO CLIENTE DE E-MAIL */}
       <div className="px-3 py-1 bg-[#e8e8ed] dark:bg-slate-900 border-t border-slate-300 dark:border-slate-800 flex items-center justify-between text-[10.5px] text-slate-600 dark:text-slate-400 shrink-0">
-        <div className="flex items-center gap-2">
-          <span className="inline-block w-2 h-2 rounded-full bg-emerald-500" />
-          <span>Conectado à Central de Comunicações GIPP • {igrejaNome}</span>
+        <div className="flex items-center gap-2 truncate">
+          <span className="inline-block w-2 h-2 rounded-full bg-emerald-500 shrink-0" />
+          <span className="truncate">
+            Central de Comunicações GIPP • {igrejaNome} • Dica: arraste uma mensagem para movê-la de pasta
+          </span>
         </div>
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-4 shrink-0">
           <span>Não lidas: {folderCounts.unreadInbox}</span>
           <span>Total na pasta: {filteredEmails.length}</span>
         </div>
       </div>
 
-      {/* 4. MODAL DE NOVA MENSAGEM / RESPONDER / ENCAMINHAR */}
+      {/* 4. MODAL DE CRIAR / EDITAR PASTA */}
+      {folderModalOpen && (
+        <div className="fixed inset-0 z-[9995] bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-white dark:bg-slate-900 w-full max-w-md rounded-xl border border-slate-300 dark:border-slate-700 shadow-2xl overflow-hidden animate-fadeIn">
+            <div className="px-4 py-2.5 bg-[#0060df] text-white flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <FolderPlus size={15} />
+                <span className="text-xs font-bold">
+                  {editingFolderId ? 'Editar Pasta de E-mails' : 'Criar Nova Pasta de E-mails'}
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setFolderModalOpen(false)}
+                className="p-1 rounded hover:bg-white/20 text-white cursor-pointer"
+              >
+                <X size={15} />
+              </button>
+            </div>
+
+            <form onSubmit={handleSaveFolder} className="p-4 space-y-4 text-xs">
+              <div>
+                <label className="block font-bold text-slate-700 dark:text-slate-200 mb-1.5">
+                  Nome da Pasta
+                </label>
+                <input
+                  type="text"
+                  autoFocus
+                  value={folderNameInput}
+                  onChange={(e) => setFolderNameInput(e.target.value)}
+                  placeholder="Ex: JOVENS & ADOLESCENTES, MISSÕES, EVENTOS..."
+                  className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-xs font-semibold text-slate-900 dark:text-slate-100 uppercase focus:outline-none focus:ring-2 focus:ring-[#0060df]"
+                />
+              </div>
+
+              <div>
+                <label className="block font-bold text-slate-700 dark:text-slate-200 mb-2">
+                  Cor do Ícone da Pasta
+                </label>
+                <div className="flex flex-wrap items-center gap-2">
+                  {FOLDER_COLOR_PALETTE.map((c) => {
+                    const active = folderColorInput === c.value;
+                    return (
+                      <button
+                        key={c.value}
+                        type="button"
+                        onClick={() => setFolderColorInput(c.value)}
+                        title={c.label}
+                        className={`w-7 h-7 rounded-full flex items-center justify-center cursor-pointer transition-transform ${
+                          active ? 'ring-2 ring-offset-2 ring-[#0060df] scale-110 dark:ring-offset-slate-900' : 'hover:scale-105'
+                        }`}
+                        style={{ backgroundColor: c.value }}
+                      >
+                        {active && <CheckCircle2 size={14} className="text-white" />}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Pré-visualização */}
+              <div className="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 flex items-center gap-2">
+                <Folder size={15} style={{ color: folderColorInput }} />
+                <span className="font-bold text-slate-800 dark:text-slate-100 truncate">
+                  {folderNameInput.trim().toUpperCase() || 'NOME DA NOVA PASTA'}
+                </span>
+              </div>
+
+              <div className="flex justify-end gap-2 pt-2 border-t border-slate-200 dark:border-slate-800">
+                <button
+                  type="button"
+                  onClick={() => setFolderModalOpen(false)}
+                  className="px-3.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+                >
+                  Cancelar
+                </button>
+                <button
+                  type="submit"
+                  className="px-4 py-1.5 rounded-lg bg-[#0060df] hover:bg-[#003eaa] text-white font-bold shadow-sm cursor-pointer"
+                >
+                  {editingFolderId ? 'Salvar Alterações' : 'Criar Pasta'}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* 5. MODAL DE NOVA MENSAGEM / RESPONDER / ENCAMINHAR */}
       {composeOpen && (
-        <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-[9995] bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
           <div className="bg-white dark:bg-slate-900 w-full max-w-2xl rounded-xl border border-slate-300 dark:border-slate-700 shadow-2xl overflow-hidden flex flex-col animate-fadeIn">
-            {/* Barra de título estilo janela Outlook */}
             <div className="px-4 py-2.5 bg-[#0060df] text-white flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Send size={14} />
@@ -1561,7 +2232,7 @@ export const SharedEmailModule: React.FC<SharedEmailModuleProps> = ({ user, isAd
                     onChange={(e) => setSelectedComposeSubfolder(e.target.value)}
                     className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-2.5 py-1.5 text-xs text-slate-800 dark:text-slate-200"
                   >
-                    {SUBFOLDERS.map((sf) => (
+                    {folders.map((sf) => (
                       <option key={sf.id} value={sf.id}>
                         Pasta: {sf.label}
                       </option>
@@ -1594,7 +2265,6 @@ export const SharedEmailModule: React.FC<SharedEmailModuleProps> = ({ user, isAd
                 />
               </div>
 
-              {/* Anexos simulados/adicionados */}
               {composeAttachments.length > 0 && (
                 <div className="flex flex-wrap gap-1.5 pt-1">
                   {composeAttachments.map((att, i) => (
@@ -1657,17 +2327,18 @@ export const SharedEmailModule: React.FC<SharedEmailModuleProps> = ({ user, isAd
   );
 
   // ============================================================================
-  // RENDERIZADOR DO PAINEL DE LEITURA (IDÊNTICO AO PAINEL INFERIOR DA IMAGEM 2)
+  // RENDERIZADOR DO PAINEL DE LEITURA (READING PANE — ESTILO OUTLOOK / THUNDERBIRD)
   // ============================================================================
   function renderReadingPane(email: NormalizedEmail) {
     const senderInitial = (email.senderName || 'G').trim().charAt(0).toUpperCase();
     const isBannerDismissed = Boolean(dismissedPrivacyBanner[email.id]);
+    const currentFolderObj = folders.find((f) => f.id === email.subfolder);
 
     return (
       <div className="flex-1 flex flex-col min-h-0 overflow-hidden bg-white dark:bg-slate-950 select-text">
-        {/* 1. CABEÇALHO DO PAINEL DE LEITURA (AVATAR, REMETENTE, BOTÕES RESPONDER/ENCAMINHAR/ARQUIVAR/SPAM/EXCLUIR/MAIS, PARA, DATA E ASSUNTO) */}
+        {/* 1. CABEÇALHO DO PAINEL DE LEITURA */}
         <div className="px-4 py-2.5 border-b border-slate-200 dark:border-slate-800 bg-[#f9f9fb] dark:bg-slate-900 shrink-0 space-y-1.5">
-          {/* Linha 1: Remetente à esquerda + Barra de botões de ação à direita */}
+          {/* Linha 1: Remetente + Botões de Ação */}
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2.5 min-w-0">
               <div className="w-8 h-8 rounded-full bg-slate-200 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs flex items-center justify-center shrink-0">
@@ -1686,7 +2357,6 @@ export const SharedEmailModule: React.FC<SharedEmailModuleProps> = ({ user, isAd
               </div>
             </div>
 
-            {/* Botões de Ação idênticos ao Outlook/Thunderbird da Imagem 2 */}
             <div className="flex flex-wrap items-center gap-1 relative">
               <button
                 type="button"
@@ -1728,7 +2398,7 @@ export const SharedEmailModule: React.FC<SharedEmailModuleProps> = ({ user, isAd
                 <Trash2 size={12} /> Excluir
               </button>
 
-              {/* Menu "Mais" */}
+              {/* Menu "Mais" (inclui Mover para Pasta + Etiquetas + Imprimir) */}
               <div className="relative">
                 <button
                   type="button"
@@ -1739,7 +2409,7 @@ export const SharedEmailModule: React.FC<SharedEmailModuleProps> = ({ user, isAd
                 </button>
 
                 {showMoreActionsMenu && (
-                  <div className="absolute right-0 top-full mt-1 w-52 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-xl py-1 z-40 text-xs">
+                  <div className="absolute right-0 top-full mt-1 w-60 max-h-80 overflow-y-auto rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-xl py-1 z-40 text-xs">
                     <button
                       type="button"
                       onClick={() => {
@@ -1771,6 +2441,26 @@ export const SharedEmailModule: React.FC<SharedEmailModuleProps> = ({ user, isAd
                     >
                       <Printer size={13} /> Imprimir mensagem
                     </button>
+
+                    <div className="my-1 border-t border-slate-200 dark:border-slate-800" />
+                    <div className="px-3 py-1 text-[10px] font-bold uppercase text-slate-400">
+                      Mover para Pasta
+                    </div>
+                    {folders.map((sf) => (
+                      <button
+                        key={sf.id}
+                        type="button"
+                        onClick={() => handleMoveEmailToSubfolder(email, sf.id)}
+                        className="w-full text-left px-3 py-1.5 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-between gap-2 cursor-pointer"
+                      >
+                        <span className="flex items-center gap-2 min-w-0">
+                          <Folder size={12} style={{ color: sf.color }} className="shrink-0" />
+                          <span className="truncate text-[11px]">{sf.label}</span>
+                        </span>
+                        {email.subfolder === sf.id && <CheckCircle2 size={12} className="text-emerald-600 shrink-0" />}
+                      </button>
+                    ))}
+
                     <div className="my-1 border-t border-slate-200 dark:border-slate-800" />
                     <div className="px-3 py-1 text-[10px] font-bold uppercase text-slate-400">
                       Aplicar Etiqueta
@@ -1811,19 +2501,22 @@ export const SharedEmailModule: React.FC<SharedEmailModuleProps> = ({ user, isAd
             </div>
           </div>
 
-          {/* Linha 2: Destinatário ("Para ...") à esquerda + Data/Hora à direita */}
-          <div className="flex items-center justify-between text-[11px] text-slate-600 dark:text-slate-400 pt-0.5">
+          {/* Linha 2: Destinatário + Pasta Atual + Data/Hora */}
+          <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-600 dark:text-slate-400 pt-0.5">
             <div className="flex items-center gap-1.5 truncate">
               <span className="text-slate-500">Para</span>
               <span className="font-semibold text-slate-800 dark:text-slate-200">
                 {email.recipientName}
               </span>
               <span className="text-slate-400">&lt;{email.recipientEmail}&gt;</span>
-              <span className="inline-flex items-center justify-center w-4 h-4 rounded-full bg-sky-100 dark:bg-sky-900/50 text-[#0060df] dark:text-sky-300 text-[9px] font-bold">
-                2
-              </span>
+              {currentFolderObj && (
+                <span className="inline-flex items-center gap-1 px-1.5 py-0.2 rounded bg-slate-200/70 dark:bg-slate-800 text-[10px] font-bold text-slate-600 dark:text-slate-300">
+                  <Folder size={10} style={{ color: currentFolderObj.color }} />
+                  {currentFolderObj.label}
+                </span>
+              )}
             </div>
-            <span className="tabular-nums font-medium text-slate-600 dark:text-slate-400 shrink-0 ml-2">
+            <span className="tabular-nums font-medium text-slate-600 dark:text-slate-400 shrink-0">
               {email.formattedDate}
             </span>
           </div>
@@ -1848,7 +2541,7 @@ export const SharedEmailModule: React.FC<SharedEmailModuleProps> = ({ user, isAd
           </div>
         </div>
 
-        {/* 2. FAIXA DE PROTEÇÃO / VERIFICAÇÃO DE PRIVACIDADE (IDÊNTICA À BARRA AZUL CLARA DA IMAGEM 2) */}
+        {/* 2. FAIXA DE VERIFICAÇÃO DE PRIVACIDADE */}
         {!isBannerDismissed && (
           <div className="px-3.5 py-1.5 bg-[#e8f4fd] dark:bg-sky-950/40 border-b border-sky-200 dark:border-sky-800/60 flex items-center justify-between gap-2 text-[11px] text-slate-800 dark:text-sky-200 shrink-0">
             <div className="flex items-center gap-2 min-w-0">
@@ -1877,7 +2570,7 @@ export const SharedEmailModule: React.FC<SharedEmailModuleProps> = ({ user, isAd
           </div>
         )}
 
-        {/* 3. BARRA DE ANEXOS (SE HOUVER) */}
+        {/* 3. BARRA DE ANEXOS */}
         {email.attachments.length > 0 && (
           <div className="px-4 py-1.5 bg-slate-50 dark:bg-slate-900/60 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center gap-2 shrink-0">
             <span className="text-[10.5px] font-bold text-slate-500 flex items-center gap-1">
@@ -1894,7 +2587,7 @@ export const SharedEmailModule: React.FC<SharedEmailModuleProps> = ({ user, isAd
           </div>
         )}
 
-        {/* 4. CORPO DA MENSAGEM NO PAINEL DE LEITURA (ESTILO TEMPLATE DE E-MAIL OUTLOOK/THUNDERBIRD DA IMAGEM 2) */}
+        {/* 4. CORPO DA MENSAGEM NO PAINEL DE LEITURA */}
         <div className="flex-1 overflow-y-auto p-4 sm:p-6 bg-white dark:bg-slate-950 custom-scrollbar">
           <div className="max-w-3xl mx-auto">
             <div className="text-center text-[11px] text-slate-500 dark:text-slate-400 mb-3 pb-2 border-b border-slate-200 dark:border-slate-800">
@@ -1909,7 +2602,6 @@ export const SharedEmailModule: React.FC<SharedEmailModuleProps> = ({ user, isAd
               .
             </div>
 
-            {/* Faixa Superior Institucional Azul Marinho (Idêntica ao bloco azul marinho da Imagem 2) */}
             <div className="h-6 bg-[#000a52] dark:bg-indigo-950 rounded-t-sm mb-5 flex items-center justify-between px-4">
               <span className="text-[9.5px] font-bold uppercase tracking-widest text-white/90">
                 {igrejaNome} • COMUNICAÇÃO OFICIAL
@@ -1917,7 +2609,6 @@ export const SharedEmailModule: React.FC<SharedEmailModuleProps> = ({ user, isAd
               <span className="text-[9.5px] font-mono text-white/75">GIPP-MAIL</span>
             </div>
 
-            {/* Saudação e Corpo Formatado */}
             <div className="px-2 sm:px-6 space-y-4">
               <p className="text-base font-bold text-slate-900 dark:text-white">
                 Olá,{' '}
@@ -1933,7 +2624,6 @@ export const SharedEmailModule: React.FC<SharedEmailModuleProps> = ({ user, isAd
                 {email.body}
               </div>
 
-              {/* Assinatura Institucional do Remetente */}
               <div className="pt-4 mt-6 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500">
                 <div>
                   <p className="font-bold text-slate-700 dark:text-slate-300">{email.senderName}</p>
@@ -1950,7 +2640,6 @@ export const SharedEmailModule: React.FC<SharedEmailModuleProps> = ({ user, isAd
                 )}
               </div>
 
-              {/* Caixa de Resposta Rápida Inline no Painel Inferior */}
               {quickReplyOpen && (
                 <div className="mt-4 p-3 rounded-xl border border-sky-300 dark:border-sky-800 bg-sky-50/40 dark:bg-slate-900 space-y-2.5">
                   <div className="flex items-center justify-between text-xs">
