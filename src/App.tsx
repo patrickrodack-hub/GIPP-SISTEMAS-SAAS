@@ -36,6 +36,7 @@ import { preprocessImage, storeMedia, getMedia, clearMedia, fetchAndCacheEbdCove
 import { serializeForLocalCache } from './utils/safeStorage';
 import { enforceSystemBranding, resolveOfficialSystemIcon, resolveOfficialSystemName } from './utils/systemBranding';
 import { GippDocsIcon, GippSheetsIcon } from './components/GippOfficeIcons';
+import { resolveModernIconComponent } from './components/iconPacks/ModernIconPackRegistry';
 import { 
     GoogleGLogo, GoogleMeetIcon, GoogleSheetsIcon, GoogleDocsIcon, 
     GoogleTasksIcon, GoogleCalendarIcon, GoogleGmailIcon, GoogleFormsIcon, 
@@ -107,7 +108,7 @@ const ModuleChangelog = lazy(() => import('./components/ModuleChangelog'));
 const ModuleIgreja = lazy(() => import('./components/ModuleIgreja'));
 const ModuleDesenvolvedor = lazy(() => import('./components/ModuleDesenvolvedor'));
 const ModuleAssistenteAI = lazy(() => import('./components/ModuleAssistenteAI'));
-const FloatingChatWidget = lazy(() => import('./components/FloatingChatWidget').then(m => ({ default: m.FloatingChatWidget })));
+import { FloatingChatWidget } from './components/FloatingChatWidget';
 import { FloatingActionButton } from './components/FloatingActionButton';
 const PortalCarteirinha = lazy(() => import('./components/PortalCarteirinha').then(m => ({ default: m.PortalCarteirinha })));
 // --- PORTAIS DO MEMBRO MODULARIZADOS COM LAZY LOADING ---
@@ -2072,33 +2073,102 @@ const THREED_COLORS = {
     teal: { bg: 'bg-teal-500', shadow: 'shadow-[0_4px_0_#0f766e,0_8px_16px_rgba(15,118,110,0.35)]', activeShadow: 'shadow-[0_1.5px_0_#0f766e,0_3px_6px_rgba(15,118,110,0.25)]', text: 'text-teal-50', textActive: 'text-white' },
     indigo: { bg: 'bg-indigo-500', shadow: 'shadow-[0_4px_0_#4338ca,0_8px_16px_rgba(67,56,202,0.35)]', activeShadow: 'shadow-[0_1.5px_0_#4338ca,0_3px_6px_rgba(67,56,202,0.25)]', text: 'text-indigo-50', textActive: 'text-white' },
     rose: { bg: 'bg-rose-500', shadow: 'shadow-[0_4px_0_#be123c,0_8px_16px_rgba(190,18,60,0.35)]', activeShadow: 'shadow-[0_1.5px_0_#be123c,0_3px_6px_rgba(190,18,60,0.25)]', text: 'text-rose-50', textActive: 'text-white' },
-    emerald: { bg: 'bg-emerald-500', shadow: 'shadow-[0_4px_0_#0479.0.0_8px_16px_rgba(4,120,87,0.35)]', activeShadow: 'shadow-[0_1.5px_0_#0479.0.0_3px_6px_rgba(4,120,87,0.25)]', text: 'text-emerald-50', textActive: 'text-white' },
-    purple: { bg: 'bg-purple-500', shadow: 'shadow-[0_4px_0_#6d29.0.0_8px_16px_rgba(109,40,217,0.35)]', activeShadow: 'shadow-[0_1.5px_0_#6d29.0.0_3px_6px_rgba(109,40,217,0.25)]', text: 'text-purple-50', textActive: 'text-white' },
+    emerald: { bg: 'bg-emerald-500', shadow: 'shadow-[0_4px_0_#047857,0_8px_16px_rgba(4,120,87,0.35)]', activeShadow: 'shadow-[0_1.5px_0_#047857,0_3px_6px_rgba(4,120,87,0.25)]', text: 'text-emerald-50', textActive: 'text-white' },
+    purple: { bg: 'bg-purple-500', shadow: 'shadow-[0_4px_0_#6d28d9,0_8px_16px_rgba(109,40,217,0.35)]', activeShadow: 'shadow-[0_1.5px_0_#6d28d9,0_3px_6px_rgba(109,40,217,0.25)]', text: 'text-purple-50', textActive: 'text-white' },
     slate: { bg: 'bg-slate-500', shadow: 'shadow-[0_4px_0_#334155,0_8px_16px_rgba(51,65,85,0.35)]', activeShadow: 'shadow-[0_1.5px_0_#334155,0_3px_6px_rgba(51,65,85,0.25)]', text: 'text-slate-50', textActive: 'text-white' },
     cyan: { bg: 'bg-cyan-500', shadow: 'shadow-[0_4px_0_#0e7490,0_8px_16px_rgba(14,116,144,0.35)]', activeShadow: 'shadow-[0_1.5px_0_#0e7490,0_3px_6px_rgba(14,116,144,0.25)]', text: 'text-cyan-50', textActive: 'text-white' },
     pink: { bg: 'bg-pink-500', shadow: 'shadow-[0_4px_0_#be185d,0_8px_16px_rgba(190,24,93,0.35)]', activeShadow: 'shadow-[0_1.5px_0_#be185d,0_3px_6px_rgba(190,24,93,0.25)]', text: 'text-pink-50', textActive: 'text-white' },
-    violet: { bg: 'bg-violet-500', shadow: 'shadow-[0_4px_0_#6d29.0.0_8px_16px_rgba(109,40,217,0.35)]', activeShadow: 'shadow-[0_1.5px_0_#6d29.0.0_3px_6px_rgba(109,40,217,0.25)]', text: 'text-violet-50', textActive: 'text-white' },
+    violet: { bg: 'bg-violet-500', shadow: 'shadow-[0_4px_0_#6d28d9,0_8px_16px_rgba(109,40,217,0.35)]', activeShadow: 'shadow-[0_1.5px_0_#6d28d9,0_3px_6px_rgba(109,40,217,0.25)]', text: 'text-violet-50', textActive: 'text-white' },
     orange: { bg: 'bg-orange-500', shadow: 'shadow-[0_4px_0_#c2410c,0_8px_16px_rgba(194,65,12,0.35)]', activeShadow: 'shadow-[0_1.5px_0_#c2410c,0_3px_6px_rgba(194,65,12,0.25)]', text: 'text-orange-50', textActive: 'text-white' },
 };
 
 export const SystemIcon = ({ id, icon: Icon, active, size = 18 }) => {
-    // Se for módulo Google Workspace, renderiza com fidelidade o vetor oficial multi-cor do Google
-    if (id === 'google_meet' || id === 'portal_meet') return <GoogleMeetIcon size={size + 2} className={`shrink-0 ${active ? "drop-shadow-md scale-110" : "hover:scale-105"}`} />;
-    if (id === 'google_sheets' || id === 'portal_sheets') return <GoogleSheetsIcon size={size + 2} className={`shrink-0 ${active ? "drop-shadow-md scale-110" : "hover:scale-105"}`} />;
-    if (id === 'google_docs' || id === 'portal_docs') return <GoogleDocsIcon size={size + 2} className={`shrink-0 ${active ? "drop-shadow-md scale-110" : "hover:scale-105"}`} />;
-    if (id === 'google_tasks' || id === 'portal_google_tasks') return <GoogleTasksIcon size={size + 2} className={`shrink-0 ${active ? "drop-shadow-md scale-110" : "hover:scale-105"}`} />;
-    if (id === 'google_calendar' || id === 'portal_calendar') return <GoogleCalendarIcon size={size + 2} className={`shrink-0 ${active ? "drop-shadow-md scale-110" : "hover:scale-105"}`} />;
-    if (id === 'gmail_oficial' || id === 'portal_gmail') return <GoogleGmailIcon size={size + 2} className={`shrink-0 ${active ? "drop-shadow-md scale-110" : "hover:scale-105"}`} />;
-    if (id === 'google_forms' || id === 'portal_forms') return <GoogleFormsIcon size={size + 2} className={`shrink-0 ${active ? "drop-shadow-md scale-110" : "hover:scale-105"}`} />;
-    if (id === 'google_classroom' || id === 'portal_classroom') return <GoogleClassroomIcon size={size + 2} className={`shrink-0 ${active ? "drop-shadow-md scale-110" : "hover:scale-105"}`} />;
-
     const context = useContext(ChurchContext);
     const pack = context?.db?.igreja?.pacote_icones || 'gipp';
-    
-    if (!Icon) return null;
+    const customModuleIcons = context?.db?.igreja?.icones_modulos || {};
+    const hasCustomOverride = Boolean(customModuleIcons && customModuleIcons[id]);
+
+    // Se for módulo Google Workspace sem personalização manual, renderiza o vetor oficial do Google
+    if (!hasCustomOverride) {
+        if (id === 'google_meet' || id === 'portal_meet') return <GoogleMeetIcon size={size + 2} className={`shrink-0 ${active ? "drop-shadow-md scale-110" : "hover:scale-105"}`} />;
+        if (id === 'google_sheets' || id === 'portal_sheets') return <GoogleSheetsIcon size={size + 2} className={`shrink-0 ${active ? "drop-shadow-md scale-110" : "hover:scale-105"}`} />;
+        if (id === 'google_docs' || id === 'portal_docs') return <GoogleDocsIcon size={size + 2} className={`shrink-0 ${active ? "drop-shadow-md scale-110" : "hover:scale-105"}`} />;
+        if (id === 'google_tasks' || id === 'portal_google_tasks') return <GoogleTasksIcon size={size + 2} className={`shrink-0 ${active ? "drop-shadow-md scale-110" : "hover:scale-105"}`} />;
+        if (id === 'google_calendar' || id === 'portal_calendar') return <GoogleCalendarIcon size={size + 2} className={`shrink-0 ${active ? "drop-shadow-md scale-110" : "hover:scale-105"}`} />;
+        if (id === 'gmail_oficial' || id === 'portal_gmail') return <GoogleGmailIcon size={size + 2} className={`shrink-0 ${active ? "drop-shadow-md scale-110" : "hover:scale-105"}`} />;
+        if (id === 'google_forms' || id === 'portal_forms') return <GoogleFormsIcon size={size + 2} className={`shrink-0 ${active ? "drop-shadow-md scale-110" : "hover:scale-105"}`} />;
+        if (id === 'google_classroom' || id === 'portal_classroom') return <GoogleClassroomIcon size={size + 2} className={`shrink-0 ${active ? "drop-shadow-md scale-110" : "hover:scale-105"}`} />;
+    }
+
+    const ResolvedIcon = resolveModernIconComponent(id, pack, customModuleIcons, Icon);
+    if (!ResolvedIcon) return null;
     
     const color = getModuleColor(id);
     const themeClass = COLOR_CLASSES[color] || COLOR_CLASSES.indigo;
+
+    // 1. Phosphor Duotone Pro (Moderno Corporativo)
+    if (pack === 'phosphor_duotone') {
+        if (active) {
+            return (
+                <div className="w-8 h-8 rounded-xl bg-white/20 border border-white/30 text-white flex items-center justify-center shrink-0 shadow-xs transition-all duration-150">
+                    <ResolvedIcon size={size + 1} className="shrink-0 text-white" />
+                </div>
+            );
+        }
+        return (
+            <div className={`w-8 h-8 rounded-xl border transition-all duration-150 flex items-center justify-center shrink-0 ${themeClass.bgNormal} border-current/15`}>
+                <ResolvedIcon size={size + 1} className="shrink-0" />
+            </div>
+        );
+    }
+
+    // 2. Phosphor Solid Executive (Executivo Sólido)
+    if (pack === 'phosphor_fill') {
+        if (active) {
+            return (
+                <div className="w-8 h-8 rounded-xl bg-white text-indigo-700 shadow-xs flex items-center justify-center shrink-0 transition-all duration-150">
+                    <ResolvedIcon size={size} className="shrink-0" />
+                </div>
+            );
+        }
+        return (
+            <div className={`w-8 h-8 rounded-xl transition-all duration-150 flex items-center justify-center shrink-0 shadow-xs ${themeClass.iosBg} text-white`}>
+                <ResolvedIcon size={size - 1} className="shrink-0 text-white" />
+            </div>
+        );
+    }
+
+    // 3. Cristal Duotone (Glassmorphism Moderno)
+    if (pack === 'phosphor_glass') {
+        if (active) {
+            return (
+                <div className="w-8 h-8 rounded-xl bg-white/22 backdrop-blur-md border border-white/40 text-white flex items-center justify-center shrink-0 shadow-[inset_0_1px_1px_rgba(255,255,255,0.5),0_4px_12px_rgba(0,0,0,0.18)] transition-all duration-150">
+                    <ResolvedIcon size={size + 1} className="shrink-0 text-white" />
+                </div>
+            );
+        }
+        return (
+            <div className={`w-8 h-8 rounded-xl backdrop-blur-md border transition-all duration-150 flex items-center justify-center shrink-0 shadow-[inset_0_1px_0_rgba(255,255,255,0.35)] ${themeClass.neon}`}>
+                <ResolvedIcon size={size + 1} className="shrink-0" />
+            </div>
+        );
+    }
+
+    // 4. Minimalista Ultra-Fine (Editorial Pro)
+    if (pack === 'phosphor_minimal') {
+        if (active) {
+            return (
+                <div className="w-8 h-8 rounded-lg bg-white/15 border border-white/30 text-white flex items-center justify-center shrink-0 transition-all duration-150">
+                    <ResolvedIcon size={size + 1} className="shrink-0 text-white" />
+                </div>
+            );
+        }
+        return (
+            <div className="w-8 h-8 rounded-lg border border-slate-200/80 dark:border-slate-700/70 bg-white/70 dark:bg-slate-900/60 text-slate-600 dark:text-slate-300 transition-all duration-150 flex items-center justify-center shrink-0">
+                <ResolvedIcon size={size + 1} className="shrink-0" />
+            </div>
+        );
+    }
 
     // GIPP 3D Esférico (Claymorphism)
     if (pack === '3d') {
@@ -2106,13 +2176,13 @@ export const SystemIcon = ({ id, icon: Icon, active, size = 18 }) => {
         if (active) {
             return (
                 <div className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 border-t border-white/40 shadow-inner ${threed.bg} ${threed.textActive} ${threed.activeShadow} scale-105 duration-150 transition-all`}>
-                    <Icon size={size - 2} strokeWidth={2.4} className="shrink-0" />
+                    <ResolvedIcon size={size - 2} strokeWidth={2.4} className="shrink-0" />
                 </div>
             );
         }
         return (
             <div className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 border-t border-white/20 transition-all duration-150 hover:scale-105 active:scale-95 ${threed.bg} ${threed.text} ${threed.shadow}`}>
-                <Icon size={size - 2} strokeWidth={2.1} className="shrink-0" />
+                <ResolvedIcon size={size - 2} strokeWidth={2.1} className="shrink-0" />
             </div>
         );
     }
@@ -2122,13 +2192,13 @@ export const SystemIcon = ({ id, icon: Icon, active, size = 18 }) => {
         if (active) {
             return (
                 <div className="w-8 h-8 rounded-lg bg-white/18 border border-white/25 text-white flex items-center justify-center shrink-0 transition-all duration-150">
-                    <Icon size={size - 2} strokeWidth={2.2} className="shrink-0 text-white" />
+                    <ResolvedIcon size={size - 2} strokeWidth={2.2} className="shrink-0 text-white" />
                 </div>
             );
         }
         return (
             <div className={`w-8 h-8 rounded-lg border transition-all duration-150 flex items-center justify-center shrink-0 ${themeClass.neon}`}>
-                <Icon size={size - 2} strokeWidth={1.9} className="shrink-0" />
+                <ResolvedIcon size={size - 2} strokeWidth={1.9} className="shrink-0" />
             </div>
         );
     }
@@ -2138,21 +2208,21 @@ export const SystemIcon = ({ id, icon: Icon, active, size = 18 }) => {
         if (pack === 'android') {
             return (
                 <div className="w-8 h-8 rounded-full bg-white text-indigo-700 shadow-xs flex items-center justify-center shrink-0 duration-150">
-                    <Icon size={size - 1} strokeWidth={2.2} className="shrink-0" />
+                    <ResolvedIcon size={size - 1} strokeWidth={2.2} className="shrink-0" />
                 </div>
             );
         }
         if (pack === 'ios') {
             return (
                 <div className="w-8 h-8 rounded-lg bg-white text-indigo-700 shadow-xs flex items-center justify-center shrink-0 duration-150">
-                    <Icon size={size - 2} strokeWidth={2} className="shrink-0" />
+                    <ResolvedIcon size={size - 2} strokeWidth={2} className="shrink-0" />
                 </div>
             );
         }
         // Windows 11
         return (
             <div className="w-8 h-8 rounded-lg bg-white/18 border border-white/25 text-white flex items-center justify-center shrink-0 duration-150">
-                <Icon size={size - 1} strokeWidth={1.9} className="shrink-0" />
+                <ResolvedIcon size={size - 1} strokeWidth={1.9} className="shrink-0" />
             </div>
         );
     }
@@ -2160,7 +2230,7 @@ export const SystemIcon = ({ id, icon: Icon, active, size = 18 }) => {
     if (pack === 'android') {
         return (
             <div className={`w-8 h-8 rounded-full transition-all duration-150 flex items-center justify-center border shrink-0 ${themeClass.bgNormal}`}>
-                <Icon size={size - 1} strokeWidth={2.1} className="shrink-0" />
+                <ResolvedIcon size={size - 1} strokeWidth={2.1} className="shrink-0" />
             </div>
         );
     }
@@ -2168,7 +2238,7 @@ export const SystemIcon = ({ id, icon: Icon, active, size = 18 }) => {
     if (pack === 'ios') {
         return (
             <div className={`w-8 h-8 rounded-lg transition-all duration-150 flex items-center justify-center shrink-0 shadow-[0_2px_4px_rgba(0,0,0,0.1)] ${themeClass.iosBg}`}>
-                <Icon size={size - 2} strokeWidth={2} className="text-white shrink-0" />
+                <ResolvedIcon size={size - 2} strokeWidth={2} className="text-white shrink-0" />
             </div>
         );
     }
@@ -2176,7 +2246,7 @@ export const SystemIcon = ({ id, icon: Icon, active, size = 18 }) => {
     // Windows 11 Default (Fluent Modern)
     return (
         <div className="w-8 h-8 rounded-lg transition-all duration-150 flex items-center justify-center border shrink-0 bg-slate-500/5 dark:bg-slate-800/60 border-slate-200/70 dark:border-slate-700/60 text-slate-500 dark:text-slate-400">
-            <Icon size={size - 1} strokeWidth={1.75} className="shrink-0" />
+            <ResolvedIcon size={size - 1} strokeWidth={1.75} className="shrink-0" />
         </div>
     );
 };
@@ -5149,19 +5219,22 @@ const MemberPortalLayout = () => {
                          <p className="text-[10px] text-emerald-600 font-black uppercase tracking-widest mt-1 bg-emerald-50 py-1 px-3 rounded-full inline-block">Portal do Membro</p>
                     </div>
                     <nav className="flex-1 p-3.5 space-y-1.5 overflow-y-auto no-scrollbar">
-                        {navItems.map(item => (
-                            <button
-                                key={item.id}
-                                onMouseEnter={() => preloadModule(item.id)}
-                                onFocus={() => preloadModule(item.id)}
-                                onTouchStart={() => preloadModule(item.id)}
-                                onPointerDown={() => preloadModule(item.id)}
-                                onClick={() => setView(item.id)}
-                                className={`w-full flex items-center gap-3.5 p-3 rounded-xl font-bold transition-all group ${view === item.id ? 'bg-emerald-600 text-white shadow-md shadow-emerald-500/30 transform scale-[1.01]' : 'text-slate-500 hover:bg-emerald-50 hover:text-slate-800'}`}
-                            >
-                                <item.icon size={18} className={`transition-transform duration-300 ${view === item.id ? 'text-white' : `${item.hoverColor || ''} group-hover:scale-110`}`}/> <span className="text-xs">{item.label}</span>
-                            </button>
-                        ))}
+                        {navItems.map(item => {
+                            const NavIcon = resolveModernIconComponent(item.id, db.igreja?.pacote_icones, db.igreja?.icones_modulos, item.icon);
+                            return (
+                                <button
+                                    key={item.id}
+                                    onMouseEnter={() => preloadModule(item.id)}
+                                    onFocus={() => preloadModule(item.id)}
+                                    onTouchStart={() => preloadModule(item.id)}
+                                    onPointerDown={() => preloadModule(item.id)}
+                                    onClick={() => setView(item.id)}
+                                    className={`w-full flex items-center gap-3.5 p-3 rounded-xl font-bold transition-all group ${view === item.id ? 'bg-emerald-600 text-white shadow-md shadow-emerald-500/30 transform scale-[1.01]' : 'text-slate-500 hover:bg-emerald-50 hover:text-slate-800'}`}
+                                >
+                                    <NavIcon size={19} className={`transition-transform duration-300 shrink-0 ${view === item.id ? 'text-white' : `${item.hoverColor || ''} group-hover:scale-110`}`}/> <span className="text-xs">{item.label}</span>
+                                </button>
+                            );
+                        })}
 
                         {/* Divisão Google Integração no Portal */}
                         {filteredGoogleNavItems.length > 0 && (
@@ -5354,6 +5427,7 @@ const MemberPortalLayout = () => {
                         <div className="grid grid-cols-3 gap-3">
                             {navItems.map(item => {
                                 const isSelected = view === item.id;
+                                const NavIcon = resolveModernIconComponent(item.id, db.igreja?.pacote_icones, db.igreja?.icones_modulos, item.icon);
                                 return (
                                     <button 
                                         key={item.id} 
@@ -5362,7 +5436,7 @@ const MemberPortalLayout = () => {
                                         onClick={() => { setView(item.id); setShowMoreMenu(false); }} 
                                         className={`flex flex-col items-center justify-center gap-2 p-3.5 rounded-2xl transition-all border ${isSelected ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-600 dark:text-emerald-400 font-extrabold shadow-xs' : 'bg-slate-500/5 border-transparent text-slate-600 dark:text-slate-300 hover:bg-slate-500/10'}`}
                                     >
-                                        <item.icon size={22} className={isSelected ? 'text-emerald-500' : 'text-slate-400 dark:text-slate-500'} />
+                                        <NavIcon size={22} className={isSelected ? 'text-emerald-500' : 'text-slate-400 dark:text-slate-500'} />
                                         <span className="text-[10px] font-bold text-center truncate w-full leading-tight">{item.label}</span>
                                     </button>
                                 );
@@ -6139,6 +6213,9 @@ const AppLayout = () => {
         (typeof user?.nome === 'string' && user.nome.toUpperCase() === 'PATRICK PESSOA')
     );
 
+    const activeIconPack = db.igreja?.pacote_icones || 'gipp';
+    const customModuleIcons = db.igreja?.icones_modulos || {};
+
     const ALL_AVAILABLE_MODULES = [
         { id: 'dashboard', icon: LayoutDashboard, label: "Visão Geral", color: 'text-blue-500', bg: 'bg-blue-500/10' },
         ...(isDeveloper ? [{ id: 'desenvolvedor', icon: Code, label: "Painel Master SaaS (Dev)", color: 'text-emerald-500', bg: 'bg-emerald-500/10' }] : []),
@@ -6199,7 +6276,10 @@ const AppLayout = () => {
         { id: 'changelog', icon: History, label: "Atualizações", color: 'text-fuchsia-500', bg: 'bg-fuchsia-500/10' },
         { id: 'sobre', icon: Info, label: "Sobre o GIPP", color: 'text-teal-500', bg: 'bg-teal-500/10' },
         { id: 'manual', icon: BookOpen, label: "Manual do Usuário", color: 'text-indigo-500', bg: 'bg-indigo-500/10' }
-    ];
+    ].map((mod) => ({
+        ...mod,
+        icon: resolveModernIconComponent(mod.id, activeIconPack, customModuleIcons, mod.icon)
+    }));
 
     const getModuleMeta = (id: string) => {
         const found = ALL_AVAILABLE_MODULES.find(m => m.id === id);

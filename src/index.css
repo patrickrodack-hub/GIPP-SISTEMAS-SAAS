@@ -1,4 +1,7 @@
 @import "tailwindcss";
+@source not "../server.ts";
+@source not "./data/bibliaArcCompressed.ts";
+@source not "./data/christianSongsDatabase.ts";
 @custom-variant dark (&:where(.dark, .dark *, .theme-dark, .theme-dark *));
 
 /* ==========================================================================

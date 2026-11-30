@@ -3,29 +3,40 @@ import react from '@vitejs/plugin-react';
 import path from 'path';
 import { visualizer } from 'rollup-plugin-visualizer';
 import { fileURLToPath } from 'url';
-import { defineConfig } from 'vite';
+import { defineConfig, type PluginOption } from 'vite';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 export default defineConfig(() => {
-  return {
-    plugins: [
-      react(),
-      tailwindcss(),
+  const plugins: PluginOption[] = [
+    react(),
+    tailwindcss(),
+  ];
+
+  if (process.env.ANALYZE_BUNDLE === 'true') {
+    plugins.push(
       visualizer({
         filename: 'dist/stats.html',
         open: false,
         gzipSize: process.env.ANALYZE_COMPRESSION === 'true',
         brotliSize: process.env.ANALYZE_COMPRESSION === 'true',
         template: 'treemap',
-      }),
-    ],
+      })
+    );
+  }
+
+  return {
+    plugins,
     build: {
       outDir: 'dist',
       emptyOutDir: true,
+      sourcemap: false,
+      reportCompressedSize: false,
+      minify: 'esbuild',
       chunkSizeWarningLimit: 2500,
       rollupOptions: {
+        maxParallelFileOps: 4,
         output: {
           manualChunks(id) {
             if (id.includes('node_modules')) {

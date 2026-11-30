@@ -43,6 +43,11 @@ import {
 
 import { GALLERY_WALLPAPERS, ANIMATION_OPTIONS } from './ModuleRedeSocial';
 import { requestAppFullscreen } from '../lib/performanceHelpers';
+import { Church as PhosphorChurch } from '@phosphor-icons/react/dist/csr/Church';
+import { UsersThree as PhosphorUsersThree } from '@phosphor-icons/react/dist/csr/UsersThree';
+import { TrendUp as PhosphorTrendUp } from '@phosphor-icons/react/dist/csr/TrendUp';
+import { MusicNotes as PhosphorMusicNotes } from '@phosphor-icons/react/dist/csr/MusicNotes';
+import { ModuleIconCustomizerPanel } from './iconPacks/ModuleIconCustomizerPanel';
 
 // Exporting component
 const ModuleConfigVisual = () => {
@@ -53,6 +58,7 @@ const ModuleConfigVisual = () => {
     const [selectedAnim, setSelectedAnim] = useState(configData.tipo_animacao || 'auto');
     const [opacityFilter, setOpacityFilter] = useState(configData.papel_parede_opacidade !== undefined ? Number(configData.papel_parede_opacidade) : 40);
     const [selectedIconPack, setSelectedIconPack] = useState(configData.pacote_icones || 'gipp');
+    const [customModuleIcons, setCustomModuleIcons] = useState<Record<string, string>>(configData.icones_modulos || {});
     const [customUrl, setCustomUrl] = useState('');
     const [saving, setSaving] = useState(false);
     const [previewTheme, setPreviewTheme] = useState(osTheme || 'default');
@@ -85,6 +91,9 @@ const ModuleConfigVisual = () => {
         if (configData.pacote_icones !== undefined) {
              setSelectedIconPack(configData.pacote_icones || 'gipp');
         }
+        if (configData.icones_modulos !== undefined) {
+             setCustomModuleIcons(configData.icones_modulos || {});
+        }
     }, [db.igreja]);
 
     const handleSaveConfig = async (wall = selectedWall, anim = selectedAnim, opacity = opacityFilter, iconPack = selectedIconPack) => {
@@ -102,6 +111,43 @@ const ModuleConfigVisual = () => {
             addToast("Erro ao gravar novas configurações visuais.", "error");
         } finally {
             setSaving(false);
+        }
+    };
+
+    const handleUpdateModuleIcon = async (moduleId: string, iconKey: string | null) => {
+        const nextIcons = { ...customModuleIcons };
+        if (iconKey) {
+            nextIcons[moduleId] = iconKey;
+        } else {
+            delete nextIcons[moduleId];
+        }
+        setCustomModuleIcons(nextIcons);
+        try {
+            await setDoc(doc(dbFirestore, 'artifacts', appId, 'public', 'data', 'settings', 'config'), {
+                icones_modulos: nextIcons
+            }, { merge: true });
+            addToast(
+                iconKey
+                    ? "Ícone do módulo atualizado com sucesso!"
+                    : "Ícone do módulo restaurado para o padrão semântico!",
+                "success"
+            );
+        } catch (err) {
+            console.error(err);
+            addToast("Erro ao salvar personalização de ícone.", "error");
+        }
+    };
+
+    const handleResetAllIcons = async () => {
+        setCustomModuleIcons({});
+        try {
+            await setDoc(doc(dbFirestore, 'artifacts', appId, 'public', 'data', 'settings', 'config'), {
+                icones_modulos: {}
+            }, { merge: true });
+            addToast("Todos os ícones foram restaurados para o mapeamento semântico padrão!", "success");
+        } catch (err) {
+            console.error(err);
+            addToast("Erro ao restaurar os ícones padrão.", "error");
         }
     };
 
@@ -837,8 +883,60 @@ const ModuleConfigVisual = () => {
                             </div>
                         </div>
 
-                        <div className="flex flex-col space-y-3">
+                        <div className="flex flex-col space-y-3 max-h-[460px] overflow-y-auto pr-1.5 custom-scrollbar">
                             {[
+                                {
+                                    id: 'phosphor_duotone',
+                                    name: 'Phosphor Duotone Pro (Moderno Corporativo)',
+                                    desc: 'Pacote profissional com preenchimento em dois tons, desenhado sob medida para a descrição de cada módulo eclesiástico.',
+                                    previewStyle: (
+                                        <div className="flex gap-1.5 items-center">
+                                            <div className="w-8 h-8 rounded-xl bg-blue-500/12 text-blue-600 dark:text-blue-400 border border-blue-500/25 flex items-center justify-center"><PhosphorChurch size={17} weight="duotone" /></div>
+                                            <div className="w-8 h-8 rounded-xl bg-indigo-500/12 text-indigo-600 dark:text-indigo-400 border border-indigo-500/25 flex items-center justify-center"><PhosphorUsersThree size={17} weight="duotone" /></div>
+                                            <div className="w-8 h-8 rounded-xl bg-emerald-500/12 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25 flex items-center justify-center"><PhosphorTrendUp size={17} weight="duotone" /></div>
+                                            <div className="w-8 h-8 rounded-xl bg-violet-500/12 text-violet-600 dark:text-violet-400 border border-violet-500/25 flex items-center justify-center"><PhosphorMusicNotes size={17} weight="duotone" /></div>
+                                        </div>
+                                    )
+                                },
+                                {
+                                    id: 'phosphor_fill',
+                                    name: 'Phosphor Solid Executive (Executivo Sólido)',
+                                    desc: 'Símbolos geométricos sólidos de alto impacto em cápsulas vibrantes com contraste máximo para painéis administrativos.',
+                                    previewStyle: (
+                                        <div className="flex gap-1.5 items-center">
+                                            <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-blue-500 to-blue-600 text-white shadow-sm flex items-center justify-center"><PhosphorChurch size={16} weight="fill" /></div>
+                                            <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-500 to-indigo-600 text-white shadow-sm flex items-center justify-center"><PhosphorUsersThree size={16} weight="fill" /></div>
+                                            <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-emerald-500 to-emerald-600 text-white shadow-sm flex items-center justify-center"><PhosphorTrendUp size={16} weight="fill" /></div>
+                                            <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-violet-500 to-violet-600 text-white shadow-sm flex items-center justify-center"><PhosphorMusicNotes size={16} weight="fill" /></div>
+                                        </div>
+                                    )
+                                },
+                                {
+                                    id: 'phosphor_glass',
+                                    name: 'Cristal Duotone (Glassmorphism Moderno)',
+                                    desc: 'Camadas translúcidas com efeito de vidro fosco, brilho especular superior e ícones temáticos duotone de alta definição.',
+                                    previewStyle: (
+                                        <div className="flex gap-1.5 items-center">
+                                            <div className="w-8 h-8 rounded-xl bg-blue-500/18 dark:bg-blue-400/15 backdrop-blur-md text-blue-700 dark:text-blue-300 border border-white/60 dark:border-blue-400/30 shadow-xs flex items-center justify-center"><PhosphorChurch size={17} weight="duotone" /></div>
+                                            <div className="w-8 h-8 rounded-xl bg-indigo-500/18 dark:bg-indigo-400/15 backdrop-blur-md text-indigo-700 dark:text-indigo-300 border border-white/60 dark:border-indigo-400/30 shadow-xs flex items-center justify-center"><PhosphorUsersThree size={17} weight="duotone" /></div>
+                                            <div className="w-8 h-8 rounded-xl bg-emerald-500/18 dark:bg-emerald-400/15 backdrop-blur-md text-emerald-700 dark:text-emerald-300 border border-white/60 dark:border-emerald-400/30 shadow-xs flex items-center justify-center"><PhosphorTrendUp size={17} weight="duotone" /></div>
+                                            <div className="w-8 h-8 rounded-xl bg-violet-500/18 dark:bg-violet-400/15 backdrop-blur-md text-violet-700 dark:text-violet-300 border border-white/60 dark:border-violet-400/30 shadow-xs flex items-center justify-center"><PhosphorMusicNotes size={17} weight="duotone" /></div>
+                                        </div>
+                                    )
+                                },
+                                {
+                                    id: 'phosphor_minimal',
+                                    name: 'Minimalista Ultra-Fine (Editorial Pro)',
+                                    desc: 'Traços leves e refinados de precisão tipográfica em molduras limpas, ideal para leitura prolongada e visual executivo.',
+                                    previewStyle: (
+                                        <div className="flex gap-1.5 items-center">
+                                            <div className="w-8 h-8 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 flex items-center justify-center"><PhosphorChurch size={17} weight="light" /></div>
+                                            <div className="w-8 h-8 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 flex items-center justify-center"><PhosphorUsersThree size={17} weight="light" /></div>
+                                            <div className="w-8 h-8 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 flex items-center justify-center"><PhosphorTrendUp size={17} weight="light" /></div>
+                                            <div className="w-8 h-8 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 flex items-center justify-center"><PhosphorMusicNotes size={17} weight="light" /></div>
+                                        </div>
+                                    )
+                                },
                                 {
                                     id: '3d',
                                     name: 'GIPP 3D Esférico (Claymorphism)',
@@ -1016,6 +1114,14 @@ const ModuleConfigVisual = () => {
                         </div>
                     </div>
                 </div>
+
+                {/* Seção 5: Personalização Individual de Ícones por Módulo */}
+                <ModuleIconCustomizerPanel
+                    selectedIconPack={selectedIconPack}
+                    customModuleIcons={customModuleIcons}
+                    onUpdateModuleIcon={handleUpdateModuleIcon}
+                    onResetAllIcons={handleResetAllIcons}
+                />
             </div>
         </div>
     );

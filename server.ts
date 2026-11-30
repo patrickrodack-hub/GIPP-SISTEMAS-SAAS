@@ -4480,7 +4480,10 @@ app.use((err: any, _req: express.Request, res: express.Response, next: express.N
 });
 
 async function start() {
-    if (!IS_VERCEL && process.env.NODE_ENV !== "production") {
+    const isCompiledServer = Boolean(process.argv[1] && process.argv[1].endsWith(".cjs"));
+    const isProductionRuntime = process.env.NODE_ENV === "production" || isCompiledServer;
+
+    if (!IS_VERCEL && !isProductionRuntime) {
         console.log("[Vite] Inicializando servidor de desenvolvimento...");
         try {
             const viteModuleName = "vite";
