@@ -18,8 +18,11 @@ import {
   Check,
   Sparkles,
   ShieldCheck,
+  MessageCircle,
+  Mail,
 } from 'lucide-react';
 import { safeText } from '../utils/appFormatters';
+import { buildBodaParabensPayload } from '../data/bodasData';
 import {
   PRINT_PALETTES,
   getPaletteTheme,
@@ -77,6 +80,7 @@ const MODE_LABELS: Record<string, string> = {
   cert_consagracao: 'Certificado de Consagração Ministerial',
   cert_crianca: 'Certificado de Apresentação de Criança',
   cert_casamento: 'Certificado de Casamento Religioso',
+  cert_aniversario_casamento: 'Certificado de Aniversário de Casamento (Bodas)',
   cert_curso: 'Certificado de Curso / Teologia',
   cert_evento: 'Certificado de Participação em Evento',
   cert_ebd: 'Certificado da Escola Bíblica Dominical',
@@ -123,6 +127,9 @@ const MODE_LABELS: Record<string, string> = {
   dp_rescisao_trct: 'Demonstrativo de Rescisão (TRCT)',
   rel_ia_aconselhamento: 'Estratégia Pastoral Familiar',
   rel_ia_culto_domestico: 'Roteiro de Culto Doméstico',
+  rel_familia_boda: 'Relatório de Boda e Ministração Bíblica',
+  rel_familia_bodas_catalogo: 'Catálogo de Bodas e Ministrações Bíblicas',
+  rel_familia_aniversarios_casamento: 'Relatório de Aniversários de Casamento e Reflexões Bíblicas',
   rel_ebd_imprimir: 'Estudo Didático EBD',
   rel_apostila: 'Apostila Teológica GIPP',
   nf_servico: 'Fatura de Serviço SaaS GIPP',
@@ -260,6 +267,9 @@ export const PrintSystem: React.FC<{
       'dp_rescisao_trct',
       'rel_ia_aconselhamento',
       'rel_ia_culto_domestico',
+      'rel_familia_boda',
+      'rel_familia_bodas_catalogo',
+      'rel_familia_aniversarios_casamento',
       'rel_ebd_imprimir',
       'rel_apostila',
       'nf_servico',
@@ -391,6 +401,19 @@ export const DocumentPreviewModal: React.FC<{
   const docTitle =
     (mode === true || data?.tipo === 'Ponto' ? 'Folha de Registro de Ponto' : MODE_LABELS[modeStr]) ||
     safeText(data?.titulo || 'Documento Oficial GIPP');
+
+  const bodaSharePayload = useMemo(() => {
+    if (modeStr !== 'rel_familia_boda') return null;
+    return buildBodaParabensPayload({
+      casal: data?.casal,
+      anos: Number(data?.anos ?? data?.boda?.anos ?? 0),
+      boda: data?.boda,
+      churchName: data?.igreja?.nome || 'Assembleia de Deus',
+      formattedDate: data?.formattedDate,
+      telefone: data?.telefone,
+      email: data?.email,
+    });
+  }, [modeStr, data]);
 
   const sheetWidthPx = orientation === 'landscape' ? A4_LANDSCAPE_PX : A4_PORTRAIT_PX;
   const pageHeightPx = orientation === 'landscape' ? A4_PORTRAIT_PX : A4_LANDSCAPE_PX;
@@ -545,6 +568,37 @@ export const DocumentPreviewModal: React.FC<{
         </div>
 
         <div className="flex items-center gap-2 flex-wrap">
+          {bodaSharePayload && (
+            <>
+              <a
+                href={bodaSharePayload.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-green-600 hover:bg-green-700 px-3 py-2 text-xs font-bold text-white shadow-xs transition-colors whitespace-nowrap"
+                title={
+                  bodaSharePayload.cleanPhone
+                    ? `Enviar parabéns com texto da boda para ${data?.telefone}`
+                    : 'Enviar parabéns com texto da boda pelo WhatsApp'
+                }
+              >
+                <MessageCircle size={14} />
+                WhatsApp
+              </a>
+              <a
+                href={bodaSharePayload.mailtoUrl}
+                className="inline-flex items-center gap-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 px-3 py-2 text-xs font-bold text-white shadow-xs transition-colors whitespace-nowrap"
+                title={
+                  bodaSharePayload.cleanEmail
+                    ? `Enviar parabéns por e-mail para ${bodaSharePayload.cleanEmail}`
+                    : 'Enviar parabéns com texto da boda por E-mail'
+                }
+              >
+                <Mail size={14} />
+                E-mail
+              </a>
+            </>
+          )}
+
           <button
             type="button"
             onClick={handleDownloadPdf}

@@ -3,7 +3,7 @@ import {
   Award, Droplets, Baby, Heart, Book, Megaphone, GraduationCap, 
   Printer, Edit, Search, CheckCircle, Copy, ExternalLink, ShieldCheck, 
   Calendar, User, Plus, Filter, RefreshCw, QrCode, FileText, Stamp,
-  Clock, Hash, Sparkles, AlertCircle
+  Clock, Hash, Sparkles, AlertCircle, Gift
 } from 'lucide-react';
 import { collection, doc, addDoc, setDoc } from 'firebase/firestore';
 
@@ -12,6 +12,7 @@ import {
   getTodayDate, formatDateLocal, copyToClipboard
 } from '../App';
 import { SeloOficialGipp } from './print/SeloOficialGipp';
+import { BODAS_CATALOGO, getBodaInfoByYears } from '../data/bodasData';
 
 export const ModuleCertificados = () => {
     const { db, setPrintMode, setPrintData, setPreviewOpen, dbFirestore, appId, addToast, logAction } = useContext(ChurchContext); 
@@ -32,7 +33,14 @@ export const ModuleCertificados = () => {
         curso: 'Teologia Básica', carga_horaria: '',
         evento: 'Congresso Anual', tema_evento: '',
         turma_id: '', turma_nome: '', professor: '', trimestre: '4º Trimestre / ' + new Date().getFullYear(),
-        livro: '', folha: '', termo: ''
+        livro: '', folha: '', termo: '',
+        data_casamento: '',
+        anos_casamento: '',
+        bodas_nome: '',
+        versiculo_boda: '',
+        versiculo_ref_boda: '',
+        mensagem_homenagem: '',
+        coordenador_familia: 'Ministério da Família'
     });
 
     const certTypes = [
@@ -40,6 +48,7 @@ export const ModuleCertificados = () => {
         { id: 'cert_consagracao', label: 'Consagração Ministerial', icon: Award, color: 'rose', desc: 'Ordenação ao ministério pastoral, presbiteral ou diaconal.' }, 
         { id: 'cert_crianca', label: 'Apresent. de Criança', icon: Baby, color: 'amber', desc: 'Ato de consagração e dedicação infantil ao Senhor.' }, 
         { id: 'cert_casamento', label: 'Casamento Religioso', icon: Heart, color: 'pink', desc: 'Enlace matrimonial eclesiástico com bênção sacerdotal.' }, 
+        { id: 'cert_aniversario_casamento', label: 'Aniversário de Casamento', icon: Gift, color: 'amber', desc: 'Homenagem de bodas e renovação de aliança conjugal.' },
         { id: 'cert_curso', label: 'Conclusão de Curso / Teologia', icon: Book, color: 'indigo', desc: 'Diplomas teológicos e seminários de capacitação.' },
         { id: 'cert_evento', label: 'Participação em Evento', icon: Megaphone, color: 'emerald', desc: 'Certificação de congressos, retiros e conferências.' },
         { id: 'cert_ebd', label: 'Escola Bíblica Dominical', icon: GraduationCap, color: 'purple', desc: 'Aprovação e frequência nas turmas da EBD.' }
@@ -97,6 +106,119 @@ export const ModuleCertificados = () => {
         return Array.from(new Set([...defaults, ...cadastrados]));
     }, [db.cursos]);
 
+    // Casais cadastrados (Núcleos Familiares + Rol de Membros com data_casamento/cônjuge)
+    const casaisCadastrados = useMemo(() => {
+        const list: { id: string; label: string; esposo: string; esposa: string; dataCasamento: string }[] = [];
+        const seen = new Set<string>();
+
+        const splitCouple = (raw: string) => {
+            const parts = raw.split(/\s*(?:&| e )\s*/i).map(s => s.trim()).filter(Boolean);
+            return { esposo: parts[0] || raw.trim(), esposa: parts[1] || '' };
+        };
+
+        try {
+            const rawFam = localStorage.getItem('mf_familias');
+            if (rawFam) {
+                const fams = JSON.parse(rawFam);
+                if (Array.isArray(fams)) {
+                    fams.forEach((f: any) => {
+                        if (!f?.dataCasamento && !f?.nomeCasal) return;
+                        const coupleName = (f.nomeCasal || f.nome || '').trim();
+                        if (!coupleName) return;
+                        const { esposo, esposa } = splitCouple(coupleName);
+                        const key = `${esposo.toLowerCase()}|${esposa.toLowerCase()}`;
+                        if (seen.has(key)) return;
+                        seen.add(key);
+                        list.push({
+                            id: `fam_${f.id}`,
+                            label: `${coupleName}${f.dataCasamento ? ` (${f.dataCasamento.split('-').reverse().join('/')})` : ''}`,
+                            esposo,
+                            esposa,
+                            dataCasamento: f.dataCasamento || '',
+                        });
+                    });
+                }
+            }
+        } catch {
+            // Ignora falha de leitura local
+        }
+
+        (db.membros || []).forEach((m: any) => {
+            if (!m?.data_casamento && !m?.conjuge) return;
+            const esposo = String(m.nome || '').trim();
+            const esposa = String(m.conjuge || m.conjuge_nome || '').trim();
+            if (!esposo) return;
+            const key = [esposo.toLowerCase(), esposa.toLowerCase()].sort().join('|');
+            if (seen.has(key)) return;
+            seen.add(key);
+            const display = esposa ? `${esposo} & ${esposa}` : esposo;
+            list.push({
+                id: `mem_${m.id}`,
+                label: `${display}${m.data_casamento ? ` (${String(m.data_casamento).split('T')[0].split('-').reverse().join('/')})` : ''}`,
+                esposo,
+                esposa,
+                dataCasamento: m.data_casamento ? String(m.data_casamento).split('T')[0] : '',
+            });
+        });
+
+        return list;
+    }, [db.membros]);
+
+    const applyWeddingYearsAndBoda = (anosVal: number) => {
+        const cleanAnos = Math.max(0, Math.floor(anosVal));
+        const info = getBodaInfoByYears(cleanAnos);
+        setCertData(prev => ({
+            ...prev,
+            anos_casamento: String(cleanAnos),
+            bodas_nome: info.nome,
+            versiculo_boda: info.versiculoTexto,
+            versiculo_ref_boda: info.versiculoReferencia,
+        }));
+    };
+
+    const handleWeddingDateChange = (dateIso: string) => {
+        if (!dateIso) {
+            setCertData(prev => ({ ...prev, data_casamento: '' }));
+            return;
+        }
+        const wedYear = parseInt(dateIso.split('-')[0], 10);
+        const refYear = parseInt((certData.data_evento || getTodayDate()).split('-')[0], 10) || new Date().getFullYear();
+        if (!Number.isNaN(wedYear) && wedYear >= 1900) {
+            const anos = Math.max(0, refYear - wedYear);
+            const info = getBodaInfoByYears(anos);
+            setCertData(prev => ({
+                ...prev,
+                data_casamento: dateIso,
+                anos_casamento: String(anos),
+                bodas_nome: info.nome,
+                versiculo_boda: info.versiculoTexto,
+                versiculo_ref_boda: info.versiculoReferencia,
+            }));
+        } else {
+            setCertData(prev => ({ ...prev, data_casamento: dateIso }));
+        }
+    };
+
+    const handleSelectCoupleForAnniversary = (coupleId: string) => {
+        if (!coupleId) return;
+        const found = casaisCadastrados.find(c => c.id === coupleId);
+        if (!found) return;
+        const wedYear = found.dataCasamento ? parseInt(found.dataCasamento.split('-')[0], 10) : NaN;
+        const refYear = parseInt((certData.data_evento || getTodayDate()).split('-')[0], 10) || new Date().getFullYear();
+        const anos = !Number.isNaN(wedYear) && wedYear >= 1900 ? Math.max(0, refYear - wedYear) : null;
+        const info = anos !== null ? getBodaInfoByYears(anos) : null;
+        setCertData(prev => ({
+            ...prev,
+            nome_noivo: found.esposo,
+            nome_noiva: found.esposa,
+            data_casamento: found.dataCasamento || prev.data_casamento,
+            anos_casamento: anos !== null ? String(anos) : prev.anos_casamento,
+            bodas_nome: info ? info.nome : prev.bodas_nome,
+            versiculo_boda: info ? info.versiculoTexto : prev.versiculo_boda,
+            versiculo_ref_boda: info ? info.versiculoReferencia : prev.versiculo_ref_boda,
+        }));
+    };
+
     const handlePrint = async () => { 
         if (!selectedType) return;
         
@@ -106,12 +228,20 @@ export const ModuleCertificados = () => {
             membroInfo = (db.membros || []).find((m: any) => String(m.id).trim() === cleanId);
         }
 
-        // Nome titular com prioridade estrita: digitado/confirmado > encontrado no membro > criança > noivo > Titular
-        const titularNome = certData.nome_titular?.trim() || 
-                            membroInfo?.nome || 
-                            certData.nome_crianca?.trim() || 
-                            certData.nome_noivo?.trim() || 
-                            'Titular Homenageado';
+        // Nome titular com prioridade estrita (para casamento/aniversário de casamento, compõe o nome do casal)
+        const coupleDisplayName =
+            certData.nome_noivo?.trim() && certData.nome_noiva?.trim()
+                ? `${certData.nome_noivo.trim()} & ${certData.nome_noiva.trim()}`
+                : certData.nome_noivo?.trim() || certData.nome_noiva?.trim() || '';
+
+        const titularNome =
+            selectedType === 'cert_casamento' || selectedType === 'cert_aniversario_casamento'
+                ? coupleDisplayName || certData.nome_titular?.trim() || 'Casal Homenageado'
+                : certData.nome_titular?.trim() ||
+                  membroInfo?.nome ||
+                  certData.nome_crianca?.trim() ||
+                  certData.nome_noivo?.trim() ||
+                  'Titular Homenageado';
 
         let turmaInfo = null;
         let professoresNomes = certData.professor?.trim() || 'Superintendência EBD';
@@ -136,6 +266,9 @@ export const ModuleCertificados = () => {
             nome: titularNome 
         };
 
+        const parsedAnos = certData.anos_casamento !== '' ? Math.max(0, parseInt(certData.anos_casamento, 10) || 0) : null;
+        const resolvedBoda = parsedAnos !== null ? getBodaInfoByYears(parsedAnos) : null;
+
         // Preparar os dados exatos para injetar no modelo
         const finalData = { 
             igreja: {
@@ -155,6 +288,13 @@ export const ModuleCertificados = () => {
                 data_nasc: certData.data_nasc || '',
                 nome_noivo: certData.nome_noivo?.trim() || titularNome,
                 nome_noiva: certData.nome_noiva?.trim() || '',
+                data_casamento: certData.data_casamento || '',
+                anos_casamento: parsedAnos !== null ? String(parsedAnos) : '',
+                bodas_nome: certData.bodas_nome?.trim() || resolvedBoda?.nome || '',
+                versiculo_boda: certData.versiculo_boda?.trim() || resolvedBoda?.versiculoTexto || '',
+                versiculo_ref_boda: certData.versiculo_ref_boda?.trim() || resolvedBoda?.versiculoReferencia || '',
+                mensagem_homenagem: certData.mensagem_homenagem?.trim() || '',
+                coordenador_familia: certData.coordenador_familia?.trim() || 'Ministério da Família',
                 curso: certData.curso || 'Teologia Básica',
                 nome_curso: certData.curso || 'Teologia Básica',
                 carga_horaria: certData.carga_horaria?.trim() || '',
@@ -187,6 +327,13 @@ export const ModuleCertificados = () => {
                     data_nasc: certData.data_nasc || '',
                     nome_noivo: certData.nome_noivo || '',
                     nome_noiva: certData.nome_noiva || '',
+                    data_casamento: certData.data_casamento || '',
+                    anos_casamento: parsedAnos !== null ? String(parsedAnos) : '',
+                    bodas_nome: certData.bodas_nome?.trim() || resolvedBoda?.nome || '',
+                    versiculo_boda: certData.versiculo_boda?.trim() || resolvedBoda?.versiculoTexto || '',
+                    versiculo_ref_boda: certData.versiculo_ref_boda?.trim() || resolvedBoda?.versiculoReferencia || '',
+                    mensagem_homenagem: certData.mensagem_homenagem?.trim() || '',
+                    coordenador_familia: certData.coordenador_familia?.trim() || 'Ministério da Família',
                     curso: certData.curso || '',
                     carga_horaria: certData.carga_horaria || '',
                     evento: certData.evento || '',
@@ -568,6 +715,127 @@ export const ModuleCertificados = () => {
                                         </div>
                                     )}
 
+                                    {/* Aniversário de Casamento (Bodas) */}
+                                    {selectedType === 'cert_aniversario_casamento' && (
+                                        <div className="bg-amber-50/40 dark:bg-amber-950/20 p-5 rounded-xl border border-amber-200/80 dark:border-amber-900/70 space-y-4">
+                                            <div className="flex items-center gap-2 text-amber-900 dark:text-amber-300 font-bold text-xs uppercase tracking-wider">
+                                                <Gift size={16} /> Dados do Casal &amp; Bodas Celebradas
+                                            </div>
+
+                                            {casaisCadastrados.length > 0 && (
+                                                <FormSelect
+                                                    label="Preencher Automaticamente com Casal Cadastrado (Opcional)"
+                                                    value=""
+                                                    onChange={handleSelectCoupleForAnniversary}
+                                                    options={[
+                                                        { label: '-- Selecione um casal da igreja ou preencha abaixo --', value: '' },
+                                                        ...casaisCadastrados.map(c => ({ label: c.label, value: c.id }))
+                                                    ]}
+                                                    helperText="Preenche nomes, data do casamento, anos de união, bodas e versículo correspondente"
+                                                />
+                                            )}
+
+                                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                                <FormInput
+                                                    label="Nome Completo do Esposo"
+                                                    value={certData.nome_noivo}
+                                                    onChange={(v: string) => setCertData({ ...certData, nome_noivo: v })}
+                                                    placeholder="Ex: Carlos Oliveira"
+                                                    required
+                                                />
+                                                <FormInput
+                                                    label="Nome Completo da Esposa"
+                                                    value={certData.nome_noiva}
+                                                    onChange={(v: string) => setCertData({ ...certData, nome_noiva: v })}
+                                                    placeholder="Ex: Eliana Silva Oliveira"
+                                                    required
+                                                />
+                                            </div>
+
+                                            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                                <FormInput
+                                                    label="Data do Casamento"
+                                                    type="date"
+                                                    value={certData.data_casamento}
+                                                    onChange={handleWeddingDateChange}
+                                                    helperText="Calcula automaticamente os anos e as bodas"
+                                                />
+                                                <FormInput
+                                                    label="Anos de Casamento"
+                                                    type="number"
+                                                    value={certData.anos_casamento}
+                                                    onChange={(v: string) => {
+                                                        if (v === '') {
+                                                            setCertData(prev => ({ ...prev, anos_casamento: '' }));
+                                                            return;
+                                                        }
+                                                        const num = parseInt(v, 10);
+                                                        if (!Number.isNaN(num) && num >= 0) {
+                                                            applyWeddingYearsAndBoda(num);
+                                                        }
+                                                    }}
+                                                    placeholder="Ex: 25"
+                                                />
+                                                <FormSelect
+                                                    label="Selecionar Boda do Catálogo"
+                                                    value={certData.anos_casamento}
+                                                    onChange={(v: string) => {
+                                                        if (v === '') return;
+                                                        applyWeddingYearsAndBoda(parseInt(v, 10));
+                                                    }}
+                                                    options={[
+                                                        { label: '-- Escolher boda --', value: '' },
+                                                        ...BODAS_CATALOGO.map(b => ({
+                                                            label: `${b.anos} ${b.anos === 1 ? 'ano' : 'anos'} — ${b.nome}`,
+                                                            value: String(b.anos)
+                                                        }))
+                                                    ]}
+                                                />
+                                            </div>
+
+                                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                                <FormInput
+                                                    label="Título da Boda no Certificado"
+                                                    value={certData.bodas_nome}
+                                                    onChange={(v: string) => setCertData({ ...certData, bodas_nome: v })}
+                                                    placeholder="Ex: Bodas de Prata"
+                                                    helperText="Preenchido automaticamente ou editável livremente"
+                                                />
+                                                <FormInput
+                                                    label="Coordenação / Assinatura à Direita"
+                                                    value={certData.coordenador_familia}
+                                                    onChange={(v: string) => setCertData({ ...certData, coordenador_familia: v })}
+                                                    placeholder="Ex: Ministério da Família ou Pr. Marcos Souza"
+                                                    helperText="Assina à direita no certificado"
+                                                />
+                                            </div>
+
+                                            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-3 border-t border-amber-200/60 dark:border-amber-900/60">
+                                                <div className="md:col-span-2">
+                                                    <FormInput
+                                                        label="Versículo Bíblico da Boda (Opcional)"
+                                                        value={certData.versiculo_boda}
+                                                        onChange={(v: string) => setCertData({ ...certData, versiculo_boda: v })}
+                                                        placeholder="Preenchido automaticamente conforme a boda escolhida"
+                                                    />
+                                                </div>
+                                                <FormInput
+                                                    label="Referência Bíblica"
+                                                    value={certData.versiculo_ref_boda}
+                                                    onChange={(v: string) => setCertData({ ...certData, versiculo_ref_boda: v })}
+                                                    placeholder="Ex: Cantares 8:7"
+                                                />
+                                            </div>
+
+                                            <FormInput
+                                                label="Dedicatória Pastoral Adicional (Opcional)"
+                                                value={certData.mensagem_homenagem}
+                                                onChange={(v: string) => setCertData({ ...certData, mensagem_homenagem: v })}
+                                                placeholder="Ex: Que o Senhor continue abençoando este lar e toda a sua descendência!"
+                                            />
+                                        </div>
+                                    )}
+
                                     {/* Conclusão de Curso / Teologia */}
                                     {selectedType === 'cert_curso' && (
                                         <div className="bg-indigo-50/40 dark:bg-indigo-950/20 p-5 rounded-xl border border-indigo-200/80 dark:border-indigo-900/70 space-y-4">
@@ -791,7 +1059,12 @@ export const ModuleCertificados = () => {
                                                 <SeloOficialGipp
                                                     igreja={db.igreja}
                                                     tipoDocumento={certTypes.find(c => c.id === selectedType)?.label || 'Certificado Oficial'}
-                                                    titular={certData.nome_titular || certData.nome_crianca || certData.nome_noivo || 'Titular do Certificado'}
+                                                    titular={
+                                                        (selectedType === 'cert_casamento' || selectedType === 'cert_aniversario_casamento') &&
+                                                        (certData.nome_noivo || certData.nome_noiva)
+                                                            ? [certData.nome_noivo, certData.nome_noiva].filter(Boolean).join(' & ')
+                                                            : certData.nome_titular || certData.nome_crianca || certData.nome_noivo || 'Titular do Certificado'
+                                                    }
                                                     responsavel={certData.pastor_oficiante || db.igreja?.pastor_presidente || db.igreja?.pastor}
                                                     cargoResponsavel="Pastor / Secretaria"
                                                     dataEmissao={certData.data_evento}
@@ -842,7 +1115,7 @@ export const ModuleCertificados = () => {
                                     <div className="space-y-1 min-w-0">
                                         <div className="flex flex-wrap items-center gap-2">
                                             <span className="px-2 py-0.5 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 font-bold text-[10px] uppercase rounded-md border border-indigo-200/80 dark:border-indigo-800/70">
-                                                {cert.tipo?.replace('cert_', '').toUpperCase()}
+                                                {certTypes.find(t => t.id === cert.tipo)?.label || cert.tipo?.replace('cert_', '').replace(/_/g, ' ').toUpperCase()}
                                             </span>
                                             <span className="font-mono text-xs font-semibold text-slate-600 dark:text-slate-300 tabular-nums">
                                                 {cert.docHash}

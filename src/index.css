@@ -1,7 +1,16 @@
-@import "tailwindcss";
-@source not "../server.ts";
+@import "tailwindcss" source("../src");
+@source "../index.html";
 @source not "./data/bibliaArcCompressed.ts";
+@source not "./data/bibliaOfflineData.ts";
+@source not "./data/bibleReferencesData.ts";
+@source not "./data/bibleCanonicalVerseCounts.ts";
 @source not "./data/christianSongsDatabase.ts";
+@source not "./data/ebdCatalogDatabase.ts";
+@source not "./data/disciplinasDiaconoPresbitero.ts";
+@source not "./data/disciplinasEvangelistaPastor.ts";
+@source not "./data/disciplinasFormacaoData.ts";
+@source not "./data/disciplinasPresbitero.ts";
+@source not "./data/ModuleFormacaoObreirosData.ts";
 @custom-variant dark (&:where(.dark, .dark *, .theme-dark, .theme-dark *));
 
 /* ==========================================================================
@@ -596,6 +605,188 @@ body.theme-dark tbody tr:nth-child(odd),
 [data-os-theme="futuristic"] tbody tr:nth-child(odd),
 [data-os-theme="linux"] tbody tr:nth-child(odd) {
   background-color: transparent !important;
+}
+
+/* Destaque visual para linha de membros aniversariantes do mês */
+.gipp-table tbody tr.gipp-birthday-row,
+tbody tr.gipp-birthday-row {
+  background-color: rgba(254, 243, 199, 0.82) !important;
+}
+.gipp-table tbody tr.gipp-birthday-row:hover,
+tbody tr.gipp-birthday-row:hover {
+  background-color: rgba(253, 230, 138, 0.9) !important;
+}
+.gipp-table tbody tr.gipp-birthday-row td,
+tbody tr.gipp-birthday-row td {
+  border-bottom-color: rgba(245, 158, 11, 0.24) !important;
+}
+
+.gipp-table tbody tr.gipp-birthday-today-row,
+tbody tr.gipp-birthday-today-row {
+  background-color: rgba(253, 230, 138, 0.85) !important;
+}
+.gipp-table tbody tr.gipp-birthday-today-row:hover,
+tbody tr.gipp-birthday-today-row:hover {
+  background-color: rgba(252, 211, 77, 0.92) !important;
+}
+.gipp-table tbody tr.gipp-birthday-today-row td,
+tbody tr.gipp-birthday-today-row td {
+  border-bottom-color: rgba(217, 119, 6, 0.34) !important;
+}
+
+/* Suporte ao destaque de aniversariantes nos temas escuros */
+.dark .gipp-table tbody tr.gipp-birthday-row,
+.dark tbody tr.gipp-birthday-row,
+body.theme-dark .gipp-table tbody tr.gipp-birthday-row,
+body.theme-dark tbody tr.gipp-birthday-row,
+[data-os-theme="dark"] tbody tr.gipp-birthday-row,
+[data-os-theme="premium_black"] tbody tr.gipp-birthday-row,
+[data-os-theme="gipp_clipper"] tbody tr.gipp-birthday-row,
+[data-os-theme="futuristic"] tbody tr.gipp-birthday-row,
+[data-os-theme="linux"] tbody tr.gipp-birthday-row {
+  background-color: rgba(245, 158, 11, 0.16) !important;
+}
+.dark .gipp-table tbody tr.gipp-birthday-row:hover,
+.dark tbody tr.gipp-birthday-row:hover,
+body.theme-dark .gipp-table tbody tr.gipp-birthday-row:hover,
+body.theme-dark tbody tr.gipp-birthday-row:hover,
+[data-os-theme="dark"] tbody tr.gipp-birthday-row:hover,
+[data-os-theme="premium_black"] tbody tr.gipp-birthday-row:hover,
+[data-os-theme="gipp_clipper"] tbody tr.gipp-birthday-row:hover,
+[data-os-theme="futuristic"] tbody tr.gipp-birthday-row:hover,
+[data-os-theme="linux"] tbody tr.gipp-birthday-row:hover {
+  background-color: rgba(245, 158, 11, 0.24) !important;
+}
+.dark .gipp-table tbody tr.gipp-birthday-today-row,
+.dark tbody tr.gipp-birthday-today-row,
+body.theme-dark .gipp-table tbody tr.gipp-birthday-today-row,
+body.theme-dark tbody tr.gipp-birthday-today-row,
+[data-os-theme="dark"] tbody tr.gipp-birthday-today-row,
+[data-os-theme="premium_black"] tbody tr.gipp-birthday-today-row,
+[data-os-theme="gipp_clipper"] tbody tr.gipp-birthday-today-row,
+[data-os-theme="futuristic"] tbody tr.gipp-birthday-today-row,
+[data-os-theme="linux"] tbody tr.gipp-birthday-today-row {
+  background-color: rgba(245, 158, 11, 0.26) !important;
+}
+.dark .gipp-table tbody tr.gipp-birthday-today-row:hover,
+.dark tbody tr.gipp-birthday-today-row:hover,
+body.theme-dark .gipp-table tbody tr.gipp-birthday-today-row:hover,
+body.theme-dark tbody tr.gipp-birthday-today-row:hover,
+[data-os-theme="dark"] tbody tr.gipp-birthday-today-row:hover,
+[data-os-theme="premium_black"] tbody tr.gipp-birthday-today-row:hover,
+[data-os-theme="gipp_clipper"] tbody tr.gipp-birthday-today-row:hover,
+[data-os-theme="futuristic"] tbody tr.gipp-birthday-today-row:hover,
+[data-os-theme="linux"] tbody tr.gipp-birthday-today-row:hover {
+  background-color: rgba(245, 158, 11, 0.34) !important;
+}
+
+/* Destaque visual distinto para linha de membros em mês de aniversário de casamento */
+.gipp-table tbody tr.gipp-wedding-anniversary-row,
+tbody tr.gipp-wedding-anniversary-row {
+  background-color: rgba(255, 228, 230, 0.72) !important;
+}
+.gipp-table tbody tr.gipp-wedding-anniversary-row:hover,
+tbody tr.gipp-wedding-anniversary-row:hover {
+  background-color: rgba(254, 205, 211, 0.86) !important;
+}
+.gipp-table tbody tr.gipp-wedding-anniversary-row td,
+tbody tr.gipp-wedding-anniversary-row td {
+  border-bottom-color: rgba(244, 63, 94, 0.24) !important;
+}
+
+.gipp-table tbody tr.gipp-wedding-anniversary-today-row,
+tbody tr.gipp-wedding-anniversary-today-row {
+  background-color: rgba(254, 205, 211, 0.86) !important;
+}
+.gipp-table tbody tr.gipp-wedding-anniversary-today-row:hover,
+tbody tr.gipp-wedding-anniversary-today-row:hover {
+  background-color: rgba(253, 164, 175, 0.92) !important;
+}
+.gipp-table tbody tr.gipp-wedding-anniversary-today-row td,
+tbody tr.gipp-wedding-anniversary-today-row td {
+  border-bottom-color: rgba(225, 29, 72, 0.34) !important;
+}
+
+/* Destaque combinado quando aniversário natalício e de casamento ocorrem no mesmo mês */
+.gipp-table tbody tr.gipp-double-celebration-row,
+tbody tr.gipp-double-celebration-row {
+  background-image: linear-gradient(90deg, rgba(254, 243, 199, 0.8) 0%, rgba(255, 228, 230, 0.82) 100%) !important;
+}
+.gipp-table tbody tr.gipp-double-celebration-row:hover,
+tbody tr.gipp-double-celebration-row:hover {
+  background-image: linear-gradient(90deg, rgba(253, 230, 138, 0.9) 0%, rgba(254, 205, 211, 0.92) 100%) !important;
+}
+.gipp-table tbody tr.gipp-double-celebration-row td,
+tbody tr.gipp-double-celebration-row td {
+  border-bottom-color: rgba(225, 29, 72, 0.26) !important;
+}
+
+/* Suporte ao destaque de aniversário de casamento nos temas escuros */
+.dark .gipp-table tbody tr.gipp-wedding-anniversary-row,
+.dark tbody tr.gipp-wedding-anniversary-row,
+body.theme-dark .gipp-table tbody tr.gipp-wedding-anniversary-row,
+body.theme-dark tbody tr.gipp-wedding-anniversary-row,
+[data-os-theme="dark"] tbody tr.gipp-wedding-anniversary-row,
+[data-os-theme="premium_black"] tbody tr.gipp-wedding-anniversary-row,
+[data-os-theme="gipp_clipper"] tbody tr.gipp-wedding-anniversary-row,
+[data-os-theme="futuristic"] tbody tr.gipp-wedding-anniversary-row,
+[data-os-theme="linux"] tbody tr.gipp-wedding-anniversary-row {
+  background-color: rgba(244, 63, 94, 0.14) !important;
+}
+.dark .gipp-table tbody tr.gipp-wedding-anniversary-row:hover,
+.dark tbody tr.gipp-wedding-anniversary-row:hover,
+body.theme-dark .gipp-table tbody tr.gipp-wedding-anniversary-row:hover,
+body.theme-dark tbody tr.gipp-wedding-anniversary-row:hover,
+[data-os-theme="dark"] tbody tr.gipp-wedding-anniversary-row:hover,
+[data-os-theme="premium_black"] tbody tr.gipp-wedding-anniversary-row:hover,
+[data-os-theme="gipp_clipper"] tbody tr.gipp-wedding-anniversary-row:hover,
+[data-os-theme="futuristic"] tbody tr.gipp-wedding-anniversary-row:hover,
+[data-os-theme="linux"] tbody tr.gipp-wedding-anniversary-row:hover {
+  background-color: rgba(244, 63, 94, 0.22) !important;
+}
+.dark .gipp-table tbody tr.gipp-wedding-anniversary-today-row,
+.dark tbody tr.gipp-wedding-anniversary-today-row,
+body.theme-dark .gipp-table tbody tr.gipp-wedding-anniversary-today-row,
+body.theme-dark tbody tr.gipp-wedding-anniversary-today-row,
+[data-os-theme="dark"] tbody tr.gipp-wedding-anniversary-today-row,
+[data-os-theme="premium_black"] tbody tr.gipp-wedding-anniversary-today-row,
+[data-os-theme="gipp_clipper"] tbody tr.gipp-wedding-anniversary-today-row,
+[data-os-theme="futuristic"] tbody tr.gipp-wedding-anniversary-today-row,
+[data-os-theme="linux"] tbody tr.gipp-wedding-anniversary-today-row {
+  background-color: rgba(244, 63, 94, 0.24) !important;
+}
+.dark .gipp-table tbody tr.gipp-wedding-anniversary-today-row:hover,
+.dark tbody tr.gipp-wedding-anniversary-today-row:hover,
+body.theme-dark .gipp-table tbody tr.gipp-wedding-anniversary-today-row:hover,
+body.theme-dark tbody tr.gipp-wedding-anniversary-today-row:hover,
+[data-os-theme="dark"] tbody tr.gipp-wedding-anniversary-today-row:hover,
+[data-os-theme="premium_black"] tbody tr.gipp-wedding-anniversary-today-row:hover,
+[data-os-theme="gipp_clipper"] tbody tr.gipp-wedding-anniversary-today-row:hover,
+[data-os-theme="futuristic"] tbody tr.gipp-wedding-anniversary-today-row:hover,
+[data-os-theme="linux"] tbody tr.gipp-wedding-anniversary-today-row:hover {
+  background-color: rgba(244, 63, 94, 0.32) !important;
+}
+.dark .gipp-table tbody tr.gipp-double-celebration-row,
+.dark tbody tr.gipp-double-celebration-row,
+body.theme-dark .gipp-table tbody tr.gipp-double-celebration-row,
+body.theme-dark tbody tr.gipp-double-celebration-row,
+[data-os-theme="dark"] tbody tr.gipp-double-celebration-row,
+[data-os-theme="premium_black"] tbody tr.gipp-double-celebration-row,
+[data-os-theme="gipp_clipper"] tbody tr.gipp-double-celebration-row,
+[data-os-theme="futuristic"] tbody tr.gipp-double-celebration-row,
+[data-os-theme="linux"] tbody tr.gipp-double-celebration-row {
+  background-image: linear-gradient(90deg, rgba(245, 158, 11, 0.18) 0%, rgba(244, 63, 94, 0.18) 100%) !important;
+}
+.dark .gipp-table tbody tr.gipp-double-celebration-row:hover,
+.dark tbody tr.gipp-double-celebration-row:hover,
+body.theme-dark .gipp-table tbody tr.gipp-double-celebration-row:hover,
+body.theme-dark tbody tr.gipp-double-celebration-row:hover,
+[data-os-theme="dark"] tbody tr.gipp-double-celebration-row:hover,
+[data-os-theme="premium_black"] tbody tr.gipp-double-celebration-row:hover,
+[data-os-theme="gipp_clipper"] tbody tr.gipp-double-celebration-row:hover,
+[data-os-theme="futuristic"] tbody tr.gipp-double-celebration-row:hover,
+[data-os-theme="linux"] tbody tr.gipp-double-celebration-row:hover {
+  background-image: linear-gradient(90deg, rgba(245, 158, 11, 0.26) 0%, rgba(244, 63, 94, 0.26) 100%) !important;
 }
 
 /* Hide scrollbar utility */

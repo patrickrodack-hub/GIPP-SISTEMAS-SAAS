@@ -112,6 +112,13 @@ const ModuleConfiguracoesSistemas = () => {
         fcmToken, fcmStatus, fcmPermission, requestFcmPermission
     } = context;
 
+    const isMasterUser = Boolean(
+        String(user?.nivel || '').toLowerCase() === 'master' ||
+        user?.nivel === 'dev' ||
+        user?.id === 'dev'
+    );
+    const isChurchReadOnly = !isMasterUser;
+
     const [activeTab, setActiveTab] = useState<'performance' | 'impressora' | 'conexao' | 'auditoria' | 'suporte' | 'notificacoes' | 'portal_membros' | 'global_configs' | 'relatorio_engajamento'>('performance');
 
     // Global Configs States
@@ -254,6 +261,10 @@ const ModuleConfiguracoesSistemas = () => {
     }, [db.igreja]);
 
     const handleSaveGlobalConfigs = async () => {
+        if (!isMasterUser) {
+            addToast("Apenas o usuário Master pode alterar os dados da igreja.", "warning");
+            return;
+        }
         setIsSavingGlobalConfigs(true);
         try {
             const isEmailValid = validateEmail(globalEmail);
@@ -2069,7 +2080,7 @@ const ModuleConfiguracoesSistemas = () => {
 
                         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
                             {/* Formulário de Configuração */}
-                            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 md:p-8 space-y-6 shadow-sm">
+                            <div className={`border rounded-2xl p-6 md:p-8 space-y-6 shadow-sm transition-colors ${isChurchReadOnly ? 'bg-slate-100/85 dark:bg-slate-900/75 border-slate-200 dark:border-slate-800' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800'}`}>
                                 <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4">
                                     <div>
                                         <h3 className="font-bold text-lg text-slate-900 dark:text-slate-100">Cadastro de Identidade Digital</h3>
@@ -2078,7 +2089,16 @@ const ModuleConfiguracoesSistemas = () => {
                                     <Globe size={24} className="text-indigo-600 dark:text-indigo-400 shrink-0" />
                                 </div>
 
-                                <div className="space-y-5">
+                                {isChurchReadOnly && (
+                                    <div className="flex items-center gap-3 rounded-xl bg-slate-200/75 dark:bg-slate-800/90 border border-slate-300/80 dark:border-slate-700 px-4 py-3 text-xs text-slate-700 dark:text-slate-300">
+                                        <Lock size={16} className="text-slate-600 dark:text-slate-400 shrink-0" />
+                                        <p className="leading-relaxed">
+                                            <strong className="font-bold text-slate-900 dark:text-slate-100">Modo somente leitura:</strong> os dados da igreja só podem ser alterados pelo usuário <strong>Master</strong>.
+                                        </p>
+                                    </div>
+                                )}
+
+                                <fieldset disabled={isChurchReadOnly} className={`space-y-5 ${isChurchReadOnly ? 'opacity-80 [&_input]:bg-slate-200/75 dark:[&_input]:bg-slate-800/90 [&_input]:text-slate-500 [&_input]:cursor-not-allowed [&_textarea]:bg-slate-200/75 dark:[&_textarea]:bg-slate-800/90 [&_textarea]:text-slate-500 [&_textarea]:cursor-not-allowed' : ''}`}>
                                     {/* E-mail e Validação */}
                                     <div className="space-y-1.5">
                                         <div className="flex items-center justify-between">
@@ -2222,20 +2242,26 @@ const ModuleConfiguracoesSistemas = () => {
                                             className="w-full border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 p-3.5 rounded-xl text-xs font-semibold outline-none focus:border-indigo-500 dark:focus:border-indigo-400 transition-colors text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 h-20"
                                         />
                                     </div>
-                                </div>
+                                </fieldset>
 
                                 <div className="pt-4 border-t border-slate-100 dark:border-slate-800 flex justify-end">
-                                    <button 
-                                        onClick={handleSaveGlobalConfigs}
-                                        disabled={isSavingGlobalConfigs}
-                                        className="px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-black uppercase tracking-wider transition-all disabled:opacity-50 flex items-center gap-2 shadow-sm cursor-pointer"
-                                    >
-                                        {isSavingGlobalConfigs ? (
-                                            <><Loader2 size={16} className="animate-spin" /> Salvando...</>
-                                        ) : (
-                                            <><Save size={16} /> Salvar Configurações Globais</>
-                                        )}
-                                    </button>
+                                    {isMasterUser ? (
+                                        <button 
+                                            onClick={handleSaveGlobalConfigs}
+                                            disabled={isSavingGlobalConfigs}
+                                            className="px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-black uppercase tracking-wider transition-all disabled:opacity-50 flex items-center gap-2 shadow-sm cursor-pointer"
+                                        >
+                                            {isSavingGlobalConfigs ? (
+                                                <><Loader2 size={16} className="animate-spin" /> Salvando...</>
+                                            ) : (
+                                                <><Save size={16} /> Salvar Configurações Globais</>
+                                            )}
+                                        </button>
+                                    ) : (
+                                        <div className="inline-flex items-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400">
+                                            <Lock size={14} /> Somente o usuário Master pode alterar os dados da igreja
+                                        </div>
+                                    )}
                                 </div>
                             </div>
 

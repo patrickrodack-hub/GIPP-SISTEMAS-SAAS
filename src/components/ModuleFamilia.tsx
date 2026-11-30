@@ -1,18 +1,80 @@
-import React, { useState, useEffect, useContext } from 'react';
+import React, { useState, useEffect, useContext, useMemo } from 'react';
 import { 
   Heart, Users, GraduationCap, Calendar, TrendingUp, ClipboardList, 
   CheckCircle, AlertCircle, MapPin, Activity, FileText, Search, Plus, 
   Edit, Trash2, Clock, BookOpen, HeartHandshake, RefreshCw, Sparkles, 
-  ChevronRight, ArrowRight, User, BookOpenText, MessageCircle, Send, Award, FileBadge, X
+  ChevronRight, ArrowRight, User, BookOpenText, MessageCircle, Send, Award, FileBadge, X,
+  Gift, Phone, FileSpreadsheet, Mail, Printer, BookMarked, Copy, Check
 } from 'lucide-react';
 import { ChurchContext } from '../context/ChurchContext';
 import { ConfirmModal } from './ConfirmModal';
+import {
+  BODAS_CATALOGO,
+  BodaInfo,
+  BodaCategoria,
+  getBodaInfoByYears,
+  getBodasLabelFromCatalog,
+  buildBodaParabensPayload,
+} from '../data/bodasData';
+
+const MONTH_NAMES_FAM = [
+  'Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho',
+  'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'
+];
+
+const getBodasLabel = (anos: number): string => getBodasLabelFromCatalog(anos);
+
+const parseWeddingDate = (dateStr?: string): {
+  year: number;
+  monthIndex: number;
+  day: number;
+  formatted: string;
+  dayMonth: string;
+  isoKey: string;
+} | null => {
+  if (!dateStr || typeof dateStr !== 'string') return null;
+  const clean = dateStr.trim().split('T')[0];
+  let year = 0;
+  let month = 0;
+  let day = 0;
+  if (clean.includes('-')) {
+    const parts = clean.split('-');
+    if (parts.length < 3) return null;
+    year = parseInt(parts[0], 10);
+    month = parseInt(parts[1], 10);
+    day = parseInt(parts[2], 10);
+  } else if (clean.includes('/')) {
+    const parts = clean.split('/');
+    if (parts.length < 3) return null;
+    day = parseInt(parts[0], 10);
+    month = parseInt(parts[1], 10);
+    year = parseInt(parts[2], 10);
+  } else {
+    return null;
+  }
+  if (Number.isNaN(year) || Number.isNaN(month) || Number.isNaN(day) || month < 1 || month > 12 || day < 1 || day > 31 || year < 1900) {
+    return null;
+  }
+  const dd = String(day).padStart(2, '0');
+  const mm = String(month).padStart(2, '0');
+  return {
+    year,
+    monthIndex: month - 1,
+    day,
+    formatted: `${dd}/${mm}/${year}`,
+    dayMonth: `${dd}/${mm}`,
+    isoKey: `${year}-${mm}-${dd}`
+  };
+};
 
 interface Familia {
   id: string;
   nome: string;
+  nomeCasal?: string;
+  dataCasamento?: string;
   endereco: string;
   telefone: string;
+  email?: string;
   statusEspiritual: 'ativa' | 'nova_convertida' | 'discipulado' | 'crise' | 'restaurada';
   membros: {
     membroId?: string; // id do cadastro geral se houver
@@ -26,6 +88,27 @@ interface Familia {
   }[];
   historicoEventos: string[];
   notasPastorais: string[];
+}
+
+interface AniversarioCasamentoItem {
+  id: string;
+  casal: string;
+  familiaNome: string;
+  dataCasamento: string;
+  formattedDate: string;
+  dayMonth: string;
+  day: number;
+  monthIndex: number;
+  year: number;
+  anos: number;
+  bodas: string;
+  bodaInfo: BodaInfo;
+  telefone: string;
+  email: string;
+  origem: 'familia' | 'membros';
+  familiaRef?: Familia;
+  isCurrentMonth: boolean;
+  isToday: boolean;
 }
 
 interface LiderFamilia {
@@ -125,6 +208,8 @@ const ModuleFamilia: React.FC = () => {
         {
           id: 'fam_1',
           nome: 'Família Silva Oliveira',
+          nomeCasal: 'Carlos Oliveira & Eliana Silva Oliveira',
+          dataCasamento: '2008-11-18',
           endereco: 'Rua das Oliveiras, 120 - Sede',
           telefone: '(11) 98765-4321',
           statusEspiritual: 'ativa',
@@ -140,6 +225,8 @@ const ModuleFamilia: React.FC = () => {
         {
           id: 'fam_2',
           nome: 'Família Santos Pereira',
+          nomeCasal: 'Ricardo Pereira & Mariana Santos Pereira',
+          dataCasamento: '2016-05-14',
           endereco: 'Av. Paulista, 2040 - Ap 42',
           telefone: '(11) 99888-1122',
           statusEspiritual: 'crise',
@@ -154,6 +241,8 @@ const ModuleFamilia: React.FC = () => {
         {
           id: 'fam_3',
           nome: 'Família Albuquerque Costa',
+          nomeCasal: 'Fernando Costa & Juliana Albuquerque',
+          dataCasamento: '2023-11-30',
           endereco: 'Alameda Lorena, 450 - Jardins',
           telefone: '(11) 97766-5544',
           statusEspiritual: 'nova_convertida',
@@ -260,10 +349,35 @@ const ModuleFamilia: React.FC = () => {
   const [showFamModal, setShowFamModal] = useState(false);
   const [editingFam, setEditingFam] = useState<Familia | null>(null);
   const [famNome, setFamNome] = useState('');
+  const [famNomeCasal, setFamNomeCasal] = useState('');
+  const [famDataCasamento, setFamDataCasamento] = useState('');
   const [famEndereco, setFamEndereco] = useState('');
   const [famTelefone, setFamTelefone] = useState('');
+  const [famEmail, setFamEmail] = useState('');
   const [famStatus, setFamStatus] = useState<Familia['statusEspiritual']>('ativa');
   const [famMembros, setFamMembros] = useState<Familia['membros']>([]);
+
+  // Filtros da aba Aniversários de Casamento
+  const [weddingMonthFilter, setWeddingMonthFilter] = useState<string>('todos');
+  const [weddingSearchTerm, setWeddingSearchTerm] = useState<string>('');
+
+  // Estados da aba Bodas & Ministrações Bíblicas (Tab 10)
+  const [selectedBodaYears, setSelectedBodaYears] = useState<number>(1);
+  const [bodaSearchTerm, setBodaSearchTerm] = useState<string>('');
+  const [bodaCategoryFilter, setBodaCategoryFilter] = useState<'todas' | BodaCategoria>('todas');
+
+  // Modal de Envio de Parabéns da Boda (E-mail & WhatsApp com texto vinculado)
+  const [showParabensModal, setShowParabensModal] = useState<boolean>(false);
+  const [parabensBoda, setParabensBoda] = useState<BodaInfo>(BODAS_CATALOGO[1]);
+  const [parabensCoupleId, setParabensCoupleId] = useState<string>('');
+  const [parabensCasal, setParabensCasal] = useState<string>('');
+  const [parabensDataFormatada, setParabensDataFormatada] = useState<string>('');
+  const [parabensFamiliaNome, setParabensFamiliaNome] = useState<string>('');
+  const [parabensTelefone, setParabensTelefone] = useState<string>('');
+  const [parabensEmail, setParabensEmail] = useState<string>('');
+  const [parabensAssunto, setParabensAssunto] = useState<string>('');
+  const [parabensMensagem, setParabensMensagem] = useState<string>('');
+  const [parabensCopied, setParabensCopied] = useState<boolean>(false);
 
   // Campos para novo membro da família no modal
   const [newMembNome, setNewMembNome] = useState('');
@@ -278,15 +392,21 @@ const ModuleFamilia: React.FC = () => {
     if (fam) {
       setEditingFam(fam);
       setFamNome(fam.nome);
+      setFamNomeCasal(fam.nomeCasal || '');
+      setFamDataCasamento(fam.dataCasamento || '');
       setFamEndereco(fam.endereco);
       setFamTelefone(fam.telefone);
+      setFamEmail(fam.email || '');
       setFamStatus(fam.statusEspiritual);
       setFamMembros(fam.membros);
     } else {
       setEditingFam(null);
       setFamNome('');
+      setFamNomeCasal('');
+      setFamDataCasamento('');
       setFamEndereco('');
       setFamTelefone('');
+      setFamEmail('');
       setFamStatus('ativa');
       setFamMembros([]);
     }
@@ -317,6 +437,13 @@ const ModuleFamilia: React.FC = () => {
         if (original.data_nascimento) {
           const birthYear = new Date(original.data_nascimento).getFullYear();
           finalIdade = new Date().getFullYear() - birthYear;
+        }
+        // Preencher automaticamente a data de casamento do núcleo se estiver vazia
+        if (original.data_casamento && !famDataCasamento) {
+          setFamDataCasamento(original.data_casamento);
+        }
+        if (original.conjuge && !famNomeCasal) {
+          setFamNomeCasal(`${original.nome} & ${original.conjuge}`);
         }
       }
     }
@@ -356,8 +483,11 @@ const ModuleFamilia: React.FC = () => {
           return {
             ...f,
             nome: famNome,
+            nomeCasal: famNomeCasal.trim() || undefined,
+            dataCasamento: famDataCasamento || undefined,
             endereco: famEndereco,
             telefone: famTelefone,
+            email: famEmail.trim() || undefined,
             statusEspiritual: famStatus,
             membros: famMembros
           };
@@ -370,8 +500,11 @@ const ModuleFamilia: React.FC = () => {
       const nova: Familia = {
         id: 'fam_' + Date.now(),
         nome: famNome,
+        nomeCasal: famNomeCasal.trim() || undefined,
+        dataCasamento: famDataCasamento || undefined,
         endereco: famEndereco,
         telefone: famTelefone,
+        email: famEmail.trim() || undefined,
         statusEspiritual: famStatus,
         membros: famMembros,
         historicoEventos: [],
@@ -650,8 +783,421 @@ const ModuleFamilia: React.FC = () => {
   // Filtro de Famílias
   const filteredFamilias = familias.filter(f => 
     f.nome.toLowerCase().includes(searchTerm.toLowerCase()) ||
+    (f.nomeCasal || '').toLowerCase().includes(searchTerm.toLowerCase()) ||
     f.membros.some(m => m.nome.toLowerCase().includes(searchTerm.toLowerCase()))
   );
+
+  // ----------------------------------------
+  // RELAÇÃO DE ANIVERSARIANTES DE CASAMENTO (FAMÍLIAS + ROL DE MEMBROS)
+  // ----------------------------------------
+  const todayDate = new Date();
+  const currentMonthIdx = todayDate.getMonth();
+  const currentDayNum = todayDate.getDate();
+  const currentYearNum = todayDate.getFullYear();
+
+  const aniversariantesCasamento = useMemo<AniversarioCasamentoItem[]>(() => {
+    const items: AniversarioCasamentoItem[] = [];
+    const seenMemberIds = new Set<string>();
+    const seenSignatures = new Set<string>();
+
+    const normalizeStr = (s: string) =>
+      s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+
+    // 1. Casais cadastrados em Núcleos Familiares
+    familias.forEach(fam => {
+      const parsed = parseWeddingDate(fam.dataCasamento);
+      if (!parsed) return;
+
+      let coupleDisplay = fam.nomeCasal?.trim() || '';
+      if (!coupleDisplay) {
+        const spouses = fam.membros.filter(m =>
+          (m.estadoCivil || '').toLowerCase().includes('casad') ||
+          (m.parentesco || '').toLowerCase().includes('pai') ||
+          (m.parentesco || '').toLowerCase().includes('mãe') ||
+          (m.parentesco || '').toLowerCase().includes('mae')
+        );
+        if (spouses.length >= 2) {
+          coupleDisplay = `${spouses[0].nome} & ${spouses[1].nome}`;
+        } else if (spouses.length === 1) {
+          coupleDisplay = spouses[0].nome;
+        } else {
+          coupleDisplay = fam.nome;
+        }
+      }
+
+      fam.membros.forEach(m => {
+        if (m.membroId) seenMemberIds.add(m.membroId);
+      });
+
+      const nameTokens = coupleDisplay.split('&').map(normalizeStr).filter(Boolean).sort().join('|');
+      seenSignatures.add(`${parsed.isoKey}|${nameTokens}`);
+
+      const anos = Math.max(0, currentYearNum - parsed.year);
+      const bodaInfo = getBodaInfoByYears(anos);
+      const isCurrentMonth = parsed.monthIndex === currentMonthIdx;
+      const isToday = isCurrentMonth && parsed.day === currentDayNum;
+
+      // Buscar e-mail vinculado à família ou a um de seus membros no Rol Geral
+      let resolvedEmail = (fam.email || '').trim();
+      if (!resolvedEmail && dbMembros.length > 0) {
+        const linkedMember = dbMembros.find((m: any) =>
+          fam.membros.some(
+            fm =>
+              (fm.membroId && m.id === fm.membroId) ||
+              (m.nome && fm.nome && normalizeStr(m.nome) === normalizeStr(fm.nome))
+          ) && m.email
+        );
+        if (linkedMember?.email) resolvedEmail = String(linkedMember.email).trim();
+      }
+
+      items.push({
+        id: `fam_wed_${fam.id}`,
+        casal: coupleDisplay,
+        familiaNome: fam.nome,
+        dataCasamento: parsed.isoKey,
+        formattedDate: parsed.formatted,
+        dayMonth: parsed.dayMonth,
+        day: parsed.day,
+        monthIndex: parsed.monthIndex,
+        year: parsed.year,
+        anos,
+        bodas: bodaInfo.nome,
+        bodaInfo,
+        telefone: fam.telefone || '',
+        email: resolvedEmail,
+        origem: 'familia',
+        familiaRef: fam,
+        isCurrentMonth,
+        isToday
+      });
+    });
+
+    // 2. Casais provenientes do Cadastro Geral de Membros (db.membros com data_casamento)
+    (dbMembros || []).forEach((m: any) => {
+      if (!m?.data_casamento) return;
+      if (m.id && seenMemberIds.has(m.id)) return;
+      const parsed = parseWeddingDate(m.data_casamento);
+      if (!parsed) return;
+
+      const partnerName = (m.conjuge || m.conjuge_nome || '').trim();
+      const memberName = (m.nome || 'Membro').trim();
+      const pairList = partnerName ? [memberName, partnerName] : [memberName];
+      const signature = `${parsed.isoKey}|${pairList.map(normalizeStr).sort().join('|')}`;
+      if (seenSignatures.has(signature)) return;
+      seenSignatures.add(signature);
+
+      const coupleDisplay = partnerName ? `${memberName} & ${partnerName}` : memberName;
+      const anos = Math.max(0, currentYearNum - parsed.year);
+      const bodaInfo = getBodaInfoByYears(anos);
+      const isCurrentMonth = parsed.monthIndex === currentMonthIdx;
+      const isToday = isCurrentMonth && parsed.day === currentDayNum;
+
+      items.push({
+        id: `mem_wed_${m.id || signature}`,
+        casal: coupleDisplay,
+        familiaNome: m.cargo ? `${m.cargo}` : 'Rol de Membros',
+        dataCasamento: parsed.isoKey,
+        formattedDate: parsed.formatted,
+        dayMonth: parsed.dayMonth,
+        day: parsed.day,
+        monthIndex: parsed.monthIndex,
+        year: parsed.year,
+        anos,
+        bodas: bodaInfo.nome,
+        bodaInfo,
+        telefone: m.telefone || '',
+        email: (m.email || '').trim(),
+        origem: 'membros',
+        isCurrentMonth,
+        isToday
+      });
+    });
+
+    return items.sort((a, b) => {
+      if (a.monthIndex !== b.monthIndex) return a.monthIndex - b.monthIndex;
+      if (a.day !== b.day) return a.day - b.day;
+      return a.casal.localeCompare(b.casal, 'pt-BR');
+    });
+  }, [familias, dbMembros, currentMonthIdx, currentDayNum, currentYearNum]);
+
+  const aniversariantesCasamentoMesAtual = useMemo(
+    () => aniversariantesCasamento.filter(item => item.isCurrentMonth),
+    [aniversariantesCasamento]
+  );
+
+  const proximoAniversarioCasamento = useMemo(() => {
+    if (aniversariantesCasamento.length === 0) return null;
+    const upcomingThisYear = aniversariantesCasamento.find(
+      item => item.monthIndex > currentMonthIdx || (item.monthIndex === currentMonthIdx && item.day >= currentDayNum)
+    );
+    return upcomingThisYear || aniversariantesCasamento[0];
+  }, [aniversariantesCasamento, currentMonthIdx, currentDayNum]);
+
+  const filteredAniversariosCasamento = useMemo(() => {
+    return aniversariantesCasamento.filter(item => {
+      const matchMonth =
+        weddingMonthFilter === 'todos'
+          ? true
+          : weddingMonthFilter === 'atual'
+            ? item.isCurrentMonth
+            : item.monthIndex === parseInt(weddingMonthFilter, 10);
+
+      const q = weddingSearchTerm.trim().toLowerCase();
+      const matchSearch =
+        q === '' ||
+        item.casal.toLowerCase().includes(q) ||
+        item.familiaNome.toLowerCase().includes(q) ||
+        item.bodas.toLowerCase().includes(q) ||
+        item.formattedDate.includes(q);
+
+      return matchMonth && matchSearch;
+    });
+  }, [aniversariantesCasamento, weddingMonthFilter, weddingSearchTerm]);
+
+  const familiasSemDataCasamento = useMemo(
+    () => familias.filter(f => !parseWeddingDate(f.dataCasamento)),
+    [familias]
+  );
+
+  const handleExportWeddingCSV = () => {
+    if (filteredAniversariosCasamento.length === 0) {
+      if (addToast) addToast('Nenhum aniversariante de casamento para exportar com o filtro atual.', 'info');
+      return;
+    }
+    const headers = ['Dia/Mês', 'Casal', 'Família / Vínculo', 'Data de Casamento', 'Anos', 'Bodas', 'Telefone', 'Origem'];
+    const rows = filteredAniversariosCasamento.map(item => [
+      item.dayMonth,
+      item.casal,
+      item.familiaNome,
+      item.formattedDate,
+      String(item.anos),
+      item.bodas,
+      item.telefone || '',
+      item.origem === 'familia' ? 'Núcleo Familiar' : 'Rol de Membros'
+    ]);
+    let csv = '\uFEFF' + headers.join(';') + '\n';
+    rows.forEach(r => {
+      csv += r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(';') + '\n';
+    });
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `aniversariantes_casamento_${currentYearNum}.csv`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+    if (addToast) addToast('Relação de aniversariantes de casamento exportada em CSV!', 'success');
+  };
+
+  const handleExportWeddingSummaryReport = () => {
+    if (!setPrintMode || !setPrintData || !setPreviewOpen) {
+      if (addToast) addToast('Motor de Impressão indisponível neste contexto.', 'warning');
+      return;
+    }
+
+    const baseList = filteredAniversariosCasamento.length > 0
+      ? filteredAniversariosCasamento
+      : aniversariantesCasamento;
+
+    if (baseList.length === 0) {
+      if (addToast) addToast('Nenhum aniversário de casamento registrado para gerar o relatório.', 'info');
+      return;
+    }
+
+    // Ordenar em ordem cronológica dos próximos aniversários a partir da data atual
+    const todayKey = currentMonthIdx * 100 + currentDayNum;
+    const upcomingSorted = [...baseList].sort((a, b) => {
+      const aKey = a.monthIndex * 100 + a.day;
+      const bKey = b.monthIndex * 100 + b.day;
+      const aOffset = aKey >= todayKey ? aKey - todayKey : aKey + 1200 - todayKey;
+      const bOffset = bKey >= todayKey ? bKey - todayKey : bKey + 1200 - todayKey;
+      return aOffset - bOffset;
+    });
+
+    const periodoLabel =
+      weddingMonthFilter === 'atual'
+        ? `Aniversários de Casamento de ${MONTH_NAMES_FAM[currentMonthIdx]} de ${currentYearNum}`
+        : weddingMonthFilter !== 'todos'
+          ? `Aniversários de Casamento de ${MONTH_NAMES_FAM[Number(weddingMonthFilter)] || ''} de ${currentYearNum}`
+          : `Próximos Aniversários de Casamento (${upcomingSorted.length} ${upcomingSorted.length === 1 ? 'casal' : 'casais'}) — ${currentYearNum}`;
+
+    setPrintData({
+      casais: upcomingSorted,
+      periodoLabel,
+      mesAtualNome: MONTH_NAMES_FAM[currentMonthIdx],
+      igreja: db?.igreja,
+    });
+    setPrintMode('rel_familia_aniversarios_casamento');
+    setPreviewOpen(true);
+  };
+
+  // ----------------------------------------
+  // LISTAGEM DE BODAS, RELATÓRIO (MOTOR DE IMPRESSÃO) E PARABÉNS (E-MAIL / WHATSAPP)
+  // ----------------------------------------
+  const filteredBodasCatalog = useMemo(() => {
+    const q = bodaSearchTerm.trim().toLowerCase();
+    return BODAS_CATALOGO.filter((b) => {
+      const matchCategory = bodaCategoryFilter === 'todas' || b.categoria === bodaCategoryFilter;
+      const matchQuery =
+        q === '' ||
+        b.nome.toLowerCase().includes(q) ||
+        b.simbolo.toLowerCase().includes(q) ||
+        b.versiculoReferencia.toLowerCase().includes(q) ||
+        b.significadoBasico.toLowerCase().includes(q) ||
+        String(b.anos) === q ||
+        `${b.anos} anos`.includes(q);
+      return matchCategory && matchQuery;
+    });
+  }, [bodaSearchTerm, bodaCategoryFilter]);
+
+  const activeBoda = useMemo<BodaInfo>(
+    () => getBodaInfoByYears(selectedBodaYears),
+    [selectedBodaYears]
+  );
+
+  const couplesMatchingActiveBoda = useMemo(
+    () => aniversariantesCasamento.filter((item) => item.anos === activeBoda.anos),
+    [aniversariantesCasamento, activeBoda.anos]
+  );
+
+  const couplesCountByYear = useMemo(() => {
+    const map: Record<number, number> = {};
+    aniversariantesCasamento.forEach((item) => {
+      map[item.anos] = (map[item.anos] || 0) + 1;
+    });
+    return map;
+  }, [aniversariantesCasamento]);
+
+  const handleOpenBodaReport = (boda: BodaInfo, couple?: AniversarioCasamentoItem | null) => {
+    if (!setPrintMode || !setPrintData || !setPreviewOpen) {
+      if (addToast) addToast('Motor de Impressão indisponível neste contexto.', 'warning');
+      return;
+    }
+    const coordGeral = lideres.find((l) => l.funcao === 'geral')?.nome || 'Ministério da Família';
+    setPrintData({
+      boda,
+      anos: couple ? couple.anos : boda.anos,
+      casal: couple?.casal || '',
+      familiaNome: couple?.familiaNome || '',
+      formattedDate: couple?.formattedDate || '',
+      dataCasamento: couple?.dataCasamento || '',
+      telefone: couple?.telefone || '',
+      email: couple?.email || '',
+      coordenador: coordGeral,
+      igreja: db?.igreja,
+    });
+    setPrintMode('rel_familia_boda');
+    setPreviewOpen(true);
+  };
+
+  const handleOpenBodasCatalogReport = (lista?: BodaInfo[], subtitulo?: string) => {
+    if (!setPrintMode || !setPrintData || !setPreviewOpen) {
+      if (addToast) addToast('Motor de Impressão indisponível neste contexto.', 'warning');
+      return;
+    }
+    setPrintData({
+      bodas: lista && lista.length > 0 ? lista : BODAS_CATALOGO,
+      subtitulo:
+        subtitulo ||
+        `Guia Pastoral de Bodas de Casamento e Ministrações Bíblicas (${(lista || BODAS_CATALOGO).length} marcos)`,
+      igreja: db?.igreja,
+    });
+    setPrintMode('rel_familia_bodas_catalogo');
+    setPreviewOpen(true);
+  };
+
+  const handleOpenParabensModal = (boda: BodaInfo, couple?: AniversarioCasamentoItem | null) => {
+    const payload = buildBodaParabensPayload({
+      casal: couple?.casal || '',
+      anos: couple ? couple.anos : boda.anos,
+      boda,
+      churchName,
+      formattedDate: couple?.formattedDate || '',
+      telefone: couple?.telefone || '',
+      email: couple?.email || '',
+    });
+
+    setParabensBoda(boda);
+    setParabensCoupleId(couple?.id || '');
+    setParabensCasal(couple?.casal || '');
+    setParabensDataFormatada(couple?.formattedDate || '');
+    setParabensFamiliaNome(couple?.familiaNome || '');
+    setParabensTelefone(couple?.telefone || '');
+    setParabensEmail(couple?.email || '');
+    setParabensAssunto(payload.subject);
+    setParabensMensagem(payload.messageText);
+    setParabensCopied(false);
+    setShowParabensModal(true);
+  };
+
+  const handleRegenerateParabensText = (
+    nextCasal: string,
+    nextBoda: BodaInfo,
+    nextDate?: string
+  ) => {
+    const payload = buildBodaParabensPayload({
+      casal: nextCasal,
+      anos: nextBoda.anos,
+      boda: nextBoda,
+      churchName,
+      formattedDate: nextDate,
+      telefone: parabensTelefone,
+      email: parabensEmail,
+    });
+    setParabensAssunto(payload.subject);
+    setParabensMensagem(payload.messageText);
+  };
+
+  const handleSelectCoupleInParabensModal = (coupleId: string) => {
+    setParabensCoupleId(coupleId);
+    if (!coupleId) return;
+    const found = aniversariantesCasamento.find((c) => c.id === coupleId);
+    if (!found) return;
+    setParabensCasal(found.casal);
+    setParabensDataFormatada(found.formattedDate);
+    setParabensFamiliaNome(found.familiaNome);
+    setParabensTelefone(found.telefone);
+    setParabensEmail(found.email);
+    setParabensBoda(found.bodaInfo);
+    const payload = buildBodaParabensPayload({
+      casal: found.casal,
+      anos: found.anos,
+      boda: found.bodaInfo,
+      churchName,
+      formattedDate: found.formattedDate,
+      telefone: found.telefone,
+      email: found.email,
+    });
+    setParabensAssunto(payload.subject);
+    setParabensMensagem(payload.messageText);
+  };
+
+  const handleCopyParabensText = async () => {
+    try {
+      await navigator.clipboard.writeText(parabensMensagem);
+      setParabensCopied(true);
+      if (addToast) addToast('Mensagem de parabéns copiada!', 'success');
+      setTimeout(() => setParabensCopied(false), 2000);
+    } catch {
+      if (addToast) addToast('Não foi possível copiar automaticamente.', 'warning');
+    }
+  };
+
+  const parabensCleanPhone = parabensTelefone.replace(/\D/g, '');
+  const parabensFullPhone =
+    parabensCleanPhone.length > 0
+      ? parabensCleanPhone.startsWith('55') && parabensCleanPhone.length >= 12
+        ? parabensCleanPhone
+        : `55${parabensCleanPhone}`
+      : '';
+  const parabensWhatsAppHref = parabensFullPhone
+    ? `https://wa.me/${parabensFullPhone}?text=${encodeURIComponent(parabensMensagem)}`
+    : `https://api.whatsapp.com/send?text=${encodeURIComponent(parabensMensagem)}`;
+  const parabensMailtoHref = `mailto:${encodeURIComponent(parabensEmail.trim())}?subject=${encodeURIComponent(
+    parabensAssunto
+  )}&body=${encodeURIComponent(parabensMensagem.replace(/\*/g, ''))}`;
 
   return (
     <div className="space-y-5 animate-entrance">
@@ -671,7 +1217,7 @@ const ModuleFamilia: React.FC = () => {
               Ministério da Família e Casais
             </h1>
             <p className="text-xs text-slate-500 dark:text-slate-400 max-w-2xl leading-relaxed">
-              Agrupamento familiar integrado, mentoria de casais, altar doméstico interativo e acompanhamento pastoral com IA.
+              Agrupamento familiar integrado, aniversários de casamento, mentoria de casais, altar doméstico interativo e acompanhamento pastoral com IA.
             </p>
           </div>
         </div>
@@ -682,6 +1228,8 @@ const ModuleFamilia: React.FC = () => {
         {[
           { id: 1, label: 'Painel Geral', icon: Activity },
           { id: 2, label: 'Núcleos Familiares', icon: Users },
+          { id: 9, label: 'Aniversários de Casamento', icon: Gift },
+          { id: 10, label: 'Bodas & Ministrações', icon: BookMarked },
           { id: 3, label: 'Coordenação e Mentores', icon: HeartHandshake },
           { id: 4, label: 'Encontros e Retiros', icon: Calendar },
           { id: 5, label: 'Cursos e Certificações', icon: GraduationCap },
@@ -695,7 +1243,7 @@ const ModuleFamilia: React.FC = () => {
             <button
               key={t.id}
               onClick={() => setTab(t.id)}
-              className={`flex items-center gap-2 px-3.5 py-2 rounded-xl font-bold text-xs transition-all whitespace-nowrap shrink-0 ${
+              className={`flex items-center gap-2 px-3.5 py-2 rounded-xl font-bold text-xs transition-all whitespace-nowrap shrink-0 cursor-pointer ${
                 active 
                   ? 'bg-rose-600 text-white shadow-xs' 
                   : 'text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-900/80 hover:text-slate-900 dark:hover:text-white'
@@ -828,6 +1376,93 @@ const ModuleFamilia: React.FC = () => {
               </div>
             </div>
           </div>
+
+          {/* Resumo de Aniversariantes de Casamento do Mês */}
+          <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-6 shadow-xs space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-3.5">
+              <div>
+                <h2 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                  <Gift size={18} className="text-amber-500" />
+                  Aniversariantes de Casamento — {MONTH_NAMES_FAM[currentMonthIdx]}
+                </h2>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 tabular-nums">
+                  {aniversariantesCasamentoMesAtual.length} {aniversariantesCasamentoMesAtual.length === 1 ? 'casal celebra' : 'casais celebram'} aliança neste mês · {aniversariantesCasamento.length} no ano
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setTab(9)}
+                className="px-4 py-2 bg-amber-50 dark:bg-amber-950/50 hover:bg-amber-100 dark:hover:bg-amber-900/50 text-amber-800 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/60 font-semibold text-xs rounded-xl transition-colors whitespace-nowrap shrink-0 flex items-center gap-1.5 cursor-pointer"
+              >
+                Ver Relação Completa <ArrowRight size={14} />
+              </button>
+            </div>
+
+            {aniversariantesCasamentoMesAtual.length > 0 ? (
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                {aniversariantesCasamentoMesAtual.slice(0, 6).map(item => {
+                  const share = buildBodaParabensPayload({
+                    casal: item.casal,
+                    anos: item.anos,
+                    boda: item.bodaInfo,
+                    churchName,
+                    formattedDate: item.formattedDate,
+                    telefone: item.telefone,
+                    email: item.email,
+                  });
+                  return (
+                    <div
+                      key={item.id}
+                      className={`p-4 rounded-xl border flex items-center justify-between gap-3 ${
+                        item.isToday
+                          ? 'bg-amber-50/80 dark:bg-amber-500/15 border-amber-300 dark:border-amber-500/40'
+                          : 'bg-slate-50/70 dark:bg-slate-800/40 border-slate-200/70 dark:border-slate-800'
+                      }`}
+                    >
+                      <div className="min-w-0">
+                        <p className="text-sm font-bold text-slate-900 dark:text-white truncate">{item.casal}</p>
+                        <p className="text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5 tabular-nums">
+                          Dia {item.dayMonth} · {item.anos} {item.anos === 1 ? 'ano' : 'anos'} ({item.bodas})
+                          {item.isToday && <span className="text-amber-700 dark:text-amber-300 font-bold"> · Hoje</span>}
+                        </p>
+                      </div>
+                      <div className="flex items-center gap-1 shrink-0">
+                        <button
+                          type="button"
+                          onClick={() => handleOpenBodaReport(item.bodaInfo, item)}
+                          className="p-2 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 rounded-lg transition-colors cursor-pointer"
+                          title="Abrir Relatório da Boda e Ministração"
+                        >
+                          <Printer size={15} />
+                        </button>
+                        <a
+                          href={share.whatsappUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="p-2 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/50 rounded-lg transition-colors"
+                          title="Parabenizar casal no WhatsApp com o texto da boda"
+                        >
+                          <MessageCircle size={15} />
+                        </a>
+                        <button
+                          type="button"
+                          onClick={() => handleOpenParabensModal(item.bodaInfo, item)}
+                          className="p-2 text-sky-600 dark:text-sky-400 hover:bg-sky-50 dark:hover:bg-sky-950/50 rounded-lg transition-colors cursor-pointer"
+                          title="Enviar parabéns por E-mail / WhatsApp"
+                        >
+                          <Mail size={15} />
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            ) : (
+              <div className="py-6 text-center text-xs text-slate-500 dark:text-slate-400">
+                Nenhum casal com aniversário de casamento registrado para {MONTH_NAMES_FAM[currentMonthIdx]}.
+              </div>
+            )}
+          </div>
         </div>
       )}
 
@@ -916,6 +1551,18 @@ const ModuleFamilia: React.FC = () => {
                       <div className="text-xs text-slate-500 dark:text-slate-400 bg-slate-50/80 dark:bg-slate-800/50 p-3 rounded-xl space-y-1 border border-slate-100 dark:border-slate-800">
                         <p className="font-semibold text-slate-700 dark:text-slate-200 tabular-nums">{fam.telefone || 'Sem telefone'}</p>
                         <p className="text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">{fam.endereco || 'Endereço não informado'}</p>
+                        {(() => {
+                          const wed = parseWeddingDate(fam.dataCasamento);
+                          if (!wed) return null;
+                          const yrs = Math.max(0, currentYearNum - wed.year);
+                          const isThisMonth = wed.monthIndex === currentMonthIdx;
+                          return (
+                            <p className={`text-[11px] pt-1 mt-1 border-t border-slate-200/70 dark:border-slate-700/60 flex items-center gap-1.5 tabular-nums ${isThisMonth ? 'text-amber-700 dark:text-amber-300 font-bold' : 'text-slate-600 dark:text-slate-300 font-medium'}`}>
+                              <Gift size={12} className="shrink-0 text-amber-500" />
+                              <span>Casamento: {wed.formatted} · {yrs} {yrs === 1 ? 'ano' : 'anos'} ({getBodasLabel(yrs)})</span>
+                            </p>
+                          );
+                        })()}
                       </div>
                     </div>
 
@@ -994,6 +1641,28 @@ const ModuleFamilia: React.FC = () => {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
+                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Nome do Casal (para Aniversário de Casamento)</label>
+                  <input 
+                    type="text" 
+                    value={famNomeCasal}
+                    onChange={(e) => setFamNomeCasal(e.target.value)}
+                    className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-medium text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500"
+                    placeholder="Ex: Carlos Oliveira & Eliana Silva"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Data de Casamento</label>
+                  <input 
+                    type="date" 
+                    value={famDataCasamento}
+                    onChange={(e) => setFamDataCasamento(e.target.value)}
+                    className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-medium text-slate-900 dark:text-white tabular-nums focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div>
                   <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Endereço da Família</label>
                   <input 
                     type="text" 
@@ -1011,6 +1680,16 @@ const ModuleFamilia: React.FC = () => {
                     onChange={(e) => setFamTelefone(e.target.value)}
                     className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-medium text-slate-900 dark:text-white placeholder:text-slate-400 tabular-nums focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500"
                     placeholder="(11) 99999-9999"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">E-mail do Casal / Família</label>
+                  <input 
+                    type="email" 
+                    value={famEmail}
+                    onChange={(e) => setFamEmail(e.target.value)}
+                    className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-medium text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500"
+                    placeholder="casal@email.com"
                   />
                 </div>
               </div>
@@ -2253,6 +2932,848 @@ const ModuleFamilia: React.FC = () => {
           </div>
         </div>
       )}
+
+      {/* ----------------------------------------------------
+          TAB 9: ANIVERSÁRIOS DE CASAMENTO (RELAÇÃO DE CASAIS)
+          ---------------------------------------------------- */}
+      {tab === 9 && (
+        <div className="space-y-5">
+          {/* Indicadores de Aniversários de Casamento */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-5 rounded-2xl shadow-xs flex items-start justify-between gap-3">
+              <div className="space-y-1">
+                <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 block">
+                  Aniversariantes em {MONTH_NAMES_FAM[currentMonthIdx]}
+                </span>
+                <p className="text-3xl font-black text-amber-600 dark:text-amber-400 tabular-nums">
+                  {aniversariantesCasamentoMesAtual.length}
+                </p>
+                <span className="text-[11px] text-slate-500 dark:text-slate-400 font-medium block">
+                  Casais celebrando neste mês
+                </span>
+              </div>
+              <div className="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-950/60 border border-amber-200/70 dark:border-amber-800/60 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+                <Gift size={20} />
+              </div>
+            </div>
+
+            <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-5 rounded-2xl shadow-xs flex items-start justify-between gap-3">
+              <div className="space-y-1">
+                <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 block">
+                  Casais com Data Registrada
+                </span>
+                <p className="text-3xl font-black text-slate-900 dark:text-white tabular-nums">
+                  {aniversariantesCasamento.length}
+                </p>
+                <span className="text-[11px] text-slate-500 dark:text-slate-400 font-medium block">
+                  Integrado com Núcleos Familiares e Rol de Membros
+                </span>
+              </div>
+              <div className="w-10 h-10 rounded-xl bg-rose-50 dark:bg-rose-950/60 border border-rose-200/70 dark:border-rose-800/60 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0">
+                <Heart size={20} />
+              </div>
+            </div>
+
+            <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-5 rounded-2xl shadow-xs flex items-start justify-between gap-3">
+              <div className="space-y-1 min-w-0">
+                <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 block">
+                  Próxima Celebração
+                </span>
+                <p className="text-base font-bold text-slate-900 dark:text-white truncate pt-1">
+                  {proximoAniversarioCasamento ? proximoAniversarioCasamento.casal : '—'}
+                </p>
+                <span className="text-[11px] text-indigo-600 dark:text-indigo-400 font-semibold block tabular-nums truncate">
+                  {proximoAniversarioCasamento
+                    ? `Dia ${proximoAniversarioCasamento.dayMonth} · ${proximoAniversarioCasamento.anos} anos (${proximoAniversarioCasamento.bodas})`
+                    : 'Cadastre a data de casamento de um casal'}
+                </span>
+              </div>
+              <div className="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200/70 dark:border-indigo-800/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+                <Calendar size={20} />
+              </div>
+            </div>
+          </div>
+
+          {/* Relação de Aniversariantes de Casamento */}
+          <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xs space-y-5">
+            <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 pb-4 border-b border-slate-100 dark:border-slate-800">
+              <div>
+                <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                  <Gift size={18} className="text-amber-500" />
+                  Relação de Aniversariantes de Casamento
+                </h2>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 tabular-nums">
+                  {filteredAniversariosCasamento.length} {filteredAniversariosCasamento.length === 1 ? 'casal listado' : 'casais listados'} · Aniversariantes de {MONTH_NAMES_FAM[currentMonthIdx]} destacados em rosa
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2.5 w-full lg:w-auto">
+                <div className="relative flex-1 sm:w-56">
+                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={15} />
+                  <input
+                    type="text"
+                    placeholder="Buscar casal, família ou bodas..."
+                    value={weddingSearchTerm}
+                    onChange={(e) => setWeddingSearchTerm(e.target.value)}
+                    className="pl-9 pr-3 py-2 w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-medium text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500"
+                  />
+                </div>
+
+                <select
+                  value={weddingMonthFilter}
+                  onChange={(e) => setWeddingMonthFilter(e.target.value)}
+                  className="bg-slate-50 dark:bg-slate-800/80 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 outline-none focus:border-rose-500 cursor-pointer"
+                >
+                  <option value="todos">Todos os Meses ({aniversariantesCasamento.length})</option>
+                  <option value="atual">Mês Atual — {MONTH_NAMES_FAM[currentMonthIdx]} ({aniversariantesCasamentoMesAtual.length})</option>
+                  {MONTH_NAMES_FAM.map((mName, idx) => (
+                    <option key={idx} value={String(idx)}>{mName}</option>
+                  ))}
+                </select>
+
+                <button
+                  type="button"
+                  onClick={handleExportWeddingSummaryReport}
+                  className="px-3.5 py-2 bg-rose-50 dark:bg-rose-950/60 hover:bg-rose-100 dark:hover:bg-rose-900/60 text-rose-700 dark:text-rose-300 border border-rose-200/80 dark:border-rose-800/60 font-semibold text-xs rounded-xl flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  title="Gerar relatório PDF no Motor de Impressão GIPP com os próximos aniversários de casamento e reflexões bíblicas"
+                >
+                  <Printer size={15} className="text-rose-600 dark:text-rose-400" />
+                  Exportar Relatório
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setTab(10)}
+                  className="px-3.5 py-2 bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 font-semibold text-xs rounded-xl flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  title="Ver listagem completa de bodas e ministrações bíblicas"
+                >
+                  <BookMarked size={15} />
+                  Guia de Bodas
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handleExportWeddingCSV}
+                  className="px-3.5 py-2 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-semibold text-xs rounded-xl flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  title="Exportar relação de aniversariantes de casamento em CSV"
+                >
+                  <FileSpreadsheet size={15} className="text-emerald-600 dark:text-emerald-400" />
+                  Exportar CSV
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => handleOpenFamModal(null)}
+                  className="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white font-semibold text-xs rounded-xl flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  <Plus size={15} /> Cadastrar Casal
+                </button>
+              </div>
+            </div>
+
+            {filteredAniversariosCasamento.length > 0 ? (
+              <div className="overflow-x-auto rounded-xl border border-slate-200/80 dark:border-slate-800">
+                <table className="gipp-table min-w-full divide-y divide-slate-200/70 dark:divide-slate-800 tabular-nums">
+                  <thead className="bg-slate-50/95 dark:bg-slate-900/95">
+                    <tr>
+                      <th className="px-4 py-3 text-left text-[11px] font-bold uppercase tracking-[0.06em] text-slate-500 dark:text-slate-400">Dia / Mês</th>
+                      <th className="px-4 py-3 text-left text-[11px] font-bold uppercase tracking-[0.06em] text-slate-500 dark:text-slate-400">Casal / Família</th>
+                      <th className="px-4 py-3 text-left text-[11px] font-bold uppercase tracking-[0.06em] text-slate-500 dark:text-slate-400">Data do Casamento</th>
+                      <th className="px-4 py-3 text-left text-[11px] font-bold uppercase tracking-[0.06em] text-slate-500 dark:text-slate-400">Tempo de União & Bodas</th>
+                      <th className="px-4 py-3 text-right text-[11px] font-bold uppercase tracking-[0.06em] text-slate-500 dark:text-slate-400">Relatório & Parabéns</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800/80">
+                    {filteredAniversariosCasamento.map((item) => {
+                      const rowHighlightClass = item.isToday
+                        ? 'gipp-wedding-anniversary-today-row'
+                        : item.isCurrentMonth
+                          ? 'gipp-wedding-anniversary-row'
+                          : '';
+                      const cleanPhone = (item.telefone || '').replace(/\D/g, '');
+                      const sharePayload = buildBodaParabensPayload({
+                        casal: item.casal,
+                        anos: item.anos,
+                        boda: item.bodaInfo,
+                        churchName,
+                        formattedDate: item.formattedDate,
+                        telefone: item.telefone,
+                        email: item.email,
+                      });
+
+                      return (
+                        <tr key={item.id} className={rowHighlightClass}>
+                          <td className="px-4 py-3.5 whitespace-nowrap">
+                            <div className="flex flex-col">
+                              <span className={`text-sm font-bold ${item.isCurrentMonth ? 'text-rose-700 dark:text-rose-300' : 'text-slate-900 dark:text-slate-100'}`}>
+                                {item.dayMonth}
+                              </span>
+                              <span className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">
+                                {MONTH_NAMES_FAM[item.monthIndex]}
+                                {item.isToday && (
+                                  <span className="text-rose-700 dark:text-rose-300 font-bold"> · Hoje</span>
+                                )}
+                                {!item.isToday && item.isCurrentMonth && (
+                                  <span className="text-rose-700 dark:text-rose-300 font-semibold"> · Este mês</span>
+                                )}
+                              </span>
+                            </div>
+                          </td>
+                          <td className="px-4 py-3.5">
+                            <div className="font-semibold text-sm text-slate-900 dark:text-slate-100">
+                              {item.casal}
+                            </div>
+                            <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                              {item.familiaNome} · {item.origem === 'familia' ? 'Núcleo Familiar' : 'Rol de Membros'}
+                              {item.email && <span className="text-slate-400 dark:text-slate-500"> · {item.email}</span>}
+                            </div>
+                          </td>
+                          <td className="px-4 py-3.5 whitespace-nowrap text-xs font-semibold text-slate-700 dark:text-slate-300">
+                            {item.formattedDate}
+                          </td>
+                          <td className="px-4 py-3.5 whitespace-nowrap">
+                            <div className="text-sm font-bold text-slate-900 dark:text-slate-100">
+                              {item.anos} {item.anos === 1 ? 'ano' : 'anos'}
+                            </div>
+                            <button
+                              type="button"
+                              onClick={() => handleOpenBodaReport(item.bodaInfo, item)}
+                              className="text-xs text-rose-600 dark:text-rose-400 hover:text-rose-700 dark:hover:text-rose-300 hover:underline font-semibold inline-flex items-center gap-1 cursor-pointer text-left"
+                              title="Clique para abrir o Relatório da Boda com significado e ministração bíblica"
+                            >
+                              <span>{item.bodas}</span>
+                              <span className="text-[10px] text-slate-400 dark:text-slate-500 font-normal">
+                                · {item.bodaInfo.versiculoReferencia}
+                              </span>
+                            </button>
+                          </td>
+                          <td className="px-4 py-3.5 whitespace-nowrap text-right">
+                            <div className="flex items-center justify-end gap-1.5">
+                              <button
+                                type="button"
+                                onClick={() => handleOpenBodaReport(item.bodaInfo, item)}
+                                className="px-2.5 py-1.5 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 rounded-lg border border-indigo-200/80 dark:border-indigo-800/70 bg-white dark:bg-slate-800 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap"
+                                title="Abrir Relatório Oficial da Boda com ministração bíblica no Motor de Impressão"
+                              >
+                                <Printer size={14} />
+                                Relatório
+                              </button>
+
+                              {cleanPhone ? (
+                                <a
+                                  href={sharePayload.whatsappUrl}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="p-2 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/60 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 transition-colors"
+                                  title="Enviar parabéns pelo WhatsApp com o texto completo da boda"
+                                >
+                                  <MessageCircle size={15} />
+                                </a>
+                              ) : (
+                                <button
+                                  type="button"
+                                  onClick={() => handleOpenParabensModal(item.bodaInfo, item)}
+                                  className="p-2 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/60 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 transition-colors cursor-pointer"
+                                  title="Enviar parabéns pelo WhatsApp (informar número ou escolher contato)"
+                                >
+                                  <MessageCircle size={15} />
+                                </button>
+                              )}
+
+                              <button
+                                type="button"
+                                onClick={() => handleOpenParabensModal(item.bodaInfo, item)}
+                                className="p-2 text-sky-600 dark:text-sky-400 hover:bg-sky-50 dark:hover:bg-sky-950/60 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 transition-colors cursor-pointer"
+                                title="Enviar parabéns por E-mail ou personalizar mensagem com o texto da boda"
+                              >
+                                <Mail size={15} />
+                              </button>
+
+                              {cleanPhone && (
+                                <a
+                                  href={`tel:${item.telefone}`}
+                                  className="p-2 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 transition-colors"
+                                  title={`Ligar para ${item.telefone}`}
+                                >
+                                  <Phone size={15} />
+                                </a>
+                              )}
+
+                              {item.familiaRef && (
+                                <button
+                                  type="button"
+                                  onClick={() => handleOpenFamModal(item.familiaRef!)}
+                                  className="p-2 text-slate-600 dark:text-slate-300 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 transition-colors cursor-pointer"
+                                  title="Editar data de casamento / núcleo familiar"
+                                >
+                                  <Edit size={15} />
+                                </button>
+                              )}
+                            </div>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            ) : (
+              <div className="py-12 text-center space-y-2">
+                <div className="w-12 h-12 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 flex items-center justify-center mx-auto">
+                  <Gift size={20} className="text-slate-400" />
+                </div>
+                <p className="text-sm font-bold text-slate-700 dark:text-slate-200">
+                  Nenhum aniversariante de casamento encontrado
+                </p>
+                <p className="text-xs text-slate-500 dark:text-slate-400 max-w-md mx-auto">
+                  {weddingMonthFilter !== 'todos' || weddingSearchTerm.trim() !== ''
+                    ? 'Tente alterar o mês selecionado ou limpar a busca para ver todos os casais cadastrados.'
+                    : 'Informe a data de casamento no cadastro de Núcleos Familiares ou no Rol de Membros para preencher esta relação.'}
+                </p>
+                <div className="pt-2 flex items-center justify-center gap-2">
+                  {(weddingMonthFilter !== 'todos' || weddingSearchTerm.trim() !== '') && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setWeddingMonthFilter('todos');
+                        setWeddingSearchTerm('');
+                      }}
+                      className="px-3.5 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-xs rounded-xl transition-colors cursor-pointer"
+                    >
+                      Mostrar Todos os Meses
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => handleOpenFamModal(null)}
+                    className="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white font-semibold text-xs rounded-xl transition-colors cursor-pointer"
+                  >
+                    Cadastrar Primeiro Casal
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {/* Famílias cadastradas que ainda não possuem Data de Casamento */}
+            {familiasSemDataCasamento.length > 0 && (
+              <div className="pt-4 border-t border-slate-100 dark:border-slate-800 space-y-2.5">
+                <p className="text-xs font-semibold text-slate-600 dark:text-slate-300 tabular-nums">
+                  Núcleos familiares sem data de casamento informada ({familiasSemDataCasamento.length})
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {familiasSemDataCasamento.map(fam => (
+                    <button
+                      key={fam.id}
+                      type="button"
+                      onClick={() => handleOpenFamModal(fam)}
+                      className="px-3 py-1.5 bg-slate-50 dark:bg-slate-800/80 hover:bg-rose-50 dark:hover:bg-rose-950/40 text-slate-700 dark:text-slate-200 hover:text-rose-700 dark:hover:text-rose-300 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-medium transition-colors flex items-center gap-1.5 cursor-pointer"
+                      title="Clique para informar a data de casamento desta família"
+                    >
+                      <span>{fam.nome}</span>
+                      <span className="text-rose-600 dark:text-rose-400 font-semibold">· Informar data</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* ----------------------------------------------------
+          TAB 10: LISTAGEM DE BODAS & MINISTRAÇÃO BÍBLICA AO LADO
+          ---------------------------------------------------- */}
+      {tab === 10 && (
+        <div className="space-y-5">
+          {/* Barra Superior do Guia de Bodas */}
+          <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div className="space-y-1">
+              <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 font-medium tabular-nums">
+                <span>{BODAS_CATALOGO.length} marcos matrimoniais</span>
+                <span aria-hidden="true">·</span>
+                <span>Explanação básica e ministração bíblica</span>
+                <span aria-hidden="true">·</span>
+                <span>Motor de Impressão Oficial</span>
+              </div>
+              <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <BookMarked size={18} className="text-rose-600 dark:text-rose-400" />
+                Listagem de Bodas e Ministração Bíblica
+              </h2>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => handleOpenBodasCatalogReport(filteredBodasCatalog)}
+                className="px-3.5 py-2 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-semibold text-xs rounded-xl flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                title="Gerar relatório completo com todas as bodas listadas no Motor de Impressão"
+              >
+                <FileText size={14} className="text-indigo-600 dark:text-indigo-400" />
+                Imprimir Catálogo Completo
+              </button>
+              <button
+                type="button"
+                onClick={() => handleOpenBodaReport(activeBoda)}
+                className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs rounded-xl flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-xs"
+                title="Gerar relatório desta boda no Motor de Impressão"
+              >
+                <Printer size={14} />
+                Gerar Relatório desta Boda
+              </button>
+            </div>
+          </div>
+
+          {/* Layout Lado a Lado: Listagem de Bodas (Esquerda) + Ministração Bíblica (Direita) */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch gap-5">
+            {/* COLUNA ESQUERDA: LISTAGEM DE BODAS */}
+            <div className="lg:col-span-5 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-xs flex flex-col overflow-hidden">
+              <div className="p-4 border-b border-slate-100 dark:border-slate-800 space-y-3">
+                <div className="relative">
+                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={15} />
+                  <input
+                    type="text"
+                    value={bodaSearchTerm}
+                    onChange={(e) => setBodaSearchTerm(e.target.value)}
+                    placeholder="Buscar por anos, nome da boda, símbolo ou versículo..."
+                    className="pl-9 pr-3 py-2 w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-medium text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500"
+                  />
+                </div>
+
+                {/* Filtros por Fase do Casamento */}
+                <div className="flex flex-wrap gap-1 p-1 bg-slate-100/90 dark:bg-slate-800/70 rounded-xl">
+                  {[
+                    { key: 'todas', label: 'Todas' },
+                    { key: 'primeiros_anos', label: '0–9 anos' },
+                    { key: 'consolidacao', label: '10–19 anos' },
+                    { key: 'maturidade', label: '20–45 anos' },
+                    { key: 'jubileu', label: '50+ Jubileu' },
+                  ].map((opt) => {
+                    const isSelected = bodaCategoryFilter === opt.key;
+                    return (
+                      <button
+                        key={opt.key}
+                        type="button"
+                        onClick={() => setBodaCategoryFilter(opt.key as any)}
+                        className={`px-2.5 py-1.5 rounded-lg text-[11px] font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                          isSelected
+                            ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-2xs'
+                            : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                        }`}
+                      >
+                        {opt.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Lista Rolável de Bodas */}
+              <div className="divide-y divide-slate-100 dark:divide-slate-800/80 max-h-[680px] overflow-y-auto">
+                {filteredBodasCatalog.length > 0 ? (
+                  filteredBodasCatalog.map((b) => {
+                    const isSelected = activeBoda.anos === b.anos;
+                    const matchedCount = couplesCountByYear[b.anos] || 0;
+                    return (
+                      <button
+                        key={b.anos}
+                        type="button"
+                        onClick={() => setSelectedBodaYears(b.anos)}
+                        className={`w-full text-left px-4 py-3.5 transition-colors flex items-center justify-between gap-3 cursor-pointer ${
+                          isSelected
+                            ? 'bg-rose-50/80 dark:bg-rose-950/35 text-slate-900 dark:text-white'
+                            : 'hover:bg-slate-50 dark:hover:bg-slate-800/60 text-slate-700 dark:text-slate-200'
+                        }`}
+                      >
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-2">
+                            <span
+                              className={`text-xs font-black tabular-nums ${
+                                isSelected
+                                  ? 'text-rose-700 dark:text-rose-300'
+                                  : 'text-slate-500 dark:text-slate-400'
+                              }`}
+                            >
+                              {b.anos === 0 ? '0 anos' : `${b.anos} ${b.anos === 1 ? 'ano' : 'anos'}`}
+                            </span>
+                            <span aria-hidden="true" className="text-slate-300 dark:text-slate-600">·</span>
+                            <span className="text-sm font-bold text-slate-900 dark:text-white truncate">
+                              {b.nome}
+                            </span>
+                          </div>
+                          <div className="flex items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400 mt-1">
+                            <span className="truncate">{b.versiculoReferencia}</span>
+                            {matchedCount > 0 && (
+                              <>
+                                <span aria-hidden="true">·</span>
+                                <span className="text-amber-700 dark:text-amber-300 font-semibold tabular-nums whitespace-nowrap">
+                                  {matchedCount} {matchedCount === 1 ? 'casal na igreja' : 'casais na igreja'}
+                                </span>
+                              </>
+                            )}
+                          </div>
+                        </div>
+                        <ChevronRight
+                          size={16}
+                          className={`shrink-0 transition-transform ${
+                            isSelected ? 'text-rose-600 dark:text-rose-400 translate-x-0.5' : 'text-slate-400'
+                          }`}
+                        />
+                      </button>
+                    );
+                  })
+                ) : (
+                  <div className="p-8 text-center space-y-2">
+                    <p className="text-xs font-semibold text-slate-700 dark:text-slate-200">
+                      Nenhuma boda encontrada para esta busca.
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setBodaSearchTerm('');
+                        setBodaCategoryFilter('todas');
+                      }}
+                      className="text-xs font-semibold text-rose-600 dark:text-rose-400 hover:underline cursor-pointer"
+                    >
+                      Limpar filtros
+                    </button>
+                  </div>
+                )}
+              </div>
+            </div>
+
+            {/* COLUNA DIREITA: MINISTRAÇÃO BÁSICA E BÍBLICA DA BODA SELECIONADA */}
+            <div className="lg:col-span-7 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-6 shadow-xs flex flex-col justify-between gap-6">
+              <div className="space-y-6">
+                {/* Cabeçalho da Boda Selecionada */}
+                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-5 border-b border-slate-100 dark:border-slate-800">
+                  <div className="space-y-1.5">
+                    <div className="flex items-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400 tabular-nums">
+                      <span className="text-rose-600 dark:text-rose-400">
+                        {activeBoda.anos === 0 ? 'Primeiro ano da aliança' : `${activeBoda.anos} ${activeBoda.anos === 1 ? 'ano' : 'anos'} de casamento`}
+                      </span>
+                      <span aria-hidden="true">·</span>
+                      <span>Símbolo: {activeBoda.simbolo}</span>
+                      <span aria-hidden="true">·</span>
+                      <span>{activeBoda.versiculoReferencia}</span>
+                    </div>
+                    <h3 className="text-xl sm:text-2xl font-black tracking-tight text-slate-900 dark:text-white">
+                      {activeBoda.nome}
+                    </h3>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => handleOpenParabensModal(activeBoda, couplesMatchingActiveBoda[0] || null)}
+                      className="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs rounded-xl flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                      title="Enviar parabéns por E-mail ou WhatsApp com o texto desta boda"
+                    >
+                      <Send size={13} />
+                      Enviar Parabéns
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleOpenBodaReport(activeBoda)}
+                      className="px-3.5 py-2 bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 font-semibold text-xs rounded-xl flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                      title="Abrir relatório imprimível desta boda no Motor de Impressão"
+                    >
+                      <Printer size={13} />
+                      Relatório / PDF
+                    </button>
+                  </div>
+                </div>
+
+                {/* 1. Significado Básico */}
+                <section className="space-y-2">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                    01. O que significa esta boda
+                  </h4>
+                  <p className="text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+                    {activeBoda.significadoBasico}
+                  </p>
+                </section>
+
+                {/* 2. Texto Bíblico de Fundamento */}
+                <section className="p-4 rounded-xl bg-slate-50/90 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-700/80 space-y-1.5">
+                  <p className="text-xs font-bold text-rose-700 dark:text-rose-400">
+                    Fundamento Bíblico · {activeBoda.versiculoReferencia}
+                  </p>
+                  <p className="text-sm italic font-medium text-slate-900 dark:text-slate-100 leading-relaxed">
+                    “{activeBoda.versiculoTexto}”
+                  </p>
+                </section>
+
+                {/* 3. Ministração Bíblica Pastoral */}
+                <section className="space-y-2.5 pt-2 border-t border-slate-100 dark:border-slate-800">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                    02. Ministração Bíblica Pastoral
+                  </h4>
+                  <div className="space-y-3 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                    {activeBoda.ministracaoBiblica.split(/\n+/).map((para, idx) => (
+                      <p key={idx}>{para}</p>
+                    ))}
+                  </div>
+                </section>
+
+                {/* 4. Aplicação Prática e Oração */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-5 pt-4 border-t border-slate-100 dark:border-slate-800">
+                  <section className="space-y-1.5">
+                    <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                      03. Aplicação Prática para o Casal
+                    </h4>
+                    <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+                      {activeBoda.aplicacaoPratica}
+                    </p>
+                  </section>
+
+                  <section className="space-y-1.5">
+                    <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                      04. Oração de Bênção Pastoral
+                    </h4>
+                    <p className="text-xs italic text-slate-700 dark:text-slate-300 leading-relaxed">
+                      “{activeBoda.oracaoSugerida}”
+                    </p>
+                  </section>
+                </div>
+
+                {/* Casais da igreja celebrando esta boda neste ano */}
+                {couplesMatchingActiveBoda.length > 0 && (
+                  <section className="pt-4 border-t border-slate-100 dark:border-slate-800 space-y-2.5">
+                    <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 tabular-nums">
+                      Casais da Igreja celebrando {activeBoda.nome} ({couplesMatchingActiveBoda.length})
+                    </h4>
+                    <div className="divide-y divide-slate-100 dark:divide-slate-800 border border-slate-200/80 dark:border-slate-800 rounded-xl overflow-hidden">
+                      {couplesMatchingActiveBoda.map((couple) => (
+                        <div
+                          key={couple.id}
+                          className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-slate-50/50 dark:bg-slate-800/30"
+                        >
+                          <div className="min-w-0">
+                            <p className="text-xs font-bold text-slate-900 dark:text-white truncate">
+                              {couple.casal}
+                            </p>
+                            <p className="text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
+                              Casamento em {couple.formattedDate} · {couple.familiaNome}
+                            </p>
+                          </div>
+                          <div className="flex items-center gap-1.5 shrink-0">
+                            <button
+                              type="button"
+                              onClick={() => handleOpenBodaReport(couple.bodaInfo, couple)}
+                              className="px-2.5 py-1.5 bg-white dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-slate-200 dark:border-slate-700 rounded-lg text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer whitespace-nowrap"
+                            >
+                              <Printer size={12} /> Relatório do Casal
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handleOpenParabensModal(couple.bodaInfo, couple)}
+                              className="px-2.5 py-1.5 bg-white dark:bg-slate-800 hover:bg-emerald-50 dark:hover:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-slate-200 dark:border-slate-700 rounded-lg text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer whitespace-nowrap"
+                            >
+                              <Mail size={12} /> Parabenizar
+                            </button>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </section>
+                )}
+              </div>
+
+              {/* Rodapé do Painel de Ministração */}
+              <div className="pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
+                <span>Doutrina da Família · Capítulo 24 — {churchName}</span>
+                <button
+                  type="button"
+                  onClick={() => setTab(9)}
+                  className="font-semibold text-rose-600 dark:text-rose-400 hover:underline inline-flex items-center gap-1 cursor-pointer"
+                >
+                  Ver Relação de Aniversariantes de Casamento <ArrowRight size={13} />
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* MODAL DE ENVIO DE PARABÉNS DA BODA (E-MAIL & WHATSAPP COM TEXTO VINCULADO) */}
+      {showParabensModal && (
+        <div className="fixed inset-0 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center z-50 p-4">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl animate-entrance overflow-hidden">
+            {/* Cabeçalho */}
+            <div className="flex justify-between items-start gap-3 px-6 py-4 border-b border-slate-200/80 dark:border-slate-800">
+              <div>
+                <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                  <Gift className="text-amber-500 shrink-0" size={18} />
+                  Enviar Parabéns — {parabensBoda.nome}
+                </h3>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 tabular-nums">
+                  {parabensBoda.anos} {parabensBoda.anos === 1 ? 'ano' : 'anos'} · {parabensBoda.versiculoReferencia} · Texto da boda vinculado pronto para E-mail e WhatsApp
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowParabensModal(false)}
+                className="p-1.5 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors cursor-pointer"
+              >
+                <X size={18} />
+              </button>
+            </div>
+
+            {/* Corpo */}
+            <div className="p-6 space-y-4 overflow-y-auto flex-1">
+              {/* Selecionar casal cadastrado (opcional) */}
+              {aniversariantesCasamento.length > 0 && (
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                    Vincular a um Casal Cadastrado (Opcional)
+                  </label>
+                  <select
+                    value={parabensCoupleId}
+                    onChange={(e) => handleSelectCoupleInParabensModal(e.target.value)}
+                    className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-xs font-medium text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500"
+                  >
+                    <option value="">-- Digitar manualmente ou manter dados abaixo --</option>
+                    {aniversariantesCasamento.map((c) => (
+                      <option key={c.id} value={c.id}>
+                        {c.casal} — {c.dayMonth} ({c.anos} {c.anos === 1 ? 'ano' : 'anos'} · {c.bodas})
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              )}
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                    Nome do Casal
+                  </label>
+                  <input
+                    type="text"
+                    value={parabensCasal}
+                    onChange={(e) => {
+                      setParabensCasal(e.target.value);
+                      handleRegenerateParabensText(e.target.value, parabensBoda, parabensDataFormatada);
+                    }}
+                    placeholder="Ex: Carlos & Eliana"
+                    className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs font-medium text-slate-900 dark:text-white focus:outline-none focus:border-rose-500"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                    WhatsApp do Casal
+                  </label>
+                  <input
+                    type="text"
+                    value={parabensTelefone}
+                    onChange={(e) => setParabensTelefone(e.target.value)}
+                    placeholder="(11) 99999-9999"
+                    className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs font-medium text-slate-900 dark:text-white tabular-nums focus:outline-none focus:border-rose-500"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                    E-mail do Casal
+                  </label>
+                  <input
+                    type="email"
+                    value={parabensEmail}
+                    onChange={(e) => setParabensEmail(e.target.value)}
+                    placeholder="casal@email.com"
+                    className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs font-medium text-slate-900 dark:text-white focus:outline-none focus:border-rose-500"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                  Assunto do E-mail
+                </label>
+                <input
+                  type="text"
+                  value={parabensAssunto}
+                  onChange={(e) => setParabensAssunto(e.target.value)}
+                  className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-xs font-medium text-slate-900 dark:text-white focus:outline-none focus:border-rose-500"
+                />
+              </div>
+
+              <div>
+                <div className="flex items-center justify-between mb-1.5">
+                  <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    Mensagem de Parabéns (com significado e ministração bíblica da boda)
+                  </label>
+                  <button
+                    type="button"
+                    onClick={handleCopyParabensText}
+                    className="text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 hover:underline inline-flex items-center gap-1 cursor-pointer"
+                  >
+                    {parabensCopied ? <Check size={12} /> : <Copy size={12} />}
+                    {parabensCopied ? 'Copiado!' : 'Copiar texto'}
+                  </button>
+                </div>
+                <textarea
+                  value={parabensMensagem}
+                  onChange={(e) => setParabensMensagem(e.target.value)}
+                  rows={11}
+                  className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs leading-relaxed text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500"
+                />
+              </div>
+            </div>
+
+            {/* Rodapé com Ações de Envio e Impressão */}
+            <div className="px-6 py-4 border-t border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/90 flex flex-wrap items-center justify-between gap-2.5">
+              <button
+                type="button"
+                onClick={() => {
+                  setShowParabensModal(false);
+                  handleOpenBodaReport(parabensBoda, {
+                    id: parabensCoupleId || 'custom',
+                    casal: parabensCasal,
+                    familiaNome: parabensFamiliaNome,
+                    dataCasamento: '',
+                    formattedDate: parabensDataFormatada,
+                    dayMonth: '',
+                    day: 1,
+                    monthIndex: 0,
+                    year: currentYearNum - parabensBoda.anos,
+                    anos: parabensBoda.anos,
+                    bodas: parabensBoda.nome,
+                    bodaInfo: parabensBoda,
+                    telefone: parabensTelefone,
+                    email: parabensEmail,
+                    origem: 'familia',
+                    isCurrentMonth: false,
+                    isToday: false,
+                  });
+                }}
+                className="px-3.5 py-2 bg-white dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/70 font-semibold text-xs rounded-xl inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap"
+              >
+                <Printer size={14} />
+                Abrir Relatório (Impressão)
+              </button>
+
+              <div className="flex flex-wrap items-center gap-2">
+                <a
+                  href={parabensMailtoHref}
+                  className="px-4 py-2 bg-sky-600 hover:bg-sky-700 text-white font-semibold text-xs rounded-xl inline-flex items-center gap-1.5 transition-colors shadow-xs whitespace-nowrap"
+                >
+                  <Mail size={14} />
+                  Enviar por E-mail
+                </a>
+                <a
+                  href={parabensWhatsAppHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs rounded-xl inline-flex items-center gap-1.5 transition-colors shadow-xs whitespace-nowrap"
+                >
+                  <MessageCircle size={14} />
+                  Enviar por WhatsApp
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
       {deleteConfirmInfo && (
         <ConfirmModal
           isOpen={!!deleteConfirmInfo}

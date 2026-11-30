@@ -69,37 +69,42 @@ import {
 // --- MODULARIZED IMPORTS ---
 import { Win11PropertiesModal } from './components/Win11PropertiesModal';
 import { InteractiveWindow } from './components/InteractiveWindow';
-// --- CARREGAMENTO OTIMIZADO DOS LAYOUTS DE SISTEMAS OPERACIONAIS (CODE SPLITTING) ---
-const DelphiFlorenceLayout = lazy(() => import('./components/DelphiFlorenceLayout').then(m => ({ default: m.DelphiFlorenceLayout })));
-const Windows81Layout = lazy(() => import('./components/Windows81Layout').then(m => ({ default: m.Windows81Layout })));
-const Windows11Layout = lazy(() => import('./components/Windows11Layout').then(m => ({ default: m.Windows11Layout })));
-const NewGippLayout = lazy(() => import('./components/NewGippLayout').then(m => ({ default: m.NewGippLayout })));
-const GippCppLayout = lazy(() => import('./components/GippCppLayout').then(m => ({ default: m.GippCppLayout })));
-const ClipperLayout = lazy(() => import('./components/ClipperLayout').then(m => ({ default: m.ClipperLayout })));
-import { LayoutLoadingFallback, ModernEmptyState, CardSkeleton, TableSkeleton } from './components/UIStateComponents';
-import { useDebounce } from './hooks/useDebounce';
-import { showSafeNotification } from './utils/safeNotification';
-import { DEFAULT_PORTAL_PERMISSIONS, getMemberFuncoesAdm, getMemberPortalAllowedModules } from './constants/portalPermissions';
-const DashboardModule = lazy(() => import('./components/DashboardModule'));
-const TelaoDisplayWindow = lazy(() => import('./components/TelaoDisplayWindow').then(m => ({ default: m.TelaoDisplayWindow })));
-const HolyricsOperatorDock = lazy(() => import('./components/HolyricsOperatorDock').then(m => ({ default: m.HolyricsOperatorDock })));
+import { holyricsService } from './services/holyricsService';
 
 // Helper to gracefully retry failed dynamic chunk / module imports
 const lazyWithRetry = (factory: () => Promise<any>) =>
   lazy(async () => {
-    try {
-      return await factory();
-    } catch (err: any) {
-      console.warn('Erro na importação dinâmica, tentando novamente...', err);
-      await new Promise(res => setTimeout(res, 350));
+    const delays = [300, 750];
+    let lastError: any;
+    for (let attempt = 0; attempt <= delays.length; attempt++) {
       try {
         return await factory();
-      } catch (retryErr: any) {
-        console.error('Falha na segunda tentativa de importação dinâmica:', retryErr);
-        throw retryErr;
+      } catch (err: any) {
+        lastError = err;
+        if (attempt < delays.length) {
+          console.warn(`Erro na importação dinâmica (tentativa ${attempt + 1}), tentando novamente...`, err);
+          await new Promise(res => setTimeout(res, delays[attempt]));
+        }
       }
     }
+    console.error('Falha definitiva na importação dinâmica:', lastError);
+    throw lastError;
   });
+
+// --- CARREGAMENTO OTIMIZADO DOS LAYOUTS DE SISTEMAS OPERACIONAIS (CODE SPLITTING) ---
+const DelphiFlorenceLayout = lazyWithRetry(() => import('./components/DelphiFlorenceLayout').then(m => ({ default: m.DelphiFlorenceLayout })));
+const Windows81Layout = lazyWithRetry(() => import('./components/Windows81Layout').then(m => ({ default: m.Windows81Layout })));
+const Windows11Layout = lazyWithRetry(() => import('./components/Windows11Layout').then(m => ({ default: m.Windows11Layout })));
+const NewGippLayout = lazyWithRetry(() => import('./components/NewGippLayout').then(m => ({ default: m.NewGippLayout })));
+const GippCppLayout = lazyWithRetry(() => import('./components/GippCppLayout').then(m => ({ default: m.GippCppLayout })));
+const ClipperLayout = lazyWithRetry(() => import('./components/ClipperLayout').then(m => ({ default: m.ClipperLayout })));
+import { LayoutLoadingFallback, ModernEmptyState, CardSkeleton, TableSkeleton } from './components/UIStateComponents';
+import { useDebounce } from './hooks/useDebounce';
+import { showSafeNotification } from './utils/safeNotification';
+import { DEFAULT_PORTAL_PERMISSIONS, getMemberFuncoesAdm, getMemberPortalAllowedModules } from './constants/portalPermissions';
+const DashboardModule = lazyWithRetry(() => import('./components/DashboardModule'));
+const TelaoDisplayWindow = lazyWithRetry(() => import('./components/TelaoDisplayWindow').then(m => ({ default: m.TelaoDisplayWindow })));
+const HolyricsOperatorDock = lazyWithRetry(() => import('./components/HolyricsOperatorDock').then(m => ({ default: m.HolyricsOperatorDock })));
 
 const ModuleEmailAdmin = lazyWithRetry(() => import('./components/ModuleEmailAdmin'));
 const ModuleEmailMember = lazy(() => import('./components/ModuleEmailMember'));
@@ -1866,6 +1871,25 @@ const OsThemeToggle = ({ variant = 'default', className = "" }) => {
     );
 };
 
+class SilentOverlayErrorBoundary extends React.Component<{ children: React.ReactNode }, { hasError: boolean }> {
+  state: { hasError: boolean };
+  props: { children: React.ReactNode };
+  constructor(props: { children: React.ReactNode }) {
+    super(props);
+    this.state = { hasError: false };
+  }
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+  componentDidCatch(error: any) {
+    console.warn('Overlay opcional indisponível temporariamente:', error);
+  }
+  render() {
+    if (this.state.hasError) return null;
+    return this.props.children;
+  }
+}
+
 class ErrorBoundary extends React.Component<any, any> {
   state: any;
   props: any;
@@ -2479,7 +2503,9 @@ export const GenericTable = ({
   customActions = undefined, 
   showDeleted = false, 
   onSelectionChange = undefined,
-  onRowDoubleClick = undefined 
+  onRowDoubleClick = undefined,
+  rowClassName = undefined,
+  readOnly = false
 }: { 
   data: any; 
   columns: any; 
@@ -2490,6 +2516,8 @@ export const GenericTable = ({
   showDeleted?: boolean; 
   onSelectionChange?: any;
   onRowDoubleClick?: (item: any) => void;
+  rowClassName?: (item: any) => string;
+  readOnly?: boolean;
 }) => { 
   const { openModal, deleteItem, user } = useContext(ChurchContext); 
   const [searchTerm, setSearchTerm] = useState(''); 
@@ -3058,7 +3086,7 @@ export const GenericTable = ({
               <Button onClick={exportToCSV} variant="secondary" className="whitespace-nowrap px-3.5" title="Exportar para Excel (CSV)">
                 <DownloadCloud size={17} />
               </Button>
-              {title && !showDeleted && (
+              {title && !showDeleted && !readOnly && (
                 <Button onClick={() => openModal(type)} variant="primary" className="whitespace-nowrap">
                   <Plus size={17} /> Novo
                 </Button>
@@ -3067,7 +3095,7 @@ export const GenericTable = ({
         </div>
       )}
 
-      <div className="overflow-x-auto flex-1 bg-white/60 dark:bg-slate-900/40 relative z-10 custom-scrollbar flex flex-col justify-between">
+      <div className={`overflow-x-auto flex-1 relative z-10 custom-scrollbar flex flex-col justify-between ${readOnly ? 'bg-slate-100/80 dark:bg-slate-900/70 opacity-85' : 'bg-white/60 dark:bg-slate-900/40'}`}>
         <table className="gipp-table min-w-full divide-y divide-slate-200/70 dark:divide-slate-800 tabular-nums">
           <thead className="bg-slate-50/95 dark:bg-slate-900/95 backdrop-blur-md sticky top-0 z-20">
             <tr>
@@ -3278,7 +3306,9 @@ export const GenericTable = ({
                     </th>
                   );
                 })}
-                <th className="px-5 py-3 text-right text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-[0.07em] align-top pt-[16px]">Ações</th>
+                {(!readOnly || customActions) && (
+                  <th className="px-5 py-3 text-right text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-[0.07em] align-top pt-[16px]">Ações</th>
+                )}
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-100 dark:divide-slate-800/80 bg-transparent">
@@ -3289,6 +3319,7 @@ export const GenericTable = ({
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.16, delay: Math.min(idx * 0.02, 0.16) }}
                 onDoubleClick={(e) => {
+                  if (readOnly) return;
                   const target = e.target as HTMLElement;
                   if (target.closest('button, a, input, select, textarea, label')) return;
                   if (onRowDoubleClick) {
@@ -3297,8 +3328,8 @@ export const GenericTable = ({
                     openModal(type, item);
                   }
                 }}
-                title={!showDeleted || onRowDoubleClick ? 'Clique duas vezes para abrir em tela de edição' : undefined}
-                className={`hover:bg-indigo-50/40 dark:hover:bg-slate-800/60 transition-colors duration-150 group/row relative ${!showDeleted || onRowDoubleClick ? 'cursor-pointer' : ''}`}
+                title={!readOnly && (!showDeleted || onRowDoubleClick) ? 'Clique duas vezes para abrir em tela de edição' : undefined}
+                className={`hover:bg-indigo-50/40 dark:hover:bg-slate-800/60 transition-colors duration-150 group/row relative ${!readOnly && (!showDeleted || onRowDoubleClick) ? 'cursor-pointer' : ''} ${rowClassName ? rowClassName(item) : ''}`}
               >
                 {onSelectionChange && <td className="px-4 py-3.5"><input type="checkbox" checked={selectedIds.includes(item.id)} onChange={() => handleSelect(item.id)} className="w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer" /></td>}
                 {columns.map((c, i) => {
@@ -3327,21 +3358,23 @@ export const GenericTable = ({
                     }
                     return <td key={i} className="px-5 py-3.5 text-sm text-slate-700 dark:text-slate-200 whitespace-nowrap font-medium">{cellContent}</td>;
                 })}
-                <td className="px-5 py-3.5 text-right whitespace-nowrap">
-                  <div className="flex justify-end items-center gap-1.5 opacity-80 group-hover/row:opacity-100 transition-opacity duration-150">
-                    {customActions && customActions(item)}
-                    {!showDeleted && (
-                        <>
-                            <button type="button" onClick={() => openModal(type, item)} className="p-2 text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 rounded-lg transition-colors border border-transparent hover:border-indigo-200/70 cursor-pointer" title="Editar"><Edit size={16} /></button>
-                            <button type="button" onClick={(e) => handleDelete(e, item.id)} className="p-2 text-slate-500 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/60 rounded-lg transition-colors border border-transparent hover:border-rose-200/70 cursor-pointer" title="Excluir"><Trash2 size={16} /></button>
-                        </>
-                    )}
-                  </div>
-                </td>
+                {(!readOnly || customActions) && (
+                  <td className="px-5 py-3.5 text-right whitespace-nowrap">
+                    <div className="flex justify-end items-center gap-1.5 opacity-80 group-hover/row:opacity-100 transition-opacity duration-150">
+                      {customActions && customActions(item)}
+                      {!showDeleted && !readOnly && (
+                          <>
+                              <button type="button" onClick={() => openModal(type, item)} className="p-2 text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 rounded-lg transition-colors border border-transparent hover:border-indigo-200/70 cursor-pointer" title="Editar"><Edit size={16} /></button>
+                              <button type="button" onClick={(e) => handleDelete(e, item.id)} className="p-2 text-slate-500 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/60 rounded-lg transition-colors border border-transparent hover:border-rose-200/70 cursor-pointer" title="Excluir"><Trash2 size={16} /></button>
+                          </>
+                      )}
+                    </div>
+                  </td>
+                )}
               </motion.tr>
             ))}
             {paginatedData.length === 0 && (
-                <tr><td colSpan={columns.length + 2} className="px-6 py-12 text-center text-sm text-slate-500 dark:text-slate-400">Nenhum registro encontrado.</td></tr>
+                <tr><td colSpan={columns.length + ((!readOnly || customActions) ? 2 : 1)} className="px-6 py-12 text-center text-sm text-slate-500 dark:text-slate-400">Nenhum registro encontrado.</td></tr>
             )}
           </tbody>
         </table>
@@ -8579,6 +8612,22 @@ export default function App() {
   const [user, setUser] = useState(null); 
   const [authUser, setAuthUser] = useState(null); 
   const [view, setView] = useState('login');
+  const [shouldMountHolyricsDock, setShouldMountHolyricsDock] = useState<boolean>(() => {
+    try {
+      return Boolean(holyricsService.getState().ativo);
+    } catch {
+      return false;
+    }
+  });
+
+  useEffect(() => {
+    const unsubscribe = holyricsService.subscribe((state) => {
+      if (state?.ativo) {
+        setShouldMountHolyricsDock(true);
+      }
+    });
+    return () => unsubscribe();
+  }, []);
   const [isSystemBooting, setIsSystemBooting] = useState(false); // NOVO: Controla a animação inicial antes de tudo
   const [isHalted, setIsHalted] = useState(false);
   const [theme, setTheme] = useState(localStorage.getItem('gipp-theme') || 'light');
@@ -10502,11 +10551,25 @@ export default function App() {
   };
   const deleteItem = (type, id) => { 
       if (!authUser) return addToast("Aguarde a conexão com o servidor.", "warning");
+      if (type === 'congregacao') {
+          const isMaster = Boolean(String(user?.nivel || '').toLowerCase() === 'master' || user?.nivel === 'dev' || user?.id === 'dev');
+          if (!isMaster) {
+              addToast("Apenas o usuário Master pode alterar ou excluir congregações da igreja.", "warning");
+              return;
+          }
+      }
       const map = { 'membro': 'membros', 'visitante': 'visitantes', 'celula': 'celulas', 'congregacao': 'congregacoes', 'departamento': 'departamentos', 'ministerio': 'departamentos', 'usuario': 'usuarios', 'agenda': 'agenda', 'tarefa': 'tarefas', 'entrada': 'financeiro', 'saida': 'financeiro', 'gestao_despesa': 'financeiro', 'carne': 'carnes', 'ebd_turma': 'ebd_turmas', 'ebd_aluno': 'ebd_alunos', 'ebd_licao': 'ebd_licoes', 'ebd_escala': 'ebd_escalas', 'missionario': 'missoes_missionarios', 'agencia_missoes': 'missoes_agencias', 'missoes_colaborador': 'missoes_colaboradores', 'missoes_agenda': 'missoes_agenda', 'centro_custo': 'centro_custo', 'fornecedor': 'fornecedores', 'patrimonio': 'patrimonio' };
       const target = map[type] || type + 's';
       setConfirmDialog({ isOpen: true, title: "Lixeira", message: "Mover para lixeira?", onConfirm: async () => { try { await setDoc(doc(dbFirestore, 'artifacts', appId, 'public', 'data', target, id), { deleted: true }, { merge: true }); logAction('EXCLUSÃO_LÓGICA', `Moveu item para a lixeira`, target, id); addToast("Na lixeira.", "success"); } catch (e) { addToast("Erro de permissão ao apagar.", "error"); } } }); 
   };
   const openModal = (type, item = null) => { 
+      if (type === 'congregacao') {
+          const isMaster = Boolean(String(user?.nivel || '').toLowerCase() === 'master' || user?.nivel === 'dev' || user?.id === 'dev');
+          if (!isMaster) {
+              addToast("Apenas o usuário Master pode cadastrar ou alterar congregações da igreja.", "warning");
+              return;
+          }
+      }
       if (type === 'lembrete' && item) {
           const parentMembroId = item.membro_id || item.id;
           const actualMember = db.membros.find(m => m.id === parentMembroId);
@@ -11927,9 +11990,13 @@ export default function App() {
         )}
 
         {/* Holyrics Operator Dock - Controle Não-Bloqueante de Projeção no Telão */}
-        <Suspense fallback={null}>
-          <HolyricsOperatorDock onOpenFullStudio={() => setView('midia')} />
-        </Suspense>
+        {shouldMountHolyricsDock && (
+          <SilentOverlayErrorBoundary>
+            <Suspense fallback={null}>
+              <HolyricsOperatorDock onOpenFullStudio={() => setView('midia')} />
+            </Suspense>
+          </SilentOverlayErrorBoundary>
+        )}
     </ChurchContext.Provider>
   );
 }

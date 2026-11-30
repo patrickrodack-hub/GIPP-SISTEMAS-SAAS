@@ -55,7 +55,23 @@ const ModuleIgreja = () => {
     const [newKeywords, setNewKeywords] = useState("");
     const [newResponse, setNewResponse] = useState("");
 
+    const isMaster = useMemo(() => Boolean(
+        String(user?.nivel || '').toLowerCase() === 'master' ||
+        user?.nivel === 'dev' ||
+        user?.id === 'dev'
+    ), [user]);
+    const isReadOnly = !isMaster;
+
+    const requireMasterEdit = () => {
+        if (!isMaster) {
+            addToast("Apenas o usuário Master pode alterar os dados da igreja.", "warning");
+            return false;
+        }
+        return true;
+    };
+
     const handleAddFaq = () => {
+        if (!requireMasterEdit()) return;
         if (!newKeywords.trim() || !newResponse.trim()) {
             addToast("Preencha as palavras-chave e a resposta automatizada da regra.", "warning");
             return;
@@ -75,6 +91,7 @@ const ModuleIgreja = () => {
     };
 
     const handleRemoveFaq = (id: string) => {
+        if (!requireMasterEdit()) return;
         setData(prev => ({
             ...prev,
             bot_faq: (prev.bot_faq || []).filter((item: any) => item.id !== id)
@@ -83,6 +100,7 @@ const ModuleIgreja = () => {
     };
 
     const handleBotAvatarUpload = (e: any) => {
+        if (!requireMasterEdit()) return;
         const file = e.target.files[0];
         if (file) {
              if (file.size > 10 * 1024 * 1024) { 
@@ -236,6 +254,7 @@ const ModuleIgreja = () => {
     };
 
     const handleSave = async () => {
+        if (!requireMasterEdit()) return;
         try {
             const { icone_sistema: _ignoreSysIcon, saas_nome_sistema: _ignoreSysName, ...churchDataPayload } = data || {};
             await setDoc(doc(dbFirestore, 'artifacts', appId, 'public', 'data', 'settings', 'config'), churchDataPayload, { merge: true });
@@ -277,6 +296,7 @@ const ModuleIgreja = () => {
     };
 
     const handleEstatutoUpload = (e) => {
+        if (!requireMasterEdit()) return;
         const file = e.target.files[0];
         if (file) {
              if (file.size > 2 * 1024 * 1024) { 
@@ -303,6 +323,7 @@ const ModuleIgreja = () => {
     };
 
     const handleLogoUpload = (e) => {
+        if (!requireMasterEdit()) return;
         const file = e.target.files[0];
         if (file) {
              if (file.size > 10 * 1024 * 1024) { 
@@ -325,6 +346,7 @@ const ModuleIgreja = () => {
     };
 
     const handleIconeSistemaUpload = (e) => {
+        if (!requireMasterEdit()) return;
         const file = e.target.files[0];
         if (file) {
              if (file.size > 10 * 1024 * 1024) { 
@@ -347,6 +369,7 @@ const ModuleIgreja = () => {
     };
 
     const handleBancoLogoUpload = (e) => {
+        if (!requireMasterEdit()) return;
         const file = e.target.files[0];
         if (file) {
              if (file.size > 10 * 1024 * 1024) { 
@@ -401,6 +424,7 @@ const ModuleIgreja = () => {
     };
 
     const handleBancoSelect = async (v) => {
+        if (!requireMasterEdit()) return;
         const logoUrl = getBancoLogo(v);
 
         // Verifica se a logo já está guardada na base de dados para a instituição selecionada
@@ -508,28 +532,42 @@ const ModuleIgreja = () => {
 
             <div className="flex-1 overflow-hidden">
                 {tab === 1 && (
-                    <div className="bg-white dark:bg-slate-900 p-6 md:p-8 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs overflow-y-auto custom-scrollbar h-full">
-                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div className={`p-6 md:p-8 rounded-2xl border shadow-xs overflow-y-auto custom-scrollbar h-full transition-colors ${isReadOnly ? 'bg-slate-100/85 dark:bg-slate-900/75 border-slate-200 dark:border-slate-800' : 'bg-white dark:bg-slate-900 border-slate-200/80 dark:border-slate-800'}`}>
+                        {isReadOnly && (
+                            <div className="mb-6 flex items-center gap-3 rounded-xl bg-slate-200/75 dark:bg-slate-800/90 border border-slate-300/80 dark:border-slate-700 px-4 py-3 text-xs text-slate-700 dark:text-slate-300">
+                                <Lock size={16} className="text-slate-600 dark:text-slate-400 shrink-0" />
+                                <p className="leading-relaxed">
+                                    <strong className="font-bold text-slate-900 dark:text-slate-100">Modo somente leitura:</strong> os dados da igreja só podem ser alterados pelo usuário <strong>Master</strong>. Você pode consultar todas as informações abaixo, mas a edição está bloqueada.
+                                </p>
+                            </div>
+                        )}
+                        <div className={`grid grid-cols-1 lg:grid-cols-2 gap-8 ${isReadOnly ? 'opacity-85' : ''}`}>
                             <div className="space-y-7">
                                 <div className="space-y-5">
                                     <h3 className="font-bold text-sm text-indigo-700 dark:text-indigo-400 border-b border-slate-200 dark:border-slate-800 pb-2.5">1. Cadastro Institucional</h3>
                                     <div className="flex justify-center mb-4">
-                                         <label className="w-32 h-32 rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 flex flex-col items-center justify-center bg-slate-50 dark:bg-slate-800/60 hover:bg-white dark:hover:bg-slate-800 transition-colors cursor-pointer relative overflow-hidden group">
-                                             {data.logo ? <img src={data.logo} referrerPolicy="no-referrer" className="w-full h-full object-contain p-2" alt="Logo da Igreja" /> : <div className="text-center text-slate-400"><ImageIcon size={30} className="mx-auto mb-1"/><span className="text-xs font-medium">Logo</span></div>}
-                                             <input type="file" className="hidden" accept="image/*" onChange={handleLogoUpload}/>
-                                             <div className="absolute inset-0 bg-slate-950/60 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity text-white text-xs font-semibold">Alterar</div>
-                                         </label>
+                                         {isReadOnly ? (
+                                             <div className="w-32 h-32 rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 flex flex-col items-center justify-center bg-slate-200/60 dark:bg-slate-800/70 relative overflow-hidden cursor-not-allowed" title="Somente o usuário Master pode alterar a logo">
+                                                 {data.logo ? <img src={data.logo} referrerPolicy="no-referrer" className="w-full h-full object-contain p-2 opacity-90" alt="Logo da Igreja" /> : <div className="text-center text-slate-400"><ImageIcon size={30} className="mx-auto mb-1"/><span className="text-xs font-medium">Logo</span></div>}
+                                             </div>
+                                         ) : (
+                                             <label className="w-32 h-32 rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 flex flex-col items-center justify-center bg-slate-50 dark:bg-slate-800/60 hover:bg-white dark:hover:bg-slate-800 transition-colors cursor-pointer relative overflow-hidden group">
+                                                 {data.logo ? <img src={data.logo} referrerPolicy="no-referrer" className="w-full h-full object-contain p-2" alt="Logo da Igreja" /> : <div className="text-center text-slate-400"><ImageIcon size={30} className="mx-auto mb-1"/><span className="text-xs font-medium">Logo</span></div>}
+                                                 <input type="file" className="hidden" accept="image/*" onChange={handleLogoUpload}/>
+                                                 <div className="absolute inset-0 bg-slate-950/60 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity text-white text-xs font-semibold">Alterar</div>
+                                             </label>
+                                         )}
                                     </div>
-                                    <FormInput label="Nome Oficial da Igreja" value={data.nome} onChange={v=>setData({...data, nome:v})} required placeholder="Ex: Catedral da Assembleia de Deus..."/>
-                                    <FormInput label="CNPJ" value={data.cnpj} onChange={v=>setData({...data, cnpj:v})} placeholder="00.000.000/0000-00"/>
+                                    <FormInput label="Nome Oficial da Igreja" value={data.nome} onChange={v=>setData({...data, nome:v})} required placeholder="Ex: Catedral da Assembleia de Deus..." disabled={isReadOnly} />
+                                    <FormInput label="CNPJ" value={data.cnpj} onChange={v=>setData({...data, cnpj:v})} placeholder="00.000.000/0000-00" disabled={isReadOnly} />
                                     <div className="grid grid-cols-2 gap-4">
-                                        <FormInput label="Data de Fundação" type="date" value={data.data_fundacao} onChange={v=>setData({...data, data_fundacao:v})} />
-                                        <FormInput label="Data de Emancipação" type="date" value={data.data_emancipacao} onChange={v=>setData({...data, data_emancipacao:v})} />
+                                        <FormInput label="Data de Fundação" type="date" value={data.data_fundacao} onChange={v=>setData({...data, data_fundacao:v})} disabled={isReadOnly} />
+                                        <FormInput label="Data de Emancipação" type="date" value={data.data_emancipacao} onChange={v=>setData({...data, data_emancipacao:v})} disabled={isReadOnly} />
                                     </div>
-                                    <FormInput label="Endereço Completo" value={data.endereco} onChange={v=>setData({...data, endereco:v})} />
+                                    <FormInput label="Endereço Completo" value={data.endereco} onChange={v=>setData({...data, endereco:v})} disabled={isReadOnly} />
                                     <div className="grid grid-cols-3 gap-4">
-                                        <div className="col-span-2"><FormInput label="Cidade" value={data.cidade} onChange={v=>setData({...data, cidade:v})} /></div>
-                                        <FormInput label="UF" value={data.uf} onChange={v=>setData({...data, uf:v})} />
+                                        <div className="col-span-2"><FormInput label="Cidade" value={data.cidade} onChange={v=>setData({...data, cidade:v})} disabled={isReadOnly} /></div>
+                                        <FormInput label="UF" value={data.uf} onChange={v=>setData({...data, uf:v})} disabled={isReadOnly} />
                                     </div>
                                 </div>
 
@@ -538,15 +576,15 @@ const ModuleIgreja = () => {
                                         <ScrollText size={16} className="text-amber-600 dark:text-amber-400"/>
                                         <h3 className="font-bold text-sm text-slate-900 dark:text-slate-100">2. Dados Canônicos da Denominação</h3>
                                     </div>
-                                    <FormInput label="Organização Eclesiástica" value={data.canon_denom} onChange={v=>setData({...data, canon_denom:v})} placeholder="Ex: Assembleia de Deus" />
-                                    <FormInput label="Convenção Geral / Nacional" value={data.canon_convencao_nacional} onChange={v=>setData({...data, canon_convencao_nacional:v})} placeholder="Ex: Convenção Geral" />
-                                    <FormInput label="Convenção Estadual / Regional" value={data.canon_convencao_estadual} onChange={v=>setData({...data, canon_convencao_estadual:v})} placeholder="Ex: Convenção de Pastores do Estado" />
-                                    <FormInput label="Declaração de Fé Canônica" value={data.canon_declaracao_fe} onChange={v=>setData({...data, canon_declaracao_fe:v})} />
+                                    <FormInput label="Organização Eclesiástica" value={data.canon_denom} onChange={v=>setData({...data, canon_denom:v})} placeholder="Ex: Assembleia de Deus" disabled={isReadOnly} />
+                                    <FormInput label="Convenção Geral / Nacional" value={data.canon_convencao_nacional} onChange={v=>setData({...data, canon_convencao_nacional:v})} placeholder="Ex: Convenção Geral" disabled={isReadOnly} />
+                                    <FormInput label="Convenção Estadual / Regional" value={data.canon_convencao_estadual} onChange={v=>setData({...data, canon_convencao_estadual:v})} placeholder="Ex: Convenção de Pastores do Estado" disabled={isReadOnly} />
+                                    <FormInput label="Declaração de Fé Canônica" value={data.canon_declaracao_fe} onChange={v=>setData({...data, canon_declaracao_fe:v})} disabled={isReadOnly} />
                                     <div className="grid grid-cols-2 gap-4">
-                                        <FormInput label="Pioneiros / Fundadores" value={data.canon_fundadores} onChange={v=>setData({...data, canon_fundadores:v})} />
-                                        <FormInput label="Ano de Introdução no BR" value={data.canon_ano_introducao} onChange={v=>setData({...data, canon_ano_introducao:v})} />
+                                        <FormInput label="Pioneiros / Fundadores" value={data.canon_fundadores} onChange={v=>setData({...data, canon_fundadores:v})} disabled={isReadOnly} />
+                                        <FormInput label="Ano de Introdução no BR" value={data.canon_ano_introducao} onChange={v=>setData({...data, canon_ano_introducao:v})} disabled={isReadOnly} />
                                     </div>
-                                    <FormInput label="Registro Eclesiástico Consocial" value={data.canon_registro_geral} onChange={v=>setData({...data, canon_registro_geral:v})} placeholder="Inscrição Oficial da Sede" />
+                                    <FormInput label="Registro Eclesiástico Consocial" value={data.canon_registro_geral} onChange={v=>setData({...data, canon_registro_geral:v})} placeholder="Inscrição Oficial da Sede" disabled={isReadOnly} />
                                 </div>
 
                                 <div className="bg-slate-50/70 dark:bg-slate-800/50 p-5 rounded-xl border border-slate-200/80 dark:border-slate-700/80 space-y-4">
@@ -558,18 +596,23 @@ const ModuleIgreja = () => {
                                         <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300">Resumo do Estatuto ou Regimento</label>
                                         <textarea 
                                             value={data.estatuto_resumo || ''} 
-                                            onChange={e=>setData({...data, estatuto_resumo: e.target.value.toUpperCase()})}
-                                            className="w-full rounded-xl p-3.5 text-sm text-slate-800 dark:text-slate-100 placeholder:text-slate-400 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:border-indigo-500 outline-none h-32 uppercase transition-colors"
+                                            disabled={isReadOnly}
+                                            onChange={e=>{ if (!isReadOnly) setData({...data, estatuto_resumo: e.target.value.toUpperCase()}); }}
+                                            className="w-full rounded-xl p-3.5 text-sm text-slate-800 dark:text-slate-100 placeholder:text-slate-400 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:border-indigo-500 outline-none h-32 uppercase transition-colors disabled:bg-slate-200/75 dark:disabled:bg-slate-800/80 disabled:text-slate-500 dark:disabled:text-slate-400 disabled:border-slate-300/70 dark:disabled:border-slate-700/70 disabled:cursor-not-allowed"
                                             placeholder="REGISTRE AQUI O RESUMO DO ESTATUTO OU DO REGIMENTO INTERNO..."
                                         />
                                     </div>
                                     <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200/80 dark:border-slate-700 space-y-3">
-                                        <span className="text-xs font-semibold text-slate-600 dark:text-slate-300 block">Anexar Cópia do Estatuto Oficial (PDF/DOC)</span>
+                                        <span className="text-xs font-semibold text-slate-600 dark:text-slate-300 block">Cópia do Estatuto Oficial (PDF/DOC)</span>
                                         <div className="flex items-center gap-3">
-                                            <input type="file" id="estatuto-upload" className="hidden" accept=".pdf,.doc,.docx" onChange={handleEstatutoUpload} />
-                                            <label htmlFor="estatuto-upload" className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-semibold transition-colors cursor-pointer flex items-center gap-2 shrink-0 whitespace-nowrap">
-                                                <UploadCloud size={15}/> Escolher Arquivo
-                                            </label>
+                                            {!isReadOnly && (
+                                                <>
+                                                    <input type="file" id="estatuto-upload" className="hidden" accept=".pdf,.doc,.docx" onChange={handleEstatutoUpload} />
+                                                    <label htmlFor="estatuto-upload" className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-semibold transition-colors cursor-pointer flex items-center gap-2 shrink-0 whitespace-nowrap">
+                                                        <UploadCloud size={15}/> Escolher Arquivo
+                                                    </label>
+                                                </>
+                                            )}
                                             <div className="text-xs text-slate-600 dark:text-slate-400 truncate flex-1 font-medium">
                                                 {data.estatuto_nome ? data.estatuto_nome : "Nenhum arquivo anexado"}
                                             </div>
@@ -603,6 +646,7 @@ const ModuleIgreja = () => {
                                                             onChange={v => setData({...data, [nameKey]: v})} 
                                                             placeholder={`Nome do ${l.label}`}
                                                             className="!mb-0"
+                                                            disabled={isReadOnly}
                                                         />
                                                         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                                                             <FormInput 
@@ -611,6 +655,7 @@ const ModuleIgreja = () => {
                                                                 onChange={v => setData({...data, [cpfKey]: formatCPF(v)})} 
                                                                 placeholder="000.000.000-00"
                                                                 className="!mb-0"
+                                                                disabled={isReadOnly}
                                                             />
                                                             <FormInput 
                                                                 label="Cargo Eclesiástico" 
@@ -618,6 +663,7 @@ const ModuleIgreja = () => {
                                                                 onChange={v => setData({...data, [cargoKey]: v})} 
                                                                 placeholder="Ex: Pastor, Evangelista..."
                                                                 className="!mb-0"
+                                                                disabled={isReadOnly}
                                                             />
                                                         </div>
                                                     </div>
@@ -632,31 +678,40 @@ const ModuleIgreja = () => {
                                     <div className="bg-slate-50/70 dark:bg-slate-800/50 p-5 rounded-xl border border-slate-200/80 dark:border-slate-700/80">
                                         <div className="flex items-center gap-5 mb-5">
                                             <div className="flex-1">
-                                                <FormSelect label="Instituição Bancária" value={data.banco} onChange={handleBancoSelect} options={bancosList} className="!mb-0" />
+                                                <FormSelect label="Instituição Bancária" value={data.banco} onChange={handleBancoSelect} options={bancosList} className="!mb-0" disabled={isReadOnly} />
                                             </div>
-                                            <label className="w-24 h-24 bg-white dark:bg-slate-900 rounded-xl border-2 border-dashed border-emerald-300 dark:border-emerald-700 flex flex-col items-center justify-center p-2 shrink-0 relative overflow-hidden group cursor-pointer hover:bg-emerald-50 dark:hover:bg-slate-800 transition-colors" title="Clique para alterar a logo do banco manualmente">
-                                                {(data.banco_logo_base64 || data.banco_logo || getBancoLogo(data.banco)) ? (
-                                                    <img src={data.banco_logo_base64 || data.banco_logo || getBancoLogo(data.banco)} referrerPolicy="no-referrer" alt={data.banco} className="w-full h-full object-contain rounded-lg p-1" onError={(e: any) => { e.target.style.display = 'none'; e.target.nextSibling.style.display = 'block'; }} />
-                                                ) : null}
-                                                <Landmark size={30} className="text-emerald-500 absolute" style={{ display: (data.banco_logo_base64 || data.banco_logo || getBancoLogo(data.banco)) ? 'none' : 'block' }}/>
-                                                <input type="file" className="hidden" accept="image/*" onChange={handleBancoLogoUpload}/>
-                                                <div className="absolute inset-0 bg-slate-950/65 flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity text-white text-[10px] font-semibold text-center p-1">
-                                                    <UploadCloud size={15} className="mb-1"/>
-                                                    Alterar Logo
+                                            {isReadOnly ? (
+                                                <div className="w-24 h-24 bg-slate-200/70 dark:bg-slate-800/70 rounded-xl border-2 border-dashed border-slate-300 dark:border-slate-700 flex flex-col items-center justify-center p-2 shrink-0 relative overflow-hidden cursor-not-allowed" title="Somente o usuário Master pode alterar a logo do banco">
+                                                    {(data.banco_logo_base64 || data.banco_logo || getBancoLogo(data.banco)) ? (
+                                                        <img src={data.banco_logo_base64 || data.banco_logo || getBancoLogo(data.banco)} referrerPolicy="no-referrer" alt={data.banco} className="w-full h-full object-contain rounded-lg p-1 opacity-85" onError={(e: any) => { e.target.style.display = 'none'; e.target.nextSibling.style.display = 'block'; }} />
+                                                    ) : null}
+                                                    <Landmark size={30} className="text-slate-400 absolute" style={{ display: (data.banco_logo_base64 || data.banco_logo || getBancoLogo(data.banco)) ? 'none' : 'block' }}/>
                                                 </div>
-                                            </label>
+                                            ) : (
+                                                <label className="w-24 h-24 bg-white dark:bg-slate-900 rounded-xl border-2 border-dashed border-emerald-300 dark:border-emerald-700 flex flex-col items-center justify-center p-2 shrink-0 relative overflow-hidden group cursor-pointer hover:bg-emerald-50 dark:hover:bg-slate-800 transition-colors" title="Clique para alterar a logo do banco manualmente">
+                                                    {(data.banco_logo_base64 || data.banco_logo || getBancoLogo(data.banco)) ? (
+                                                        <img src={data.banco_logo_base64 || data.banco_logo || getBancoLogo(data.banco)} referrerPolicy="no-referrer" alt={data.banco} className="w-full h-full object-contain rounded-lg p-1" onError={(e: any) => { e.target.style.display = 'none'; e.target.nextSibling.style.display = 'block'; }} />
+                                                    ) : null}
+                                                    <Landmark size={30} className="text-emerald-500 absolute" style={{ display: (data.banco_logo_base64 || data.banco_logo || getBancoLogo(data.banco)) ? 'none' : 'block' }}/>
+                                                    <input type="file" className="hidden" accept="image/*" onChange={handleBancoLogoUpload}/>
+                                                    <div className="absolute inset-0 bg-slate-950/65 flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity text-white text-[10px] font-semibold text-center p-1">
+                                                        <UploadCloud size={15} className="mb-1"/>
+                                                        Alterar Logo
+                                                    </div>
+                                                </label>
+                                            )}
                                         </div>
                                         <div className="grid grid-cols-2 gap-4 mb-4">
-                                            <FormInput label="Agência" value={data.agencia} onChange={v=>setData({...data, agencia:v})} placeholder="Ex: 0001" className="!mb-0"/>
-                                            <FormInput label="Conta" value={data.conta} onChange={v=>setData({...data, conta:v})} placeholder="Ex: 12345-6" className="!mb-0"/>
+                                            <FormInput label="Agência" value={data.agencia} onChange={v=>setData({...data, agencia:v})} placeholder="Ex: 0001" className="!mb-0" disabled={isReadOnly} />
+                                            <FormInput label="Conta" value={data.conta} onChange={v=>setData({...data, conta:v})} placeholder="Ex: 12345-6" className="!mb-0" disabled={isReadOnly} />
                                         </div>
-                                        <FormSelect label="Tipo de Conta" value={data.tipo_conta} onChange={v=>setData({...data, tipo_conta:v})} options={['Corrente', 'Poupança']} className="!mb-0"/>
+                                        <FormSelect label="Tipo de Conta" value={data.tipo_conta} onChange={v=>setData({...data, tipo_conta:v})} options={['Corrente', 'Poupança']} className="!mb-0" disabled={isReadOnly} />
                                         
                                         <div className="mt-5 pt-5 border-t border-slate-200 dark:border-slate-700">
                                             <h4 className="text-xs font-bold text-emerald-700 dark:text-emerald-400 mb-3 flex items-center gap-2"><Zap size={15}/> Chave PIX Oficial</h4>
                                             <div className="flex flex-col sm:flex-row gap-5 items-center">
                                                 <div className="flex-1 w-full">
-                                                    <FormInput label="Chave PIX (CNPJ, Celular, E-mail)" preserveCase value={data.chave_pix} onChange={v=>setData({...data, chave_pix:v})} placeholder="CNPJ, E-mail, Celular ou Chave Aleatória" className="!mb-0" />
+                                                    <FormInput label="Chave PIX (CNPJ, Celular, E-mail)" preserveCase value={data.chave_pix} onChange={v=>setData({...data, chave_pix:v})} placeholder="CNPJ, E-mail, Celular ou Chave Aleatória" className="!mb-0" disabled={isReadOnly} />
                                                 </div>
                                                 {data.chave_pix && (
                                                     <div className="bg-white p-2.5 rounded-xl border border-emerald-200 dark:border-emerald-800 flex flex-col items-center shrink-0">
@@ -671,21 +726,38 @@ const ModuleIgreja = () => {
                             </div>
                         </div>
                         <div className="mt-8 flex justify-end pt-5 border-t border-slate-200 dark:border-slate-800 pb-6">
-                            <Button onClick={handleSave} variant="primary" className="px-6 py-3 text-sm font-semibold whitespace-nowrap shrink-0"><Save size={18}/> Salvar Alterações</Button>
+                            {isMaster ? (
+                                <Button onClick={handleSave} variant="primary" className="px-6 py-3 text-sm font-semibold whitespace-nowrap shrink-0"><Save size={18}/> Salvar Alterações</Button>
+                            ) : (
+                                <div className="inline-flex items-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400">
+                                    <Lock size={14} /> Somente o usuário Master pode alterar os dados da igreja
+                                </div>
+                            )}
                         </div>
                     </div>
                 )}
                 
                 {tab === 2 && (
                     <div className="h-full flex flex-col animate-entrance">
+                        {isReadOnly && (
+                            <div className="mb-4 flex items-center gap-3 rounded-xl bg-slate-200/75 dark:bg-slate-800/90 border border-slate-300/80 dark:border-slate-700 px-4 py-3 text-xs text-slate-700 dark:text-slate-300">
+                                <Lock size={16} className="text-slate-600 dark:text-slate-400 shrink-0" />
+                                <span>
+                                    <strong className="font-bold text-slate-900 dark:text-slate-100">Modo somente leitura:</strong> apenas o usuário <strong>Master</strong> pode cadastrar, editar ou excluir congregações.
+                                </span>
+                            </div>
+                        )}
                         <div className="flex justify-between items-center mb-4">
                             <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">Sub-Sedes e Congregações</h3>
-                            <Button onClick={() => openModal('congregacao')} variant="primary" className="whitespace-nowrap shrink-0"><Plus size={16}/> Nova Congregação</Button>
+                            {isMaster && (
+                                <Button onClick={() => openModal('congregacao')} variant="primary" className="whitespace-nowrap shrink-0"><Plus size={16}/> Nova Congregação</Button>
+                            )}
                         </div>
                         <GenericTable 
                             title="" 
                             type="congregacao" 
                             data={db.congregacoes || []} 
+                            readOnly={isReadOnly}
                             columns={[
                                 {header: 'Congregação', key: 'nome', render: c => <span className="font-semibold text-slate-900 dark:text-slate-100">{c.nome}</span>},
                                 {header: 'Dirigente', key: 'dirigente_id', render: c => db.membros.find(m=>m.id===c.dirigente_id)?.nome || <span className="text-slate-400 dark:text-slate-500 italic">Sem Dirigente</span>},

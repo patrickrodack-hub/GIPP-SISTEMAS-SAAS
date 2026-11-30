@@ -3,7 +3,7 @@ import jsPDF from 'jspdf';
 import html2canvas from 'html2canvas';
 import { toPng, toJpeg, toBlob } from 'html-to-image';
 import { 
-  PieChart, Pie, Cell, AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip, ResponsiveContainer, BarChart, Bar, Legend, LineChart, Line
+  PieChart, Pie, Cell, AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip, ResponsiveContainer, BarChart, Bar, Legend, LineChart, Line, ReferenceLine
 } from 'recharts';
 import { 
   LayoutDashboard, Users, Building2, CreditCard, FileText, Settings, 
@@ -54,14 +54,33 @@ const DashboardModule = () => {
     const [birthdaySearch, setBirthdaySearch] = useState('');
     const [selectedBirthdayMonth, setSelectedBirthdayMonth] = useState(new Date().getMonth());
 
+    const parseBirthMonthDay = (birthDateStr?: string): { monthIndex: number; day: number } | null => {
+        if (!birthDateStr || typeof birthDateStr !== 'string') return null;
+        const clean = birthDateStr.trim().split('T')[0];
+        if (clean.includes('-')) {
+            const parts = clean.split('-');
+            if (parts.length < 3) return null;
+            const month = parseInt(parts[1], 10);
+            const day = parseInt(parts[2], 10);
+            if (Number.isNaN(month) || Number.isNaN(day) || month < 1 || month > 12 || day < 1 || day > 31) return null;
+            return { monthIndex: month - 1, day };
+        }
+        if (clean.includes('/')) {
+            const parts = clean.split('/');
+            if (parts.length < 2) return null;
+            const day = parseInt(parts[0], 10);
+            const month = parseInt(parts[1], 10);
+            if (Number.isNaN(month) || Number.isNaN(day) || month < 1 || month > 12 || day < 1 || day > 31) return null;
+            return { monthIndex: month - 1, day };
+        }
+        return null;
+    };
+
     const isBirthdayToday = (birthDateStr?: string) => {
-        if (!birthDateStr) return false;
-        const parts = birthDateStr.split('-');
-        if (parts.length < 3) return false;
-        const birthMonth = parseInt(parts[1]) - 1;
-        const birthDay = parseInt(parts[2]);
+        const parsed = parseBirthMonthDay(birthDateStr);
+        if (!parsed) return false;
         const d = new Date();
-        return birthMonth === d.getMonth() && birthDay === d.getDate();
+        return parsed.monthIndex === d.getMonth() && parsed.day === d.getDate();
     };
 
     const getPastelBg = (name: string) => {
@@ -210,21 +229,70 @@ const DashboardModule = () => {
     }, [dizimosAnoCorrente, currentYear]);
 
     const aniversariantes = (db.membros || []).filter(filterByCongregacao).filter(m => {
-        if (!m.data_nascimento) return false;
-        const [y, month, d] = m.data_nascimento.split('-');
-        return parseInt(month) - 1 === currentMonth;
-    }).sort((a,b) => parseInt(a.data_nascimento.split('-')[2]) - parseInt(b.data_nascimento.split('-')[2]));
+        const parsed = parseBirthMonthDay(m.data_nascimento);
+        return parsed !== null && parsed.monthIndex === currentMonth;
+    }).sort((a, b) => (parseBirthMonthDay(a.data_nascimento)?.day || 0) - (parseBirthMonthDay(b.data_nascimento)?.day || 0));
+
+    const birthdayDistribution = useMemo(() => {
+        const monthAbbrs = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"];
+        const buckets: Array<{
+            monthIndex: number;
+            mes: string;
+            mesCompleto: string;
+            quantidade: number;
+            percentual: number;
+            isCurrentMonth: boolean;
+            membros: Array<{ nome: string; day: number }>;
+        }> = monthAbbrs.map((abbr, idx) => ({
+            monthIndex: idx,
+            mes: abbr,
+            mesCompleto: monthNames[idx],
+            quantidade: 0,
+            percentual: 0,
+            isCurrentMonth: idx === currentMonth,
+            membros: []
+        }));
+
+        const scopedMembers = (db.membros || []).filter(filterByCongregacao);
+        let totalComData = 0;
+
+        scopedMembers.forEach((m: any) => {
+            const parsed = parseBirthMonthDay(m.data_nascimento);
+            if (!parsed) return;
+            totalComData += 1;
+            buckets[parsed.monthIndex].quantidade += 1;
+            buckets[parsed.monthIndex].membros.push({
+                nome: safeText(m.nome || 'Membro'),
+                day: parsed.day
+            });
+        });
+
+        buckets.forEach(bucket => {
+            bucket.membros.sort((a, b) => a.day - b.day);
+            bucket.percentual = totalComData > 0 ? Math.round((bucket.quantidade / totalComData) * 100) : 0;
+        });
+
+        const peakMonth = buckets.reduce((best, item) => (item.quantidade > best.quantidade ? item : best), buckets[0]);
+        const mediaMensal = totalComData > 0 ? Number((totalComData / 12).toFixed(1)) : 0;
+
+        return {
+            months: buckets,
+            totalComData,
+            semDataCount: Math.max(0, scopedMembers.length - totalComData),
+            currentMonthCount: buckets[currentMonth]?.quantidade || 0,
+            peakMonth,
+            mediaMensal
+        };
+    }, [db.membros, congregacaoFilter, currentMonth]);
 
     const filteredAniversariantes = useMemo(() => {
         return (db.membros || [])
             .filter(filterByCongregacao)
             .filter(m => {
-                if (!m.data_nascimento) return false;
-                const parts = m.data_nascimento.split('-');
-                if (parts.length < 2) return false;
-                const month = parseInt(parts[1]) - 1;
+                const parsed = parseBirthMonthDay(m.data_nascimento);
+                if (!parsed) return false;
                 
-                const matchMonth = month === selectedBirthdayMonth;
+                const matchMonth = parsed.monthIndex === selectedBirthdayMonth;
                 const matchSearch = birthdaySearch.trim() === '' || 
                     (m.nome || '').toLowerCase().includes(birthdaySearch.toLowerCase()) || 
                     (m.cargo || '').toLowerCase().includes(birthdaySearch.toLowerCase()) ||
@@ -233,8 +301,8 @@ const DashboardModule = () => {
                 return matchMonth && matchSearch;
             })
             .sort((a, b) => {
-                const dayA = parseInt(a.data_nascimento.split('-')[2]) || 0;
-                const dayB = parseInt(b.data_nascimento.split('-')[2]) || 0;
+                const dayA = parseBirthMonthDay(a.data_nascimento)?.day || 0;
+                const dayB = parseBirthMonthDay(b.data_nascimento)?.day || 0;
                 return dayA - dayB;
             });
     }, [db.membros, congregacaoFilter, selectedBirthdayMonth, birthdaySearch]);
@@ -477,6 +545,195 @@ const DashboardModule = () => {
                     </div>
                 )}
 
+                {/* WIDGET: Distribuição Anual de Aniversariantes por Mês (Recharts) */}
+                <div className="bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col">
+                    <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-3 pb-4 mb-5 border-b border-slate-100 dark:border-slate-800">
+                        <div>
+                            <h3 className="font-bold text-base sm:text-lg text-slate-900 dark:text-white flex items-center gap-2.5">
+                                <Calendar size={19} className="text-amber-500" /> Distribuição Anual de Aniversariantes
+                            </h3>
+                            <p className="text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5">
+                                Planejamento pastoral de celebrações ao longo do ano · Clique em um mês para filtrar os aniversariantes abaixo
+                            </p>
+                        </div>
+
+                        <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs tabular-nums text-slate-600 dark:text-slate-300">
+                            <span>
+                                Mês atual: <strong className="text-amber-600 dark:text-amber-400">{birthdayDistribution.currentMonthCount}</strong>
+                            </span>
+                            <span className="text-slate-300 dark:text-slate-700">·</span>
+                            <span>
+                                Pico: <strong className="text-slate-900 dark:text-slate-100">
+                                    {birthdayDistribution.totalComData > 0
+                                        ? `${birthdayDistribution.peakMonth.mes} (${birthdayDistribution.peakMonth.quantidade})`
+                                        : '—'}
+                                </strong>
+                            </span>
+                            <span className="text-slate-300 dark:text-slate-700">·</span>
+                            <span>
+                                Média: <strong className="text-slate-900 dark:text-slate-100">{birthdayDistribution.mediaMensal}/mês</strong>
+                            </span>
+                            {selectedBirthdayMonth !== currentMonth && (
+                                <>
+                                    <span className="text-slate-300 dark:text-slate-700">·</span>
+                                    <button
+                                        type="button"
+                                        onClick={() => setSelectedBirthdayMonth(currentMonth)}
+                                        className="text-indigo-600 dark:text-indigo-400 hover:underline font-semibold cursor-pointer"
+                                    >
+                                        Voltar a {monthNames[currentMonth]}
+                                    </button>
+                                </>
+                            )}
+                        </div>
+                    </div>
+
+                    {birthdayDistribution.totalComData > 0 ? (
+                        <>
+                            <div className="h-64 w-full">
+                                <ResponsiveContainer width="100%" height="100%">
+                                    <BarChart
+                                        data={birthdayDistribution.months}
+                                        margin={{ top: 14, right: 16, left: -16, bottom: 2 }}
+                                    >
+                                        <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#94a3b8" strokeOpacity={0.22} />
+                                        <XAxis
+                                            dataKey="mes"
+                                            axisLine={false}
+                                            tickLine={false}
+                                            tick={{ fill: '#64748b', fontSize: 12, fontWeight: 600 }}
+                                            dy={6}
+                                        />
+                                        <YAxis
+                                            allowDecimals={false}
+                                            axisLine={false}
+                                            tickLine={false}
+                                            tick={{ fill: '#64748b', fontSize: 11 }}
+                                        />
+                                        {birthdayDistribution.mediaMensal > 0 && (
+                                            <ReferenceLine
+                                                y={birthdayDistribution.mediaMensal}
+                                                stroke="#94a3b8"
+                                                strokeDasharray="4 4"
+                                                label={{
+                                                    value: `Média (${birthdayDistribution.mediaMensal})`,
+                                                    position: 'insideTopRight',
+                                                    fill: '#64748b',
+                                                    fontSize: 11,
+                                                    fontWeight: 600
+                                                }}
+                                            />
+                                        )}
+                                        <RechartsTooltip
+                                            cursor={{ fill: 'rgba(99, 102, 241, 0.08)' }}
+                                            content={({ active, payload }) => {
+                                                if (!active || !payload || !payload.length) return null;
+                                                const item = payload[0].payload;
+                                                const preview = item.membros.slice(0, 4);
+                                                const extra = item.membros.length - preview.length;
+                                                return (
+                                                    <div className="bg-slate-900 text-slate-50 border border-slate-700 rounded-xl px-3.5 py-2.5 shadow-lg text-xs max-w-[240px] tabular-nums">
+                                                        <div className="flex items-center justify-between gap-3 pb-1.5 mb-1.5 border-b border-slate-700/80">
+                                                            <span className="font-bold text-white">{item.mesCompleto}</span>
+                                                            {item.isCurrentMonth && (
+                                                                <span className="text-[10px] font-bold text-amber-400">Mês atual</span>
+                                                            )}
+                                                        </div>
+                                                        <div className="font-semibold text-amber-300">
+                                                            {item.quantidade} {item.quantidade === 1 ? 'aniversariante' : 'aniversariantes'}
+                                                            <span className="text-slate-400 font-normal"> · {item.percentual}% do rol</span>
+                                                        </div>
+                                                        {preview.length > 0 && (
+                                                            <div className="mt-2 space-y-0.5 text-[11px] text-slate-300">
+                                                                {preview.map((mb: { nome: string; day: number }, i: number) => (
+                                                                    <div key={i} className="truncate">
+                                                                        Dia {String(mb.day).padStart(2, '0')} · {mb.nome}
+                                                                    </div>
+                                                                ))}
+                                                                {extra > 0 && (
+                                                                    <div className="text-slate-400 pt-0.5">
+                                                                        +{extra} {extra === 1 ? 'outro membro' : 'outros membros'}
+                                                                    </div>
+                                                                )}
+                                                            </div>
+                                                        )}
+                                                        <div className="mt-2 pt-1.5 border-t border-slate-800 text-[10px] text-slate-400">
+                                                            Clique na barra para listar abaixo
+                                                        </div>
+                                                    </div>
+                                                );
+                                            }}
+                                        />
+                                        <Bar
+                                            dataKey="quantidade"
+                                            name="Aniversariantes"
+                                            radius={[6, 6, 0, 0]}
+                                            maxBarSize={42}
+                                            className="cursor-pointer"
+                                            animationDuration={700}
+                                            onClick={(entry: any) => {
+                                                if (entry && typeof entry.monthIndex === 'number') {
+                                                    setSelectedBirthdayMonth(entry.monthIndex);
+                                                }
+                                            }}
+                                        >
+                                            {birthdayDistribution.months.map((entry) => {
+                                                const isSelected = entry.monthIndex === selectedBirthdayMonth;
+                                                const fill = entry.isCurrentMonth
+                                                    ? '#f59e0b'
+                                                    : isSelected
+                                                        ? '#4f46e5'
+                                                        : '#818cf8';
+                                                const opacity = entry.isCurrentMonth || isSelected ? 1 : 0.62;
+                                                return (
+                                                    <Cell
+                                                        key={`bday-cell-${entry.monthIndex}`}
+                                                        fill={fill}
+                                                        fillOpacity={opacity}
+                                                    />
+                                                );
+                                            })}
+                                        </Bar>
+                                    </BarChart>
+                                </ResponsiveContainer>
+                            </div>
+
+                            <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
+                                <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+                                    <span className="inline-flex items-center gap-1.5">
+                                        <span className="w-2.5 h-2.5 rounded-xs bg-amber-500 inline-block" />
+                                        Mês atual ({monthNames[currentMonth]})
+                                    </span>
+                                    {selectedBirthdayMonth !== currentMonth && (
+                                        <span className="inline-flex items-center gap-1.5">
+                                            <span className="w-2.5 h-2.5 rounded-xs bg-indigo-600 inline-block" />
+                                            Selecionado ({monthNames[selectedBirthdayMonth]})
+                                        </span>
+                                    )}
+                                    <span className="inline-flex items-center gap-1.5">
+                                        <span className="w-2.5 h-2.5 rounded-xs bg-indigo-400/70 inline-block" />
+                                        Demais meses
+                                    </span>
+                                </div>
+                                <span>
+                                    {birthdayDistribution.totalComData} {birthdayDistribution.totalComData === 1 ? 'membro mapeado' : 'membros mapeados'}
+                                    {birthdayDistribution.semDataCount > 0 && ` · ${birthdayDistribution.semDataCount} sem data de nascimento`}
+                                </span>
+                            </div>
+                        </>
+                    ) : (
+                        <div className="py-10 flex flex-col items-center justify-center text-center">
+                            <div className="w-12 h-12 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 flex items-center justify-center mb-3">
+                                <Calendar size={20} className="text-slate-400" />
+                            </div>
+                            <p className="text-sm font-bold text-slate-700 dark:text-slate-300">Nenhuma data de nascimento cadastrada</p>
+                            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-md">
+                                Cadastre a data de nascimento no módulo de Membros para visualizar a distribuição mensal de aniversários.
+                            </p>
+                        </div>
+                    )}
+                </div>
+
                 {/* NOVO ROW: Aniversariantes do Mês (Destaque Premium) & Estado Civil */}
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
                     {/* Widget Avançado de Aniversariantes */}
@@ -524,9 +781,9 @@ const DashboardModule = () => {
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                                     {filteredAniversariantes.map((m: any, index) => {
                                         const isToday = isBirthdayToday(m.data_nascimento);
-                                        const parts = m.data_nascimento.split('-');
-                                        const dayStr = parts[2] || '';
-                                        const monthStr = parts[1] || '';
+                                        const parsedDate = parseBirthMonthDay(m.data_nascimento);
+                                        const dayStr = parsedDate ? String(parsedDate.day).padStart(2, '0') : '';
+                                        const monthStr = parsedDate ? String(parsedDate.monthIndex + 1).padStart(2, '0') : '';
                                         
                                         const waMsg = encodeURIComponent(`Graça e paz, amado(a) obreiro(a) / irmão(ã) ${m.nome}! Passando em nome da liderança da nossa igreja para te desejar um feliz aniversário! Que o Senhor derrame infinitas bênçãos e saúde sobre sua vida neste dia tão especial. 🎉🎂🎈`);
                                         const cleanPhone = (m.telefone || '').replace(/\D/g, '');

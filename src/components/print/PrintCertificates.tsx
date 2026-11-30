@@ -60,6 +60,17 @@ const CERT_THEMES: Record<string, CertTheme> = {
     verse: '“Assim não são mais dois, mas uma só carne. Portanto, o que Deus ajuntou não o separe o homem.”',
     verseRef: 'Mateus 19:6',
   },
+  cert_aniversario_casamento: {
+    accent: '#92400e',
+    accentSoft: '#fffbeb',
+    borderOuter: '#78350f',
+    borderInner: '#d97706',
+    gold: '#b45309',
+    title: 'CERTIFICADO DE ANIVERSÁRIO DE CASAMENTO',
+    subtitle: 'Homenagem de Bodas e Renovação de Aliança Cristã',
+    verse: '“As muitas águas não poderiam apagar este amor, nem os rios afogá-lo.”',
+    verseRef: 'Cantares 8:7',
+  },
   cert_curso: {
     accent: '#312e81',
     accentSoft: '#eef2ff',
@@ -332,6 +343,73 @@ export const PrintCertificateView: React.FC<{ mode: string; data: any }> = ({ mo
         );
       }
 
+      case 'cert_aniversario_casamento': {
+        const esposo = safeText(extra.nome_noivo || '');
+        const esposa = safeText(extra.nome_noiva || '');
+        const hasBothSpouses = Boolean(esposo && esposa);
+        const anosNum = Number(extra.anos_casamento);
+        const hasAnos = extra.anos_casamento !== '' && extra.anos_casamento !== undefined && Number.isFinite(anosNum) && anosNum >= 0;
+        const anosTexto = hasAnos ? `${anosNum} ${anosNum === 1 ? 'ano' : 'anos'}` : '';
+        const bodasNome = safeText(extra.bodas_nome || '');
+        const dataCasamentoFmt = extra.data_casamento ? formatDateBR(extra.data_casamento) : '';
+        const mensagemExtra = safeText(extra.mensagem_homenagem || '');
+
+        return (
+          <>
+            {(bodasNome || anosTexto) && (
+              <p
+                className="text-[12px] font-extrabold uppercase tracking-[0.22em] mb-1.5"
+                style={{ color: theme.gold }}
+              >
+                {[anosTexto ? `${anosTexto} de Aliança` : '', bodasNome].filter(Boolean).join(' • ')}
+              </p>
+            )}
+            <p className="text-[14.5px] text-slate-700 leading-relaxed">
+              A <strong>{nomeIgreja}</strong> confere o presente certificado de honra e ação de graças ao querido casal
+            </p>
+            <h2
+              className="text-[30px] font-black tracking-tight my-2.5 font-serif uppercase leading-tight"
+              style={{ color: theme.accent }}
+            >
+              {hasBothSpouses ? (
+                <>
+                  {esposo} <span className="text-amber-700 font-normal italic">&amp;</span> {esposa}
+                </>
+              ) : (
+                esposo || esposa || titular
+              )}
+            </h2>
+            <p className="text-[14.5px] text-slate-700 leading-relaxed max-w-3xl mx-auto">
+              pela celebração de{' '}
+              {anosTexto ? (
+                <>
+                  <strong style={{ color: theme.accent }}>{anosTexto}</strong> de abençoada união matrimonial
+                </>
+              ) : (
+                <>mais um ano de abençoada união matrimonial</>
+              )}
+              {bodasNome ? (
+                <>
+                  {' '}— <strong className="uppercase" style={{ color: theme.accent }}>{bodasNome}</strong>
+                </>
+              ) : null}
+              {dataCasamentoFmt ? (
+                <>
+                  , aliança iniciada em <strong>{dataCasamentoFmt}</strong>
+                </>
+              ) : null}
+              . Louvamos a Deus por sua fidelidade, testemunho cristão e edificação do lar, declarando novas bênçãos sobre a família neste dia{' '}
+              <strong>{dataExtenso}</strong>.
+              {mensagemExtra ? (
+                <span className="block mt-1.5 text-[12.5px] italic text-slate-600">
+                  {mensagemExtra}
+                </span>
+              ) : null}
+            </p>
+          </>
+        );
+      }
+
       case 'cert_curso': {
         const curso = safeText(extra.nome_curso || extra.curso || 'Curso de Capacitação Teológica');
         const carga = safeText(extra.carga_horaria || '');
@@ -516,9 +594,13 @@ export const PrintCertificateView: React.FC<{ mode: string; data: any }> = ({ mo
               className="mt-5 mx-auto max-w-2xl px-6 py-2.5 rounded-lg border"
               style={{ backgroundColor: 'rgba(255,255,255,0.78)', borderColor: `${theme.borderInner}66` }}
             >
-              <p className="text-[12.5px] italic font-serif text-slate-700">{theme.verse}</p>
+              <p className="text-[12.5px] italic font-serif text-slate-700">
+                {mode === 'cert_aniversario_casamento' && extra.versiculo_boda
+                  ? `“${safeText(extra.versiculo_boda).replace(/^[“"]|[”"]$/g, '')}”`
+                  : theme.verse}
+              </p>
               <p className="text-[10px] font-bold uppercase tracking-widest mt-0.5" style={{ color: theme.gold }}>
-                — {theme.verseRef} —
+                — {mode === 'cert_aniversario_casamento' && extra.versiculo_ref_boda ? safeText(extra.versiculo_ref_boda) : theme.verseRef} —
               </p>
             </div>
           </div>
@@ -544,10 +626,16 @@ export const PrintCertificateView: React.FC<{ mode: string; data: any }> = ({ mo
                   <p className="text-[12px] font-extrabold uppercase text-slate-900">
                     {mode === 'cert_ebd' && extra.professor
                       ? safeText(extra.professor)
-                      : 'Secretaria Eclesiástica'}
+                      : mode === 'cert_aniversario_casamento' && extra.coordenador_familia
+                        ? safeText(extra.coordenador_familia)
+                        : 'Secretaria Eclesiástica'}
                   </p>
                   <p className="text-[9.5px] font-bold uppercase tracking-wider text-slate-500">
-                    {mode === 'cert_ebd' ? 'Professor / Superintendência EBD' : 'Secretário(a) / Diretoria'}
+                    {mode === 'cert_ebd'
+                      ? 'Professor / Superintendência EBD'
+                      : mode === 'cert_aniversario_casamento'
+                        ? 'Ministério da Família / Diretoria'
+                        : 'Secretário(a) / Diretoria'}
                   </p>
                 </div>
               </div>

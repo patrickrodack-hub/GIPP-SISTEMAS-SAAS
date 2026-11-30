@@ -695,3 +695,5 @@ export const HolyricsOperatorDock: React.FC<Props> = ({ onOpenFullStudio }) => {
     </>
   );
 };
+
+export default HolyricsOperatorDock;

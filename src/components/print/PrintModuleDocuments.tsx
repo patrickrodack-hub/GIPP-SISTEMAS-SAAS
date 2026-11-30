@@ -11,6 +11,7 @@ import {
   QrCodeImg,
 } from './printConfig';
 import { SeloOficialGipp } from './SeloOficialGipp';
+import { BODAS_CATALOGO, BodaInfo, getBodaInfoByYears } from '../../data/bodasData';
 
 export const PrintModuleDocumentView: React.FC<{
   mode: string | boolean;
@@ -1972,6 +1973,488 @@ export const PrintModuleDocumentView: React.FC<{
         <PrintHeader igreja={igreja} title={title} subtitle="Ministério da Família • Documento Pastoral" code={isDev ? 'FAM-DEV' : 'FAM-ACO'} palette={palette} />
         <div className="text-xs leading-relaxed whitespace-pre-wrap">{bodyText}</div>
         <PrintFooter igreja={igreja} />
+      </div>
+    );
+  }
+
+  // =========================================================================
+  // MINISTÉRIO DA FAMÍLIA — RELATÓRIO DE BODA E MINISTRAÇÃO BÍBLICA
+  // =========================================================================
+  if (mode === 'rel_familia_boda') {
+    const anosNum = Number(data?.anos ?? data?.boda?.anos ?? 0);
+    const boda: BodaInfo = data?.boda || getBodaInfoByYears(anosNum);
+    const casalNome = safeText(data?.casal || '');
+    const familiaNome = safeText(data?.familiaNome || '');
+    const formattedDate = safeText(data?.formattedDate || (data?.dataCasamento ? formatDateBR(data.dataCasamento) : ''));
+    const anosLabel = `${boda.anos} ${boda.anos === 1 ? 'ano' : 'anos'}`;
+    const ministrationParagraphs = safeText(boda.ministracaoBiblica)
+      .split(/\n+/)
+      .map((p) => p.trim())
+      .filter(Boolean);
+
+    const docTitle = casalNome
+      ? `${boda.nome} — ${casalNome}`
+      : `${boda.nome} (${anosLabel} de Aliança)`;
+    const docSubtitle = casalNome
+      ? `Ministério da Família • Relatório Comemorativo e Ministração Bíblica (${anosLabel} de Casamento)`
+      : `Ministério da Família • Significado das Bodas e Ministração Bíblica (Cap. 24 — Declaração de Fé)`;
+
+    return (
+      <div className="bg-white text-slate-900">
+        <PrintHeader
+          igreja={igreja}
+          title={docTitle}
+          subtitle={docSubtitle}
+          code={`FAM-BODA-${String(boda.anos).padStart(2, '0')}`}
+          palette={palette}
+        />
+
+        {/* Identificação da Boda / Casal */}
+        <div
+          className="rounded-lg border p-4 mb-5 avoid-break"
+          style={{ borderColor: palette.border, backgroundColor: palette.primaryLight }}
+        >
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-[11px]">
+            {casalNome ? (
+              <div className="col-span-2">
+                <p className="text-[9.5px] font-bold uppercase tracking-wider text-slate-500">Casal Homenageado</p>
+                <p className="text-[13px] font-extrabold text-slate-900 mt-0.5">{casalNome}</p>
+                {familiaNome && <p className="text-[10px] text-slate-600">{familiaNome}</p>}
+              </div>
+            ) : (
+              <div className="col-span-2">
+                <p className="text-[9.5px] font-bold uppercase tracking-wider text-slate-500">Marco Matrimonial</p>
+                <p className="text-[13px] font-extrabold text-slate-900 mt-0.5">{boda.nome}</p>
+                <p className="text-[10px] text-slate-600">Estudo Pastoral e Devocional de Bodas</p>
+              </div>
+            )}
+            <div>
+              <p className="text-[9.5px] font-bold uppercase tracking-wider text-slate-500">Tempo de Aliança</p>
+              <p className="text-[12px] font-extrabold mt-0.5 tabular-nums" style={{ color: palette.primaryDark }}>
+                {anosLabel}
+              </p>
+              <p className="text-[10px] text-slate-600">Símbolo: {boda.simbolo}</p>
+            </div>
+            <div>
+              <p className="text-[9.5px] font-bold uppercase tracking-wider text-slate-500">
+                {formattedDate ? 'Data do Casamento' : 'Referência Bíblica'}
+              </p>
+              <p className="text-[12px] font-extrabold text-slate-900 mt-0.5 tabular-nums">
+                {formattedDate || boda.versiculoReferencia}
+              </p>
+              <p className="text-[10px] text-slate-600">
+                {formattedDate ? boda.nome : 'Aliança Cristã'}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* 1. Explanação Básica / Significado da Boda */}
+        <div className="mb-5 avoid-break">
+          <h2
+            className="text-[11px] font-black uppercase tracking-wider pb-1 mb-2 border-b"
+            style={{ color: palette.primaryDark, borderColor: palette.border }}
+          >
+            1. O Significado da Boda ({boda.simbolo})
+          </h2>
+          <p className="text-[11.5px] leading-[1.7] text-slate-800 text-justify">
+            {boda.significadoBasico}
+          </p>
+        </div>
+
+        {/* 2. Texto Bíblico de Fundamento */}
+        <div
+          className="mb-5 rounded-lg border p-4 avoid-break"
+          style={{ borderColor: palette.border, backgroundColor: palette.accentBg }}
+        >
+          <p
+            className="text-[9.5px] font-black uppercase tracking-widest mb-1.5"
+            style={{ color: palette.accentText }}
+          >
+            2. Palavra Bíblica de Fundamento — {boda.versiculoReferencia}
+          </p>
+          <p className="text-[12px] italic font-semibold text-slate-900 leading-relaxed">
+            “{boda.versiculoTexto}”
+          </p>
+        </div>
+
+        {/* 3. Ministração Bíblica Pastoral */}
+        <div className="mb-5">
+          <h2
+            className="text-[11px] font-black uppercase tracking-wider pb-1 mb-2 border-b"
+            style={{ color: palette.primaryDark, borderColor: palette.border }}
+          >
+            3. Ministração Bíblica Pastoral
+          </h2>
+          <div className="space-y-2.5 text-[11.5px] leading-[1.75] text-slate-800 text-justify">
+            {ministrationParagraphs.map((para, idx) => (
+              <p key={idx}>{para}</p>
+            ))}
+          </div>
+        </div>
+
+        {/* 4. Aplicação Prática e 5. Oração de Bênção */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4 avoid-break">
+          <div className="rounded-lg border p-3.5" style={{ borderColor: palette.border }}>
+            <h3
+              className="text-[10.5px] font-black uppercase tracking-wider mb-1.5"
+              style={{ color: palette.primaryDark }}
+            >
+              4. Aplicação Prática para o Casal
+            </h3>
+            <p className="text-[11px] leading-[1.65] text-slate-700 text-justify">
+              {boda.aplicacaoPratica}
+            </p>
+          </div>
+          <div className="rounded-lg border p-3.5" style={{ borderColor: palette.border, backgroundColor: palette.primaryLight }}>
+            <h3
+              className="text-[10.5px] font-black uppercase tracking-wider mb-1.5"
+              style={{ color: palette.primaryDark }}
+            >
+              5. Oração de Bênção Pastoral
+            </h3>
+            <p className="text-[11px] italic leading-[1.65] text-slate-800 text-justify">
+              “{boda.oracaoSugerida}”
+            </p>
+          </div>
+        </div>
+
+        {/* Homenagem personalizada quando vinculado a um casal */}
+        {casalNome && (
+          <div
+            className="mt-4 rounded-lg border p-3.5 text-center avoid-break"
+            style={{ borderColor: palette.border, backgroundColor: palette.accentBg }}
+          >
+            <p className="text-[11px] font-bold text-slate-900">
+              Parabéns, {casalNome}, pelos {anosLabel} de aliança abençoada ({boda.nome})!
+            </p>
+            <p className="text-[10px] text-slate-600 mt-1">
+              Que o Senhor Jesus continue sendo o centro do vosso lar, renovando o amor, a paz e a comunhão a cada novo ano.
+            </p>
+          </div>
+        )}
+
+        <PrintFooter
+          igreja={igreja}
+          showSignatures
+          leftRole="Pastor Presidente"
+          rightRole="Coordenação do Ministério da Família"
+          rightName={safeText(data?.coordenador || 'Ministério da Família')}
+        />
+      </div>
+    );
+  }
+
+  // =========================================================================
+  // MINISTÉRIO DA FAMÍLIA — CATÁLOGO COMPLETO DE BODAS E MINISTRAÇÕES
+  // =========================================================================
+  if (mode === 'rel_familia_bodas_catalogo') {
+    const lista: BodaInfo[] = Array.isArray(data?.bodas) && data.bodas.length > 0 ? data.bodas : BODAS_CATALOGO;
+    const subtitulo = safeText(
+      data?.subtitulo || `Guia Pastoral de Bodas de Casamento e Ministrações Bíblicas (${lista.length} marcos)`
+    );
+
+    return (
+      <div className="bg-white text-slate-900">
+        <PrintHeader
+          igreja={igreja}
+          title="Catálogo Oficial de Bodas e Ministrações Bíblicas"
+          subtitle={subtitulo}
+          code="FAM-BODAS-CAT"
+          palette={palette}
+        />
+
+        <div className="space-y-3">
+          {lista.map((b) => (
+            <div
+              key={b.anos}
+              className="rounded-lg border p-3 avoid-break"
+              style={{ borderColor: palette.border }}
+            >
+              <div
+                className="flex items-baseline justify-between gap-2 pb-1.5 mb-2 border-b"
+                style={{ borderColor: palette.border }}
+              >
+                <div className="flex items-baseline gap-2">
+                  <span
+                    className="text-[11px] font-black tabular-nums px-1.5 py-0.5 rounded"
+                    style={{ backgroundColor: palette.badgeBg, color: palette.badgeText }}
+                  >
+                    {b.anos === 0 ? '0 anos' : `${b.anos} ${b.anos === 1 ? 'ano' : 'anos'}`}
+                  </span>
+                  <h3 className="text-[12px] font-extrabold text-slate-900">{b.nome}</h3>
+                </div>
+                <span className="text-[10px] font-bold" style={{ color: palette.accentText }}>
+                  {b.versiculoReferencia}
+                </span>
+              </div>
+
+              <p className="text-[10.5px] leading-relaxed text-slate-800 mb-1.5">
+                <strong>Significado:</strong> {b.significadoBasico}
+              </p>
+              <p className="text-[10.5px] leading-relaxed text-slate-700 mb-1.5">
+                <strong>Ministração Bíblica:</strong> {b.ministracaoBiblica.split('\n')[0]}
+              </p>
+              <p className="text-[10px] italic text-slate-600">
+                “{b.versiculoTexto}” ({b.versiculoReferencia})
+              </p>
+            </div>
+          ))}
+        </div>
+
+        <PrintFooter
+          igreja={igreja}
+          showSignatures
+          leftRole="Pastor Presidente"
+          rightRole="Coordenação do Ministério da Família"
+        />
+      </div>
+    );
+  }
+
+  // =========================================================================
+  // MINISTÉRIO DA FAMÍLIA — RELATÓRIO DE PRÓXIMOS ANIVERSÁRIOS DE CASAMENTO
+  // COM REFLEXÕES BÍBLICAS DAS BODAS
+  // =========================================================================
+  if (mode === 'rel_familia_aniversarios_casamento') {
+    const casais: any[] = Array.isArray(data?.casais) ? data.casais : [];
+    const mesAtualNome = safeText(data?.mesAtualNome || '');
+    const periodoLabel = safeText(
+      data?.periodoLabel || 'Próximos Aniversários de Casamento e Reflexões Bíblicas'
+    );
+    const totalMesAtual = casais.filter((c) => c?.isCurrentMonth).length;
+    const proximo = casais[0] || null;
+
+    return (
+      <div className="bg-white text-slate-900">
+        <PrintHeader
+          igreja={igreja}
+          title="Relatório de Aniversários de Casamento e Reflexões Bíblicas"
+          subtitle={periodoLabel}
+          code="FAM-ANIV-CAS"
+          palette={palette}
+        />
+
+        {/* Resumo Executivo */}
+        <div className="grid grid-cols-3 gap-2.5 mb-5 avoid-break">
+          <div
+            className="rounded-lg border px-3 py-2.5"
+            style={{ borderColor: palette.border, backgroundColor: palette.lightBg }}
+          >
+            <p className="text-[9px] font-bold uppercase tracking-wider text-slate-500">
+              Casais no Relatório
+            </p>
+            <p className="text-lg font-black tabular-nums mt-0.5" style={{ color: palette.primaryDark }}>
+              {casais.length}
+            </p>
+          </div>
+          <div
+            className="rounded-lg border px-3 py-2.5"
+            style={{ borderColor: palette.border, backgroundColor: palette.lightBg }}
+          >
+            <p className="text-[9px] font-bold uppercase tracking-wider text-slate-500">
+              Celebrando em {mesAtualNome || 'Mês Atual'}
+            </p>
+            <p className="text-lg font-black tabular-nums mt-0.5 text-rose-700">
+              {totalMesAtual}
+            </p>
+          </div>
+          <div
+            className="rounded-lg border px-3 py-2.5"
+            style={{ borderColor: palette.border, backgroundColor: palette.lightBg }}
+          >
+            <p className="text-[9px] font-bold uppercase tracking-wider text-slate-500">
+              Próxima Celebração
+            </p>
+            <p className="text-[11px] font-extrabold text-slate-900 truncate mt-1">
+              {proximo ? safeText(proximo.casal) : '—'}
+            </p>
+            {proximo && (
+              <p className="text-[9.5px] font-semibold tabular-nums text-slate-600 truncate">
+                {safeText(proximo.dayMonth)} • {safeText(proximo.bodas)}
+              </p>
+            )}
+          </div>
+        </div>
+
+        {/* Tabela Resumo de Próximos Aniversários */}
+        <div className="mb-5">
+          <h3
+            className="text-[10.5px] font-black uppercase tracking-wider pb-1 mb-2.5 border-b"
+            style={{ color: palette.primaryDark, borderColor: palette.border }}
+          >
+            1. Agenda Cronológica de Aniversários de Casamento
+          </h3>
+
+          {casais.length > 0 ? (
+            <table className="w-full border-collapse text-[10px] tabular-nums">
+              <thead>
+                <tr style={{ backgroundColor: palette.tableHeaderBg, color: palette.tableHeaderText }}>
+                  <th className="py-1.5 px-2 text-left font-bold uppercase tracking-wider border" style={{ borderColor: palette.border }}>
+                    Dia / Mês
+                  </th>
+                  <th className="py-1.5 px-2 text-left font-bold uppercase tracking-wider border" style={{ borderColor: palette.border }}>
+                    Casal / Família
+                  </th>
+                  <th className="py-1.5 px-2 text-center font-bold uppercase tracking-wider border" style={{ borderColor: palette.border }}>
+                    Data Casamento
+                  </th>
+                  <th className="py-1.5 px-2 text-left font-bold uppercase tracking-wider border" style={{ borderColor: palette.border }}>
+                    Tempo & Bodas
+                  </th>
+                  <th className="py-1.5 px-2 text-left font-bold uppercase tracking-wider border" style={{ borderColor: palette.border }}>
+                    Base Bíblica
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {casais.map((item, idx) => {
+                  const boda: BodaInfo = item.bodaInfo || getBodaInfoByYears(Number(item.anos) || 0);
+                  const highlightMonth = Boolean(item.isCurrentMonth);
+                  return (
+                    <tr
+                      key={item.id || idx}
+                      style={{
+                        backgroundColor: highlightMonth
+                          ? '#fff1f2'
+                          : idx % 2 === 1
+                            ? palette.tableStripeBg
+                            : '#ffffff',
+                      }}
+                    >
+                      <td className="py-1.5 px-2 border font-bold whitespace-nowrap" style={{ borderColor: palette.border }}>
+                        <span className={highlightMonth ? 'text-rose-700' : 'text-slate-900'}>
+                          {safeText(item.dayMonth)}
+                        </span>
+                        {item.isToday && (
+                          <span className="ml-1 text-[8.5px] font-black uppercase text-rose-700">
+                            (Hoje)
+                          </span>
+                        )}
+                      </td>
+                      <td className="py-1.5 px-2 border" style={{ borderColor: palette.border }}>
+                        <div className="font-bold text-slate-900">{safeText(item.casal)}</div>
+                        {item.familiaNome && (
+                          <div className="text-[9px] text-slate-500">{safeText(item.familiaNome)}</div>
+                        )}
+                      </td>
+                      <td className="py-1.5 px-2 border text-center text-slate-700 whitespace-nowrap" style={{ borderColor: palette.border }}>
+                        {safeText(item.formattedDate)}
+                      </td>
+                      <td className="py-1.5 px-2 border whitespace-nowrap" style={{ borderColor: palette.border }}>
+                        <div className="font-bold text-slate-900">
+                          {item.anos} {Number(item.anos) === 1 ? 'ano' : 'anos'}
+                        </div>
+                        <div className="text-[9px] font-semibold text-rose-700">{safeText(boda.nome)}</div>
+                      </td>
+                      <td className="py-1.5 px-2 border font-semibold whitespace-nowrap" style={{ borderColor: palette.border, color: palette.accentText }}>
+                        {safeText(boda.versiculoReferencia)}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          ) : (
+            <p className="text-xs text-slate-600 italic py-4">
+              Nenhum aniversário de casamento registrado para o filtro selecionado.
+            </p>
+          )}
+        </div>
+
+        {/* Reflexões Bíblicas Individuais por Casal / Boda */}
+        {casais.length > 0 && (
+          <div className="space-y-3">
+            <h3
+              className="text-[10.5px] font-black uppercase tracking-wider pb-1 border-b"
+              style={{ color: palette.primaryDark, borderColor: palette.border }}
+            >
+              2. Reflexões Bíblicas e Ministrações para Cada Celebração
+            </h3>
+
+            {casais.map((item, idx) => {
+              const boda: BodaInfo = item.bodaInfo || getBodaInfoByYears(Number(item.anos) || 0);
+              const firstParagraph = safeText(boda.ministracaoBiblica || '').split('\n')[0];
+              const remainingParagraphs = safeText(boda.ministracaoBiblica || '')
+                .split('\n')
+                .slice(1)
+                .map((p) => p.trim())
+                .filter(Boolean);
+
+              return (
+                <div
+                  key={`refl-${item.id || idx}`}
+                  className="rounded-lg border p-3.5 avoid-break"
+                  style={{
+                    borderColor: item.isCurrentMonth ? '#fda4af' : palette.border,
+                    backgroundColor: item.isCurrentMonth ? '#fffafb' : '#ffffff',
+                  }}
+                >
+                  <div
+                    className="flex items-baseline justify-between gap-3 pb-2 mb-2 border-b"
+                    style={{ borderColor: palette.border }}
+                  >
+                    <div className="min-w-0">
+                      <p className="text-[12px] font-extrabold text-slate-900">
+                        {safeText(item.casal)}
+                      </p>
+                      <p className="text-[9.5px] text-slate-600 tabular-nums">
+                        Celebração em <strong>{safeText(item.dayMonth)}</strong> • Casamento em {safeText(item.formattedDate)} •{' '}
+                        <strong>
+                          {item.anos} {Number(item.anos) === 1 ? 'ano' : 'anos'} ({safeText(boda.nome)})
+                        </strong>
+                      </p>
+                    </div>
+                    <span
+                      className="text-[9.5px] font-bold px-2 py-0.5 rounded shrink-0"
+                      style={{ backgroundColor: palette.badgeBg, color: palette.badgeText }}
+                    >
+                      {safeText(boda.versiculoReferencia)}
+                    </span>
+                  </div>
+
+                  {/* Versículo em destaque */}
+                  <div
+                    className="rounded px-3 py-2 mb-2 text-[10px] italic text-slate-800"
+                    style={{ backgroundColor: palette.lightBg, borderLeft: `3px solid ${palette.primary}` }}
+                  >
+                    “{safeText(boda.versiculoTexto)}”{' '}
+                    <span className="not-italic font-bold" style={{ color: palette.accentText }}>
+                      ({safeText(boda.versiculoReferencia)})
+                    </span>
+                  </div>
+
+                  <p className="text-[10px] leading-relaxed text-slate-800 mb-1.5 text-justify">
+                    <strong>Significado da Boda:</strong> {safeText(boda.significadoBasico)}
+                  </p>
+
+                  <p className="text-[10px] leading-relaxed text-slate-700 mb-1.5 text-justify">
+                    <strong>Reflexão Bíblica:</strong> {firstParagraph}
+                  </p>
+
+                  {remainingParagraphs.length > 0 && (
+                    <p className="text-[10px] leading-relaxed text-slate-700 mb-1.5 text-justify">
+                      {remainingParagraphs.join(' ')}
+                    </p>
+                  )}
+
+                  {boda.oracaoSugerida && (
+                    <p className="text-[9.5px] leading-relaxed text-slate-600 italic mt-1.5 pt-1.5 border-t border-slate-100">
+                      <strong className="not-italic text-slate-700">Oração Pastoral:</strong> {safeText(boda.oracaoSugerida)}
+                    </p>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        )}
+
+        <PrintFooter
+          igreja={igreja}
+          showSignatures
+          leftRole="Pastor Presidente"
+          rightRole="Coordenação do Ministério da Família"
+        />
       </div>
     );
   }

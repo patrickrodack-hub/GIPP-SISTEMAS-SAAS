@@ -40,6 +40,13 @@ const ModuleConfiguracoesGerais = () => {
         startExport, handleImportRequest, logAction, setConfirmDialog
     } = context;
 
+    const isMasterUser = Boolean(
+        String(user?.nivel || '').toLowerCase() === 'master' ||
+        user?.nivel === 'dev' ||
+        user?.id === 'dev'
+    );
+    const isChurchReadOnly = !isMasterUser;
+
     // Active tab state
     const [activeTab, setActiveTab] = useState<'global' | 'google' | 'visual' | 'backup' | 'portal' | 'notificacoes' | 'performance' | 'auditoria' | 'impressora' | 'suporte'>('global');
 
@@ -377,6 +384,10 @@ const ModuleConfiguracoesGerais = () => {
 
     // Save Unified Global and Institutional Configs
     const handleSaveGlobalConfigs = async () => {
+        if (!isMasterUser) {
+            addToast("Apenas o usuário Master pode alterar os dados da igreja.", "warning");
+            return;
+        }
         setIsSavingGlobalConfigs(true);
         try {
             if (globalEmail && !validateEmail(globalEmail)) {
@@ -1136,7 +1147,7 @@ const ModuleConfiguracoesGerais = () => {
                     <div className="space-y-6 animate-entrance">
                         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
                             {/* Form fields */}
-                            <div className="lg:col-span-7 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 md:p-8 rounded-2xl space-y-6 shadow-sm">
+                            <div className={`lg:col-span-7 border p-6 md:p-8 rounded-2xl space-y-6 shadow-sm transition-colors ${isChurchReadOnly ? 'bg-slate-100/85 dark:bg-slate-900/75 border-slate-200 dark:border-slate-800' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800'}`}>
                                 <div className="flex items-center justify-between border-b border-slate-200/80 dark:border-slate-800 pb-4">
                                     <div>
                                         <h3 className="font-bold text-base text-slate-900 dark:text-slate-100">Cadastro de Identidade Institucional</h3>
@@ -1145,14 +1156,25 @@ const ModuleConfiguracoesGerais = () => {
                                     <Globe size={20} className="text-indigo-600 dark:text-indigo-400" />
                                 </div>
 
+                                {isChurchReadOnly && (
+                                    <div className="flex items-center gap-3 rounded-xl bg-slate-200/75 dark:bg-slate-800/90 border border-slate-300/80 dark:border-slate-700 px-4 py-3 text-xs text-slate-700 dark:text-slate-300">
+                                        <Lock size={16} className="text-slate-600 dark:text-slate-400 shrink-0" />
+                                        <p className="leading-relaxed">
+                                            <strong className="font-bold text-slate-900 dark:text-slate-100">Modo somente leitura:</strong> os dados da igreja só podem ser alterados pelo usuário <strong>Master</strong>.
+                                        </p>
+                                    </div>
+                                )}
+
+                                <fieldset disabled={isChurchReadOnly} className={`space-y-6 ${isChurchReadOnly ? 'opacity-85' : ''}`}>
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                     <div className="space-y-1">
                                         <label className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 block pb-1">Nome Eclesiástico</label>
                                         <input 
                                             type="text" 
                                             value={churchName}
+                                            disabled={isChurchReadOnly}
                                             onChange={e => setChurchName(e.target.value)}
-                                            className="w-full border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3 rounded-xl text-xs font-semibold focus:border-indigo-500 outline-none text-slate-800 dark:text-slate-100 transition-colors"
+                                            className="w-full border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3 rounded-xl text-xs font-semibold focus:border-indigo-500 outline-none text-slate-800 dark:text-slate-100 transition-colors disabled:bg-slate-200/75 dark:disabled:bg-slate-800/90 disabled:text-slate-500 dark:disabled:text-slate-400 disabled:cursor-not-allowed"
                                         />
                                     </div>
                                     <div className="space-y-1">
@@ -1160,9 +1182,10 @@ const ModuleConfiguracoesGerais = () => {
                                         <input 
                                             type="text" 
                                             value={churchCNPJ}
+                                            disabled={isChurchReadOnly}
                                             onChange={e => setChurchCNPJ(e.target.value)}
                                             placeholder="Ex: 00.345.678/0001-99"
-                                            className="w-full border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3 rounded-xl text-xs font-semibold focus:border-indigo-500 outline-none text-slate-800 dark:text-slate-100 tabular-nums transition-colors"
+                                            className="w-full border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3 rounded-xl text-xs font-semibold focus:border-indigo-500 outline-none text-slate-800 dark:text-slate-100 tabular-nums transition-colors disabled:bg-slate-200/75 dark:disabled:bg-slate-800/90 disabled:text-slate-500 dark:disabled:text-slate-400 disabled:cursor-not-allowed"
                                         />
                                     </div>
                                     <div className="space-y-1">
@@ -1170,9 +1193,10 @@ const ModuleConfiguracoesGerais = () => {
                                         <input 
                                             type="text" 
                                             value={churchPhone}
+                                            disabled={isChurchReadOnly}
                                             onChange={e => setChurchPhone(e.target.value)}
                                             placeholder="Ex: (11) 3245-6789"
-                                            className="w-full border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3 rounded-xl text-xs font-semibold focus:border-indigo-500 outline-none text-slate-800 dark:text-slate-100 tabular-nums transition-colors"
+                                            className="w-full border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3 rounded-xl text-xs font-semibold focus:border-indigo-500 outline-none text-slate-800 dark:text-slate-100 tabular-nums transition-colors disabled:bg-slate-200/75 dark:disabled:bg-slate-800/90 disabled:text-slate-500 dark:disabled:text-slate-400 disabled:cursor-not-allowed"
                                         />
                                     </div>
                                     <div className="space-y-1">
@@ -1180,8 +1204,9 @@ const ModuleConfiguracoesGerais = () => {
                                         <input 
                                             type="text" 
                                             value={churchAddress}
+                                            disabled={isChurchReadOnly}
                                             onChange={e => setChurchAddress(e.target.value)}
-                                            className="w-full border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3 rounded-xl text-xs font-semibold focus:border-indigo-500 outline-none text-slate-800 dark:text-slate-100 transition-colors"
+                                            className="w-full border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3 rounded-xl text-xs font-semibold focus:border-indigo-500 outline-none text-slate-800 dark:text-slate-100 transition-colors disabled:bg-slate-200/75 dark:disabled:bg-slate-800/90 disabled:text-slate-500 dark:disabled:text-slate-400 disabled:cursor-not-allowed"
                                         />
                                     </div>
                                 </div>
@@ -1200,9 +1225,10 @@ const ModuleConfiguracoesGerais = () => {
                                             <input 
                                                 type="email" 
                                                 value={globalEmail}
+                                                disabled={isChurchReadOnly}
                                                 onChange={e => setGlobalEmail(e.target.value)}
                                                 placeholder="exemplo@igreja.org"
-                                                className="w-full border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3 rounded-xl text-xs font-semibold text-slate-800 dark:text-slate-100 focus:border-indigo-500 outline-none transition-colors"
+                                                className="w-full border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3 rounded-xl text-xs font-semibold text-slate-800 dark:text-slate-100 focus:border-indigo-500 outline-none transition-colors disabled:bg-slate-200/75 dark:disabled:bg-slate-800/90 disabled:text-slate-500 dark:disabled:text-slate-400 disabled:cursor-not-allowed"
                                             />
                                         </div>
                                         <div className="space-y-1">
@@ -1213,10 +1239,11 @@ const ModuleConfiguracoesGerais = () => {
                                             <input 
                                                 type="text" 
                                                 value={globalWhatsApp}
+                                                disabled={isChurchReadOnly}
                                                 onChange={e => setGlobalWhatsApp(e.target.value)}
                                                 onBlur={() => setGlobalWhatsApp(formatWhatsApp(globalWhatsApp))}
                                                 placeholder="DDD + Número"
-                                                className="w-full border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3 rounded-xl text-xs font-semibold text-slate-800 dark:text-slate-100 focus:border-indigo-500 outline-none font-mono tabular-nums transition-colors"
+                                                className="w-full border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3 rounded-xl text-xs font-semibold text-slate-800 dark:text-slate-100 focus:border-indigo-500 outline-none font-mono tabular-nums transition-colors disabled:bg-slate-200/75 dark:disabled:bg-slate-800/90 disabled:text-slate-500 dark:disabled:text-slate-400 disabled:cursor-not-allowed"
                                             />
                                         </div>
                                         <div className="space-y-1 md:col-span-2">
@@ -1224,9 +1251,10 @@ const ModuleConfiguracoesGerais = () => {
                                             <input 
                                                 type="text" 
                                                 value={globalSite}
+                                                disabled={isChurchReadOnly}
                                                 onChange={e => setGlobalSite(e.target.value)}
                                                 placeholder="www.igreja.org"
-                                                className="w-full border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3 rounded-xl text-xs font-semibold text-slate-800 dark:text-slate-100 focus:border-indigo-500 outline-none transition-colors"
+                                                className="w-full border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3 rounded-xl text-xs font-semibold text-slate-800 dark:text-slate-100 focus:border-indigo-500 outline-none transition-colors disabled:bg-slate-200/75 dark:disabled:bg-slate-800/90 disabled:text-slate-500 dark:disabled:text-slate-400 disabled:cursor-not-allowed"
                                             />
                                         </div>
                                     </div>
@@ -1234,15 +1262,15 @@ const ModuleConfiguracoesGerais = () => {
                                     <div className="bg-slate-50 dark:bg-slate-800/40 p-4 rounded-xl border border-slate-200/80 dark:border-slate-800 grid grid-cols-1 sm:grid-cols-3 gap-3">
                                         <div className="space-y-1">
                                             <label className="text-[10px] font-bold uppercase text-purple-600 dark:text-purple-400">Instagram</label>
-                                            <input type="text" value={globalInstagram} onChange={e=>setGlobalInstagram(e.target.value)} placeholder="@usuario" className="w-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 p-2 rounded-lg text-xs outline-none focus:border-indigo-500" />
+                                            <input type="text" value={globalInstagram} disabled={isChurchReadOnly} onChange={e=>setGlobalInstagram(e.target.value)} placeholder="@usuario" className="w-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 p-2 rounded-lg text-xs outline-none focus:border-indigo-500 disabled:bg-slate-200/75 dark:disabled:bg-slate-800/90 disabled:text-slate-500 dark:disabled:text-slate-400 disabled:cursor-not-allowed" />
                                         </div>
                                         <div className="space-y-1">
                                             <label className="text-[10px] font-bold uppercase text-rose-600 dark:text-rose-400">YouTube</label>
-                                            <input type="text" value={globalYoutube} onChange={e=>setGlobalYoutube(e.target.value)} placeholder="Canal Link" className="w-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 p-2 rounded-lg text-xs outline-none focus:border-indigo-500" />
+                                            <input type="text" value={globalYoutube} disabled={isChurchReadOnly} onChange={e=>setGlobalYoutube(e.target.value)} placeholder="Canal Link" className="w-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 p-2 rounded-lg text-xs outline-none focus:border-indigo-500 disabled:bg-slate-200/75 dark:disabled:bg-slate-800/90 disabled:text-slate-500 dark:disabled:text-slate-400 disabled:cursor-not-allowed" />
                                         </div>
                                         <div className="space-y-1">
                                             <label className="text-[10px] font-bold uppercase text-blue-600 dark:text-blue-400">Facebook</label>
-                                            <input type="text" value={globalFacebook} onChange={e=>setGlobalFacebook(e.target.value)} placeholder="Página Link" className="w-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 p-2 rounded-lg text-xs outline-none focus:border-indigo-500" />
+                                            <input type="text" value={globalFacebook} disabled={isChurchReadOnly} onChange={e=>setGlobalFacebook(e.target.value)} placeholder="Página Link" className="w-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 p-2 rounded-lg text-xs outline-none focus:border-indigo-500 disabled:bg-slate-200/75 dark:disabled:bg-slate-800/90 disabled:text-slate-500 dark:disabled:text-slate-400 disabled:cursor-not-allowed" />
                                         </div>
                                     </div>
 
@@ -1251,9 +1279,10 @@ const ModuleConfiguracoesGerais = () => {
                                         <input 
                                             type="text" 
                                             value={globalChavePix}
+                                            disabled={isChurchReadOnly}
                                             onChange={e => setGlobalChavePix(e.target.value)}
                                             placeholder="Chave Aleatória ou CNPJ"
-                                            className="w-full border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3 rounded-xl text-xs font-mono font-bold text-slate-800 dark:text-slate-100 focus:border-indigo-500 outline-none transition-colors"
+                                            className="w-full border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3 rounded-xl text-xs font-mono font-bold text-slate-800 dark:text-slate-100 focus:border-indigo-500 outline-none transition-colors disabled:bg-slate-200/75 dark:disabled:bg-slate-800/90 disabled:text-slate-500 dark:disabled:text-slate-400 disabled:cursor-not-allowed"
                                         />
                                     </div>
 
@@ -1261,23 +1290,31 @@ const ModuleConfiguracoesGerais = () => {
                                         <label className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 block pb-1">Aviso de Responsabilidade / Isenção Eclesiástica (Rodapé)</label>
                                         <textarea 
                                             value={globalAvisoLegal}
+                                            disabled={isChurchReadOnly}
                                             onChange={e => setGlobalAvisoLegal(e.target.value)}
                                             rows={2}
-                                            className="w-full border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3 rounded-xl text-xs text-slate-800 dark:text-slate-100 focus:border-indigo-500 outline-none transition-colors"
+                                            className="w-full border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3 rounded-xl text-xs text-slate-800 dark:text-slate-100 focus:border-indigo-500 outline-none transition-colors disabled:bg-slate-200/75 dark:disabled:bg-slate-800/90 disabled:text-slate-500 dark:disabled:text-slate-400 disabled:cursor-not-allowed"
                                         />
                                     </div>
                                 </div>
+                                </fieldset>
 
                                 <div className="pt-4 border-t border-slate-200/80 dark:border-slate-800 flex justify-end">
-                                    <button 
-                                        type="button"
-                                        onClick={handleSaveGlobalConfigs}
-                                        disabled={isSavingGlobalConfigs}
-                                        className="px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-2 shadow-sm cursor-pointer disabled:opacity-50"
-                                    >
-                                        {isSavingGlobalConfigs ? <Loader2 size={14} className="animate-spin" /> : <Save size={14} />}
-                                        Salvar Identidade Sede
-                                    </button>
+                                    {isMasterUser ? (
+                                        <button 
+                                            type="button"
+                                            onClick={handleSaveGlobalConfigs}
+                                            disabled={isSavingGlobalConfigs}
+                                            className="px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-2 shadow-sm cursor-pointer disabled:opacity-50"
+                                        >
+                                            {isSavingGlobalConfigs ? <Loader2 size={14} className="animate-spin" /> : <Save size={14} />}
+                                            Salvar Identidade Sede
+                                        </button>
+                                    ) : (
+                                        <div className="inline-flex items-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400">
+                                            <Lock size={14} /> Somente o usuário Master pode alterar os dados da igreja
+                                        </div>
+                                    )}
                                 </div>
                             </div>
 
