@@ -555,7 +555,16 @@ const ModuleUsuarios = memo(() => {
                     : db.congregacoes?.find((c: any) => c.id === operator.congregacao_id)?.nome || 'Outra';
 
                   return (
-                    <tr key={operator.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/50 transition-colors">
+                    <tr
+                      key={operator.id}
+                      onDoubleClick={(e) => {
+                        const target = e.target as HTMLElement;
+                        if (target.closest('button, a, input, select, textarea, label')) return;
+                        handleOpenEdit(operator);
+                      }}
+                      title="Clique duas vezes para editar este operador"
+                      className="hover:bg-slate-50/70 dark:hover:bg-slate-800/50 transition-colors cursor-pointer"
+                    >
                       <td className="p-3.5">
                         <div className="flex items-center gap-3">
                           <div className="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 flex items-center justify-center font-bold text-xs border border-slate-200 dark:border-slate-700 overflow-hidden shrink-0">

@@ -5153,7 +5153,18 @@ Não exponha informações ultraconfidenciais. Responda em formato Markdown, des
                             else if (c.codigo.startsWith('4.')) groupColor = 'bg-rose-100 text-rose-900 border border-rose-200';
 
                             return (
-                              <tr key={c.id} className="border-b border-slate-100 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+                              <tr
+                                key={c.id}
+                                onDoubleClick={(e) => {
+                                  const target = e.target as HTMLElement;
+                                  if (target.closest('button, a, input, select, textarea, label')) return;
+                                  setEditingConta(c);
+                                  setContaForm({ ...c });
+                                  setShowContaModal(true);
+                                }}
+                                title="Clique duas vezes para editar esta conta contábil"
+                                className="border-b border-slate-100 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+                              >
                                 <td className="px-4 py-3 text-xs font-mono font-black">
                                   <span className={`px-2 py-0.5 rounded text-[10px] ${groupColor}`}>
                                     {c.codigo}

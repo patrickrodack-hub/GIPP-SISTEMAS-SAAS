@@ -1074,7 +1074,16 @@ export default function ModuleLojaVirtualAdmin() {
                     const isEstoqueBaixo = prod.estoque_atual <= prod.estoque_minimo;
 
                     return (
-                      <tr key={prod.id} className="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
+                      <tr
+                        key={prod.id}
+                        onDoubleClick={(e) => {
+                          const target = e.target as HTMLElement;
+                          if (target.closest('button, a, input, select, textarea, label')) return;
+                          handleEditProduct(prod);
+                        }}
+                        title="Clique duas vezes para editar este produto"
+                        className="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors cursor-pointer"
+                      >
                         <td className="py-3 px-4">
                           <div className="flex items-center gap-3">
                             <img 

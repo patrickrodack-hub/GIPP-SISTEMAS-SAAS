@@ -1525,7 +1525,16 @@ const ModuleFrotas = () => {
                           : 'hover:bg-slate-50/70 dark:hover:bg-slate-800/40';
 
                         return (
-                          <tr key={veh.id} className={`${rowHighlightClass} transition-colors`}>
+                          <tr
+                            key={veh.id}
+                            onDoubleClick={(e) => {
+                              const target = e.target as HTMLElement;
+                              if (target.closest('button, a, input, select, textarea, label')) return;
+                              handleEditVehicle(veh);
+                            }}
+                            title="Clique duas vezes para editar este veículo"
+                            className={`${rowHighlightClass} transition-colors cursor-pointer`}
+                          >
                             <td className="p-4 pl-5">
                               <span className="text-slate-900 dark:text-white text-sm font-semibold block">{veh.modelo}</span>
                               <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 tabular-nums">{veh.marca} · Ano {veh.ano} · Cor {veh.cor || 'não informada'}</p>
@@ -1860,7 +1869,16 @@ const ModuleFrotas = () => {
                         const dri = motoristas.find(m => m.id === exp.motorista_id);
 
                         return (
-                          <tr key={exp.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition-colors">
+                          <tr
+                            key={exp.id}
+                            onDoubleClick={(e) => {
+                              const target = e.target as HTMLElement;
+                              if (target.closest('button, a, input, select, textarea, label')) return;
+                              handleEditExpense(exp);
+                            }}
+                            title="Clique duas vezes para editar esta despesa"
+                            className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition-colors cursor-pointer"
+                          >
                             <td className="p-4 pl-5 text-xs text-slate-700 dark:text-slate-300 font-medium tabular-nums shrink-0">
                               {exp.data ? exp.data.split('-').reverse().join('/') : '-'}
                             </td>
@@ -2054,7 +2072,16 @@ const ModuleFrotas = () => {
                         const dri = motoristas.find(m => m.id === fin.motorista_id);
 
                         return (
-                          <tr key={fin.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition-colors">
+                          <tr
+                            key={fin.id}
+                            onDoubleClick={(e) => {
+                              const target = e.target as HTMLElement;
+                              if (target.closest('button, a, input, select, textarea, label')) return;
+                              handleEditFine(fin);
+                            }}
+                            title="Clique duas vezes para editar esta multa"
+                            className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition-colors cursor-pointer"
+                          >
                             <td className="p-4 pl-5 text-xs text-slate-700 dark:text-slate-300">
                               <span className="font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 px-2 py-0.5 rounded-md text-[11px] border border-slate-200 dark:border-slate-700 font-medium block w-fit mb-1 tabular-nums">{fin.auto_infracao || '-'}</span>
                               <span className="tabular-nums text-slate-500 dark:text-slate-400">{fin.data_multa ? fin.data_multa.split('-').reverse().join('/') : '-'}</span>

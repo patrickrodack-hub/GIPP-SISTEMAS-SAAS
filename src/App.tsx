@@ -2408,7 +2408,8 @@ export const GenericTable = ({
   onDeleteOverride = undefined, 
   customActions = undefined, 
   showDeleted = false, 
-  onSelectionChange = undefined 
+  onSelectionChange = undefined,
+  onRowDoubleClick = undefined 
 }: { 
   data: any; 
   columns: any; 
@@ -2417,7 +2418,8 @@ export const GenericTable = ({
   onDeleteOverride?: any; 
   customActions?: any; 
   showDeleted?: boolean; 
-  onSelectionChange?: any; 
+  onSelectionChange?: any;
+  onRowDoubleClick?: (item: any) => void;
 }) => { 
   const { openModal, deleteItem, user } = useContext(ChurchContext); 
   const [searchTerm, setSearchTerm] = useState(''); 
@@ -3216,7 +3218,17 @@ export const GenericTable = ({
                 initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.16, delay: Math.min(idx * 0.02, 0.16) }}
-                className="hover:bg-indigo-50/40 dark:hover:bg-slate-800/60 transition-colors duration-150 group/row relative"
+                onDoubleClick={(e) => {
+                  const target = e.target as HTMLElement;
+                  if (target.closest('button, a, input, select, textarea, label')) return;
+                  if (onRowDoubleClick) {
+                    onRowDoubleClick(item);
+                  } else if (!showDeleted) {
+                    openModal(type, item);
+                  }
+                }}
+                title={!showDeleted || onRowDoubleClick ? 'Clique duas vezes para abrir em tela de edição' : undefined}
+                className={`hover:bg-indigo-50/40 dark:hover:bg-slate-800/60 transition-colors duration-150 group/row relative ${!showDeleted || onRowDoubleClick ? 'cursor-pointer' : ''}`}
               >
                 {onSelectionChange && <td className="px-4 py-3.5"><input type="checkbox" checked={selectedIds.includes(item.id)} onChange={() => handleSelect(item.id)} className="w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer" /></td>}
                 {columns.map((c, i) => {

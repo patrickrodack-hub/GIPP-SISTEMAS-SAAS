@@ -2,7 +2,8 @@ import React, { useEffect, useRef, useState, useCallback } from 'react';
 import {
   Play, Pause, RotateCcw, Volume2, VolumeX, Trophy, Heart, Users,
   Zap, Shield, Sparkles, Maximize2, Minimize2, Smartphone, ArrowLeft,
-  ArrowRight, ArrowDown, ArrowUp, Flame, Crown, CheckCircle2, Check
+  ArrowRight, ArrowDown, ArrowUp, Flame, Crown, CheckCircle2, Check,
+  BookOpen, MapPin, ChevronRight, Film
 } from 'lucide-react';
 import {
   BIBLICAL_HEROES,
@@ -11,6 +12,16 @@ import {
   drawHeroOnCanvas,
   getHeroById
 } from './sonicHeroes';
+import {
+  CAMPAIGN_ZONES,
+  HERO_ENDINGS,
+  HERO_CHAPTER_QUOTES
+} from './game/sonicCampaignData';
+import {
+  drawBiblicalBiomeBackground,
+  drawBiomePlatform
+} from './game/sonicBiomesRenderer';
+import { HeroPersonalEndingCutscene } from './game/HeroPersonalEndingCutscene';
 
 interface SonicCristaoGameProps {
   onGameOver: (score: number) => void;
@@ -203,87 +214,9 @@ class RetroSoundEngine {
 const soundFX = new RetroSoundEngine();
 
 // ============================================================================
-// DEFINIÇÃO DAS 3 ZONAS INSPIRADAS EM SONIC 2
+// CAMPANHA BÍBLICA COMPLETA (6 CAPÍTULOS COM BIOMAS E CHEFES DISTINTOS)
 // ============================================================================
-interface ZoneConfig {
-  id: number;
-  name: string;
-  subtitle: string;
-  verse: string;
-  skyTop: string;
-  skyBottom: string;
-  hillColor1: string;
-  hillColor2: string;
-  groundTop: string;
-  groundCheck1: string;
-  groundCheck2: string;
-  bossName: string;
-  bossTitle: string;
-  bossMaxHp: number;
-  bossColor: string;
-  bossSecondary: string;
-  length: number;
-}
-
-const ZONES: ZoneConfig[] = [
-  {
-    id: 1,
-    name: 'VALE DA GALILEIA',
-    subtitle: 'Inspirado em Emerald Hill Zone · Ato 1',
-    verse: '“O Filho do Homem veio buscar e salvar o que se havia perdido.” (Lucas 19:10)',
-    skyTop: '#1e3a8a',
-    skyBottom: '#38bdf8',
-    hillColor1: '#15803d',
-    hillColor2: '#166534',
-    groundTop: '#22c55e',
-    groundCheck1: '#92400e',
-    groundCheck2: '#b45309',
-    bossName: 'LEGIÃO DA SOMBRA',
-    bossTitle: 'Príncipe do Engano',
-    bossMaxHp: 6,
-    bossColor: '#dc2626',
-    bossSecondary: '#7f1d1d',
-    length: 6400
-  },
-  {
-    id: 2,
-    name: 'FORTALEZA DA BABILÔNIA',
-    subtitle: 'Inspirado em Chemical Plant / Metropolis · Ato 2',
-    verse: '“Revesti-vos de toda a armadura de Deus, para que possais estar firmes.” (Efésios 6:11)',
-    skyTop: '#0f172a',
-    skyBottom: '#4c1d95',
-    hillColor1: '#312e81',
-    hillColor2: '#1e1b4b',
-    groundTop: '#f59e0b',
-    groundCheck1: '#334155',
-    groundCheck2: '#1e293b',
-    bossName: 'BAAL-BERITE',
-    bossTitle: 'Senhor da Soberba e Fornalha',
-    bossMaxHp: 8,
-    bossColor: '#9333ea',
-    bossSecondary: '#581c87',
-    length: 7200
-  },
-  {
-    id: 3,
-    name: 'MONTE DA VITÓRIA',
-    subtitle: 'Inspirado em Sky Sanctuary Zone · Ato Final',
-    verse: '“Para isto o Filho de Deus se manifestou: para desfazer as obras do diabo.” (1 João 3:8)',
-    skyTop: '#450a0a',
-    skyBottom: '#ea580c',
-    hillColor1: '#7c2d12',
-    hillColor2: '#9a3412',
-    groundTop: '#fbbf24',
-    groundCheck1: '#78350f',
-    groundCheck2: '#451a03',
-    bossName: 'ABADDON DO ABISMO',
-    bossTitle: 'Destruidor das Trevas',
-    bossMaxHp: 10,
-    bossColor: '#e11d48',
-    bossSecondary: '#881337',
-    length: 7800
-  }
-];
+const ZONES = CAMPAIGN_ZONES;
 
 // ============================================================================
 // TIPOS DE ENTIDADES DO JOGO
@@ -293,7 +226,14 @@ interface Platform {
   y: number;
   w: number;
   h: number;
-  type: 'ground' | 'floating' | 'loop_ramp' | 'bridge';
+  type: 'ground' | 'floating' | 'moving' | 'loop_ramp' | 'bridge';
+  baseX?: number;
+  baseY?: number;
+  moveAxis?: 'x' | 'y';
+  moveRange?: number;
+  moveSpeed?: number;
+  prevX?: number;
+  prevY?: number;
 }
 
 interface SoulPerson {
@@ -371,7 +311,7 @@ export default function SonicCristaoGame({ onGameOver, highScore }: SonicCristao
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
 
-  const [gameState, setGameState] = useState<'menu' | 'playing' | 'paused' | 'zone_clear' | 'gameover' | 'victory'>('menu');
+  const [gameState, setGameState] = useState<'menu' | 'story_intro' | 'playing' | 'paused' | 'zone_clear' | 'gameover' | 'hero_ending' | 'victory'>('menu');
   const [selectedHeroId, setSelectedHeroId] = useState<HeroId>('jesus');
   const selectedHeroRef = useRef<HeroId>('jesus');
   const [currentZoneIdx, setCurrentZoneIdx] = useState(0);
@@ -380,11 +320,13 @@ export default function SonicCristaoGame({ onGameOver, highScore }: SonicCristao
   const [totalRescuedAllZones, setTotalRescuedAllZones] = useState(0);
   const [lives, setLives] = useState(3);
   const [elapsedSeconds, setElapsedSeconds] = useState(0);
+  const [stageProgress, setStageProgress] = useState(0);
+  const [comboUI, setComboUI] = useState(0);
   const [muted, setMuted] = useState(false);
   const [isLandscapeFullscreen, setIsLandscapeFullscreen] = useState(false);
   const [isPortraitMobile, setIsPortraitMobile] = useState(false);
   const [bossActiveUI, setBossActiveUI] = useState(false);
-  const [bossHpUI, setBossHpUI] = useState({ current: 6, max: 6, name: '' });
+  const [bossHpUI, setBossHpUI] = useState({ current: 6, max: 6, name: '', phase: 1 });
 
   const selectHero = (id: HeroId) => {
     setSelectedHeroId(id);
@@ -461,6 +403,8 @@ export default function SonicCristaoGame({ onGameOver, highScore }: SonicCristao
     totalSoulsCount: number;
     scoreCount: number;
     livesCount: number;
+    comboCount: number;
+    comboTimer: number;
     timeFrames: number;
     titleCardTimer: number;
     platforms: Platform[];
@@ -510,6 +454,8 @@ export default function SonicCristaoGame({ onGameOver, highScore }: SonicCristao
     totalSoulsCount: 0,
     scoreCount: 0,
     livesCount: 3,
+    comboCount: 0,
+    comboTimer: 0,
     timeFrames: 0,
     titleCardTimer: 150,
     platforms: [],
@@ -554,7 +500,11 @@ export default function SonicCristaoGame({ onGameOver, highScore }: SonicCristao
     }
 
     st.soulsCount = 0;
+    st.comboCount = 0;
+    st.comboTimer = 0;
     setRescuedSouls(0);
+    setComboUI(0);
+    setStageProgress(0);
     st.timeFrames = 0;
     setElapsedSeconds(0);
     st.titleCardTimer = 140;
@@ -627,17 +577,35 @@ export default function SonicCristaoGame({ onGameOver, highScore }: SonicCristao
       const groundY = 540 - ((segIdx % 3 === 1) ? 40 : 0);
       platforms.push({ x: cursorX, y: groundY, w: segW, h: 260, type: 'ground' });
 
-      // Rota Superior e Rota Intermediária (Design clássico Sonic 2)
       const midY = groundY - 135;
       const highY = groundY - 265;
 
-      platforms.push({
-        x: cursorX + 90,
-        y: midY,
-        w: 260,
-        h: 26,
-        type: 'floating'
-      });
+      // Plataformas móveis temáticas nos capítulos avançados (Mar Vermelho, Jerusalém, Babilônia, Galileia, Patmos)
+      if (zone.hasMovingPlatforms && segIdx % 2 === 1) {
+        const isVertical = segIdx % 4 === 3;
+        platforms.push({
+          x: cursorX + 120,
+          y: midY,
+          w: 220,
+          h: 26,
+          type: 'moving',
+          baseX: cursorX + 120,
+          baseY: midY,
+          moveAxis: isVertical ? 'y' : 'x',
+          moveRange: isVertical ? 65 : 95,
+          moveSpeed: 0.032 + zoneIndex * 0.004,
+          prevX: cursorX + 120,
+          prevY: midY
+        });
+      } else {
+        platforms.push({
+          x: cursorX + 90,
+          y: midY,
+          w: 260,
+          h: 26,
+          type: 'floating'
+        });
+      }
 
       if (segIdx % 2 === 0) {
         platforms.push({
@@ -787,7 +755,7 @@ export default function SonicCristaoGame({ onGameOver, highScore }: SonicCristao
     };
 
     setBossActiveUI(false);
-    setBossHpUI({ current: zone.bossMaxHp, max: zone.bossMaxHp, name: zone.bossName });
+    setBossHpUI({ current: zone.bossMaxHp, max: zone.bossMaxHp, name: zone.bossName, phase: 1 });
   }, []);
 
   // ============================================================================
@@ -795,6 +763,11 @@ export default function SonicCristaoGame({ onGameOver, highScore }: SonicCristao
   // ============================================================================
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
+      if (gameState === 'story_intro' && (e.key === 'Enter' || e.key === ' ')) {
+        e.preventDefault();
+        setGameState('playing');
+        return;
+      }
       if (gameState !== 'playing') return;
       const k = e.key.toLowerCase();
       if (k === 'arrowleft' || k === 'a') keysRef.current.left = true;
@@ -995,9 +968,34 @@ export default function SonicCristaoGame({ onGameOver, highScore }: SonicCristao
       if (st.timeFrames % 60 === 0) {
         setElapsedSeconds(Math.floor(st.timeFrames / 60));
       }
+      if (st.timeFrames % 12 === 0) {
+        const pct = Math.min(100, Math.max(0, Math.round((p.x / Math.max(1, bossArenaStart)) * 100)));
+        setStageProgress(pct);
+      }
+      if (st.comboTimer > 0) {
+        st.comboTimer--;
+        if (st.comboTimer === 0) {
+          st.comboCount = 0;
+          setComboUI(0);
+        }
+      }
       if (st.titleCardTimer > 0) st.titleCardTimer--;
       if (p.invulnerableTimer > 0) p.invulnerableTimer--;
       if (p.speedBoostTimer > 0) p.speedBoostTimer--;
+
+      // Atualiza plataformas móveis antes da colisão
+      for (const plat of st.platforms) {
+        if (plat.type === 'moving' && plat.baseX !== undefined && plat.baseY !== undefined) {
+          plat.prevX = plat.x;
+          plat.prevY = plat.y;
+          const wave = Math.sin(st.timeFrames * (plat.moveSpeed || 0.035));
+          if (plat.moveAxis === 'y') {
+            plat.y = plat.baseY + wave * (plat.moveRange || 60);
+          } else {
+            plat.x = plat.baseX + wave * (plat.moveRange || 90);
+          }
+        }
+      }
 
       // Parâmetros de velocidade estilo Sonic 2 + atributos do personagem bíblico
       const maxSpeed = (p.speedBoostTimer > 0 ? 15.5 : 11.5) + hero.perks.maxSpeedBonus;
@@ -1080,17 +1078,21 @@ export default function SonicCristaoGame({ onGameOver, highScore }: SonicCristao
         p.vx = 0;
       }
 
-      // Colisão com Plataformas
+      // Colisão com Plataformas (incluindo acompanhamento de plataformas móveis)
       p.grounded = false;
       for (const plat of st.platforms) {
         const withinX = p.x + p.w * 0.8 > plat.x && p.x + p.w * 0.2 < plat.x + plat.w;
         if (withinX && p.vy >= 0) {
           const feetY = p.y + p.h;
           const prevFeetY = feetY - p.vy;
-          if (prevFeetY <= plat.y + 18 && feetY >= plat.y) {
+          if (prevFeetY <= plat.y + 20 && feetY >= plat.y - 4) {
             p.y = plat.y - p.h;
             p.vy = 0;
             p.grounded = true;
+            if (plat.type === 'moving' && plat.prevX !== undefined && plat.prevY !== undefined) {
+              p.x += plat.x - plat.prevX;
+              p.y += plat.y - plat.prevY;
+            }
             if (Math.abs(p.vx) < 4.5) p.spinning = false;
           }
         }
@@ -1227,8 +1229,14 @@ export default function SonicCristaoGame({ onGameOver, highScore }: SonicCristao
         if (dist < 44 && p.invulnerableTimer < 85) {
           soul.rescued = true;
           st.soulsCount += 1;
-          if (!soul.scattered) st.totalSoulsCount += 1;
-          const pts = Math.round(100 * hero.perks.soulScoreMultiplier);
+          if (!soul.scattered) {
+            st.totalSoulsCount += 1;
+            st.comboCount = Math.min(12, st.comboCount + 1);
+            st.comboTimer = 150;
+            setComboUI(st.comboCount);
+          }
+          const comboMult = st.comboCount >= 3 ? 1 + (st.comboCount - 2) * 0.15 : 1;
+          const pts = Math.round(100 * hero.perks.soulScoreMultiplier * comboMult);
           st.scoreCount += pts;
           setRescuedSouls(st.soulsCount);
           setTotalRescuedAllZones(st.totalSoulsCount);
@@ -1239,7 +1247,7 @@ export default function SonicCristaoGame({ onGameOver, highScore }: SonicCristao
             soul.y,
             hero.trailColor,
             8,
-            hero.perks.soulScoreMultiplier > 1 ? `+1 ALMA (+${pts})` : '+1 ALMA'
+            st.comboCount >= 3 ? `COMBO x${st.comboCount}! +${pts}` : hero.perks.soulScoreMultiplier > 1 ? `+1 ALMA (+${pts})` : '+1 ALMA'
           );
         }
       }
@@ -1274,15 +1282,15 @@ export default function SonicCristaoGame({ onGameOver, highScore }: SonicCristao
       if (!boss.active && !boss.defeated && p.x > bossArenaStart - 80) {
         boss.active = true;
         setBossActiveUI(true);
-        setBossHpUI({ current: boss.hp, max: boss.maxHp, name: zone.bossName });
+        setBossHpUI({ current: boss.hp, max: boss.maxHp, name: zone.bossName, phase: boss.phase });
       }
 
       if (boss.active && !boss.defeated) {
         if (boss.hitFlash > 0) boss.hitFlash--;
 
-        // Movimento senoidal e investidas do chefe demônio
+        // Movimento senoidal e investidas do chefe (acelera na Fase 2)
         boss.x += boss.vx;
-        boss.y = 235 + Math.sin(st.timeFrames * 0.05) * 65;
+        boss.y = 235 + Math.sin(st.timeFrames * (boss.phase === 2 ? 0.075 : 0.05)) * (boss.phase === 2 ? 78 : 65);
 
         const leftBound = bossArenaStart + 120;
         const rightBound = zone.length - 180;
@@ -1295,20 +1303,26 @@ export default function SonicCristaoGame({ onGameOver, highScore }: SonicCristao
           boss.vx = -Math.abs(boss.vx);
         }
 
-        // Disparo de projéteis sombrios pelo chefe
+        // Disparo de projéteis sombrios (Fase 2 dispara rajada dupla/tripla)
         boss.attackTimer--;
         if (boss.attackTimer <= 0) {
-          boss.attackTimer = Math.max(45, 95 - currentZoneIdx * 18);
+          const baseCooldown = Math.max(44, 96 - currentZoneIdx * 9);
+          boss.attackTimer = boss.phase === 2 ? Math.max(36, Math.round(baseCooldown * 0.78)) : baseCooldown;
           const angleToPlayer = Math.atan2(p.y + p.h / 2 - (boss.y + 45), p.x + p.w / 2 - (boss.x + 45));
-          const spd = 6.2 + currentZoneIdx * 1.1;
-          boss.projectiles.push({
-            x: boss.x + 45,
-            y: boss.y + 55,
-            vx: Math.cos(angleToPlayer) * spd,
-            vy: Math.sin(angleToPlayer) * spd,
-            radius: 13,
-            color: zone.bossColor
-          });
+          const spd = 6.0 + currentZoneIdx * 0.65 + (boss.phase === 2 ? 1.1 : 0);
+          const spreadOffsets = boss.phase === 2
+            ? (currentZoneIdx >= 4 ? [-0.24, 0, 0.24] : [-0.16, 0.16])
+            : [0];
+          for (const offset of spreadOffsets) {
+            boss.projectiles.push({
+              x: boss.x + 45,
+              y: boss.y + 55,
+              vx: Math.cos(angleToPlayer + offset) * spd,
+              vy: Math.sin(angleToPlayer + offset) * spd,
+              radius: 13,
+              color: zone.bossColor
+            });
+          }
         }
 
         // Atualizar projéteis do chefe
@@ -1327,7 +1341,7 @@ export default function SonicCristaoGame({ onGameOver, highScore }: SonicCristao
           }
         }
 
-        // Colisão entre Jesus (Jogador) e o Chefe Demônio
+        // Colisão entre Herói Bíblico e o Chefe Demônio
         const bCenterX = boss.x + 48;
         const bCenterY = boss.y + 48;
         const pCenterX = p.x + p.w / 2;
@@ -1340,12 +1354,18 @@ export default function SonicCristaoGame({ onGameOver, highScore }: SonicCristao
             const bossDmg = hero.perks.bossBonusDamage ? 2 : 1;
             boss.hp = Math.max(0, boss.hp - bossDmg);
             boss.hitFlash = 38;
+            // Transição para Fase 2 (Fúria das Trevas) ao atingir <= 50% de vida
+            if (boss.hp > 0 && boss.phase === 1 && boss.hp <= Math.ceil(boss.maxHp / 2)) {
+              boss.phase = 2;
+              boss.vx = boss.vx * 1.35;
+              spawnParticles(bCenterX, bCenterY - 24, '#fb7185', 24, 'FASE 2 · FÚRIA DAS TREVAS!');
+            }
             // Rebote clássico do Sonic 2 ao acertar o chefe
             p.vy = -10.5;
             p.vx = (pCenterX < bCenterX ? -1 : 1) * 8.5;
             p.spinning = true;
             soundFX.playBossHit();
-            setBossHpUI({ current: Math.max(0, boss.hp), max: boss.maxHp, name: zone.bossName });
+            setBossHpUI({ current: Math.max(0, boss.hp), max: boss.maxHp, name: zone.bossName, phase: boss.phase });
             spawnParticles(bCenterX, bCenterY, hero.trailColor, 22, hero.bossHitCallout);
 
             if (boss.hp <= 0) {
@@ -1359,13 +1379,14 @@ export default function SonicCristaoGame({ onGameOver, highScore }: SonicCristao
               setScore(st.scoreCount);
               onGameOver(st.scoreCount);
               soundFX.playVictory();
-              spawnParticles(bCenterX, bCenterY, '#fde047', 45, 'DEMÔNIO DERROTADO!');
+              spawnParticles(bCenterX, bCenterY, '#fde047', 45, 'VITÓRIA PELA FÉ!');
 
               setTimeout(() => {
                 if (currentZoneIdx + 1 < ZONES.length) {
                   setGameState('zone_clear');
                 } else {
-                  setGameState('victory');
+                  // ENREDO FINAL EM 2 PARTES: 1º Final Exclusivo do Herói -> 2º Final Celestial com Jesus
+                  setGameState('hero_ending');
                 }
               }, 1100);
             }
@@ -1405,66 +1426,14 @@ export default function SonicCristaoGame({ onGameOver, highScore }: SonicCristao
       const camX = st.cameraX;
       const zone = ZONES[currentZoneIdx];
 
-      // 1. Céu em Gradiente Horizontal
-      const skyGrad = ctx.createLinearGradient(0, 0, 0, H);
-      skyGrad.addColorStop(0, zone.skyTop);
-      skyGrad.addColorStop(1, zone.skyBottom);
-      ctx.fillStyle = skyGrad;
-      ctx.fillRect(0, 0, W, H);
+      // 1 & 2. Cenário Bíblico Temático em Paralaxe Multi-Camada + Partículas Atmosféricas
+      drawBiblicalBiomeBackground(ctx, zone, camX, st.timeFrames, W, H);
 
-      // Sol / Brilho Celestial no horizonte
-      ctx.save();
-      const sunGrad = ctx.createRadialGradient(W * 0.78, 130, 15, W * 0.78, 130, 160);
-      sunGrad.addColorStop(0, 'rgba(254, 240, 138, 0.95)');
-      sunGrad.addColorStop(0.4, 'rgba(250, 204, 21, 0.35)');
-      sunGrad.addColorStop(1, 'rgba(250, 204, 21, 0)');
-      ctx.fillStyle = sunGrad;
-      ctx.beginPath();
-      ctx.arc(W * 0.78, 130, 160, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
-
-      // 2. Montanhas e Colinas em Paralaxe (Estilo Sonic 2)
-      ctx.fillStyle = zone.hillColor2;
-      for (let i = -1; i < 8; i++) {
-        const hx = ((i * 380 - camX * 0.18) % 2600) - 200;
-        ctx.beginPath();
-        ctx.arc(hx + 190, 560, 220, Math.PI, 0);
-        ctx.fill();
-      }
-
-      ctx.fillStyle = zone.hillColor1;
-      for (let i = -1; i < 9; i++) {
-        const hx = ((i * 310 - camX * 0.35) % 2400) - 200;
-        ctx.beginPath();
-        ctx.arc(hx + 150, 560, 150, Math.PI, 0);
-        ctx.fill();
-      }
-
-      // 3. Plataformas com Padrão Quadriculado (Checkerboard Clássico Sonic 2)
+      // 3. Plataformas Temáticas por Bioma Bíblico (inclui indicador em plataformas móveis)
       for (const plat of st.platforms) {
         if (plat.x + plat.w < camX - 100 || plat.x > camX + W + 100) continue;
         const sx = plat.x - camX;
-
-        // Bloco de terra quadriculada
-        ctx.fillStyle = zone.groundCheck1;
-        ctx.fillRect(sx, plat.y, plat.w, plat.h);
-
-        const tileSize = 32;
-        ctx.fillStyle = zone.groundCheck2;
-        for (let tx = 0; tx < plat.w; tx += tileSize) {
-          for (let ty = 14; ty < Math.min(plat.h, 160); ty += tileSize) {
-            if (((tx / tileSize) + Math.floor(ty / tileSize)) % 2 === 0) {
-              ctx.fillRect(sx + tx, plat.y + ty, Math.min(tileSize, plat.w - tx), tileSize);
-            }
-          }
-        }
-
-        // Topo de relva/ouro vibrante
-        ctx.fillStyle = zone.groundTop;
-        ctx.fillRect(sx, plat.y, plat.w, 14);
-        ctx.fillStyle = 'rgba(255,255,255,0.28)';
-        ctx.fillRect(sx, plat.y, plat.w, 4);
+        drawBiomePlatform(ctx, zone, plat, sx);
       }
 
       // 4. Tapetes de Velocidade (Boost Pads)
@@ -1734,30 +1703,34 @@ export default function SonicCristaoGame({ onGameOver, highScore }: SonicCristao
         ctx.restore();
       }
 
-      // 13. Title Card de Abertura da Fase (Estilo Clássico Sonic 2)
+      // 13. Title Card Cinematográfico de Abertura do Capítulo
       if (st.titleCardTimer > 0) {
         const alpha = Math.min(1, st.titleCardTimer / 35);
         ctx.save();
         ctx.globalAlpha = alpha;
-        ctx.fillStyle = 'rgba(15, 23, 42, 0.78)';
-        ctx.fillRect(0, H * 0.28, W, 175);
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.82)';
+        ctx.fillRect(0, H * 0.27, W, 190);
 
-        ctx.fillStyle = '#dc2626';
-        ctx.fillRect(W * 0.18, H * 0.25, 18, 220);
-        ctx.fillStyle = '#facc15';
-        ctx.fillRect(W * 0.18 + 18, H * 0.25, 8, 220);
-
-        ctx.font = '900 44px sans-serif';
+        ctx.fillStyle = zone.accentColor;
+        ctx.fillRect(W * 0.16, H * 0.24, 16, 235);
         ctx.fillStyle = '#ffffff';
-        ctx.fillText(`ZONA ${zone.id}: ${zone.name}`, W * 0.23, H * 0.38);
+        ctx.fillRect(W * 0.16 + 16, H * 0.24, 6, 235);
+
+        ctx.font = '800 15px sans-serif';
+        ctx.fillStyle = zone.accentColor;
+        ctx.fillText(`${zone.eraLabel.toUpperCase()} · ${zone.location.toUpperCase()}`, W * 0.21, H * 0.33);
+
+        ctx.font = '900 42px sans-serif';
+        ctx.fillStyle = '#ffffff';
+        ctx.fillText(zone.name, W * 0.21, H * 0.40);
 
         ctx.font = '700 18px sans-serif';
         ctx.fillStyle = '#fde047';
-        ctx.fillText(zone.subtitle.toUpperCase(), W * 0.23, H * 0.43);
+        ctx.fillText(`${zone.chapterTitle.toUpperCase()} — ${zone.subtitle}`, W * 0.21, H * 0.45);
 
         ctx.font = 'italic 15px sans-serif';
         ctx.fillStyle = '#e2e8f0';
-        ctx.fillText(zone.verse, W * 0.23, H * 0.48);
+        ctx.fillText(zone.verse, W * 0.21, H * 0.50);
         ctx.restore();
       }
     };
@@ -1772,10 +1745,10 @@ export default function SonicCristaoGame({ onGameOver, highScore }: SonicCristao
     return () => cancelAnimationFrame(animId);
   }, [gameState, currentZoneIdx, onGameOver]);
 
-  const startNewGame = (zoneIdx = 0) => {
+  const startNewGame = (zoneIdx = 0, showStoryBriefing = true) => {
     setCurrentZoneIdx(zoneIdx);
     buildZoneLevel(zoneIdx, true);
-    setGameState('playing');
+    setGameState(showStoryBriefing ? 'story_intro' : 'playing');
   };
 
   const advanceToNextZone = () => {
@@ -1783,9 +1756,9 @@ export default function SonicCristaoGame({ onGameOver, highScore }: SonicCristao
     if (nextIdx < ZONES.length) {
       setCurrentZoneIdx(nextIdx);
       buildZoneLevel(nextIdx, false);
-      setGameState('playing');
+      setGameState('story_intro');
     } else {
-      setGameState('victory');
+      setGameState('hero_ending');
     }
   };
 
@@ -1864,15 +1837,43 @@ export default function SonicCristaoGame({ onGameOver, highScore }: SonicCristao
                     </span>
                     <span className="text-xs font-black text-white leading-tight tabular-nums">× {lives}</span>
                   </div>
+
+                  {/* COMBO DE RESGATE */}
+                  {comboUI >= 2 && (
+                    <div className="flex items-center gap-1 bg-amber-400/90 text-slate-950 px-2.5 py-1 rounded-xl font-black text-xs shadow-lg animate-pulse">
+                      <Sparkles size={13} /> COMBO ×{comboUI}
+                    </div>
+                  )}
                 </div>
+
+                {/* BARRA DE PROGRESSO DO CAPÍTULO ATÉ A ARENA DO CHEFE */}
+                {!bossActiveUI && (
+                  <div className="flex items-center gap-2 bg-slate-950/70 backdrop-blur-md px-3 py-1 rounded-xl border border-white/15 w-fit">
+                    <span className="text-[10px] font-bold text-amber-300 uppercase">
+                      Cap. {currentZone.id}/{ZONES.length} · {currentZone.name}
+                    </span>
+                    <div className="w-24 sm:w-32 h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                      <div
+                        className="h-full rounded-full transition-all duration-200"
+                        style={{ width: `${stageProgress}%`, backgroundColor: currentZone.accentColor }}
+                      />
+                    </div>
+                    <span className="text-[10px] text-slate-300 tabular-nums">{stageProgress}%</span>
+                  </div>
+                )}
               </div>
 
               {/* BARRA DE VIDA DO CHEFE DEMÔNIO (FINAL DA FASE) */}
               {bossActiveUI && (
-                <div className="absolute top-3 left-1/2 -translate-x-1/2 z-20 bg-rose-950/90 border border-rose-500/60 px-5 py-2 rounded-2xl backdrop-blur-md flex flex-col items-center min-w-[260px] shadow-xl">
+                <div className="absolute top-3 left-1/2 -translate-x-1/2 z-20 bg-rose-950/90 border border-rose-500/60 px-5 py-2 rounded-2xl backdrop-blur-md flex flex-col items-center min-w-[270px] shadow-xl">
                   <div className="flex items-center gap-2 text-xs font-black text-rose-200 uppercase tracking-wider mb-1">
                     <Flame size={14} className="text-rose-400 animate-bounce" />
-                    <span>CHEFE: {bossHpUI.name}</span>
+                    <span>{bossHpUI.name}</span>
+                    {bossHpUI.phase === 2 && (
+                      <span className="px-1.5 py-0.5 rounded bg-rose-500 text-white text-[9px] font-black">
+                        FASE 2 · FÚRIA
+                      </span>
+                    )}
                   </div>
                   <div className="w-full h-3 bg-slate-900 rounded-full overflow-hidden border border-rose-500/40">
                     <div
@@ -2097,22 +2098,34 @@ export default function SonicCristaoGame({ onGameOver, highScore }: SonicCristao
                     </div>
                   </div>
 
-                  {/* Seleção rápida da Zona Inicial */}
+                  {/* Seleção rápida dos 6 Capítulos Bíblicos (Modo História) */}
                   <div>
-                    <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">
-                      Ou inicie direto em uma Zona com {selectedHero.shortName}:
-                    </p>
-                    <div className="grid grid-cols-3 gap-2">
+                    <div className="flex items-center justify-between mb-1.5">
+                      <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                        Campanha Bíblica · 6 Ambientes Históricos com {selectedHero.shortName}:
+                      </p>
+                      <span className="text-[10px] text-amber-300 font-semibold">
+                        Final em 2 Atos (Herói + Jesus)
+                      </span>
+                    </div>
+                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                       {ZONES.map((z, idx) => (
                         <button
                           key={z.id}
                           type="button"
-                          onClick={() => startNewGame(idx)}
-                          className="p-2.5 rounded-xl bg-slate-900/85 hover:bg-indigo-950/80 border border-slate-700/80 hover:border-amber-400/60 text-left transition-all cursor-pointer group"
+                          onClick={() => startNewGame(idx, true)}
+                          className="p-2 rounded-xl bg-slate-900/85 hover:bg-indigo-950/80 border border-slate-700/80 hover:border-amber-400/60 text-left transition-all cursor-pointer group"
                         >
-                          <p className="text-[10px] font-bold text-amber-400 uppercase">Zona {z.id}</p>
-                          <p className="text-xs font-black text-white truncate group-hover:text-amber-200">{z.name}</p>
-                          <p className="text-[10px] text-rose-400 truncate mt-0.5">Chefe: {z.bossName}</p>
+                          <div className="flex items-center justify-between gap-1">
+                            <p className="text-[10px] font-black uppercase" style={{ color: z.accentColor }}>
+                              Cap. {z.id}
+                            </p>
+                            <span className="text-[9px] text-slate-400 truncate">{z.location.split('·')[0]}</span>
+                          </div>
+                          <p className="text-[11px] font-black text-white truncate group-hover:text-amber-200 mt-0.5">
+                            {z.name}
+                          </p>
+                          <p className="text-[10px] text-rose-400 truncate">Chefe: {z.bossName}</p>
                         </button>
                       ))}
                     </div>
@@ -2124,10 +2137,10 @@ export default function SonicCristaoGame({ onGameOver, highScore }: SonicCristao
                   className="lg:col-span-5 bg-slate-900/90 border rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-3"
                   style={{ borderColor: `${selectedHero.accentHex}55` }}
                 >
-                  <div className="space-y-3">
+                  <div className="space-y-2.5">
                     {/* Identidade do Herói */}
                     <div className="flex items-center gap-3.5">
-                      <HeroPortraitSvg heroId={selectedHero.id} size={64} className="rounded-xl shrink-0 shadow-lg" />
+                      <HeroPortraitSvg heroId={selectedHero.id} size={62} className="rounded-xl shrink-0 shadow-lg" />
                       <div className="min-w-0">
                         <p
                           className="text-[11px] font-bold uppercase tracking-wider"
@@ -2144,8 +2157,8 @@ export default function SonicCristaoGame({ onGameOver, highScore }: SonicCristao
                       </div>
                     </div>
 
-                    {/* Características Bíblicas e Habilidade */}
-                    <div className="space-y-2 text-xs border-t border-slate-800 pt-2.5">
+                    {/* Características Bíblicas, Habilidade e Final Exclusivo */}
+                    <div className="space-y-2 text-xs border-t border-slate-800 pt-2">
                       <div>
                         <span className="font-bold text-slate-400 uppercase text-[10px] tracking-wider block">
                           Características Bíblicas
@@ -2159,9 +2172,27 @@ export default function SonicCristaoGame({ onGameOver, highScore }: SonicCristao
                           <Sparkles size={13} />
                           <span>Dom Especial: {selectedHero.abilityName}</span>
                         </div>
-                        <p className="text-[11px] text-slate-300 leading-snug mt-1">
+                        <p className="text-[11px] text-slate-300 leading-snug mt-0.5">
                           {selectedHero.abilityDesc}
                         </p>
+                      </div>
+                      <div className="bg-slate-950/55 rounded-xl px-2.5 py-2 border border-slate-800/90 flex items-center justify-between gap-2">
+                        <div className="min-w-0">
+                          <span className="text-[10px] font-bold uppercase tracking-wider text-amber-300 flex items-center gap-1">
+                            <Film size={11} /> Final Exclusivo (Parte 1 de 2)
+                          </span>
+                          <p className="text-[11px] font-bold text-white truncate">
+                            {HERO_ENDINGS[selectedHero.id].title}
+                          </p>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => setGameState('hero_ending')}
+                          className="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-[10px] font-bold text-amber-300 shrink-0 cursor-pointer border border-amber-400/30"
+                          title="Assistir ao enredo final de 2 partes deste personagem"
+                        >
+                          Assistir Final
+                        </button>
                       </div>
                     </div>
 
@@ -2194,18 +2225,137 @@ export default function SonicCristaoGame({ onGameOver, highScore }: SonicCristao
                   {/* Ação Principal */}
                   <button
                     type="button"
-                    onClick={() => startNewGame(0)}
-                    className="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-black text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-xl shadow-amber-500/20 cursor-pointer active:scale-[0.98] transition-all"
+                    onClick={() => startNewGame(0, true)}
+                    className="w-full py-3 px-5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-black text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-xl shadow-amber-500/20 cursor-pointer active:scale-[0.98] transition-all"
                   >
-                    <Play size={17} fill="currentColor" /> Jogar com {selectedHero.name}
+                    <Play size={17} fill="currentColor" /> Iniciar Modo História com {selectedHero.name}
                   </button>
                 </div>
               </div>
 
               {/* Rodapé de Controles */}
               <div className="text-[11px] text-slate-400 flex flex-wrap items-center justify-between gap-2 border-t border-slate-800/80 pt-2 shrink-0">
-                <span>Teclado: Setas ou WASD (Correr) · Espaço (Saltar) · Shift ou ↓+Espaço (Spin Dash)</span>
-                <span>Resgate pessoas pelo caminho e derrote os chefes demônios</span>
+                <span>Teclado: Setas/WASD (Correr) · Espaço (Saltar) · Shift ou ↓+Espaço (Spin Dash)</span>
+                <span>6 Capítulos Bíblicos · Finais Exclusivos por Herói + Final Celestial com Jesus</span>
+              </div>
+            </div>
+          )}
+
+          {/* TELA DE MODO HISTÓRIA: PRÓLOGO DO CAPÍTULO BÍBLICO ANTES DE INICIAR A FASE */}
+          {gameState === 'story_intro' && (
+            <div
+              className="absolute inset-0 z-30 flex flex-col justify-between p-5 sm:p-7 md:p-9 overflow-y-auto"
+              style={{
+                background: `linear-gradient(155deg, ${currentZone.skyTop}f4 0%, ${currentZone.skyMid}eb 55%, #020617f5 100%)`
+              }}
+            >
+              {/* Cabeçalho do Capítulo */}
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/15 pb-3">
+                <div className="flex items-center gap-2.5">
+                  <span
+                    className="px-2.5 py-1 rounded-lg text-[11px] font-black uppercase tracking-wider text-slate-950"
+                    style={{ backgroundColor: currentZone.accentColor }}
+                  >
+                    {currentZone.eraLabel}
+                  </span>
+                  <span className="text-xs font-semibold text-slate-200 flex items-center gap-1">
+                    <MapPin size={13} className="text-amber-300" /> {currentZone.location}
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setGameState('menu')}
+                  className="text-xs font-bold text-slate-300 hover:text-white px-3 py-1.5 rounded-lg bg-slate-950/40 hover:bg-slate-900/70 border border-white/15 cursor-pointer"
+                >
+                  Voltar ao Menu
+                </button>
+              </div>
+
+              {/* Conteúdo Histórico & Narrativo */}
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 my-auto py-4 items-center">
+                <div className="lg:col-span-7 space-y-3.5 text-left">
+                  <div>
+                    <p className="text-xs font-black uppercase tracking-widest text-amber-300">
+                      {currentZone.chapterTitle}
+                    </p>
+                    <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight leading-none mt-1">
+                      {currentZone.name}
+                    </h2>
+                    <p className="text-xs sm:text-sm text-amber-100/90 mt-1 font-medium">
+                      {currentZone.subtitle}
+                    </p>
+                  </div>
+
+                  <p className="text-sm sm:text-base text-white/95 leading-relaxed bg-slate-950/45 border border-white/15 rounded-2xl p-4">
+                    {currentZone.storyBrief}
+                  </p>
+
+                  <div className="bg-slate-950/40 border border-amber-400/30 rounded-2xl p-3.5 space-y-1.5">
+                    <div className="flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wider text-amber-300">
+                      <BookOpen size={13} /> Contexto Histórico-Bíblico
+                    </div>
+                    <p className="text-xs text-slate-200 leading-relaxed">
+                      {currentZone.historicalNote}
+                    </p>
+                    <p className="text-xs text-amber-200 italic font-semibold pt-1">
+                      {currentZone.verse}
+                    </p>
+                  </div>
+                </div>
+
+                {/* Coluna Direita: Fala do Personagem Selecionado + Dossiê do Chefe */}
+                <div className="lg:col-span-5 space-y-3.5">
+                  <div
+                    className="bg-slate-950/65 backdrop-blur-md rounded-2xl p-4 border space-y-2.5"
+                    style={{ borderColor: `${selectedHero.accentHex}70` }}
+                  >
+                    <div className="flex items-center gap-3">
+                      <HeroPortraitSvg heroId={selectedHero.id} size={52} className="rounded-xl shrink-0 shadow-lg" />
+                      <div>
+                        <span
+                          className="text-[10px] font-black uppercase tracking-wider block"
+                          style={{ color: selectedHero.accentHex }}
+                        >
+                          Palavra de {selectedHero.name}
+                        </span>
+                        <span className="text-xs text-slate-300 font-semibold">{selectedHero.title}</span>
+                      </div>
+                    </div>
+                    <p className="text-sm text-white italic leading-relaxed font-serif">
+                      {HERO_CHAPTER_QUOTES[selectedHero.id]?.[currentZoneIdx] || selectedHero.verse}
+                    </p>
+                  </div>
+
+                  <div className="bg-rose-950/55 backdrop-blur-md rounded-2xl p-4 border border-rose-500/40 flex items-center justify-between gap-3">
+                    <div>
+                      <span className="text-[10px] font-black uppercase tracking-wider text-rose-300 flex items-center gap-1">
+                        <Flame size={12} /> Desafio do Capítulo
+                      </span>
+                      <p className="text-base font-black text-white mt-0.5">{currentZone.bossName}</p>
+                      <p className="text-xs text-rose-200">{currentZone.bossTitle} · {currentZone.bossMaxHp} Pontos de Vida</p>
+                    </div>
+                    <div className="text-right text-[10px] text-slate-300 font-mono shrink-0">
+                      <div className="text-amber-300 font-bold">
+                        {currentZone.hasMovingPlatforms ? 'Plataformas Móveis' : 'Rota Clássica'}
+                      </div>
+                      <div>Fase 2 em 50% HP</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Botão Iniciar Capítulo */}
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/15 pt-3">
+                <span className="text-xs text-slate-300">
+                  Pressione <strong className="text-amber-300">Enter</strong> ou clique ao lado para começar a fase
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setGameState('playing')}
+                  className="px-7 py-3.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-black text-xs sm:text-sm uppercase tracking-wider flex items-center gap-2 shadow-xl shadow-amber-500/30 cursor-pointer active:scale-95 transition-all"
+                >
+                  <Play size={16} fill="currentColor" /> Iniciar Capítulo {currentZone.id} <ChevronRight size={16} />
+                </button>
               </div>
             </div>
           )}
@@ -2285,12 +2435,28 @@ export default function SonicCristaoGame({ onGameOver, highScore }: SonicCristao
             </div>
           )}
 
-          {/* TELA DE VITÓRIA FINAL: O PEQUENO FILME CELESTIAL (JESUS AO LADO DE DEUS RECEBENDO AS ALMAS NO CÉU) */}
+          {/* TELA DE VITÓRIA · PARTE 1 DE 2: FINAL EXCLUSIVO DO PERSONAGEM BÍBLICO */}
+          {gameState === 'hero_ending' && (
+            <HeroPersonalEndingCutscene
+              hero={selectedHero}
+              ending={HERO_ENDINGS[selectedHero.id]}
+              score={score}
+              totalSouls={totalRescuedAllZones > 0 ? totalRescuedAllZones : Math.max(rescuedSouls, 25)}
+              onContinueToJesusEnding={() => setGameState('victory')}
+              onPlayMusic={() => soundFX.playHeavenlyHymn()}
+              muted={muted}
+              toggleAudio={toggleAudio}
+            />
+          )}
+
+          {/* TELA DE VITÓRIA · PARTE 2 DE 2: O PEQUENO FILME CELESTIAL (JESUS AO LADO DE DEUS RECEBENDO AS ALMAS NO CÉU) */}
           {gameState === 'victory' && (
             <HeavenlyVictoryCutscene
               score={score}
               totalSouls={totalRescuedAllZones > 0 ? totalRescuedAllZones : Math.max(rescuedSouls, 25)}
-              onRestart={() => startNewGame(0)}
+              heroName={selectedHero.name}
+              onWatchHeroEnding={() => setGameState('hero_ending')}
+              onRestart={() => startNewGame(0, true)}
               onMenu={() => setGameState('menu')}
               toggleAudio={toggleAudio}
               muted={muted}
@@ -2335,6 +2501,8 @@ export default function SonicCristaoGame({ onGameOver, highScore }: SonicCristao
 interface HeavenlyVictoryCutsceneProps {
   score: number;
   totalSouls: number;
+  heroName?: string;
+  onWatchHeroEnding?: () => void;
   onRestart: () => void;
   onMenu: () => void;
   toggleAudio: () => void;
@@ -2344,6 +2512,8 @@ interface HeavenlyVictoryCutsceneProps {
 function HeavenlyVictoryCutscene({
   score,
   totalSouls,
+  heroName,
+  onWatchHeroEnding,
   onRestart,
   onMenu,
   toggleAudio,
@@ -2794,7 +2964,7 @@ function HeavenlyVictoryCutscene({
           </div>
           <div>
             <span className="text-[10px] md:text-xs font-black uppercase tracking-widest text-amber-400 drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]">
-              FILME DA VITÓRIA ETERNA · O RESGATE CONSUMADO
+              ENREDO FINAL · PARTE 2 DE 2 · O RESGATE CONSUMADO{heroName ? ` (${heroName.toUpperCase()})` : ''}
             </span>
             <h2 className="text-sm md:text-lg font-black text-white tracking-wide leading-none mt-0.5 drop-shadow-[0_2px_6px_rgba(0,0,0,0.95)]">
               Jesus Cristo Recebe os Redimidos nos Céus
@@ -2857,8 +3027,16 @@ function HeavenlyVictoryCutscene({
           </div>
         </div>
 
-        {/* BOTÕES DE JOGAR NOVAMENTE E RETORNAR */}
-        <div className="flex items-center gap-3 pt-1">
+        {/* BOTÕES DE REVER PARTE 1, JOGAR NOVAMENTE E RETORNAR */}
+        <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+          {onWatchHeroEnding && heroName && (
+            <button
+              onClick={onWatchHeroEnding}
+              className="px-4 py-2.5 rounded-xl bg-slate-900/75 hover:bg-slate-800 text-amber-200 border border-amber-400/45 font-bold text-xs uppercase tracking-wider flex items-center gap-1.5 transition-all cursor-pointer backdrop-blur-[2px]"
+            >
+              <Film size={14} /> Rever Final de {heroName}
+            </button>
+          )}
           <button
             onClick={onRestart}
             className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-black text-xs uppercase tracking-wider flex items-center gap-2 shadow-xl shadow-amber-500/25 active:scale-95 transition-all cursor-pointer"

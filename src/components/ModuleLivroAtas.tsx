@@ -1167,7 +1167,19 @@ Retorne o texto corrido direto, limpo, sem introduções ou observações, pront
                     {filteredRegistros.map((item) => {
                       const bookData = livros.find(b => b.id === item.livro_id);
                       return (
-                        <tr key={item.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition-colors text-slate-700 dark:text-slate-200">
+                        <tr
+                          key={item.id}
+                          onDoubleClick={(e) => {
+                            const target = e.target as HTMLElement;
+                            if (target.closest('button, a, input, select, textarea, label')) return;
+                            playMenuSound();
+                            setRegistroType(item.tipo);
+                            setEditingRegistro(item);
+                            setShowRegistroModal(true);
+                          }}
+                          title="Clique duas vezes para editar este registro"
+                          className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition-colors text-slate-700 dark:text-slate-200 cursor-pointer"
+                        >
                           <td className="p-4">
                             <span className="font-mono bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 text-[11px] font-semibold px-2 py-0.5 rounded-md tabular-nums">
                               Pág. {item.pagina_numero}
