@@ -48,7 +48,7 @@ export default defineConfig(() => {
               if (id.includes('qrcode') || id.includes('jsqr')) return 'vendor-qr';
               if (id.includes('firebase')) return 'vendor-firebase';
               if (id.includes('recharts')) return 'vendor-recharts';
-              if (id.includes('lucide-react')) return 'vendor-icons';
+              if (id.includes('lucide-react') || id.includes('@phosphor-icons')) return 'vendor-icons';
               if (id.includes('motion')) return 'vendor-motion';
               if (id.includes('react') || id.includes('react-dom')) return 'vendor-react';
             }
