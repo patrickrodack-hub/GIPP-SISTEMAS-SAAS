@@ -38,6 +38,7 @@ import { CartaTransferenciaEclesiastica } from './CartaTransferenciaEclesiastica
 import { PainelPulpitoCulto } from './PainelPulpitoCulto';
 import { GestaoVisitasPastorais } from './GestaoVisitasPastorais';
 import { TermoCautelaManager } from './TermoCautelaPatrimonio';
+import { getActiveCategoryNames } from '../data/categoriasData';
 
 import {
   ChurchContext, CachedImage, callGeminiAI, resizeImageAndCompress,
@@ -823,31 +824,16 @@ const ModulePortalPastor = () => {
                                 <label className="block text-xs font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider mb-1.5">Categoria</label>
                                 <select
                                     value={pastorFinForm.categoria}
-                                    onChange={e => setPastorFinForm(prev => ({ ...prev, categoria: (e.target.value || "").toUpperCase() }))}
+                                    onChange={e => setPastorFinForm(prev => ({ ...prev, categoria: e.target.value }))}
                                     className="w-full h-11 px-4 rounded-xl border border-slate-200 dark:border-slate-700 focus:border-indigo-500 dark:focus:border-indigo-400 outline-none text-sm font-semibold bg-slate-50/70 dark:bg-slate-800/80 focus:bg-white dark:focus:bg-slate-800 text-slate-900 dark:text-slate-100 transition-all"
                                 >
-                                    {pastorFinForm.tipo === 'entrada' ? (
-                                        <>
-                                            <option value="Dízimo">Dízimo</option>
-                                            <option value="Oferta">Oferta Geral</option>
-                                            <option value="Missões">Oferta de Missões</option>
-                                            <option value="Campanha">Campanha / Envelopes</option>
-                                            <option value="Doações">Doações Extraordinárias</option>
-                                            <option value="Outros">Outras Receitas</option>
-                                        </>
-                                    ) : (
-                                        <>
-                                            <option value="Prebenda Pastoral">Prebenda Pastoral</option>
-                                            <option value="Ajuda de Custo">Ajuda de Custo</option>
-                                            <option value="Aluguel do Templo">Aluguel do Templo</option>
-                                            <option value="Cesta Básica / Ação Social">Ação Social / Assistência</option>
-                                            <option value="Material de Ensino">Material Didático / EBD</option>
-                                            <option value="Eventos e Festividades">Festas / Eventos</option>
-                                            <option value="Luz / Água / Telefone">Utilidades (Luz/Água/Internet)</option>
-                                            <option value="Reforma e Equipamentos">Reforma e Conservação</option>
-                                            <option value="Outros">Outras Despesas</option>
-                                        </>
-                                    )}
+                                    {getActiveCategoryNames(
+                                        db,
+                                        pastorFinForm.tipo === 'entrada' ? 'entrada' : 'saida',
+                                        pastorFinForm.categoria
+                                    ).map((cat) => (
+                                        <option key={cat} value={cat}>{cat}</option>
+                                    ))}
                                 </select>
                             </div>
 

@@ -31,7 +31,7 @@ service cloud.firestore {
     function isAllowedOperationalCollection(col) {
       return col in [
         'usuarios', 'membros', 'congregacoes', 'fornecedores', 'centro_custo',
-        'departamentos', 'loja_produtos', 'loja_pedidos', 'loja_movimentacoes',
+        'categorias', 'departamentos', 'loja_produtos', 'loja_pedidos', 'loja_movimentacoes',
         'loja_transferencias', 'financeiro', 'carnes', 'celulas', 'celulas_relatorios',
         'agenda', 'tarefas', 'ebd_turmas', 'ebd_alunos', 'ebd_licoes', 'ebd_escalas',
         'missoes_missionarios', 'missoes_agencias', 'missoes_colaboradores',

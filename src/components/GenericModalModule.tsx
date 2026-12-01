@@ -43,6 +43,10 @@ import {
 } from '../utils/sharedHelpers';
 import { DEFAULT_PORTAL_PERMISSIONS } from '../constants/portalPermissions';
 import { InteractiveWindow } from './InteractiveWindow';
+import {
+  CATEGORIA_TIPO_OPTIONS,
+  getActiveCategoryNames,
+} from '../data/categoriasData';
 
 interface GenericModalProps {
   isOpen: boolean;
@@ -369,6 +373,15 @@ const getModalMeta = (type: string, isEditing: boolean) => {
         width: 640,
         height: 540,
       };
+    case 'categoria':
+      return {
+        title: isEditing ? 'Editar Categoria' : 'Nova Categoria',
+        subtitle: 'Utilitários • Plano de Categorias do Sistema',
+        icon: FileText,
+        headerBg: 'from-indigo-600 via-slate-700 to-slate-900',
+        width: 660,
+        height: 560,
+      };
     case 'fornecedor':
       return {
         title: isEditing ? 'Editar Fornecedor' : 'Novo Fornecedor',
@@ -511,6 +524,9 @@ export const GenericModal: React.FC<GenericModalProps> = ({
       if (!data.categoria) patch.categoria = 'Som e Áudio';
       if (!data.congregacao_id) patch.congregacao_id = 'sede';
     } else if (modalType === 'fornecedor') {
+      if (!data.status) patch.status = 'Ativo';
+    } else if (modalType === 'categoria') {
+      if (!data.tipo) patch.tipo = 'entrada';
       if (!data.status) patch.status = 'Ativo';
     } else if (modalType === 'missionario') {
       if (!data.status) patch.status = 'No Campo';
@@ -1537,7 +1553,11 @@ export const GenericModal: React.FC<GenericModalProps> = ({
         (modalType === 'missoes_financeiro' && (data.tipo || 'entrada') === 'entrada') ||
         (modalType === 'financeiro' && data.tipo === 'entrada');
 
-      const categories = isEntrada ? CATEGORIAS_ENTRADA : CATEGORIAS_SAIDA;
+      const categories = getActiveCategoryNames(
+        db,
+        isEntrada ? 'entrada' : 'saida',
+        data.categoria
+      );
 
       return (
         <div className="space-y-4">
@@ -2194,7 +2214,7 @@ export const GenericModal: React.FC<GenericModalProps> = ({
               label="Categoria"
               value={data.categoria || 'Culto'}
               onChange={(v: any) => updateField('categoria', v)}
-              options={['Culto', 'Santa Ceia', 'Ensaio', 'Reunião', 'Congresso', 'EBD', 'Célula', 'Evangelismo', 'Outro']}
+              options={getActiveCategoryNames(db, 'agenda', data.categoria)}
               className="!mb-0"
             />
             <FormSelect
@@ -2860,6 +2880,53 @@ export const GenericModal: React.FC<GenericModalProps> = ({
       );
     }
 
+    if (modalType === 'categoria') {
+      return (
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="sm:col-span-2">
+            <FormInput
+              label="Nome da Categoria"
+              required
+              value={data.nome}
+              onChange={(v: any) => updateField('nome', v)}
+              placeholder="Ex: Dízimo, Energia / Água / Internet, Equipamentos de Som"
+              className="!mb-0"
+            />
+          </div>
+          <FormSelect
+            label="Módulo / Tipo de Uso"
+            value={data.tipo || 'entrada'}
+            onChange={(v: any) => updateField('tipo', v)}
+            options={CATEGORIA_TIPO_OPTIONS.map((opt) => ({ value: opt.value, label: opt.label }))}
+            className="!mb-0"
+          />
+          <FormInput
+            label="Código / Plano de Contas (Opcional)"
+            value={data.codigo}
+            onChange={(v: any) => updateField('codigo', v)}
+            placeholder="Ex: 1.05, 2.10"
+            className="!mb-0"
+          />
+          <FormSelect
+            label="Status"
+            value={data.status || 'Ativo'}
+            onChange={(v: any) => updateField('status', v)}
+            options={['Ativo', 'Inativo']}
+            className="!mb-0"
+          />
+          <div className="sm:col-span-2">
+            <FormInput
+              label="Descrição / Finalidade (Opcional)"
+              value={data.descricao}
+              onChange={(v: any) => updateField('descricao', v)}
+              placeholder="Breve orientação sobre quando utilizar esta categoria"
+              className="!mb-0"
+            />
+          </div>
+        </div>
+      );
+    }
+
     if (modalType === 'fornecedor') {
       return (
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -2938,11 +3005,7 @@ export const GenericModal: React.FC<GenericModalProps> = ({
               label="Categoria"
               value={data.categoria}
               onChange={(v: any) => updateField('categoria', v)}
-              options={
-                data.categoria && !CATEGORIAS_PATRIMONIO.includes(data.categoria)
-                  ? [data.categoria, ...CATEGORIAS_PATRIMONIO]
-                  : CATEGORIAS_PATRIMONIO
-              }
+              options={getActiveCategoryNames(db, 'patrimonio', data.categoria)}
               className="!mb-0"
             />
             <FormInput

@@ -1942,7 +1942,7 @@ class ErrorBoundary extends React.Component<any, any> {
 
 // Pure formatters (generatePixPayload, safeRender, safeText) are imported & re-exported from ./utils/appFormatters
 
-const MOCK_DB = { igreja: { nome: "GIPP - GESTÃO DE IGREJA", cnpj: "12.345.678/0001-90", endereco: "Rua das Oliveiras, 123", cidade: "São Paulo", uf: "SP", telefone: "(11) 98765-4321", email: "contato@adnovavida.com.br", site: "www.adnovavida.com.br", dataFundacao: "", pastor: "Pr. João Silva", vicePresidente1: "", vicePresidente2: "", tesoureiro1: "", tesoureiro2: "", secretario1: "", secretario2: "", contador: "", logo: null, chave_pix: "12.345.678/0001-90" }, membros: [], celulas: [], congregacoes: [], fornecedores: [], departamentos: [], centro_custo: [], usuarios: [ { id: 'admin-master', nome: "Administrador Master", usuario: "ADM", senha: "123", nivel: "master", permissoes: [] } ], financeiro: [], carnes: [], ebd: { turmas: [], professores: [], alunos: [], licoes: [] }, missoes: { missionarios: [], agencias: [], colaboradores: [], agenda: [] }, agenda: [], tarefas: [], projetos_midia: [], solicitacoes: [], trash: {}, auditoria: [], visitantes: [], patrimonio: [], emails: [], mural: [], pastor_agenda: [], pastor_mensagens: [], pastor_esbocos: [], pastor_atas: [], pastor_liturgias: [], support_chats: [], orcamentos: [], kids_criancas: [], kids_presencas: [], kids_ocorrencias: [], dp_colaboradores: [], dp_folhas: [], frotas_veiculos: [], frotas_motoristas: [], frotas_despesas: [], frotas_multas: [], secretaria_contatos: [], portal_acessos: [], loja_produtos: [], loja_pedidos: [], loja_movimentacoes: [], loja_transferencias: [] };
+const MOCK_DB = { igreja: { nome: "GIPP - GESTÃO DE IGREJA", cnpj: "12.345.678/0001-90", endereco: "Rua das Oliveiras, 123", cidade: "São Paulo", uf: "SP", telefone: "(11) 98765-4321", email: "contato@adnovavida.com.br", site: "www.adnovavida.com.br", dataFundacao: "", pastor: "Pr. João Silva", vicePresidente1: "", vicePresidente2: "", tesoureiro1: "", tesoureiro2: "", secretario1: "", secretario2: "", contador: "", logo: null, chave_pix: "12.345.678/0001-90" }, membros: [], celulas: [], congregacoes: [], fornecedores: [], departamentos: [], centro_custo: [], categorias: [], usuarios: [ { id: 'admin-master', nome: "Administrador Master", usuario: "ADM", senha: "123", nivel: "master", permissoes: [] } ], financeiro: [], carnes: [], ebd: { turmas: [], professores: [], alunos: [], licoes: [] }, missoes: { missionarios: [], agencias: [], colaboradores: [], agenda: [] }, agenda: [], tarefas: [], projetos_midia: [], solicitacoes: [], trash: {}, auditoria: [], visitantes: [], patrimonio: [], emails: [], mural: [], pastor_agenda: [], pastor_mensagens: [], pastor_esbocos: [], pastor_atas: [], pastor_liturgias: [], support_chats: [], orcamentos: [], kids_criancas: [], kids_presencas: [], kids_ocorrencias: [], dp_colaboradores: [], dp_folhas: [], frotas_veiculos: [], frotas_motoristas: [], frotas_despesas: [], frotas_multas: [], secretaria_contatos: [], portal_acessos: [], loja_produtos: [], loja_pedidos: [], loja_movimentacoes: [], loja_transferencias: [] };
 
 export const ICON_MAP = { Sun, Book, Mic, Flame, BookOpen, Droplets, Globe, Heart, Star, Calendar, Clock, Users, Shield, MapPin, Target, Activity, Music: Mic, Megaphone, Newspaper };
 export const getIcon = (name) => ICON_MAP[name] || Star;
@@ -9930,7 +9930,7 @@ export default function App() {
       
       // [ C ] BLINDAGEM MULTI-TENANT E OTIMIZAÇÃO DE STARTUP
       // Coleções fundamentais sempre carregadas (necessárias para o login, menus e loja virtual em todos os perfis)
-      const baseCollections = ['usuarios', 'membros', 'congregacoes', 'fornecedores', 'centro_custo', 'departamentos', 'loja_produtos', 'loja_pedidos', 'loja_movimentacoes', 'loja_transferencias'];
+      const baseCollections = ['usuarios', 'membros', 'congregacoes', 'fornecedores', 'centro_custo', 'categorias', 'departamentos', 'loja_produtos', 'loja_pedidos', 'loja_movimentacoes', 'loja_transferencias'];
       
       // Coleções transacionais pesadas (só carregam DEPOIS do login)
       const systemCollections = ['financeiro', 'carnes', 'celulas', 'celulas_relatorios', 'agenda', 'tarefas', 'ebd_turmas', 'ebd_alunos', 'ebd_licoes', 'ebd_escalas', 'missoes_missionarios', 'missoes_agencias', 'missoes_colaboradores', 'missoes_agenda', 'projetos_midia', 'solicitacoes', 'auditoria_logs', 'visitantes', 'patrimonio', 'emails', 'mural', 'pastor_agenda', 'pastor_mensagens', 'pastor_esbocos', 'pastor_atas', 'pastor_liturgias', 'support_chats', 'orcamentos', 'push_subscriptions', 'dispositivos_conectados', 'kids_criancas', 'kids_presencas', 'kids_ocorrencias', 'dp_colaboradores', 'dp_folhas', 'frotas_veiculos', 'frotas_motoristas', 'frotas_despesas', 'frotas_multas', 'secretaria_contatos', 'portal_acessos'];
@@ -9957,7 +9957,7 @@ export default function App() {
                   userRolesSync.some((r: string) => portalTesoureiroRolesSync.includes(r));
 
               const portalMemberCollections = [
-                  'usuarios', 'membros', 'congregacoes', 'departamentos',
+                  'usuarios', 'membros', 'congregacoes', 'departamentos', 'categorias',
                   'loja_produtos', 'loja_pedidos', 'loja_movimentacoes', 'loja_transferencias',
                   'financeiro', 'carnes', 'celulas', 'agenda', 'tarefas',
                   'ebd_turmas', 'ebd_alunos', 'ebd_licoes', 'ebd_escalas',
@@ -9973,7 +9973,7 @@ export default function App() {
                   );
               }
               if (isMemberTesoureiro) {
-                  portalMemberCollections.push('fornecedores', 'centro_custo', 'orcamentos');
+                  portalMemberCollections.push('fornecedores', 'centro_custo', 'categorias', 'orcamentos');
               }
 
               collectionsToSync = Array.from(new Set(portalMemberCollections));
@@ -10558,7 +10558,7 @@ export default function App() {
               return;
           }
       }
-      const map = { 'membro': 'membros', 'visitante': 'visitantes', 'celula': 'celulas', 'congregacao': 'congregacoes', 'departamento': 'departamentos', 'ministerio': 'departamentos', 'usuario': 'usuarios', 'agenda': 'agenda', 'tarefa': 'tarefas', 'entrada': 'financeiro', 'saida': 'financeiro', 'gestao_despesa': 'financeiro', 'carne': 'carnes', 'ebd_turma': 'ebd_turmas', 'ebd_aluno': 'ebd_alunos', 'ebd_licao': 'ebd_licoes', 'ebd_escala': 'ebd_escalas', 'missionario': 'missoes_missionarios', 'agencia_missoes': 'missoes_agencias', 'missoes_colaborador': 'missoes_colaboradores', 'missoes_agenda': 'missoes_agenda', 'centro_custo': 'centro_custo', 'fornecedor': 'fornecedores', 'patrimonio': 'patrimonio' };
+      const map = { 'membro': 'membros', 'visitante': 'visitantes', 'celula': 'celulas', 'congregacao': 'congregacoes', 'departamento': 'departamentos', 'ministerio': 'departamentos', 'usuario': 'usuarios', 'agenda': 'agenda', 'tarefa': 'tarefas', 'entrada': 'financeiro', 'saida': 'financeiro', 'gestao_despesa': 'financeiro', 'carne': 'carnes', 'ebd_turma': 'ebd_turmas', 'ebd_aluno': 'ebd_alunos', 'ebd_licao': 'ebd_licoes', 'ebd_escala': 'ebd_escalas', 'missionario': 'missoes_missionarios', 'agencia_missoes': 'missoes_agencias', 'missoes_colaborador': 'missoes_colaboradores', 'missoes_agenda': 'missoes_agenda', 'centro_custo': 'centro_custo', 'categoria': 'categorias', 'fornecedor': 'fornecedores', 'patrimonio': 'patrimonio' };
       const target = map[type] || type + 's';
       setConfirmDialog({ isOpen: true, title: "Lixeira", message: "Mover para lixeira?", onConfirm: async () => { try { await setDoc(doc(dbFirestore, 'artifacts', appId, 'public', 'data', target, id), { deleted: true }, { merge: true }); logAction('EXCLUSÃO_LÓGICA', `Moveu item para a lixeira`, target, id); addToast("Na lixeira.", "success"); } catch (e) { addToast("Erro de permissão ao apagar.", "error"); } } }); 
   };
@@ -10690,6 +10690,7 @@ export default function App() {
     { key: 'projetos_midia', label: 'Projetos de Comunicação & Mídia' },
     { key: 'fornecedores', label: 'Fornecedores & Contatos Comerciais' },
     { key: 'centro_custo', label: 'Centros de Custo Financeiros' },
+    { key: 'categorias', label: 'Categorias Financeiras & do Sistema' },
     { key: 'patrimonio', label: 'Patrimônio & Ativos da Igreja' },
     { key: 'financeiro', label: 'Fluxo de Caixa (Entradas & Saídas)' },
     { key: 'carnes', label: 'Carnês de Dizimistas & Campanhas' },
@@ -11078,7 +11079,7 @@ export default function App() {
     try {
         const resolvedModalType = modalType === 'financeiro' ? (formData.tipo || 'saida') : modalType;
         let colName = resolvedModalType;
-        const map = { 'membro': 'membros', 'visitante': 'visitantes', 'celula': 'celulas', 'celula_relatorio': 'celulas_relatorios', 'congregacao': 'congregacoes', 'departamento': 'departamentos', 'usuario': 'usuarios', 'agenda': 'agenda', 'tarefa': 'tarefas', 'entrada': 'financeiro', 'saida': 'financeiro', 'gestao_despesa': 'financeiro', 'carne': 'carnes', 'ebd_turma': 'ebd_turmas', 'ebd_aluno': 'ebd_alunos', 'ebd_licao': 'ebd_licoes', 'ebd_escala': 'ebd_escalas', 'missionario': 'missoes_missionarios', 'agencia_missoes': 'missoes_agencias', 'missoes_colaborador': 'missoes_colaboradores', 'missoes_financeiro': 'financeiro', 'missoes_agenda': 'missoes_agenda', 'fin_entrada_novo': 'financeiro', 'fin_saida_novo': 'financeiro', 'ministerio': 'departamentos', 'ministerio_membro': 'departamentos', 'ministerio_evento': 'departamentos', 'carne_novo': 'carnes', 'centro_custo': 'centro_custo', 'fornecedor': 'fornecedores', 'patrimonio': 'patrimonio' };
+        const map = { 'membro': 'membros', 'visitante': 'visitantes', 'celula': 'celulas', 'celula_relatorio': 'celulas_relatorios', 'congregacao': 'congregacoes', 'departamento': 'departamentos', 'usuario': 'usuarios', 'agenda': 'agenda', 'tarefa': 'tarefas', 'entrada': 'financeiro', 'saida': 'financeiro', 'gestao_despesa': 'financeiro', 'carne': 'carnes', 'ebd_turma': 'ebd_turmas', 'ebd_aluno': 'ebd_alunos', 'ebd_licao': 'ebd_licoes', 'ebd_escala': 'ebd_escalas', 'missionario': 'missoes_missionarios', 'agencia_missoes': 'missoes_agencias', 'missoes_colaborador': 'missoes_colaboradores', 'missoes_financeiro': 'financeiro', 'missoes_agenda': 'missoes_agenda', 'fin_entrada_novo': 'financeiro', 'fin_saida_novo': 'financeiro', 'ministerio': 'departamentos', 'ministerio_membro': 'departamentos', 'ministerio_evento': 'departamentos', 'carne_novo': 'carnes', 'centro_custo': 'centro_custo', 'categoria': 'categorias', 'fornecedor': 'fornecedores', 'patrimonio': 'patrimonio' };
         colName = map[resolvedModalType] || resolvedModalType + 's';
         
         let processedData = { ...formData };
@@ -11178,6 +11179,24 @@ export default function App() {
                     );
                     if (duplicatedCC) {
                         addToast(`Erro: Já existe um centro de custo ativo chamado "${processedData.nome}"!`, "error");
+                        return;
+                    }
+                }
+            }
+
+            // 6. Evitar categorias repetidas no mesmo módulo/tipo
+            if (resolvedModalType === 'categoria') {
+                if (processedData.nome) {
+                    const lowercaseNome = processedData.nome.trim().toLowerCase();
+                    const targetTipo = processedData.tipo || 'entrada';
+                    const duplicatedCat = currentList.find(item =>
+                        item.id !== (editingItem?.id) &&
+                        !item.deleted &&
+                        (item.tipo || 'entrada') === targetTipo &&
+                        item.nome?.trim().toLowerCase() === lowercaseNome
+                    );
+                    if (duplicatedCat) {
+                        addToast(`Erro: Já existe uma categoria "${processedData.nome}" cadastrada neste módulo!`, "error");
                         return;
                     }
                 }

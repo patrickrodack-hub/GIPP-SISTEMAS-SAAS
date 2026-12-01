@@ -62,6 +62,7 @@ const DATABASE_SECTIONS = [
   { key: 'projetos_midia', label: 'Projetos de Comunicação & Mídia' },
   { key: 'fornecedores', label: 'Fornecedores & Contatos Comerciais' },
   { key: 'centro_custo', label: 'Centros de Custo Financeiros' },
+  { key: 'categorias', label: 'Categorias Financeiras & do Sistema' },
   { key: 'patrimonio', label: 'Patrimônio & Ativos da Igreja' },
   { key: 'financeiro', label: 'Fluxo de Caixa (Entradas & Saídas)' },
   { key: 'carnes', label: 'Carnês de Dizimistas & Campanhas' },

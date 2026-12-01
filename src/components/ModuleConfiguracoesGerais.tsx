@@ -658,7 +658,7 @@ const ModuleConfiguracoesGerais = () => {
                         docsToWrite.push({ collection: 'settings', id: 'config', data: targetData.igreja });
                     }
                     
-                    const simpleCollections = ['membros', 'celulas', 'celulas_relatorios', 'congregacoes', 'fornecedores', 'departamentos', 'usuarios', 'agenda', 'tarefas', 'financeiro', 'carnes', 'centro_custo', 'projetos_midia', 'solicitacoes', 'patrimonio', 'visitantes', 'emails', 'mural', 'orcamentos'];
+                    const simpleCollections = ['membros', 'celulas', 'celulas_relatorios', 'congregacoes', 'fornecedores', 'departamentos', 'usuarios', 'agenda', 'tarefas', 'financeiro', 'carnes', 'centro_custo', 'categorias', 'projetos_midia', 'solicitacoes', 'patrimonio', 'visitantes', 'emails', 'mural', 'orcamentos'];
                     simpleCollections.forEach(col => {
                         if (targetData[col]) {
                             targetData[col].forEach((item: any) => {

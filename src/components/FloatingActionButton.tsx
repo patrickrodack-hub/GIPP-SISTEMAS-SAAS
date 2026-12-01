@@ -32,6 +32,7 @@ import {
   Search
 } from 'lucide-react';
 import { ChurchContext } from '../context/ChurchContext';
+import { getActiveCategoryNames } from '../data/categoriasData';
 
 export interface ShortcutItem {
   id: string;
@@ -822,7 +823,16 @@ export function FloatingActionButton() {
                       <label className="block text-[11px] font-bold text-slate-300 uppercase tracking-[0.08em] mb-1.5">Tipo *</label>
                       <select
                         value={finForm.tipo}
-                        onChange={e => setFinForm({ ...finForm, tipo: e.target.value })}
+                        onChange={e => {
+                          const nextTipo = e.target.value;
+                          const isSaida = nextTipo.toLowerCase().startsWith('sa');
+                          const nextCats = getActiveCategoryNames(db, isSaida ? 'saida' : 'entrada');
+                          setFinForm({
+                            ...finForm,
+                            tipo: nextTipo,
+                            categoria: nextCats[0] || finForm.categoria
+                          });
+                        }}
                         className="w-full px-3 py-2.5 bg-slate-950/70 border border-slate-700/90 rounded-xl text-white text-sm font-medium focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/15 outline-none transition-all"
                       >
                         <option value="Entrada">Entrada (Receita)</option>
@@ -851,13 +861,15 @@ export function FloatingActionButton() {
                         onChange={e => setFinForm({ ...finForm, categoria: e.target.value })}
                         className="w-full px-3 py-2.5 bg-slate-950/70 border border-slate-700/90 rounded-xl text-white text-sm font-medium focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/15 outline-none transition-all"
                       >
-                        <option value="Dízimo">Dízimo</option>
-                        <option value="Oferta">Oferta de Culto</option>
-                        <option value="Oferta de Missões">Oferta de Missões</option>
-                        <option value="Construção / Reforma">Construção / Reforma</option>
-                        <option value="Energia / Água / Net">Energia / Água / Net</option>
-                        <option value="Manutenção">Manutenção Geral</option>
-                        <option value="Outros">Outros</option>
+                        {getActiveCategoryNames(
+                          db,
+                          (finForm.tipo || '').toLowerCase().startsWith('sa') ? 'saida' : 'entrada',
+                          finForm.categoria
+                        ).map((cat) => (
+                          <option key={cat} value={cat}>
+                            {cat}
+                          </option>
+                        ))}
                       </select>
                     </div>
                     <div>
