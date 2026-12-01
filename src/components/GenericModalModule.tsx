@@ -1621,16 +1621,18 @@ export const GenericModal: React.FC<GenericModalProps> = ({
                 className="!mb-0"
               />
             )}
-            <FormSelect
-              label="Status"
-              value={data.status || (isEntrada ? 'pago' : 'pendente')}
-              onChange={(v: any) => updateField('status', v)}
-              options={[
-                { value: 'pago', label: 'Pago / Recebido' },
-                { value: 'pendente', label: 'Pendente' },
-              ]}
-              className="!mb-0"
-            />
+            {!isEntrada && (
+              <FormSelect
+                label="Status"
+                value={data.status || 'pendente'}
+                onChange={(v: any) => updateField('status', v)}
+                options={[
+                  { value: 'pago', label: 'Pago / Recebido' },
+                  { value: 'pendente', label: 'Pendente' },
+                ]}
+                className="!mb-0"
+              />
+            )}
             <FormSelect
               label="Forma de Pagamento"
               value={data.forma_pagamento || 'PIX'}
@@ -1658,13 +1660,15 @@ export const GenericModal: React.FC<GenericModalProps> = ({
                 className="!mb-0"
               />
             )}
-            <FormSelect
-              label="Centro de Custo"
-              value={data.centro_custo_id}
-              onChange={(v: any) => updateField('centro_custo_id', v)}
-              options={centroCustoOptions}
-              className="!mb-0"
-            />
+            {!isEntrada && (
+              <FormSelect
+                label="Centro de Custo"
+                value={data.centro_custo_id}
+                onChange={(v: any) => updateField('centro_custo_id', v)}
+                options={centroCustoOptions}
+                className="!mb-0"
+              />
+            )}
             <FormSelect
               label="Congregação / Filial"
               value={data.congregacao_id || 'sede'}

@@ -442,6 +442,8 @@ const ModulePortalPastor = () => {
             const dataAtual = new Date().toISOString().split('T')[0];
             const chosenMember = (db.membros || []).find(m => m.id === pastorFinForm.membro_id);
             
+            const resolvedStatus = pastorFinForm.tipo === 'entrada' ? 'pago' : (pastorFinForm.status || 'pendente').toLowerCase();
+
             const novoItem: any = {
                 tipo: pastorFinForm.tipo,
                 valor: parseFloat(pastorFinForm.valor),
@@ -449,7 +451,7 @@ const ModulePortalPastor = () => {
                 descricao: pastorFinForm.descricao.trim(),
                 data_competencia: pastorFinForm.data_competencia || dataAtual,
                 forma_pagamento: pastorFinForm.forma_pagamento,
-                status: pastorFinForm.status,
+                status: resolvedStatus,
                 conciliado: false,
                 congregacao_id: pastorFinForm.congregacao_id || user.congregacao_id || 'sede',
                 created_at: new Date().toISOString()
@@ -465,7 +467,7 @@ const ModulePortalPastor = () => {
             }
 
             // Se o status for pago, define data_pagamento
-            if (pastorFinForm.status === 'pago') {
+            if (resolvedStatus === 'pago') {
                 novoItem.data_pagamento = pastorFinForm.data_competencia || dataAtual;
             } else {
                 novoItem.data_vencimento = pastorFinForm.data_competencia || dataAtual;
@@ -868,7 +870,7 @@ const ModulePortalPastor = () => {
                                 </select>
                             </div>
 
-                            <div className="grid grid-cols-2 gap-3">
+                            <div className={`grid gap-3 ${pastorFinForm.tipo === 'entrada' ? 'grid-cols-1' : 'grid-cols-2'}`}>
                                 <div>
                                     <label className="block text-xs font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider mb-1.5">Competência</label>
                                     <input
@@ -883,17 +885,19 @@ const ModulePortalPastor = () => {
                                     />
                                 </div>
 
-                                <div>
-                                    <label className="block text-xs font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider mb-1.5">Status</label>
-                                    <select
-                                        value={pastorFinForm.status}
-                                        onChange={e => setPastorFinForm(prev => ({ ...prev, status: (e.target.value || "").toUpperCase() }))}
-                                        className="w-full h-11 px-3 rounded-xl border border-slate-200 dark:border-slate-700 focus:border-indigo-500 dark:focus:border-indigo-400 outline-none text-xs font-semibold bg-slate-50/70 dark:bg-slate-800/80 focus:bg-white dark:focus:bg-slate-800 text-slate-900 dark:text-slate-100 transition-all"
-                                    >
-                                        <option value="pago">Liquidado (Efetuado)</option>
-                                        <option value="pendente">Pendente / Agendado</option>
-                                    </select>
-                                </div>
+                                {pastorFinForm.tipo !== 'entrada' && (
+                                    <div>
+                                        <label className="block text-xs font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider mb-1.5">Status</label>
+                                        <select
+                                            value={pastorFinForm.status}
+                                            onChange={e => setPastorFinForm(prev => ({ ...prev, status: e.target.value }))}
+                                            className="w-full h-11 px-3 rounded-xl border border-slate-200 dark:border-slate-700 focus:border-indigo-500 dark:focus:border-indigo-400 outline-none text-xs font-semibold bg-slate-50/70 dark:bg-slate-800/80 focus:bg-white dark:focus:bg-slate-800 text-slate-900 dark:text-slate-100 transition-all"
+                                        >
+                                            <option value="pago">Liquidado (Efetuado)</option>
+                                            <option value="pendente">Pendente / Agendado</option>
+                                        </select>
+                                    </div>
+                                )}
                             </div>
 
                             <button

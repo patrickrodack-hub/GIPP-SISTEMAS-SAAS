@@ -1,4 +1,4 @@
-import React, { useState, useContext, useMemo } from 'react';
+import React, { useState, useContext, useMemo, useEffect } from 'react';
 import {
   Settings,
   Plus,
@@ -47,10 +47,9 @@ const ModuleUtilitarios = () => {
 
   const [tab, setTab] = useState<number>(1);
 
-  // Estado do formulário e filtros de Categorias
+  // Estado do formulário de criação, modal de edição e filtros de Categorias
   const [catTipoFilter, setCatTipoFilter] = useState<'todas' | CategoriaTipo>('todas');
   const [catSearch, setCatSearch] = useState<string>('');
-  const [editingCategoria, setEditingCategoria] = useState<CategoriaItem | null>(null);
   const [catForm, setCatForm] = useState<{
     nome: string;
     tipo: CategoriaTipo;
@@ -64,8 +63,34 @@ const ModuleUtilitarios = () => {
     descricao: '',
     status: 'Ativo',
   });
+  const [editingCategoria, setEditingCategoria] = useState<CategoriaItem | null>(null);
+  const [editCatForm, setEditCatForm] = useState<{
+    nome: string;
+    tipo: CategoriaTipo;
+    codigo: string;
+    descricao: string;
+    status: 'Ativo' | 'Inativo';
+  }>({
+    nome: '',
+    tipo: 'entrada',
+    codigo: '',
+    descricao: '',
+    status: 'Ativo',
+  });
   const [savingCategoria, setSavingCategoria] = useState<boolean>(false);
+  const [savingEditCategoria, setSavingEditCategoria] = useState<boolean>(false);
   const [syncingDefaults, setSyncingDefaults] = useState<boolean>(false);
+
+  useEffect(() => {
+    if (!editingCategoria) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && !savingEditCategoria) {
+        setEditingCategoria(null);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [editingCategoria, savingEditCategoria]);
 
   // Processamento de dados: balanço de entradas e saídas de cada centro de custo
   const ccData = useMemo(() => {
@@ -126,7 +151,6 @@ const ModuleUtilitarios = () => {
   }, [categoriasUnificadas, catTipoFilter, catSearch]);
 
   const resetCatForm = () => {
-    setEditingCategoria(null);
     setCatForm({
       nome: '',
       tipo: catTipoFilter === 'todas' ? 'entrada' : catTipoFilter,
@@ -136,15 +160,20 @@ const ModuleUtilitarios = () => {
     });
   };
 
-  const handleEditCategoria = (item: CategoriaItem) => {
+  const handleOpenEditCategoria = (item: CategoriaItem) => {
     setEditingCategoria(item);
-    setCatForm({
+    setEditCatForm({
       nome: item.nome,
       tipo: item.tipo,
       codigo: item.codigo || '',
       descricao: item.descricao || '',
       status: item.status === 'Inativo' ? 'Inativo' : 'Ativo',
     });
+  };
+
+  const handleCloseEditCategoria = () => {
+    if (savingEditCategoria) return;
+    setEditingCategoria(null);
   };
 
   const handleSaveCategoria = async (e: React.FormEvent) => {
@@ -160,10 +189,9 @@ const ModuleUtilitarios = () => {
     }
 
     const targetKey = normalizeCategoryKey(catForm.tipo, nomeLimpo);
-    const duplicada = categoriasUnificadas.find((c) => {
-      if (editingCategoria && c.id === editingCategoria.id) return false;
-      return normalizeCategoryKey(c.tipo, c.nome) === targetKey;
-    });
+    const duplicada = categoriasUnificadas.find(
+      (c) => normalizeCategoryKey(c.tipo, c.nome) === targetKey
+    );
 
     if (duplicada) {
       addToast(
@@ -175,10 +203,8 @@ const ModuleUtilitarios = () => {
 
     setSavingCategoria(true);
     try {
-      const isExistingPersisted = Boolean(editingCategoria?.persistida && editingCategoria?.id);
-      const docId = isExistingPersisted
-        ? editingCategoria!.id
-        : `cat_${catForm.tipo}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+      const docId = `cat_${catForm.tipo}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+      const nowIso = new Date().toISOString();
 
       const payload = {
         id: docId,
@@ -187,10 +213,10 @@ const ModuleUtilitarios = () => {
         codigo: catForm.codigo.trim(),
         descricao: catForm.descricao.trim(),
         status: catForm.status,
-        padrao: Boolean(editingCategoria?.padrao),
+        padrao: false,
         deleted: false,
-        updated_at: new Date().toISOString(),
-        ...(isExistingPersisted ? {} : { created_at: new Date().toISOString() }),
+        created_at: nowIso,
+        updated_at: nowIso,
       };
 
       await setDoc(
@@ -201,17 +227,15 @@ const ModuleUtilitarios = () => {
 
       if (logAction) {
         logAction(
-          isExistingPersisted ? 'EDICAO_CATEGORIA' : 'CADASTRO_CATEGORIA',
-          `${isExistingPersisted ? 'Atualizou' : 'Cadastrou'} categoria "${nomeLimpo}" (${CATEGORIA_TIPO_LABELS[catForm.tipo]})`,
+          'CADASTRO_CATEGORIA',
+          `Cadastrou categoria "${nomeLimpo}" (${CATEGORIA_TIPO_LABELS[catForm.tipo]})`,
           'categorias',
           docId
         );
       }
 
       addToast(
-        isExistingPersisted
-          ? `Categoria "${nomeLimpo}" atualizada e vinculada ao sistema!`
-          : `Categoria "${nomeLimpo}" cadastrada e já disponível nos lançamentos!`,
+        `Categoria "${nomeLimpo}" cadastrada e já disponível nos lançamentos!`,
         'success'
       );
       resetCatForm();
@@ -220,6 +244,84 @@ const ModuleUtilitarios = () => {
       addToast(`Erro ao salvar categoria: ${err?.message || 'verifique a conexão.'}`, 'error');
     } finally {
       setSavingCategoria(false);
+    }
+  };
+
+  const handleSaveEditCategoria = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!editingCategoria) return;
+
+    const nomeLimpo = editCatForm.nome.trim();
+    if (!nomeLimpo) {
+      addToast('Informe o nome da categoria.', 'warning');
+      return;
+    }
+    if (!authUser || !dbFirestore || !appId) {
+      addToast('Aguarde a conexão com o banco de dados para salvar.', 'warning');
+      return;
+    }
+
+    const targetKey = normalizeCategoryKey(editCatForm.tipo, nomeLimpo);
+    const duplicada = categoriasUnificadas.find((c) => {
+      if (c.id === editingCategoria.id) return false;
+      return normalizeCategoryKey(c.tipo, c.nome) === targetKey;
+    });
+
+    if (duplicada) {
+      addToast(
+        `Já existe a categoria "${duplicada.nome}" em ${CATEGORIA_TIPO_LABELS[editCatForm.tipo]}.`,
+        'error'
+      );
+      return;
+    }
+
+    setSavingEditCategoria(true);
+    try {
+      const isExistingPersisted = Boolean(editingCategoria.persistida && editingCategoria.id);
+      const docId = isExistingPersisted
+        ? editingCategoria.id
+        : `cat_${editCatForm.tipo}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+      const nowIso = new Date().toISOString();
+
+      const payload: Record<string, any> = {
+        id: docId,
+        nome: nomeLimpo,
+        tipo: editCatForm.tipo,
+        codigo: editCatForm.codigo.trim(),
+        descricao: editCatForm.descricao.trim(),
+        status: editCatForm.status,
+        padrao: Boolean(editingCategoria.padrao),
+        deleted: false,
+        updated_at: nowIso,
+      };
+
+      if (!isExistingPersisted) {
+        payload.created_at = nowIso;
+        payload.origem_key = normalizeCategoryKey(editingCategoria.tipo, editingCategoria.nome);
+      }
+
+      await setDoc(
+        doc(dbFirestore, 'artifacts', appId, 'public', 'data', 'categorias', docId),
+        payload,
+        { merge: true }
+      );
+
+      if (logAction) {
+        logAction(
+          'EDICAO_CATEGORIA',
+          `Atualizou categoria "${nomeLimpo}" (${CATEGORIA_TIPO_LABELS[editCatForm.tipo]})`,
+          'categorias',
+          docId
+        );
+      }
+
+      addToast(`Categoria "${nomeLimpo}" atualizada e vinculada ao sistema!`, 'success');
+      setEditingCategoria(null);
+    } catch (err: any) {
+      console.error('Erro ao atualizar categoria:', err);
+      addToast(`Erro ao atualizar categoria: ${err?.message || 'verifique a conexão.'}`, 'error');
+    } finally {
+      setSavingEditCategoria(false);
     }
   };
 
@@ -502,9 +604,7 @@ const ModuleUtilitarios = () => {
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100 dark:border-slate-800">
                 <div>
                   <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">
-                    {editingCategoria
-                      ? `Editando Categoria: ${editingCategoria.nome}`
-                      : 'Cadastro de Categorias do Sistema'}
+                    Cadastro de Categorias do Sistema
                   </h3>
                   <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                     As categorias ativas ficam disponíveis imediatamente nos formulários de Entradas, Saídas, Patrimônio, Agenda, Atalho Rápido e Portal do Pastor.
@@ -616,25 +716,11 @@ const ModuleUtilitarios = () => {
                   >
                     {savingCategoria ? (
                       <Loader2 size={15} className="animate-spin" />
-                    ) : editingCategoria ? (
-                      <Save size={15} />
                     ) : (
                       <Plus size={15} />
                     )}
-                    {editingCategoria ? 'Salvar Alterações' : 'Cadastrar Categoria'}
+                    Cadastrar Categoria
                   </button>
-
-                  {editingCategoria && (
-                    <button
-                      type="button"
-                      onClick={resetCatForm}
-                      className="h-10 px-3 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-xs rounded-xl flex items-center justify-center gap-1 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-                      title="Cancelar edição"
-                    >
-                      <X size={15} />
-                      Cancelar
-                    </button>
-                  )}
                 </div>
               </div>
             </form>
@@ -784,11 +870,12 @@ const ModuleUtilitarios = () => {
                               <div className="flex items-center justify-end gap-1.5">
                                 <button
                                   type="button"
-                                  onClick={() => handleEditCategoria(item)}
-                                  className="p-2 text-indigo-700 dark:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 transition-colors cursor-pointer"
+                                  onClick={() => handleOpenEditCategoria(item)}
+                                  className="px-2.5 py-1.5 text-indigo-700 dark:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 transition-colors cursor-pointer flex items-center gap-1.5 text-xs font-semibold"
                                   title="Editar categoria"
                                 >
-                                  <Edit size={14} />
+                                  <Edit size={13} />
+                                  Editar
                                 </button>
                                 <button
                                   type="button"
@@ -834,6 +921,155 @@ const ModuleUtilitarios = () => {
           </div>
         )}
       </div>
+
+      {/* Modal de Edição da Categoria Selecionada */}
+      {editingCategoria && (
+        <div
+          className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-[2px] flex items-center justify-center p-4"
+          onClick={handleCloseEditCategoria}
+        >
+          <div
+            className="w-full max-w-xl bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden animate-entrance"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between gap-3 px-6 py-4 border-b border-slate-100 dark:border-slate-800">
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 border border-indigo-100 dark:border-indigo-500/20 flex items-center justify-center shrink-0">
+                  <Edit size={18} />
+                </div>
+                <div className="min-w-0">
+                  <h3 className="text-base font-bold text-slate-900 dark:text-slate-100 truncate">
+                    Editar Categoria
+                  </h3>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 truncate tabular-nums">
+                    {editingCategoria.nome}
+                    {(editingCategoria.usoCount || 0) > 0
+                      ? ` · ${editingCategoria.usoCount} ${editingCategoria.usoCount === 1 ? 'registro no banco' : 'registros no banco'}`
+                      : ' · Sem lançamentos vinculados ainda'}
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={handleCloseEditCategoria}
+                disabled={savingEditCategoria}
+                className="p-2 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer disabled:opacity-50"
+                title="Fechar"
+              >
+                <X size={18} />
+              </button>
+            </div>
+
+            <form onSubmit={handleSaveEditCategoria} className="p-6 space-y-4">
+              <div className="grid grid-cols-1 sm:grid-cols-12 gap-4">
+                <div className="sm:col-span-8">
+                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                    Nome da Categoria <span className="text-rose-500">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    autoFocus
+                    value={editCatForm.nome}
+                    onChange={(e) => setEditCatForm((prev) => ({ ...prev, nome: e.target.value }))}
+                    placeholder="Nome da categoria"
+                    className="w-full h-10 px-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-sm font-medium text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:bg-white dark:focus:bg-slate-800 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-colors"
+                  />
+                </div>
+
+                <div className="sm:col-span-4">
+                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                    Código (Opcional)
+                  </label>
+                  <input
+                    type="text"
+                    value={editCatForm.codigo}
+                    onChange={(e) => setEditCatForm((prev) => ({ ...prev, codigo: e.target.value }))}
+                    placeholder="Ex: 1.01"
+                    className="w-full h-10 px-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-sm font-mono tabular-nums text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:bg-white dark:focus:bg-slate-800 focus:border-indigo-500 transition-colors"
+                  />
+                </div>
+
+                <div className="sm:col-span-6">
+                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                    Módulo / Tipo <span className="text-rose-500">*</span>
+                  </label>
+                  <select
+                    value={editCatForm.tipo}
+                    onChange={(e) =>
+                      setEditCatForm((prev) => ({ ...prev, tipo: e.target.value as CategoriaTipo }))
+                    }
+                    className="w-full h-10 px-3 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-sm font-medium text-slate-900 dark:text-slate-100 focus:outline-none focus:bg-white dark:focus:bg-slate-800 focus:border-indigo-500 cursor-pointer"
+                  >
+                    {CATEGORIA_TIPO_OPTIONS.map((opt) => (
+                      <option key={opt.value} value={opt.value}>
+                        {opt.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className="sm:col-span-6">
+                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                    Status
+                  </label>
+                  <select
+                    value={editCatForm.status}
+                    onChange={(e) =>
+                      setEditCatForm((prev) => ({
+                        ...prev,
+                        status: e.target.value === 'Inativo' ? 'Inativo' : 'Ativo',
+                      }))
+                    }
+                    className="w-full h-10 px-3 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-sm font-medium text-slate-900 dark:text-slate-100 focus:outline-none focus:bg-white dark:focus:bg-slate-800 focus:border-indigo-500 cursor-pointer"
+                  >
+                    <option value="Ativo">Ativo (Visível nos formulários)</option>
+                    <option value="Inativo">Inativo (Oculto para novos lançamentos)</option>
+                  </select>
+                </div>
+
+                <div className="sm:col-span-12">
+                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                    Descrição / Finalidade (Opcional)
+                  </label>
+                  <textarea
+                    rows={3}
+                    value={editCatForm.descricao}
+                    onChange={(e) =>
+                      setEditCatForm((prev) => ({ ...prev, descricao: e.target.value }))
+                    }
+                    placeholder="Orientação breve sobre quando utilizar esta categoria nos lançamentos"
+                    className="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:bg-white dark:focus:bg-slate-800 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 resize-none transition-colors"
+                  />
+                </div>
+              </div>
+
+              <div className="flex items-center justify-end gap-2.5 pt-4 border-t border-slate-100 dark:border-slate-800">
+                <button
+                  type="button"
+                  onClick={handleCloseEditCategoria}
+                  disabled={savingEditCategoria}
+                  className="h-10 px-4 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-xs rounded-xl transition-colors cursor-pointer disabled:opacity-50"
+                >
+                  Cancelar
+                </button>
+                <button
+                  type="submit"
+                  disabled={savingEditCategoria}
+                  className="h-10 px-5 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs rounded-xl flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-60"
+                >
+                  {savingEditCategoria ? (
+                    <Loader2 size={15} className="animate-spin" />
+                  ) : (
+                    <Save size={15} />
+                  )}
+                  Salvar Alterações
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

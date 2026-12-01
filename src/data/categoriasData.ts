@@ -209,14 +209,21 @@ export const buildUnifiedCategoriasList = (db: any): CategoriaItem[] => {
         : 'entrada';
     if (!nome) return;
     const key = normalizeCategoryKey(tipo, nome);
-    const existing = byKey.get(key);
+    const origemKey = typeof saved.origem_key === 'string' ? saved.origem_key : '';
+    const existing = byKey.get(key) || (origemKey ? byKey.get(origemKey) : undefined);
+    if (origemKey && origemKey !== key && byKey.has(origemKey)) {
+      const prevEntry = byKey.get(origemKey);
+      if (prevEntry && !prevEntry.persistida) {
+        byKey.delete(origemKey);
+      }
+    }
     const usage = usageMap.get(key);
     byKey.set(key, {
       id: saved.id,
       nome,
       tipo,
-      codigo: saved.codigo || existing?.codigo || '',
-      descricao: saved.descricao || existing?.descricao || '',
+      codigo: saved.codigo !== undefined ? saved.codigo : (existing?.codigo || ''),
+      descricao: saved.descricao !== undefined ? saved.descricao : (existing?.descricao || ''),
       status: saved.status === 'Inativo' ? 'Inativo' : 'Ativo',
       padrao: Boolean(saved.padrao || existing?.padrao),
       persistida: true,
