@@ -10277,7 +10277,12 @@ export default function App() {
                   cleanObject(cleanDb);
 
                   const dataJsonStr = JSON.stringify(cleanDb);
-                  const backupSizeKb = Math.round(dataJsonStr.length / 1024);
+                  const backupBytes = new Blob([dataJsonStr]).size;
+                  const backupSizeKb = Math.round(backupBytes / 1024);
+                  if (backupBytes > 950 * 1024) {
+                      console.warn(`[GIPP Auto-Backup] Base (${backupSizeKb} KB) excede o limite de 1 MB por documento no Firestore. Recomenda-se backup local (.json).`);
+                      return;
+                  }
                   const backupId = 'backup_auto_' + Date.now();
                   const backupTime = now.toISOString();
 

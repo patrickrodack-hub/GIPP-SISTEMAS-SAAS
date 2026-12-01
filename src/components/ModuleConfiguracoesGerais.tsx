@@ -9,7 +9,7 @@ import {
   Headset, Send, MessageSquare, ChevronRight, FileBarChart, Bell, Landmark, MapPin, Building2, User,
   Cpu, HardDrive, Activity, CheckCircle2, XCircle, History
 } from 'lucide-react';
-import { doc, setDoc, updateDoc, collection, getDocs, writeBatch } from 'firebase/firestore';
+import { doc, setDoc, updateDoc, deleteDoc, collection, getDocs, writeBatch } from 'firebase/firestore';
 import { ChurchContext } from '../context/ChurchContext';
 import { playNotificationSound, playMenuSound } from '../utils/sharedHelpers';
 import { validateEmail, validateWhatsApp, formatWhatsApp } from '../utils/validation';
@@ -616,7 +616,16 @@ const ModuleConfiguracoesGerais = () => {
             cleanObject(cleanDb);
 
             const dadosJsonStr = JSON.stringify(cleanDb);
-            const backupSizeKb = Math.round(dadosJsonStr.length / 1024);
+            const backupBytes = new Blob([dadosJsonStr]).size;
+            const backupSizeKb = Math.round(backupBytes / 1024);
+
+            if (backupBytes > 950 * 1024) {
+                addToast(
+                    `Backup (${backupSizeKb} KB) excede o limite de 1 MB por documento na nuvem. Utilize a exportação de Backup Local (.json).`,
+                    "warning"
+                );
+                return;
+            }
 
             const backupDoc = {
                 id: 'backup_manual_' + Date.now(),
@@ -631,12 +640,29 @@ const ModuleConfiguracoesGerais = () => {
             const ref = doc(dbFirestore, 'artifacts', appId, 'public', 'data', 'cloud_backups', backupDoc.id);
             await setDoc(ref, backupDoc);
             
-            addToast("Ponto de restauração em Nuvem criado!", "success");
+            if (backupBytes > 750 * 1024) {
+                addToast(
+                    `Ponto de restauração criado (${backupSizeKb} KB). Atenção: próximo do limite de 1 MB da nuvem; mantenha também backups locais (.json).`,
+                    "warning"
+                );
+            } else {
+                addToast(`Ponto de restauração em Nuvem criado (${backupSizeKb} KB)!`, "success");
+            }
             logAction('SISTEMA', `Criou backup em nuvem (${backupSizeKb} KB)`, 'cloud_backups', backupDoc.id);
             fetchCloudBackups();
-        } catch (err) {
+        } catch (err: any) {
             console.error("Erro ao gravar backup na nuvem:", err);
-            addToast("Falha ao salvar backup na nuvem.", "error");
+            const code = String(err?.code || '');
+            const msg = String(err?.message || '');
+            if (code.includes('permission-denied')) {
+                addToast("Sem permissão para gravar backup na nuvem. Verifique sua sessão ativa.", "error");
+            } else if (code.includes('invalid-argument') || msg.toLowerCase().includes('maximum allowed size') || msg.toLowerCase().includes('exceeds')) {
+                addToast("O backup excedeu o limite de 1 MB do Firestore. Utilize o Backup Local (.json).", "error");
+            } else if (code.includes('unavailable') || msg.toLowerCase().includes('offline') || msg.toLowerCase().includes('network')) {
+                addToast("Sem conexão com o servidor para salvar o backup na nuvem. Tente novamente.", "error");
+            } else {
+                addToast(`Falha ao salvar backup na nuvem: ${msg || 'erro inesperado.'}`, "error");
+            }
         } finally {
             setCreatingCloud(false);
         }
@@ -713,11 +739,12 @@ const ModuleConfiguracoesGerais = () => {
             message: "Deseja mesmo remover perpetuamente este ponto de restauração da nuvem corporativa?",
             onConfirm: async () => {
                 try {
-                    await setDoc(doc(dbFirestore, 'artifacts', appId, 'public', 'data', 'cloud_backups', id), {}, { merge: false });
-                    addToast("Ponto de restauração removido.", "success");
+                    await deleteDoc(doc(dbFirestore, 'artifacts', appId, 'public', 'data', 'cloud_backups', id));
+                    addToast("Ponto de restauração removido da nuvem.", "success");
                     fetchCloudBackups();
-                } catch (err) {
-                    addToast("Erro ao excluir do Firestore.", "error");
+                } catch (err: any) {
+                    console.error("Erro ao excluir backup da nuvem:", err);
+                    addToast(`Erro ao excluir ponto de restauração: ${err?.message || 'verifique a conexão.'}`, "error");
                 }
             }
         });

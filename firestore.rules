@@ -97,6 +97,19 @@ service cloud.firestore {
         && data.keys().size() <= 80;
     }
 
+    function isValidCloudBackupDoc(data) {
+      return data is map
+        && data.keys().hasAll(['id', 'data_criacao', 'dados_json'])
+        && data.keys().size() <= 15
+        && isValidId(data.id)
+        && data.data_criacao is string && data.data_criacao.size() <= 64
+        && data.dados_json is string
+        && (!('responsavel' in data) || (data.responsavel is string && data.responsavel.size() <= 200))
+        && (!('tipo' in data) || data.tipo in ['manual', 'agendado'])
+        && (!('tamanho_kb' in data) || data.tamanho_kb is number)
+        && (!('observacao' in data) || (data.observacao is string && data.observacao.size() <= 500));
+    }
+
     // 1. Registro Mestre SaaS de Igrejas (GIPP_MASTER)
     match /artifacts/GIPP_MASTER/public/data/tenants/{tenantId} {
       allow list: if isSignedIn();
@@ -128,6 +141,18 @@ service cloud.firestore {
                     && isValidId(docId)
                     && isValidAuditLogDoc(request.resource.data);
       allow update, delete: if false;
+    }
+
+    // 3b. Pontos de Restauração em Nuvem (cloud_backups)
+    match /artifacts/{appId}/public/data/cloud_backups/{docId} {
+      allow list: if isSignedIn() && isValidId(appId);
+      allow get: if isSignedIn() && isValidId(appId) && isValidId(docId);
+      allow create, update: if isSignedIn()
+                            && isValidId(appId)
+                            && isValidId(docId)
+                            && isValidCloudBackupDoc(request.resource.data)
+                            && request.resource.data.id == docId;
+      allow delete: if isSignedIn() && isValidId(appId) && isValidId(docId);
     }
 
     // 4. Coleções operacionais permitidas (lista explícita, requer autenticação e validação)
