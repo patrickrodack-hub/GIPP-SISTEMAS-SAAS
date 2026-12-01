@@ -132,18 +132,18 @@ export const ModuleIconCustomizerPanel: React.FC<ModuleIconCustomizerPanelProps>
   };
 
   return (
-    <div className="bg-white dark:bg-slate-900 p-5 md:p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col space-y-5">
+    <div className="w-full min-w-0 bg-white dark:bg-slate-900 p-5 md:p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col space-y-5">
       {/* Cabeçalho */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100 dark:border-slate-800">
-        <div className="flex items-center gap-3">
+        <div className="flex items-start sm:items-center gap-3 min-w-0">
           <div className="p-2 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 shrink-0">
             <Sparkles size={20} />
           </div>
-          <div>
-            <h3 className="text-base md:text-lg font-bold text-slate-900 dark:text-white">
+          <div className="min-w-0">
+            <h3 className="text-base md:text-lg font-bold text-slate-900 dark:text-white leading-snug">
               Personalizar Ícone por Módulo (Catálogo Moderno)
             </h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 leading-relaxed">
               Cada módulo já conta com um ícone moderno alinhado à sua descrição. Clique em qualquer módulo para escolher entre {MODERN_ICON_CATALOG.length} ícones profissionais.
             </p>
           </div>
@@ -161,8 +161,8 @@ export const ModuleIconCustomizerPanel: React.FC<ModuleIconCustomizerPanelProps>
       </div>
 
       {/* Busca e Filtros de Grupo */}
-      <div className="flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
-        <div className="relative flex-1 max-w-md">
+      <div className="flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between min-w-0">
+        <div className="relative flex-1 min-w-0 lg:max-w-md">
           <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
           <input
             type="text"
@@ -173,7 +173,7 @@ export const ModuleIconCustomizerPanel: React.FC<ModuleIconCustomizerPanelProps>
           />
         </div>
 
-        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0">
+        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0 min-w-0">
           {MODULE_GROUPS.map((group) => {
             const isActive = activeGroup === group;
             return (

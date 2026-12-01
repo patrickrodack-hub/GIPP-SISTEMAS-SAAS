@@ -1114,15 +1114,15 @@ const ModuleConfigVisual = () => {
                         </div>
                     </div>
                 </div>
-
-                {/* Seção 5: Personalização Individual de Ícones por Módulo */}
-                <ModuleIconCustomizerPanel
-                    selectedIconPack={selectedIconPack}
-                    customModuleIcons={customModuleIcons}
-                    onUpdateModuleIcon={handleUpdateModuleIcon}
-                    onResetAllIcons={handleResetAllIcons}
-                />
             </div>
+
+            {/* Seção 5: Personalização Individual de Ícones por Módulo */}
+            <ModuleIconCustomizerPanel
+                selectedIconPack={selectedIconPack}
+                customModuleIcons={customModuleIcons}
+                onUpdateModuleIcon={handleUpdateModuleIcon}
+                onResetAllIcons={handleResetAllIcons}
+            />
         </div>
     );
 };
