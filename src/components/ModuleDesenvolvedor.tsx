@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useContext, createContext, useMemo, memo, useRef, isValidElement } from 'react';
+import React, { useState, useEffect, useContext, createContext, useMemo, memo, useRef, isValidElement, Suspense } from 'react';
 import { createPortal } from 'react-dom';
 import jsPDF from 'jspdf';
 import html2canvas from 'html2canvas';
@@ -28,7 +28,7 @@ import {
   LayoutTemplate, MousePointerClick, Baby, HardHat, ShieldCheck, QrCode, UserCircle, Maximize, Minimize,
   Sun, Moon, Package, Flame, Minus, Newspaper, BookOpenText, IdCard, Badge,
   Inbox, Send as SendIcon, Reply, Forward, MoreHorizontal, Key, Headset, Server, Sliders, Instagram, Facebook,
-  Fingerprint, FileSignature, ShieldAlert, CheckCircle2, Scale, ShoppingBag
+  Fingerprint, FileSignature, ShieldAlert, CheckCircle2, Scale, ShoppingBag, Crown
 } from 'lucide-react';
 
 import { 
@@ -50,6 +50,7 @@ import {
 
 import { SAAS_MODULES_LIST, generateSaaSMarketingMessages } from './ModuleDivulgacaoData';
 import { DiagnosticsDashboard } from './DiagnosticsDashboard';
+const SentinelDevPanel = React.lazy(() => import('./SentinelDevPanel'));
 import { PRODUTOS_LOJA_INICIAIS, EXEMPLO_PRODUTO_IDS } from '../data/lojaVirtualData';
 import { 
     parseDeviceUserAgent, 
@@ -58,6 +59,7 @@ import {
     getPersistentDeviceId,
     detectCurrentChannelType
 } from '../lib/deviceAuditService';
+import { PremiumLoginScreen } from './PremiumLoginScreen';
 
 // Exporting component
 const ModuleDesenvolvedor = () => {
@@ -102,6 +104,10 @@ const ModuleDesenvolvedor = () => {
     const [manualNomeInput, setManualNomeInput] = useState('');
     const [isManualModalOpen, setIsManualModalOpen] = useState(false);
     const [isRecheckingCloud, setIsRecheckingCloud] = useState(false);
+    const [togglingLoginPremiumId, setTogglingLoginPremiumId] = useState<string | null>(null);
+    const [previewLoginTenant, setPreviewLoginTenant] = useState<any>(null);
+    const [previewLoginMode, setPreviewLoginMode] = useState<'admin' | 'membro'>('admin');
+    const [previewLoginData, setPreviewLoginData] = useState({ user: '', pass: '' });
 
     // ESTADOS PARA EMISSÃO DE CONTRATO SAAS
     const [contratoModalOpen, setContratoModalOpen] = useState(false);
@@ -1247,6 +1253,115 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
         });
     };
 
+    const handleToggleLoginPremium = async (t: any) => {
+        if (!t?.id) return;
+        const nextPremium = !Boolean(t.login_premium);
+        setTogglingLoginPremiumId(t.id);
+        try {
+            // 1. Atualiza na configuração da própria Igreja (carregada antes do login)
+            await setDoc(
+                doc(dbFirestore, 'artifacts', t.id, 'public', 'data', 'settings', 'config'),
+                { login_premium: nextPremium },
+                { merge: true }
+            );
+
+            // 2. Atualiza no registro Mestre de Tenants (preservando campos obrigatórios)
+            await setDoc(
+                doc(dbFirestore, 'artifacts', 'GIPP_MASTER', 'public', 'data', 'tenants', t.id),
+                {
+                    id: t.id,
+                    nome: t.nome || 'Igreja Cliente',
+                    login_premium: nextPremium
+                },
+                { merge: true }
+            );
+
+            setTenants((prev: any[]) => {
+                const updated = prev.map((item) =>
+                    item.id === t.id ? { ...item, login_premium: nextPremium } : item
+                );
+                try { localStorage.setItem('gipp_saas_tenants_cache', JSON.stringify(updated)); } catch (e) {}
+                return updated;
+            });
+
+            try {
+                localStorage.setItem(`gipp_login_premium_${t.id}`, nextPremium ? '1' : '0');
+            } catch (e) {}
+
+            if (t.id === appId) {
+                setDbState((prev: any) => ({
+                    ...prev,
+                    igreja: { ...prev.igreja, login_premium: nextPremium }
+                }));
+            }
+
+            addToast(
+                nextPremium
+                    ? `Tela de Login Premium ativada para "${t.nome || t.id}"!`
+                    : `"${t.nome || t.id}" retornou para a Tela de Login Padrão.`,
+                'success'
+            );
+        } catch (err) {
+            console.error('Erro ao alterar Tela de Login Premium:', err);
+            addToast('Erro ao atualizar a Tela de Login do cliente.', 'error');
+        } finally {
+            setTogglingLoginPremiumId(null);
+        }
+    };
+
+    const handleGrantPremiumToAvancado = () => {
+        const elegiveis = tenants.filter(
+            (t) => (t.plano || 'avancado').toLowerCase() === 'avancado' && t.licenca_status !== 'bloqueado' && !t.login_premium
+        );
+        if (elegiveis.length === 0) {
+            addToast('Todos os clientes ativos do plano Avançado já possuem a Tela de Login Premium.', 'info');
+            return;
+        }
+        setConfirmDialog({
+            isOpen: true,
+            title: 'Premiar Clientes do Plano Avançado',
+            message: `Deseja ativar a Tela de Login Premium Luxo para ${elegiveis.length} ${elegiveis.length === 1 ? 'cliente ativo' : 'clientes ativos'} do plano Avançado?`,
+            confirmText: 'Ativar Login Premium',
+            cancelText: 'Cancelar',
+            variant: 'info',
+            onConfirm: async () => {
+                try {
+                    for (const t of elegiveis) {
+                        await setDoc(
+                            doc(dbFirestore, 'artifacts', t.id, 'public', 'data', 'settings', 'config'),
+                            { login_premium: true },
+                            { merge: true }
+                        );
+                        await setDoc(
+                            doc(dbFirestore, 'artifacts', 'GIPP_MASTER', 'public', 'data', 'tenants', t.id),
+                            { id: t.id, nome: t.nome || 'Igreja Cliente', login_premium: true },
+                            { merge: true }
+                        );
+                        try { localStorage.setItem(`gipp_login_premium_${t.id}`, '1'); } catch (e) {}
+                    }
+                    const idsSet = new Set(elegiveis.map((x) => x.id));
+                    setTenants((prev: any[]) => {
+                        const updated = prev.map((item) =>
+                            idsSet.has(item.id) ? { ...item, login_premium: true } : item
+                        );
+                        try { localStorage.setItem('gipp_saas_tenants_cache', JSON.stringify(updated)); } catch (e) {}
+                        return updated;
+                    });
+                    if (idsSet.has(appId)) {
+                        setDbState((prev: any) => ({
+                            ...prev,
+                            igreja: { ...prev.igreja, login_premium: true }
+                        }));
+                    }
+                    addToast(`Tela de Login Premium liberada para ${elegiveis.length} cliente(s) Avançado!`, 'success');
+                } catch (err) {
+                    console.error(err);
+                    addToast('Erro ao aplicar Tela de Login Premium em lote.', 'error');
+                }
+            }
+        });
+    };
+
     const handleExecuteDeleteTenant = async () => {
         if (!tenantToDelete) return;
         if (!deleteReason.trim()) {
@@ -1822,6 +1937,7 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
     const menuItems = [
         {id: 'dashboard', label: 'Visão Geral', icon: LayoutDashboard},
         {id: 'clientes', label: 'Clientes & Planos', icon: Users},
+        {id: 'sentinela_dev', label: 'Sentinela DEV 24h', icon: ShieldAlert},
         {id: 'pagamentos', label: 'Controle Financeiro', icon: DollarSign},
         {id: 'planos', label: 'Permissões do Plano', icon: Layers},
         {id: 'dispositivos', label: 'Aparelhos Conectados', icon: Smartphone},
@@ -2122,6 +2238,20 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                     </div>
                 )}
 
+                {/* === ABA: SENTINELA DEV 24H (ENGENHARIA & MULTI-CLIENTE) === */}
+                {tab === 'sentinela_dev' && (
+                    <Suspense
+                        fallback={
+                            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-10 flex items-center justify-center gap-3 text-sm font-semibold text-slate-500">
+                                <Loader2 size={18} className="animate-spin text-indigo-500" />
+                                Carregando Sentinela DEV 24h...
+                            </div>
+                        }
+                    >
+                        <SentinelDevPanel tenants={tenants} />
+                    </Suspense>
+                )}
+
                 {/* === ABA: CLIENTES E PLANOS === */}
                 {tab === 'clientes' && (
                     <div className="space-y-6 animate-fadeIn">
@@ -2190,7 +2320,84 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                             </div>
                         </div>
 
-                        <div className="bg-white dark:bg-slate-900 rounded-3xl shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden">
+                        {/* Painel de Premiação: Tela de Login Premium Luxo */}
+                        <div className="bg-[#0B0F1A] text-white p-5 sm:p-6 rounded-2xl border border-[#D4AF37]/30 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                            <div className="flex items-start gap-3.5 min-w-0">
+                                <div className="w-11 h-11 rounded-xl bg-[#D4AF37]/15 border border-[#D4AF37]/35 text-[#E5C158] flex items-center justify-center shrink-0">
+                                    <Crown size={20} />
+                                </div>
+                                <div className="min-w-0">
+                                    <h4 className="font-bold text-sm sm:text-base text-[#F5E6B8] tracking-tight">
+                                        Tela de Login Premium Luxo — Premiação para Clientes Especiais
+                                    </h4>
+                                    <p className="text-xs text-slate-300 mt-0.5 leading-relaxed">
+                                        Selecione abaixo quais igrejas clientes abrirão o sistema com a tela de login exclusiva em Obsidian &amp; Ouro destacando a logo oficial do GIPP.
+                                    </p>
+                                    <div className="flex flex-wrap items-center gap-3 mt-2 text-xs text-slate-400 tabular-nums">
+                                        <span>
+                                            Premiados:{' '}
+                                            <strong className="text-[#E5C158]">
+                                                {tenants.filter((t) => Boolean(t.login_premium)).length}
+                                            </strong>
+                                        </span>
+                                        <span aria-hidden="true">·</span>
+                                        <span>
+                                            Padrão:{' '}
+                                            <strong className="text-slate-200">
+                                                {tenants.filter((t) => !t.login_premium).length}
+                                            </strong>
+                                        </span>
+                                        <span aria-hidden="true">·</span>
+                                        <span>
+                                            Igreja atual ({appId}):{' '}
+                                            <strong className={db?.igreja?.login_premium ? 'text-[#E5C158]' : 'text-slate-300'}>
+                                                {db?.igreja?.login_premium ? 'Login Premium Ativo' : 'Login Padrão'}
+                                            </strong>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div className="flex flex-wrap items-center gap-2 shrink-0">
+                                <button
+                                    type="button"
+                                    onClick={() =>
+                                        handleToggleLoginPremium({
+                                            id: appId,
+                                            nome: db?.igreja?.nome || appId,
+                                            login_premium: Boolean(db?.igreja?.login_premium)
+                                        })
+                                    }
+                                    disabled={togglingLoginPremiumId === appId}
+                                    className="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-[#D4AF37]/35 text-[#F5E6B8] text-xs font-semibold flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-60"
+                                >
+                                    <Crown size={14} className="text-[#E5C158]" />
+                                    {db?.igreja?.login_premium ? 'Voltar Atual p/ Padrão' : 'Ativar na Igreja Atual'}
+                                </button>
+                                <button
+                                    type="button"
+                                    onClick={handleGrantPremiumToAvancado}
+                                    className="px-3.5 py-2 rounded-xl bg-[#D4AF37] hover:bg-[#C5A028] text-[#080B14] text-xs font-bold flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                                    title="Ativar a Tela de Login Premium para todos os clientes ativos no plano Avançado"
+                                >
+                                    <Award size={14} /> Premiar Plano Avançado
+                                </button>
+                                <button
+                                    type="button"
+                                    onClick={() =>
+                                        setPreviewLoginTenant({
+                                            id: appId,
+                                            nome: db?.igreja?.nome || 'Igreja Cliente Premium'
+                                        })
+                                    }
+                                    className="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white text-xs font-semibold flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                                >
+                                    <Eye size={14} /> Pré-visualizar Tela
+                                </button>
+                            </div>
+                        </div>
+
+                        <div className="bg-white dark:bg-slate-900 rounded-3xl shadow-sm border border-slate-200 dark:border-slate-800 overflow-x-auto">
                             <table className="w-full text-left text-sm">
                                 <thead className="bg-slate-900 text-slate-400 font-bold uppercase text-[10px] tracking-wider">
                                     <tr>
@@ -2198,20 +2405,23 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                                         <th className="p-4">Igreja / Instituição</th>
                                         <th className="p-4">Contato Oficial</th>
                                         <th className="p-4 text-center">Plano (Upgrade)</th>
+                                        <th className="p-4 text-center">Tela de Login</th>
                                         <th className="p-4 text-center">Ações e Acesso ao Banco</th>
                                     </tr>
                                 </thead>
                                 <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                                     {tenants.map(t => {
                                         const isCurrentActive = (appId === t.id);
+                                        const isLoginPremium = Boolean(t.login_premium);
+                                        const isTogglingThis = togglingLoginPremiumId === t.id;
                                         return (
                                             <tr key={t.id} className={`transition-colors ${isCurrentActive ? 'bg-indigo-50/50 dark:bg-indigo-950/40 hover:bg-indigo-50 dark:hover:bg-indigo-950/60' : 'hover:bg-slate-50 dark:hover:bg-slate-800'}`}>
                                                 <td className="p-4 font-mono text-xs">
                                                     <div className="flex items-center gap-2">
                                                         <span className="font-bold text-indigo-700 dark:text-indigo-300">{t.id}</span>
                                                         {isCurrentActive && (
-                                                            <span className="px-2 py-0.5 bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 text-[10px] font-black rounded-full uppercase tracking-wider">
-                                                                Ativa Agora
+                                                            <span className="text-emerald-700 dark:text-emerald-400 text-[11px] font-semibold whitespace-nowrap">
+                                                                · Ativa Agora
                                                             </span>
                                                         )}
                                                     </div>
@@ -2232,48 +2442,80 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                                                         <option value="avancado">Avançado (R$ {valoresAtuais.avancado})</option>
                                                     </select>
                                                 </td>
-                                                <td className="p-4 text-center flex items-center justify-center gap-2">
-                                                    {/* BOTÃO PRIMÁRIO: ACESSAR BANCO DESTA IGREJA */}
-                                                    <button
-                                                        onClick={() => handleSwitchTenant(t.id)}
-                                                        className={`px-3 py-2 rounded-xl text-xs font-black flex items-center gap-1.5 shadow-sm transition-all cursor-pointer active:scale-95 ${
-                                                            isCurrentActive 
-                                                                ? 'bg-emerald-600 text-white hover:bg-emerald-700' 
-                                                                : 'bg-indigo-600 hover:bg-indigo-700 text-white'
-                                                        }`}
-                                                        title="Alternar para o banco de dados desta igreja imediatamente"
-                                                    >
-                                                        <Database size={14}/>
-                                                        {isCurrentActive ? "Banco Conectado" : "Acessar Banco"}
-                                                    </button>
+                                                <td className="p-4 text-center">
+                                                    <div className="inline-flex items-center gap-1.5">
+                                                        <button
+                                                            type="button"
+                                                            onClick={() => handleToggleLoginPremium(t)}
+                                                            disabled={isTogglingThis}
+                                                            className={`px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0 disabled:opacity-60 ${
+                                                                isLoginPremium
+                                                                    ? 'bg-[#0B0F1A] text-[#F5E6B8] border border-[#D4AF37]/50 hover:bg-[#161E31]'
+                                                                    : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-[#D4AF37]/60'
+                                                            }`}
+                                                            title={isLoginPremium ? 'Clique para voltar à Tela de Login Padrão' : 'Premiar este cliente com a Tela de Login Premium Luxo'}
+                                                        >
+                                                            {isTogglingThis ? (
+                                                                <Loader2 size={13} className="animate-spin" />
+                                                            ) : (
+                                                                <Crown size={13} className={isLoginPremium ? 'text-[#E5C158]' : 'text-slate-400'} />
+                                                            )}
+                                                            {isLoginPremium ? 'Premium Luxo' : 'Padrão'}
+                                                        </button>
+                                                        <button
+                                                            type="button"
+                                                            onClick={() => setPreviewLoginTenant(t)}
+                                                            className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500 hover:text-[#9E7A2B] hover:border-[#D4AF37]/60 bg-white dark:bg-slate-800 transition-colors cursor-pointer"
+                                                            title={`Pré-visualizar Tela Premium com o nome de ${t.nome}`}
+                                                        >
+                                                            <Eye size={14} />
+                                                        </button>
+                                                    </div>
+                                                </td>
+                                                <td className="p-4 text-center">
+                                                    <div className="flex items-center justify-center gap-2">
+                                                        {/* BOTÃO PRIMÁRIO: ACESSAR BANCO DESTA IGREJA */}
+                                                        <button
+                                                            onClick={() => handleSwitchTenant(t.id)}
+                                                            className={`px-3 py-2 rounded-xl text-xs font-black flex items-center gap-1.5 shadow-sm transition-all cursor-pointer active:scale-95 whitespace-nowrap shrink-0 ${
+                                                                isCurrentActive 
+                                                                    ? 'bg-emerald-600 text-white hover:bg-emerald-700' 
+                                                                    : 'bg-indigo-600 hover:bg-indigo-700 text-white'
+                                                            }`}
+                                                            title="Alternar para o banco de dados desta igreja imediatamente"
+                                                        >
+                                                            <Database size={14}/>
+                                                            {isCurrentActive ? "Banco Conectado" : "Acessar Banco"}
+                                                        </button>
 
-                                                    <button onClick={() => handleToggleBlockTenant(t)} className={`p-2 rounded-xl text-white transition-colors shadow-sm flex items-center gap-1 text-xs font-bold px-3 ${t.licenca_status === 'bloqueado' ? 'bg-emerald-600 hover:bg-emerald-500' : 'bg-rose-600 hover:bg-rose-500'}`} title={t.licenca_status === 'bloqueado' ? 'Desbloquear Igreja' : 'Bloquear Sistema da Igreja'}>
-                                                        {t.licenca_status === 'bloqueado' ? <><CheckCircle size={14}/> Liberar</> : <><Ban size={14}/> Bloquear</>}
-                                                    </button>
-                                                    <a href={`?id=${t.id}`} target="_blank" className="inline-flex items-center justify-center p-2 bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 text-slate-700 dark:text-slate-200 rounded-xl transition-colors shadow-sm" title="Acessar Painel em Nova Aba">
-                                                        <ExternalLink size={16}/>
-                                                    </a>
-                                                    <button 
-                                                        onClick={() => handleEmitirContrato(t)} 
-                                                        className="p-2 bg-indigo-50 dark:bg-indigo-950/40 hover:bg-indigo-100 dark:hover:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 rounded-xl transition-colors shadow-sm cursor-pointer" 
-                                                        title="Emitir Contrato SaaS da Igreja"
-                                                    >
-                                                        <FileSignature size={16}/>
-                                                    </button>
-                                                    <button 
-                                                        onClick={() => setTenantToDelete(t)} 
-                                                        className="p-2 bg-rose-50 dark:bg-rose-950/40 hover:bg-rose-100 dark:hover:bg-rose-950/60 text-rose-600 dark:text-rose-400 hover:text-rose-800 border border-rose-100 dark:border-rose-800/70 rounded-xl transition-colors shadow-sm cursor-pointer" 
-                                                        title="Excluir Igreja permanentemente"
-                                                    >
-                                                        <Trash2 size={16}/>
-                                                    </button>
+                                                        <button onClick={() => handleToggleBlockTenant(t)} className={`p-2 rounded-xl text-white transition-colors shadow-sm flex items-center gap-1 text-xs font-bold px-3 whitespace-nowrap shrink-0 ${t.licenca_status === 'bloqueado' ? 'bg-emerald-600 hover:bg-emerald-500' : 'bg-rose-600 hover:bg-rose-500'}`} title={t.licenca_status === 'bloqueado' ? 'Desbloquear Igreja' : 'Bloquear Sistema da Igreja'}>
+                                                            {t.licenca_status === 'bloqueado' ? <><CheckCircle size={14}/> Liberar</> : <><Ban size={14}/> Bloquear</>}
+                                                        </button>
+                                                        <a href={`?id=${t.id}`} target="_blank" className="inline-flex items-center justify-center p-2 bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 text-slate-700 dark:text-slate-200 rounded-xl transition-colors shadow-sm" title="Acessar Painel em Nova Aba">
+                                                            <ExternalLink size={16}/>
+                                                        </a>
+                                                        <button 
+                                                            onClick={() => handleEmitirContrato(t)} 
+                                                            className="p-2 bg-indigo-50 dark:bg-indigo-950/40 hover:bg-indigo-100 dark:hover:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 rounded-xl transition-colors shadow-sm cursor-pointer" 
+                                                            title="Emitir Contrato SaaS da Igreja"
+                                                        >
+                                                            <FileSignature size={16}/>
+                                                        </button>
+                                                        <button 
+                                                            onClick={() => setTenantToDelete(t)} 
+                                                            className="p-2 bg-rose-50 dark:bg-rose-950/40 hover:bg-rose-100 dark:hover:bg-rose-950/60 text-rose-600 dark:text-rose-400 hover:text-rose-800 border border-rose-100 dark:border-rose-800/70 rounded-xl transition-colors shadow-sm cursor-pointer" 
+                                                            title="Excluir Igreja permanentemente"
+                                                        >
+                                                            <Trash2 size={16}/>
+                                                        </button>
+                                                    </div>
                                                 </td>
                                             </tr>
                                         );
                                     })}
                                     {tenants.length === 0 && (
                                         <tr>
-                                            <td colSpan="5" className="p-8 text-center text-slate-500 dark:text-slate-400">
+                                            <td colSpan={6} className="p-8 text-center text-slate-500 dark:text-slate-400">
                                                 <div className="flex flex-col items-center justify-center gap-2">
                                                     <Database size={32} className="text-slate-300"/>
                                                     <p className="font-bold text-slate-700 dark:text-slate-200">Nenhuma igreja encontrada na lista local.</p>
@@ -6390,6 +6632,42 @@ Agende uma demonstração gratuita agora mesmo!
                         </div>
                     </div>
                 </div>,
+                document.body
+            )}
+
+            {/* Pré-visualização ao vivo da Tela de Login Premium Luxo */}
+            {previewLoginTenant && createPortal(
+                <PremiumLoginScreen
+                    db={db}
+                    loginVerse={{
+                        text: 'Consagre ao Senhor tudo o que você faz, e os seus planos serão bem-sucedidos.',
+                        ref: 'PROVÉRBIOS 16:3'
+                    }}
+                    systemVersion="14.0.0"
+                    isMobileDevice={false}
+                    loginMode={previewLoginMode}
+                    setLoginMode={setPreviewLoginMode}
+                    isFirstAccess={false}
+                    setIsFirstAccess={() => {}}
+                    firstAccessSuccessData={null}
+                    setFirstAccessSuccessData={() => {}}
+                    firstAccessData={{ nome: '', data_nascimento: '', senha: '', confirmar: '' }}
+                    setFirstAccessData={() => {}}
+                    showFirstAccessDropdown={false}
+                    setShowFirstAccessDropdown={() => {}}
+                    loginData={previewLoginData}
+                    setLoginData={setPreviewLoginData}
+                    showMemberDropdown={false}
+                    setShowMemberDropdown={() => {}}
+                    handleLogin={(e) => e.preventDefault()}
+                    confirmFirstAccess={() => {}}
+                    formatDateLocal={formatDateLocal}
+                    onOpenUpdateModal={() => {}}
+                    onOpenInstallGuide={() => {}}
+                    previewMode
+                    previewChurchName={previewLoginTenant.nome || db?.igreja?.nome || 'Igreja Cliente Premium'}
+                    onClosePreview={() => setPreviewLoginTenant(null)}
+                />,
                 document.body
             )}
         </div>

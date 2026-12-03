@@ -69,7 +69,8 @@ service cloud.firestore {
         && data.keys().hasAll(['id', 'nome'])
         && data.keys().hasOnly([
           'id', 'nome', 'pastor', 'cidade', 'uf', 'telefone',
-          'licenca_status', 'plano', 'ultimo_atualizacao'
+          'licenca_status', 'plano', 'ultimo_atualizacao',
+          'login_premium', 'liberado_por', 'licenca_vencimento'
         ])
         && isValidId(data.id)
         && data.nome is string && data.nome.size() >= 1 && data.nome.size() <= 200
@@ -79,7 +80,10 @@ service cloud.firestore {
         && (!('telefone' in data) || (data.telefone is string && data.telefone.size() <= 40))
         && (!('licenca_status' in data) || data.licenca_status in ['ativo', 'suspenso', 'teste', 'bloqueado', 'inativo'])
         && (!('plano' in data) || (data.plano is string && data.plano.size() <= 40))
-        && (!('ultimo_atualizacao' in data) || (data.ultimo_atualizacao is string && data.ultimo_atualizacao.size() <= 64));
+        && (!('ultimo_atualizacao' in data) || (data.ultimo_atualizacao is string && data.ultimo_atualizacao.size() <= 64))
+        && (!('login_premium' in data) || data.login_premium is bool)
+        && (!('liberado_por' in data) || (data.liberado_por is string && data.liberado_por.size() <= 100))
+        && (!('licenca_vencimento' in data) || (data.licenca_vencimento is string && data.licenca_vencimento.size() <= 32));
     }
 
     function isValidAuditLogDoc(data) {
@@ -110,6 +114,29 @@ service cloud.firestore {
         && (!('observacao' in data) || (data.observacao is string && data.observacao.size() <= 500));
     }
 
+    function isValidSystemIncidentDoc(data) {
+      return data is map
+        && data.keys().hasAll(['id', 'fingerprint', 'category', 'severity', 'message', 'appId'])
+        && data.keys().size() <= 22
+        && isValidId(data.id)
+        && data.fingerprint is string && data.fingerprint.size() >= 1 && data.fingerprint.size() <= 64
+        && data.category in ['runtime', 'promise', 'react_boundary', 'chunk_load', 'firestore', 'performance', 'network']
+        && data.severity in ['critical', 'high', 'medium', 'low']
+        && data.message is string && data.message.size() >= 1 && data.message.size() <= 600
+        && data.appId is string && data.appId.size() >= 1 && data.appId.size() <= 80
+        && (!('stack' in data) || (data.stack is string && data.stack.size() <= 1800))
+        && (!('moduleView' in data) || (data.moduleView is string && data.moduleView.size() <= 100))
+        && (!('fileHint' in data) || (data.fileHint is string && data.fileHint.size() <= 200))
+        && (!('churchName' in data) || (data.churchName is string && data.churchName.size() <= 160))
+        && (!('userRole' in data) || (data.userRole is string && data.userRole.size() <= 60))
+        && (!('systemVersion' in data) || (data.systemVersion is string && data.systemVersion.size() <= 40))
+        && (!('occurrences' in data) || data.occurrences is number)
+        && (!('firstSeen' in data) || (data.firstSeen is string && data.firstSeen.size() <= 64))
+        && (!('lastSeen' in data) || (data.lastSeen is string && data.lastSeen.size() <= 64))
+        && (!('status' in data) || data.status in ['open', 'resolved'])
+        && (!('quickDiagnosis' in data) || (data.quickDiagnosis is string && data.quickDiagnosis.size() <= 600));
+    }
+
     // 1. Registro Mestre SaaS de Igrejas (GIPP_MASTER)
     match /artifacts/GIPP_MASTER/public/data/tenants/{tenantId} {
       allow list: if isSignedIn();
@@ -119,6 +146,17 @@ service cloud.firestore {
                             && isValidTenantDoc(request.resource.data)
                             && request.resource.data.id == tenantId;
       allow delete: if isAdmin() && isValidId(tenantId);
+    }
+
+    // 1b. Sentinela DEV 24h Multi-Cliente (Incidentes sanitizados LGPD)
+    match /artifacts/GIPP_MASTER/public/data/system_incidents/{docId} {
+      allow list: if isSignedIn();
+      allow get: if isSignedIn() && isValidId(docId);
+      allow create, update: if isSignedIn()
+                            && isValidId(docId)
+                            && isValidSystemIncidentDoc(request.resource.data)
+                            && request.resource.data.id == docId;
+      allow delete: if isSignedIn() && isValidId(docId);
     }
 
     // 2. Configurações da Igreja (somente documento 'config', sem exclusão física)

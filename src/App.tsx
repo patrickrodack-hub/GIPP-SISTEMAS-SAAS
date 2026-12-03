@@ -44,6 +44,7 @@ import {
 } from './components/GoogleIcons';
 import { ChurchContext } from './context/ChurchContext';
 export { ChurchContext };
+import { PremiumLoginScreen } from './components/PremiumLoginScreen';
 import { 
   getPersistentDeviceId, 
   resolveClientRealIp, 
@@ -203,6 +204,11 @@ export { generatePixPayload, safeRender, safeText };
 
 import { callGeminiAI } from './services/geminiService';
 export { callGeminiAI };
+import {
+  initSystemSentinel,
+  configureSentinelContext,
+  reportErrorBoundaryCrash,
+} from './services/systemSentinelService';
 
 const fallbackConfig = {
   apiKey: "AIzaSyBFdfMUErNmooLwIosiacr5gRrlrSefdMk",
@@ -1881,8 +1887,9 @@ class SilentOverlayErrorBoundary extends React.Component<{ children: React.React
   static getDerivedStateFromError() {
     return { hasError: true };
   }
-  componentDidCatch(error: any) {
+  componentDidCatch(error: any, errorInfo?: any) {
     console.warn('Overlay opcional indisponível temporariamente:', error);
+    reportErrorBoundaryCrash(error, errorInfo?.componentStack);
   }
   render() {
     if (this.state.hasError) return null;
@@ -1898,6 +1905,7 @@ class ErrorBoundary extends React.Component<any, any> {
   static getDerivedStateFromError(error: any) { return { hasError: true, error }; }
   componentDidCatch(error: any, errorInfo: any) { 
     console.error("ErrorBoundary caught an error", error, errorInfo); 
+    reportErrorBoundaryCrash(error, errorInfo?.componentStack);
     const isDynamicImport = error?.message?.includes('dynamically imported module') ||
                             String(error).includes('dynamically imported module') ||
                             error?.message?.includes('Failed to fetch');
@@ -8628,6 +8636,11 @@ export default function App() {
     });
     return () => unsubscribe();
   }, []);
+
+  // Sentinela DEV 24h: captura passiva (event-driven, zero polling, zero impacto na fluidez)
+  useEffect(() => {
+    initSystemSentinel();
+  }, []);
   const [isSystemBooting, setIsSystemBooting] = useState(false); // NOVO: Controla a animação inicial antes de tudo
   const [isHalted, setIsHalted] = useState(false);
   const [theme, setTheme] = useState(localStorage.getItem('gipp-theme') || 'light');
@@ -8722,6 +8735,18 @@ export default function App() {
 
       return initialDb;
   });
+
+  useEffect(() => {
+    configureSentinelContext({
+      appId,
+      churchName: db?.igreja?.nome || 'Igreja Local',
+      activeView: view,
+      userRole: user?.nivel || user?.tipo || 'visitante',
+      systemVersion: SYSTEM_CURRENT_VERSION,
+      dbFirestore,
+      authReady: Boolean(authUser),
+    });
+  }, [view, user?.nivel, user?.tipo, authUser, db?.igreja?.nome]);
 
   const setDbState = (val: any) => {
       _setDbState((prev: any) => {
@@ -9990,6 +10015,11 @@ export default function App() {
           (docSnap) => {
               if (docSnap.exists()) {
                   const cfgData = docSnap.data() || {};
+                  if (cfgData.login_premium !== undefined) {
+                      try {
+                          localStorage.setItem(`gipp_login_premium_${appId}`, cfgData.login_premium ? '1' : '0');
+                      } catch (e) {}
+                  }
                   setDbState(prev => {
                       const nextIcon = resolveOfficialSystemIcon(cfgData.icone_sistema, prev.igreja?.icone_sistema);
                       const nextName = resolveOfficialSystemName(cfgData.saas_nome_sistema, prev.igreja?.saas_nome_sistema);
@@ -11497,6 +11527,94 @@ export default function App() {
   }
 
   if (!user) { 
+    const isPremiumLoginEnabled =
+      db.igreja?.login_premium !== undefined
+        ? Boolean(db.igreja.login_premium)
+        : (() => {
+            try {
+              return localStorage.getItem(`gipp_login_premium_${appId}`) === '1';
+            } catch {
+              return false;
+            }
+          })();
+
+    const openInstallGuideFromLogin = () => {
+      setInstallStep(1);
+      setInstallDeviceType(null);
+      setInstallMobileOS(null);
+      setIsNotificationConfirmed(false);
+      setShowInstallGuide(true);
+    };
+
+    if (isPremiumLoginEnabled) {
+      return (
+        <ChurchContext.Provider value={ctxValues}>
+          <GlobalStyles />
+          <OsThemeStyles />
+          <ToastContainer toasts={toasts} removeToast={removeToast} />
+          {isSystemBooting && <SplashScreen onComplete={() => setIsSystemBooting(false)} corTema={db.igreja?.cor_tema || '#6366f1'} themeBg={osTheme} isDevMode={user?.id === 'dev'} isMaryMode={user?.usuario?.toLowerCase() === 'mary'} saasSettings={db.igreja} userModule={getUserModule(user)} />}
+          <PremiumLoginScreen
+            db={db}
+            loginVerse={loginVerse}
+            systemVersion={SYSTEM_CURRENT_VERSION}
+            isMobileDevice={isMobileDevice}
+            loginMode={loginMode}
+            setLoginMode={setLoginMode}
+            isFirstAccess={isFirstAccess}
+            setIsFirstAccess={setIsFirstAccess}
+            firstAccessSuccessData={firstAccessSuccessData}
+            setFirstAccessSuccessData={setFirstAccessSuccessData}
+            firstAccessData={firstAccessData}
+            setFirstAccessData={setFirstAccessData}
+            showFirstAccessDropdown={showFirstAccessDropdown}
+            setShowFirstAccessDropdown={setShowFirstAccessDropdown}
+            loginData={loginData}
+            setLoginData={setLoginData}
+            showMemberDropdown={showMemberDropdown}
+            setShowMemberDropdown={setShowMemberDropdown}
+            handleLogin={handleLogin}
+            confirmFirstAccess={confirmFirstAccess}
+            formatDateLocal={formatDateLocal}
+            onOpenUpdateModal={() => setShowUpdateModal(true)}
+            onOpenInstallGuide={openInstallGuideFromLogin}
+            topRightControls={
+              <>
+                <OsThemeToggle variant="dark" />
+                <AnimBgToggle variant="dark" />
+                <ThemeToggle variant="dark" />
+                <FullScreenToggle variant="dark" />
+              </>
+            }
+            pushCompatibilityBanner={<MobilePushCompatibilityCheck />}
+          />
+          {showInstallGuide && (
+            <Suspense fallback={null}>
+              <ModalInstalacaoApp
+                isOpen={showInstallGuide}
+                onClose={() => setShowInstallGuide(false)}
+                installPrompt={installPrompt}
+                setInstallPrompt={setInstallPrompt}
+                addToast={addToast}
+                churchName={db.igreja?.nome || 'GIPP'}
+                logoUrl={db.igreja?.logo || 'https://cdn-icons-png.flaticon.com/512/3004/3004613.png'}
+                initialDeviceType={installDeviceType}
+              />
+            </Suspense>
+          )}
+          {showUpdateModal && (
+            <Suspense fallback={null}>
+              <ModalUpdateNovidades
+                isOpen={showUpdateModal}
+                onClose={() => setShowUpdateModal(false)}
+                userId={null}
+                userName={null}
+              />
+            </Suspense>
+          )}
+        </ChurchContext.Provider>
+      );
+    }
+
     return ( 
       <ChurchContext.Provider value={ctxValues}>
         <div className="min-h-screen w-full flex items-center justify-center relative overflow-x-hidden overflow-y-auto bg-[#0f172a] p-2 sm:p-4 md:p-6">
