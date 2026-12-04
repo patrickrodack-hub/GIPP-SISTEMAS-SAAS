@@ -14,8 +14,10 @@ export const STORAGE_KEY_SYSTEM_NAME = 'gipp_official_system_name';
 export const STORAGE_KEY_SYSTEM_ICON_180 = 'gipp_official_system_icon_180';
 export const STORAGE_KEY_SYSTEM_ICON_192 = 'gipp_official_system_icon_192';
 export const STORAGE_KEY_SYSTEM_ICON_512 = 'gipp_official_system_icon_512';
-export const STORAGE_KEY_SYSTEM_BADGE_96 = 'gipp_official_system_badge_96';
+export const STORAGE_KEY_SYSTEM_BADGE_96 = 'gipp_official_system_badge_96_v2';
 export const BRANDING_SW_CACHE_NAME = 'gipp-branding-v1';
+export const SYSTEM_BADGE_URL = '/pwa-badge-v2.png';
+export const CHURCH_NOTIF_LOGO_URL = '/church-notification-logo.png';
 
 let currentBlobManifestUrl: string | null = null;
 let lastRenderedIconSource = '';
@@ -224,25 +226,34 @@ export async function renderMonochromeBadgePng(
             return;
           }
           ctx.clearRect(0, 0, size, size);
-          const pad = Math.round(size * 0.08);
+          const pad = Math.round(size * 0.06);
           const avail = size - pad * 2;
           const scale = Math.min(avail / (img.naturalWidth || avail), avail / (img.naturalHeight || avail));
-          const drawW = (img.naturalWidth || avail) * scale;
-          const drawH = (img.naturalHeight || avail) * scale;
-          ctx.drawImage(img, (size - drawW) / 2, (size - drawH) / 2, drawW, drawH);
+          const drawW = Math.max(1, Math.round((img.naturalWidth || avail) * scale));
+          const drawH = Math.max(1, Math.round((img.naturalHeight || avail) * scale));
+          const drawX = Math.floor((size - drawW) / 2);
+          const drawY = Math.floor((size - drawH) / 2);
+          ctx.drawImage(img, drawX, drawY, drawW, drawH);
 
           const imgData = ctx.getImageData(0, 0, size, size);
           const d = imgData.data;
-          const totalPixels = size * size;
 
-          let transparentCount = 0;
-          for (let i = 3; i < d.length; i += 4) {
-            if (d[i] < 30) transparentCount++;
+          // Mede transparência APENAS dentro da área desenhada da imagem (ignorando a margem externa)
+          let innerTotal = 0;
+          let innerTransparent = 0;
+          for (let y = drawY; y < drawY + drawH; y++) {
+            for (let x = drawX; x < drawX + drawW; x++) {
+              innerTotal++;
+              const a = d[(y * size + x) * 4 + 3];
+              if (a < 30) innerTransparent++;
+            }
           }
 
           let visiblePixels = 0;
-          if (transparentCount / totalPixels > 0.15) {
-            // Logo já possui fundo transparente: mantém o recorte exato em branco puro
+          const innerTransparentRatio = innerTotal > 0 ? innerTransparent / innerTotal : 0;
+
+          if (innerTransparentRatio > 0.22) {
+            // Logo já possui fundo transparente real dentro da área da arte
             for (let i = 0; i < d.length; i += 4) {
               if (d[i + 3] >= 30) {
                 d[i] = 255;
@@ -254,23 +265,41 @@ export async function renderMonochromeBadgePng(
               }
             }
           } else {
-            // Logo com fundo opaco (ex: quadrado preto GIPP): detecta cor do fundo pelos 4 cantos
+            // Logo com fundo opaco (ex: quadrado preto com texto branco "GIPP"):
+            // Amostra 8 pontos nas bordas internas da arte para identificar a cor de fundo com precisão
+            const inset = Math.max(2, Math.round(Math.min(drawW, drawH) * 0.06));
+            const minX = drawX + inset;
+            const maxX = Math.max(minX, drawX + drawW - 1 - inset);
+            const minY = drawY + inset;
+            const maxY = Math.max(minY, drawY + drawH - 1 - inset);
+            const midX = Math.floor((minX + maxX) / 2);
+            const midY = Math.floor((minY + maxY) / 2);
+
             const sampleCoords = [
-              [pad + 1, pad + 1],
-              [size - pad - 2, pad + 1],
-              [pad + 1, size - pad - 2],
-              [size - pad - 2, size - pad - 2],
+              [minX, minY],
+              [maxX, minY],
+              [minX, maxY],
+              [maxX, maxY],
+              [midX, minY],
+              [midX, maxY],
+              [minX, midY],
+              [maxX, midY],
             ];
-            let bgR = 0, bgG = 0, bgB = 0;
+            let bgR = 0, bgG = 0, bgB = 0, validSamples = 0;
             sampleCoords.forEach(([sx, sy]) => {
               const idx = (sy * size + sx) * 4;
-              bgR += d[idx];
-              bgG += d[idx + 1];
-              bgB += d[idx + 2];
+              if (d[idx + 3] >= 120) {
+                bgR += d[idx];
+                bgG += d[idx + 1];
+                bgB += d[idx + 2];
+                validSamples++;
+              }
             });
-            bgR /= sampleCoords.length;
-            bgG /= sampleCoords.length;
-            bgB /= sampleCoords.length;
+            if (validSamples > 0) {
+              bgR /= validSamples;
+              bgG /= validSamples;
+              bgB /= validSamples;
+            }
 
             for (let i = 0; i < d.length; i += 4) {
               if (d[i + 3] < 20) {
@@ -281,10 +310,10 @@ export async function renderMonochromeBadgePng(
               const dg = d[i + 1] - bgG;
               const db = d[i + 2] - bgB;
               const dist = Math.sqrt(dr * dr + dg * dg + db * db);
-              if (dist < 44) {
+              if (dist < 48) {
                 d[i + 3] = 0;
-              } else if (dist < 110) {
-                const alpha = Math.round(((dist - 44) / 66) * 255);
+              } else if (dist < 115) {
+                const alpha = Math.min(255, Math.round(((dist - 48) / 67) * 255));
                 d[i] = 255;
                 d[i + 1] = 255;
                 d[i + 2] = 255;
@@ -300,7 +329,9 @@ export async function renderMonochromeBadgePng(
             }
           }
 
-          if (visiblePixels < totalPixels * 0.015) {
+          // Garante que o resultado não ficou nem vazio (<1.5%) nem um bloco sólido (>72%)
+          const fillRatio = innerTotal > 0 ? visiblePixels / innerTotal : 0;
+          if (fillRatio < 0.015 || fillRatio > 0.72) {
             resolve(drawMonochromeTextFallback(shortName, size));
             return;
           }
@@ -424,6 +455,40 @@ export async function syncChurchNotificationLogo(churchLogo?: string | null): Pr
   } catch {}
 
   return true;
+}
+
+/**
+ * Garante que o selo monocromático transparente da Logo do Sistema (/pwa-badge-v2.png)
+ * esteja pronto e atualizado no cache do Service Worker antes de qualquer notificação.
+ */
+export async function ensureSystemNotificationBadge(
+  rawIcon?: string | null,
+  rawName?: string | null
+): Promise<string> {
+  if (typeof window === 'undefined') return '';
+  const resolvedIcon = resolveOfficialSystemIcon(rawIcon);
+  const resolvedName = resolveOfficialSystemName(rawName);
+  const { shortName } = formatSystemTitles(resolvedName);
+
+  let badge96 = '';
+  try {
+    badge96 = localStorage.getItem(STORAGE_KEY_SYSTEM_BADGE_96) || '';
+  } catch {}
+
+  if (!badge96 || !badge96.startsWith('data:image/png')) {
+    badge96 = await renderMonochromeBadgePng(resolvedIcon, shortName, 96);
+    if (badge96) {
+      try {
+        localStorage.setItem(STORAGE_KEY_SYSTEM_BADGE_96, badge96);
+      } catch {}
+    }
+  }
+
+  if (badge96) {
+    await putDataUrlInBrandingCache(SYSTEM_BADGE_URL, badge96);
+    await putDataUrlInBrandingCache('/pwa-badge-96x96.png', badge96);
+  }
+  return badge96;
 }
 
 function upsertHeadLink(rel: string, attrs: Record<string, string>): HTMLLinkElement | null {
@@ -682,6 +747,7 @@ export async function enforceSystemBranding(
 
   // Garante o selo monocromático transparente da logo do sistema disponível imediatamente no cache compartilhado
   if (badge96) {
+    await putDataUrlInBrandingCache(SYSTEM_BADGE_URL, badge96);
     await putDataUrlInBrandingCache('/pwa-badge-96x96.png', badge96);
   }
 

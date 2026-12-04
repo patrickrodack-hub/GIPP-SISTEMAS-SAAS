@@ -5,6 +5,7 @@ import express from "express";
 import http from "http";
 import path from "path";
 import fs from "fs";
+import zlib from "zlib";
 import webpush from "web-push";
 import { GoogleGenAI, Type } from "@google/genai";
 import { initializeApp } from "firebase/app";
@@ -335,17 +336,160 @@ app.get("/church-notification-logo.png", (_req, res) => {
     return res.redirect(302, "/api/system-icon.png");
 });
 
-app.get("/pwa-badge-96x96.png", async (_req, res) => {
+// Gerador nativo de PNG RGBA transparente (monocromático branco) para badge de notificação Android/Smartwatch
+const BADGE_GLYPHS_5X7: Record<string, string[]> = {
+    A: ["01110", "10001", "10001", "11111", "10001", "10001", "10001"],
+    B: ["11110", "10001", "10001", "11110", "10001", "10001", "11110"],
+    C: ["01111", "10000", "10000", "10000", "10000", "10000", "01111"],
+    D: ["11110", "10001", "10001", "10001", "10001", "10001", "11110"],
+    E: ["11111", "10000", "10000", "11110", "10000", "10000", "11111"],
+    F: ["11111", "10000", "10000", "11110", "10000", "10000", "10000"],
+    G: ["01111", "10000", "10000", "10111", "10001", "10001", "01110"],
+    H: ["10001", "10001", "10001", "11111", "10001", "10001", "10001"],
+    I: ["01110", "00100", "00100", "00100", "00100", "00100", "01110"],
+    J: ["00111", "00010", "00010", "00010", "10010", "10010", "01100"],
+    K: ["10001", "10010", "10100", "11000", "10100", "10010", "10001"],
+    L: ["10000", "10000", "10000", "10000", "10000", "10000", "11111"],
+    M: ["10001", "11011", "10101", "10101", "10001", "10001", "10001"],
+    N: ["10001", "11001", "10101", "10011", "10001", "10001", "10001"],
+    O: ["01110", "10001", "10001", "10001", "10001", "10001", "01110"],
+    P: ["11110", "10001", "10001", "11110", "10000", "10000", "10000"],
+    Q: ["01110", "10001", "10001", "10001", "10101", "10010", "01101"],
+    R: ["11110", "10001", "10001", "11110", "10100", "10010", "10001"],
+    S: ["01111", "10000", "10000", "01110", "00001", "00001", "11110"],
+    T: ["11111", "00100", "00100", "00100", "00100", "00100", "00100"],
+    U: ["10001", "10001", "10001", "10001", "10001", "10001", "01110"],
+    V: ["10001", "10001", "10001", "10001", "10001", "01010", "00100"],
+    W: ["10001", "10001", "10001", "10101", "10101", "11011", "10001"],
+    X: ["10001", "10001", "01010", "00100", "01010", "10001", "10001"],
+    Y: ["10001", "10001", "01010", "00100", "00100", "00100", "00100"],
+    Z: ["11111", "00001", "00010", "00100", "01000", "10000", "11111"],
+    "0": ["01110", "10001", "10011", "10101", "11001", "10001", "01110"],
+    "1": ["00100", "01100", "00100", "00100", "00100", "00100", "01110"],
+    "2": ["01110", "10001", "00001", "00110", "01000", "10000", "11111"],
+    "3": ["11110", "00001", "00001", "01110", "00001", "00001", "11110"],
+    "4": ["00010", "00110", "01010", "10010", "11111", "00010", "00010"],
+    "5": ["11111", "10000", "11110", "00001", "00001", "10001", "01110"],
+    "6": ["01110", "10000", "10000", "11110", "10001", "10001", "01110"],
+    "7": ["11111", "00001", "00010", "00100", "01000", "01000", "01000"],
+    "8": ["01110", "10001", "10001", "01110", "10001", "10001", "01110"],
+    "9": ["01110", "10001", "10001", "01111", "00001", "00001", "01110"],
+};
+
+const pngCrc32Table = (() => {
+    const table = new Uint32Array(256);
+    for (let n = 0; n < 256; n++) {
+        let c = n;
+        for (let k = 0; k < 8; k++) {
+            c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+        }
+        table[n] = c >>> 0;
+    }
+    return table;
+})();
+
+function pngCrc32(buf: Buffer): number {
+    let crc = 0xffffffff;
+    for (let i = 0; i < buf.length; i++) {
+        crc = pngCrc32Table[(crc ^ buf[i]) & 0xff] ^ (crc >>> 8);
+    }
+    return (crc ^ 0xffffffff) >>> 0;
+}
+
+function makePngChunk(type: string, data: Buffer): Buffer {
+    const typeBuf = Buffer.from(type, "ascii");
+    const lenBuf = Buffer.alloc(4);
+    lenBuf.writeUInt32BE(data.length, 0);
+    const crcInput = Buffer.concat([typeBuf, data]);
+    const crcBuf = Buffer.alloc(4);
+    crcBuf.writeUInt32BE(pngCrc32(crcInput), 0);
+    return Buffer.concat([lenBuf, typeBuf, data, crcBuf]);
+}
+
+const cachedMonochromeBadgePngs = new Map<string, Buffer>();
+
+function generateMonochromeBadgePngBuffer(rawLabel: string): Buffer {
+    const clean = String(rawLabel || "GIPP")
+        .toUpperCase()
+        .replace(/[^A-Z0-9]/g, "")
+        .slice(0, 4) || "GIPP";
+    const existing = cachedMonochromeBadgePngs.get(clean);
+    if (existing) return existing;
+
+    const width = 96;
+    const height = 96;
+    const stride = 1 + width * 4;
+    const raw = Buffer.alloc(stride * height, 0);
+
+    const setWhitePixel = (x: number, y: number) => {
+        if (x < 0 || x >= width || y < 0 || y >= height) return;
+        const idx = y * stride + 1 + x * 4;
+        raw[idx] = 255;
+        raw[idx + 1] = 255;
+        raw[idx + 2] = 255;
+        raw[idx + 3] = 255;
+    };
+
+    const chars = clean.split("");
+    const scaleX = chars.length <= 2 ? 5 : chars.length === 3 ? 4 : 3;
+    const scaleY = chars.length <= 2 ? 6 : chars.length === 3 ? 5 : 4;
+    const gap = chars.length <= 3 ? 5 : 4;
+    const glyphW = 5 * scaleX;
+    const glyphH = 7 * scaleY;
+    const totalW = chars.length * glyphW + (chars.length - 1) * gap;
+    const startX = Math.floor((width - totalW) / 2);
+    const startY = Math.floor((height - glyphH) / 2);
+
+    chars.forEach((ch, ci) => {
+        const pattern = BADGE_GLYPHS_5X7[ch] || BADGE_GLYPHS_5X7.G;
+        const baseX = startX + ci * (glyphW + gap);
+        for (let r = 0; r < pattern.length; r++) {
+            for (let c = 0; c < pattern[r].length; c++) {
+                if (pattern[r][c] === "1") {
+                    for (let dy = 0; dy < scaleY; dy++) {
+                        for (let dx = 0; dx < scaleX; dx++) {
+                            setWhitePixel(baseX + c * scaleX + dx, startY + r * scaleY + dy);
+                        }
+                    }
+                }
+            }
+        }
+    });
+
+    const ihdr = Buffer.alloc(13);
+    ihdr.writeUInt32BE(width, 0);
+    ihdr.writeUInt32BE(height, 4);
+    ihdr[8] = 8; // bit depth
+    ihdr[9] = 6; // RGBA
+    ihdr[10] = 0;
+    ihdr[11] = 0;
+    ihdr[12] = 0;
+
+    const idat = zlib.deflateSync(raw, { level: 6 });
+    const pngSignature = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+    const pngBuffer = Buffer.concat([
+        pngSignature,
+        makePngChunk("IHDR", ihdr),
+        makePngChunk("IDAT", idat),
+        makePngChunk("IEND", Buffer.alloc(0)),
+    ]);
+
+    cachedMonochromeBadgePngs.set(clean, pngBuffer);
+    return pngBuffer;
+}
+
+app.get(["/pwa-badge-v2.png", "/pwa-badge-96x96.png"], async (_req, res) => {
     try {
         const { saas_nome_sistema } = await resolveServerSystemBranding();
         const label = String(saas_nome_sistema || "GIPP").trim().split(/[\s\-–—]+/)[0].slice(0, 4).toUpperCase() || "GIPP";
-        const safeLabel = label.replace(/[^A-Z0-9]/g, "") || "GIPP";
-        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96"><text x="48" y="57" text-anchor="middle" fill="#ffffff" font-family="system-ui,-apple-system,sans-serif" font-size="28" font-weight="900">${safeLabel}</text></svg>`;
-        res.setHeader("Content-Type", "image/svg+xml");
-        res.setHeader("Cache-Control", "public, max-age=300");
-        return res.send(svg);
+        const pngBuf = generateMonochromeBadgePngBuffer(label);
+        res.setHeader("Content-Type", "image/png");
+        res.setHeader("Cache-Control", "public, max-age=300, must-revalidate");
+        return res.send(pngBuf);
     } catch {
-        return res.status(404).end();
+        const pngBuf = generateMonochromeBadgePngBuffer("GIPP");
+        res.setHeader("Content-Type", "image/png");
+        return res.send(pngBuf);
     }
 });
 
@@ -1145,7 +1289,7 @@ app.post("/api/push/send", async (req, res) => {
                 title: safeTitle,
                 body: safeBody,
                 icon: "/church-notification-logo.png",
-                badge: "/pwa-badge-96x96.png",
+                badge: "/pwa-badge-v2.png",
                 data: {
                     url: safeUrl,
                     category: safeCategory,
@@ -4538,7 +4682,7 @@ async function checkScheduledEventRemindersAndNotify() {
                                             title: `⏰ ${item.titulo}`.slice(0, 60),
                                             body: `${eventHora} · ${item.local || "Templo Sede"} — ${bodyText}`.slice(0, 220),
                                             icon: "/church-notification-logo.png",
-                                            badge: "/pwa-badge-96x96.png",
+                                            badge: "/pwa-badge-v2.png",
                                             data: {
                                                 url: "/#portal_agenda",
                                                 category: "agenda",

@@ -21,7 +21,7 @@ messaging.onBackgroundMessage((payload) => {
   const rightChurchIcon = payload.notification?.icon && payload.notification.icon !== '/pwa-192x192.png'
     ? payload.notification.icon
     : '/church-notification-logo.png';
-  const leftSystemBadge = '/pwa-badge-96x96.png';
+  const leftSystemBadge = '/pwa-badge-v2.png';
 
   const category = (payload.data && payload.data.category) || 'aviso';
   const notificationOptions = {

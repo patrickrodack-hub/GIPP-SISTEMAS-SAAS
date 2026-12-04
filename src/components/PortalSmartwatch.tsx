@@ -41,6 +41,7 @@ import {
 } from '../services/smartwatchService';
 import {
   syncChurchNotificationLogo,
+  ensureSystemNotificationBadge,
   resolveOfficialSystemIcon,
 } from '../utils/systemBranding';
 
@@ -176,7 +177,8 @@ export const PortalSmartwatch: React.FC<PortalSmartwatchProps> = ({ user, db, se
     if (db?.igreja?.logo) {
       syncChurchNotificationLogo(db.igreja.logo);
     }
-  }, [db?.igreja?.logo]);
+    ensureSystemNotificationBadge(db?.igreja?.icone_sistema, db?.igreja?.saas_nome_sistema).catch(() => {});
+  }, [db?.igreja?.logo, db?.igreja?.icone_sistema, db?.igreja?.saas_nome_sistema]);
 
   const systemIconSrc = resolveOfficialSystemIcon(db?.igreja?.icone_sistema);
   const churchLogoSrc = db?.igreja?.logo || '';
@@ -294,6 +296,8 @@ export const PortalSmartwatch: React.FC<PortalSmartwatchProps> = ({ user, db, se
         eventId: nextEvent?.sourceEventId,
         taskId: nextEvent?.sourceTaskId,
         churchLogo: db?.igreja?.logo,
+        systemIcon: db?.igreja?.icone_sistema,
+        systemName: db?.igreja?.saas_nome_sistema,
         subscription: memberSubscriptionDoc?.subscription,
         preferServerRoundTrip: preferServer,
       });

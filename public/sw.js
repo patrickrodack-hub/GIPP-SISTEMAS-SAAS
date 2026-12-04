@@ -57,7 +57,7 @@ function buildWatchNotificationOptions(rawPayload) {
       : rawPayload?.icon && rawPayload.icon !== '/pwa-192x192.png' && rawPayload.icon !== DEFAULT_ICON_URL
         ? rawPayload.icon
         : '/church-notification-logo.png';
-  const leftSystemBadge = '/pwa-badge-96x96.png';
+  const leftSystemBadge = '/pwa-badge-v2.png';
 
   const vibrate = Array.isArray(rawPayload?.vibrate)
     ? rawPayload.vibrate
@@ -164,6 +164,7 @@ self.addEventListener('message', event => {
       }
       const respBadge = dataUrlToResponse(data.badge96);
       if (respBadge) {
+        await cache.put('/pwa-badge-v2.png', respBadge.clone());
         await cache.put('/pwa-badge-96x96.png', respBadge);
       }
     }).catch(() => {})
@@ -230,6 +231,7 @@ self.addEventListener('fetch', event => {
     '/apple-touch-icon.png',
     '/pwa-192x192.png',
     '/pwa-512x512.png',
+    '/pwa-badge-v2.png',
     '/pwa-badge-96x96.png',
     '/church-notification-logo.png',
     '/favicon.ico',
