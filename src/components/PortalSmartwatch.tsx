@@ -39,6 +39,10 @@ import {
   downloadMemberScheduleICS,
   buildGoogleCalendarUrl,
 } from '../services/smartwatchService';
+import {
+  syncChurchNotificationLogo,
+  resolveOfficialSystemIcon,
+} from '../utils/systemBranding';
 
 interface PortalSmartwatchProps {
   user: any;
@@ -168,6 +172,15 @@ export const PortalSmartwatch: React.FC<PortalSmartwatchProps> = ({ user, db, se
     setDispatchHistory(getWatchDispatchHistory(appId || 'default', memberId));
   }, [appId, memberId]);
 
+  useEffect(() => {
+    if (db?.igreja?.logo) {
+      syncChurchNotificationLogo(db.igreja.logo);
+    }
+  }, [db?.igreja?.logo]);
+
+  const systemIconSrc = resolveOfficialSystemIcon(db?.igreja?.icone_sistema);
+  const churchLogoSrc = db?.igreja?.logo || '';
+
   const memberSubscriptionDoc = useMemo(() => {
     const list: any[] = Array.isArray(db?.push_subscriptions) ? db.push_subscriptions : [];
     return list.find(
@@ -280,6 +293,7 @@ export const PortalSmartwatch: React.FC<PortalSmartwatchProps> = ({ user, db, se
         watchActionView: sample.view,
         eventId: nextEvent?.sourceEventId,
         taskId: nextEvent?.sourceTaskId,
+        churchLogo: db?.igreja?.logo,
         subscription: memberSubscriptionDoc?.subscription,
         preferServerRoundTrip: preferServer,
       });
@@ -412,16 +426,36 @@ export const PortalSmartwatch: React.FC<PortalSmartwatchProps> = ({ user, db, se
                 </span>
               </div>
 
-              <div className="rounded-2xl bg-slate-900 border border-slate-800 p-3 space-y-1.5">
-                <p className="text-xs font-bold text-white leading-snug">
-                  {nextEvent ? `📅 ${nextEvent.title}` : '📅 Culto de Celebração'}
-                </p>
-                <p className="text-[11px] text-slate-300 leading-relaxed line-clamp-2">
-                  {nextEvent
-                    ? `${formatBrDate(nextEvent.date)} às ${nextEvent.time} · ${nextEvent.location}`
-                    : 'Hoje às 19:00 · Templo Sede — Esperamos por você!'}
-                </p>
-                <div className="grid grid-cols-2 gap-1.5 pt-2">
+              <div className="rounded-2xl bg-slate-900 border border-slate-800 p-3 space-y-2">
+                <div className="flex items-start gap-2.5">
+                  {/* Esquerda: Logo do Sistema */}
+                  <div className="w-7 h-7 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center overflow-hidden shrink-0 mt-0.5">
+                    <img
+                      src={systemIconSrc}
+                      alt="Logo do Sistema"
+                      className="w-5 h-5 object-contain"
+                    />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <p className="text-xs font-bold text-white leading-snug truncate">
+                      {nextEvent ? `📅 ${nextEvent.title}` : '📅 Culto de Celebração'}
+                    </p>
+                    <p className="text-[11px] text-slate-300 leading-relaxed line-clamp-2 mt-0.5">
+                      {nextEvent
+                        ? `${formatBrDate(nextEvent.date)} às ${nextEvent.time} · ${nextEvent.location}`
+                        : 'Hoje às 19:00 · Templo Sede — Esperamos por você!'}
+                    </p>
+                  </div>
+                  {/* Direita: Logo da Igreja */}
+                  <div className="w-9 h-9 rounded-xl bg-white border border-slate-700/60 flex items-center justify-center overflow-hidden shrink-0 p-1">
+                    <img
+                      src={churchLogoSrc || systemIconSrc}
+                      alt="Logo da Igreja"
+                      className="w-full h-full object-contain"
+                    />
+                  </div>
+                </div>
+                <div className="grid grid-cols-2 gap-1.5 pt-1">
                   <button
                     onClick={() => handleSendWatchTest('agenda', false)}
                     className="py-1.5 px-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-[10px] font-bold text-white text-center cursor-pointer"

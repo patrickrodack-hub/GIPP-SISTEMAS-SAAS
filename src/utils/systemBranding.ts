@@ -14,9 +14,12 @@ export const STORAGE_KEY_SYSTEM_NAME = 'gipp_official_system_name';
 export const STORAGE_KEY_SYSTEM_ICON_180 = 'gipp_official_system_icon_180';
 export const STORAGE_KEY_SYSTEM_ICON_192 = 'gipp_official_system_icon_192';
 export const STORAGE_KEY_SYSTEM_ICON_512 = 'gipp_official_system_icon_512';
+export const STORAGE_KEY_SYSTEM_BADGE_96 = 'gipp_official_system_badge_96';
+export const BRANDING_SW_CACHE_NAME = 'gipp-branding-v1';
 
 let currentBlobManifestUrl: string | null = null;
 let lastRenderedIconSource = '';
+let lastSyncedChurchLogoSource = '';
 let brandingObserverInstalled = false;
 let lockedIconHref = DEFAULT_SYSTEM_ICON;
 let lockedAppleIconHref = DEFAULT_SYSTEM_ICON;
@@ -134,6 +137,293 @@ async function renderSquarePngIcon(src: string, size: number): Promise<string> {
       resolve(src);
     }
   });
+}
+
+function dataUrlToBlobResponse(dataUrl: string): Response | null {
+  try {
+    const match = String(dataUrl || '').match(/^data:(image\/[a-zA-Z0-9.+-]+);base64,(.+)$/);
+    if (!match || !match[2]) return null;
+    const mime = match[1] || 'image/png';
+    const binaryStr = atob(match[2]);
+    const bytes = new Uint8Array(binaryStr.length);
+    for (let i = 0; i < binaryStr.length; i++) {
+      bytes[i] = binaryStr.charCodeAt(i);
+    }
+    return new Response(bytes.buffer, {
+      status: 200,
+      headers: {
+        'Content-Type': mime,
+        'Cache-Control': 'no-cache, must-revalidate',
+      },
+    });
+  } catch {
+    return null;
+  }
+}
+
+async function putDataUrlInBrandingCache(pathname: string, dataUrl: string): Promise<void> {
+  if (typeof window === 'undefined' || !('caches' in window)) return;
+  const resp = dataUrlToBlobResponse(dataUrl);
+  if (!resp) return;
+  try {
+    const cache = await window.caches.open(BRANDING_SW_CACHE_NAME);
+    await cache.put(pathname, resp);
+  } catch {
+    // ignore cache errors
+  }
+}
+
+function drawMonochromeTextFallback(shortName: string, size: number): string {
+  try {
+    const canvas = document.createElement('canvas');
+    canvas.width = size;
+    canvas.height = size;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return '';
+    ctx.clearRect(0, 0, size, size);
+    const label = String(shortName || 'GIPP').trim().slice(0, 4).toUpperCase() || 'GIPP';
+    const fontSize = label.length <= 2 ? Math.round(size * 0.48) : label.length === 3 ? Math.round(size * 0.36) : Math.round(size * 0.30);
+    ctx.fillStyle = '#ffffff';
+    ctx.font = `900 ${fontSize}px system-ui, -apple-system, sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(label, size / 2, size / 2 + 2);
+    return canvas.toDataURL('image/png');
+  } catch {
+    return '';
+  }
+}
+
+/**
+ * Generates an Android-compliant transparent-background monochrome PNG badge (96x96)
+ * from the official system logo so Android displays the crisp system emblem on the LEFT
+ * instead of a solid blank white circle.
+ */
+export async function renderMonochromeBadgePng(
+  src: string,
+  shortName = DEFAULT_SYSTEM_NAME,
+  size = 96
+): Promise<string> {
+  if (typeof document === 'undefined') return '';
+  return new Promise((resolve) => {
+    try {
+      const img = new Image();
+      if (!src.startsWith('data:')) {
+        img.crossOrigin = 'anonymous';
+      }
+      const timeout = setTimeout(() => resolve(drawMonochromeTextFallback(shortName, size)), 3500);
+      img.onload = () => {
+        clearTimeout(timeout);
+        try {
+          const canvas = document.createElement('canvas');
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext('2d', { willReadFrequently: true });
+          if (!ctx) {
+            resolve(drawMonochromeTextFallback(shortName, size));
+            return;
+          }
+          ctx.clearRect(0, 0, size, size);
+          const pad = Math.round(size * 0.08);
+          const avail = size - pad * 2;
+          const scale = Math.min(avail / (img.naturalWidth || avail), avail / (img.naturalHeight || avail));
+          const drawW = (img.naturalWidth || avail) * scale;
+          const drawH = (img.naturalHeight || avail) * scale;
+          ctx.drawImage(img, (size - drawW) / 2, (size - drawH) / 2, drawW, drawH);
+
+          const imgData = ctx.getImageData(0, 0, size, size);
+          const d = imgData.data;
+          const totalPixels = size * size;
+
+          let transparentCount = 0;
+          for (let i = 3; i < d.length; i += 4) {
+            if (d[i] < 30) transparentCount++;
+          }
+
+          let visiblePixels = 0;
+          if (transparentCount / totalPixels > 0.15) {
+            // Logo já possui fundo transparente: mantém o recorte exato em branco puro
+            for (let i = 0; i < d.length; i += 4) {
+              if (d[i + 3] >= 30) {
+                d[i] = 255;
+                d[i + 1] = 255;
+                d[i + 2] = 255;
+                visiblePixels++;
+              } else {
+                d[i + 3] = 0;
+              }
+            }
+          } else {
+            // Logo com fundo opaco (ex: quadrado preto GIPP): detecta cor do fundo pelos 4 cantos
+            const sampleCoords = [
+              [pad + 1, pad + 1],
+              [size - pad - 2, pad + 1],
+              [pad + 1, size - pad - 2],
+              [size - pad - 2, size - pad - 2],
+            ];
+            let bgR = 0, bgG = 0, bgB = 0;
+            sampleCoords.forEach(([sx, sy]) => {
+              const idx = (sy * size + sx) * 4;
+              bgR += d[idx];
+              bgG += d[idx + 1];
+              bgB += d[idx + 2];
+            });
+            bgR /= sampleCoords.length;
+            bgG /= sampleCoords.length;
+            bgB /= sampleCoords.length;
+
+            for (let i = 0; i < d.length; i += 4) {
+              if (d[i + 3] < 20) {
+                d[i + 3] = 0;
+                continue;
+              }
+              const dr = d[i] - bgR;
+              const dg = d[i + 1] - bgG;
+              const db = d[i + 2] - bgB;
+              const dist = Math.sqrt(dr * dr + dg * dg + db * db);
+              if (dist < 44) {
+                d[i + 3] = 0;
+              } else if (dist < 110) {
+                const alpha = Math.round(((dist - 44) / 66) * 255);
+                d[i] = 255;
+                d[i + 1] = 255;
+                d[i + 2] = 255;
+                d[i + 3] = alpha;
+                if (alpha > 80) visiblePixels++;
+              } else {
+                d[i] = 255;
+                d[i + 1] = 255;
+                d[i + 2] = 255;
+                d[i + 3] = 255;
+                visiblePixels++;
+              }
+            }
+          }
+
+          if (visiblePixels < totalPixels * 0.015) {
+            resolve(drawMonochromeTextFallback(shortName, size));
+            return;
+          }
+
+          ctx.putImageData(imgData, 0, 0);
+          const result = canvas.toDataURL('image/png');
+          resolve(result && result.startsWith('data:image/png') ? result : drawMonochromeTextFallback(shortName, size));
+        } catch {
+          resolve(drawMonochromeTextFallback(shortName, size));
+        }
+      };
+      img.onerror = () => {
+        clearTimeout(timeout);
+        resolve(drawMonochromeTextFallback(shortName, size));
+      };
+      img.src = src;
+    } catch {
+      resolve(drawMonochromeTextFallback(shortName, size));
+    }
+  });
+}
+
+/**
+ * Renders the Church Logo onto a crisp 192x192 PNG with safe white padded framing
+ * so it displays cleanly on the RIGHT side of Android / Smartwatch notifications.
+ */
+async function renderPaddedChurchLogoPng(src: string, size = 192): Promise<string> {
+  if (typeof document === 'undefined' || !src) return '';
+  return new Promise((resolve) => {
+    try {
+      const img = new Image();
+      if (!src.startsWith('data:')) {
+        img.crossOrigin = 'anonymous';
+      }
+      const timeout = setTimeout(() => resolve(src.startsWith('data:image/') ? src : ''), 3500);
+      img.onload = () => {
+        clearTimeout(timeout);
+        try {
+          const canvas = document.createElement('canvas');
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext('2d');
+          if (!ctx) {
+            resolve(src.startsWith('data:image/') ? src : '');
+            return;
+          }
+          // Fundo branco limpo para garantir legibilidade do brasão/logo da igreja no modo claro e escuro
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, size, size);
+
+          const pad = Math.round(size * 0.09);
+          const avail = size - pad * 2;
+          const scale = Math.min(avail / (img.naturalWidth || avail), avail / (img.naturalHeight || avail));
+          const drawW = (img.naturalWidth || avail) * scale;
+          const drawH = (img.naturalHeight || avail) * scale;
+          ctx.drawImage(img, (size - drawW) / 2, (size - drawH) / 2, drawW, drawH);
+
+          const out = canvas.toDataURL('image/png');
+          resolve(out && out.startsWith('data:image/png') ? out : (src.startsWith('data:image/') ? src : ''));
+        } catch {
+          resolve(src.startsWith('data:image/') ? src : '');
+        }
+      };
+      img.onerror = () => {
+        clearTimeout(timeout);
+        resolve(src.startsWith('data:image/') ? src : '');
+      };
+      img.src = src;
+    } catch {
+      resolve(src.startsWith('data:image/') ? src : '');
+    }
+  });
+}
+
+/**
+ * Sincroniza a Logo da Igreja em cache do Service Worker (/church-notification-logo.png)
+ * para exibição nítida na DIREITA das notificações Android e Smartwatch.
+ */
+export async function syncChurchNotificationLogo(churchLogo?: string | null): Promise<boolean> {
+  if (typeof window === 'undefined') return false;
+  const cleanLogo = typeof churchLogo === 'string' ? churchLogo.trim() : '';
+
+  if (!cleanLogo || cleanLogo.length < 10) {
+    lastSyncedChurchLogoSource = '';
+    try {
+      if ('caches' in window) {
+        const cache = await window.caches.open(BRANDING_SW_CACHE_NAME);
+        await cache.delete('/church-notification-logo.png');
+      }
+      if ('serviceWorker' in navigator) {
+        const msg = { type: 'GIPP_UPDATE_CHURCH_LOGO', churchLogo: '' };
+        navigator.serviceWorker.controller?.postMessage(msg);
+      }
+    } catch {}
+    return false;
+  }
+
+  if (lastSyncedChurchLogoSource === cleanLogo) {
+    return true;
+  }
+
+  const normalizedPng = await renderPaddedChurchLogoPng(cleanLogo, 192);
+  if (!normalizedPng || !normalizedPng.startsWith('data:image/')) {
+    return false;
+  }
+
+  lastSyncedChurchLogoSource = cleanLogo;
+  await putDataUrlInBrandingCache('/church-notification-logo.png', normalizedPng);
+
+  try {
+    if ('serviceWorker' in navigator) {
+      const msg = { type: 'GIPP_UPDATE_CHURCH_LOGO', churchLogo: normalizedPng };
+      if (navigator.serviceWorker.controller) {
+        navigator.serviceWorker.controller.postMessage(msg);
+      } else {
+        navigator.serviceWorker.ready
+          .then((reg) => reg.active?.postMessage(msg))
+          .catch(() => {});
+      }
+    }
+  } catch {}
+
+  return true;
 }
 
 function upsertHeadLink(rel: string, attrs: Record<string, string>): HTMLLinkElement | null {
@@ -355,25 +645,31 @@ export async function enforceSystemBranding(
   applyDomBrandingTags(cached192, cached180, shortName, fullName, pageTitle);
   installBrandingLockObserver();
 
-  // Generate normalized square PNGs when the source icon changes
+  // Generate normalized square PNGs + transparent monochrome Android badge when the source icon changes
   let icon180 = cached180;
   let icon192 = cached192;
   let icon512 = cached512;
+  let badge96 = localStorage.getItem(STORAGE_KEY_SYSTEM_BADGE_96) || '';
 
-  if (lastRenderedIconSource !== resolvedIcon) {
+  if (lastRenderedIconSource !== resolvedIcon || !badge96) {
     lastRenderedIconSource = resolvedIcon;
-    const [p180, p192, p512] = await Promise.all([
+    const [p180, p192, p512, pBadge] = await Promise.all([
       renderSquarePngIcon(resolvedIcon, 180),
       renderSquarePngIcon(resolvedIcon, 192),
       renderSquarePngIcon(resolvedIcon, 512),
+      renderMonochromeBadgePng(resolvedIcon, shortName, 96),
     ]);
     icon180 = p180;
     icon192 = p192;
     icon512 = p512;
+    badge96 = pBadge;
 
     try {
       localStorage.setItem(STORAGE_KEY_SYSTEM_ICON_180, icon180);
       localStorage.setItem(STORAGE_KEY_SYSTEM_ICON_192, icon192);
+      if (badge96) {
+        localStorage.setItem(STORAGE_KEY_SYSTEM_BADGE_96, badge96);
+      }
       if (icon512.length <= 180000) {
         localStorage.setItem(STORAGE_KEY_SYSTEM_ICON_512, icon512);
       }
@@ -382,6 +678,11 @@ export async function enforceSystemBranding(
     }
 
     applyDomBrandingTags(icon192, icon180, shortName, fullName, pageTitle);
+  }
+
+  // Garante o selo monocromático transparente da logo do sistema disponível imediatamente no cache compartilhado
+  if (badge96) {
+    await putDataUrlInBrandingCache('/pwa-badge-96x96.png', badge96);
   }
 
   // Update dynamic Web App Manifest
@@ -406,6 +707,7 @@ export async function enforceSystemBranding(
         icon: icon512 || resolvedIcon,
         icon192,
         icon180,
+        badge96,
         shortName,
         fullName,
         manifest: manifestObj,

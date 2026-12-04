@@ -331,6 +331,24 @@ app.get(["/api/system-icon.png", "/apple-touch-icon.png", "/pwa-192x192.png", "/
     }
 });
 
+app.get("/church-notification-logo.png", (_req, res) => {
+    return res.redirect(302, "/api/system-icon.png");
+});
+
+app.get("/pwa-badge-96x96.png", async (_req, res) => {
+    try {
+        const { saas_nome_sistema } = await resolveServerSystemBranding();
+        const label = String(saas_nome_sistema || "GIPP").trim().split(/[\s\-–—]+/)[0].slice(0, 4).toUpperCase() || "GIPP";
+        const safeLabel = label.replace(/[^A-Z0-9]/g, "") || "GIPP";
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96"><text x="48" y="57" text-anchor="middle" fill="#ffffff" font-family="system-ui,-apple-system,sans-serif" font-size="28" font-weight="900">${safeLabel}</text></svg>`;
+        res.setHeader("Content-Type", "image/svg+xml");
+        res.setHeader("Cache-Control", "public, max-age=300");
+        return res.send(svg);
+    } catch {
+        return res.status(404).end();
+    }
+});
+
 app.get(["/api/manifest.json", "/manifest.json"], async (_req, res) => {
     try {
         const { icone_sistema, saas_nome_sistema } = await resolveServerSystemBranding();
@@ -1126,8 +1144,8 @@ app.post("/api/push/send", async (req, res) => {
             notification: {
                 title: safeTitle,
                 body: safeBody,
-                icon: "/pwa-192x192.png",
-                badge: "/pwa-192x192.png",
+                icon: "/church-notification-logo.png",
+                badge: "/pwa-badge-96x96.png",
                 data: {
                     url: safeUrl,
                     category: safeCategory,
@@ -4519,8 +4537,8 @@ async function checkScheduledEventRemindersAndNotify() {
                                         notification: {
                                             title: `⏰ ${item.titulo}`.slice(0, 60),
                                             body: `${eventHora} · ${item.local || "Templo Sede"} — ${bodyText}`.slice(0, 220),
-                                            icon: "/pwa-192x192.png",
-                                            badge: "/pwa-192x192.png",
+                                            icon: "/church-notification-logo.png",
+                                            badge: "/pwa-badge-96x96.png",
                                             data: {
                                                 url: "/#portal_agenda",
                                                 category: "agenda",

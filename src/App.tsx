@@ -34,7 +34,7 @@ import {
 
 import { preprocessImage, storeMedia, getMedia, clearMedia, fetchAndCacheEbdCoverFromEscolaBiblica, EBDCoverCandidate, preloadAndOptimizePortalMedia } from './lib/indexedDbService';
 import { serializeForLocalCache } from './utils/safeStorage';
-import { enforceSystemBranding, resolveOfficialSystemIcon, resolveOfficialSystemName } from './utils/systemBranding';
+import { enforceSystemBranding, resolveOfficialSystemIcon, resolveOfficialSystemName, syncChurchNotificationLogo } from './utils/systemBranding';
 import { GippDocsIcon, GippSheetsIcon } from './components/GippOfficeIcons';
 import { resolveModernIconComponent } from './components/iconPacks/ModernIconPackRegistry';
 import { 
@@ -8811,6 +8811,10 @@ export default function App() {
       authReady: Boolean(authUser),
     });
   }, [view, user?.nivel, user?.tipo, authUser, db?.igreja?.nome]);
+
+  useEffect(() => {
+    syncChurchNotificationLogo(db?.igreja?.logo);
+  }, [db?.igreja?.logo]);
 
   const setDbState = (val: any) => {
       _setDbState((prev: any) => {

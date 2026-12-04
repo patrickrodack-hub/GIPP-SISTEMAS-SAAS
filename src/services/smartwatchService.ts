@@ -1,4 +1,5 @@
 import { doc, setDoc } from 'firebase/firestore';
+import { syncChurchNotificationLogo } from '../utils/systemBranding';
 
 export type WatchBrand = 'apple' | 'galaxy_wearos' | 'xiaomi_amazfit' | 'garmin' | 'outro';
 export type WatchCategory = 'aviso' | 'agenda' | 'escala' | 'departamento' | 'mural' | 'teste';
@@ -260,6 +261,7 @@ export const sendWatchNotificationToSelf = async (params: {
   eventId?: string;
   taskId?: string;
   watchActionView?: string;
+  churchLogo?: string | null;
   subscription?: any;
   preferServerRoundTrip?: boolean;
 }): Promise<{ ok: boolean; channel?: 'service_worker' | 'server_push' | 'browser'; error?: string }> => {
@@ -278,6 +280,10 @@ export const sendWatchNotificationToSelf = async (params: {
       ok: false,
       error: 'Permissão de notificação não concedida. Ative nas configurações do navegador ou celular.',
     };
+  }
+
+  if (params.churchLogo) {
+    await syncChurchNotificationLogo(params.churchLogo).catch(() => {});
   }
 
   const formatted = formatWatchNotification(params);
@@ -330,8 +336,9 @@ export const sendWatchNotificationToSelf = async (params: {
       if (reg && typeof reg.showNotification === 'function') {
         const swOptions: any = {
           body: formatted.body,
-          icon: '/pwa-192x192.png',
-          badge: '/pwa-192x192.png',
+          // Direita (Android icon): Logo da Igreja | Esquerda (Android badge): Logo do Sistema monocromática transparente
+          icon: '/church-notification-logo.png',
+          badge: '/pwa-badge-96x96.png',
           vibrate: formatted.vibrate,
           tag: formatted.tag,
           renotify: true,
@@ -362,7 +369,8 @@ export const sendWatchNotificationToSelf = async (params: {
   try {
     new Notification(formatted.title, {
       body: formatted.body,
-      icon: '/pwa-192x192.png',
+      icon: '/church-notification-logo.png',
+      badge: '/pwa-badge-96x96.png',
       tag: formatted.tag,
     });
     recordWatchDispatch(params.appId, params.memberId, {
@@ -754,6 +762,7 @@ export const runMemberSmartwatchPassiveCheck = async (params: {
         tag: alertKey,
         eventId: item.sourceEventId,
         taskId: item.sourceTaskId,
+        churchLogo: db?.igreja?.logo,
         watchActionView: item.kind === 'evento' ? 'portal_agenda' : 'portal_tarefas',
       });
       break; // Evita múltiplos disparos simultâneos no pulso
@@ -778,6 +787,7 @@ export const runMemberSmartwatchPassiveCheck = async (params: {
         body: String(recentPost.mensagem || recentPost.conteudo || 'Confira o novo comunicado da igreja.').slice(0, 140),
         category: 'mural',
         tag: `mural_${recentPost.id}`,
+        churchLogo: db?.igreja?.logo,
         watchActionView: 'portal_mural',
       });
     }

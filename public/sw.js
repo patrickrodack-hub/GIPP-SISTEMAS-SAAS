@@ -3,6 +3,7 @@ const BRANDING_CACHE_NAME = 'gipp-branding-v1';
 const DEFAULT_ICON_URL = 'https://cdn-icons-png.flaticon.com/512/3004/3004613.png';
 
 let swCustomIconUrl = DEFAULT_ICON_URL;
+let swCustomChurchLogoUrl = '';
 let swCustomAppName = 'GIPP';
 
 const urlsToCache = [
@@ -47,8 +48,17 @@ function buildWatchNotificationOptions(rawPayload) {
   const notif = (rawPayload && rawPayload.notification) || rawPayload || {};
   const extraData = (rawPayload && rawPayload.data) || notif.data || {};
   const category = String(extraData.category || rawPayload?.category || 'aviso').toLowerCase();
-  const systemIcon = notif.icon || rawPayload?.icon || swCustomIconUrl || DEFAULT_ICON_URL;
-  const systemBadge = notif.badge || rawPayload?.badge || '/pwa-192x192.png' || systemIcon;
+
+  // POSIÇÃO DIREITA (Android icon): Logo da Igreja em alta nitidez (/church-notification-logo.png)
+  // POSIÇÃO ESQUERDA (Android badge): Logo do Sistema monocromática transparente (/pwa-badge-96x96.png)
+  const rightChurchIcon =
+    notif.icon && notif.icon !== '/pwa-192x192.png' && notif.icon !== DEFAULT_ICON_URL
+      ? notif.icon
+      : rawPayload?.icon && rawPayload.icon !== '/pwa-192x192.png' && rawPayload.icon !== DEFAULT_ICON_URL
+        ? rawPayload.icon
+        : '/church-notification-logo.png';
+  const leftSystemBadge = '/pwa-badge-96x96.png';
+
   const vibrate = Array.isArray(rawPayload?.vibrate)
     ? rawPayload.vibrate
     : Array.isArray(extraData.vibrate)
@@ -73,8 +83,8 @@ function buildWatchNotificationOptions(rawPayload) {
     title,
     options: {
       body,
-      icon: systemIcon,
-      badge: systemBadge,
+      icon: rightChurchIcon,
+      badge: leftSystemBadge,
       vibrate,
       tag: extraData.tag || rawPayload?.tag || `gipp-${category}`,
       renotify: true,
@@ -100,6 +110,23 @@ self.addEventListener('message', event => {
     const built = buildWatchNotificationOptions(data.payload);
     event.waitUntil(
       self.registration.showNotification(built.title, built.options).catch(() => {})
+    );
+    return;
+  }
+
+  if (data.type === 'GIPP_UPDATE_CHURCH_LOGO') {
+    swCustomChurchLogoUrl = data.churchLogo || '';
+    event.waitUntil(
+      caches.open(BRANDING_CACHE_NAME).then(async cache => {
+        if (!data.churchLogo) {
+          await cache.delete('/church-notification-logo.png');
+          return;
+        }
+        const respChurch = dataUrlToResponse(data.churchLogo);
+        if (respChurch) {
+          await cache.put('/church-notification-logo.png', respChurch);
+        }
+      }).catch(() => {})
     );
     return;
   }
@@ -134,6 +161,10 @@ self.addEventListener('message', event => {
       if (resp512) {
         await cache.put('/pwa-512x512.png', resp512.clone());
         await cache.put('/api/system-icon.png', resp512);
+      }
+      const respBadge = dataUrlToResponse(data.badge96);
+      if (respBadge) {
+        await cache.put('/pwa-badge-96x96.png', respBadge);
       }
     }).catch(() => {})
   );
@@ -193,12 +224,14 @@ self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
 
-  // Intercept official system branding assets (manifest & icons) across all hosts (Vercel, GitHub, Cloud Run, Localhost)
+  // Intercept official system branding & church notification logo assets across all hosts
   const brandingPaths = [
     '/manifest.json',
     '/apple-touch-icon.png',
     '/pwa-192x192.png',
     '/pwa-512x512.png',
+    '/pwa-badge-96x96.png',
+    '/church-notification-logo.png',
     '/favicon.ico',
     '/api/system-icon.png'
   ];
@@ -209,6 +242,11 @@ self.addEventListener('fetch', event => {
         const cachedBranding = await cache.match(url.pathname);
         if (cachedBranding) {
           return cachedBranding;
+        }
+        // Se a igreja ainda não cadastrou logo própria, faz fallback limpo para o ícone do sistema
+        if (url.pathname === '/church-notification-logo.png') {
+          const fallbackSys = await cache.match('/pwa-192x192.png');
+          if (fallbackSys) return fallbackSys;
         }
         return fetch(event.request);
       })
