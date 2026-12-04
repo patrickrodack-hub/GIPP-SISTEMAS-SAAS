@@ -1044,41 +1044,137 @@ app.get("/api/push/public-key", (req, res) => {
     res.json({ publicKey: vapidPublicKey });
 });
 
+function isInsideQuietHours(quietStart?: string, quietEnd?: string): boolean {
+    if (!quietStart || !quietEnd) return false;
+    const parseMinutes = (hhmm: string) => {
+        const parts = String(hhmm).split(':');
+        if (parts.length !== 2) return -1;
+        const h = Number(parts[0]);
+        const m = Number(parts[1]);
+        if (!Number.isFinite(h) || !Number.isFinite(m) || h < 0 || h > 23 || m < 0 || m > 59) return -1;
+        return h * 60 + m;
+    };
+    const startMin = parseMinutes(quietStart);
+    const endMin = parseMinutes(quietEnd);
+    if (startMin < 0 || endMin < 0 || startMin === endMin) return false;
+    const now = new Date();
+    const curMin = now.getHours() * 60 + now.getMinutes();
+    if (startMin < endMin) {
+        return curMin >= startMin && curMin < endMin;
+    }
+    return curMin >= startMin || curMin < endMin;
+}
+
 app.post("/api/push/send", async (req, res) => {
     try {
-        const { title, body, subscriptions, url } = req.body;
+        const {
+            title,
+            body,
+            subscriptions,
+            url,
+            category,
+            tag,
+            eventId,
+            taskId,
+            watchActionView,
+            actions,
+            vibrate,
+            respectQuietHours
+        } = req.body || {};
+
         if (!subscriptions || !Array.isArray(subscriptions)) {
             res.status(400).json({ error: "Subscriptions array is required" });
             return;
         }
 
+        const safeCategory = ["aviso", "agenda", "escala", "departamento", "mural", "teste"].includes(String(category || "").toLowerCase())
+            ? String(category).toLowerCase()
+            : "aviso";
+
+        const safeTitle = String(title || "Alerta GIPP").trim().slice(0, 90);
+        const safeBody = String(body || "Nova atualização no Portal do Membro.").trim().slice(0, 260);
+        const safeUrl = typeof url === "string" && url.startsWith("/") ? url.slice(0, 200) : "/#portal_home";
+
+        const defaultVibrate =
+            safeCategory === "escala"
+                ? [240, 80, 240, 80, 240]
+                : safeCategory === "agenda"
+                    ? [160, 70, 160]
+                    : [140, 60, 140];
+
+        const safeActions = Array.isArray(actions)
+            ? actions
+                  .slice(0, 2)
+                  .filter((a: any) => a && typeof a.action === "string" && typeof a.title === "string")
+                  .map((a: any) => ({ action: a.action.slice(0, 40), title: a.title.slice(0, 32) }))
+            : safeCategory === "agenda" || safeCategory === "escala"
+                ? [
+                      { action: "confirmar_presenca", title: "Confirmar" },
+                      { action: "abrir_portal", title: "Abrir Portal" }
+                  ]
+                : [{ action: "abrir_portal", title: "Abrir Portal" }];
+
         let sentCount = 0;
+        let skippedQuiet = 0;
         const payload = JSON.stringify({
+            title: safeTitle,
+            body: safeBody,
+            category: safeCategory,
+            tag: typeof tag === "string" && tag.trim() ? tag.trim().slice(0, 64) : `gipp-${safeCategory}`,
+            vibrate: Array.isArray(vibrate) ? vibrate.slice(0, 6) : defaultVibrate,
+            actions: safeActions,
             notification: {
-                title: title || "Alerta",
-                body: body || "",
-                icon: "https://cdn-icons-png.flaticon.com/512/3004/3004613.png",
-                badge: "https://cdn-icons-png.flaticon.com/512/3004/3004613.png",
-                data: { url: url || "/" }
+                title: safeTitle,
+                body: safeBody,
+                icon: "/pwa-192x192.png",
+                badge: "/pwa-192x192.png",
+                data: {
+                    url: safeUrl,
+                    category: safeCategory,
+                    eventId: typeof eventId === "string" ? eventId.slice(0, 80) : "",
+                    taskId: typeof taskId === "string" ? taskId.slice(0, 80) : "",
+                    watchActionView: typeof watchActionView === "string" ? watchActionView.slice(0, 60) : "portal_home"
+                }
+            },
+            data: {
+                url: safeUrl,
+                category: safeCategory,
+                eventId: typeof eventId === "string" ? eventId.slice(0, 80) : "",
+                taskId: typeof taskId === "string" ? taskId.slice(0, 80) : "",
+                watchActionView: typeof watchActionView === "string" ? watchActionView.slice(0, 60) : "portal_home"
             }
         });
 
-        const promises = subscriptions.map(async (sub) => {
+        const limitedSubs = subscriptions.slice(0, 500);
+        const promises = limitedSubs.map(async (item: any) => {
             try {
-                if (sub && sub.endpoint) {
-                    await webpush.sendNotification(sub, payload);
-                    sentCount++;
+                const sub = item?.subscription?.endpoint ? item.subscription : item;
+                const watchPrefs = item?.watchPrefs;
+
+                if (respectQuietHours && watchPrefs?.quietHoursEnabled && isInsideQuietHours(watchPrefs.quietStart, watchPrefs.quietEnd)) {
+                    skippedQuiet++;
+                    return;
                 }
+
+                if (!sub || typeof sub.endpoint !== "string" || !isSafePublicHttpUrl(sub.endpoint)) {
+                    return;
+                }
+                if (!sub.endpoint.startsWith("https://")) {
+                    return;
+                }
+
+                await webpush.sendNotification(sub, payload);
+                sentCount++;
             } catch (err: any) {
-                console.error("Error sending push notification to endpoint:", err.message);
+                console.error("Error sending push notification to endpoint:", err?.message || err);
             }
         });
 
         await Promise.all(promises);
-        res.json({ status: "success", sent: sentCount });
+        res.json({ status: "success", sent: sentCount, skippedQuiet });
     } catch (err: any) {
         console.error("Push send route error:", err);
-        res.status(500).json({ error: err.message });
+        res.status(500).json({ error: "Falha ao processar disparo de notificações." });
     }
 });
 
@@ -4411,20 +4507,44 @@ async function checkScheduledEventRemindersAndNotify() {
                                         .replace(/{local}/gi, item.local || "Templo Sede");
 
                                     const payload = JSON.stringify({
+                                        title: `⏰ ${item.titulo}`.slice(0, 60),
+                                        body: `${eventHora} · ${item.local || "Templo Sede"} — ${bodyText}`.slice(0, 220),
+                                        category: "agenda",
+                                        tag: `gipp-agenda-${eventId}`,
+                                        vibrate: [160, 70, 160],
+                                        actions: [
+                                            { action: "confirmar_presenca", title: "Confirmar" },
+                                            { action: "abrir_portal", title: "Ver Agenda" }
+                                        ],
                                         notification: {
-                                            title: `⏰ Lembrete: ${item.titulo}`,
-                                            body: bodyText,
-                                            icon: "https://cdn-icons-png.flaticon.com/512/3004/3004613.png",
-                                            badge: "https://cdn-icons-png.flaticon.com/512/3004/3004613.png",
-                                            data: { url: "/#portal_agenda" }
+                                            title: `⏰ ${item.titulo}`.slice(0, 60),
+                                            body: `${eventHora} · ${item.local || "Templo Sede"} — ${bodyText}`.slice(0, 220),
+                                            icon: "/pwa-192x192.png",
+                                            badge: "/pwa-192x192.png",
+                                            data: {
+                                                url: "/#portal_agenda",
+                                                category: "agenda",
+                                                eventId,
+                                                watchActionView: "portal_agenda"
+                                            }
+                                        },
+                                        data: {
+                                            url: "/#portal_agenda",
+                                            category: "agenda",
+                                            eventId,
+                                            watchActionView: "portal_agenda"
                                         }
                                     });
 
                                     let sentCount = 0;
                                     for (const r of targetSubs) {
                                         try {
-                                            await webpush.sendNotification(r.subscription, payload);
-                                            sentCount++;
+                                            if (r.watchPrefs?.categories?.agenda === false) continue;
+                                            if (r.watchPrefs?.quietHoursEnabled && isInsideQuietHours(r.watchPrefs.quietStart, r.watchPrefs.quietEnd)) continue;
+                                            if (r.subscription?.endpoint && isSafePublicHttpUrl(r.subscription.endpoint)) {
+                                                await webpush.sendNotification(r.subscription, payload);
+                                                sentCount++;
+                                            }
                                         } catch (subErr: any) {
                                             console.error(`[Serviço de Segundo Plano] Falha ao enviar notificação push:`, subErr.message);
                                         }

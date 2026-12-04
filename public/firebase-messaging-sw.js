@@ -21,12 +21,27 @@ messaging.onBackgroundMessage((payload) => {
   const systemIcon = payload.notification?.icon || 'https://cdn-icons-png.flaticon.com/512/3004/3004613.png';
   const systemBadge = payload.notification?.badge || systemIcon;
 
+  const category = (payload.data && payload.data.category) || 'aviso';
   const notificationOptions = {
     body: payload.notification?.body || 'Você possui uma nova atualização.',
     icon: systemIcon,
     badge: systemBadge,
+    vibrate: category === 'escala' ? [240, 80, 240, 80, 240] : [150, 70, 150],
+    tag: (payload.data && payload.data.tag) || `gipp-${category}`,
+    renotify: true,
+    actions:
+      category === 'agenda' || category === 'escala'
+        ? [
+            { action: 'confirmar_presenca', title: 'Confirmar' },
+            { action: 'abrir_portal', title: 'Abrir Portal' },
+          ]
+        : [{ action: 'abrir_portal', title: 'Abrir Portal' }],
     data: {
-      url: payload.data?.url || '/'
+      url: payload.data?.url || '/',
+      category,
+      eventId: payload.data?.eventId || '',
+      taskId: payload.data?.taskId || '',
+      watchActionView: payload.data?.watchActionView || 'portal_home',
     }
   };
 

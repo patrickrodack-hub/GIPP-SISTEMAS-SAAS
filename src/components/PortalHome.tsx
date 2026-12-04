@@ -10,7 +10,7 @@ import {
   Music, QrCode, RefreshCw, ShoppingBag, SlidersHorizontal, Sparkles, Star, 
   Trash2, User, Video, Zap, Heart, MessageCircle, Send, PlayCircle, Clock, 
   List, ChevronRight, ChevronLeft, Plus, Edit, Download, ExternalLink, Sliders,
-  HelpCircle, Eye, EyeOff, Globe, ShieldCheck, X
+  HelpCircle, Eye, EyeOff, Globe, ShieldCheck, X, Watch
 } from "lucide-react";
 import { ChurchContext } from "../context/ChurchContext";
 import { 
@@ -22,9 +22,10 @@ import { getMemberFuncoesAdm, getMemberPortalAllowedModules } from "../constants
 import { checkIsMusicoOuLouvor } from "../data/repertorioData";
 import { isProdutoExemplo, EXEMPLO_PRODUTO_IDS } from "../data/lojaVirtualData";
 import { CachedImage } from "./CachedImage";
+import { runMemberSmartwatchPassiveCheck } from "../services/smartwatchService";
 
 const PortalHome = ({ user, db, setView }) => {
-    const { notifications, clearAllNotifications } = useContext(ChurchContext);
+    const { notifications, clearAllNotifications, appId } = useContext(ChurchContext);
     const hojeObj = new Date();
     const hoje = hojeObj.toISOString().split('T')[0];
     const currentMonthStr = hojeObj.toISOString().slice(0, 7);
@@ -77,6 +78,15 @@ const PortalHome = ({ user, db, setView }) => {
     const canAccessFormacaoHome = isAlunoOuCandidatoHome || isPastorHome || isPresbiteroHome || isProfessor || currentUser.nivel === 'master' || userRolesHome.some(r => ['ADMINISTRADOR', 'SUPERINTENDENTE', 'COORDENADOR'].includes(r));
     const isMusicoHome = checkIsMusicoOuLouvor(currentUser, db);
     
+    // Espelhamento passivo (zero polling) de novos avisos e compromissos próximos para o Smartwatch do membro
+    useEffect(() => {
+        if (!appId || !currentUser?.id) return;
+        const timer = setTimeout(() => {
+            runMemberSmartwatchPassiveCheck({ appId, member: currentUser, db });
+        }, 1200);
+        return () => clearTimeout(timer);
+    }, [appId, currentUser?.id, db?.agenda?.length, db?.tarefas?.length, db?.mural?.length]);
+
     const [devocional, setDevocional] = useState('');
     const [loadingDev, setLoadingDev] = useState(false);
     const [homeViewTab, setHomeViewTab] = useState<'cockpit' | 'conquistas' | 'linha_tempo' | 'devocional' | 'tudo'>('cockpit');
@@ -659,6 +669,11 @@ const PortalHome = ({ user, db, setView }) => {
                     <div className="w-8 h-8 sm:w-9 sm:h-9 bg-amber-50 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400 rounded-xl flex items-center justify-center mb-1.5 group-hover:bg-amber-500 group-hover:text-white transition-colors"><ShoppingBag size={17} className="sm:w-5 sm:h-5"/></div>
                     <span className="font-bold text-slate-800 dark:text-slate-100 text-[11px] sm:text-xs truncate max-w-full leading-tight">Loja</span>
                     <span className="text-[9px] font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-tight truncate max-w-full">Produtos</span>
+                </button>
+                <button onClick={() => setView('portal_smartwatch')} className="bg-white dark:bg-slate-900 p-2.5 sm:p-3 rounded-2xl border border-cyan-200/80 dark:border-cyan-900/60 shadow-xs hover:shadow-sm hover:border-cyan-400 dark:hover:border-cyan-700 transition-all flex flex-col items-center text-center group cursor-pointer">
+                    <div className="w-8 h-8 sm:w-9 sm:h-9 bg-cyan-50 dark:bg-cyan-950/50 text-cyan-600 dark:text-cyan-400 rounded-xl flex items-center justify-center mb-1.5 group-hover:bg-cyan-600 group-hover:text-white transition-colors"><Watch size={17} className="sm:w-5 sm:h-5"/></div>
+                    <span className="font-bold text-slate-800 dark:text-slate-100 text-[11px] sm:text-xs truncate max-w-full leading-tight">Smartwatch</span>
+                    <span className="text-[9px] font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-tight truncate max-w-full">Relógio</span>
                 </button>
                 {isMusicoHome && (
                     <button onClick={() => setView('portal_repertorio')} className="bg-white dark:bg-slate-900 p-2.5 sm:p-3 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs hover:shadow-sm hover:border-violet-300 dark:hover:border-violet-700 transition-all flex flex-col items-center text-center group cursor-pointer">

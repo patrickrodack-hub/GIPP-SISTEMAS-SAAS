@@ -4,6 +4,7 @@ import jsPDF from 'jspdf';
 import html2canvas from 'html2canvas';
 import { toPng, toJpeg, toBlob } from 'html-to-image';
 import { getAdminAuthHeaders } from '../services/adminSession';
+import { formatWatchNotification } from '../services/smartwatchService';
 import { 
   PieChart, Pie, Cell, AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip, ResponsiveContainer, BarChart, Bar, Legend, LineChart, Line
 } from 'recharts';
@@ -222,14 +223,37 @@ const ModuleBoletim = () => {
 
         setSendingPush(true);
         try {
+            const watchPayload = formatWatchNotification({
+                title: alertTitle,
+                body: alertBody,
+                category: 'aviso',
+                url: '/#portal_mural',
+                watchActionView: 'portal_mural',
+            });
+
+            const filteredForWatch = validSubs.filter((s: any) => {
+                if (s?.watchPrefs?.enabled === false) return false;
+                if (s?.watchPrefs?.categories?.avisos === false) return false;
+                return true;
+            });
+
             const response = await fetch('/api/push/send', {
                 method: 'POST',
                 headers: getAdminAuthHeaders({ 'Content-Type': 'application/json' }),
                 body: JSON.stringify({
-                    title: alertTitle,
-                    body: alertBody,
-                    subscriptions: validSubs.map(s => s.subscription),
-                    url: '/'
+                    title: watchPayload.title,
+                    body: watchPayload.body,
+                    category: watchPayload.category,
+                    tag: watchPayload.tag,
+                    vibrate: watchPayload.vibrate,
+                    actions: watchPayload.actions,
+                    watchActionView: watchPayload.watchActionView,
+                    respectQuietHours: true,
+                    subscriptions: filteredForWatch.map((s: any) => ({
+                        subscription: s.subscription,
+                        watchPrefs: s.watchPrefs,
+                    })),
+                    url: watchPayload.url
                 })
             });
 
@@ -242,7 +266,10 @@ const ModuleBoletim = () => {
             }
 
             const data = await response.json();
-            addToast(`Alerta Push despachado! ${data.sent} aparelho(s) notificado(s) com sucesso.`, "success");
+            addToast(
+                `Alerta enviado para celulares e smartwatches! ${data.sent} aparelho(s) notificado(s)${data.skippedQuiet ? ` (${data.skippedQuiet} em modo silencioso)` : ''}.`,
+                "success"
+            );
             
             // Registra no mural informativo oficial como aviso urgente de audiência ampla
             await setDoc(doc(dbFirestore, 'artifacts', appId, 'public', 'data', 'mural', 'push_alert_' + Date.now()), {

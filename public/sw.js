@@ -34,9 +34,77 @@ function dataUrlToResponse(dataUrl) {
   }
 }
 
+const WATCH_VIBRATE_MAP = {
+  agenda: [160, 70, 160],
+  escala: [240, 80, 240, 80, 240],
+  aviso: [140, 60, 140],
+  mural: [120, 60, 120],
+  departamento: [180, 70, 180],
+  teste: [150, 70, 150, 70, 250],
+};
+
+function buildWatchNotificationOptions(rawPayload) {
+  const notif = (rawPayload && rawPayload.notification) || rawPayload || {};
+  const extraData = (rawPayload && rawPayload.data) || notif.data || {};
+  const category = String(extraData.category || rawPayload?.category || 'aviso').toLowerCase();
+  const systemIcon = notif.icon || rawPayload?.icon || swCustomIconUrl || DEFAULT_ICON_URL;
+  const systemBadge = notif.badge || rawPayload?.badge || '/pwa-192x192.png' || systemIcon;
+  const vibrate = Array.isArray(rawPayload?.vibrate)
+    ? rawPayload.vibrate
+    : Array.isArray(extraData.vibrate)
+      ? extraData.vibrate
+      : WATCH_VIBRATE_MAP[category] || WATCH_VIBRATE_MAP.aviso;
+
+  const actions = Array.isArray(rawPayload?.actions)
+    ? rawPayload.actions.slice(0, 2)
+    : Array.isArray(extraData.actions)
+      ? extraData.actions.slice(0, 2)
+      : category === 'agenda' || category === 'escala'
+        ? [
+            { action: 'confirmar_presenca', title: 'Confirmar' },
+            { action: 'abrir_portal', title: 'Abrir Portal' },
+          ]
+        : [{ action: 'abrir_portal', title: 'Abrir no Portal' }];
+
+  const title = String(notif.title || rawPayload?.title || `Alerta ${swCustomAppName}`).slice(0, 80);
+  const body = String(notif.body || rawPayload?.body || 'Nova atualização no Portal do Membro.').slice(0, 240);
+
+  return {
+    title,
+    options: {
+      body,
+      icon: systemIcon,
+      badge: systemBadge,
+      vibrate,
+      tag: extraData.tag || rawPayload?.tag || `gipp-${category}`,
+      renotify: true,
+      requireInteraction: category === 'escala',
+      timestamp: Date.now(),
+      actions,
+      data: {
+        url: extraData.url || rawPayload?.url || '/#portal_home',
+        category,
+        eventId: extraData.eventId || '',
+        taskId: extraData.taskId || '',
+        watchActionView: extraData.watchActionView || (category === 'agenda' ? 'portal_agenda' : category === 'escala' ? 'portal_tarefas' : 'portal_home'),
+      },
+    },
+  };
+}
+
 self.addEventListener('message', event => {
   const data = event.data;
-  if (!data || data.type !== 'GIPP_UPDATE_BRANDING') return;
+  if (!data) return;
+
+  if (data.type === 'GIPP_WATCH_NOTIFY' && data.payload) {
+    const built = buildWatchNotificationOptions(data.payload);
+    event.waitUntil(
+      self.registration.showNotification(built.title, built.options).catch(() => {})
+    );
+    return;
+  }
+
+  if (data.type !== 'GIPP_UPDATE_BRANDING') return;
 
   if (data.icon) swCustomIconUrl = data.icon;
   if (data.shortName) swCustomAppName = data.shortName;
@@ -89,20 +157,8 @@ try {
 
   messaging.onBackgroundMessage((payload) => {
     console.log('[sw.js FCM] Mensagem recebida em segundo plano: ', payload);
-    const notificationTitle = payload.notification?.title || `Mensagem do ${swCustomAppName}`;
-    const systemIcon = payload.notification?.icon || swCustomIconUrl || DEFAULT_ICON_URL;
-    const systemBadge = payload.notification?.badge || systemIcon;
-
-    const notificationOptions = {
-      body: payload.notification?.body || 'Você possui uma nova atualização.',
-      icon: systemIcon,
-      badge: systemBadge,
-      data: {
-        url: payload.data?.url || '/'
-      }
-    };
-
-    self.registration.showNotification(notificationTitle, notificationOptions);
+    const built = buildWatchNotificationOptions(payload);
+    self.registration.showNotification(built.title, built.options);
   });
 } catch (e) {
   console.warn("FCM Compat imports skipped inside sw.js:", e);
@@ -204,9 +260,9 @@ self.addEventListener('fetch', event => {
   );
 });
 
-// --- PUSH NOTIFICATION LISTENERS ---
+// --- PUSH NOTIFICATION LISTENERS (SMARTWATCH & MOBILE MIRRORING) ---
 self.addEventListener('push', event => {
-  let data = { title: `Alerta ${swCustomAppName}`, body: 'Mensagem urgente da secretaria' };
+  let data = { title: `Alerta ${swCustomAppName}`, body: 'Nova atualização da igreja' };
   if (event.data) {
     try {
       data = event.data.json();
@@ -215,45 +271,49 @@ self.addEventListener('push', event => {
     }
   }
 
-  let title = data.title || `Alerta ${swCustomAppName}`;
-  let body = data.body || 'Mensagem urgente da secretaria';
-  let customIcon = data.icon || (data.notification && data.notification.icon);
-  let customBadge = data.badge || (data.notification && data.notification.badge);
-  let clickUrl = data.url || (data.notification && data.notification.data && data.notification.data.url) || '/';
-
-  const systemIcon = customIcon || swCustomIconUrl || DEFAULT_ICON_URL;
-  const systemBadge = customBadge || systemIcon;
-
-  const options = {
-    body: body,
-    icon: systemIcon,
-    badge: systemBadge,
-    vibrate: [150, 80, 150],
-    data: {
-      url: clickUrl
-    }
-  };
-
+  const built = buildWatchNotificationOptions(data);
   event.waitUntil(
-    self.registration.showNotification(title, options)
+    self.registration.showNotification(built.title, built.options)
   );
 });
 
 self.addEventListener('notificationclick', event => {
   event.notification.close();
-  const urlToOpen = event.notification.data?.url || '/';
+  const notifData = event.notification.data || {};
+  const action = event.action || 'abrir_portal';
+
+  let targetUrl = notifData.url || '/';
+  if (action === 'confirmar_presenca') {
+    const params = new URLSearchParams();
+    params.set('watchAction', 'confirmar');
+    if (notifData.eventId) params.set('eventId', notifData.eventId);
+    if (notifData.taskId) params.set('taskId', notifData.taskId);
+    if (notifData.watchActionView) params.set('view', notifData.watchActionView);
+    targetUrl = `/?${params.toString()}`;
+  } else if (notifData.watchActionView && targetUrl === '/') {
+    targetUrl = `/?view=${encodeURIComponent(notifData.watchActionView)}`;
+  }
 
   event.waitUntil(
     self.clients.matchAll({ type: 'window', includeUncontrolled: true })
       .then(windowClients => {
         for (let i = 0; i < windowClients.length; i++) {
           const client = windowClients[i];
-          if (client.url.includes(urlToOpen) && 'focus' in client) {
+          if ('focus' in client) {
+            try {
+              client.postMessage({
+                type: 'GIPP_WATCH_ACTION',
+                action,
+                eventId: notifData.eventId || '',
+                taskId: notifData.taskId || '',
+                view: notifData.watchActionView || 'portal_home',
+              });
+            } catch (_) {}
             return client.focus();
           }
         }
         if (self.clients.openWindow) {
-          return self.clients.openWindow(urlToOpen);
+          return self.clients.openWindow(targetUrl);
         }
       })
   );

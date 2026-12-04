@@ -18,7 +18,7 @@ import {
   LayoutTemplate, MousePointerClick, Image, Baby, HardHat, ShieldCheck, QrCode, UserCircle, Maximize, Minimize,
   Sun, Moon, Package, Flame, Minus, Newspaper, BookOpenText, IdCard, Badge, Car, ShoppingBag,
   Inbox, Send as SendIcon, Reply, Forward, MoreHorizontal, Key, Headset, Server, Sliders, CalendarClock, CalendarDays, ArrowRight, Gamepad2, Terminal, Grid, HardDrive, Rocket, SlidersHorizontal, Pin,
-  ArrowUpDown, ArrowUp, ArrowDown
+  ArrowUpDown, ArrowUp, ArrowDown, Watch
 } from 'lucide-react';
 
 import { initializeApp } from 'firebase/app';
@@ -187,6 +187,7 @@ const ModuleLojaVirtualAdmin = lazy(() => import('./components/ModuleLojaVirtual
 const ModuleInscricoesEventos = lazy(() => import('./components/ModuleInscricoesEventos'));
 const PortalLojaMembro = lazy(() => import('./components/PortalLojaMembro'));
 const PortalRepertorio = lazy(() => import('./components/PortalRepertorio'));
+const PortalSmartwatch = lazy(() => import('./components/PortalSmartwatch'));
 import { checkIsMusicoOuLouvor } from './data/repertorioData';
 import { isProdutoExemplo, EXEMPLO_PRODUTO_IDS } from './data/lojaVirtualData';
 const LockScreenModal = lazy(() => import('./components/LockScreenModal').then(m => ({ default: m.LockScreenModal })));
@@ -5093,6 +5094,7 @@ const MemberPortalLayout = () => {
         { id: 'portal_carteirinha', icon: QrCode, label: 'Cartão', hoverColor: 'group-hover:text-pink-500' },
         { id: 'portal_inscricoes', icon: CalendarDays, label: 'Inscrições & Eventos', hoverColor: 'group-hover:text-violet-600' },
         { id: 'portal_repertorio', icon: Music, label: 'Repertório & Cifras', hoverColor: 'group-hover:text-violet-500' },
+        { id: 'portal_smartwatch', icon: Watch, label: 'Smartwatch', hoverColor: 'group-hover:text-cyan-500' },
         { id: 'portal_loja', icon: ShoppingBag, label: 'Loja Virtual', hoverColor: 'group-hover:text-amber-500' },
         { id: 'portal_interativo', icon: Gamepad2, label: 'Interatividade', hoverColor: 'group-hover:text-indigo-400' },
     ];
@@ -5109,7 +5111,7 @@ const MemberPortalLayout = () => {
     ];
 
     const filteredBaseNavItems = baseNavItems.filter(item => {
-        if (item.id === 'portal_home' || item.id === 'portal_cursos' || item.id === 'portal_interativo' || item.id === 'portal_loja' || item.id === 'portal_inscricoes') return true;
+        if (item.id === 'portal_home' || item.id === 'portal_cursos' || item.id === 'portal_interativo' || item.id === 'portal_loja' || item.id === 'portal_inscricoes' || item.id === 'portal_smartwatch') return true;
         if (item.id === 'portal_professor_ebd') {
             return isProfessor;
         }
@@ -5238,11 +5240,73 @@ const MemberPortalLayout = () => {
                     <ModuleInscricoesEventos initialMode="portal" portalOnly={true} onClose={() => setView('portal_home')} />
                 </Suspense>
             );
+            case 'portal_smartwatch': return (
+                <Suspense fallback={<div className="p-8 text-center"><Loader2 className="animate-spin text-indigo-600 mx-auto" size={32}/></div>}>
+                    <PortalSmartwatch user={currentUserNav} db={db} setView={setView} />
+                </Suspense>
+            );
             case 'portal_interativo': return <ModuleInterativo onClose={() => setView('portal_home')} />;
             case 'portal_home': return null; // Mantido montado em cache permanente abaixo para troca 0ms
             default: return null;
         }
     };
+
+    // Recebe ações rápidas disparadas pelo botão do Smartwatch ("Confirmar" / "Abrir Portal")
+    useEffect(() => {
+        const handleWatchQuickAction = async (payload: { action?: string; eventId?: string; taskId?: string; view?: string }) => {
+            if (!payload) return;
+            if (payload.view && typeof payload.view === 'string' && payload.view.startsWith('portal_')) {
+                setView(payload.view);
+            }
+            if (payload.action === 'confirmar_presenca' || payload.action === 'confirmar') {
+                try {
+                    if (payload.eventId && dbFirestore && appId) {
+                        const evt = (db.agenda || []).find((e: any) => e.id === payload.eventId);
+                        if (evt) {
+                            const novasPresencas = { ...(evt.presencas || {}), [currentUserNav.id]: 'confirmado' };
+                            await setDoc(doc(dbFirestore, 'artifacts', appId, 'public', 'data', 'agenda', payload.eventId), { presencas: novasPresencas }, { merge: true });
+                            addToast(`Presença confirmada pelo Smartwatch em "${evt.titulo}"!`, 'success');
+                        }
+                    } else if (payload.taskId && dbFirestore && appId) {
+                        const task = (db.tarefas || []).find((t: any) => t.id === payload.taskId);
+                        if (task && Array.isArray(task.equipe)) {
+                            const novaEquipe = task.equipe.map((m: any) =>
+                                (m.id === currentUserNav.id || m.nome === currentUserNav.nome) ? { ...m, status_presenca: 'confirmado' } : m
+                            );
+                            await setDoc(doc(dbFirestore, 'artifacts', appId, 'public', 'data', 'tarefas', payload.taskId), { equipe: novaEquipe }, { merge: true });
+                            addToast(`Escala confirmada pelo Smartwatch: "${task.titulo}"!`, 'success');
+                        }
+                    }
+                } catch {}
+            }
+        };
+
+        // Verifica se abriu o app via deep link de ação do relógio
+        try {
+            const params = new URLSearchParams(window.location.search);
+            const watchAction = params.get('watchAction');
+            const targetView = params.get('view');
+            if (watchAction || (targetView && targetView.startsWith('portal_'))) {
+                handleWatchQuickAction({
+                    action: watchAction || 'abrir_portal',
+                    eventId: params.get('eventId') || '',
+                    taskId: params.get('taskId') || '',
+                    view: targetView || undefined,
+                });
+                const cleanUrl = window.location.pathname + window.location.hash;
+                window.history.replaceState({}, '', cleanUrl);
+            }
+        } catch {}
+
+        if (typeof navigator === 'undefined' || !('serviceWorker' in navigator)) return;
+        const onSwMessage = (event: MessageEvent) => {
+            if (event?.data?.type === 'GIPP_WATCH_ACTION') {
+                handleWatchQuickAction(event.data);
+            }
+        };
+        navigator.serviceWorker.addEventListener('message', onSwMessage);
+        return () => navigator.serviceWorker.removeEventListener('message', onSwMessage);
+    }, [currentUserNav?.id, dbFirestore, appId]);
 
     const isInterativoMode = view === 'portal_interativo' || view === 'portal_loja' || view === 'portal_repertorio' || view === 'portal_inscricoes';
 
@@ -9057,6 +9121,8 @@ export default function App() {
           userId: user?.id || 'anonymous',
           userNome: user?.nome || (user?.usuario ? user.usuario : 'Operador Autenticado'),
           userTipo: user?.tipo || 'membro',
+          userDepartamento: user?.departamento || user?.ministerio || '',
+          congregacaoId: user?.congregacao_id || 'sede',
           userAgent: typeof navigator !== 'undefined' ? navigator.userAgent : '',
           ip: realClientIp,
           location: realLocation,

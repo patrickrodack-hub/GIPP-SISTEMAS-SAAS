@@ -3,10 +3,11 @@ import {
   Calendar, Clock, MapPin, ChevronLeft, ChevronRight, User, 
   CheckCircle2, AlertCircle, Sparkles, Users, Info, Bell, Filter, 
   List, CalendarDays, CalendarClock, ExternalLink, Check,
-  Download, Briefcase, CheckCircle, Ban
+  Download, Briefcase, CheckCircle, Ban, Watch
 } from "lucide-react";
 import { ChurchContext } from "../context/ChurchContext";
 import { Button, formatDateLocal, getTodayDate } from "../utils/sharedHelpers";
+import { getMemberWatchSchedule, downloadMemberScheduleICS } from "../services/smartwatchService";
 
 const PortalAgenda = ({ user, db }) => {
     const { setDoc, doc, dbFirestore, appId, addToast } = useContext(ChurchContext);
@@ -50,42 +51,40 @@ const PortalAgenda = ({ user, db }) => {
 
     const handleCreateEventICS = (evt: any) => {
         try {
-            const title = `Evento GIPP: ${evt.titulo}`;
-            const dateStr = evt.data ? evt.data.replace(/-/g, '') : new Date().toISOString().split('T')[0].replace(/-/g, '');
-            const startTime = `${dateStr}T${(evt.hora || '19:00').replace(/:/g, '')}00`;
-            const endTime = `${dateStr}T${(evt.hora || '21:00').replace(/:/g, '')}00`;
-            
-            const desc = `Compromisso: ${evt.titulo}. Local: ${evt.local || 'Templo Sede'}. Tipo: ${evt.tipo}.`;
-            
-            const icsContent = [
-                'BEGIN:VCALENDAR',
-                'VERSION:2.0',
-                'PRODID:-//GIPP//ChurchManagement//PT',
-                'BEGIN:VEVENT',
-                `UID:gipp_evt_${evt.id}@gipp.app`,
-                'SEQUENCE:0',
-                `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').split('.')[0]}Z`,
-                `DTSTART:${startTime}`,
-                `DTEND:${endTime}`,
-                `SUMMARY:${title}`,
-                `DESCRIPTION:${desc}`,
-                `LOCATION:${evt.local || 'Templo Sede'}`,
-                'END:VEVENT',
-                'END:VCALENDAR'
-            ].join('\r\n');
-
-            const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
-            const url = URL.createObjectURL(blob);
-            const link = document.createElement('a');
-            link.href = url;
-            link.setAttribute('download', `evento_${evt.titulo.toLowerCase().replace(/\s+/g, '_')}.ics`);
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-            addToast("Exportado para seu calendário local!", "success");
+            const ok = downloadMemberScheduleICS(
+                [
+                    {
+                        id: `evt_${evt.id}`,
+                        kind: 'evento',
+                        title: evt.titulo || 'Evento da Igreja',
+                        date: evt.data || hoje,
+                        time: evt.hora || '19:00',
+                        location: evt.local || 'Templo Sede',
+                        details: evt.descricao || `Tipo: ${evt.tipo || 'Programação Oficial'}`,
+                        confirmed: evt.presencas?.[user.id] === 'confirmado',
+                        sourceEventId: evt.id,
+                    },
+                ],
+                db?.igreja?.nome || 'Igreja',
+                user?.nome || 'Membro',
+                `evento_${String(evt.titulo || 'gipp').toLowerCase().replace(/[^a-z0-9]+/g, '_')}.ics`
+            );
+            if (ok) {
+                addToast("Exportado com alarmes de 24h e 1h para o calendário do celular e Smartwatch!", "success");
+            }
         } catch (e) {
             addToast("Erro ao gerar arquivo de calendário.", "error");
         }
+    };
+
+    const handleSyncAllToSmartwatch = () => {
+        const items = getMemberWatchSchedule(db, user);
+        if (!items.length) {
+            addToast("Não há eventos ou escalas futuras para sincronizar no relógio.", "info");
+            return;
+        }
+        downloadMemberScheduleICS(items, db?.igreja?.nome || 'Igreja', user?.nome || 'Membro');
+        addToast(`Agenda completa (${items.length} compromissos com alertas) exportada para o seu Smartwatch!`, "success");
     };
 
     // --- CALENDAR GRID GENERATOR ---
@@ -173,19 +172,28 @@ const PortalAgenda = ({ user, db }) => {
                     </div>
                 </div>
                 
-                <div className="flex bg-slate-100 dark:bg-slate-800/80 p-1 rounded-xl border border-slate-200/80 dark:border-slate-700 shrink-0 w-full sm:w-auto">
+                <div className="flex flex-wrap items-center gap-2 shrink-0 w-full sm:w-auto">
                     <button
-                        onClick={() => setActiveTab('calendario')}
-                        className={`flex-1 sm:flex-none px-4 py-2 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer ${activeTab === 'calendario' ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-xs border border-slate-200/80 dark:border-slate-700' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white border border-transparent'}`}
+                        onClick={handleSyncAllToSmartwatch}
+                        className="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer transition-colors"
                     >
-                        <CalendarClock size={15}/> Calendário Mensal
+                        <Watch size={15} className="text-cyan-600 dark:text-cyan-400" />
+                        Sincronizar Relógio (.ics)
                     </button>
-                    <button
-                        onClick={() => setActiveTab('lista')}
-                        className={`flex-1 sm:flex-none px-4 py-2 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer ${activeTab === 'lista' ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-xs border border-slate-200/80 dark:border-slate-700' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white border border-transparent'}`}
-                    >
-                        <List size={15}/> Próximos Eventos
-                    </button>
+                    <div className="flex bg-slate-100 dark:bg-slate-800/80 p-1 rounded-xl border border-slate-200/80 dark:border-slate-700 flex-1 sm:flex-none">
+                        <button
+                            onClick={() => setActiveTab('calendario')}
+                            className={`flex-1 sm:flex-none px-4 py-2 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer ${activeTab === 'calendario' ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-xs border border-slate-200/80 dark:border-slate-700' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white border border-transparent'}`}
+                        >
+                            <CalendarClock size={15}/> Calendário Mensal
+                        </button>
+                        <button
+                            onClick={() => setActiveTab('lista')}
+                            className={`flex-1 sm:flex-none px-4 py-2 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer ${activeTab === 'lista' ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-xs border border-slate-200/80 dark:border-slate-700' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white border border-transparent'}`}
+                        >
+                            <List size={15}/> Próximos Eventos
+                        </button>
+                    </div>
                 </div>
             </div>
 

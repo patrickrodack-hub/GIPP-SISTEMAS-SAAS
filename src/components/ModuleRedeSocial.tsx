@@ -19,6 +19,7 @@ import {
   ChurchContext, Button, FormInput, FormSelect,
   copyToClipboard, playMenuSound, playNotificationSound, getTodayDate, formatDateLocal
 } from '../App';
+import { dispatchWatchPushToMembers } from '../services/smartwatchService';
 
 // Presets representing template structures
 const CATEGORIES = [
@@ -689,12 +690,41 @@ const ModuleRedeSocial = () => {
       };
 
       if (dbFirestore && appId) {
-        // Gravar no Firestore global
-        await addDoc(collection(dbFirestore, 'artifacts', appId, 'public', 'data', 'notificacoes'), pushDoc);
+        // Gravar no mural oficial permitido pelas regras do Firestore
+        await addDoc(collection(dbFirestore, 'artifacts', appId, 'public', 'data', 'mural'), {
+          titulo: pushTitle,
+          conteudo: activeText ? `${pushBody}\n\n${activeText}` : pushBody,
+          autor: user?.nome || user?.usuario || 'Secretaria Oficial',
+          data: new Date().toISOString(),
+          targetAudience: pushTarget,
+          urgente: true,
+        });
+      }
+
+      // Disparo real em segundo plano para celulares e Smartwatches dos membros inscritos
+      let watchSent = 0;
+      try {
+        const res = await dispatchWatchPushToMembers({
+          pushSubscriptions: db?.push_subscriptions || [],
+          title: pushTitle,
+          body: pushBody,
+          category: pushTarget === 'todos' ? 'aviso' : 'departamento',
+          targetAudience: pushTarget === 'obreiros' ? 'obreiros' : pushTarget === 'jovens' ? 'jovens' : 'todos',
+          url: '/#portal_mural',
+          watchActionView: 'portal_mural',
+        });
+        watchSent = res.sent;
+      } catch (pushErr) {
+        console.warn('[ModuleRedeSocial] Push para smartwatch não enviado:', pushErr);
       }
 
       playNotificationSound();
-      addToast(`Sucesso! Aviso Push disparado para canais de segmentação: [${pushTarget.toUpperCase()}]`, "success");
+      addToast(
+        watchSent > 0
+          ? `Aviso publicado e enviado para ${watchSent} celular(es)/smartwatch(es) [${pushTarget.toUpperCase()}]!`
+          : `Aviso publicado no Mural para [${pushTarget.toUpperCase()}]!`,
+        "success"
+      );
       setIsPushModalOpen(false);
       setPushTitle('');
       setPushBody('');
