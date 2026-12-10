@@ -263,12 +263,12 @@ const ModuleDesenvolvedor = () => {
             saas_nome_sistema: "GIPP"
         };
         const metadata = `// =================================================================
-// DEPOSIT DOSSIER - SYSTEM GIPP v14.0.0
+// DEPOSIT DOSSIER - SYSTEM GIPP v15.0.0
 // OWNER: \${igrejaData.nome}
 // CNPJ: \${igrejaData.cnpj}
 // DOMAIN: \${typeof window !== 'undefined' ? window.location.origin : 'localhost'}
 // SHARES: Standard License (Lei do Software nº 9.609/1998)
-// CORE MODULES: Database Schema, Secretarias, Financeiro, EBD, Teologia CGADB
+// CORE MODULES: Database Schema, GIPP IA, Secretarias, Financeiro, EBD, Teologia CGADB
 // =================================================================
 export const GIPP_AUTH_VERIFICATION = {
     canonical_register: "\${igrejaData.canon_registro_geral}",
@@ -311,7 +311,7 @@ CNPJ/CPF (se houver): \${suspectCnpj || "NÃO CADASTRADO"}
 
 Prezado(a) Senhor(a),
     
-Pela presente Notificação Extrajudicial, o NOTIFICANTE, na qualidade de legítimo titular e licenciado exclusivo da propriedade intelectual do ecossistema de software GIPP (Gestão Integrada Pastoral e Patrimonial) v14.0.0, sob o número de registro canon eclesiástico \${igrejaData.canon_registro_geral} e sob a tutela jurídica das Leis Federais nº 9.609/1998 (Lei do Software) e nº 9.610/1998 (Direitos Autorais), vem NOTIFICAR vossa senhoria acerca dos seguintes fatos:
+Pela presente Notificação Extrajudicial, o NOTIFICANTE, na qualidade de legítimo titular e licenciado exclusivo da propriedade intelectual do ecossistema de software GIPP (Gestão Integrada Pastoral e Patrimonial) v15.0.0, sob o número de registro canon eclesiástico \${igrejaData.canon_registro_geral} e sob a tutela jurídica das Leis Federais nº 9.609/1998 (Lei do Software) e nº 9.610/1998 (Direitos Autorais), vem NOTIFICAR vossa senhoria acerca dos seguintes fatos:
 
 Constatou-se o uso não autorizado, engenharia reversa, plágio ou cópia idêntica de porções fundamentais de nosso código-fonte, banco de dados ou layout estético do sistema GIPP na seguinte esfera:
 "\${unauthorizedDetails || "Cópia não autorizada do painel eclesiástico e banco de dados."}"
@@ -3250,7 +3250,7 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
 
                                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                                     <FormInput label="Nome do Sistema" value={data.saas_nome_sistema || ''} onChange={v => setData({...data, saas_nome_sistema: v})} placeholder="Ex: GIPP - GESTÃO DE IGREJA" className="!mb-0" />
-                                    <FormInput label="Versão do Sistema / Licenciamento" value={data.saas_versao_sistema || ''} onChange={v => setData({...data, saas_versao_sistema: v})} placeholder="Ex: Versão 7.1.0 (SaaS Platinum Edition)" className="!mb-0" />
+                                    <FormInput label="Versão do Sistema / Licenciamento" value={data.saas_versao_sistema || ''} onChange={v => setData({...data, saas_versao_sistema: v})} placeholder="Ex: Versão 15.0.0 Ultimate Platinum v20" className="!mb-0" />
                                     <FormInput label="Site Oficial" value={data.saas_site || ''} onChange={v => setData({...data, saas_site: v})} placeholder="Ex: https://gipp-site.vercel.app/" className="!mb-0" />
                                 </div>
 
@@ -5002,7 +5002,7 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                                     <button
                                         type="button"
                                         onClick={() => {
-                                            const eulaText = `CONTRATO DE LICENÇA DE USO DE SOFTWARE GIPP v14.0.0\n\nLicenciado: \${igrejaData.nome}\nCNPJ: \${igrejaData.cnpj}\nForo: \${igrejaData.cidade}/\${igrejaData.uf}\n\nTermos e limitações de cópia protegidos pela Lei Federal nº 9.609/1998 (Lei do Software) e Lei nº 13.709/2018 (LGPD). Fica expressamente vedada engenharia reversa ou reprodução sem anuência prévia.`;
+                                            const eulaText = `CONTRATO DE LICENÇA DE USO DE SOFTWARE GIPP v15.0.0\n\nLicenciado: \${igrejaData.nome}\nCNPJ: \${igrejaData.cnpj}\nForo: \${igrejaData.cidade}/\${igrejaData.uf}\n\nTermos e limitações de cópia protegidos pela Lei Federal nº 9.609/1998 (Lei do Software) e Lei nº 13.709/2018 (LGPD). Fica expressamente vedada engenharia reversa ou reprodução sem anuência prévia.`;
                                             navigator.clipboard.writeText(eulaText);
                                             addToast("Termo de EULA copiado para a área de transferência!", "success");
                                         }}
@@ -5051,7 +5051,7 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                         
                         doc.setFontSize(9);
                         doc.setTextColor(52, 211, 153); // emerald-400
-                        doc.text("SISTEMA GIPP v14.0.0 • DOSSIÊ DE AUDITORIA E COMPLIANCE GOOGLE CLOUD", 105, 24, { align: 'center' });
+                        doc.text("SISTEMA GIPP v15.0.0 • DOSSIÊ DE AUDITORIA E COMPLIANCE GOOGLE CLOUD", 105, 24, { align: 'center' });
                         
                         doc.setDrawColor(79, 70, 229);
                         doc.setLineWidth(0.5);
@@ -5067,7 +5067,7 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                         doc.setTextColor(51, 65, 85);
                         
                         const infoLines = [
-                            `Nome Comercial do Ativo: GIPP - Gestão Integrada Pastoral e Patrimonial v14.0.0`,
+                            `Nome Comercial do Ativo: GIPP - Gestão Integrada Pastoral e Patrimonial v15.0.0`,
                             `Natureza Técnica: Software Aplicativo ERP/SaaS de Governança Eclesiástica Multitenant`,
                             `Engenharia de Execução: Dual-Sync Híbrido (Hospedagem Cloud Run + Execução Local PC Desktop)`,
                             `Proprietário do Cadastro Mestre: ${igrejaData.nome}`,
@@ -5745,7 +5745,7 @@ Agende uma demonstração gratuita agora mesmo!
                         
                         pdf.setFontSize(9);
                         pdf.setTextColor(52, 211, 153); // emerald-400
-                        pdf.text("SISTEMA GIPP v9.5 • MAPEAMENTO COMPLETO DE MÓDULOS E PROPOSTA DE VALOR", 105, 24, { align: 'center' });
+                        pdf.text("SISTEMA GIPP v15.0.0 • MAPEAMENTO COMPLETO DE MÓDULOS E PROPOSTA DE VALOR", 105, 24, { align: 'center' });
                         
                         let y = 45;
 
@@ -6643,7 +6643,7 @@ Agende uma demonstração gratuita agora mesmo!
                         text: 'Consagre ao Senhor tudo o que você faz, e os seus planos serão bem-sucedidos.',
                         ref: 'PROVÉRBIOS 16:3'
                     }}
-                    systemVersion="14.0.0"
+                    systemVersion="15.0.0"
                     isMobileDevice={false}
                     loginMode={previewLoginMode}
                     setLoginMode={setPreviewLoginMode}

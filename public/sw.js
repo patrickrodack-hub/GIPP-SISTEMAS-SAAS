@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gipp-cache-v4';
+const CACHE_NAME = 'gipp-cache-v5';
 const BRANDING_CACHE_NAME = 'gipp-branding-v1';
 const DEFAULT_ICON_URL = 'https://cdn-icons-png.flaticon.com/512/3004/3004613.png';
 

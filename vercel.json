@@ -25,6 +25,10 @@
       "destination": "/api/index"
     },
     {
+      "source": "/pwa-badge-v2.png",
+      "destination": "/api/index"
+    },
+    {
       "source": "/favicon.ico",
       "destination": "/api/index"
     },
@@ -33,7 +37,7 @@
       "destination": "/api/index"
     },
     {
-      "source": "/((?!api/|manifest\\.json|sw\\.js|firebase-messaging-sw\\.js|telao\\.html|apple-touch-icon\\.png|pwa-192x192\\.png|pwa-512x512\\.png|favicon\\.ico|assets/).*)",
+      "source": "/((?!api/|manifest\\.json|sw\\.js|firebase-messaging-sw\\.js|telao\\.html|apple-touch-icon\\.png|pwa-192x192\\.png|pwa-512x512\\.png|pwa-badge-v2\\.png|favicon\\.ico|assets/).*)",
       "destination": "/index.html"
     }
   ]

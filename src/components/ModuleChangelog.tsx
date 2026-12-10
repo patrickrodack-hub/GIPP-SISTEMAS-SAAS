@@ -23,11 +23,73 @@ const inlineCode =
 
 const CHANGELOG_ENTRIES: ChangelogEntry[] = [
     {
-        version: 'v14.0.0',
-        title: 'GIPP Ultimate Platinum v19 • Repertório & Cifras Integrais sem Cortes, Revista EBD Estruturada com Metadados e Central de Avisos de Atualização',
-        date: 'Outubro 2026 (Atual)',
+        version: 'v15.0.0',
+        title: 'GIPP Ultimate Platinum v20 • Módulo GIPP IA (Agente Analítico & Dashboards), Transparência de Tokens/Custos por Resposta, Chave API Dedicada & Badge Smartwatch/PWA',
+        date: 'Dezembro 2026 (Atual)',
         isCurrent: true,
         accent: 'indigo',
+        items: [
+            {
+                title: 'Novo Módulo GIPP IA — Assistente Operacional e Analítico em Linguagem Natural:',
+                description: (
+                    <>
+                        Lançamento do módulo <code className={inlineCode}>GIPP IA</code> integrado aos 11 domínios reais do sistema (Financeiro, Membros, Congregações, Visitantes, Secretaria/Produtividade, EBD/Cursos, Patrimônio/Frotas, Loja Virtual, DP/RH, Missões/Kids e Usuários/Auditoria), com manutenção contínua de contexto entre perguntas complementares e insights proativos automáticos.
+                    </>
+                ),
+                searchText:
+                    'GIPP IA Assistente Analítico Linguagem Natural Chat Inteligente Contexto Insights Proativos v15.0.0',
+            },
+            {
+                title: 'Geração Dinâmica de Dashboards, Relatórios Tabulares e Exportação PDF/Excel:',
+                description:
+                    'Criação sob demanda de KPIs executivos, gráficos interativos (barras, linhas, área e pizza com alternância rápida) e tabelas analíticas pesquisáveis com exportação instantânea em PDF e Excel (.xlsx).',
+                searchText:
+                    'Dashboards Dinâmicos Gráficos Barras Linhas Pizza KPIs Relatórios Tabulares Exportação PDF Excel xlsx',
+            },
+            {
+                title: 'Consumo de Tokens e Valor Estimado (R$ e US$) ao Final de Cada Resposta:',
+                description: (
+                    <>
+                        Captura de metadados reais (<code className={inlineCode}>usageMetadata</code>) exibindo ao final de cada resposta os tokens de entrada, saída, total, modelo utilizado e valor estimado em Reais (R$) e Dólares (US$), além do acumulado da conversa no rodapé do chat, no painel de auditoria e nas exportações PDF/Excel.
+                    </>
+                ),
+                searchText:
+                    'Tokens Custo Valor Resposta Reais Dólares usageMetadata Auditoria Consumo IA',
+            },
+            {
+                title: 'Controle de Permissões Estrito, Histórico Privado & Chave API Dedicada:',
+                description: (
+                    <>
+                        Respeito rigoroso às permissões de cada perfil autenticado (nunca retornando dados de módulos restritos), persistência privativa das conversas no Firestore, trilha de auditoria exportável e suporte à chave isolada <code className={inlineCode}>GIPP_IA_GEMINI_API_KEY</code> exclusiva para o chat sem interferir nos demais módulos.
+                    </>
+                ),
+                searchText:
+                    'Permissões Privacidade Firestore Auditoria GIPP_IA_GEMINI_API_KEY Chave Dedicada Chat',
+            },
+            {
+                title: 'Correção do Ícone Esquerdo de Notificações (Smartwatch & PWA) e Roteamento Vercel:',
+                description: (
+                    <>
+                        Nova badge monocromática <code className={inlineCode}>/pwa-badge-v2.png</code> entregue pelo servidor e Service Workers (<code className={inlineCode}>sw.js</code> cache v5 e <code className={inlineCode}>firebase-messaging-sw.js</code>), com rewrite oficial no <code className={inlineCode}>vercel.json</code> para exibição nítida em smartwatches, Android e desktop.
+                    </>
+                ),
+                searchText:
+                    'Smartwatch PWA Notificações Push Badge pwa-badge-v2.png Service Worker Vercel',
+            },
+            {
+                title: 'Atualização Global da Versão & Documentação Integrada:',
+                description:
+                    'Elevação completa do ecossistema para GIPP v15.0.0 Ultimate Platinum v20 na tela de boot/splash, tela de login, layouts, sobre o sistema, registro de software, sentinela, manual do usuário, e-books em PDF e catálogo comercial.',
+                searchText:
+                    'v15.0.0 Ultimate Platinum v20 Splash Login Manual E-books Documentação',
+            },
+        ],
+    },
+    {
+        version: 'v14.0.0',
+        title: 'GIPP Ultimate Platinum v19 • Repertório & Cifras Integrais sem Cortes, Revista EBD Estruturada com Metadados e Central de Avisos de Atualização',
+        date: 'Outubro 2026 (Anterior)',
+        accent: 'slate',
         items: [
             {
                 title: 'Repertório Musical e Cifras 100% Integrais (Sem Cortes):',
@@ -1592,7 +1654,7 @@ const ModuleChangelog = () => {
                         Nenhuma atualização encontrada para "{searchQuery}"
                     </p>
                     <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-                        Tente buscar por termos como "EBD", "Pix", "Impressão", "v14.0.0" ou "LGPD".
+                        Tente buscar por termos como "GIPP IA", "Tokens", "EBD", "Pix", "v15.0.0" ou "LGPD".
                     </p>
                 </div>
             ) : (

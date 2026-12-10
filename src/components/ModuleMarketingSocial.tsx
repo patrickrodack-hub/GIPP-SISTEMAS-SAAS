@@ -1142,7 +1142,7 @@ const ModuleMarketingSocial: React.FC = () => {
 
                 doc.setFontSize(16);
                 doc.setFont("helvetica", "normal");
-                doc.text("Soluções Inteligentes GIPP para Igrejas Centenárias", 15, 87);
+                doc.text("Soluções Inteligentes GIPP v15.0.0 Ultimate Platinum v20", 15, 87);
 
                 doc.setFontSize(28);
                 doc.setFont("helvetica", "bold");
@@ -1150,7 +1150,7 @@ const ModuleMarketingSocial: React.FC = () => {
 
                 doc.setFontSize(13);
                 doc.setFont("helvetica", "italic");
-                doc.text("O ápice tecnológico em gestão de secretaria, membresia, ebd e finanças", 15, 155);
+                doc.text("GIPP IA, gestão de secretaria, membresia, EBD, teologia e finanças integradas", 15, 155);
 
                 doc.setFontSize(11);
                 doc.setFont("helvetica", "normal");
@@ -1247,7 +1247,7 @@ const ModuleMarketingSocial: React.FC = () => {
 
                 doc.setFontSize(7);
                 doc.setTextColor(148, 163, 184);
-                doc.text(`E-book comercial e isca digital gerada de forma 100% dinâmica pelo módulo comercial GIPP em 2026.`, 15, 285);
+                doc.text(`E-book comercial e isca digital gerada dinamicamente pelo GIPP v15.0.0 Ultimate Platinum v20 em 2026.`, 15, 285);
 
                 doc.save(`GIPP_Guia_${activeModule.id}.pdf`);
                 setIsGeneratingPdf(false);

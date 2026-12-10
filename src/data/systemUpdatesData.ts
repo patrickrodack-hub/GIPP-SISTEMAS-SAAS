@@ -29,16 +29,87 @@ export interface SystemUpdate {
 }
 
 /** Versão oficial ativa em produção */
-export const SYSTEM_CURRENT_VERSION = '14.0.0';
-export const SYSTEM_CURRENT_BUILD = '2026.10.26.2';
+export const SYSTEM_CURRENT_VERSION = '15.0.0';
+export const SYSTEM_CURRENT_BUILD = '2026.12.10.1';
 
 /** Histórico cronológico das atualizações (mais recente no topo) */
 export const SYSTEM_UPDATES_HISTORY: SystemUpdate[] = [
   {
+    version: '15.0.0',
+    buildCode: '2026.12.10.1',
+    releaseDate: 'Dezembro de 2026',
+    badge: 'Versão Oficial Atual',
+    title: 'GIPP v15.0.0 Ultimate Platinum v20 • Módulo GIPP IA, Dashboards Dinâmicos & Controle de Tokens',
+    summary: 'A versão 15.0.0 inaugura a GIPP IA, um agente inteligente integrado aos módulos autorizados da plataforma com geração de dashboards, relatórios em PDF/Excel, cálculo transparente de tokens e valor por resposta, chave de API dedicada e ícone de notificação Smartwatch/PWA corrigido.',
+    highlights: [
+      {
+        iconName: 'cpu',
+        title: 'Novo Módulo GIPP IA (Agente Analítico)',
+        description: 'Converse em linguagem natural com os dados reais do sistema, mantendo contexto contínuo entre perguntas para gerar análises executivas, dashboards interativos (barras, linhas, área e pizza) e relatórios tabulares exportáveis em PDF e Excel.',
+        badge: 'Novo Módulo',
+        color: 'from-indigo-500 to-violet-600'
+      },
+      {
+        iconName: 'database',
+        title: 'Consumo de Tokens e Valor por Resposta',
+        description: 'Ao final de cada resposta da GIPP IA, visualize exatamente os tokens de entrada, saída e total consumidos, o custo estimado em Reais (R$) e Dólares (US$), o total acumulado da conversa e a trilha completa na auditoria.',
+        badge: 'Transparência',
+        color: 'from-emerald-500 to-teal-600'
+      },
+      {
+        iconName: 'shield',
+        title: 'Permissões Estritas & Chave API Dedicada',
+        description: 'A GIPP IA respeita integralmente as permissões de acesso de cada perfil (nunca exibindo dados restritos), salva conversas de forma privada por usuário e suporta chave API exclusiva (GIPP_IA_GEMINI_API_KEY) isolada dos demais módulos.',
+        badge: 'Governança',
+        color: 'from-blue-500 to-cyan-600'
+      },
+      {
+        iconName: 'bell',
+        title: 'Notificações Smartwatch & PWA Refinadas',
+        description: 'Correção definitiva da badge monocromática das notificações push (/pwa-badge-v2.png) nos relógios inteligentes, Android e desktop, além de suporte otimizado de roteamento em produção na Vercel.',
+        badge: 'Correção PWA',
+        color: 'from-amber-500 to-orange-500'
+      }
+    ],
+    categories: [
+      {
+        category: 'GIPP IA — Agente Analítico, Dashboards & Relatórios',
+        iconName: 'cpu',
+        items: [
+          'Interface de chat conversacional moderna com histórico persistido privadamente por usuário (Firestore + cache local) e busca de conversas.',
+          'Interpretação de contexto contínuo: faça perguntas complementares aplicando filtros de período, região ou visualização sem repetir o pedido.',
+          'Geração dinâmica de KPIs executivos, gráficos interativos (barras, linhas, área e pizza com alternância rápida) e tabelas analíticas pesquisáveis.',
+          'Exportação direta de análises, gráficos e tabelas geradas pela IA para relatórios PDF e planilhas Excel (.xlsx).',
+          'Insights e recomendações proativas automáticas sobre variações financeiras, pagamentos em atraso, tarefas da equipe, aniversariantes e estoque.'
+        ]
+      },
+      {
+        category: 'Controle de Tokens, Custos & Arquitetura de Chaves',
+        iconName: 'database',
+        items: [
+          'Captura de metadados reais de consumo (usageMetadata) com exibição de tokens de entrada, saída, total e modelo ao final de cada resposta.',
+          'Cálculo transparente do valor estimado em Reais (R$) e Dólares (US$) por resposta e total acumulado da conversa no rodapé do chat.',
+          'Inclusão das métricas de tokens e custos no painel de Auditoria da GIPP IA e nos relatórios exportados em PDF e Excel.',
+          'Suporte à variável de ambiente dedicada GIPP_IA_GEMINI_API_KEY exclusivamente para o chat, isolando cota e billing sem impactar outros módulos.'
+        ]
+      },
+      {
+        category: 'Notificações Smartwatch/PWA, Documentação & Plataforma',
+        iconName: 'bell',
+        items: [
+          'Correção do ícone esquerdo (badge monocromática /pwa-badge-v2.png) em notificações push para Smartwatch, celulares e PWA.',
+          'Atualização completa de rotas em produção (vercel.json), Service Worker (cache v5) e sincronização de versão em splash screens, login e rodapés.',
+          'Incorporação da GIPP IA v15.0.0 ao Manual do Usuário, E-Books oficiais em PDF, catálogo comercial e central de atualizações.',
+          'Elevação global do ecossistema para GIPP v15.0.0 Ultimate Platinum v20.'
+        ]
+      }
+    ]
+  },
+  {
     version: '14.0.0',
     buildCode: '2026.10.26.2',
     releaseDate: 'Outubro de 2026',
-    badge: 'Versão Oficial Atual',
+    badge: 'Versão Anterior',
     title: 'GIPP v14.0.0 Ultimate Platinum v19 • Repertório Integral, EBD Exegética & Central de Updates',
     summary: 'A versão 14.0.0 consolida o maior avanço em ministério musical e pedagógico do GIPP: cifras 100% integrais sem cortes, lições completas de EBD com metadados editoriais oficiais, janela interativa de atualizações e auditoria SaaS em tempo real.',
     highlights: [
@@ -99,7 +170,7 @@ export const SYSTEM_UPDATES_HISTORY: SystemUpdate[] = [
           'Janela interativa de novidades da atualização disparada automaticamente no login para usuários que ainda não a visualizaram.',
           'Persistência local e inteligente: o aviso é exibido apenas uma vez por atualização, respeitando o foco de trabalho do operador.',
           'Otimizações de performance no carregamento de módulos e consumo de memória.',
-          'Elevação do ecossistema para GIPP v13.1.0 Ultimate Platinum.'
+          'Elevação do ecossistema para GIPP v14.0.0 Ultimate Platinum v19.'
         ]
       }
     ]

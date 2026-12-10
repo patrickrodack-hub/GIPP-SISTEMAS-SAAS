@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { 
   Sparkles, CheckCircle2, X, Music, BookOpen, ShieldCheck, 
   Layers, ArrowRight, Zap, Check, ChevronRight, Award,
-  Flame, Megaphone, Laptop, Info
+  Flame, Megaphone, Laptop, Info, Bot, Database
 } from 'lucide-react';
 import { 
   SystemUpdate, 
@@ -49,6 +49,10 @@ export const ModalUpdateNovidades: React.FC<ModalUpdateNovidadesProps> = ({
 
   const getHighlightIcon = (iconName: string) => {
     switch (iconName) {
+      case 'cpu':
+        return <Bot className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />;
+      case 'database':
+        return <Database className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />;
       case 'music':
         return <Music className="w-5 h-5 text-amber-500" />;
       case 'book':

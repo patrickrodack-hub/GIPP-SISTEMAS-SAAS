@@ -1,6 +1,6 @@
 {
   "name": "Gestão de Igreja - GIPP",
-  "description": "Sistema de gestão eclesiástica GIPP v14.0.0 com projeção independente multitelas estilo Holyrics, repertório e cifras 100% integrais, revista EBD com metadados e exegese, auditoria de aparelhos SaaS em tempo real, telemetria de hardware, teologia CGADB/CPAD, loja virtual e Google Workspace.",
+  "description": "Sistema de gestão eclesiástica GIPP v15.0.0 com GIPP IA (agente analítico, dashboards dinâmicos, relatórios PDF/Excel e controle de tokens/custos), projeção multitelas estilo Holyrics, repertório integral, EBD com metadados e exegese, auditoria SaaS, teologia CGADB/CPAD, loja virtual e Google Workspace.",
   "requestFramePermissions": ["camera"],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

@@ -691,7 +691,7 @@ Responda pura e estritamente com o objeto JSON estruturado acima para que eu pos
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(14);
       doc.setTextColor(199, 210, 254);
-      doc.text('SUITE CORPORATIVA GIPP', 60, 240);
+      doc.text('SUITE CORPORATIVA GIPP • VERSÃO 15.0.0 ULTIMATE PLATINUM v20', 60, 240);
 
       doc.setFontSize(26);
       doc.setTextColor(255, 255, 255);
@@ -701,14 +701,15 @@ Responda pura e estritamente com o objeto JSON estruturado acima para que eu pos
       doc.setFont('helvetica', 'normal');
       doc.setFontSize(11);
       doc.setTextColor(156, 163, 175);
-      doc.text('Manual de Operação Expandido Unificado de 130+ Sub-módulos e Guias', 60, 345);
-      doc.text('Faturamento, Rol de Membros, CRM, Escolas EBD e Inteligência Artificial', 60, 365);
+      doc.text('Manual de Operação Expandido Unificado de 140+ Sub-módulos e Guias', 60, 345);
+      doc.text('GIPP IA, Dashboards, Faturamento, Rol de Membros, EBD e Teologia CGADB', 60, 365);
 
       doc.setFillColor(30, 41, 59);
       doc.rect(40, 540, 515, 1, 'F');
 
       doc.setFontSize(9);
       doc.setTextColor(148, 163, 184);
+      doc.text('Edição Oficial: GIPP v15.0.0 Ultimate Platinum v20', 60, 555);
       doc.text('Suporte Central GIPP: patrickrodack@gmail.com', 60, 570);
       doc.text('Gerações baseadas nas configurações padrão do sistema', 60, 585);
       doc.text(`Data de Geração: ${new Date().toLocaleDateString('pt-BR')} às ${new Date().toLocaleTimeString('pt-BR')}`, 60, 600);
@@ -720,7 +721,7 @@ Responda pura e estritamente com o objeto JSON estruturado acima para que eu pos
         pdfDoc.setTextColor(100, 116, 139);
         pdfDoc.setFont('helvetica', 'bold');
         pdfDoc.setFontSize(8);
-        pdfDoc.text('REDE GIPP - MANUAL DE GOVERNANÇA EXPANDIDO (E-BOOK)', 40, 26);
+        pdfDoc.text('REDE GIPP v15.0.0 - MANUAL DE GOVERNANÇA EXPANDIDO (E-BOOK)', 40, 26);
         pdfDoc.text(`PÁGINA ${pageNum}`, 520, 26);
 
         pdfDoc.setFillColor(241, 245, 249);
@@ -780,11 +781,25 @@ Responda pura e estritamente com o objeto JSON estruturado acima para que eu pos
               m.name.toLowerCase().includes('credenci') || 
               m.name.toLowerCase().includes('patrim')
             );
-          } else if (section.id === 'faq') {
+          } else if (section.id === 'novidades_v15') {
+            submods = [];
+            textLines.push({ text: "GIPP v15.0.0 Ultimate Platinum v20 — Módulo GIPP IA & Governança Analítica", style: 'title' });
+            textLines.push({ text: "A versão 15.0.0 inaugura o assistente inteligente GIPP IA integrado aos 11 domínios autorizados da plataforma, permitindo perguntas em linguagem natural, dashboards dinâmicos, relatórios tabulares exportáveis e total transparência no consumo de tokens e custos." });
+            textLines.push({ text: "" });
+            textLines.push({ text: "Principais Recursos Incorporados nesta Versão:", style: 'bold' });
+            textLines.push({ text: "- Chat Analítico Contextual: mantém histórico contínuo da conversa para aplicar novos filtros (período, região, visualização) sem repetir a consulta anterior.", style: 'bullet' });
+            textLines.push({ text: "- Dashboards e Relatórios PDF/Excel: geração sob demanda de KPIs, gráficos interativos (barras, linhas, área e pizza) e tabelas pesquisáveis com exportação instantânea.", style: 'bullet' });
+            textLines.push({ text: "- Consumo de Tokens e Valor por Resposta: exibição automática dos tokens de entrada, saída e total, valor estimado em Reais (R$) e Dólares (US$) e total acumulado da conversa.", style: 'bullet' });
+            textLines.push({ text: "- Controle de Permissões e Chave API Dedicada: respeita integralmente as permissões do usuário e suporta chave exclusiva GIPP_IA_GEMINI_API_KEY isolada dos demais módulos.", style: 'bullet' });
+            textLines.push({ text: "- Notificações Smartwatch e PWA: badge monocromática dedicada (/pwa-badge-v2.png) corrigida para relógios inteligentes, Android e desktop, com roteamento oficial na Vercel.", style: 'bullet' });
+          } else if (section.id === 'faq' || section.id === 'faq_geral') {
             submods = [];
             textLines.push({ text: "Perguntas de Operação Geral:", style: 'bold' });
             textLines.push({ text: "P: Como habilitar os módulos no sistema da congregação?", style: 'bold' });
             textLines.push({ text: "R: No Painel Master SaaS desenvolvedor, o administrador pode mapear as permissões de cada plano de forma imediata (Básico, Standard, Avançado), atualizando as telas de forma síncrona." });
+            textLines.push({ text: "" });
+            textLines.push({ text: "P: A GIPP IA acessa dados que o usuário não tem permissão para ver?", style: 'bold' });
+            textLines.push({ text: "R: Não. Antes de cada consulta, o sistema filtra rigorosamente o snapshot conforme as permissões do perfil autenticado e registra cada consulta na trilha de auditoria com consumo de tokens e custo." });
             textLines.push({ text: "" });
             textLines.push({ text: "P: Os backups são guardados de forma segura?", style: 'bold' });
             textLines.push({ text: "R: O GIPP criptografa todas as saídas de banco locais. Os arquivos JSON baixados podem ser arquivados em discos externos com garantia total." });
@@ -1390,8 +1405,14 @@ Responda pura e estritamente com o objeto JSON estruturado acima para que eu pos
     { id: 'ap4', name: 'Universidade Teológica & E-books Dogmáticos (CGADB / CPAD)', category: 'secretaria', desc: 'Currículo acadêmico fundamentado nos 24 capítulos da Declaração de Fé das Assembleias de Deus com apostilas e certificação.' },
     // NOVIDADES GIPP v14.0.0 (REPERTÓRIO INTEGRAL, EBD COM METADADOS E CENTRAL DE UPDATES)
     { id: 'ml8', name: 'Repertório Musical e Cifras 100% Integrais (Sem Cortes)', category: 'louvor', desc: 'Canções e hinos da Harpa Cristã completos com introduções, todos os versos, refrões, pontes e finalizações íntegras.' },
-    { id: 'ebd1', name: 'Revista EBD com Metadados & Exegese Sólida', category: 'secretaria', desc: 'Cadastro estruturado da lição: título da revista, trimestre, turma, editora, data, lição e capa oficial (computador ou online).' },
-    { id: 'upd1', name: 'Central de Notificações de Atualizações do Sistema', category: 'seguranca', desc: 'Janela inteligente no login que apresenta todas as melhorias e novidades implementadas a cada nova versão do GIPP.' }
+    { id: 'ebd2', name: 'Revista EBD com Metadados & Exegese Sólida', category: 'secretaria', desc: 'Cadastro estruturado da lição: título da revista, trimestre, turma, editora, data, lição e capa oficial (computador ou online).' },
+    { id: 'upd1', name: 'Central de Notificações de Atualizações do Sistema', category: 'seguranca', desc: 'Janela inteligente no login que apresenta todas as melhorias e novidades implementadas a cada nova versão do GIPP.' },
+    // NOVIDADES GIPP v15.0.0 (GIPP IA, DASHBOARDS DINÂMICOS, TOKENS/CUSTOS E BADGE SMARTWATCH)
+    { id: 'ia1', name: 'GIPP IA — Agente Analítico e Chat em Linguagem Natural', category: 'seguranca', desc: 'Assistente inteligente integrado aos 11 domínios autorizados do sistema com interpretação contínua de contexto e recomendações proativas.' },
+    { id: 'ia2', name: 'Dashboards Dinâmicos & Relatórios Exportáveis (PDF/Excel)', category: 'financeiro', desc: 'Geração sob demanda pela GIPP IA de KPIs, gráficos interativos (barras, linhas, área e pizza) e tabelas pesquisáveis com exportação em PDF e Excel.' },
+    { id: 'ia3', name: 'Contabilização de Tokens e Valor por Resposta (R$ e US$)', category: 'financeiro', desc: 'Exibição transparente ao final de cada resposta da GIPP IA dos tokens de entrada, saída e total, custo estimado em R$/US$ e acumulado da conversa.' },
+    { id: 'ia4', name: 'Governança de Permissões, Auditoria & Chave API Dedicada IA', category: 'seguranca', desc: 'Isolamento estrito por perfil de acesso, histórico privativo no Firestore, auditoria exportável e suporte à chave exclusiva GIPP_IA_GEMINI_API_KEY.' },
+    { id: 'ia5', name: 'Badge de Notificações Smartwatch & PWA (/pwa-badge-v2.png)', category: 'seguranca', desc: 'Ícone monocromático dedicado para notificações push em relógios inteligentes, smartphones Android e PWA com suporte oficial na Vercel.' }
   ], []);
 
   const filteredDirectory = useMemo(() => {
@@ -1430,7 +1451,7 @@ Responda pura e estritamente com o objeto JSON estruturado acima para que eu pos
                   <span className="w-3 h-3 rounded-full bg-amber-500 block" />
                   <span className="w-3 h-3 rounded-full bg-emerald-500 block" />
                 </div>
-                <span className="text-[9px] font-mono tracking-widest text-slate-500 dark:text-slate-400 uppercase">Arquitetura Unificada GIPP v14.0.0 Ultimate Platinum v19</span>
+                <span className="text-[9px] font-mono tracking-widest text-slate-500 dark:text-slate-400 uppercase">Arquitetura Unificada GIPP v15.0.0 Ultimate Platinum v20</span>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
@@ -1994,7 +2015,7 @@ Responda pura e estritamente com o objeto JSON estruturado acima para que eu pos
       content: (
         <div className="space-y-6">
           <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-semibold font-sans">
-            O GIPP Versão 14.0.0 Ultimate Platinum v19 estende as fronteiras da governança com subsistemas focados na preservação de herança das crianças (Salinha Kids), na suíte de produtividade eclesiástica (GIPP Escritório: DOCs e Planilhas), no ensino acadêmico teológico oficial (EBD dominical estruturada com exegese bíblica e metadados editoriais, e Universidade Teológica CGADB/CPAD), na Loja Virtual com emissão de DAV/Nota Fiscal, no Ministério de Louvor com cifras 100% integrais sem cortes, e na Auditoria de Aparelhos SaaS com telemetria de hardware e rede 100% real.
+            O GIPP Versão 15.0.0 Ultimate Platinum v20 estende as fronteiras da governança com o novo módulo **GIPP IA** (agente analítico em linguagem natural com dashboards, relatórios PDF/Excel e transparência de tokens e valor por resposta), além dos subsistemas focados na Salinha Kids, suíte GIPP Escritório (DOCs e Planilhas), EBD dominical estruturada, Universidade Teológica CGADB/CPAD, Loja Virtual com emissão de DAV/Nota Fiscal, Ministério de Louvor com cifras 100% integrais sem cortes e Auditoria de Aparelhos SaaS com telemetria real.
           </p>
 
           <div className="bg-gradient-to-r from-blue-50 dark:from-blue-950/40 to-emerald-50 dark:to-emerald-950/30 border border-blue-200/80 dark:border-blue-800/70 rounded-2xl p-4 space-y-3 text-slate-900 dark:text-slate-100 shadow-xs">
@@ -2101,7 +2122,7 @@ Responda pura e estritamente com o objeto JSON estruturado acima para que eu pos
             </div>
 
             <p className="text-xs text-slate-700 dark:text-slate-200 leading-relaxed font-medium">
-              O GIPP v14.0.0 integra de maneira nativa e oficial os 8 pilares da suíte Google Workspace, proporcionando à igreja conectividade global com proteção de dados corporativa, autenticação segura OAuth 2.0 e criptografia de ponta a ponta sem expor credenciais sensíveis.
+              O GIPP v15.0.0 integra de maneira nativa e oficial os 8 pilares da suíte Google Workspace, proporcionando à igreja conectividade global com proteção de dados corporativa, autenticação segura OAuth 2.0 e criptografia de ponta a ponta sem expor credenciais sensíveis.
             </p>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 pt-4">
@@ -2323,12 +2344,12 @@ Responda pura e estritamente com o objeto JSON estruturado acima para que eu pos
                 <p className="text-xs text-violet-800 dark:text-violet-300 font-semibold mt-0.5">Repertório Musical, Transposição Harmônica, Capotraste, Auto-Scroll e Worship Live Reader</p>
               </div>
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-violet-600 text-white shadow-xs">
-                Atualizado v14.0.0
+                Atualizado v15.0.0
               </span>
             </div>
 
             <p className="text-xs text-slate-700 dark:text-slate-200 leading-relaxed font-medium">
-              O ecossistema do **Ministério de Louvor GIPP v14.0.0** transforma o acompanhamento musical nos cultos e ensaios, fornecendo aos músicos e regentes um leitor digital interativo de cifras harmônicas 100% integrais sem cortes (todas as estrofes, refrões, pontes e finalizações), rolagem automatizada contínua, metrônomo calibrado via Web Audio API e modo palco de alta legibilidade.
+              O ecossistema do **Ministério de Louvor GIPP v15.0.0** transforma o acompanhamento musical nos cultos e ensaios, fornecendo aos músicos e regentes um leitor digital interativo de cifras harmônicas 100% integrais sem cortes (todas as estrofes, refrões, pontes e finalizações), rolagem automatizada contínua, metrônomo calibrado via Web Audio API e modo palco de alta legibilidade.
             </p>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 pt-4">
@@ -2404,7 +2425,7 @@ Responda pura e estritamente com o objeto JSON estruturado acima para que eu pos
                 <p className="text-xs text-emerald-800 dark:text-emerald-300 font-semibold mt-0.5">Identificação Contínua de Hardware, IP Público Verídico, Status Online e Notificações Criptografadas</p>
               </div>
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-emerald-600 text-white shadow-xs">
-                Versão v14.0.0
+                Versão v15.0.0
               </span>
             </div>
 
@@ -2529,15 +2550,85 @@ Responda pura e estritamente com o objeto JSON estruturado acima para que eu pos
               Como Consultar as Notas de Atualização Manualmente
             </h4>
             <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
-              Mesmo após fechar a janela automática de atualização, qualquer usuário pode revisitar o resumo de novidades a qualquer momento clicando no botão com ícone de brilho (<strong className="text-indigo-600 dark:text-indigo-400">NOVO</strong>) na barra superior ou clicando sobre o selo de versão (<strong className="text-emerald-700 dark:text-emerald-300">GIPP Versão 14.0.0</strong>) no rodapé da tela de login.
+              Mesmo após fechar a janela automática de atualização, qualquer usuário pode revisitar o resumo de novidades a qualquer momento clicando no botão com ícone de brilho (<strong className="text-indigo-600 dark:text-indigo-400">NOVO</strong>) na barra superior ou clicando sobre o selo de versão (<strong className="text-emerald-700 dark:text-emerald-300">GIPP Versão 15.0.0</strong>) no rodapé da tela de login.
             </p>
           </div>
         </div>
       )
     },
     {
+      id: 'novidades_v15',
+      title: '18. Módulo GIPP IA & Novidades v15.0.0: Dashboards, Relatórios e Controle de Tokens',
+      shortTitle: 'GIPP IA (v15.0.0)',
+      icon: Cpu,
+      category: 'Geral',
+      content: (
+        <div className="space-y-6">
+          <div className="bg-gradient-to-r from-indigo-950 via-indigo-900 to-slate-900 text-white rounded-3xl p-6 shadow-xl border border-indigo-700/50 relative overflow-hidden">
+            <div className="absolute -right-12 -top-12 w-48 h-48 bg-indigo-500/20 rounded-full blur-2xl pointer-events-none" />
+            <div className="relative z-10 space-y-3">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-emerald-400 text-slate-950 shadow-sm">
+                  Edição Atual v15.0.0 Ultimate Platinum v20
+                </span>
+                <span className="text-xs font-bold text-indigo-200">Dezembro 2026</span>
+              </div>
+              <h3 className="text-xl font-black text-white tracking-tight">
+                GIPP IA: Assistente Operacional e Analítico com Dashboards e Transparência de Consumo
+              </h3>
+              <p className="text-xs text-indigo-100/90 leading-relaxed font-medium">
+                A versão 15.0.0 transforma a consulta aos dados do sistema com o novo módulo GIPP IA. Pergunte em linguagem natural, gere dashboards e relatórios exportáveis em PDF e Excel, acompanhe o consumo real de tokens e o valor estimado em R$ e US$ ao final de cada resposta e conte com permissões rigorosamente auditadas.
+              </p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-2">
+              <div className="p-2.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400 w-fit">
+                <Cpu size={22} />
+              </div>
+              <h4 className="text-xs font-black text-slate-900 dark:text-slate-100 uppercase tracking-wide">Chat Contextual & 11 Domínios Reais</h4>
+              <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
+                Consulte Financeiro, Membros, Congregações, Visitantes, Secretaria/Produtividade, EBD/Cursos, Patrimônio/Frotas, Loja Virtual, DP/RH, Missões/Kids e Usuários/Auditoria mantendo o contexto ativo entre perguntas complementares (ex.: aplicar filtro de período ou região sem repetir a pergunta).
+              </p>
+            </div>
+
+            <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-2">
+              <div className="p-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 w-fit">
+                <FileBarChart size={22} />
+              </div>
+              <h4 className="text-xs font-black text-slate-900 dark:text-slate-100 uppercase tracking-wide">Dashboards Dinâmicos & Exportação PDF/Excel</h4>
+              <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
+                Solicite visão geral, faturamento ou produtividade e receba cards de KPIs, gráficos interativos (barras, linhas, área e pizza com alternância rápida) e tabelas analíticas pesquisáveis prontas para exportar em PDF ou Excel (.xlsx).
+              </p>
+            </div>
+
+            <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-2">
+              <div className="p-2.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 w-fit">
+                <Database size={22} />
+              </div>
+              <h4 className="text-xs font-black text-slate-900 dark:text-slate-100 uppercase tracking-wide">Tokens e Valor por Resposta (R$ e US$)</h4>
+              <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
+                Ao final de cada resposta da GIPP IA, o rodapé apresenta os tokens de entrada, saída e total (via metadados reais da API), o valor estimado em Reais e Dólares e o modelo utilizado. O total acumulado da conversa acompanha o rodapé do chat e é registrado na auditoria e nos relatórios exportados.
+              </p>
+            </div>
+
+            <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-2">
+              <div className="p-2.5 rounded-xl bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 w-fit">
+                <Shield size={22} />
+              </div>
+              <h4 className="text-xs font-black text-slate-900 dark:text-slate-100 uppercase tracking-wide">Permissões, Chave Dedicada & Badge Smartwatch</h4>
+              <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
+                Cada usuário acessa apenas módulos autorizados no seu perfil e mantém conversas privadas no Firestore. O servidor suporta chave API dedicada (<code className="font-mono text-[10px]">GIPP_IA_GEMINI_API_KEY</code>) exclusiva para o chat, e as notificações push de Smartwatch/PWA receberam badge dedicada (<code className="font-mono text-[10px]">/pwa-badge-v2.png</code>).
+              </p>
+            </div>
+          </div>
+        </div>
+      )
+    },
+    {
       id: 'faq_geral',
-      title: '18. FAQ Geral & Dúvidas Administrativas e Doutrinárias',
+      title: '19. FAQ Geral & Dúvidas Administrativas e Doutrinárias',
       shortTitle: 'Perguntas Frequentes (FAQ)',
       icon: HelpCircle,
       category: 'Suporte',
@@ -2866,7 +2957,7 @@ Responda pura e estritamente com o objeto JSON estruturado acima para que eu pos
           
           <div className="space-y-6 my-auto relative z-10">
             <span className="text-[11px] uppercase font-mono tracking-[0.3em] bg-indigo-500/20 px-4 py-2 rounded-full inline-block backdrop-blur-sm border border-indigo-500/30 text-indigo-300 font-extrabold">
-              SUÍTE DE GOVERNANÇA CORPORATIVA GIPP
+              SUÍTE DE GOVERNANÇA CORPORATIVA GIPP • VERSÃO 15.0.0 ULTIMATE PLATINUM v20
             </span>
             <h1 className="text-4xl md:text-5xl font-black tracking-tight leading-tight pt-2">
               Manual de Governança <br />
@@ -2874,7 +2965,7 @@ Responda pura e estritamente com o objeto JSON estruturado acima para que eu pos
             </h1>
             <div className="h-1.5 w-24 bg-indigo-500 rounded-full" />
             <p className="text-sm md:text-base text-slate-300 max-w-2xl font-light leading-relaxed">
-              O e-book definitivo de operação offline-first, faturamento de tesouraria, controle patrimonial, gestão de classes EBD, CRM e relatórios ministeriais baseados em inteligência artificial.
+              O e-book definitivo da Edição v15.0.0: agente inteligente GIPP IA com dashboards dinâmicos e transparência de tokens/custos, operação offline-first, tesouraria, controle patrimonial, EBD estruturada, Teologia CGADB e governança ministerial completa.
             </p>
           </div>
 

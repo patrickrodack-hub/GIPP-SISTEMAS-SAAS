@@ -8379,7 +8379,7 @@ const SplashScreen = ({ onComplete, corTema = '#6366f1', themeBg = 'default', is
                 <div className="relative flex flex-col items-center justify-center p-6 bg-[#f0f0f0] border-2 border-t-white border-l-white border-r-[#404040] border-b-[#404040] shadow-2xl rounded-xs min-w-[340px]">
                     <div className="w-full bg-gradient-to-r from-[#005a9e] via-[#0078d7] to-[#0063b1] text-white px-3 py-1 font-bold text-xs flex items-center justify-between mb-6 shadow-xs">
                         <span>GIPP - C++ (Win32 Enterprise)</span>
-                        <span className="font-mono text-[10px]">v14.0.0 (1.1.9200)</span>
+                        <span className="font-mono text-[10px]">v15.0.0 (1.1.9200)</span>
                     </div>
                     <div className="flex items-center gap-3 mb-5">
                         <div className="w-12 h-12 bg-gradient-to-br from-slate-200 to-slate-400 border border-slate-500 rounded-sm flex items-center justify-center shadow-md">
@@ -8410,7 +8410,7 @@ const SplashScreen = ({ onComplete, corTema = '#6366f1', themeBg = 'default', is
                         <Sparkles size={38} className="text-white" />
                     </div>
                     <h2 className="text-white font-black text-2xl tracking-wider mb-1 uppercase">New GIPP</h2>
-                    <p className="text-teal-400 text-xs font-mono tracking-widest uppercase mb-8">Studio Edition • v4.5</p>
+                    <p className="text-teal-400 text-xs font-mono tracking-widest uppercase mb-8">Studio Edition • v15.0.0</p>
                     <div className="w-56 h-1.5 bg-white/10 rounded-full overflow-hidden border border-teal-500/20">
                         <div 
                             className="h-full bg-gradient-to-r from-teal-400 to-emerald-400 transition-all ease-out"
@@ -8453,7 +8453,7 @@ const SplashScreen = ({ onComplete, corTema = '#6366f1', themeBg = 'default', is
                     <div className="mt-1 inline-flex items-center gap-2 px-3 py-1 bg-indigo-500/10 border border-indigo-400/20 text-indigo-200 rounded-full text-xs font-bold uppercase tracking-wider animate-slide-up-fade" style={{ opacity: 0, animationDelay: '1.2s', animationFillMode: 'forwards' }}>
                         <span>{saasSettings?.saas_nome_sistema || "GIPP"}</span>
                         <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                        <span>{saasSettings?.saas_versao_sistema || "Versão 14.0.0 Ultimate Platinum v19"}</span>
+                        <span>{saasSettings?.saas_versao_sistema || "Versão 15.0.0 Ultimate Platinum v20"}</span>
                     </div>
                     <div className="mt-8 px-6 py-2 bg-black/40 backdrop-blur-md rounded-full border border-white/10 animate-slide-up-fade" style={{ opacity: 0, animationDelay: '1.5s', animationFillMode: 'forwards' }}>
                         <p className="text-sm md:text-base font-medium text-white/80 tracking-[0.2em] uppercase">
@@ -11799,7 +11799,7 @@ export default function App() {
                                     title="Clique para ver o que há de novo nesta versão" 
                                     className="text-[9px] xl:text-[10px] font-black uppercase tracking-widest text-[#10b981] hover:text-emerald-700 inline-flex items-center gap-1 bg-[#f0fdf4] hover:bg-[#dcfce7] px-2.5 py-0.5 rounded-md border border-[#bbf7d0] transition-colors cursor-pointer"
                                 >
-                                    GIPP Versão {SYSTEM_CURRENT_VERSION} Ultimate Platinum v19
+                                    GIPP Versão {SYSTEM_CURRENT_VERSION} Ultimate Platinum v20
                                 </button>
                             </div>
                         </div>

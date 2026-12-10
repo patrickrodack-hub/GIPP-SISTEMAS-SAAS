@@ -1,5 +1,5 @@
-// SaaS Divulgation Messages with 41 Modules
-// Contains copyable templates for Email, WhatsApp, and Web Push notifications
+// SaaS Divulgation Messages with 42 Modules (GIPP v15.0.0 Ultimate Platinum v20)
+// Contains copyable templates for Email, WhatsApp, E-Books PDF, and Web Push notifications
 
 export interface SaaSModuleDivulgation {
   id: string;
@@ -11,6 +11,19 @@ export interface SaaSModuleDivulgation {
 }
 
 export const SAAS_MODULES_LIST: SaaSModuleDivulgation[] = [
+  {
+    id: 'gipp_ia',
+    nome: 'GIPP IA (Agente Analítico, Dashboards & Relatórios)',
+    iconName: 'Sparkles',
+    categoria: 'Liderança & Comunicação',
+    descricaoCurta: 'Assistente inteligente em linguagem natural integrado aos dados reais autorizados da igreja, gerando dashboards interativos, relatórios em PDF/Excel e controle transparente de tokens e custos (R$ e US$) por resposta.',
+    principaisDestaques: [
+      'Chat conversacional com contexto contínuo integrado aos 11 domínios reais do sistema',
+      'Geração dinâmica de KPIs, gráficos (barras, linhas, área e pizza) e tabelas exportáveis para PDF e Excel',
+      'Exibição automática de tokens (entrada, saída e total) e valor estimado em R$ e US$ ao final de cada resposta',
+      'Controle rigoroso de permissões por perfil, histórico privado no Firestore e suporte a chave API dedicada para o chat'
+    ]
+  },
   {
     id: 'gipp_docs',
     nome: 'GIPP DOCs (Processador de Documentos)',

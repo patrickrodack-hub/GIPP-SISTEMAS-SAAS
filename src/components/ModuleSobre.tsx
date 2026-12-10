@@ -323,22 +323,22 @@ const ModuleSobre = () => {
     // MOTORES TECNOLÓGICOS & ALGORITMOS
     {
       id: 'gemini-ai',
-      name: 'Google Gemini API SDK (@google/genai)',
+      name: 'GIPP IA & Google Gemini SDK (@google/genai)',
       category: 'engine',
       categoryLabel: 'Motores & Algoritmos',
-      version: 'v2.4.0',
-      role: 'Motor de Inteligência Artificial Cognitiva',
-      description: 'Integração de ponta com os modelos Gemini da Google para geração de planos de aula da EBD alinhados aos 24 capítulos da Declaração de Fé CGADB/CPAD, sermões exegéticos e sínteses de atas.',
+      version: 'v3.6.1',
+      role: 'Agente Analítico Operacional & IA Cognitiva',
+      description: 'Agente inteligente GIPP IA integrado aos 11 domínios autorizados da plataforma para conversas em linguagem natural, dashboards dinâmicos, relatórios em PDF/Excel, contabilização transparente de tokens/custos (R$ e US$) e chave de API dedicada, além de planos de aula EBD alinhados aos 24 capítulos da Declaração de Fé CGADB/CPAD.',
       highlights: [
-        'Geração de materiais teológicos pentecostais com profundidade bíblica',
-        'Redação assistida de certidões, cartas pastorais e sínteses executivas',
-        'Consultoria estatística pastoral e diagnóstico de engajamento'
+        'Agente GIPP IA com dashboards interativos, tabelas e exportação PDF/Excel sob controle estrito de permissões',
+        'Contabilização real de tokens (entrada, saída e total) e valor estimado em R$ e US$ ao final de cada resposta',
+        'Suporte a chave API dedicada (GIPP_IA_GEMINI_API_KEY) e materiais teológicos pentecostais CGADB/CPAD'
       ],
       icon: Sparkles,
       color: 'text-purple-600',
       bgColor: 'bg-purple-50',
       borderColor: 'border-purple-200',
-      tag: 'IA Generativa'
+      tag: 'GIPP IA'
     },
     {
       id: 'recharts-bi',
@@ -636,7 +636,7 @@ const ModuleSobre = () => {
                 </span>
                 <span aria-hidden="true">·</span>
                 <span className="font-mono text-indigo-600 dark:text-indigo-400 font-semibold">
-                  {db.igreja?.saas_versao_sistema || "v13.5.0 Ultimate Platinum"}
+                  {db.igreja?.saas_versao_sistema || "Versão 15.0.0 Ultimate Platinum v20"}
                 </span>
               </div>
               <h1 className="text-2xl md:text-4xl font-bold tracking-tight font-[Outfit] text-slate-900 dark:text-white leading-tight text-balance">
