@@ -79,6 +79,7 @@ const MODULE_IMPORT_MAP: Record<string, ModuleLoader> = {
   'google_forms': () => import('../components/ModuleGoogleForms'),
   'google_classroom': () => import('../components/ModuleGoogleClassroom'),
   'google_meet': () => import('../components/ModuleGoogleMeet'),
+  'gipp_ia': () => import('../components/ModuleGippIA'),
   'assistente_ai': () => import('../components/ModuleAssistenteAI'),
   'dp_contabilidade': () => import('../components/ModuleDPContabilidade'),
   'fin_conciliacao': () => import('../components/ModuleConciliacaoBancaria'),

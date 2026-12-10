@@ -1525,6 +1525,368 @@ app.post("/api/gemini/generate", async (req, res) => {
     }
 });
 
+const GIPP_IA_RESPONSE_SCHEMA = {
+    type: Type.OBJECT,
+    properties: {
+        planSteps: {
+            type: Type.ARRAY,
+            items: { type: Type.STRING },
+            description: "2 a 4 etapas curtas de raciocínio e execução realizadas pelo agente (em português natural)."
+        },
+        modulesConsulted: {
+            type: Type.ARRAY,
+            items: { type: Type.STRING },
+            description: "Nomes dos módulos autorizados efetivamente consultados para esta resposta."
+        },
+        answerMarkdown: {
+            type: Type.STRING,
+            description: "Resposta executiva detalhada em Markdown (títulos, listas, negrito) baseada estritamente nos dados autorizados."
+        },
+        kpis: {
+            type: Type.ARRAY,
+            items: {
+                type: Type.OBJECT,
+                properties: {
+                    label: { type: Type.STRING },
+                    value: { type: Type.STRING },
+                    delta: { type: Type.STRING },
+                    trend: { type: Type.STRING, description: "up, down ou neutral" },
+                    subtitle: { type: Type.STRING }
+                },
+                required: ["label", "value"]
+            },
+            description: "Cards de indicadores KPI quando houver métricas relevantes (0 a 6 itens)."
+        },
+        charts: {
+            type: Type.ARRAY,
+            items: {
+                type: Type.OBJECT,
+                properties: {
+                    title: { type: Type.STRING },
+                    subtitle: { type: Type.STRING },
+                    type: { type: Type.STRING, description: "bar, line, area ou pie" },
+                    valueFormat: { type: Type.STRING, description: "currency, number ou percent" },
+                    series: {
+                        type: Type.ARRAY,
+                        items: {
+                            type: Type.OBJECT,
+                            properties: {
+                                key: { type: Type.STRING, description: "value ou value2" },
+                                label: { type: Type.STRING },
+                                color: { type: Type.STRING }
+                            },
+                            required: ["key", "label"]
+                        }
+                    },
+                    data: {
+                        type: Type.ARRAY,
+                        items: {
+                            type: Type.OBJECT,
+                            properties: {
+                                name: { type: Type.STRING },
+                                value: { type: Type.NUMBER },
+                                value2: { type: Type.NUMBER }
+                            },
+                            required: ["name", "value"]
+                        }
+                    }
+                },
+                required: ["title", "type", "series", "data"]
+            },
+            description: "Gráficos dinâmicos para compor dashboards ou análises visuais (0 a 3 gráficos)."
+        },
+        hasTable: {
+            type: Type.BOOLEAN,
+            description: "True quando um relatório tabular estiver preenchido em tableTitle/tableColumns/tableRows."
+        },
+        tableTitle: { type: Type.STRING },
+        tableColumns: {
+            type: Type.ARRAY,
+            items: { type: Type.STRING }
+        },
+        tableRows: {
+            type: Type.ARRAY,
+            items: {
+                type: Type.ARRAY,
+                items: { type: Type.STRING }
+            }
+        },
+        insights: {
+            type: Type.ARRAY,
+            items: {
+                type: Type.OBJECT,
+                properties: {
+                    title: { type: Type.STRING },
+                    detail: { type: Type.STRING },
+                    severity: { type: Type.STRING, description: "positive, info, warning ou critical" },
+                    moduleTarget: { type: Type.STRING }
+                },
+                required: ["title", "detail", "severity"]
+            },
+            description: "Recomendações e alertas proativos identificados nos dados (0 a 4 itens)."
+        },
+        followUpSuggestions: {
+            type: Type.ARRAY,
+            items: { type: Type.STRING },
+            description: "3 perguntas complementares naturais que aprofundam ou filtram a conversa atual."
+        }
+    },
+    required: ["planSteps", "modulesConsulted", "answerMarkdown", "kpis", "charts", "hasTable", "insights", "followUpSuggestions"]
+};
+
+app.post("/api/gipp-ia/agent", async (req, res) => {
+    const start = Date.now();
+    try {
+        const { messages, permittedModules, restrictedModules, dataSnapshot, userProfile } = req.body || {};
+
+        if (!Array.isArray(messages) || messages.length === 0) {
+            return res.status(400).json({ error: "Envie ao menos uma mensagem para consultar a GIPP IA." });
+        }
+
+        const dedicatedChatKey = sanitizeEnvKey(process.env.GIPP_IA_GEMINI_API_KEY);
+        const candidateKey = dedicatedChatKey || resolveServerGeminiKey();
+        if (!candidateKey) {
+            return res.status(503).json({
+                error: "Nenhuma chave de API configurada para a GIPP IA. Defina GIPP_IA_GEMINI_API_KEY (dedicada ao chat) ou GEMINI_API_KEY nas variáveis de ambiente do servidor."
+            });
+        }
+
+        const cleanMessages = messages
+            .slice(-14)
+            .filter((m: any) => m && typeof m.content === "string" && m.content.trim().length > 0)
+            .map((m: any) => ({
+                role: m.role === "assistant" ? "model" : "user",
+                parts: [{ text: String(m.content).trim().slice(0, 3000) }]
+            }));
+
+        if (cleanMessages.length === 0) {
+            return res.status(400).json({ error: "Mensagem vazia ou inválida." });
+        }
+
+        const safePermitted = Array.isArray(permittedModules)
+            ? permittedModules.map((s: any) => String(s).slice(0, 80)).slice(0, 20)
+            : [];
+        const safeRestricted = Array.isArray(restrictedModules)
+            ? restrictedModules.map((s: any) => String(s).slice(0, 80)).slice(0, 20)
+            : [];
+
+        const rawSnapshotStr = JSON.stringify(dataSnapshot || {});
+        const safeSnapshotStr = rawSnapshotStr.length > 48000
+            ? rawSnapshotStr.slice(0, 48000) + "...[truncado]"
+            : rawSnapshotStr;
+
+        const orgName = String(userProfile?.igreja || "GIPP").slice(0, 120);
+        const userName = String(userProfile?.nome || "Usuário").slice(0, 100);
+        const userRole = String(userProfile?.nivel || "Operador").slice(0, 60);
+
+        const systemInstruction = `Você é a **GIPP IA**, agente analítico e operacional oficial integrado ao sistema GIPP (${orgName}).
+Usuário autenticado: ${userName} (Perfil: ${userRole}).
+
+REGRAS CRÍTICAS DE GOVERNANÇA E PRECISÃO:
+1. CONTROLE DE PERMISSÕES ESTRITO:
+   - Módulos AUTORIZADOS para este usuário: ${safePermitted.length ? safePermitted.join(", ") : "Nenhum módulo administrativo"}.
+   - Módulos RESTRITOS (PROIBIDO acessar ou inventar dados): ${safeRestricted.length ? safeRestricted.join(", ") : "Nenhum"}.
+   - Se o usuário perguntar sobre um módulo restrito, recuse com educação informando qual módulo exige permissão adicional e não invente nenhum número.
+2. FIDELIDADE ABSOLUTA AOS DADOS:
+   - Use EXCLUSIVAMENTE os dados reais fornecidos no JSON abaixo (SNAPSHOT AUTORIZADO).
+   - Nunca invente clientes, valores, contratos, membros ou séries mensais fictícias. Se um filtro resultar em zero registros, informe claramente que há 0 registros para aquele critério.
+3. CONTEXTO CONVERSACIONAL CONTÍNUO:
+   - Considere todo o histórico de mensagens da conversa. Em perguntas complementares (ex.: "E apenas da região Sudeste?", "Agora dos últimos 6 meses", "Mostre em pizza"), mantenha a consulta anterior e aplique apenas o novo filtro ou visualização.
+4. DASHBOARDS, GRÁFICOS E RELATÓRIOS DINÂMICOS:
+   - Quando o usuário pedir dashboard, visão geral, faturamento, evolução, comparativo ou indicadores: preencha \`kpis\` (2 a 6 cards formatados em pt-BR, ex: "R$ 12.450,00") e \`charts\` (1 a 3 gráficos com tipo 'bar', 'line', 'area' ou 'pie' e dados numéricos reais).
+   - Para comparações de 2 séries (ex: Receitas x Despesas por mês), use \`series: [{ key: "value", label: "Receitas", color: "#10b981" }, { key: "value2", label: "Despesas", color: "#ef4444" }]\` e preencha \`value\` e \`value2\` em cada ponto de \`data\`.
+   - Quando o usuário pedir relatório, lista, atrasos, inadimplência, aniversariantes ou produtividade da equipe: defina \`hasTable: true\` e preencha \`tableTitle\`, \`tableColumns\` e \`tableRows\` com os registros reais.
+5. PROATIVIDADE E CLAREZA:
+   - Escreva \`answerMarkdown\` em português executivo, objetivo e estruturado.
+   - Preencha \`planSteps\` com as etapas reais executadas (ex: "Verificação de permissões do perfil", "Consulta ao módulo Financeiro", "Cálculo de variação mensal e montagem do dashboard").
+   - Sempre sugira 3 perguntas complementares inteligentes em \`followUpSuggestions\`.
+
+SNAPSHOT AUTORIZADO DO BANCO DE DADOS (JSON):
+${safeSnapshotStr}`;
+
+        let rawJsonText = "";
+        let usageMetadata: any = null;
+        let modelUsed = PRIMARY_GEMINI_MODEL;
+        const agentConfig = {
+            systemInstruction,
+            responseMimeType: "application/json",
+            responseSchema: GIPP_IA_RESPONSE_SCHEMA
+        };
+
+        const modelsToTry = Array.from(
+            new Set([PRIMARY_GEMINI_MODEL, FALLBACK_GEMINI_MODEL, "gemini-2.5-flash"].filter(Boolean))
+        );
+        let lastErr: any = null;
+        for (const modelName of modelsToTry) {
+            try {
+                const chatAi = new GoogleGenAI({
+                    apiKey: candidateKey,
+                    httpOptions: GEMINI_HTTP_OPTIONS
+                });
+                const resp = await chatAi.models.generateContent({
+                    model: modelName,
+                    contents: cleanMessages as any,
+                    config: agentConfig
+                });
+                if (resp.text) {
+                    rawJsonText = resp.text;
+                    usageMetadata = (resp as any).usageMetadata || null;
+                    modelUsed = modelName;
+                    lastErr = null;
+                    break;
+                }
+            } catch (err: any) {
+                lastErr = err;
+            }
+        }
+        if (!rawJsonText && lastErr) {
+            throw lastErr;
+        }
+
+        let parsed: any = null;
+        try {
+            const trimmed = String(rawJsonText || "").trim();
+            const cleanJson = trimmed.replace(/^```json\s*/i, "").replace(/```$/i, "").trim();
+            parsed = JSON.parse(cleanJson);
+        } catch {
+            parsed = {
+                planSteps: ["Interpretação da solicitação", "Síntese dos dados autorizados"],
+                modulesConsulted: safePermitted.slice(0, 3),
+                answerMarkdown: String(rawJsonText || "Não foi possível estruturar a análise."),
+                kpis: [],
+                charts: [],
+                hasTable: false,
+                insights: [],
+                followUpSuggestions: []
+            };
+        }
+
+        const sanitizedCharts = (Array.isArray(parsed.charts) ? parsed.charts : [])
+            .slice(0, 4)
+            .filter((c: any) => c && Array.isArray(c.data) && c.data.length > 0)
+            .map((c: any) => ({
+                title: String(c.title || "Gráfico Analítico"),
+                subtitle: c.subtitle ? String(c.subtitle) : undefined,
+                type: ["bar", "line", "area", "pie"].includes(c.type) ? c.type : "bar",
+                valueFormat: ["currency", "number", "percent"].includes(c.valueFormat) ? c.valueFormat : "number",
+                series: Array.isArray(c.series) && c.series.length > 0
+                    ? c.series.slice(0, 2).map((s: any, idx: number) => ({
+                        key: s.key === "value2" ? "value2" : "value",
+                        label: String(s.label || (idx === 0 ? "Valor" : "Comparativo")),
+                        color: typeof s.color === "string" && /^#[0-9a-fA-F]{3,8}$/.test(s.color) ? s.color : undefined
+                    }))
+                    : [{ key: "value", label: "Valor" }],
+                data: c.data.slice(0, 24).map((d: any) => ({
+                    name: String(d.name ?? ""),
+                    value: Number.isFinite(Number(d.value)) ? Number(d.value) : 0,
+                    ...(d.value2 !== undefined && Number.isFinite(Number(d.value2)) ? { value2: Number(d.value2) } : {})
+                }))
+            }));
+
+        const hasValidTable = Boolean(
+            parsed.hasTable &&
+            Array.isArray(parsed.tableColumns) &&
+            parsed.tableColumns.length > 0 &&
+            Array.isArray(parsed.tableRows)
+        );
+
+        // Contabilização de tokens (real via usageMetadata do Gemini com fallback estimado por caracteres)
+        const approxIn = Math.ceil((systemInstruction.length + JSON.stringify(cleanMessages).length) / 4);
+        const approxOut = Math.ceil(String(rawJsonText || "").length / 4);
+        const hasExactUsage = Boolean(
+            usageMetadata &&
+            (Number(usageMetadata.promptTokenCount) > 0 ||
+                Number(usageMetadata.candidatesTokenCount) > 0 ||
+                Number(usageMetadata.totalTokenCount) > 0)
+        );
+        const promptTokens = hasExactUsage && Number(usageMetadata.promptTokenCount) > 0
+            ? Math.round(Number(usageMetadata.promptTokenCount))
+            : approxIn;
+        const outputTokens = hasExactUsage && Number(usageMetadata.candidatesTokenCount) > 0
+            ? Math.round(Number(usageMetadata.candidatesTokenCount))
+            : approxOut;
+        const totalTokens = hasExactUsage && Number(usageMetadata.totalTokenCount) > 0
+            ? Math.round(Number(usageMetadata.totalTokenCount))
+            : promptTokens + outputTokens;
+
+        // Tabela de referência por 1M de tokens (USD) conforme o modelo utilizado
+        const normalizedModel = String(modelUsed || "").toLowerCase();
+        let inputRatePer1M = 0.15;
+        let outputRatePer1M = 0.60;
+        if (normalizedModel.includes("lite")) {
+            inputRatePer1M = 0.075;
+            outputRatePer1M = 0.30;
+        } else if (normalizedModel.includes("pro")) {
+            inputRatePer1M = 1.25;
+            outputRatePer1M = 10.0;
+        }
+
+        const USD_TO_BRL = 5.80;
+        const costUsd = Number((((promptTokens * inputRatePer1M) + (outputTokens * outputRatePer1M)) / 1_000_000).toFixed(6));
+        const costBrl = Number((costUsd * USD_TO_BRL).toFixed(6));
+
+        const result = {
+            planSteps: (Array.isArray(parsed.planSteps) ? parsed.planSteps : []).map((s: any) => String(s)).slice(0, 6),
+            modulesConsulted: (Array.isArray(parsed.modulesConsulted) ? parsed.modulesConsulted : []).map((s: any) => String(s)).slice(0, 10),
+            answerMarkdown: String(parsed.answerMarkdown || ""),
+            kpis: (Array.isArray(parsed.kpis) ? parsed.kpis : []).slice(0, 6).map((k: any) => ({
+                label: String(k.label || ""),
+                value: String(k.value || "0"),
+                delta: k.delta ? String(k.delta) : undefined,
+                trend: ["up", "down", "neutral"].includes(k.trend) ? k.trend : "neutral",
+                subtitle: k.subtitle ? String(k.subtitle) : undefined
+            })),
+            charts: sanitizedCharts,
+            table: hasValidTable
+                ? {
+                    title: String(parsed.tableTitle || "Relatório Analítico"),
+                    columns: parsed.tableColumns.map((c: any) => String(c)).slice(0, 12),
+                    rows: parsed.tableRows
+                        .slice(0, 100)
+                        .map((row: any) => (Array.isArray(row) ? row.map((cell: any) => String(cell ?? "")) : []))
+                }
+                : null,
+            insights: (Array.isArray(parsed.insights) ? parsed.insights : []).slice(0, 4).map((ins: any) => ({
+                title: String(ins.title || ""),
+                detail: String(ins.detail || ""),
+                severity: ["positive", "info", "warning", "critical"].includes(ins.severity) ? ins.severity : "info",
+                moduleTarget: ins.moduleTarget ? String(ins.moduleTarget) : undefined
+            })),
+            followUpSuggestions: (Array.isArray(parsed.followUpSuggestions) ? parsed.followUpSuggestions : [])
+                .map((s: any) => String(s))
+                .filter(Boolean)
+                .slice(0, 4),
+            usage: {
+                promptTokens,
+                outputTokens,
+                totalTokens,
+                costUsd,
+                costBrl,
+                model: modelUsed,
+                isExact: hasExactUsage
+            }
+        };
+
+        const latency = Date.now() - start;
+        trackApiCall(
+            "gemini",
+            "GIPP IA (Agente Analítico)",
+            "success",
+            latency,
+            costUsd,
+            `Módulos: ${result.modulesConsulted.join(", ") || "Geral"} | Tokens: ${totalTokens} (in:${promptTokens}/out:${outputTokens})`
+        );
+
+        return res.json(result);
+    } catch (error: any) {
+        const latency = Date.now() - start;
+        const friendlyMsg = formatGeminiUserError(error);
+        trackApiCall("gemini", "GIPP IA (Agente Analítico)", "error", latency, 0, `Erro: ${friendlyMsg}`);
+        const statusCode = String(error?.message || "").includes("429") || String(error?.message || "").includes("RESOURCE_EXHAUSTED") ? 429 : 500;
+        return res.status(statusCode).json({ error: friendlyMsg });
+    }
+});
+
 // Helper para gerar progressão harmônica inteligente de louvor quando a API estiver sem cota
 function generateOfflinePraiseChords(titulo: string, artista?: string, tomParam?: string): string {
     const rawTom = (tomParam || 'G').trim();

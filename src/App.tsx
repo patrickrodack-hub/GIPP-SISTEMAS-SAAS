@@ -18,7 +18,7 @@ import {
   LayoutTemplate, MousePointerClick, Image, Baby, HardHat, ShieldCheck, QrCode, UserCircle, Maximize, Minimize,
   Sun, Moon, Package, Flame, Minus, Newspaper, BookOpenText, IdCard, Badge, Car, ShoppingBag,
   Inbox, Send as SendIcon, Reply, Forward, MoreHorizontal, Key, Headset, Server, Sliders, CalendarClock, CalendarDays, ArrowRight, Gamepad2, Terminal, Grid, HardDrive, Rocket, SlidersHorizontal, Pin,
-  ArrowUpDown, ArrowUp, ArrowDown, Watch
+  ArrowUpDown, ArrowUp, ArrowDown, Watch, Bot
 } from 'lucide-react';
 
 import { initializeApp } from 'firebase/app';
@@ -114,6 +114,7 @@ const ModuleChangelog = lazy(() => import('./components/ModuleChangelog'));
 const ModuleIgreja = lazy(() => import('./components/ModuleIgreja'));
 const ModuleDesenvolvedor = lazy(() => import('./components/ModuleDesenvolvedor'));
 const ModuleAssistenteAI = lazy(() => import('./components/ModuleAssistenteAI'));
+const ModuleGippIA = lazy(() => import('./components/ModuleGippIA'));
 import { FloatingChatWidget } from './components/FloatingChatWidget';
 import { FloatingActionButton } from './components/FloatingActionButton';
 const PortalCarteirinha = lazy(() => import('./components/PortalCarteirinha').then(m => ({ default: m.PortalCarteirinha })));
@@ -1984,6 +1985,7 @@ export const getModuleColor = (id) => {
         fin_utilitarios: 'slate',
         boletim: 'orange',
         biblia: 'amber',
+        gipp_ia: 'indigo',
         assistente_ai: 'violet',
         email_interno: 'emerald',
         secretaria_integrada: 'blue',
@@ -3701,6 +3703,7 @@ const Sidebar = ({ view, setView, open, setOpen, user }) => {
                 <div>
                     <MenuGroup label="Principal" />
                     {checkPlan('dashboard') && <MenuItem id="dashboard" icon={LayoutDashboard} label="Visão Geral" />}
+                    <MenuItem id="gipp_ia" icon={Bot} label="GIPP IA" />
                     {checkPlan('manual') && <MenuItem id="manual" icon={BookOpen} label="Manual do Usuário" />}
                     {hasPermission('access_amparo_legal') && checkPlan('amparo_legal') && <MenuItem id="amparo_legal" icon={Scale} label="Amparo Constitucional" />}
                     {hasPermission('access_registro_software') && checkPlan('registro_software') && <MenuItem id="registro_software" icon={ShieldCheck} label="Registro do Software" />}
@@ -6370,6 +6373,7 @@ const AppLayout = () => {
         { id: 'google_classroom', icon: GraduationCap, label: "Google Classroom", color: 'text-emerald-600', bg: 'bg-emerald-600/10' },
         { id: 'google_meet', icon: Video, label: "Google Meet Videoconferências", color: 'text-emerald-500', bg: 'bg-emerald-500/10' },
         { id: 'credencial_lote', icon: Badge, label: "Credencial em Lote", color: 'text-violet-500', bg: 'bg-violet-500/10' },
+        { id: 'gipp_ia', icon: Bot, label: "GIPP IA", color: 'text-indigo-600', bg: 'bg-indigo-600/10' },
         { id: 'assistente_ai', icon: Sparkles, label: "Pastoral IA", color: 'text-purple-500', bg: 'bg-purple-500/10' },
         { id: 'config_sistema', icon: Settings, label: "Configurações Gerais", color: 'text-indigo-600', bg: 'bg-indigo-600/10' },
         { id: 'mensagens_lote', icon: MessageCircle, label: "Disparador WhatsApp & Mensagens", color: 'text-emerald-500', bg: 'bg-emerald-500/10' },
@@ -6399,14 +6403,15 @@ const AppLayout = () => {
         if (moduleId === 'interativo' || moduleId === 'portal_interativo') {
             targetModuleId = 'access_interativo';
         }
+        if (moduleId === 'gipp_ia') return true;
         if (moduleId === 'desenvolvedor') return isDeveloper;
         if (user?.id === 'dev' || isDeveloper) return true; 
         const plano = (db.igreja?.plano || 'avancado').toLowerCase();
 
         const defaultPlanos: Record<string, string[]> = {
-            basico: ['dashboard', 'cad_igreja', 'cad_membro', 'visitantes', 'cad_usuario', 'acessos_portal', 'secretaria_integrada', 'secretaria_livro_atas', 'sobre', 'changelog', 'assistente_ai', 'salinha_kids', 'config_visual', 'config_sistema', 'manual', 'amparo_legal', 'registro_software', 'ministerio_familia', 'access_interativo', 'docs_editor', 'sheets_editor', 'google_meet', 'google_sheets', 'google_docs', 'google_tasks', 'google_calendar', 'gmail_oficial', 'google_forms', 'google_classroom', 'loja_virtual', 'inscricoes_eventos'],
-            standard: ['dashboard', 'cad_igreja', 'cad_membro', 'visitantes', 'cad_usuario', 'acessos_portal', 'secretaria_integrada', 'secretaria_livro_atas', 'sobre', 'changelog', 'assistente_ai', 'cad_celula', 'fin_entrada', 'fin_saida', 'fin_dre', 'fin_carnes', 'fin_utilitarios', 'secretaria_certificados', 'carteirinha_studio', 'grid', 'credencial_lote', 'relatorios', 'salinha_kids', 'config_visual', 'config_sistema', 'manual', 'amparo_legal', 'registro_software', 'dp_contabilidade', 'controle_frotas', 'curso_teologia', 'formacao_obreiros', 'ministerio_familia', 'access_interativo', 'docs_editor', 'sheets_editor', 'google_meet', 'google_sheets', 'google_docs', 'google_tasks', 'google_calendar', 'gmail_oficial', 'google_forms', 'google_classroom', 'loja_virtual', 'inscricoes_eventos'],
-            avancado: ['dashboard', 'changelog', 'sobre', 'cad_membro', 'visitantes', 'cad_igreja', 'cad_patrimonio', 'controle_frotas', 'cad_celula', 'cad_usuario', 'acessos_portal', 'cad_departamento', 'fin_entrada', 'fin_saida', 'fin_dre', 'fin_conciliacao', 'fin_carnes', 'fin_utilitarios', 'boletim', 'biblia', 'assistente_ai', 'email_interno', 'secretaria_integrada', 'secretaria_livro_atas', 'secretaria_certificados', 'carteirinha_studio', 'grid', 'credencial_lote', 'secretaria_ebd', 'gestao_cursos', 'curso_teologia', 'formacao_obreiros', 'missoes_painel', 'rede_social', 'relatorios', 'config_backup', 'auditoria', 'lixeira', 'salinha_kids', 'config_visual', 'config_sistema', 'manual', 'amparo_legal', 'registro_software', 'dp_contabilidade', 'ministerio_familia', 'access_interativo', 'docs_editor', 'sheets_editor', 'google_meet', 'google_sheets', 'google_docs', 'google_tasks', 'google_calendar', 'gmail_oficial', 'google_forms', 'google_classroom', 'loja_virtual', 'inscricoes_eventos']
+            basico: ['dashboard', 'gipp_ia', 'cad_igreja', 'cad_membro', 'visitantes', 'cad_usuario', 'acessos_portal', 'secretaria_integrada', 'secretaria_livro_atas', 'sobre', 'changelog', 'assistente_ai', 'salinha_kids', 'config_visual', 'config_sistema', 'manual', 'amparo_legal', 'registro_software', 'ministerio_familia', 'access_interativo', 'docs_editor', 'sheets_editor', 'google_meet', 'google_sheets', 'google_docs', 'google_tasks', 'google_calendar', 'gmail_oficial', 'google_forms', 'google_classroom', 'loja_virtual', 'inscricoes_eventos'],
+            standard: ['dashboard', 'gipp_ia', 'cad_igreja', 'cad_membro', 'visitantes', 'cad_usuario', 'acessos_portal', 'secretaria_integrada', 'secretaria_livro_atas', 'sobre', 'changelog', 'assistente_ai', 'cad_celula', 'fin_entrada', 'fin_saida', 'fin_dre', 'fin_carnes', 'fin_utilitarios', 'secretaria_certificados', 'carteirinha_studio', 'grid', 'credencial_lote', 'relatorios', 'salinha_kids', 'config_visual', 'config_sistema', 'manual', 'amparo_legal', 'registro_software', 'dp_contabilidade', 'controle_frotas', 'curso_teologia', 'formacao_obreiros', 'ministerio_familia', 'access_interativo', 'docs_editor', 'sheets_editor', 'google_meet', 'google_sheets', 'google_docs', 'google_tasks', 'google_calendar', 'gmail_oficial', 'google_forms', 'google_classroom', 'loja_virtual', 'inscricoes_eventos'],
+            avancado: ['dashboard', 'gipp_ia', 'changelog', 'sobre', 'cad_membro', 'visitantes', 'cad_igreja', 'cad_patrimonio', 'controle_frotas', 'cad_celula', 'cad_usuario', 'acessos_portal', 'cad_departamento', 'fin_entrada', 'fin_saida', 'fin_dre', 'fin_conciliacao', 'fin_carnes', 'fin_utilitarios', 'boletim', 'biblia', 'assistente_ai', 'email_interno', 'secretaria_integrada', 'secretaria_livro_atas', 'secretaria_certificados', 'carteirinha_studio', 'grid', 'credencial_lote', 'secretaria_ebd', 'gestao_cursos', 'curso_teologia', 'formacao_obreiros', 'missoes_painel', 'rede_social', 'relatorios', 'config_backup', 'auditoria', 'lixeira', 'salinha_kids', 'config_visual', 'config_sistema', 'manual', 'amparo_legal', 'registro_software', 'dp_contabilidade', 'ministerio_familia', 'access_interativo', 'docs_editor', 'sheets_editor', 'google_meet', 'google_sheets', 'google_docs', 'google_tasks', 'google_calendar', 'gmail_oficial', 'google_forms', 'google_classroom', 'loja_virtual', 'inscricoes_eventos']
         };
 
         const PLAN_MODULES = { ...defaultPlanos };
@@ -6466,6 +6471,7 @@ const AppLayout = () => {
             'sheets_editor': 'access_sheets_editor',
             'rede_social': 'access_midia',
             'interativo': 'access_interativo',
+            'gipp_ia': 'public',
             'assistente_ai': 'access_ia',
             'config_sistema': 'access_config_sistema',
             'config_visual': 'access_config_visual',
@@ -6554,6 +6560,7 @@ const AppLayout = () => {
             { id: 'curso_teologia', label: "Univ. Teológica", icon: BookOpen, color: 'text-emerald-400' },
             { id: 'formacao_obreiros', label: "Formação Obreiros", icon: GraduationCap, color: 'text-teal-400' },
             { id: 'secretaria_ebd', label: "Escola Dominical", icon: GraduationCap, color: 'text-indigo-400' },
+            { id: 'gipp_ia', label: "GIPP IA", icon: Bot, color: 'text-indigo-400' },
             { id: 'assistente_ai', label: "Pastoral IA", icon: Sparkles, color: 'text-purple-400' },
             { id: 'rede_social', label: "Estúdio de Artes", icon: ImagePlus, color: 'text-rose-400' },
             { id: 'config_visual', label: "Config. Visuais", icon: Palette, color: 'text-pink-400' },
@@ -7071,6 +7078,7 @@ const AppLayout = () => {
         'google_classroom': { component: ModuleGoogleClassroom, access: 'public' },
         'google_meet': { component: ModuleGoogleMeet, access: 'public' },
         'relatorios': { component: ModuleRelatorios, access: 'access_sec_relatorios' },
+        'gipp_ia': { component: ModuleGippIA, access: 'public' },
         'assistente_ai': { component: ModuleAssistenteAI, access: 'access_ia' },
         'dp_contabilidade': { component: ModuleDPContabilidade, access: 'access_fin_saidas' },
         'fin_entrada': { component: ModuleFinanceiro, props: { initialTab: 2 }, access: 'access_fin_entradas' },
@@ -7285,6 +7293,7 @@ const AppLayout = () => {
             { id: 'curso_teologia', label: 'Universidade', icon: BookOpen, color: 'from-teal-400 to-emerald-600' },
             { id: 'formacao_obreiros', label: 'Obreiros', icon: GraduationCap, color: 'from-emerald-500 to-teal-700' },
             { id: 'secretaria_ebd', label: 'EBD', icon: GraduationCap, color: 'from-violet-400 to-indigo-600' },
+            { id: 'gipp_ia', label: 'GIPP IA', icon: Bot, color: 'from-indigo-500 to-blue-600' },
             { id: 'assistente_ai', label: 'Pastoral IA', icon: Sparkles, color: 'from-purple-500 to-pink-500' },
             { id: 'rede_social', label: 'Artes', icon: ImagePlus, color: 'from-orange-400 to-rose-500' },
             { id: 'config_visual', label: 'Aparência', icon: Palette, color: 'from-pink-400 to-purple-600' },
