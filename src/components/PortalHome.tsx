@@ -4,7 +4,7 @@ import React, { useState, useEffect, useContext, useMemo, useRef } from "react";
 import { appAlert } from "../utils/appDialogs";
 import { motion, AnimatePresence } from "motion/react";
 import { 
-  Activity, ArrowRight, Award, Bell, BookOpen, BookOpenText, Calendar, Camera, 
+  Activity, ArrowRight, Award, Bell, BookOpen, BookOpenText, Bot, Calendar, Camera, 
   CheckCircle, CheckCircle2, CheckSquare, Copy, DollarSign, GraduationCap, 
   HeartHandshake, History, Loader2, Lock, MapPin, Maximize, Minimize, Minus, 
   Music, QrCode, RefreshCw, ShoppingBag, SlidersHorizontal, Sparkles, Star, 
@@ -620,6 +620,13 @@ const PortalHome = ({ user, db, setView }) => {
             {/* AÇÕES RÁPIDAS (RENDERIZADO NO PAINEL RÁPIDO E NA VISÃO COMPLETA) */}
             {(homeViewTab === 'cockpit' || homeViewTab === 'tudo') && (
             <div className={`grid grid-cols-3 sm:grid-cols-4 ${isProfessor ? 'md:grid-cols-8' : 'md:grid-cols-7'} gap-2 sm:gap-2.5`}>
+                {(!currentUser?.portal_permissoes_personalizadas || allowedModulesHome.includes('portal_gipp_ia')) && (
+                    <button onClick={() => setView('portal_gipp_ia')} className="bg-white dark:bg-slate-900 p-2.5 sm:p-3 rounded-2xl border border-indigo-200/80 dark:border-indigo-900/60 shadow-xs hover:shadow-sm hover:border-indigo-400 dark:hover:border-indigo-700 transition-all flex flex-col items-center text-center group cursor-pointer">
+                        <div className="w-8 h-8 sm:w-9 sm:h-9 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 rounded-xl flex items-center justify-center mb-1.5 group-hover:bg-indigo-600 group-hover:text-white transition-colors"><Bot size={17} className="sm:w-5 sm:h-5"/></div>
+                        <span className="font-bold text-slate-800 dark:text-slate-100 text-[11px] sm:text-xs truncate max-w-full leading-tight">GIPP IA</span>
+                        <span className="text-[9px] font-semibold text-indigo-600 dark:text-indigo-400 uppercase tracking-tight truncate max-w-full">Assistente</span>
+                    </button>
+                )}
                 {allowedModulesHome.includes('portal_financas') && (
                     <button onClick={() => setView('portal_financas')} className="bg-white dark:bg-slate-900 p-2.5 sm:p-3 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs hover:shadow-sm hover:border-emerald-300 dark:hover:border-emerald-700 transition-all flex flex-col items-center text-center group cursor-pointer">
                         <div className="w-8 h-8 sm:w-9 sm:h-9 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 rounded-xl flex items-center justify-center mb-1.5 group-hover:bg-emerald-600 group-hover:text-white transition-colors"><DollarSign size={17} className="sm:w-5 sm:h-5"/></div>

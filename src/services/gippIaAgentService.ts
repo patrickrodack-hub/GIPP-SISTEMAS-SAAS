@@ -13,7 +13,8 @@ export type GippModuleDomainId =
   | 'loja_virtual'
   | 'dp_rh'
   | 'missoes_kids'
-  | 'usuarios_auditoria';
+  | 'usuarios_auditoria'
+  | 'meu_portal';
 
 export interface GippModulePermissionStatus {
   id: GippModuleDomainId;
@@ -234,27 +235,26 @@ export function evaluateUserModulePermissions(
     }
   };
 
-  const isMemberPortalOnly = user?.tipo === 'membro' && user?.nivel !== 'master' && user?.id !== 'dev';
-  const allow = (cond: boolean) => (isMemberPortalOnly ? false : cond);
+  const isPortalMember = user?.tipo === 'membro';
 
-  const finAllowed = allow(
+  // Mesmas regras de permissão do modo administrador (respeita nível, permissões diretas e funções administrativas)
+  const finAllowed =
     check('access_fin_entradas') ||
-      check('access_fin_saidas') ||
-      check('access_fin_analise') ||
-      check('access_fin_carnes')
-  );
-  const membrosAllowed = allow(check('access_membros'));
-  const visitantesAllowed = allow(check('access_visitantes'));
-  const celulasAllowed = allow(check('access_celulas'));
-  const secretariaAllowed = allow(check('access_sec_agenda') || check('access_sec_livro_atas'));
-  const ebdAllowed = allow(check('access_ebd') || check('access_gestao_cursos'));
-  const patrimonioAllowed = allow(check('access_patrimonio') || check('access_frotas'));
-  const lojaAllowed = allow(check('access_loja_virtual'));
-  const dpAllowed = allow(check('access_dp_contabilidade') || check('access_fin_saidas'));
-  const missoesKidsAllowed = allow(check('access_missoes') || check('access_salinha_kids'));
-  const auditAllowed = allow(check('master') || check('access_auditoria'));
+    check('access_fin_saidas') ||
+    check('access_fin_analise') ||
+    check('access_fin_carnes');
+  const membrosAllowed = check('access_membros');
+  const visitantesAllowed = check('access_visitantes');
+  const celulasAllowed = check('access_celulas');
+  const secretariaAllowed = check('access_sec_agenda') || check('access_sec_livro_atas');
+  const ebdAllowed = check('access_ebd') || check('access_gestao_cursos');
+  const patrimonioAllowed = check('access_patrimonio') || check('access_frotas');
+  const lojaAllowed = check('access_loja_virtual');
+  const dpAllowed = check('access_dp_contabilidade') || check('access_fin_saidas');
+  const missoesKidsAllowed = check('access_missoes') || check('access_salinha_kids');
+  const auditAllowed = check('master') || check('access_auditoria');
 
-  return [
+  const modules: GippModulePermissionStatus[] = [
     {
       id: 'financeiro',
       label: 'Financeiro & Contratos/Carnês',
@@ -361,6 +361,29 @@ export function evaluateUserModulePermissions(
       description: 'Usuários do sistema, níveis de permissão, trilhas de auditoria e acessos ao portal.',
     },
   ];
+
+  if (isPortalMember) {
+    const uid = String(user?.id || '');
+    const uname = String(user?.nome || '').trim().toLowerCase();
+    const myFinCount = safeArray(db?.financeiro).filter((f: any) => String(f.membro_id || '') === uid).length;
+    const myCarnesCount = safeArray(db?.carnes).filter((c: any) => String(c.membro_id || '') === uid).length;
+    const myTasksCount = safeArray(db?.tarefas).filter((t: any) =>
+      Array.isArray(t.equipe) && t.equipe.some((m: any) => String(m?.id || '') === uid || (uname && String(m?.nome || '').trim().toLowerCase() === uname))
+    ).length;
+    const publicAgendaCount = safeArray(db?.agenda).length;
+    const publicMuralCount = safeArray(db?.mural).length;
+
+    modules.unshift({
+      id: 'meu_portal',
+      label: 'Meu Portal (Meus Dados & Igreja)',
+      targetView: 'portal_home',
+      allowed: true,
+      recordCount: myFinCount + myCarnesCount + myTasksCount + publicAgendaCount + publicMuralCount,
+      description: 'Seus próprios dízimos, ofertas, carnês, escalas, EBD/cursos e programação oficial pública da igreja.',
+    });
+  }
+
+  return modules;
 }
 
 /**
@@ -855,6 +878,143 @@ export function buildPermittedDataSnapshot(
     };
   }
 
+  // 12. MEU PORTAL (DADOS ESTRITAMENTE PESSOAIS DO MEMBRO LOGADO + CONTEÚDO PÚBLICO DA IGREJA)
+  if (allowedSet.has('meu_portal')) {
+    const uid = String(user?.id || '');
+    const uname = String(user?.nome || '').trim().toLowerCase();
+    const memberRecord = safeArray(db?.membros).find((m: any) => String(m.id || '') === uid) || user || {};
+
+    const myFinanceiro = safeArray(db?.financeiro).filter((f: any) => String(f.membro_id || '') === uid);
+    let totalContribuicoes = 0;
+    let contribuicoesMesAtual = 0;
+    const myMonthlyMap = new Map<string, { ym: string; label: string; valor: number; qtd: number }>();
+    getLastNMonths(6).forEach((ym) => {
+      myMonthlyMap.set(ym, { ym, label: formatShortMonthLabel(ym), valor: 0, qtd: 0 });
+    });
+
+    myFinanceiro.forEach((f: any) => {
+      const val = toNumber(f.valor);
+      const ym = extractYearMonth(f.data_competencia || f.data_pagamento || f.data);
+      totalContribuicoes += val;
+      if (ym === currentYM) contribuicoesMesAtual += val;
+      const bucket = myMonthlyMap.get(ym);
+      if (bucket) {
+        bucket.valor += val;
+        bucket.qtd += 1;
+      }
+    });
+
+    const myCarnes = safeArray(db?.carnes).filter((c: any) => String(c.membro_id || '') === uid);
+    let minhasParcelasPendentes = 0;
+    let minhasParcelasAtrasadas = 0;
+    let meuValorAtrasado = 0;
+    const detalhesCarnes: Array<{ campanha: string; vencimento: string; valor: number; status: string }> = [];
+
+    myCarnes.forEach((c: any) => {
+      const parcelas = Array.isArray(c.parcelas) ? c.parcelas : [];
+      parcelas.forEach((p: any) => {
+        const st = String(p.status || '').toLowerCase();
+        if (st === 'pago' || st === 'quitado') return;
+        const val = toNumber(p.valor);
+        const vencStr = String(p.vencimento || p.data || '').slice(0, 10);
+        const vencDt = parseIsoDate(vencStr);
+        const diffDays = vencDt ? Math.floor((now.getTime() - vencDt.getTime()) / 86400000) : 0;
+        minhasParcelasPendentes += 1;
+        if (diffDays > 0) {
+          minhasParcelasAtrasadas += 1;
+          meuValorAtrasado += val;
+        }
+        detalhesCarnes.push({
+          campanha: String(c.campanha || c.titulo || 'Carnê').slice(0, 60),
+          vencimento: vencStr || 'Sem data',
+          valor: val,
+          status: diffDays > 0 ? 'Em atraso' : 'A vencer',
+        });
+      });
+    });
+
+    const myTasks = safeArray(db?.tarefas).filter((t: any) =>
+      Array.isArray(t.equipe) &&
+      t.equipe.some(
+        (m: any) =>
+          String(m?.id || '') === uid ||
+          (uname && String(m?.nome || '').trim().toLowerCase() === uname)
+      )
+    );
+    const minhasTarefasPendentes = myTasks
+      .filter((t: any) => String(t.status || '').toLowerCase() !== 'concluido')
+      .slice(0, 15)
+      .map((t: any) => ({
+        titulo: String(t.titulo || t.descricao || 'Escala').slice(0, 80),
+        data: String(t.data || '').slice(0, 10),
+        status: String(t.status || 'Pendente'),
+      }));
+
+    const publicAgenda = safeArray(db?.agenda)
+      .filter((e: any) => String(e.data || '') >= todayIso)
+      .sort((a: any, b: any) => String(a.data || '').localeCompare(String(b.data || '')))
+      .slice(0, 12)
+      .map((e: any) => ({
+        titulo: String(e.titulo || 'Evento').slice(0, 80),
+        data: String(e.data || '').slice(0, 10),
+        hora: String(e.hora || ''),
+        local: String(e.local || ''),
+      }));
+
+    const publicMural = safeArray(db?.mural)
+      .slice(-8)
+      .reverse()
+      .map((m: any) => ({
+        titulo: String(m.titulo || m.categoria || 'Aviso').slice(0, 70),
+        conteudo: String(m.conteudo || m.mensagem || '').slice(0, 140),
+        data: String(m.data || '').slice(0, 10),
+      }));
+
+    const ebdAluno = safeArray(db?.ebd?.alunos || db?.ebd_alunos).find(
+      (a: any) => String(a.membro_id || '') === uid || (uname && String(a.nome || '').trim().toLowerCase() === uname)
+    );
+    const ebdTurma = ebdAluno
+      ? safeArray(db?.ebd?.turmas || db?.ebd_turmas).find((t: any) => String(t.id || '') === String(ebdAluno.turma_id || ''))
+      : null;
+
+    snapshot.meu_portal = {
+      perfil_proprio: {
+        nome: String(memberRecord.nome || user?.nome || 'Membro'),
+        cargo: String(memberRecord.cargo || 'Membro'),
+        funcao_administrativa: String(memberRecord.funcao_administrativa || 'NENHUMA'),
+        status: String(memberRecord.status || 'Ativo'),
+        estudos_ebd_concluidos_qtd: Array.isArray(memberRecord.estudos_ebd_concluidos) ? memberRecord.estudos_ebd_concluidos.length : 0,
+        cursos_concluidos_qtd: Array.isArray(memberRecord.cursos_concluidos) ? memberRecord.cursos_concluidos.length : 0,
+        turma_ebd: ebdTurma?.nome || 'Não matriculado',
+      },
+      minhas_contribuicoes: {
+        total_historico: Math.round(totalContribuicoes * 100) / 100,
+        mes_atual: Math.round(contribuicoesMesAtual * 100) / 100,
+        total_registros: myFinanceiro.length,
+        evolucao_6m: Array.from(myMonthlyMap.values()).map((m) => ({
+          ...m,
+          valor: Math.round(m.valor * 100) / 100,
+        })),
+      },
+      meus_carnes: {
+        total_carnes: myCarnes.length,
+        parcelas_pendentes: minhasParcelasPendentes,
+        parcelas_atrasadas: minhasParcelasAtrasadas,
+        valor_atrasado: Math.round(meuValorAtrasado * 100) / 100,
+        proximas_parcelas: detalhesCarnes.slice(0, 15),
+      },
+      minhas_escalas: {
+        total_escalas: myTasks.length,
+        pendentes_qtd: minhasTarefasPendentes.length,
+        lista_pendentes: minhasTarefasPendentes,
+      },
+      programacao_publica_igreja: {
+        proximos_eventos: publicAgenda,
+        avisos_mural_recentes: publicMural,
+      },
+    };
+  }
+
   return { permissions, permittedModules, restrictedModules, snapshot };
 }
 
@@ -980,6 +1140,43 @@ export function computeProactiveInsights(
     });
   }
 
+  if (snapshot.meu_portal) {
+    const mp = snapshot.meu_portal;
+    if (mp.meus_carnes?.parcelas_atrasadas > 0) {
+      insights.push({
+        id: 'portal_my_carnes_late',
+        title: `Você possui ${mp.meus_carnes.parcelas_atrasadas} parcela(s) de carnê em atraso`,
+        detail: `Valor pendente em atraso: ${formatBRL(mp.meus_carnes.valor_atrasado)}.`,
+        severity: 'warning',
+        moduleTarget: 'portal_financas',
+        suggestedPrompt: 'Mostre um resumo dos meus carnês e parcelas pendentes ou em atraso.',
+      });
+    }
+    if (mp.minhas_escalas?.pendentes_qtd > 0) {
+      insights.push({
+        id: 'portal_my_tasks',
+        title: `Você tem ${mp.minhas_escalas.pendentes_qtd} escala(s) ou tarefa(s) pendente(s)`,
+        detail: mp.minhas_escalas.lista_pendentes[0]
+          ? `Próxima: ${mp.minhas_escalas.lista_pendentes[0].titulo} (${mp.minhas_escalas.lista_pendentes[0].data || 'sem data'}).`
+          : 'Acompanhe suas próximas escalas ministeriais.',
+        severity: 'info',
+        moduleTarget: 'portal_tarefas',
+        suggestedPrompt: 'Quais são minhas próximas escalas e tarefas pendentes no portal?',
+      });
+    }
+    if (!snapshot.secretaria_produtividade && mp.programacao_publica_igreja?.proximos_eventos?.length > 0) {
+      const nextEvt = mp.programacao_publica_igreja.proximos_eventos[0];
+      insights.push({
+        id: 'portal_next_event',
+        title: `${mp.programacao_publica_igreja.proximos_eventos.length} evento(s) na agenda da igreja`,
+        detail: `Próximo: ${nextEvt.titulo} em ${nextEvt.data}${nextEvt.hora ? ` às ${nextEvt.hora}` : ''}.`,
+        severity: 'positive',
+        moduleTarget: 'portal_agenda',
+        suggestedPrompt: 'Mostre os próximos eventos da agenda da igreja e os avisos recentes do mural.',
+      });
+    }
+  }
+
   return insights.slice(0, 6);
 }
 
@@ -1041,6 +1238,29 @@ export function getContextualStarterPrompts(
       prompt: 'Mostre um relatório executivo do patrimônio cadastrado e dos custos de frota.',
       domain: 'patrimonio_frotas',
     });
+  }
+
+  if (allowed.has('meu_portal') && items.length < 4) {
+    items.push({
+      title: 'Resumo das minhas contribuições',
+      subtitle: 'Evolução de dízimos, ofertas e situação dos seus carnês',
+      prompt: 'Gere um resumo com gráfico das minhas contribuições dos últimos 6 meses e mostre a situação dos meus carnês.',
+      domain: 'meu_portal',
+    });
+    items.push({
+      title: 'Minhas escalas e próxima agenda',
+      subtitle: 'Escalas pendentes, eventos futuros e avisos recentes do mural',
+      prompt: 'Liste minhas escalas pendentes, os próximos eventos da agenda oficial da igreja e os avisos mais recentes do mural.',
+      domain: 'meu_portal',
+    });
+    if (items.length < 4) {
+      items.push({
+        title: 'Meu progresso na EBD e cursos',
+        subtitle: 'Acompanhe sua turma da EBD, lições e cursos concluídos',
+        prompt: 'Mostre um resumo do meu perfil ministerial, minha turma da EBD e meu progresso nos estudos e cursos.',
+        domain: 'meu_portal',
+      });
+    }
   }
 
   if (items.length === 0) {

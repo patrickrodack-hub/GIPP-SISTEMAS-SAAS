@@ -77,6 +77,7 @@ export const DEFAULT_PORTAL_TESOUREIRO_ROLES = [
 ];
 
 export const PORTAL_MODULES = [
+    { id: 'portal_gipp_ia', label: 'GIPP IA (Assistente Inteligente)', desc: 'Assistente analítico e operacional com linguagem natural, dashboards, relatórios PDF/Excel, controle de permissões e consumo de tokens.', iconId: 'Bot' },
     { id: 'portal_mural', label: 'Mural de Avisos', desc: 'Permite visualizar informações, recados e avisos oficiais da secretaria.', iconId: 'MessageSquare' },
     { id: 'portal_informativo', label: 'Informativo Semanal', desc: 'Permite realizar a leitura direta dos boletins litúrgicos e pastorais do GIPP.', iconId: 'Newspaper' },
     { id: 'portal_biblia', label: 'Bíblia Sagrada', desc: 'Disponibiliza ferramenta de consulta textual da Bíblia online integrada.', iconId: 'BookOpen' },
@@ -1556,6 +1557,7 @@ const ModuleConfiguracoesSistemas = () => {
                                         else if (mod.iconId === 'IdCard') IconComponent = IdCard;
                                         else if (mod.iconId === 'Shield') IconComponent = Shield;
                                         else if (mod.iconId === 'ShieldCheck') IconComponent = ShieldCheck;
+                                        else if (mod.iconId === 'Bot') IconComponent = Sparkles;
 
                                         return (
                                             <div 

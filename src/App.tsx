@@ -5081,6 +5081,7 @@ const MemberPortalLayout = () => {
 
     const baseNavItems = [
         { id: 'portal_home', icon: LayoutDashboard, label: 'Início', hoverColor: 'group-hover:text-blue-500' },
+        { id: 'portal_gipp_ia', icon: Bot, label: 'GIPP IA', hoverColor: 'group-hover:text-indigo-500' },
         { id: 'portal_mural', icon: MessageSquare, label: 'Mural', hoverColor: 'group-hover:text-rose-500' },
         { id: 'portal_informativo', icon: Newspaper, label: 'Informativo', hoverColor: 'group-hover:text-orange-500' },
         { id: 'portal_candidato', icon: GraduationCap, label: 'Formação GIPP', hoverColor: 'group-hover:text-emerald-500' },
@@ -5113,8 +5114,13 @@ const MemberPortalLayout = () => {
         { id: 'portal_classroom', icon: GoogleClassroomIcon, label: 'Google Classroom', isGoogle: true },
     ];
 
+    const canAccessPortalGippIa = !currentUserNav?.portal_permissoes_personalizadas || allowedModules.includes('portal_gipp_ia');
+
     const filteredBaseNavItems = baseNavItems.filter(item => {
         if (item.id === 'portal_home' || item.id === 'portal_cursos' || item.id === 'portal_interativo' || item.id === 'portal_loja' || item.id === 'portal_inscricoes' || item.id === 'portal_smartwatch') return true;
+        if (item.id === 'portal_gipp_ia') {
+            return canAccessPortalGippIa;
+        }
         if (item.id === 'portal_professor_ebd') {
             return isProfessor;
         }
@@ -5142,6 +5148,10 @@ const MemberPortalLayout = () => {
     const mobileBottomItems: Array<{ id: string, icon: any, label: string, hoverColor: string }> = [
         { id: 'portal_home', icon: LayoutDashboard, label: 'Início', hoverColor: 'group-hover:text-blue-500' },
     ];
+
+    if (canAccessPortalGippIa) {
+        mobileBottomItems.push({ id: 'portal_gipp_ia', icon: Bot, label: 'GIPP IA', hoverColor: 'group-hover:text-indigo-500' });
+    }
 
     if (allowedModules.includes('portal_financas')) {
         mobileBottomItems.push({ id: 'portal_financas', icon: DollarSign, label: 'Dízimos', hoverColor: 'group-hover:text-emerald-600' });
@@ -5246,6 +5256,11 @@ const MemberPortalLayout = () => {
             case 'portal_smartwatch': return (
                 <Suspense fallback={<div className="p-8 text-center"><Loader2 className="animate-spin text-indigo-600 mx-auto" size={32}/></div>}>
                     <PortalSmartwatch user={currentUserNav} db={db} setView={setView} />
+                </Suspense>
+            );
+            case 'portal_gipp_ia': return (
+                <Suspense fallback={<div className="p-8 text-center"><Loader2 className="animate-spin text-indigo-600 mx-auto" size={32}/></div>}>
+                    <ModuleGippIA portalMode={true} portalUser={currentUserNav} onBackToPortal={() => setView('portal_home')} />
                 </Suspense>
             );
             case 'portal_interativo': return <ModuleInterativo onClose={() => setView('portal_home')} />;
@@ -5423,11 +5438,13 @@ const MemberPortalLayout = () => {
             <main 
                 className={isInterativoMode 
                     ? "flex-1 min-h-0 min-w-0 p-0 m-0 w-full h-full overflow-y-auto relative z-10" 
-                    : view === 'portal_home'
-                        ? "flex-1 min-h-0 min-w-0 w-full h-full overflow-y-auto no-scrollbar relative z-10 p-2 sm:p-2.5 md:p-4 lg:p-5 pb-3 md:pb-3"
-                        : "flex-1 min-h-0 min-w-0 w-full h-full overflow-y-auto custom-scrollbar relative z-10 p-2.5 sm:p-5 md:p-8 pb-4 md:pb-8"} 
+                    : view === 'portal_gipp_ia'
+                        ? "flex-1 min-h-0 min-w-0 w-full h-full overflow-hidden md:overflow-y-auto relative z-10 p-0 md:p-4 lg:p-5"
+                        : view === 'portal_home'
+                            ? "flex-1 min-h-0 min-w-0 w-full h-full overflow-y-auto no-scrollbar relative z-10 p-2 sm:p-2.5 md:p-4 lg:p-5 pb-3 md:pb-3"
+                            : "flex-1 min-h-0 min-w-0 w-full h-full overflow-y-auto custom-scrollbar relative z-10 p-2.5 sm:p-5 md:p-8 pb-4 md:pb-8"} 
             >
-                <div className={isInterativoMode ? "w-full h-full" : "max-w-[1800px] mx-auto"}>
+                <div className={isInterativoMode ? "w-full h-full" : view === 'portal_gipp_ia' ? "w-full h-full max-w-[1800px] mx-auto" : "max-w-[1800px] mx-auto"}>
                     {/* Desktop Header Panel */}
                     {!isInterativoMode && (
                         <header className={`hidden md:flex justify-between items-center ${view === 'portal_home' ? 'pb-1.5 mb-2.5' : 'pb-3 mb-4'} border-b border-slate-200/40 shrink-0 relative z-20`}>
@@ -5468,7 +5485,7 @@ const MemberPortalLayout = () => {
                     </div>
 
                     {view !== 'portal_home' && (
-                        <div key={view} className="w-full animate-fadeIn">
+                        <div key={view} className={view === 'portal_gipp_ia' ? 'w-full h-full animate-fadeIn' : 'w-full animate-fadeIn'}>
                             <Suspense fallback={<div className="p-8 text-center flex flex-col items-center justify-center gap-2"><Loader2 className="animate-spin text-emerald-600" size={28}/><span className="text-xs font-bold text-slate-400">Abrindo módulo...</span></div>}>
                                 {renderView()}
                             </Suspense>
