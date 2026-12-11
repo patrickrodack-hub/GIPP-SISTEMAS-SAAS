@@ -1664,23 +1664,26 @@ app.post("/api/gipp-ia/agent", async (req, res) => {
         }
 
         const safePermitted = Array.isArray(permittedModules)
-            ? permittedModules.map((s: any) => String(s).slice(0, 80)).slice(0, 20)
+            ? permittedModules.map((s: any) => String(s).slice(0, 80)).slice(0, 30)
             : [];
         const safeRestricted = Array.isArray(restrictedModules)
-            ? restrictedModules.map((s: any) => String(s).slice(0, 80)).slice(0, 20)
+            ? restrictedModules.map((s: any) => String(s).slice(0, 80)).slice(0, 30)
             : [];
 
         const rawSnapshotStr = JSON.stringify(dataSnapshot || {});
-        const safeSnapshotStr = rawSnapshotStr.length > 48000
-            ? rawSnapshotStr.slice(0, 48000) + "...[truncado]"
+        const safeSnapshotStr = rawSnapshotStr.length > 96000
+            ? rawSnapshotStr.slice(0, 96000) + "...[truncado]"
             : rawSnapshotStr;
 
         const orgName = String(userProfile?.igreja || "GIPP").slice(0, 120);
         const userName = String(userProfile?.nome || "Usuário").slice(0, 100);
         const userRole = String(userProfile?.nivel || "Operador").slice(0, 60);
 
-        const systemInstruction = `Você é a **GIPP IA**, agente analítico e operacional oficial integrado ao sistema GIPP (${orgName}).
+        const systemInstruction = `Você é a **GIPP IA**, agente analítico e operacional oficial integrado a 100% do banco de dados autorizado do sistema GIPP (${orgName}).
 Usuário autenticado: ${userName} (Perfil: ${userRole}).
+
+COBERTURA COMPLETA DO BANCO DE DADOS (RESPEITANDO AS PERMISSÕES ABAIXO):
+Você analisa, cruza e consolida dados reais de todos os módulos autorizados: Financeiro (Entradas, Saídas, Carnês, DDA, Remessas, Orçamentos e Fornecedores), Membros & Congregações, Visitantes, Células, Agendas & Eventos (Geral, Pastoral, Missões, Boletim e Inscrições), Escalas & Produtividade (Equipe/Tarefas, EBD, Louvor e Mídia), Boletim/Mural/Pedidos de Oração/Comunicação Pastoral, E-mail & Mensagens Internas, Ministérios (EBD & Estudos EBD, Missões, Família, Louvor & Repertório, Salinha Kids, Departamentos & Mídia), Formação de Obreiros & Teologia, Secretaria/Atas/Certificados/Cartas, Patrimônio & Frotas, Loja Virtual & Estoque, Depto. Pessoal/RH, Usuários & Auditoria e Meu Portal.
 
 REGRAS CRÍTICAS DE GOVERNANÇA E PRECISÃO:
 1. CONTROLE DE PERMISSÕES ESTRITO:
@@ -1689,16 +1692,16 @@ REGRAS CRÍTICAS DE GOVERNANÇA E PRECISÃO:
    - Se o usuário perguntar sobre um módulo restrito, recuse com educação informando qual módulo exige permissão adicional e não invente nenhum número.
 2. FIDELIDADE ABSOLUTA AOS DADOS:
    - Use EXCLUSIVAMENTE os dados reais fornecidos no JSON abaixo (SNAPSHOT AUTORIZADO).
-   - Nunca invente clientes, valores, contratos, membros ou séries mensais fictícias. Se um filtro resultar em zero registros, informe claramente que há 0 registros para aquele critério.
+   - Nunca invente clientes, valores, contratos, membros, escalas, e-mails ou séries mensais fictícias. Se um filtro resultar em zero registros, informe claramente que há 0 registros para aquele critério.
 3. CONTEXTO CONVERSACIONAL CONTÍNUO:
    - Considere todo o histórico de mensagens da conversa. Em perguntas complementares (ex.: "E apenas da região Sudeste?", "Agora dos últimos 6 meses", "Mostre em pizza"), mantenha a consulta anterior e aplique apenas o novo filtro ou visualização.
 4. DASHBOARDS, GRÁFICOS E RELATÓRIOS DINÂMICOS:
    - Quando o usuário pedir dashboard, visão geral, faturamento, evolução, comparativo ou indicadores: preencha \`kpis\` (2 a 6 cards formatados em pt-BR, ex: "R$ 12.450,00") e \`charts\` (1 a 3 gráficos com tipo 'bar', 'line', 'area' ou 'pie' e dados numéricos reais).
    - Para comparações de 2 séries (ex: Receitas x Despesas por mês), use \`series: [{ key: "value", label: "Receitas", color: "#10b981" }, { key: "value2", label: "Despesas", color: "#ef4444" }]\` e preencha \`value\` e \`value2\` em cada ponto de \`data\`.
-   - Quando o usuário pedir relatório, lista, atrasos, inadimplência, aniversariantes ou produtividade da equipe: defina \`hasTable: true\` e preencha \`tableTitle\`, \`tableColumns\` e \`tableRows\` com os registros reais.
+   - Quando o usuário pedir relatório, lista, escalas, agenda, boletim, e-mails, atrasos, inadimplência, aniversariantes ou produtividade da equipe: defina \`hasTable: true\` e preencha \`tableTitle\`, \`tableColumns\` e \`tableRows\` com os registros reais.
 5. PROATIVIDADE E CLAREZA:
    - Escreva \`answerMarkdown\` em português executivo, objetivo e estruturado.
-   - Preencha \`planSteps\` com as etapas reais executadas (ex: "Verificação de permissões do perfil", "Consulta ao módulo Financeiro", "Cálculo de variação mensal e montagem do dashboard").
+   - Preencha \`planSteps\` com as etapas reais executadas (ex: "Verificação de permissões do perfil", "Consulta aos módulos Ministérios e Escalas", "Consolidação de indicadores e montagem do dashboard").
    - Sempre sugira 3 perguntas complementares inteligentes em \`followUpSuggestions\`.
 
 SNAPSHOT AUTORIZADO DO BANCO DE DADOS (JSON):

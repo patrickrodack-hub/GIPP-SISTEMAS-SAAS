@@ -69,7 +69,9 @@ import {
   formatTokenCostUsd,
   getContextualStarterPrompts,
   loadLocalIaAudit,
+  loadSupplementalGippDb,
   loadUserConversations,
+  mergeFullGippDb,
   persistConversation,
   queryGippIaAgent,
 } from '../services/gippIaAgentService';
@@ -588,15 +590,29 @@ const PORTAL_ROUTE_FALLBACK_MAP: Record<string, string> = {
   fin_saida: 'portal_financas',
   secretaria_integrada: 'portal_agenda',
   secretaria_ebd: 'portal_ebd',
+  secretaria_livro_atas: 'portal_agenda',
+  boletim: 'portal_informativo',
+  email_interno: 'portal_email',
+  ministerio_louvor: 'portal_repertorio',
+  ministerio_familia: 'portal_mural',
+  ministerio_midia: 'portal_mural',
+  salinha_kids: 'portal_salinha_kids',
+  formacao_obreiros: 'portal_candidato',
   loja_virtual: 'portal_loja',
-  missoes_painel: 'portal_salinha_kids',
+  missoes_painel: 'portal_mural',
   portal_home: 'portal_home',
   portal_financas: 'portal_financas',
   portal_tarefas: 'portal_tarefas',
   portal_agenda: 'portal_agenda',
   portal_ebd: 'portal_ebd',
+  portal_estudos_ebd: 'portal_estudos_ebd',
   portal_loja: 'portal_loja',
   portal_mural: 'portal_mural',
+  portal_informativo: 'portal_informativo',
+  portal_email: 'portal_email',
+  portal_repertorio: 'portal_repertorio',
+  portal_salinha_kids: 'portal_salinha_kids',
+  portal_candidato: 'portal_candidato',
 };
 
 const ModuleGippIA: React.FC<ModuleGippIAProps> = ({
@@ -647,10 +663,31 @@ const ModuleGippIA: React.FC<ModuleGippIAProps> = ({
   const chatEndRef = useRef<HTMLDivElement | null>(null);
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
 
-  // Avalia permissões reais do usuário logado
+  const [supplementalDb, setSupplementalDb] = useState<Record<string, any[]>>({});
+
+  // Carrega coleções complementares do Firestore (Louvor, Mídia, Formação, Atas, Pedidos de Oração, DDA, etc.)
+  useEffect(() => {
+    let active = true;
+    if (!dbFirestore || !appId) return;
+    loadSupplementalGippDb({ db, appId, dbFirestore })
+      .then((extra) => {
+        if (active && extra) setSupplementalDb(extra);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [appId, dbFirestore]);
+
+  const fullDb = useMemo(
+    () => mergeFullGippDb(db, supplementalDb),
+    [db, supplementalDb]
+  );
+
+  // Avalia permissões reais do usuário logado em 100% dos módulos
   const modulePermissions = useMemo(
-    () => evaluateUserModulePermissions(db, user, hasPermission),
-    [db, user, hasPermission]
+    () => evaluateUserModulePermissions(fullDb, user, hasPermission),
+    [fullDb, user, hasPermission]
   );
 
   const permittedCount = useMemo(
@@ -660,8 +697,8 @@ const ModuleGippIA: React.FC<ModuleGippIAProps> = ({
 
   // Insights proativos calculados em tempo real APENAS dos módulos permitidos
   const proactiveInsights = useMemo(
-    () => computeProactiveInsights(db, user, hasPermission),
-    [db, user, hasPermission]
+    () => computeProactiveInsights(fullDb, user, hasPermission),
+    [fullDb, user, hasPermission]
   );
 
   // Prompts iniciais adaptados às permissões
@@ -828,9 +865,11 @@ const ModuleGippIA: React.FC<ModuleGippIAProps> = ({
 
       const structured = await queryGippIaAgent({
         messages: historyForModel,
-        db,
+        db: fullDb,
         user,
         hasPermission,
+        appId,
+        dbFirestore,
       });
 
       const assistantMsg: GippIaMessage = {
@@ -1312,7 +1351,7 @@ const ModuleGippIA: React.FC<ModuleGippIAProps> = ({
                   Olá, {firstName}. O que você deseja analisar hoje?
                 </h1>
                 <p className={`${portalMode ? 'text-[13px] sm:text-sm' : 'text-sm'} text-slate-600 dark:text-slate-400 max-w-2xl leading-relaxed`}>
-                  Pergunte em linguagem natural para consultar dados reais da plataforma, gerar dashboards com gráficos interativos, montar relatórios em PDF ou Excel e acompanhar indicadores — respeitando integralmente suas permissões de acesso.
+                  Pergunte em linguagem natural sobre Ministérios (EBD e Estudos EBD, Missões, Família, Louvor, Kids e Mídia), Escalas, Agendas, Boletim, E-mail, Financeiro, Membros e todos os demais módulos do sistema — com dashboards, gráficos e exportação em PDF ou Excel respeitando integralmente suas permissões.
                 </p>
               </div>
 
@@ -1774,8 +1813,8 @@ const ModuleGippIA: React.FC<ModuleGippIAProps> = ({
                 disabled={isThinking}
                 placeholder={
                   portalMode
-                    ? 'Pergunte à GIPP IA ou peça um dashboard...'
-                    : 'Pergunte sobre receitas, atrasos, membros, produtividade da equipe ou peça um dashboard...'
+                    ? 'Pergunte sobre escalas, agenda, boletim, Estudos EBD, e-mails ou peça um dashboard...'
+                    : 'Pergunte sobre Ministérios, Escalas, Agendas, Boletim, Estudos EBD, E-mail, Financeiro ou peça um dashboard...'
                 }
                 className={`flex-1 bg-transparent resize-none ${
                   portalMode ? 'text-base sm:text-sm py-2 sm:py-1' : 'text-sm py-1'
