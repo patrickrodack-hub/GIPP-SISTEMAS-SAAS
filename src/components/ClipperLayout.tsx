@@ -328,19 +328,32 @@ export const ClipperLayout: React.FC<ClipperLayoutProps> = ({
   };
 
   // Menu Definition
+  const isDevOrSupport = Boolean(
+    user?.id === 'dev' ||
+    user?.nivel === 'dev' ||
+    user?.usuario?.toLowerCase() === 'mary' ||
+    user?.nivel === 'suporte'
+  );
   const menuCategories = [
     {
       id: 'sistema',
       label: '≡ Sistema',
       hotkey: 'S',
       items: [
-        { label: 'Informações do Terminal Clipper', action: () => { setShowHelpDialog(true); } },
+        { id: 'dashboard', label: '1. Visão Geral (Dashboard)' },
+        { id: 'gipp_ia', label: '2. GIPP IA (Assistente)' },
+        { separator: true },
+        { id: 'config_sistema', label: '3. Configurações Gerais' },
+        { id: 'config_visual', label: '4. Personalização Visual' },
+        { id: 'config_backup', label: '5. Backup Geral' },
+        { id: 'auditoria', label: '6. Auditoria & Logs' },
+        { id: 'lixeira', label: '7. Lixeira Virtual' },
+        { separator: true },
         { label: 'Calculadora Auxiliar [F7]', action: () => { setShowCalculator(true); } },
         { label: 'Linha de Comando DOT PROMPT [F8]', action: () => { setShowDotPrompt(true); } },
         { label: 'Gerenciador de Arquivos DBF [F9]', action: () => { setShowDbfViewer(true); } },
-        { separator: true },
         { label: 'Alternar Som PC Speaker', action: () => { setSoundEnabled(!soundEnabled); addToast(soundEnabled ? "Som desativado" : "Som ativado", "info"); } },
-        { label: 'Trocar Tema do Sistema [F6]', action: () => { setShowThemePicker(true); } },
+        { label: 'Trocar Tema Rápido [F6]', action: () => { setShowThemePicker(true); } },
         { label: 'Bloquear Terminal', action: () => { setIsScreenLocked(true); } },
         { separator: true },
         { label: 'Encerrar Sessão / DOS Prompt [ESC]', action: () => { setShowAlertLogout(true); } }
@@ -354,11 +367,13 @@ export const ClipperLayout: React.FC<ClipperLayoutProps> = ({
         { id: 'cad_membro', label: '1. Cadastro de Membros' },
         { id: 'visitantes', label: '2. Registro de Visitantes' },
         { id: 'cad_igreja', label: '3. Sedes e Congregações' },
-        { id: 'secretaria_ebd', label: '4. Alunos e Classes EBD' },
-        { id: 'cad_patrimonio', label: '5. Controle Patrimonial' },
+        { id: 'cad_patrimonio', label: '4. Controle Patrimonial' },
+        { id: 'controle_frotas', label: '5. Controle de Frotas' },
         { id: 'loja_virtual', label: '6. Loja Virtual & Comercial' },
-        { id: 'controle_frotas', label: '7. Controle de Frotas' },
-        { id: 'cad_celula', label: '8. Células e Grupos' }
+        { id: 'cad_celula', label: '7. Células e Grupos' },
+        { separator: true },
+        { id: 'cad_usuario', label: '8. Usuários e Níveis' },
+        { id: 'acessos_portal', label: '9. Acessos do Portal' }
       ]
     },
     {
@@ -371,7 +386,8 @@ export const ClipperLayout: React.FC<ClipperLayoutProps> = ({
         { id: 'fin_dre', label: '3. Demonstrativo de Resultados (DRE)' },
         { id: 'fin_conciliacao', label: '4. Conciliação Bancária' },
         { id: 'fin_carnes', label: '5. Carnês e Contribuições' },
-        { id: 'dp_contabilidade', label: '6. Contabilidade & Balanço' }
+        { id: 'fin_utilitarios', label: '6. Utilitários Financeiros' },
+        { id: 'dp_contabilidade', label: '7. Depto. Pessoal / RH' }
       ]
     },
     {
@@ -379,11 +395,11 @@ export const ClipperLayout: React.FC<ClipperLayoutProps> = ({
       label: 'Ensino',
       hotkey: 'E',
       items: [
-        { id: 'curso_teologia', label: '1. Universidade Teológica' },
+        { id: 'gestao_cursos', label: '1. EAD Cursos de Capacitação' },
         { id: 'formacao_obreiros', label: '2. Formação de Obreiros' },
-        { id: 'gestao_cursos', label: '3. Gerenciamento de Cursos' },
-        { id: 'biblia', label: '4. Bíblia Sagrada (Estudo)' },
-        { id: 'secretaria_ebd', label: '5. Escola Bíblica Dominical' }
+        { id: 'curso_teologia', label: '3. Universidade Teológica' },
+        { id: 'secretaria_ebd', label: '4. Escola Bíblica Dominical' },
+        { id: 'biblia', label: '5. Bíblia Sagrada (Estudo)' }
       ]
     },
     {
@@ -391,11 +407,13 @@ export const ClipperLayout: React.FC<ClipperLayoutProps> = ({
       label: 'Ministérios',
       hotkey: 'M',
       items: [
-        { id: 'ministerio_louvor', label: '1. Ministério de Louvor' },
-        { id: 'ministerio_midia', label: '2. Comunicação e Mídia' },
-        { id: 'ministerio_familia', label: '3. Ministério da Família' },
-        { id: 'missoes_painel', label: '4. Secretaria de Missões' },
-        { id: 'salinha_kids', label: '5. Salinha Kids & Berçário' }
+        { id: 'cad_departamento', label: '1. Departamentos & Ministérios' },
+        { id: 'ministerio_louvor', label: '2. Ministério de Louvor' },
+        { id: 'ministerio_midia', label: '3. Comunicação e Mídia' },
+        { id: 'ministerio_familia', label: '4. Ministério da Família' },
+        { id: 'salinha_kids', label: '5. Salinha Kids & Berçário' },
+        { id: 'secretaria_ebd', label: '6. Gestão EBD' },
+        { id: 'missoes_painel', label: '7. Secretaria de Missões' }
       ]
     },
     {
@@ -403,27 +421,48 @@ export const ClipperLayout: React.FC<ClipperLayoutProps> = ({
       label: 'Secretaria',
       hotkey: 'T',
       items: [
-        { id: 'secretaria_livro_atas', label: '1. Livro Oficial de Atas' },
-        { id: 'secretaria_certificados', label: '2. Emissão de Certificados' },
-        { id: 'carteirinha_studio', label: '3. Carteirinhas de Membros' },
-        { id: 'secretaria_integrada', label: '4. Secretaria e Agenda' },
-        { id: 'credencial_lote', label: '5. Credenciais em Lote' },
-        { id: 'qr_checkin', label: '6. Check-in QR Code' },
-        { id: 'relatorios', label: '7. Relatórios Eclesiásticos' },
-        { id: 'boletim', label: '8. Boletim Informativo' }
+        { id: 'secretaria_integrada', label: '1. Secretaria e Agenda' },
+        { id: 'inscricoes_eventos', label: '2. Inscrições & Eventos' },
+        { id: 'secretaria_livro_atas', label: '3. Livro Oficial de Atas' },
+        { id: 'secretaria_certificados', label: '4. Emissão de Certificados' },
+        { id: 'relatorios', label: '5. Relatórios PDF' },
+        { id: 'boletim', label: '6. Boletim Digital' },
+        { id: 'biblia', label: '7. Bíblia de Estudo' },
+        { id: 'email_interno', label: '8. Webmail Direto' }
+      ]
+    },
+    {
+      id: 'google',
+      label: 'Google',
+      hotkey: 'G',
+      items: [
+        { id: 'google_meet', label: '1. Google Meet (Salas)' },
+        { id: 'google_sheets', label: '2. Google Sheets (Planilhas)' },
+        { id: 'google_docs', label: '3. Google Docs (Documentos)' },
+        { id: 'google_tasks', label: '4. Google Tasks (Tarefas)' },
+        { id: 'google_calendar', label: '5. Google Calendar (Agenda)' },
+        { id: 'gmail_oficial', label: '6. Gmail Eclesiástico' },
+        { id: 'google_forms', label: '7. Google Forms (Formulários)' },
+        { id: 'google_classroom', label: '8. Google Classroom (Turmas)' }
       ]
     },
     {
       id: 'utilitarios',
-      label: 'Utilitários',
+      label: 'Escritório/IA',
       hotkey: 'U',
       items: [
-        { id: 'assistente_ai', label: '1. Assistente Inteligente (IA)' },
-        { id: 'docs_editor', label: '2. Editor de Textos Clipper' },
-        { id: 'sheets_editor', label: '3. Planilhas de Cálculo' },
-        { id: 'mensagens_lote', label: '4. Disparador WhatsApp' },
-        { id: 'auditoria', label: '5. Trilha de Auditoria (LOG)' },
-        { id: 'config_sistema', label: '6. Configurações do Sistema' }
+        { id: 'gipp_ia', label: '1. GIPP IA (Agente Inteligente)' },
+        { id: 'portal_pastor', label: '2. Portal do Pastor' },
+        { id: 'assistente_ai', label: '3. Pastoral IA' },
+        { separator: true },
+        { id: 'carteirinha_studio', label: '4. Estúdio Carteirinhas' },
+        { id: 'rede_social', label: '5. Estúdio de Artes' },
+        { id: 'docs_editor', label: '6. GIPP DOCs (Textos)' },
+        { id: 'sheets_editor', label: '7. GIPP Planilhas' },
+        { id: 'interativo', label: '8. Interativo & Gamificação' },
+        { id: 'credencial_lote', label: '9. Credenciais em Lote' },
+        { id: 'qr_checkin', label: '10. Check-in QR Code' },
+        { id: 'mensagens_lote', label: '11. Disparador WhatsApp' }
       ]
     },
     {
@@ -431,10 +470,19 @@ export const ClipperLayout: React.FC<ClipperLayoutProps> = ({
       label: 'Ajuda',
       hotkey: 'A',
       items: [
-        { label: 'Manual do Usuário Clipper [F1]', action: () => { setShowHelpDialog(true); } },
-        { label: 'Mapa de Teclas de Função', action: () => { setShowHelpDialog(true); } },
+        { id: 'manual', label: '1. Manual do Usuário GIPP' },
+        { id: 'amparo_legal', label: '2. Amparo Constitucional' },
+        { id: 'registro_software', label: '3. Registro do Software' },
+        { id: 'changelog', label: '4. Atualizações (Changelog)' },
+        { id: 'sobre', label: '5. Sobre o Sistema GIPP' },
         { separator: true },
-        { label: 'Sobre o GIPP CA-Clipper 5.3', action: () => { setShowHelpDialog(true); } }
+        { label: 'Mapa de Teclas Clipper [F1]', action: () => { setShowHelpDialog(true); } },
+        ...(isDevOrSupport ? [
+          { separator: true },
+          ...(user?.id === 'dev' || user?.nivel === 'dev' ? [{ id: 'desenvolvedor', label: 'Painel Master SaaS (Dev)' }] : []),
+          { id: 'marketing_social', label: 'Marketing & Redes' },
+          { id: 'suporte_dev', label: 'Op. de Suporte' }
+        ] : [])
       ]
     }
   ];
@@ -486,12 +534,15 @@ export const ClipperLayout: React.FC<ClipperLayoutProps> = ({
                         setActiveMenu(null);
                       }} 
                     />
-                    <div className="absolute top-full left-0 mt-0 w-64 bg-[#0000aa] text-white border-2 border-white shadow-[6px_6px_0px_#000000] z-50 py-1 text-[12px]">
+                    <div className="absolute top-full left-0 mt-0 w-72 max-h-[75vh] overflow-y-auto bg-[#0000aa] text-white border-2 border-white shadow-[6px_6px_0px_#000000] z-50 py-1 text-[12px]">
                       {cat.items.map((item: any, idx: number) => {
                         if (item.separator) {
                           return (
                             <div key={idx} className="border-t border-dashed border-[#55ffff]/50 my-1 mx-2" />
                           );
+                        }
+                        if (item.id && !isModuleAllowed(item.id)) {
+                          return null;
                         }
                         return (
                           <button

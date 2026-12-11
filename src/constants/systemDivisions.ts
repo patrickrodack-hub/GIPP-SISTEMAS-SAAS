@@ -41,11 +41,11 @@ export const SYSTEM_DIVISIONS: SystemDivisionDef[] = [
     id: 'principal',
     name: 'Visão Geral & Início',
     shortName: 'Início',
-    description: 'Painel geral, manuais e visão panorâmica da congregação',
+    description: 'Painel geral, GIPP IA, manuais e visão panorâmica da congregação',
     icon: LayoutDashboard,
     color: '#38bdf8',
     badgeBg: 'rgba(56, 189, 248, 0.15)',
-    modules: ['dashboard', 'manual', 'amparo_legal', 'registro_software', 'changelog', 'sobre']
+    modules: ['dashboard', 'gipp_ia', 'manual', 'amparo_legal', 'registro_software', 'changelog', 'sobre']
   },
   {
     id: 'administrativo',
@@ -220,6 +220,9 @@ export function groupModulesByDivision<T extends BaseModuleItem>(
 
     const div = getDivisionForModule(mod.id);
     if (!isDev && div.id === 'desenvolvedor') {
+      if (mod.id === 'marketing_social' && map.has('sistema')) {
+        map.get('sistema')!.items.push(mod);
+      }
       return;
     }
 

@@ -8,7 +8,8 @@ import {
   QrCode, BookOpenText, DollarSign, ArrowUpCircle, ArrowDownCircle, Briefcase,
   History, ShieldCheck, Newspaper, Award, Calendar, FolderTree, Check,
   Gamepad2, Music, Video, Heart, Globe, Baby, Car, Package, Share2, HeartHandshake, Book, MessageCircle, Badge,
-  CheckSquare, Activity, FileCheck, ImagePlus, UserCheck, ShoppingBag
+  CheckSquare, Activity, FileCheck, ImagePlus, UserCheck, ShoppingBag,
+  Bot, CalendarDays, Key
 } from 'lucide-react';
 import {
   GoogleGLogo,
@@ -282,6 +283,7 @@ export const DelphiFlorenceLayout: React.FC<DelphiFlorenceLayoutProps> = ({
           } 
         },
         { label: 'Novo / Visão Geral (Dashboard)', shortcut: 'Ctrl+H', icon: LayoutDashboard, action: () => setView('dashboard') },
+        { label: 'GIPP IA (Assistente Inteligente)', shortcut: 'Ctrl+G', icon: Bot, action: () => setView('gipp_ia') },
         { label: 'Secretaria Integrada & Agenda', shortcut: 'Ctrl+S', icon: FileText, action: () => setView('secretaria_integrada') },
         { label: 'Cadastro Geral de Membros', shortcut: 'Ctrl+M', icon: Users, action: () => setView('cad_membro') },
         { type: 'separator' },
@@ -365,7 +367,8 @@ export const DelphiFlorenceLayout: React.FC<DelphiFlorenceLayoutProps> = ({
         { label: 'Departamento de Missões', shortcut: '', icon: Globe, action: () => setView('missoes_painel') },
         { label: 'Visitantes & Novos Convertidos / CRM', shortcut: '', icon: HeartHandshake, action: () => setView('visitantes') },
         { type: 'separator' },
-        { label: 'Gestão de Usuários (Acessos)', shortcut: 'Ctrl+U', icon: Lock, action: () => setView('cad_usuario') }
+        { label: 'Gestão de Usuários (Acessos)', shortcut: 'Ctrl+U', icon: Lock, action: () => setView('cad_usuario') },
+        { label: 'Acessos do Portal de Membros', shortcut: '', icon: Key, action: () => setView('acessos_portal') }
       ]
     },
     {
@@ -374,6 +377,7 @@ export const DelphiFlorenceLayout: React.FC<DelphiFlorenceLayoutProps> = ({
       accessKey: 'S',
       items: [
         { label: 'Secretaria Integrada & Agenda', shortcut: '', icon: FileText, action: () => setView('secretaria_integrada') },
+        { label: 'Inscrições Online & Eventos', shortcut: '', icon: CalendarDays, action: () => setView('inscricoes_eventos') },
         { label: 'Livro Digital de Atas', shortcut: '', icon: BookOpen, action: () => setView('secretaria_livro_atas') },
         { label: 'Certificados & Diplomas', shortcut: '', icon: Award, action: () => setView('secretaria_certificados') },
         { label: 'Estúdio de Carteirinhas de Membro', shortcut: '', icon: Users, action: () => setView('carteirinha_studio') },
@@ -439,6 +443,7 @@ export const DelphiFlorenceLayout: React.FC<DelphiFlorenceLayoutProps> = ({
       accessKey: 'P',
       items: [
         { label: 'Portal do Pastor & Gabinete', shortcut: '', icon: BookOpenText, action: () => setView('portal_pastor') },
+        { label: 'GIPP IA (Agente Inteligente)', shortcut: '', icon: Bot, action: () => setView('gipp_ia') },
         { label: 'Pastoral IA (Inteligência Artificial)', shortcut: 'Ctrl+Shift+I', icon: Sparkles, action: () => setView('assistente_ai') },
         { label: 'Bíblia Sagrada de Estudos', shortcut: 'Ctrl+B', icon: Book, action: () => setView('biblia') },
         { type: 'separator' },
@@ -512,7 +517,7 @@ export const DelphiFlorenceLayout: React.FC<DelphiFlorenceLayoutProps> = ({
         ...(user?.id === 'dev' ? [
           { label: 'Painel Master SaaS (Dev)', shortcut: '', icon: Code, action: () => setView('desenvolvedor') }
         ] : []),
-        ...(user?.id === 'dev' || user?.usuario?.toLowerCase() === 'mary' ? [
+        ...(user?.id === 'dev' || user?.usuario?.toLowerCase() === 'mary' || user?.nivel === 'suporte' ? [
           { label: 'Marketing & Divulgação', shortcut: '', icon: Share2, action: () => setView('marketing_social') }
         ] : [])
       ]
@@ -547,6 +552,7 @@ export const DelphiFlorenceLayout: React.FC<DelphiFlorenceLayoutProps> = ({
     ],
     standard: [
       { id: 'dashboard', label: 'TFormMain', icon: LayoutDashboard },
+      { id: 'gipp_ia', label: 'TGippIA', icon: Bot },
       { id: 'cad_membro', label: 'TMembers', icon: Users },
       { id: 'fin_entrada', label: 'TBookCaixa', icon: ArrowUpCircle },
       { id: 'fin_saida', label: 'TDespesas', icon: ArrowDownCircle },
@@ -569,9 +575,11 @@ export const DelphiFlorenceLayout: React.FC<DelphiFlorenceLayoutProps> = ({
       { id: 'missoes_painel', label: 'Missões', icon: Globe },
       { id: 'visitantes', label: 'Visitantes', icon: HeartHandshake },
       { id: 'cad_usuario', label: 'Usuários', icon: Lock },
+      { id: 'acessos_portal', label: 'Acessos Portal', icon: Key },
     ],
     secretaria: [
       { id: 'secretaria_integrada', label: 'Secretaria', icon: FileText },
+      { id: 'inscricoes_eventos', label: 'Inscrições', icon: CalendarDays },
       { id: 'secretaria_livro_atas', label: 'Atas', icon: BookOpen },
       { id: 'secretaria_certificados', label: 'Certificados', icon: Award },
       { id: 'carteirinha_studio', label: 'Carteirinhas', icon: Users },
@@ -600,6 +608,7 @@ export const DelphiFlorenceLayout: React.FC<DelphiFlorenceLayoutProps> = ({
     ],
     pastoral: [
       { id: 'portal_pastor', label: 'Portal Pastor', icon: BookOpenText },
+      { id: 'gipp_ia', label: 'GIPP IA', icon: Bot },
       { id: 'assistente_ai', label: 'Pastoral IA', icon: Sparkles },
       { id: 'biblia', label: 'Bíblia', icon: Book },
       { id: 'boletim', label: 'Boletim', icon: Newspaper },

@@ -210,11 +210,11 @@ export const Windows11Layout: React.FC<Windows11LayoutProps> = ({
   const [localMinimized, setLocalMinimized] = useState<string[]>([]);
   const [localOpened, setLocalOpened] = useState<string[]>([]);
   const [localPinnedTaskbar, setLocalPinnedTaskbar] = useState<string[]>([
-    'dashboard', 'cad_membro', 'curso_teologia', 'formacao_obreiros', 'fin_entrada', 'secretaria_ebd'
+    'dashboard', 'gipp_ia', 'cad_membro', 'curso_teologia', 'formacao_obreiros', 'fin_entrada', 'secretaria_ebd'
   ]);
   const [localPinnedStart, setLocalPinnedStart] = useState<string[]>([
-    'dashboard', 'curso_teologia', 'formacao_obreiros', 'secretaria_ebd', 'cad_membro', 
-    'visitantes', 'cad_igreja', 'loja_virtual', 'fin_entrada', 'fin_saida', 'cad_patrimonio', 'escala_culto', 'assistente_ai'
+    'dashboard', 'gipp_ia', 'curso_teologia', 'formacao_obreiros', 'secretaria_ebd', 'cad_membro', 
+    'visitantes', 'cad_igreja', 'loja_virtual', 'fin_entrada', 'fin_saida', 'cad_patrimonio', 'portal_pastor', 'assistente_ai'
   ]);
 
   const activeMinimized = minimizedModules || localMinimized;
@@ -791,17 +791,21 @@ export const Windows11Layout: React.FC<Windows11LayoutProps> = ({
         <div 
           draggable={false}
           onDoubleClick={() => {
-            addToast('Lixeira vazia - nenhum item excluído recentemente.', 'info');
-            playSound('click');
+            if (isModuleAllowed('lixeira')) {
+              handleLaunchModule('lixeira');
+            } else {
+              addToast('Lixeira vazia - nenhum item excluído recentemente.', 'info');
+              playSound('click');
+            }
           }}
           onContextMenu={(e) => {
             e.preventDefault();
             e.stopPropagation();
-            setContextMenu({ type: 'desktop', x: e.clientX, y: e.clientY });
+            setContextMenu({ type: 'desktop-icon', x: e.clientX, y: e.clientY, moduleId: 'lixeira' });
           }}
           style={{ position: 'absolute', left: '2%', top: '28%' }}
           className="w-20 h-22 flex flex-col items-center justify-center p-1.5 rounded-lg hover:bg-white/15 dark:hover:bg-white/10 hover:backdrop-blur-md cursor-pointer transition-all group text-center select-none"
-          title="Lixeira"
+          title="Lixeira Virtual"
         >
           <div className="w-11 h-11 rounded-xl bg-slate-500/20 backdrop-blur-md border border-white/20 flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform">
             <Trash2 size={22} className="text-slate-300 drop-shadow-md" />

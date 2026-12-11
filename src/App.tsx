@@ -3322,7 +3322,7 @@ export const GenericTable = ({
                 )}
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-100 dark:divide-slate-800/80 bg-transparent">
+          <tbody className="divide-y divide-slate-300/80 dark:divide-slate-700/80 bg-transparent">
             {paginatedData.map((item, idx) => (
               <motion.tr 
                 key={`${item.id || idx}-${currentPage}-${searchTerm}-${Object.keys(colFilters).length}`}
@@ -6343,6 +6343,7 @@ const AppLayout = () => {
 
     const ALL_AVAILABLE_MODULES = [
         { id: 'dashboard', icon: LayoutDashboard, label: "Visão Geral", color: 'text-blue-500', bg: 'bg-blue-500/10' },
+        { id: 'gipp_ia', icon: Bot, label: "GIPP IA", color: 'text-indigo-600', bg: 'bg-indigo-600/10' },
         ...(isDeveloper ? [{ id: 'desenvolvedor', icon: Code, label: "Painel Master SaaS (Dev)", color: 'text-emerald-500', bg: 'bg-emerald-500/10' }] : []),
         { id: 'curso_teologia', icon: BookOpen, label: "Estudo de Teologia Básico GIPP", color: 'text-emerald-500', bg: 'bg-emerald-500/10' },
         { id: 'formacao_obreiros', icon: Award, label: "Formação de Obreiros GIPP", color: 'text-emerald-600', bg: 'bg-emerald-600/10' },
@@ -6356,6 +6357,8 @@ const AppLayout = () => {
         { id: 'loja_virtual', icon: ShoppingBag, label: "Loja Virtual (Comercial)", color: 'text-amber-600', bg: 'bg-amber-600/10' },
         { id: 'inscricoes_eventos', icon: CalendarDays, label: "Inscrições Online & Eventos", color: 'text-violet-600', bg: 'bg-violet-600/10' },
         { id: 'cad_celula', icon: Share2, label: "Células e Grupos", color: 'text-purple-500', bg: 'bg-purple-500/10' },
+        { id: 'cad_usuario', icon: Shield, label: "Usuários e Níveis", color: 'text-slate-600', bg: 'bg-slate-600/10' },
+        { id: 'acessos_portal', icon: Key, label: "Acessos do Portal", color: 'text-cyan-600', bg: 'bg-cyan-600/10' },
         { id: 'cad_departamento', icon: Briefcase, label: "Ministérios", color: 'text-pink-500', bg: 'bg-pink-500/10' },
         { id: 'ministerio_louvor', icon: Music, label: "Ministério de Louvor", color: 'text-violet-500', bg: 'bg-violet-500/10' },
         { id: 'ministerio_midia', icon: Video, label: "Ministério de Mídia", color: 'text-sky-500', bg: 'bg-sky-500/10' },
@@ -6390,7 +6393,7 @@ const AppLayout = () => {
         { id: 'google_classroom', icon: GraduationCap, label: "Google Classroom", color: 'text-emerald-600', bg: 'bg-emerald-600/10' },
         { id: 'google_meet', icon: Video, label: "Google Meet Videoconferências", color: 'text-emerald-500', bg: 'bg-emerald-500/10' },
         { id: 'credencial_lote', icon: Badge, label: "Credencial em Lote", color: 'text-violet-500', bg: 'bg-violet-500/10' },
-        { id: 'gipp_ia', icon: Bot, label: "GIPP IA", color: 'text-indigo-600', bg: 'bg-indigo-600/10' },
+        { id: 'portal_pastor', icon: BookOpenText, label: "Portal do Pastor", color: 'text-amber-500', bg: 'bg-amber-500/10' },
         { id: 'assistente_ai', icon: Sparkles, label: "Pastoral IA", color: 'text-purple-500', bg: 'bg-purple-500/10' },
         { id: 'config_sistema', icon: Settings, label: "Configurações Gerais", color: 'text-indigo-600', bg: 'bg-indigo-600/10' },
         { id: 'mensagens_lote', icon: MessageCircle, label: "Disparador WhatsApp & Mensagens", color: 'text-emerald-500', bg: 'bg-emerald-500/10' },
@@ -6399,9 +6402,13 @@ const AppLayout = () => {
         { id: 'config_backup', icon: Database, label: "Backup Geral", color: 'text-emerald-500', bg: 'bg-emerald-500/10' },
         { id: 'auditoria', icon: ShieldCheck, label: "Auditoria & Logs", color: 'text-slate-500', bg: 'bg-slate-500/10' },
         { id: 'lixeira', icon: Trash2, label: "Lixeira Virtual", color: 'text-rose-500', bg: 'bg-rose-500/10' },
+        { id: 'amparo_legal', icon: Scale, label: "Amparo Constitucional", color: 'text-amber-600', bg: 'bg-amber-600/10' },
+        { id: 'registro_software', icon: ShieldCheck, label: "Registro do Software", color: 'text-indigo-600', bg: 'bg-indigo-600/10' },
         { id: 'changelog', icon: History, label: "Atualizações", color: 'text-fuchsia-500', bg: 'bg-fuchsia-500/10' },
         { id: 'sobre', icon: Info, label: "Sobre o GIPP", color: 'text-teal-500', bg: 'bg-teal-500/10' },
-        { id: 'manual', icon: BookOpen, label: "Manual do Usuário", color: 'text-indigo-500', bg: 'bg-indigo-500/10' }
+        { id: 'manual', icon: BookOpen, label: "Manual do Usuário", color: 'text-indigo-500', bg: 'bg-indigo-500/10' },
+        { id: 'marketing_social', icon: Share2, label: "Marketing & Redes", color: 'text-pink-600', bg: 'bg-pink-600/10' },
+        { id: 'suporte_dev', icon: Headset, label: "Op. de Suporte", color: 'text-emerald-600', bg: 'bg-emerald-600/10' }
     ].map((mod) => ({
         ...mod,
         icon: resolveModernIconComponent(mod.id, activeIconPack, customModuleIcons, mod.icon)
@@ -6420,7 +6427,7 @@ const AppLayout = () => {
         if (moduleId === 'interativo' || moduleId === 'portal_interativo') {
             targetModuleId = 'access_interativo';
         }
-        if (moduleId === 'gipp_ia') return true;
+        if (moduleId === 'gipp_ia' || moduleId === 'portal_pastor' || moduleId === 'marketing_social' || moduleId === 'suporte_dev') return true;
         if (moduleId === 'desenvolvedor') return isDeveloper;
         if (user?.id === 'dev' || isDeveloper) return true; 
         const plano = (db.igreja?.plano || 'avancado').toLowerCase();
@@ -6435,7 +6442,13 @@ const AppLayout = () => {
         if (db.igreja?.planos_config) {
             ['basico', 'standard', 'avancado'].forEach(pKey => {
                 if (db.igreja.planos_config[pKey]) {
-                    PLAN_MODULES[pKey] = [...db.igreja.planos_config[pKey]];
+                    const saved = [...db.igreja.planos_config[pKey]];
+                    const guaranteedCommon = ['manual', 'amparo_legal', 'registro_software', 'gipp_ia', 'acessos_portal', 'inscricoes_eventos', 'loja_virtual', 'docs_editor', 'sheets_editor', 'google_meet', 'google_sheets', 'google_docs', 'google_tasks', 'google_calendar', 'gmail_oficial', 'google_forms', 'google_classroom'];
+                    guaranteedCommon.forEach(m => { if (!saved.includes(m)) saved.push(m); });
+                    if (pKey === 'avancado' && !saved.includes('gestao_cursos')) saved.push('gestao_cursos');
+                    if ((pKey === 'avancado' || pKey === 'standard') && !saved.includes('curso_teologia')) saved.push('curso_teologia');
+                    if ((pKey === 'avancado' || pKey === 'standard') && !saved.includes('formacao_obreiros')) saved.push('formacao_obreiros');
+                    PLAN_MODULES[pKey] = saved;
                 }
             });
         }
@@ -6446,6 +6459,18 @@ const AppLayout = () => {
     const isModuleAllowed = (moduleId: string) => {
         if (moduleId === 'desenvolvedor') {
             return isDeveloper;
+        }
+        if (moduleId === 'marketing_social' || moduleId === 'suporte_dev') {
+            return Boolean(isDeveloper || user?.id === 'dev' || user?.usuario?.toLowerCase() === 'mary' || user?.nivel === 'suporte');
+        }
+        if (moduleId === 'portal_pastor') {
+            return Boolean(
+                isDeveloper ||
+                hasPermission('master') ||
+                user?.nivel === 'pastor' ||
+                user?.cargo?.toLowerCase().includes('pastor') ||
+                user?.funcao?.toLowerCase().includes('pastor')
+            );
         }
 
         const mapping: Record<string, string> = {
@@ -6473,9 +6498,10 @@ const AppLayout = () => {
             'fin_utilitarios': 'access_fin_cadastros',
             'dp_contabilidade': 'access_dp_contabilidade',
             'boletim': 'access_boletim',
-            'biblia': 'access_biblia',
+            'biblia': 'public',
             'email_interno': 'access_email',
             'secretaria_integrada': 'access_sec_agenda',
+            'inscricoes_eventos': 'access_sec_agenda',
             'secretaria_livro_atas': 'access_sec_livro_atas',
             'secretaria_certificados': 'access_sec_certificados',
             'carteirinha_studio': 'access_carteirinha_studio',
@@ -6495,7 +6521,7 @@ const AppLayout = () => {
             'config_backup': 'access_config_backup',
             'auditoria': 'access_auditoria',
             'lixeira': 'access_lixeira',
-            'manual': 'access_manual',
+            'manual': 'public',
             'amparo_legal': 'access_amparo_legal',
             'registro_software': 'access_registro_software',
             'marketing_social': 'master',

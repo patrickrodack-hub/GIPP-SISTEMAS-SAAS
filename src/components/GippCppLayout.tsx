@@ -10,7 +10,7 @@ import {
   Lock, Award, Car, Share2, Briefcase, Music, Video, Baby, Globe,
   ArrowUpCircle, ArrowDownCircle, Activity, FileCheck, CreditCard,
   Newspaper, Book, Mail, ClipboardList, IdCard, ImagePlus, Gamepad2,
-  MessageCircle, ShieldCheck, History, Info
+  MessageCircle, ShieldCheck, History, Info, Bot, CalendarDays
 } from 'lucide-react';
 import { requestAppFullscreen } from '../lib/performanceHelpers';
 import { isDeveloperUser } from '../constants/systemDivisions';
@@ -426,6 +426,7 @@ export const GippCppLayout: React.FC<GippCppLayoutProps> = ({
       items: [
         { header: 'Visão Geral & Início' },
         { label: 'Área de Trabalho (Desktop 3D)', shortcut: 'Ctrl+D', icon: LayoutDashboard, action: () => setView('dashboard') },
+        { label: 'GIPP IA (Assistente Inteligente)', icon: Bot, action: () => setView('gipp_ia') },
         { label: 'Painel Pastoral Executivo', icon: Users, action: () => setView('portal_pastor') },
         { label: 'Boletim Digital & Mural', icon: Newspaper, action: () => setView('boletim') },
         { label: 'Bíblia Sagrada de Estudo', shortcut: 'Ctrl+B', icon: Book, action: () => setView('biblia') },
@@ -452,7 +453,8 @@ export const GippCppLayout: React.FC<GippCppLayoutProps> = ({
         { label: 'Controle de Frotas & Veículos', icon: Car, action: () => setView('controle_frotas') },
         { label: 'Loja Virtual & Comercial Eclesiástico', icon: ShoppingBag, action: () => setView('loja_virtual') },
         { label: 'Igreja Sede & Congregações', icon: Building2, action: () => setView('cad_igreja') },
-        { label: 'Usuários & Permissões do Sistema', icon: Key, action: () => setView('cad_usuario') }
+        { label: 'Usuários & Permissões do Sistema', icon: Key, action: () => setView('cad_usuario') },
+        { label: 'Acessos do Portal de Membros', icon: UserCheck, action: () => setView('acessos_portal') }
       ]
     },
     {
@@ -478,6 +480,7 @@ export const GippCppLayout: React.FC<GippCppLayoutProps> = ({
       items: [
         { header: 'Documentos Eclesiásticos' },
         { label: 'Secretaria Integrada & Membresia', icon: ClipboardList, action: () => setView('secretaria_integrada') },
+        { label: 'Inscrições Online & Eventos', icon: CalendarDays, action: () => setView('inscricoes_eventos') },
         { label: 'Livro Oficial de Atas da Igreja', icon: BookOpen, action: () => setView('secretaria_livro_atas') },
         { label: 'Certificados de Batismo e Apresentação', icon: Award, action: () => setView('secretaria_certificados') },
         { separator: true },
@@ -550,6 +553,7 @@ export const GippCppLayout: React.FC<GippCppLayoutProps> = ({
       items: [
         { header: 'Gabinete Pastoral & IA' },
         { label: 'Painel Pastoral Executivo', icon: Users, action: () => setView('portal_pastor') },
+        { label: 'GIPP IA (Agente Inteligente)', icon: Bot, action: () => setView('gipp_ia') },
         { label: 'Pastoral IA (Assistente Ministerial)', icon: Sparkles, action: () => setView('assistente_ai') }
       ]
     },
@@ -568,7 +572,10 @@ export const GippCppLayout: React.FC<GippCppLayoutProps> = ({
         { label: 'Lixeira Virtual de Registros', icon: Trash2, action: () => setView('lixeira') },
         { label: 'Amparo Legal & Estatuto da Igreja', icon: Shield, action: () => setView('amparo_legal') },
         { label: 'Registro de Software & Direitos', icon: Award, action: () => setView('registro_software') },
-        { label: 'Suporte Técnico Especializado GIPP', icon: HelpCircle, action: () => setView('suporte_dev') }
+        { label: 'Suporte Técnico Especializado GIPP', icon: HelpCircle, action: () => setView('suporte_dev') },
+        ...((!isDeveloper && (user?.usuario?.toLowerCase() === 'mary' || user?.nivel === 'suporte')) ? [
+          { label: 'Marketing & Redes Sociais', icon: Share2, action: () => setView('marketing_social') }
+        ] : [])
       ]
     },
     ...(isDeveloper ? [{

@@ -437,10 +437,15 @@ body.theme-dark .loja-menu-scrollbar::-webkit-scrollbar-thumb {
   text-transform: uppercase;
   letter-spacing: 0.06em;
   padding: 0.75rem 1rem;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 2px solid #cbd5e1;
+  border-right: 1px solid rgba(203, 213, 225, 0.45);
   white-space: nowrap;
   position: relative;
   transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.gipp-table th:last-child {
+  border-right: none;
 }
 
 .gipp-table th.sorted-asc {
@@ -523,16 +528,17 @@ body.theme-dark .loja-menu-scrollbar::-webkit-scrollbar-thumb {
   padding: 0.75rem 1rem;
   font-size: 0.875rem;
   color: #334155;
-  border-bottom: 1px solid #f1f5f9;
+  border-bottom: 1px solid #cbd5e1;
+  border-right: 1px solid rgba(203, 213, 225, 0.42);
   vertical-align: middle;
 }
 
-.gipp-table tbody tr {
-  transition: background-color 0.14s ease;
+.gipp-table td:last-child {
+  border-right: none;
 }
 
-.gipp-table tbody tr:hover {
-  background-color: rgba(79, 70, 229, 0.05) !important;
+.gipp-table tbody tr {
+  transition: background-color 0.14s ease, box-shadow 0.14s ease;
 }
 
 .gipp-table tbody tr:last-child td {
@@ -581,57 +587,121 @@ body.theme-dark .loja-menu-scrollbar::-webkit-scrollbar-thumb {
   animation: typewriter 0.45s steps(40, end) forwards;
 }
 
-/* Alternating subtle stripes for all table body rows in the system */
-tbody tr:nth-child(even) {
-  background-color: rgba(248, 250, 252, 0.85) !important;
-}
-tbody tr:nth-child(odd) {
+/* Alternating clear stripes & row separators for all table body rows (excluding birthday/anniversary highlight rows) */
+tbody tr:not(.gipp-birthday-row):not(.gipp-birthday-today-row):not(.gipp-wedding-anniversary-row):not(.gipp-wedding-anniversary-today-row):not(.gipp-double-celebration-row):nth-child(odd) {
   background-color: #ffffff !important;
+}
+tbody tr:not(.gipp-birthday-row):not(.gipp-birthday-today-row):not(.gipp-wedding-anniversary-row):not(.gipp-wedding-anniversary-today-row):not(.gipp-double-celebration-row):nth-child(even) {
+  background-color: #eef2f7 !important;
+}
+tbody tr:not(.gipp-birthday-row):not(.gipp-birthday-today-row):not(.gipp-wedding-anniversary-row):not(.gipp-wedding-anniversary-today-row):not(.gipp-double-celebration-row):hover {
+  background-color: #e0e7ff !important;
+}
+.gipp-table tbody tr:not(.gipp-birthday-row):not(.gipp-birthday-today-row):not(.gipp-wedding-anniversary-row):not(.gipp-wedding-anniversary-today-row):not(.gipp-double-celebration-row):hover td:first-child {
+  box-shadow: inset 3px 0 0 #4f46e5;
+}
+tbody tr td {
+  border-bottom-color: rgba(148, 163, 184, 0.45);
 }
 
 /* Support for dark mode themes and high-contrast tables */
-body.theme-dark tbody tr:nth-child(even),
-[data-os-theme="dark"] tbody tr:nth-child(even),
-[data-os-theme="premium_black"] tbody tr:nth-child(even),
-[data-os-theme="gipp_clipper"] tbody tr:nth-child(even),
-[data-os-theme="futuristic"] tbody tr:nth-child(even),
-[data-os-theme="linux"] tbody tr:nth-child(even) {
-  background-color: rgba(255, 255, 255, 0.035) !important;
+.dark .gipp-table th,
+body.theme-dark .gipp-table th,
+[data-os-theme="dark"] .gipp-table th,
+[data-os-theme="premium_black"] .gipp-table th,
+[data-os-theme="gipp_clipper"] .gipp-table th,
+[data-os-theme="futuristic"] .gipp-table th,
+[data-os-theme="linux"] .gipp-table th,
+[data-os-theme="gipp_cristal"] .gipp-table th {
+  border-bottom-color: rgba(148, 163, 184, 0.3);
+  border-right-color: rgba(148, 163, 184, 0.14);
 }
-body.theme-dark tbody tr:nth-child(odd),
-[data-os-theme="dark"] tbody tr:nth-child(odd),
-[data-os-theme="premium_black"] tbody tr:nth-child(odd),
-[data-os-theme="gipp_clipper"] tbody tr:nth-child(odd),
-[data-os-theme="futuristic"] tbody tr:nth-child(odd),
-[data-os-theme="linux"] tbody tr:nth-child(odd) {
-  background-color: transparent !important;
+.dark .gipp-table td,
+body.theme-dark .gipp-table td,
+[data-os-theme="dark"] .gipp-table td,
+[data-os-theme="premium_black"] .gipp-table td,
+[data-os-theme="gipp_clipper"] .gipp-table td,
+[data-os-theme="futuristic"] .gipp-table td,
+[data-os-theme="linux"] .gipp-table td,
+[data-os-theme="gipp_cristal"] .gipp-table td {
+  border-bottom-color: rgba(148, 163, 184, 0.24);
+  border-right-color: rgba(148, 163, 184, 0.12);
 }
 
-/* Destaque visual para linha de membros aniversariantes do mês */
+.dark tbody tr:not(.gipp-birthday-row):not(.gipp-birthday-today-row):not(.gipp-wedding-anniversary-row):not(.gipp-wedding-anniversary-today-row):not(.gipp-double-celebration-row):nth-child(even),
+body.theme-dark tbody tr:not(.gipp-birthday-row):not(.gipp-birthday-today-row):not(.gipp-wedding-anniversary-row):not(.gipp-wedding-anniversary-today-row):not(.gipp-double-celebration-row):nth-child(even),
+[data-os-theme="dark"] tbody tr:not(.gipp-birthday-row):not(.gipp-birthday-today-row):not(.gipp-wedding-anniversary-row):not(.gipp-wedding-anniversary-today-row):not(.gipp-double-celebration-row):nth-child(even),
+[data-os-theme="premium_black"] tbody tr:not(.gipp-birthday-row):not(.gipp-birthday-today-row):not(.gipp-wedding-anniversary-row):not(.gipp-wedding-anniversary-today-row):not(.gipp-double-celebration-row):nth-child(even),
+[data-os-theme="gipp_clipper"] tbody tr:not(.gipp-birthday-row):not(.gipp-birthday-today-row):not(.gipp-wedding-anniversary-row):not(.gipp-wedding-anniversary-today-row):not(.gipp-double-celebration-row):nth-child(even),
+[data-os-theme="futuristic"] tbody tr:not(.gipp-birthday-row):not(.gipp-birthday-today-row):not(.gipp-wedding-anniversary-row):not(.gipp-wedding-anniversary-today-row):not(.gipp-double-celebration-row):nth-child(even),
+[data-os-theme="linux"] tbody tr:not(.gipp-birthday-row):not(.gipp-birthday-today-row):not(.gipp-wedding-anniversary-row):not(.gipp-wedding-anniversary-today-row):not(.gipp-double-celebration-row):nth-child(even),
+[data-os-theme="gipp_cristal"] tbody tr:not(.gipp-birthday-row):not(.gipp-birthday-today-row):not(.gipp-wedding-anniversary-row):not(.gipp-wedding-anniversary-today-row):not(.gipp-double-celebration-row):nth-child(even) {
+  background-color: rgba(148, 163, 184, 0.11) !important;
+}
+.dark tbody tr:not(.gipp-birthday-row):not(.gipp-birthday-today-row):not(.gipp-wedding-anniversary-row):not(.gipp-wedding-anniversary-today-row):not(.gipp-double-celebration-row):nth-child(odd),
+body.theme-dark tbody tr:not(.gipp-birthday-row):not(.gipp-birthday-today-row):not(.gipp-wedding-anniversary-row):not(.gipp-wedding-anniversary-today-row):not(.gipp-double-celebration-row):nth-child(odd),
+[data-os-theme="dark"] tbody tr:not(.gipp-birthday-row):not(.gipp-birthday-today-row):not(.gipp-wedding-anniversary-row):not(.gipp-wedding-anniversary-today-row):not(.gipp-double-celebration-row):nth-child(odd),
+[data-os-theme="premium_black"] tbody tr:not(.gipp-birthday-row):not(.gipp-birthday-today-row):not(.gipp-wedding-anniversary-row):not(.gipp-wedding-anniversary-today-row):not(.gipp-double-celebration-row):nth-child(odd),
+[data-os-theme="gipp_clipper"] tbody tr:not(.gipp-birthday-row):not(.gipp-birthday-today-row):not(.gipp-wedding-anniversary-row):not(.gipp-wedding-anniversary-today-row):not(.gipp-double-celebration-row):nth-child(odd),
+[data-os-theme="futuristic"] tbody tr:not(.gipp-birthday-row):not(.gipp-birthday-today-row):not(.gipp-wedding-anniversary-row):not(.gipp-wedding-anniversary-today-row):not(.gipp-double-celebration-row):nth-child(odd),
+[data-os-theme="linux"] tbody tr:not(.gipp-birthday-row):not(.gipp-birthday-today-row):not(.gipp-wedding-anniversary-row):not(.gipp-wedding-anniversary-today-row):not(.gipp-double-celebration-row):nth-child(odd),
+[data-os-theme="gipp_cristal"] tbody tr:not(.gipp-birthday-row):not(.gipp-birthday-today-row):not(.gipp-wedding-anniversary-row):not(.gipp-wedding-anniversary-today-row):not(.gipp-double-celebration-row):nth-child(odd) {
+  background-color: transparent !important;
+}
+.dark tbody tr:not(.gipp-birthday-row):not(.gipp-birthday-today-row):not(.gipp-wedding-anniversary-row):not(.gipp-wedding-anniversary-today-row):not(.gipp-double-celebration-row):hover,
+body.theme-dark tbody tr:not(.gipp-birthday-row):not(.gipp-birthday-today-row):not(.gipp-wedding-anniversary-row):not(.gipp-wedding-anniversary-today-row):not(.gipp-double-celebration-row):hover,
+[data-os-theme="dark"] tbody tr:not(.gipp-birthday-row):not(.gipp-birthday-today-row):not(.gipp-wedding-anniversary-row):not(.gipp-wedding-anniversary-today-row):not(.gipp-double-celebration-row):hover,
+[data-os-theme="premium_black"] tbody tr:not(.gipp-birthday-row):not(.gipp-birthday-today-row):not(.gipp-wedding-anniversary-row):not(.gipp-wedding-anniversary-today-row):not(.gipp-double-celebration-row):hover,
+[data-os-theme="gipp_clipper"] tbody tr:not(.gipp-birthday-row):not(.gipp-birthday-today-row):not(.gipp-wedding-anniversary-row):not(.gipp-wedding-anniversary-today-row):not(.gipp-double-celebration-row):hover,
+[data-os-theme="futuristic"] tbody tr:not(.gipp-birthday-row):not(.gipp-birthday-today-row):not(.gipp-wedding-anniversary-row):not(.gipp-wedding-anniversary-today-row):not(.gipp-double-celebration-row):hover,
+[data-os-theme="linux"] tbody tr:not(.gipp-birthday-row):not(.gipp-birthday-today-row):not(.gipp-wedding-anniversary-row):not(.gipp-wedding-anniversary-today-row):not(.gipp-double-celebration-row):hover,
+[data-os-theme="gipp_cristal"] tbody tr:not(.gipp-birthday-row):not(.gipp-birthday-today-row):not(.gipp-wedding-anniversary-row):not(.gipp-wedding-anniversary-today-row):not(.gipp-double-celebration-row):hover {
+  background-color: rgba(99, 102, 241, 0.22) !important;
+}
+.dark .gipp-table tbody tr:not(.gipp-birthday-row):not(.gipp-birthday-today-row):not(.gipp-wedding-anniversary-row):not(.gipp-wedding-anniversary-today-row):not(.gipp-double-celebration-row):hover td:first-child,
+body.theme-dark .gipp-table tbody tr:not(.gipp-birthday-row):not(.gipp-birthday-today-row):not(.gipp-wedding-anniversary-row):not(.gipp-wedding-anniversary-today-row):not(.gipp-double-celebration-row):hover td:first-child,
+[data-os-theme="dark"] .gipp-table tbody tr:not(.gipp-birthday-row):not(.gipp-birthday-today-row):not(.gipp-wedding-anniversary-row):not(.gipp-wedding-anniversary-today-row):not(.gipp-double-celebration-row):hover td:first-child,
+[data-os-theme="premium_black"] .gipp-table tbody tr:not(.gipp-birthday-row):not(.gipp-birthday-today-row):not(.gipp-wedding-anniversary-row):not(.gipp-wedding-anniversary-today-row):not(.gipp-double-celebration-row):hover td:first-child,
+[data-os-theme="gipp_clipper"] .gipp-table tbody tr:not(.gipp-birthday-row):not(.gipp-birthday-today-row):not(.gipp-wedding-anniversary-row):not(.gipp-wedding-anniversary-today-row):not(.gipp-double-celebration-row):hover td:first-child,
+[data-os-theme="futuristic"] .gipp-table tbody tr:not(.gipp-birthday-row):not(.gipp-birthday-today-row):not(.gipp-wedding-anniversary-row):not(.gipp-wedding-anniversary-today-row):not(.gipp-double-celebration-row):hover td:first-child,
+[data-os-theme="linux"] .gipp-table tbody tr:not(.gipp-birthday-row):not(.gipp-birthday-today-row):not(.gipp-wedding-anniversary-row):not(.gipp-wedding-anniversary-today-row):not(.gipp-double-celebration-row):hover td:first-child,
+[data-os-theme="gipp_cristal"] .gipp-table tbody tr:not(.gipp-birthday-row):not(.gipp-birthday-today-row):not(.gipp-wedding-anniversary-row):not(.gipp-wedding-anniversary-today-row):not(.gipp-double-celebration-row):hover td:first-child {
+  box-shadow: inset 3px 0 0 #818cf8;
+}
+
+/* Destaque visual para linha de membros aniversariantes do mês (preservado integralmente) */
 .gipp-table tbody tr.gipp-birthday-row,
 tbody tr.gipp-birthday-row {
-  background-color: rgba(254, 243, 199, 0.82) !important;
+  background-color: rgba(254, 243, 199, 0.85) !important;
 }
 .gipp-table tbody tr.gipp-birthday-row:hover,
 tbody tr.gipp-birthday-row:hover {
-  background-color: rgba(253, 230, 138, 0.9) !important;
+  background-color: rgba(253, 230, 138, 0.94) !important;
 }
 .gipp-table tbody tr.gipp-birthday-row td,
 tbody tr.gipp-birthday-row td {
-  border-bottom-color: rgba(245, 158, 11, 0.24) !important;
+  border-bottom-color: rgba(217, 119, 6, 0.38) !important;
+}
+.gipp-table tbody tr.gipp-birthday-row td:first-child,
+tbody tr.gipp-birthday-row td:first-child {
+  box-shadow: inset 4px 0 0 #f59e0b;
 }
 
 .gipp-table tbody tr.gipp-birthday-today-row,
 tbody tr.gipp-birthday-today-row {
-  background-color: rgba(253, 230, 138, 0.85) !important;
+  background-color: rgba(253, 230, 138, 0.88) !important;
 }
 .gipp-table tbody tr.gipp-birthday-today-row:hover,
 tbody tr.gipp-birthday-today-row:hover {
-  background-color: rgba(252, 211, 77, 0.92) !important;
+  background-color: rgba(252, 211, 77, 0.96) !important;
 }
 .gipp-table tbody tr.gipp-birthday-today-row td,
 tbody tr.gipp-birthday-today-row td {
-  border-bottom-color: rgba(217, 119, 6, 0.34) !important;
+  border-bottom-color: rgba(217, 119, 6, 0.48) !important;
+}
+.gipp-table tbody tr.gipp-birthday-today-row td:first-child,
+tbody tr.gipp-birthday-today-row td:first-child {
+  box-shadow: inset 4px 0 0 #d97706;
 }
 
 /* Suporte ao destaque de aniversariantes nos temas escuros */
@@ -643,8 +713,9 @@ body.theme-dark tbody tr.gipp-birthday-row,
 [data-os-theme="premium_black"] tbody tr.gipp-birthday-row,
 [data-os-theme="gipp_clipper"] tbody tr.gipp-birthday-row,
 [data-os-theme="futuristic"] tbody tr.gipp-birthday-row,
-[data-os-theme="linux"] tbody tr.gipp-birthday-row {
-  background-color: rgba(245, 158, 11, 0.16) !important;
+[data-os-theme="linux"] tbody tr.gipp-birthday-row,
+[data-os-theme="gipp_cristal"] tbody tr.gipp-birthday-row {
+  background-color: rgba(245, 158, 11, 0.18) !important;
 }
 .dark .gipp-table tbody tr.gipp-birthday-row:hover,
 .dark tbody tr.gipp-birthday-row:hover,
@@ -654,8 +725,9 @@ body.theme-dark tbody tr.gipp-birthday-row:hover,
 [data-os-theme="premium_black"] tbody tr.gipp-birthday-row:hover,
 [data-os-theme="gipp_clipper"] tbody tr.gipp-birthday-row:hover,
 [data-os-theme="futuristic"] tbody tr.gipp-birthday-row:hover,
-[data-os-theme="linux"] tbody tr.gipp-birthday-row:hover {
-  background-color: rgba(245, 158, 11, 0.24) !important;
+[data-os-theme="linux"] tbody tr.gipp-birthday-row:hover,
+[data-os-theme="gipp_cristal"] tbody tr.gipp-birthday-row:hover {
+  background-color: rgba(245, 158, 11, 0.27) !important;
 }
 .dark .gipp-table tbody tr.gipp-birthday-today-row,
 .dark tbody tr.gipp-birthday-today-row,
@@ -665,8 +737,9 @@ body.theme-dark tbody tr.gipp-birthday-today-row,
 [data-os-theme="premium_black"] tbody tr.gipp-birthday-today-row,
 [data-os-theme="gipp_clipper"] tbody tr.gipp-birthday-today-row,
 [data-os-theme="futuristic"] tbody tr.gipp-birthday-today-row,
-[data-os-theme="linux"] tbody tr.gipp-birthday-today-row {
-  background-color: rgba(245, 158, 11, 0.26) !important;
+[data-os-theme="linux"] tbody tr.gipp-birthday-today-row,
+[data-os-theme="gipp_cristal"] tbody tr.gipp-birthday-today-row {
+  background-color: rgba(245, 158, 11, 0.28) !important;
 }
 .dark .gipp-table tbody tr.gipp-birthday-today-row:hover,
 .dark tbody tr.gipp-birthday-today-row:hover,
@@ -676,49 +749,62 @@ body.theme-dark tbody tr.gipp-birthday-today-row:hover,
 [data-os-theme="premium_black"] tbody tr.gipp-birthday-today-row:hover,
 [data-os-theme="gipp_clipper"] tbody tr.gipp-birthday-today-row:hover,
 [data-os-theme="futuristic"] tbody tr.gipp-birthday-today-row:hover,
-[data-os-theme="linux"] tbody tr.gipp-birthday-today-row:hover {
-  background-color: rgba(245, 158, 11, 0.34) !important;
+[data-os-theme="linux"] tbody tr.gipp-birthday-today-row:hover,
+[data-os-theme="gipp_cristal"] tbody tr.gipp-birthday-today-row:hover {
+  background-color: rgba(245, 158, 11, 0.36) !important;
 }
 
 /* Destaque visual distinto para linha de membros em mês de aniversário de casamento */
 .gipp-table tbody tr.gipp-wedding-anniversary-row,
 tbody tr.gipp-wedding-anniversary-row {
-  background-color: rgba(255, 228, 230, 0.72) !important;
+  background-color: rgba(255, 228, 230, 0.78) !important;
 }
 .gipp-table tbody tr.gipp-wedding-anniversary-row:hover,
 tbody tr.gipp-wedding-anniversary-row:hover {
-  background-color: rgba(254, 205, 211, 0.86) !important;
+  background-color: rgba(254, 205, 211, 0.9) !important;
 }
 .gipp-table tbody tr.gipp-wedding-anniversary-row td,
 tbody tr.gipp-wedding-anniversary-row td {
-  border-bottom-color: rgba(244, 63, 94, 0.24) !important;
+  border-bottom-color: rgba(225, 29, 72, 0.34) !important;
+}
+.gipp-table tbody tr.gipp-wedding-anniversary-row td:first-child,
+tbody tr.gipp-wedding-anniversary-row td:first-child {
+  box-shadow: inset 4px 0 0 #f43f5e;
 }
 
 .gipp-table tbody tr.gipp-wedding-anniversary-today-row,
 tbody tr.gipp-wedding-anniversary-today-row {
-  background-color: rgba(254, 205, 211, 0.86) !important;
+  background-color: rgba(254, 205, 211, 0.88) !important;
 }
 .gipp-table tbody tr.gipp-wedding-anniversary-today-row:hover,
 tbody tr.gipp-wedding-anniversary-today-row:hover {
-  background-color: rgba(253, 164, 175, 0.92) !important;
+  background-color: rgba(253, 164, 175, 0.94) !important;
 }
 .gipp-table tbody tr.gipp-wedding-anniversary-today-row td,
 tbody tr.gipp-wedding-anniversary-today-row td {
-  border-bottom-color: rgba(225, 29, 72, 0.34) !important;
+  border-bottom-color: rgba(225, 29, 72, 0.44) !important;
+}
+.gipp-table tbody tr.gipp-wedding-anniversary-today-row td:first-child,
+tbody tr.gipp-wedding-anniversary-today-row td:first-child {
+  box-shadow: inset 4px 0 0 #e11d48;
 }
 
 /* Destaque combinado quando aniversário natalício e de casamento ocorrem no mesmo mês */
 .gipp-table tbody tr.gipp-double-celebration-row,
 tbody tr.gipp-double-celebration-row {
-  background-image: linear-gradient(90deg, rgba(254, 243, 199, 0.8) 0%, rgba(255, 228, 230, 0.82) 100%) !important;
+  background-image: linear-gradient(90deg, rgba(254, 243, 199, 0.84) 0%, rgba(255, 228, 230, 0.86) 100%) !important;
 }
 .gipp-table tbody tr.gipp-double-celebration-row:hover,
 tbody tr.gipp-double-celebration-row:hover {
-  background-image: linear-gradient(90deg, rgba(253, 230, 138, 0.9) 0%, rgba(254, 205, 211, 0.92) 100%) !important;
+  background-image: linear-gradient(90deg, rgba(253, 230, 138, 0.94) 0%, rgba(254, 205, 211, 0.94) 100%) !important;
 }
 .gipp-table tbody tr.gipp-double-celebration-row td,
 tbody tr.gipp-double-celebration-row td {
-  border-bottom-color: rgba(225, 29, 72, 0.26) !important;
+  border-bottom-color: rgba(225, 29, 72, 0.36) !important;
+}
+.gipp-table tbody tr.gipp-double-celebration-row td:first-child,
+tbody tr.gipp-double-celebration-row td:first-child {
+  box-shadow: inset 4px 0 0 #e11d48;
 }
 
 /* Suporte ao destaque de aniversário de casamento nos temas escuros */
@@ -730,8 +816,9 @@ body.theme-dark tbody tr.gipp-wedding-anniversary-row,
 [data-os-theme="premium_black"] tbody tr.gipp-wedding-anniversary-row,
 [data-os-theme="gipp_clipper"] tbody tr.gipp-wedding-anniversary-row,
 [data-os-theme="futuristic"] tbody tr.gipp-wedding-anniversary-row,
-[data-os-theme="linux"] tbody tr.gipp-wedding-anniversary-row {
-  background-color: rgba(244, 63, 94, 0.14) !important;
+[data-os-theme="linux"] tbody tr.gipp-wedding-anniversary-row,
+[data-os-theme="gipp_cristal"] tbody tr.gipp-wedding-anniversary-row {
+  background-color: rgba(244, 63, 94, 0.16) !important;
 }
 .dark .gipp-table tbody tr.gipp-wedding-anniversary-row:hover,
 .dark tbody tr.gipp-wedding-anniversary-row:hover,
@@ -741,8 +828,9 @@ body.theme-dark tbody tr.gipp-wedding-anniversary-row:hover,
 [data-os-theme="premium_black"] tbody tr.gipp-wedding-anniversary-row:hover,
 [data-os-theme="gipp_clipper"] tbody tr.gipp-wedding-anniversary-row:hover,
 [data-os-theme="futuristic"] tbody tr.gipp-wedding-anniversary-row:hover,
-[data-os-theme="linux"] tbody tr.gipp-wedding-anniversary-row:hover {
-  background-color: rgba(244, 63, 94, 0.22) !important;
+[data-os-theme="linux"] tbody tr.gipp-wedding-anniversary-row:hover,
+[data-os-theme="gipp_cristal"] tbody tr.gipp-wedding-anniversary-row:hover {
+  background-color: rgba(244, 63, 94, 0.25) !important;
 }
 .dark .gipp-table tbody tr.gipp-wedding-anniversary-today-row,
 .dark tbody tr.gipp-wedding-anniversary-today-row,
@@ -752,8 +840,9 @@ body.theme-dark tbody tr.gipp-wedding-anniversary-today-row,
 [data-os-theme="premium_black"] tbody tr.gipp-wedding-anniversary-today-row,
 [data-os-theme="gipp_clipper"] tbody tr.gipp-wedding-anniversary-today-row,
 [data-os-theme="futuristic"] tbody tr.gipp-wedding-anniversary-today-row,
-[data-os-theme="linux"] tbody tr.gipp-wedding-anniversary-today-row {
-  background-color: rgba(244, 63, 94, 0.24) !important;
+[data-os-theme="linux"] tbody tr.gipp-wedding-anniversary-today-row,
+[data-os-theme="gipp_cristal"] tbody tr.gipp-wedding-anniversary-today-row {
+  background-color: rgba(244, 63, 94, 0.26) !important;
 }
 .dark .gipp-table tbody tr.gipp-wedding-anniversary-today-row:hover,
 .dark tbody tr.gipp-wedding-anniversary-today-row:hover,
@@ -763,8 +852,9 @@ body.theme-dark tbody tr.gipp-wedding-anniversary-today-row:hover,
 [data-os-theme="premium_black"] tbody tr.gipp-wedding-anniversary-today-row:hover,
 [data-os-theme="gipp_clipper"] tbody tr.gipp-wedding-anniversary-today-row:hover,
 [data-os-theme="futuristic"] tbody tr.gipp-wedding-anniversary-today-row:hover,
-[data-os-theme="linux"] tbody tr.gipp-wedding-anniversary-today-row:hover {
-  background-color: rgba(244, 63, 94, 0.32) !important;
+[data-os-theme="linux"] tbody tr.gipp-wedding-anniversary-today-row:hover,
+[data-os-theme="gipp_cristal"] tbody tr.gipp-wedding-anniversary-today-row:hover {
+  background-color: rgba(244, 63, 94, 0.34) !important;
 }
 .dark .gipp-table tbody tr.gipp-double-celebration-row,
 .dark tbody tr.gipp-double-celebration-row,
@@ -774,8 +864,9 @@ body.theme-dark tbody tr.gipp-double-celebration-row,
 [data-os-theme="premium_black"] tbody tr.gipp-double-celebration-row,
 [data-os-theme="gipp_clipper"] tbody tr.gipp-double-celebration-row,
 [data-os-theme="futuristic"] tbody tr.gipp-double-celebration-row,
-[data-os-theme="linux"] tbody tr.gipp-double-celebration-row {
-  background-image: linear-gradient(90deg, rgba(245, 158, 11, 0.18) 0%, rgba(244, 63, 94, 0.18) 100%) !important;
+[data-os-theme="linux"] tbody tr.gipp-double-celebration-row,
+[data-os-theme="gipp_cristal"] tbody tr.gipp-double-celebration-row {
+  background-image: linear-gradient(90deg, rgba(245, 158, 11, 0.2) 0%, rgba(244, 63, 94, 0.2) 100%) !important;
 }
 .dark .gipp-table tbody tr.gipp-double-celebration-row:hover,
 .dark tbody tr.gipp-double-celebration-row:hover,
@@ -785,8 +876,9 @@ body.theme-dark tbody tr.gipp-double-celebration-row:hover,
 [data-os-theme="premium_black"] tbody tr.gipp-double-celebration-row:hover,
 [data-os-theme="gipp_clipper"] tbody tr.gipp-double-celebration-row:hover,
 [data-os-theme="futuristic"] tbody tr.gipp-double-celebration-row:hover,
-[data-os-theme="linux"] tbody tr.gipp-double-celebration-row:hover {
-  background-image: linear-gradient(90deg, rgba(245, 158, 11, 0.26) 0%, rgba(244, 63, 94, 0.26) 100%) !important;
+[data-os-theme="linux"] tbody tr.gipp-double-celebration-row:hover,
+[data-os-theme="gipp_cristal"] tbody tr.gipp-double-celebration-row:hover {
+  background-image: linear-gradient(90deg, rgba(245, 158, 11, 0.28) 0%, rgba(244, 63, 94, 0.28) 100%) !important;
 }
 
 /* Hide scrollbar utility */

@@ -201,8 +201,8 @@ export const Windows81Layout: React.FC<Windows81LayoutProps> = ({
   // Safe local fallback states if not provided by parent
   const [localMinimized, setLocalMinimized] = useState<string[]>([]);
   const [localOpened, setLocalOpened] = useState<string[]>([]);
-  const [localPinnedTaskbar, setLocalPinnedTaskbar] = useState<string[]>(['dashboard', 'curso_teologia', 'formacao_obreiros', 'cad_membro', 'secretaria_ebd']);
-  const [localPinnedStart, setLocalPinnedStart] = useState<string[]>(['dashboard', 'curso_teologia', 'formacao_obreiros', 'secretaria_ebd', 'cad_membro', 'visitantes', 'cad_igreja', 'fin_entrada', 'assistente_ai']);
+  const [localPinnedTaskbar, setLocalPinnedTaskbar] = useState<string[]>(['dashboard', 'gipp_ia', 'curso_teologia', 'formacao_obreiros', 'cad_membro', 'secretaria_ebd']);
+  const [localPinnedStart, setLocalPinnedStart] = useState<string[]>(['dashboard', 'gipp_ia', 'curso_teologia', 'formacao_obreiros', 'secretaria_ebd', 'cad_membro', 'visitantes', 'cad_igreja', 'fin_entrada', 'assistente_ai']);
 
   const activeMinimized = minimizedModules || localMinimized;
   const setActiveMinimized = setMinimizedModules || setLocalMinimized;
@@ -579,6 +579,7 @@ export const Windows81Layout: React.FC<Windows81LayoutProps> = ({
     {
       title: "COMUNICAÇÃO & FERRAMENTAS",
       modules: [
+        { id: 'gipp_ia', size: 'wide', bg: 'bg-[#4f46e5]', live: true },
         { id: 'assistente_ai', size: 'wide', bg: 'bg-[#5c2d91]', live: true },
         { id: 'rede_social', size: 'medium', bg: 'bg-[#d13438]', live: false },
         { id: 'carteirinha_studio', size: 'medium', bg: 'bg-[#008272]', live: false },
