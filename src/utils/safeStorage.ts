@@ -58,6 +58,7 @@ export function installGlobalStorageQuotaGuard(): void {
             k &&
             k !== key &&
             !k.startsWith('gipp_official_system_') &&
+            !k.startsWith('gipp_church_boot_meta_') &&
             (k.includes('cache') ||
               k.includes('Cache') ||
               k.includes('preview') ||
@@ -101,6 +102,7 @@ export function installGlobalStorageQuotaGuard(): void {
               k &&
               k !== key &&
               !k.startsWith('gipp_official_system_') &&
+              !k.startsWith('gipp_church_boot_meta_') &&
               !k.includes('auth') &&
               !k.includes('login') &&
               !k.includes('theme') &&
