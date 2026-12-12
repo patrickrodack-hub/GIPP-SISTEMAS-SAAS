@@ -66,9 +66,6 @@ import { registerAppDialogs, appAlert } from './utils/appDialogs';
 import { 
     transposeCifraText, transposeChord, isChordLine, CHROMATIC_SCALE_SHARP, getSemitoneDifference, getCapoChordShapeKey 
 } from './utils/musicChords';
-import {
-    readBootMetaSync, saveBootMetaSync, readBootMediaFromIdb, saveBootMediaToIdb, preloadImageAsset
-} from './utils/instantBootCache';
 
 // --- MODULARIZED IMPORTS ---
 import { Win11PropertiesModal } from './components/Win11PropertiesModal';
@@ -234,7 +231,7 @@ try {
   app = initializeApp(firebaseConfig);
   auth = getAuth(app);
   dbFirestore = initializeFirestore(app, {
-    experimentalAutoDetectLongPolling: true
+    experimentalForceLongPolling: true
   });
   try {
     setLogLevel('silent');
@@ -8207,15 +8204,11 @@ const AppLayout = () => {
     );
 };
 
-// Utility function to refresh browser caches ONLY when system version changes, preserving wallpaper & asset speed on normal boots
+// Utility function to refresh browser caches and update service worker registrations without breaking PWA installability
 const clearBrowserAppCache = () => {
     try {
-        const versionKey = 'gipp_last_cache_version';
-        const lastVersion = localStorage.getItem(versionKey);
-        const versionChanged = lastVersion !== SYSTEM_CURRENT_VERSION;
-
-        // 1. Limpa caches antigos somente quando houver atualização de versão (preserva papel de parede e assets nos acessos normais)
-        if (versionChanged && 'caches' in window) {
+        // 1. Clear stale asset Cache Storage while preserving the official system branding cache
+        if ('caches' in window) {
             caches.keys().then((names) => {
                 for (let name of names) {
                     if (!name.startsWith('gipp-branding-')) {
@@ -8223,12 +8216,9 @@ const clearBrowserAppCache = () => {
                     }
                 }
             }).catch(() => {});
-            try {
-                localStorage.setItem(versionKey, SYSTEM_CURRENT_VERSION);
-            } catch (_) {}
         }
         
-        // 2. Verifica atualização de service workers em segundo plano sem apagar o cache ativo
+        // 2. Update active service workers (never unregister, so PWA installability and branding interception remain active)
         if ('serviceWorker' in navigator) {
             navigator.serviceWorker.getRegistrations().then((registrations) => {
                 for (let registration of registrations) {
@@ -8236,6 +8226,8 @@ const clearBrowserAppCache = () => {
                 }
             }).catch(() => {});
         }
+
+        console.log("GIPP OS Info: Caches do navegador e Service Worker verificados com sucesso.");
     } catch (err) {
         console.warn("GIPP Storage Error:", err);
     }
@@ -8253,26 +8245,22 @@ const SplashScreen = ({ onComplete, corTema = '#6366f1', themeBg = 'default', is
         { id: 'graphics', text: "Sincronizando aceleração gráfica...", status: 'pending', desc: '' }
     ]);
 
-    const onCompleteRef = useRef(onComplete);
-    const saasSettingsRef = useRef(saasSettings);
-    onCompleteRef.current = onComplete;
-    saasSettingsRef.current = saasSettings;
-
     useEffect(() => {
         let isCancelled = false;
 
         const runSystemBootEngine = async () => {
-            // Dispara diagnósticos reais concorrentemente com timeouts curtos para abertura ágil
+            // Dispara diagnósticos reais concorrentemente para máxima velocidade e autenticidade
             const serverDiagPromise = (async () => {
                 const t0 = Date.now();
                 try {
                     const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-                    const timeoutId = setTimeout(() => controller?.abort(), 450);
+                    const timeoutId = setTimeout(() => controller?.abort(), 800);
                     const res = await fetch('/api/system-diagnostics', { signal: controller?.signal });
                     clearTimeout(timeoutId);
                     const latency = Date.now() - t0;
                     if (res.ok) {
                         const data = await res.json().catch(() => ({}));
+                        const upSec = data?.server?.uptimeSeconds || Math.round(latency / 100);
                         const memMb = data?.server?.memoryHeapUsedMb ? `${data.server.memoryHeapUsedMb}MB` : 'Low RAM';
                         const aiReady = data?.keys?.geminiApiKey === 'valid_configured' ? 'Gemini IA OK' : 'IA Ready';
                         return { 
@@ -8289,12 +8277,13 @@ const SplashScreen = ({ onComplete, corTema = '#6366f1', themeBg = 'default', is
             const dbDiagPromise = (async () => {
                 const t0 = Date.now();
                 try {
+                    // Se o servidor ou cache já sabe que o projeto está em modo seguro local/suspenso, não força RPC com erro
                     const isSuspendedLocal = localStorage.getItem('gipp_cloud_suspended') === 'true';
                     if (isSuspendedLocal) {
                         return { ok: true, desc: "Modo Local Seguro Ativo (Resiliência Offline)" };
                     }
                     const colRef = collection(dbFirestore, 'artifacts', appId, 'public', 'data', 'settings');
-                    const timeoutPromise = new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 380));
+                    const timeoutPromise = new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 600));
                     const snap: any = await Promise.race([getDocs(query(colRef, limit(1))), timeoutPromise]);
                     const latency = Date.now() - t0;
                     const isFromCache = snap?.metadata?.fromCache;
@@ -8315,6 +8304,7 @@ const SplashScreen = ({ onComplete, corTema = '#6366f1', themeBg = 'default', is
             setProgress(20);
             setSteps(prev => prev.map((s, idx) => idx === 0 ? { ...s, status: 'active' } : s));
             
+            // Teste real de Storage e Hardware Concurrency
             let storageDesc = "Cache Local Ativo";
             try {
                 localStorage.setItem('__gipp_probe__', '1');
@@ -8335,26 +8325,26 @@ const SplashScreen = ({ onComplete, corTema = '#6366f1', themeBg = 'default', is
             if (isCancelled) return;
             setSteps(prev => prev.map((s, idx) => idx === 1 ? { ...s, status: 'success', desc: dbResult.desc } : s));
 
-            // Passo 3: Interface UI/UX pronta (pré-carregamento em segundo plano adiado para não disputar banda no login)
+            // Passo 3: Carregamento Real dos Módulos UI/UX
             setProgress(60);
             setSteps(prev => prev.map((s, idx) => idx === 2 ? { ...s, status: 'active' } : s));
-            setTimeout(() => {
-                try {
-                    startBackgroundModulePreload();
-                } catch (_) {}
-            }, 1400);
+            try {
+                startBackgroundModulePreload();
+            } catch (e) {
+                // background preload fallback
+            }
             if (isCancelled) return;
             setSteps(prev => prev.map((s, idx) => idx === 2 ? { 
                 ...s, 
                 status: 'success', 
-                desc: `Interface preparada para navegação instantânea` 
+                desc: `Módulos e telas pré-carregados para navegação instantânea` 
             } : s));
 
             // Passo 4: Verificação Real de Chaves e Licenciamento
             setProgress(75);
             setSteps(prev => prev.map((s, idx) => idx === 3 ? { ...s, status: 'active' } : s));
             const projId = firebaseConfig?.projectId || "gipp-sistemas";
-            const instName = saasSettingsRef.current?.nome || saasSettingsRef.current?.saas_nome_sistema || "GIPP Eclesiástico";
+            const instName = saasSettings?.nome || saasSettings?.saas_nome_sistema || "GIPP Eclesiástico";
             if (isCancelled) return;
             setSteps(prev => prev.map((s, idx) => idx === 3 ? { 
                 ...s, 
@@ -8392,18 +8382,18 @@ const SplashScreen = ({ onComplete, corTema = '#6366f1', themeBg = 'default', is
             if (isCancelled) return;
             setSteps(prev => prev.map((s, idx) => idx === 5 ? { ...s, status: 'success', desc: gpuDesc } : s));
 
-            await new Promise(r => setTimeout(r, 45));
+            await new Promise(r => setTimeout(r, 60));
             if (!isCancelled) {
-                onCompleteRef.current();
+                onComplete();
             }
         };
 
-        const timer = setTimeout(runSystemBootEngine, 25);
+        const timer = setTimeout(runSystemBootEngine, 40);
         return () => {
             isCancelled = true;
             clearTimeout(timer);
         };
-    }, []);
+    }, [onComplete, saasSettings]);
 
     if (themeBg === 'macos_tahoe') {
         return (
@@ -8851,17 +8841,6 @@ export default function App() {
           console.warn("Erro ao restaurar loja virtual inicial do localStorage:", e);
       }
 
-      // Hidratação síncrona imediata (0ms) de metadados, tema e fundo em URL da igreja logada
-      const bootMeta = readBootMetaSync(appId);
-      if (bootMeta && initialDb && initialDb.igreja) {
-          initialDb.igreja = {
-              ...initialDb.igreja,
-              ...bootMeta,
-              papel_parede: initialDb.igreja.papel_parede || bootMeta.papel_parede,
-              logo: initialDb.igreja.logo || bootMeta.logo,
-          };
-      }
-
       if (initialDb && initialDb.igreja) {
           initialDb.igreja = {
               ...initialDb.igreja,
@@ -8872,51 +8851,6 @@ export default function App() {
 
       return initialDb;
   });
-
-  const hasCloudConfigRef = useRef<boolean>(false);
-
-  // Hidratação ultra-rápida via IndexedDB (~5-15ms) para papel de parede e logo em Base64 de alta resolução
-  useEffect(() => {
-      let cancelled = false;
-      readBootMediaFromIdb(appId).then((media) => {
-          if (cancelled || !media || hasCloudConfigRef.current) return;
-          if (!media.papel_parede && !media.logo && !media.icone_sistema) return;
-          if (media.papel_parede) preloadImageAsset(media.papel_parede);
-          if (media.logo) preloadImageAsset(media.logo);
-          _setDbState((prev: any) => {
-              if (!prev?.igreja) return prev;
-              return {
-                  ...prev,
-                  igreja: {
-                      ...prev.igreja,
-                      papel_parede: prev.igreja.papel_parede || media.papel_parede,
-                      logo: prev.igreja.logo || media.logo,
-                      icone_sistema: resolveOfficialSystemIcon(media.icone_sistema || prev.igreja.icone_sistema),
-                  }
-              };
-          });
-      }).catch(() => {});
-      return () => { cancelled = true; };
-  }, []);
-
-  // Mantém o cache instantâneo de identidade visual (localStorage + IndexedDB) sempre atualizado
-  useEffect(() => {
-      if (!db || db === MOCK_DB || !db.igreja) return;
-      saveBootMetaSync(appId, db.igreja);
-      saveBootMediaToIdb(appId, db.igreja).catch(() => {});
-  }, [
-      db?.igreja?.nome,
-      db?.igreja?.pastor,
-      db?.igreja?.pastor_presidente,
-      db?.igreja?.endereco,
-      db?.igreja?.cor_tema,
-      db?.igreja?.papel_parede,
-      db?.igreja?.papel_parede_opacidade,
-      db?.igreja?.tipo_animacao,
-      db?.igreja?.login_premium,
-      db?.igreja?.logo,
-      db?.igreja?.icone_sistema,
-  ]);
 
   useEffect(() => {
     configureSentinelContext({
@@ -10089,12 +10023,12 @@ export default function App() {
       };
   }, []);
 
-  // Motor de Autenticação e Resiliência Local (Restaura sessão em cache em 0ms antes de chamar rede)
+  // Motor de Autenticação e Resiliência Local
   useEffect(() => {
     let isAuthenticating = false;
     let authAttempts = 0;
     
-    const triggerAnonAuth = async () => { 
+    const initAuth = async () => { 
         if (isAuthenticating || authAttempts >= 2) return;
         isAuthenticating = true;
         authAttempts++;
@@ -10120,17 +10054,10 @@ export default function App() {
         }
     };
     
-    // Se o Firebase Auth já tem sessão restaurada localmente, libera imediatamente sem espera de rede
-    if (auth?.currentUser) {
-        setAuthUser(auth.currentUser);
-    }
-
+    initAuth();
+    
     const unsubscribe = onAuthStateChanged(auth, (u) => {
-        if (u) {
-            setAuthUser(u);
-        } else {
-            triggerAnonAuth();
-        }
+        setAuthUser(u);
     });
     
     const handleDbReload = (e: any) => {
@@ -10146,38 +10073,87 @@ export default function App() {
     };
   }, []);
 
-  // EFEITO A — Núcleo Permanente (Config da Igreja + Branding Master + Usuários):
-  // Conecta 1 única vez assim que o Auth libera e NUNCA reinicia quando o usuário faz login!
   useEffect(() => {
       if (!authUser) return;
+      
+      // [ C ] BLINDAGEM MULTI-TENANT E OTIMIZAÇÃO DE STARTUP
+      // Coleções fundamentais sempre carregadas (necessárias para o login, menus e loja virtual em todos os perfis)
+      const baseCollections = ['usuarios', 'membros', 'congregacoes', 'fornecedores', 'centro_custo', 'categorias', 'departamentos', 'loja_produtos', 'loja_pedidos', 'loja_movimentacoes', 'loja_transferencias'];
+      
+      // Coleções transacionais pesadas (só carregam DEPOIS do login)
+      const systemCollections = ['financeiro', 'carnes', 'celulas', 'celulas_relatorios', 'agenda', 'tarefas', 'ebd_turmas', 'ebd_alunos', 'ebd_licoes', 'ebd_escalas', 'missoes_missionarios', 'missoes_agencias', 'missoes_colaboradores', 'missoes_agenda', 'projetos_midia', 'solicitacoes', 'auditoria_logs', 'visitantes', 'patrimonio', 'emails', 'mural', 'pastor_agenda', 'pastor_mensagens', 'pastor_esbocos', 'pastor_atas', 'pastor_liturgias', 'support_chats', 'orcamentos', 'push_subscriptions', 'dispositivos_conectados', 'kids_criancas', 'kids_presencas', 'kids_ocorrencias', 'dp_colaboradores', 'dp_folhas', 'frotas_veiculos', 'frotas_motoristas', 'frotas_despesas', 'frotas_multas', 'secretaria_contatos', 'portal_acessos'];
+
+      let collectionsToSync = [...baseCollections];
+      if (user) {
+          if (user.tipo === 'membro') {
+              // Otimização Mobile para Portal de Membros: sincroniza apenas as coleções utilizadas no Portal,
+              // evitando abrir dezenas de listeners pesados de retaguarda administrativa (DP, Frotas, Auditoria, Patrimônio) no celular.
+              const userRolesSync = getMemberFuncoesAdm(user);
+              const portalPastorRolesSync = db.igreja?.portal_pastor_lideres_funcoes || ['PASTOR PRESIDENTE', 'PASTOR AUXILIAR'];
+              const portalTesoureiroRolesSync = db.igreja?.portal_tesoureiro_lideres_funcoes || ['TESOUREIRO', 'CONTADOR', 'ADMINISTRADOR'];
+              const isMemberPastor =
+                  user?.cargo?.toLowerCase().includes('pastor') ||
+                  user?.funcao?.toLowerCase().includes('pastor') ||
+                  user?.nivel === 'master' ||
+                  user?.nivel === 'pastor' ||
+                  userRolesSync.some((r: string) => portalPastorRolesSync.includes(r));
+              const isMemberTesoureiro =
+                  user?.cargo?.toLowerCase().includes('tesour') ||
+                  user?.funcao?.toLowerCase().includes('tesour') ||
+                  user?.nivel === 'master' ||
+                  user?.nivel === 'tesour' ||
+                  userRolesSync.some((r: string) => portalTesoureiroRolesSync.includes(r));
+
+              const portalMemberCollections = [
+                  'usuarios', 'membros', 'congregacoes', 'departamentos', 'categorias',
+                  'loja_produtos', 'loja_pedidos', 'loja_movimentacoes', 'loja_transferencias',
+                  'financeiro', 'carnes', 'celulas', 'agenda', 'tarefas',
+                  'ebd_turmas', 'ebd_alunos', 'ebd_licoes', 'ebd_escalas',
+                  'projetos_midia', 'solicitacoes', 'emails', 'mural',
+                  'kids_criancas', 'kids_presencas', 'kids_ocorrencias'
+              ];
+
+              if (isMemberPastor) {
+                  portalMemberCollections.push(
+                      'pastor_agenda', 'pastor_mensagens', 'pastor_esbocos',
+                      'pastor_atas', 'pastor_liturgias', 'visitantes', 'celulas_relatorios',
+                      'missoes_missionarios', 'missoes_agencias', 'missoes_colaboradores', 'missoes_agenda'
+                  );
+              }
+              if (isMemberTesoureiro) {
+                  portalMemberCollections.push('fornecedores', 'centro_custo', 'categorias', 'orcamentos');
+              }
+
+              collectionsToSync = Array.from(new Set(portalMemberCollections));
+          } else {
+              collectionsToSync = [...baseCollections, ...systemCollections];
+          }
+      }
+      
+      let pendingUpdates = {};
+      let updateTimeout = null;
 
       const unsubConfig = onSnapshot(
           doc(dbFirestore, 'artifacts', appId, 'public', 'data', 'settings', 'config'), 
           (docSnap) => {
               if (docSnap.exists()) {
-                  hasCloudConfigRef.current = true;
                   const cfgData = docSnap.data() || {};
                   if (cfgData.login_premium !== undefined) {
                       try {
                           localStorage.setItem(`gipp_login_premium_${appId}`, cfgData.login_premium ? '1' : '0');
                       } catch (e) {}
                   }
-                  if (cfgData.papel_parede) preloadImageAsset(cfgData.papel_parede);
-                  if (cfgData.logo) preloadImageAsset(cfgData.logo);
                   setDbState(prev => {
                       const nextIcon = resolveOfficialSystemIcon(cfgData.icone_sistema, prev.igreja?.icone_sistema);
                       const nextName = resolveOfficialSystemName(cfgData.saas_nome_sistema, prev.igreja?.saas_nome_sistema);
-                      const nextIgreja = {
-                          ...prev.igreja,
-                          ...cfgData,
-                          icone_sistema: nextIcon,
-                          saas_nome_sistema: nextName,
-                      };
-                      saveBootMetaSync(appId, nextIgreja);
-                      saveBootMediaToIdb(appId, nextIgreja).catch(() => {});
                       return {
                           ...prev,
-                          igreja: nextIgreja
+                          igreja: {
+                              ...prev.igreja,
+                              ...cfgData,
+                              icone_sistema: nextIcon,
+                              saas_nome_sistema: nextName,
+                          }
                       };
                   });
               }
@@ -10185,6 +10161,8 @@ export default function App() {
           (error) => console.warn("Sincronização em nuvem (config) em modo local:", error?.message || error)
       );
 
+      // Sincronização Global com GIPP_MASTER para garantir que o Ícone e Nome do Sistema do Modo Desenvolvedor
+      // sejam respeitados em qualquer tenant, Vercel ou GitHub
       const unsubMasterBranding = onSnapshot(
           doc(dbFirestore, 'artifacts', 'GIPP_MASTER', 'public', 'data', 'settings', 'config'),
           (masterSnap) => {
@@ -10209,159 +10187,38 @@ export default function App() {
           },
           () => {}
       );
-
-      // Usuários ficam sempre ativos para validação instantânea de login administrativo
-      const unsubUsuarios = onSnapshot(
-          query(collection(dbFirestore, 'artifacts', appId, 'public', 'data', 'usuarios')),
-          (qs) => {
-              const list: any[] = [];
-              const trashList: any[] = [];
-              qs.forEach((d) => {
-                  const data: any = { id: d.id, ...d.data() };
-                  if (!data.deleted) list.push(data);
-                  else trashList.push({ ...data, _collection_key: 'usuarios' });
-              });
-              setDbState((prev: any) => ({
-                  ...prev,
-                  usuarios: list,
-                  trash: { ...(prev.trash || {}), usuarios: trashList }
-              }));
-              setLoading(false);
-          },
-          (error) => {
-              console.warn('[Firestore Sync] Coleção usuarios em modo local:', error?.message || error);
-              setLoading(false);
-          }
-      );
-
-      return () => {
-          unsubConfig();
-          unsubMasterBranding();
-          unsubUsuarios();
-      };
-  }, [authUser]);
-
-  // EFEITO B — Sincronização em Ondas (Leve no pré-login; Onda 1 imediata + Onda 2 em 650ms no pós-login)
-  const syncUserId = user?.id || null;
-  const syncUserTipo = user?.tipo || null;
-  const syncUserNivel = user?.nivel || null;
-  const syncUserBranch = user?.congregacao_id || 'sede';
-
-  useEffect(() => {
-      if (!authUser) return;
-
-      // Antes do login: carrega APENAS 'membros' (para busca/login do Portal de Membros),
-      // evitando baixar 10 coleções desnecessárias enquanto a tela de login e o fundo estão carregando!
-      let wave1Collections: string[] = ['membros'];
-      let wave2Collections: string[] = [];
-
-      if (user) {
-          if (user.tipo === 'membro') {
-              const userRolesSync = getMemberFuncoesAdm(user);
-              const portalPastorRolesSync = db.igreja?.portal_pastor_lideres_funcoes || ['PASTOR PRESIDENTE', 'PASTOR AUXILIAR'];
-              const portalTesoureiroRolesSync = db.igreja?.portal_tesoureiro_lideres_funcoes || ['TESOUREIRO', 'CONTADOR', 'ADMINISTRADOR'];
-              const isMemberPastor =
-                  user?.cargo?.toLowerCase().includes('pastor') ||
-                  user?.funcao?.toLowerCase().includes('pastor') ||
-                  user?.nivel === 'master' ||
-                  user?.nivel === 'pastor' ||
-                  userRolesSync.some((r: string) => portalPastorRolesSync.includes(r));
-              const isMemberTesoureiro =
-                  user?.cargo?.toLowerCase().includes('tesour') ||
-                  user?.funcao?.toLowerCase().includes('tesour') ||
-                  user?.nivel === 'master' ||
-                  user?.nivel === 'tesour' ||
-                  userRolesSync.some((r: string) => portalTesoureiroRolesSync.includes(r));
-
-              // Onda 1 (Imediata): telas principais do Portal de Membros
-              wave1Collections = [
-                  'membros', 'congregacoes', 'departamentos', 'categorias',
-                  'mural', 'agenda', 'tarefas', 'financeiro', 'carnes',
-                  'loja_produtos', 'loja_pedidos', 'loja_movimentacoes', 'loja_transferencias'
-              ];
-
-              // Onda 2 (Segundo plano após 650ms): módulos secundários do Portal
-              const memberWave2 = [
-                  'celulas', 'ebd_turmas', 'ebd_alunos', 'ebd_licoes', 'ebd_escalas',
-                  'projetos_midia', 'solicitacoes', 'emails',
-                  'kids_criancas', 'kids_presencas', 'kids_ocorrencias'
-              ];
-              if (isMemberPastor) {
-                  memberWave2.push(
-                      'pastor_agenda', 'pastor_mensagens', 'pastor_esbocos',
-                      'pastor_atas', 'pastor_liturgias', 'visitantes', 'celulas_relatorios',
-                      'missoes_missionarios', 'missoes_agencias', 'missoes_colaboradores', 'missoes_agenda'
-                  );
-              }
-              if (isMemberTesoureiro) {
-                  memberWave2.push('fornecedores', 'centro_custo', 'orcamentos');
-              }
-              wave2Collections = Array.from(new Set(memberWave2));
-          } else {
-              // Onda 1 (Imediata): dados essenciais do Dashboard, Secretaria, Financeiro e Loja
-              wave1Collections = [
-                  'membros', 'congregacoes', 'departamentos', 'categorias',
-                  'financeiro', 'carnes', 'agenda', 'mural', 'tarefas', 'celulas',
-                  'loja_produtos', 'loja_pedidos', 'loja_movimentacoes', 'loja_transferencias'
-              ];
-              // Onda 2 (Segundo plano após 650ms): módulos pesados de retaguarda
-              wave2Collections = [
-                  'fornecedores', 'centro_custo', 'celulas_relatorios',
-                  'ebd_turmas', 'ebd_alunos', 'ebd_licoes', 'ebd_escalas',
-                  'missoes_missionarios', 'missoes_agencias', 'missoes_colaboradores', 'missoes_agenda',
-                  'projetos_midia', 'solicitacoes', 'auditoria_logs', 'visitantes', 'patrimonio', 'emails',
-                  'pastor_agenda', 'pastor_mensagens', 'pastor_esbocos', 'pastor_atas', 'pastor_liturgias',
-                  'support_chats', 'orcamentos', 'push_subscriptions', 'dispositivos_conectados',
-                  'kids_criancas', 'kids_presencas', 'kids_ocorrencias',
-                  'dp_colaboradores', 'dp_folhas',
-                  'frotas_veiculos', 'frotas_motoristas', 'frotas_despesas', 'frotas_multas',
-                  'secretaria_contatos', 'portal_acessos'
-              ];
-          }
-      }
-
-      let pendingUpdates: Record<string, { list: any[]; trashList: any[] }> = {};
-      let updateTimeout: any = null;
-      let wave2Timer: any = null;
-      let isDisposed = false;
-      const activeUnsubs: (() => void)[] = [];
-
-      const tenantTables = [
-          'membros', 'financeiro', 'carnes', 'celulas', 'agenda', 'tarefas',
-          'visitantes', 'patrimonio', 'ebd_turmas', 'ebd_escalas',
-          'kids_criancas', 'kids_presencas', 'kids_ocorrencias',
-          'frotas_veiculos', 'frotas_motoristas', 'frotas_despesas', 'frotas_multas'
-      ];
-
-      const attachCollectionListener = (key: string) => {
-          const colRef = collection(dbFirestore, 'artifacts', appId, 'public', 'data', key);
+      
+      const unsubs = collectionsToSync.map(key => {
+          let colRef = collection(dbFirestore, 'artifacts', appId, 'public', 'data', key);
           let q = query(colRef);
 
-          if (syncUserId && syncUserNivel !== 'master' && syncUserTipo !== 'membro') {
+          // SEGURANÇA E PERFORMANCE: Filtro no Servidor (Firestore)
+          // Aplica o filtro de filial apenas para Usuários Administrativos Restritos.
+          // O Portal do Membro bypassa este filtro para poder recuperar o histórico legado sem congregacao_id.
+          if (user && user.nivel !== 'master' && user.tipo !== 'membro') {
+              const myBranch = user.congregacao_id || 'sede';
+              const tenantTables = ['membros', 'financeiro', 'carnes', 'celulas', 'agenda', 'tarefas', 'visitantes', 'patrimonio', 'ebd_turmas', 'ebd_escalas', 'kids_criancas', 'kids_presencas', 'kids_ocorrencias', 'frotas_veiculos', 'frotas_motoristas', 'frotas_despesas', 'frotas_multas'];
+              
               if (tenantTables.includes(key)) {
-                  q = query(colRef, where('congregacao_id', '==', syncUserBranch));
+                  q = query(colRef, where('congregacao_id', '==', myBranch));
               }
           }
 
-          const unsub = onSnapshot(
+          return onSnapshot(
               q, 
               (qs) => {
-                  const list: any[] = [];
-                  const trashList: any[] = [];
-                  qs.forEach((docSnap) => {
-                      const data: any = { id: docSnap.id, ...docSnap.data() };
-                      if (!data.deleted) list.push(data);
-                      else trashList.push({ ...data, _collection_key: key });
-                  });
+                  const list = []; const trashList = [];
+                  qs.forEach((doc) => { const data: any = { id: doc.id, ...doc.data() }; if (!data.deleted) list.push(data); else trashList.push({ ...data, _collection_key: key }); });
                   
                   pendingUpdates[key] = { list, trashList };
 
+                  // Agrupamento de atualizações (Debounce) para evitar congelamento de ecrã inicial
                   if (updateTimeout) clearTimeout(updateTimeout);
                   updateTimeout = setTimeout(() => {
                       const capturedUpdates = { ...pendingUpdates };
                       pendingUpdates = {};
 
-                      setDbState((prev: any) => { 
+                      setDbState(prev => { 
                           const newState = { ...prev }; 
                           newState.trash = { ...newState.trash };
                           
@@ -10373,9 +10230,9 @@ export default function App() {
                               else if (k === 'ebd_licoes') stateKey = 'ebd.licoes'; 
                               else if (k === 'ebd_escalas') stateKey = 'ebd.escalas'; 
                               else if (k === 'missoes_missionarios') stateKey = 'missoes.missionarios'; 
-                              else if (k === 'missoes_agencias') stateKey = 'missoes.agencias'; 
-                              else if (k === 'missoes_colaboradores') stateKey = 'missoes.colaboradores'; 
-                              else if (k === 'missoes_agenda') stateKey = 'missoes.agenda'; 
+                              else if (k === 'missoes_agencias') stateKey = 'missoes.agencias';
+                              else if (k === 'missoes_colaboradores') stateKey = 'missoes.colaboradores';
+                              else if (k === 'missoes_agenda') stateKey = 'missoes.agenda';
                               else if (k === 'auditoria_logs') stateKey = 'auditoria';
                               
                               if (stateKey.includes('.')) { 
@@ -10474,34 +10331,22 @@ export default function App() {
                           return newState; 
                       });
                       setLoading(false);
-                  }, 120);
+                  }, 150);
               },
               (error) => {
                   console.warn(`[Firestore Sync] Coleção ${key} em modo local:`, error?.message || error);
                   setLoading(false);
               }
           );
-          activeUnsubs.push(unsub);
-      };
-
-      // Onda 1: conecta imediatamente
-      wave1Collections.forEach(attachCollectionListener);
-
-      // Onda 2: conecta após 650ms para não competir com a abertura imediata do painel
-      if (wave2Collections.length > 0) {
-          wave2Timer = setTimeout(() => {
-              if (isDisposed) return;
-              wave2Collections.forEach(attachCollectionListener);
-          }, 650);
-      }
+      });
 
       return () => {
-          isDisposed = true;
           if (updateTimeout) clearTimeout(updateTimeout);
-          if (wave2Timer) clearTimeout(wave2Timer);
-          activeUnsubs.forEach(unsub => unsub());
+          unsubConfig();
+          unsubMasterBranding();
+          unsubs.forEach(unsub => unsub());
       };
-  }, [authUser, syncUserId, syncUserTipo, syncUserNivel, syncUserBranch]);
+  }, [authUser, user]);
 
   // --- HEARTBEAT DE MONITORAMENTO DO PORTAL DE MEMBROS ---
   useEffect(() => {
