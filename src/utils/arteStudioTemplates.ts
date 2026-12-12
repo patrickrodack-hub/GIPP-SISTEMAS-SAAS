@@ -256,24 +256,225 @@ export const ARTE_SOLID_COLORS = [
   '#f8fafc', '#fef3c7',
 ];
 
-export const resolveArteTokens = (raw: string | undefined, igreja?: any): string => {
+export interface ChurchArteEvent {
+  id: string;
+  titulo: string;
+  data: string;
+  hora: string;
+  local: string;
+  descricao: string;
+}
+
+export interface ChurchArteProfile {
+  nomeIgreja: string;
+  nomeIgrejaUpper: string;
+  pastor: string;
+  vicePresidente: string;
+  secretario: string;
+  tesoureiro: string;
+  endereco: string;
+  cidadeUf: string;
+  telefone: string;
+  whatsapp: string;
+  email: string;
+  site: string;
+  instagram: string;
+  youtube: string;
+  facebook: string;
+  chavePix: string;
+  cnpj: string;
+  qrUrl: string;
+  contatoLinha: string;
+  rodapeInstitucional: string;
+  upcomingEvents: ChurchArteEvent[];
+  deptLeaders: Record<string, string>;
+}
+
+const normalizeWebsiteUrl = (site?: string): string => {
+  const s = safeText(site || '').trim();
+  if (!s) return '';
+  if (/^https?:\/\//i.test(s)) return s;
+  return `https://${s}`;
+};
+
+const formatInstagramHandle = (ig?: string): string => {
+  const raw = safeText(ig || '').trim();
   if (!raw) return '';
-  const nomeIgreja = safeText(igreja?.nome || 'ASSEMBLEIA DE DEUS');
-  const pastor = safeText(igreja?.pastor_presidente || igreja?.pastor || 'Pr. Presidente');
-  const cidade = safeText(igreja?.cidade || '');
-  const uf = safeText(igreja?.uf || igreja?.estado || '').toUpperCase();
-  const cidadeUf = [cidade, uf].filter(Boolean).join(' - ') || 'Templo Sede';
-  const endereco = safeText(
-    [igreja?.endereco, igreja?.bairro, cidadeUf].filter(Boolean).join(', ') || 'Templo Sede'
-  );
+  if (raw.startsWith('@')) return raw;
+  const cleaned = raw.replace(/^https?:\/\/(www\.)?instagram\.com\//i, '').replace(/\/.*$/, '').trim();
+  return cleaned ? `@${cleaned}` : '';
+};
+
+export const extractChurchArteProfile = (igreja?: any, fullDb?: any): ChurchArteProfile => {
+  const nomeIgreja = safeText(igreja?.nome || 'Assembleia de Deus').trim() || 'Assembleia de Deus';
+  const nomeIgrejaUpper = nomeIgreja.toUpperCase();
+  const pastorRaw = safeText(igreja?.pastor_presidente || igreja?.pastor || '').trim();
+  const pastor = pastorRaw || 'Pr. Presidente';
+  const vicePresidente = safeText(igreja?.vicePresidente1 || igreja?.vice_presidente || '').trim();
+  const secretario = safeText(igreja?.secretario1 || igreja?.secretario || '').trim();
+  const tesoureiro = safeText(igreja?.tesoureiro1 || igreja?.tesoureiro || '').trim();
+
+  const endBase = safeText(igreja?.endereco || '').trim();
+  const bairro = safeText(igreja?.bairro || '').trim();
+  const cidade = safeText(igreja?.cidade || '').trim();
+  const uf = safeText(igreja?.uf || igreja?.estado || '').trim().toUpperCase();
+  const cidadeUf = [cidade, uf].filter(Boolean).join(' - ');
+
+  const addrParts: string[] = [];
+  if (endBase) addrParts.push(endBase);
+  if (bairro && !endBase.toLowerCase().includes(bairro.toLowerCase())) addrParts.push(bairro);
+  if (cidadeUf && !endBase.toLowerCase().includes(cidade.toLowerCase())) addrParts.push(cidadeUf);
+  const endereco = addrParts.join(' • ') || 'Templo Sede';
+
+  const telefone = safeText(igreja?.telefone || igreja?.whatsapp || '').trim();
+  const whatsapp = safeText(igreja?.whatsapp || igreja?.telefone || '').trim();
+  const email = safeText(igreja?.email || '').trim();
+  const site = safeText(igreja?.site || '').trim();
+  const instagram = formatInstagramHandle(igreja?.instagram);
+  const youtube = safeText(igreja?.youtube || '').trim();
+  const facebook = safeText(igreja?.facebook || '').trim();
+  const chavePix = safeText(igreja?.chave_pix || '').trim();
+  const cnpj = safeText(igreja?.cnpj || '').trim();
+
+  const waDigits = whatsapp.replace(/\D/g, '');
+  const qrUrl =
+    normalizeWebsiteUrl(site) ||
+    (waDigits.length >= 10 ? `https://wa.me/55${waDigits}` : '') ||
+    (instagram ? `https://instagram.com/${instagram.replace(/^@/, '')}` : '') ||
+    chavePix ||
+    `https://gipp.org.br/${encodeURIComponent(nomeIgreja)}`;
+
+  const contactBits = [telefone, instagram, site].filter(Boolean);
+  const contatoLinha = contactBits.slice(0, 2).join(' • ');
+
+  const rodapeInstitucional = [nomeIgrejaUpper, endereco, contatoLinha]
+    .filter(Boolean)
+    .join(' • ');
+
+  // Extrai eventos reais da agenda da igreja logada
+  const rawAgenda: any[] = [
+    ...(Array.isArray(fullDb?.agenda) ? fullDb.agenda : []),
+    ...(Array.isArray(fullDb?.pastor_agenda) ? fullDb.pastor_agenda : []),
+  ];
+  const seenEv = new Set<string>();
+  const upcomingEvents: ChurchArteEvent[] = [];
+  for (const ev of rawAgenda) {
+    const titulo = safeText(ev?.titulo || ev?.nome || ev?.evento || '').trim();
+    if (!titulo) continue;
+    const key = `${titulo}-${ev?.data || ''}`;
+    if (seenEv.has(key)) continue;
+    seenEv.add(key);
+    upcomingEvents.push({
+      id: String(ev?.id || key),
+      titulo,
+      data: safeText(ev?.data || ev?.data_inicio || '').trim(),
+      hora: safeText(ev?.hora || ev?.horario || '').trim(),
+      local: safeText(ev?.local || ev?.endereco || endereco).trim(),
+      descricao: safeText(ev?.descricao || ev?.observacoes || '').trim(),
+    });
+  }
+  upcomingEvents.sort((a, b) => (a.data || '').localeCompare(b.data || ''));
+
+  // Extrai líderes reais de departamentos da igreja
+  const deptLeaders: Record<string, string> = {};
+  const rawDepts: any[] = Array.isArray(fullDb?.departamentos) ? fullDb.departamentos : [];
+  for (const d of rawDepts) {
+    const dName = safeText(d?.nome || d?.titulo || '').toLowerCase();
+    const leader = safeText(d?.lider || d?.coordenador || d?.responsavel || d?.diretor || '').trim();
+    if (!dName || !leader) continue;
+    if (dName.includes('jov') || dName.includes('umad') || dName.includes('mocidade')) deptLeaders.umad = leader;
+    if (dName.includes('mulher') || dName.includes('ufad') || dName.includes('irmã') || dName.includes('circulo') || dName.includes('círculo')) deptLeaders.ufad = leader;
+    if (dName.includes('miss') || dName.includes('semad')) deptLeaders.semad = leader;
+    if (dName.includes('kids') || dName.includes('infantil') || dName.includes('crian')) deptLeaders.kids = leader;
+    if (dName.includes('casal') || dName.includes('famíl') || dName.includes('famil')) deptLeaders.familia = leader;
+    if (dName.includes('adolesc') || dName.includes('uad')) deptLeaders.uad = leader;
+    if (dName.includes('ebd') || dName.includes('ensino')) deptLeaders.ebd = leader;
+  }
+
+  return {
+    nomeIgreja,
+    nomeIgrejaUpper,
+    pastor,
+    vicePresidente,
+    secretario,
+    tesoureiro,
+    endereco,
+    cidadeUf: cidadeUf || 'Templo Sede',
+    telefone,
+    whatsapp,
+    email,
+    site,
+    instagram,
+    youtube,
+    facebook,
+    chavePix,
+    cnpj,
+    qrUrl,
+    contatoLinha,
+    rodapeInstitucional,
+    upcomingEvents: upcomingEvents.slice(0, 12),
+    deptLeaders,
+  };
+};
+
+export const resolveArteTokens = (raw: string | undefined, igreja?: any, fullDb?: any): string => {
+  if (!raw) return '';
+  const p = extractChurchArteProfile(igreja, fullDb);
   const hoje = new Date().toLocaleDateString('pt-BR');
+  const ano = String(new Date().getFullYear());
 
   return raw
-    .replace(/\{\{IGREJA\}\}/g, nomeIgreja)
-    .replace(/\{\{PASTOR\}\}/g, pastor)
-    .replace(/\{\{ENDERECO\}\}/g, endereco)
-    .replace(/\{\{CIDADE_UF\}\}/g, cidadeUf)
-    .replace(/\{\{DATA_HOJE\}\}/g, hoje);
+    .replace(/\{\{IGREJA\}\}/g, p.nomeIgreja)
+    .replace(/\{\{PASTOR\}\}/g, p.pastor)
+    .replace(/\{\{VICE_PRESIDENTE\}\}/g, p.vicePresidente || p.pastor)
+    .replace(/\{\{SECRETARIO\}\}/g, p.secretario || 'Secretaria Oficial')
+    .replace(/\{\{TESOUREIRO\}\}/g, p.tesoureiro || 'Tesouraria')
+    .replace(/\{\{ENDERECO\}\}/g, p.endereco)
+    .replace(/\{\{CIDADE_UF\}\}/g, p.cidadeUf)
+    .replace(/\{\{TELEFONE\}\}/g, p.telefone || 'Consulte a Secretaria')
+    .replace(/\{\{WHATSAPP\}\}/g, p.whatsapp || p.telefone || 'Consulte a Secretaria')
+    .replace(/\{\{EMAIL\}\}/g, p.email || '')
+    .replace(/\{\{SITE\}\}/g, p.site || '')
+    .replace(/\{\{INSTAGRAM\}\}/g, p.instagram || '')
+    .replace(/\{\{YOUTUBE\}\}/g, p.youtube || '')
+    .replace(/\{\{PIX\}\}/g, p.chavePix || '')
+    .replace(/\{\{CNPJ\}\}/g, p.cnpj || '')
+    .replace(/\{\{DATA_HOJE\}\}/g, hoje)
+    .replace(/\{\{ANO\}\}/g, ano);
+};
+
+export const hydrateArteProjectWithChurchData = (
+  project: ArteProject,
+  igreja?: any,
+  fullDb?: any
+): ArteProject => {
+  const profile = extractChurchArteProfile(igreja, fullDb);
+  return {
+    ...project,
+    slides: project.slides.map((slide) => ({
+      ...slide,
+      elements: slide.elements.map((el) => {
+        if (el.type === 'text' && el.text) {
+          return { ...el, text: resolveArteTokens(el.text, igreja, fullDb) };
+        }
+        if (el.type === 'qr') {
+          const nextQr = el.qrValue ? resolveArteTokens(el.qrValue, igreja, fullDb) : profile.qrUrl;
+          return { ...el, qrValue: nextQr || profile.qrUrl };
+        }
+        if (el.type === 'table' && el.tableRows) {
+          return {
+            ...el,
+            tableRows: el.tableRows.map((row) => ({
+              col1: resolveArteTokens(row.col1, igreja, fullDb),
+              col2: resolveArteTokens(row.col2, igreja, fullDb),
+              col3: resolveArteTokens(row.col3, igreja, fullDb),
+            })),
+          };
+        }
+        return el;
+      }),
+    })),
+  };
 };
 
 // ============================================================================
@@ -326,12 +527,20 @@ export const createBlankArteProject = (options?: {
 // ============================================================================
 // CATÁLOGO OFICIAL DE MODELOS — CONGRESSOS E CONFERÊNCIAS DA ASSEMBLEIA DE DEUS
 // ============================================================================
-export const getOfficialArteTemplates = (igreja?: any): ArteProject[] => {
-  const nomeIgreja = safeText(igreja?.nome || 'ASSEMBLEIA DE DEUS').toUpperCase();
-  const pastor = safeText(igreja?.pastor_presidente || igreja?.pastor || 'Pr. Presidente');
-  const endereco = safeText(
-    [igreja?.endereco, igreja?.cidade].filter(Boolean).join(' • ') || 'Templo Sede'
-  );
+export const getOfficialArteTemplates = (igreja?: any, fullDb?: any): ArteProject[] => {
+  const profile = extractChurchArteProfile(igreja, fullDb);
+  const nomeIgreja = profile.nomeIgrejaUpper;
+  const pastor = profile.pastor;
+  const endereco = profile.endereco;
+  const contatoExtra = profile.contatoLinha ? ` • ${profile.contatoLinha}` : '';
+  const youtubeInfo = profile.youtube
+    ? `Transmissão ao vivo: ${profile.youtube}`
+    : profile.instagram
+    ? `Acompanhe também no Instagram: ${profile.instagram}`
+    : `Presidência: ${pastor}`;
+  const umadLider = profile.deptLeaders.umad ? `Coord.: ${profile.deptLeaders.umad} • ` : '';
+  const viceInfo = profile.vicePresidente || 'Preletor Convidado';
+  const secInfo = profile.secretario ? `Sec.: ${profile.secretario}` : 'Coordenação Geral';
 
   return [
     // ------------------------------------------------------------------------
@@ -491,13 +700,13 @@ export const getOfficialArteTemplates = (igreja?: any): ArteProject[] => {
               y: 76.5,
               w: 76,
               h: 6,
-              text: 'PRELETORES CONVIDADOS • GRANDE CORAL UMAD',
-              fontSize: 21,
+              text: `${umadLider}PRESIDÊNCIA: ${pastor.toUpperCase()} • GRANDE CORAL UMAD`,
+              fontSize: 20,
               fontFamily: 'Plus Jakarta Sans',
               fontWeight: 700,
               color: '#f8fafc',
               textAlign: 'center',
-              letterSpacing: 2,
+              letterSpacing: 1.5,
             },
             {
               id: 'txt_church',
@@ -505,15 +714,15 @@ export const getOfficialArteTemplates = (igreja?: any): ArteProject[] => {
               label: 'Rodapé Igreja',
               x: 50,
               y: 89.5,
-              w: 84,
-              h: 6,
-              text: `${nomeIgreja} • ${endereco}`,
-              fontSize: 21,
+              w: 88,
+              h: 7,
+              text: `${nomeIgreja} • ${endereco}${contatoExtra}`,
+              fontSize: 19,
               fontFamily: 'Plus Jakarta Sans',
               fontWeight: 700,
               color: '#fecaca',
               textAlign: 'center',
-              letterSpacing: 1.5,
+              letterSpacing: 1.2,
             },
           ],
         },
@@ -665,12 +874,13 @@ export const getOfficialArteTemplates = (igreja?: any): ArteProject[] => {
               y: 89,
               w: 88,
               h: 7,
-              text: `${nomeIgreja} • ${pastor}`,
-              fontSize: 22,
+              text: `${nomeIgreja} • ${pastor}\n${endereco}${contatoExtra}`,
+              fontSize: 19,
               fontFamily: 'Plus Jakarta Sans',
               fontWeight: 700,
               color: '#e9d5ff',
               textAlign: 'center',
+              lineHeight: 1.35,
             },
           ],
         },
@@ -834,7 +1044,7 @@ export const getOfficialArteTemplates = (igreja?: any): ArteProject[] => {
               y: 65,
               w: 19,
               h: 15.2,
-              qrValue: `https://gipp.org.br/missoes/${encodeURIComponent(nomeIgreja)}`,
+              qrValue: profile.qrUrl,
               bgColor: '#ffffff',
               borderRadius: 16,
             },
@@ -844,10 +1054,10 @@ export const getOfficialArteTemplates = (igreja?: any): ArteProject[] => {
               label: 'Endereço',
               x: 50,
               y: 86,
-              w: 86,
-              h: 6,
-              text: `${endereco}\nTransmissão ao vivo no YouTube da Igreja`,
-              fontSize: 22,
+              w: 88,
+              h: 7,
+              text: `${endereco}${contatoExtra}\n${youtubeInfo}`,
+              fontSize: 21,
               fontFamily: 'Plus Jakarta Sans',
               fontWeight: 600,
               color: '#d1fae5',
@@ -1018,8 +1228,8 @@ export const getOfficialArteTemplates = (igreja?: any): ArteProject[] => {
               tableRows: [
                 { col1: '08h30', col2: 'Abertura, Louvor e Devocional', col3: 'Mesa Diretora da Igreja' },
                 { col1: '09h30', col2: '1ª Plenária: Doutrina Pentecostal (CGADB)', col3: pastor },
-                { col1: '11h00', col2: '2ª Plenária: Ética e Liderança Cristã', col3: 'Preletor Convidado' },
-                { col1: '14h30', col2: 'Oficina de Secretaria, EBD e Discipulado', col3: 'Coordenação Geral' },
+                { col1: '11h00', col2: '2ª Plenária: Ética e Liderança Cristã', col3: viceInfo },
+                { col1: '14h30', col2: 'Oficina de Secretaria, EBD e Discipulado', col3: secInfo },
                 { col1: '19h00', col2: 'Grande Culto de Consagração e Encerramento', col3: 'Ministério & Coral' },
               ],
               tableHeaderBg: '#f59e0b',
@@ -1476,7 +1686,7 @@ export const getOfficialArteTemplates = (igreja?: any): ArteProject[] => {
               y: 47,
               w: 32,
               h: 25.6,
-              qrValue: `https://gipp.org.br/eventos/${encodeURIComponent(nomeIgreja)}`,
+              qrValue: profile.qrUrl,
               bgColor: '#ffffff',
               borderColor: '#fbbf24',
               borderWidth: 4,
@@ -1490,7 +1700,7 @@ export const getOfficialArteTemplates = (igreja?: any): ArteProject[] => {
               y: 65,
               w: 80,
               h: 5,
-              text: 'APONTE A CÂMERA PARA CONFIRMAR PRESENÇA',
+              text: 'APONTE A CÂMERA PARA MAIS INFORMAÇÕES',
               fontSize: 23,
               fontFamily: 'Plus Jakarta Sans',
               fontWeight: 800,
@@ -1504,10 +1714,10 @@ export const getOfficialArteTemplates = (igreja?: any): ArteProject[] => {
               label: 'Endereço',
               x: 50,
               y: 80,
-              w: 86,
-              h: 10,
-              text: `${nomeIgreja}\n${endereco}`,
-              fontSize: 27,
+              w: 88,
+              h: 12,
+              text: `${nomeIgreja}\n${endereco}${contatoExtra}\nPresidência: ${pastor}`,
+              fontSize: 24,
               fontFamily: 'Plus Jakarta Sans',
               fontWeight: 700,
               color: '#e2e8f0',
@@ -2070,8 +2280,8 @@ export const getOfficialArteTemplates = (igreja?: any): ArteProject[] => {
               y: 83,
               w: 86,
               h: 10,
-              text: `PRESIDÊNCIA: ${pastor.toUpperCase()}\n${endereco}\nENTRADA FRANCA — TRAGA SUA FAMÍLIA!`,
-              fontSize: 25,
+              text: `PRESIDÊNCIA: ${pastor.toUpperCase()}\n${endereco}${contatoExtra}\nENTRADA FRANCA — TRAGA SUA FAMÍLIA!`,
+              fontSize: 24,
               fontFamily: 'Plus Jakarta Sans',
               fontWeight: 700,
               color: '#e2e8f0',
@@ -2302,13 +2512,13 @@ export const getOfficialArteTemplates = (igreja?: any): ArteProject[] => {
               y: 82,
               w: 82,
               h: 7,
-              text: `TODAS AS QUINTAS-FEIRAS ÀS 19H30  •  ${nomeIgreja}`,
-              fontSize: 26,
+              text: `TODAS AS QUINTAS-FEIRAS ÀS 19H30  •  ${nomeIgreja}  •  ${pastor.toUpperCase()}`,
+              fontSize: 24,
               fontFamily: 'Plus Jakarta Sans',
               fontWeight: 800,
               color: '#94a3b8',
               textAlign: 'left',
-              letterSpacing: 3,
+              letterSpacing: 2.5,
             },
           ],
         },

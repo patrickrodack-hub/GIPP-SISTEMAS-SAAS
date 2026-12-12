@@ -17,11 +17,14 @@ import {
   ArrowUp,
   Bell,
   Bold,
+  Building2,
+  Calendar,
   Check,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
   Copy,
+  Database,
   Download,
   Eye,
   EyeOff,
@@ -46,6 +49,7 @@ import {
   Printer,
   QrCode,
   Redo2,
+  RefreshCw,
   Save,
   Search,
   Send,
@@ -81,9 +85,12 @@ import {
   ArteProject,
   ArteShapeKind,
   ArteSlide,
+  ChurchArteEvent,
   SlideTransitionKind,
   createBlankArteProject,
+  extractChurchArteProfile,
   getOfficialArteTemplates,
+  hydrateArteProjectWithChurchData,
   resolveArteTokens,
 } from '../utils/arteStudioTemplates';
 import {
@@ -212,13 +219,31 @@ export const ModuleRedeSocial: React.FC = () => {
     setPreviewOpen,
   } = useContext(ChurchContext);
 
-  const officialTemplates = useMemo(() => getOfficialArteTemplates(), []);
+  const churchProfile = useMemo(
+    () => extractChurchArteProfile(db?.igreja, db),
+    [db?.igreja, db?.departamentos, db?.agenda, db?.pastor_agenda]
+  );
 
-  // Projeto ativo + histórico Undo/Redo
+  const officialTemplates = useMemo(
+    () => getOfficialArteTemplates(db?.igreja, db),
+    [db?.igreja, db?.departamentos, db?.agenda, db?.pastor_agenda]
+  );
+
+  // Projeto ativo + histórico Undo/Redo (já pré-preenchido com os dados do banco da igreja logada)
   const [project, setProject] = useState<ArteProject>(() => deepClone(officialTemplates[0]));
   const [activeSlideIdx, setActiveSlideIdx] = useState<number>(0);
   const [history, setHistory] = useState<ArteProject[]>([]);
   const [future, setFuture] = useState<ArteProject[]>([]);
+  const hasUserEditedRef = useRef<boolean>(false);
+
+  // Sincroniza automaticamente o modelo inicial quando os dados reais da igreja chegam do Firestore
+  useEffect(() => {
+    if (hasUserEditedRef.current) return;
+    const match = officialTemplates.find((t) => t.id === project.id);
+    if (match) {
+      setProject(deepClone(match));
+    }
+  }, [officialTemplates]);
 
   // Galeria de modelos salvos pelo usuário
   const [savedGallery, setSavedGallery] = useState<ArteProject[]>(() => {
@@ -366,6 +391,7 @@ export const ModuleRedeSocial: React.FC = () => {
 
   // Helpers de estado + histórico
   const commitProjectChange = useCallback((updater: (prev: ArteProject) => ArteProject) => {
+    hasUserEditedRef.current = true;
     setProject((prev) => {
       const next = updater(prev);
       setHistory((h) => [...h.slice(-(MAX_HISTORY - 1)), deepClone(prev)]);
@@ -375,6 +401,7 @@ export const ModuleRedeSocial: React.FC = () => {
   }, []);
 
   const updateProjectSilently = useCallback((updater: (prev: ArteProject) => ArteProject) => {
+    hasUserEditedRef.current = true;
     setProject((prev) => updater(prev));
   }, []);
 
@@ -829,12 +856,53 @@ export const ModuleRedeSocial: React.FC = () => {
   };
 
   const handleLoadTemplate = (tpl: ArteProject) => {
-    commitProjectChange(() => deepClone(tpl));
+    const hydrated = hydrateArteProjectWithChurchData(deepClone(tpl), db?.igreja, db);
+    commitProjectChange(() => hydrated);
+    hasUserEditedRef.current = false;
     setActiveSlideIdx(0);
     setSelectedId(null);
     setEditingTextId(null);
     setZoomMode('fit');
-    addToast(`Modelo "${tpl.name}" carregado no Estúdio.`, 'success');
+    addToast(`Modelo "${tpl.name}" carregado com os dados de ${churchProfile.nomeIgreja}.`, 'success');
+  };
+
+  const handleSyncChurchData = () => {
+    const officialMatch = officialTemplates.find((t) => t.id === project.id);
+    if (officialMatch) {
+      commitProjectChange(() => deepClone(officialMatch));
+      addToast(`Modelo atualizado com os dados oficiais de ${churchProfile.nomeIgreja}.`, 'success');
+    } else {
+      commitProjectChange((prev) => hydrateArteProjectWithChurchData(prev, db?.igreja, db));
+      addToast(`Campos dinâmicos sincronizados com o banco de ${churchProfile.nomeIgreja}.`, 'success');
+    }
+  };
+
+  const handleApplyAgendaEvent = (ev: ChurchArteEvent) => {
+    const dataFormatada = ev.data
+      ? ev.data.includes('-')
+        ? ev.data.split('-').reverse().join('/')
+        : ev.data
+      : '';
+    const faixaHorario = [dataFormatada, ev.hora ? `ÀS ${ev.hora}` : '', ev.local]
+      .filter(Boolean)
+      .join(' • ')
+      .toUpperCase();
+
+    updateActiveSlide((slide) => {
+      const nextElements = slide.elements.map((el) => {
+        if (el.type !== 'text') return el;
+        const lbl = (el.label || '').toLowerCase();
+        if (lbl.includes('título') || lbl.includes('titulo') || lbl.includes('hero')) {
+          return { ...el, text: ev.titulo.toUpperCase() };
+        }
+        if (lbl.includes('data') || lbl.includes('horário') || lbl.includes('horario')) {
+          return { ...el, text: faixaHorario || el.text };
+        }
+        return el;
+      });
+      return { ...slide, elements: nextElements };
+    }, true);
+    addToast(`Evento "${ev.titulo}" importado da Agenda da Igreja!`, 'success');
   };
 
   const handleCreateBlankProject = (e: React.FormEvent) => {
@@ -1560,6 +1628,31 @@ export const ModuleRedeSocial: React.FC = () => {
                     </button>
                   </div>
 
+                  {/* Card de Sincronização com o Banco da Igreja Logada */}
+                  <div className={`p-2.5 rounded-lg border space-y-1.5 ${ui.card}`}>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-sky-400 flex items-center gap-1">
+                        <Database className="w-3 h-3" />
+                        Banco da Igreja Ativo
+                      </span>
+                      <button
+                        type="button"
+                        onClick={handleSyncChurchData}
+                        className="text-[10px] font-bold text-emerald-400 hover:text-emerald-300 flex items-center gap-1"
+                        title="Puxar novamente os dados cadastrais da igreja logada"
+                      >
+                        <RefreshCw className="w-3 h-3" />
+                        Sincronizar
+                      </button>
+                    </div>
+                    <div className="text-xs font-bold truncate" title={churchProfile.nomeIgreja}>
+                      {churchProfile.nomeIgreja}
+                    </div>
+                    <div className={`text-[10px] truncate ${ui.muted}`}>
+                      {churchProfile.pastor} • {churchProfile.cidadeUf}
+                    </div>
+                  </div>
+
                   {/* Busca */}
                   <div className="relative">
                     <Search className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400" />
@@ -1897,7 +1990,7 @@ export const ModuleRedeSocial: React.FC = () => {
                         y: 92,
                         w: 88,
                         h: 8,
-                        text: '{{IGREJA}} • {{ENDERECO}} • Pr. {{PASTOR}}',
+                        text: `${churchProfile.nomeIgrejaUpper} • ${churchProfile.endereco} • ${churchProfile.pastor}`,
                         fontSize: Math.round(Math.min(project.width, project.height) * 0.021),
                         fontFamily: 'Plus Jakarta Sans',
                         fontWeight: 700,
@@ -1907,9 +2000,93 @@ export const ModuleRedeSocial: React.FC = () => {
                     }
                     className={`w-full py-2.5 px-3 rounded-lg border text-left ${ui.card}`}
                   >
-                    <div className="text-xs font-bold">Assinatura Automática da Igreja</div>
-                    <div className={`text-[10px] ${ui.muted}`}>Preenche nome, endereço e pastor automaticamente</div>
+                    <div className="text-xs font-bold">Assinatura Completa da Igreja</div>
+                    <div className={`text-[10px] truncate ${ui.muted}`}>
+                      {churchProfile.nomeIgreja} • {churchProfile.pastor}
+                    </div>
                   </button>
+
+                  {/* Blocos Puxados Direto do Banco da Igreja Logada */}
+                  <div className="pt-3 border-t border-slate-700/30 space-y-1.5">
+                    <div className="text-[11px] font-bold uppercase tracking-wider text-sky-400 flex items-center gap-1.5">
+                      <Building2 className="w-3.5 h-3.5" />
+                      Dados do Banco da Igreja
+                    </div>
+                    {[
+                      { label: 'Nome da Igreja', value: churchProfile.nomeIgrejaUpper },
+                      { label: 'Pastor Presidente', value: `Presidência: ${churchProfile.pastor}` },
+                      ...(churchProfile.vicePresidente
+                        ? [{ label: 'Vice-Presidente', value: `Vice-Presidência: ${churchProfile.vicePresidente}` }]
+                        : []),
+                      { label: 'Endereço Completo', value: churchProfile.endereco },
+                      ...(churchProfile.telefone
+                        ? [{ label: 'Telefone / WhatsApp', value: `Informações: ${churchProfile.telefone}` }]
+                        : []),
+                      ...(churchProfile.instagram
+                        ? [{ label: 'Instagram Oficial', value: `Instagram: ${churchProfile.instagram}` }]
+                        : []),
+                      ...(churchProfile.site
+                        ? [{ label: 'Site da Igreja', value: churchProfile.site }]
+                        : []),
+                      ...(churchProfile.chavePix
+                        ? [{ label: 'Chave Pix / Ofertas', value: `Chave Pix: ${churchProfile.chavePix}` }]
+                        : []),
+                    ].map((field) => (
+                      <button
+                        key={field.label}
+                        type="button"
+                        onClick={() =>
+                          addElementToSlide({
+                            type: 'text',
+                            label: field.label,
+                            x: 50,
+                            y: 84,
+                            w: 84,
+                            h: 7,
+                            text: field.value,
+                            fontSize: Math.round(Math.min(project.width, project.height) * 0.024),
+                            fontFamily: 'Plus Jakarta Sans',
+                            fontWeight: 700,
+                            color: '#ffffff',
+                            textAlign: 'center',
+                            textShadow: true,
+                          })
+                        }
+                        className={`w-full px-2.5 py-2 rounded-lg border text-left transition-colors ${ui.card}`}
+                      >
+                        <div className="text-[10px] font-bold uppercase text-sky-400">{field.label}</div>
+                        <div className="text-xs font-semibold truncate">{field.value}</div>
+                      </button>
+                    ))}
+                  </div>
+
+                  {/* Puxar Eventos Reais da Agenda da Igreja */}
+                  {churchProfile.upcomingEvents.length > 0 && (
+                    <div className="pt-3 border-t border-slate-700/30 space-y-1.5">
+                      <div className="text-[11px] font-bold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
+                        <Calendar className="w-3.5 h-3.5" />
+                        Puxar da Agenda ({churchProfile.upcomingEvents.length})
+                      </div>
+                      <p className={`text-[10px] leading-snug ${ui.muted}`}>
+                        Clique em um evento cadastrado para preencher título e data na arte atual.
+                      </p>
+                      <div className="space-y-1.5">
+                        {churchProfile.upcomingEvents.slice(0, 6).map((ev) => (
+                          <button
+                            key={ev.id}
+                            type="button"
+                            onClick={() => handleApplyAgendaEvent(ev)}
+                            className={`w-full px-2.5 py-2 rounded-lg border text-left transition-colors ${ui.card}`}
+                          >
+                            <div className="text-xs font-bold truncate">{ev.titulo}</div>
+                            <div className={`text-[10px] truncate ${ui.muted}`}>
+                              {[ev.data, ev.hora, ev.local].filter(Boolean).join(' • ')}
+                            </div>
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
                 </div>
               )}
 
@@ -1965,7 +2142,7 @@ export const ModuleRedeSocial: React.FC = () => {
                             y: 82,
                             w: 18,
                             h: 18,
-                            qrValue: db?.igreja?.site || 'https://assembleiadedeus.org.br',
+                            qrValue: churchProfile.qrUrl,
                             bgColor: '#ffffff',
                             borderRadius: 12,
                             shadow: true,
@@ -2891,17 +3068,28 @@ export const ModuleRedeSocial: React.FC = () => {
                         onChange={(e) => updateElement(selectedEl.id, { text: e.target.value }, false)}
                         className={`w-full mt-1 px-2.5 py-1.5 rounded-lg border text-xs resize-y ${ui.input}`}
                       />
-                      <div className="flex flex-wrap gap-1 mt-1">
-                        {['{{IGREJA}}', '{{PASTOR}}', '{{ENDERECO}}'].map((tok) => (
+                      <div className="flex flex-wrap gap-1 mt-1.5">
+                        {[
+                          { lbl: '+Igreja', val: churchProfile.nomeIgreja },
+                          { lbl: '+Pastor', val: churchProfile.pastor },
+                          { lbl: '+Endereço', val: churchProfile.endereco },
+                          ...(churchProfile.telefone ? [{ lbl: '+Fone', val: churchProfile.telefone }] : []),
+                          ...(churchProfile.instagram ? [{ lbl: '+Instagram', val: churchProfile.instagram }] : []),
+                          ...(churchProfile.site ? [{ lbl: '+Site', val: churchProfile.site }] : []),
+                          ...(churchProfile.chavePix ? [{ lbl: '+Pix', val: churchProfile.chavePix }] : []),
+                        ].map((item) => (
                           <button
-                            key={tok}
+                            key={item.lbl}
                             type="button"
+                            title={`Inserir: ${item.val}`}
                             onClick={() =>
-                              updateElement(selectedEl.id, { text: `${selectedEl.text || ''} ${tok}`.trim() })
+                              updateElement(selectedEl.id, {
+                                text: `${selectedEl.text || ''} ${item.val}`.trim(),
+                              })
                             }
-                            className="px-1.5 py-0.5 rounded bg-sky-600/20 text-sky-400 text-[10px] font-mono hover:bg-sky-600/30"
+                            className="px-1.5 py-0.5 rounded bg-sky-600/20 text-sky-400 text-[10px] font-semibold hover:bg-sky-600/30"
                           >
-                            +{tok}
+                            {item.lbl}
                           </button>
                         ))}
                       </div>

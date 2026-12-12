@@ -144,7 +144,7 @@ const ModuleCarteirinha: React.FC = () => {
 
   const officialTemplates = useMemo(
     () => getOfficialCarteirinhaTemplates(db?.igreja),
-    [db?.igreja?.cor_tema, db?.igreja?.nome]
+    [db?.igreja]
   );
 
   // Estado principal do documento (Frente + Verso CR80)
