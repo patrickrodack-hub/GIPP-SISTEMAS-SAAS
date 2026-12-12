@@ -2,6 +2,11 @@ import React from 'react';
 import { safeText } from '../../utils/appFormatters';
 import { formatBRL, formatDateBR, formatDataExtensoBR, QrCodeImg } from './printConfig';
 import { SeloOficialGipp } from './SeloOficialGipp';
+import { PrintableCR80CardPair } from '../CarteirinhaCardRenderer';
+import {
+  hasSavedCustomDefaultTemplate,
+  normalizeCarteirinhaTemplate,
+} from '../../utils/carteirinhaTemplates';
 
 interface CertTheme {
   accent: string;
@@ -781,146 +786,87 @@ export const PrintCardView: React.FC<{ mode: string; data: any }> = ({ mode, dat
   const igreja = data?.igreja || {};
 
   if (mode === 'carteirinha_custom') {
-    const layout = igreja?.carteirinha_custom || {};
-    const membros: any[] = Array.isArray(data?.membros) ? data.membros : data?.membro ? [data.membro] : [];
-    const isVert = layout.orientation === 'vertical';
-    const cardW = isVert ? 240 : 350;
-    const cardH = isVert ? 360 : 220;
-
-    const resolveFieldText = (f: any, m: any) => {
-      switch (f.id) {
-        case 'igreja':
-          return safeText(igreja?.nome || f.label);
-        case 'nome':
-          return safeText(m?.nome || 'Membro');
-        case 'cargo':
-          return safeText(m?.cargo || 'Membro');
-        case 'cpf':
-          return m?.cpf ? `CPF: ${safeText(m.cpf)}` : 'CPF: —';
-        case 'registro':
-          return `REG: ${safeText(m?.numero_registro || m?.id?.slice(-6)?.toUpperCase() || '0001')}`;
-        case 'batismo':
-          return `Batismo: ${formatDateBR(m?.data_batismo)}`;
-        default:
-          return safeText(f.content || f.label || '');
-      }
-    };
+    const template = normalizeCarteirinhaTemplate(igreja?.carteirinha_custom, igreja);
+    const membros: any[] = Array.isArray(data?.membros)
+      ? data.membros
+      : data?.membro
+        ? [data.membro]
+        : [];
 
     return (
       <div className="bg-white p-6">
-        <div className="mb-4 pb-2 border-b border-slate-200 flex items-center justify-between text-xs text-slate-600">
-          <strong className="uppercase text-slate-900">Lote de Carteirinhas Personalizadas — Estúdio GIPP</strong>
-          <span>Total: {membros.length} cartão(ões) • Recorte nas bordas externas</span>
+        <div className="mb-5 pb-2 border-b border-slate-300 flex items-center justify-between text-xs text-slate-600">
+          <strong className="uppercase text-slate-900">
+            {safeText(template.name || 'Carteirinha Oficial')} — Motor de Impressão GIPP (CR80 · 85,6 × 53,98 mm)
+          </strong>
+          <span>
+            {membros.length} credencial(is) • Frente e Verso em medida padrão de cartão de crédito
+          </span>
         </div>
-        <div className="flex flex-wrap gap-5 justify-center">
+        <div className="space-y-4">
           {membros.map((m, idx) => (
-            <div
+            <PrintableCR80CardPair
               key={m.id || idx}
-              className="relative rounded-xl overflow-hidden border border-dashed border-slate-400 avoid-break shadow-sm"
-              style={{
-                width: `${cardW}px`,
-                height: `${cardH}px`,
-                backgroundColor: layout.bgColor || '#1e3a8a',
-                backgroundImage: layout.bgImage ? `url(${layout.bgImage})` : undefined,
-                backgroundSize: 'cover',
-                backgroundPosition: 'center',
-              }}
-            >
-              {(layout.fields || [])
-                .filter((f: any) => f.visible !== false)
-                .map((f: any) => {
-                  const style: React.CSSProperties = {
-                    position: 'absolute',
-                    left: `${f.x ?? 50}%`,
-                    top: `${f.y ?? 50}%`,
-                    transform: `translate(-50%, -50%)${f.rotation ? ` rotate(${f.rotation}deg)` : ''}`,
-                  };
-
-                  if (f.type === 'image') {
-                    return (
-                      <div
-                        key={f.id}
-                        style={{
-                          ...style,
-                          width: `${((f.w || 18) / 100) * cardW}px`,
-                          height: `${((f.h || 24) / 100) * cardH}px`,
-                        }}
-                        className="rounded-md overflow-hidden border border-white/60 bg-slate-200 flex items-center justify-center"
-                      >
-                        {m?.foto ? (
-                          <img src={m.foto} alt="" crossOrigin="anonymous" className="w-full h-full object-cover" />
-                        ) : (
-                          <span className="text-[8px] font-bold text-slate-500">FOTO</span>
-                        )}
-                      </div>
-                    );
-                  }
-
-                  if (f.type === 'qr') {
-                    const qSize = Math.max(36, Math.round(((f.w || 14) / 100) * cardW));
-                    return (
-                      <div key={f.id} style={style} className="bg-white p-0.5 rounded">
-                        <QrCodeImg value={`GIPP-CARD|${safeText(m?.id)}|${safeText(m?.nome)}`} size={qSize} />
-                      </div>
-                    );
-                  }
-
-                  if (f.type === 'sticker') {
-                    return (
-                      <span key={f.id} style={{ ...style, fontSize: `${f.size || 28}px`, color: f.color || '#ffd700' }}>
-                        {f.content || '✦'}
-                      </span>
-                    );
-                  }
-
-                  return (
-                    <div
-                      key={f.id}
-                      style={{
-                        ...style,
-                        color: f.color || '#ffffff',
-                        fontSize: `${Math.max(8, Math.round((f.size || 12) * 0.78))}px`,
-                        fontWeight: f.bold ? 800 : 500,
-                        fontFamily: f.fontFamily || 'Plus Jakarta Sans, sans-serif',
-                        textAlign: (f.alignment as any) || 'center',
-                        whiteSpace: 'nowrap',
-                      }}
-                    >
-                      {resolveFieldText(f, m)}
-                    </div>
-                  );
-                })}
-            </div>
+              template={template}
+              membro={m}
+              igreja={igreja}
+            />
           ))}
         </div>
       </div>
     );
   }
 
+  const useSavedDefault = hasSavedCustomDefaultTemplate(igreja);
+  const savedDefaultTemplate = useSavedDefault
+    ? normalizeCarteirinhaTemplate(igreja?.carteirinha_custom, igreja)
+    : null;
+
   if (mode === 'credenciais_lote') {
     const membros: any[] = Array.isArray(data?.membros) ? data.membros : [];
     return (
       <div className="bg-white p-6">
         <div className="mb-4 pb-2 border-b border-slate-300 flex items-center justify-between text-xs text-slate-600">
-          <strong className="uppercase text-slate-900">Emissão em Lote de Credenciais Eclesiásticas • GIPP</strong>
+          <strong className="uppercase text-slate-900">
+            Emissão em Lote de Credenciais Eclesiásticas • GIPP (CR80 · 85,6 × 53,98 mm)
+          </strong>
           <span>{membros.length} credencial(is) — Frente e Verso prontos para recorte</span>
         </div>
-        {membros.map((m, idx) => (
-          <SingleMemberCardPair key={m.id || idx} membro={m} igreja={igreja} />
-        ))}
+        {membros.map((m, idx) =>
+          savedDefaultTemplate ? (
+            <PrintableCR80CardPair
+              key={m.id || idx}
+              template={savedDefaultTemplate}
+              membro={m}
+              igreja={igreja}
+            />
+          ) : (
+            <SingleMemberCardPair key={m.id || idx} membro={m} igreja={igreja} />
+          )
+        )}
       </div>
     );
   }
 
-  // Single carteirinha
+  // Single carteirinha (ex: botão Carteirinha no Cadastro de Membros)
   const membro = data?.membro || {};
   return (
     <div className="bg-white p-8">
       <div className="mb-6 pb-2 border-b border-slate-300 flex items-center justify-between text-xs text-slate-600">
-        <strong className="uppercase text-slate-900">Carteirinha Oficial de Membro — Motor de Impressão GIPP</strong>
+        <strong className="uppercase text-slate-900">
+          Carteirinha Oficial de Membro — Motor de Impressão GIPP (85,6 × 53,98 mm)
+        </strong>
         <span>Recorte nas bordas e dobre ao centro para plastificação</span>
       </div>
-      <SingleMemberCardPair membro={membro} igreja={igreja} />
+      {savedDefaultTemplate ? (
+        <PrintableCR80CardPair
+          template={savedDefaultTemplate}
+          membro={membro}
+          igreja={igreja}
+        />
+      ) : (
+        <SingleMemberCardPair membro={membro} igreja={igreja} />
+      )}
     </div>
   );
 };

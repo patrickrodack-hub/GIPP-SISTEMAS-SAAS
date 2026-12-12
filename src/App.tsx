@@ -9690,13 +9690,14 @@ export default function App() {
   useEffect(() => {
       if (printMode) {
           const modeStr = typeof printMode === 'string' ? printMode : '';
-          const isLnd = (modeStr.startsWith('cert_') || modeStr === 'carne_print' || modeStr === 'carteirinha' || modeStr === 'carteirinha_custom' || modeStr === 'credenciais_lote');
+          const isArteLnd = modeStr === 'arte_studio' && Number(printData?.project?.width || 0) > Number(printData?.project?.height || 0);
+          const isLnd = isArteLnd || (modeStr.startsWith('cert_') || modeStr === 'carne_print' || modeStr === 'carteirinha' || modeStr === 'carteirinha_custom' || modeStr === 'credenciais_lote');
           setPrintOrientation(isLnd ? 'landscape' : 'portrait');
           setPrintPalette('cinza');
           setPrintMarginType('abnt');
           setPrintContentScale(100);
       }
-  }, [printMode]);
+  }, [printMode, printData]);
 
   // NOVO: Forçar o idioma para Português do Brasil e evitar traduções automáticas do navegador
   useEffect(() => {
@@ -12093,7 +12094,7 @@ export default function App() {
             />
         )}
         <input type="file" ref={fileInputRef} className="hidden" accept=".json" onChange={handleFileSelect} />
-        <div className={`print-area ${printOrientation === 'landscape' ? 'print-landscape' : 'print-portrait'} ${(typeof printMode === 'string' && (printMode.startsWith('cert_') || printMode === 'carteirinha' || printMode === 'carteirinha_custom' || printMode === 'credenciais_lote' || printMode === 'carne_print')) || printPalette !== 'cinza' ? 'cert-colorized' : ''}`}>
+        <div className={`print-area ${printOrientation === 'landscape' ? 'print-landscape' : 'print-portrait'} ${(typeof printMode === 'string' && (printMode.startsWith('cert_') || printMode === 'carteirinha' || printMode === 'carteirinha_custom' || printMode === 'credenciais_lote' || printMode === 'carne_print' || printMode === 'arte_studio')) || printPalette !== 'cinza' ? 'cert-colorized' : ''}`}>
             {printMode && <PrintSystem mode={printMode} data={printData} palette={printPalette} marginType={printMarginType} contentScale={printContentScale} orientation={printOrientation} />}
         </div>
         <div className={`screen-content ${user?.tipo === 'membro' ? 'h-[100dvh] overflow-hidden pb-0' : 'pb-16 md:pb-0'}`}>

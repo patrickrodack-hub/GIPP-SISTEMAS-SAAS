@@ -38,6 +38,7 @@ import {
   SeloVisibilityContext,
   usePrintSealOverride,
 } from './print/SeloOficialGipp';
+import { PrintableArteStudioView } from './ArteStudioRenderer';
 
 // Modos que já incluem o Selo Oficial GIPP embutido nativamente no layout
 const NATIVE_SEAL_MODES = new Set([
@@ -88,6 +89,7 @@ const MODE_LABELS: Record<string, string> = {
   carteirinha_custom: 'Lote de Carteirinhas Personalizadas',
   credenciais_lote: 'Credenciais Eclesiásticas em Lote',
   carne_print: 'Carnê Oficial de Contribuição',
+  arte_studio: 'Arte & Apresentação — Estúdio de Artes GIPP',
   rel_fluxo: 'Relatório de Fluxo de Caixa',
   rel_ebd: 'Relatório Geral da EBD',
   rel_missoes: 'Relatório Consolidado de Missões',
@@ -226,6 +228,23 @@ export const PrintSystem: React.FC<{
           <PrintCertificateView mode={modeStr} data={data} />
         </div>
       </SeloVisibilityContext.Provider>
+    );
+  }
+
+  // Estúdio de Artes GIPP — Impressão colorida de artes e slides em A4
+  if (modeStr === 'arte_studio') {
+    const arteW = orientation === 'landscape' ? A4_LANDSCAPE_PX : A4_PORTRAIT_PX;
+    return (
+      <div
+        className="bg-white text-slate-900 print-block"
+        style={{
+          width: `${arteW}px`,
+          transform: scaleFactor !== 1 ? `scale(${scaleFactor})` : undefined,
+          transformOrigin: 'top left',
+        }}
+      >
+        <PrintableArteStudioView data={data} orientation={orientation} />
+      </div>
     );
   }
 
@@ -385,7 +404,8 @@ export const DocumentPreviewModal: React.FC<{
     modeStr === 'carteirinha' ||
     modeStr === 'carteirinha_custom' ||
     modeStr === 'credenciais_lote' ||
-    modeStr === 'carne_print';
+    modeStr === 'carne_print' ||
+    modeStr === 'arte_studio';
   const hasNativeSeal = isCert || NATIVE_SEAL_MODES.has(modeStr);
   const defaultSealEnabled =
     typeof data?.incluirSelo === 'boolean' ? data.incluirSelo : hasNativeSeal;
