@@ -1091,3 +1091,10 @@ body.theme-dark tbody tr.gipp-double-celebration-row:hover,
 .gipp-page-curl-corner:hover {
   transform: translate(-3px, -3px);
 }
+
+/* Máscara visual para o campo de senha administrativa (evita salvar/autocompletar no navegador) */
+.gipp-admin-secret-input:not(:placeholder-shown) {
+  -webkit-text-security: disc;
+  text-security: disc;
+}
+

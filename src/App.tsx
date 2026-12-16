@@ -9380,9 +9380,37 @@ export default function App() {
   const [printOrientation, setPrintOrientation] = useState<'portrait' | 'landscape'>('portrait');
   const [printContentScale, setPrintContentScale] = useState<number>(100);
   const [loginData, setLoginData] = useState({ user: '', pass: '' });
+  const [adminFieldsUnlocked, setAdminFieldsUnlocked] = useState(false);
+  const [adminLoginFormNonce, setAdminLoginFormNonce] = useState(() => Math.random().toString(36).slice(2, 10));
+  const supportsAdminTextSecurity =
+    typeof window !== 'undefined' &&
+    typeof CSS !== 'undefined' &&
+    typeof CSS.supports === 'function' &&
+    (CSS.supports('-webkit-text-security', 'disc') || CSS.supports('text-security', 'disc'));
   const [isFirstAccess, setIsFirstAccess] = useState(false);
   const [firstAccessData, setFirstAccessData] = useState({ nome: '', data_nascimento: '', senha: '', confirmar: '' });
   const [firstAccessSuccessData, setFirstAccessSuccessData] = useState(null);
+
+  // Garante que os campos de usuário e senha do módulo administrativo sejam sempre limpos ao entrar no sistema
+  useEffect(() => {
+    if (!user && loginMode === 'admin') {
+      setLoginData({ user: '', pass: '' });
+      setAdminFieldsUnlocked(false);
+      setAdminLoginFormNonce(Math.random().toString(36).slice(2, 10));
+    }
+  }, [user, loginMode]);
+
+  useEffect(() => {
+    const handlePageShow = () => {
+      if (!user && loginMode === 'admin') {
+        setLoginData({ user: '', pass: '' });
+        setAdminFieldsUnlocked(false);
+        setAdminLoginFormNonce(Math.random().toString(36).slice(2, 10));
+      }
+    };
+    window.addEventListener('pageshow', handlePageShow);
+    return () => window.removeEventListener('pageshow', handlePageShow);
+  }, [user, loginMode]);
   const [backupState, setBackupState] = useState({ isOpen: false, mode: 'export', stage: 'initial', progress: 0, stats: null, fileData: null });
   const fileInputRef = useRef(null);
   const [installPrompt, setInstallPrompt] = useState(null); // NOVO ESTADO PARA INSTALAÇÃO
@@ -10623,6 +10651,7 @@ export default function App() {
                       tipo: 'membro',
                       portal_permissoes: allowedModules
                   });
+                  setLoginData({ user: '', pass: '' });
                   if (db.igreja?.member_auto_login) {
                       localStorage.setItem('gipp_auto_login_member_id', foundMember.id);
                   }
@@ -10639,6 +10668,8 @@ export default function App() {
       }
 
       if (u.toUpperCase() === 'PATRICK PESSOA' && p === '190996') { 
+          setLoginData({ user: '', pass: '' });
+          setAdminFieldsUnlocked(false);
           setUser({ id: 'dev', nome: "PATRICK PESSOA", nivel: 'master', permissoes: [] }); 
           setView('dashboard'); 
           setIsSystemBooting(true);
@@ -10646,6 +10677,8 @@ export default function App() {
           return; 
       }
       if (u.toLowerCase().trim() === 'mary' && p === '2007') {
+          setLoginData({ user: '', pass: '' });
+          setAdminFieldsUnlocked(false);
           setUser({ id: 'usr-mary', nome: "Mary", usuario: "Mary", senha: "2007", nivel: "virtual_assistant", permissoes: [] });
           setView('suporte_dev');
           setIsSystemBooting(true);
@@ -10658,12 +10691,16 @@ export default function App() {
               addToast("Erro: Esta conta de operador está bloqueada pela administração do GIPP!", 'error');
               return;
           }
+          setLoginData({ user: '', pass: '' });
+          setAdminFieldsUnlocked(false);
           setUser(found); 
           setView('dashboard'); 
           setIsSystemBooting(true);
           addToast(`Olá, ${found.nome}!`, 'success'); 
       } 
       else if (db.usuarios.length === 0 && u === 'ADM' && p === '123') { 
+          setLoginData({ user: '', pass: '' });
+          setAdminFieldsUnlocked(false);
           setUser(MOCK_DB.usuarios[0]); 
           setView('dashboard'); 
           setIsSystemBooting(true);
@@ -10701,6 +10738,8 @@ export default function App() {
       auth.signOut();
       setUser(null);
       setLoginData({ user: '', pass: '' }); 
+      setAdminFieldsUnlocked(false);
+      setAdminLoginFormNonce(Math.random().toString(36).slice(2, 10));
       setFirstAccessData({ nome: '', data_nascimento: '', senha: '', confirmar: '' });
       setIsFirstAccess(false);
       setFirstAccessSuccessData(null);
@@ -11856,14 +11895,14 @@ export default function App() {
                     {/* MODIFICADO: Oculta a barra de abas se for um dispositivo móvel */}
                     {!isMobileDevice && (
                         <div className="flex bg-slate-100 p-1 rounded-2xl mb-4 xl:mb-6">
-                            <button type="button" onClick={() => { setLoginMode('admin'); setIsFirstAccess(false); }} className={`flex-1 py-2.5 xl:py-3 text-xs xl:text-sm font-bold rounded-xl transition-all cursor-pointer ${loginMode === 'admin' ? 'bg-white text-indigo-600 shadow-sm' : 'text-slate-500 hover:text-slate-700'}`}>Administração</button>
-                            <button type="button" onClick={() => setLoginMode('membro')} className={`flex-1 py-2.5 xl:py-3 text-xs xl:text-sm font-bold rounded-xl transition-all cursor-pointer ${loginMode === 'membro' ? 'bg-white text-emerald-600 shadow-sm' : 'text-slate-500 hover:text-slate-700'}`}>Sou Membro</button>
+                            <button type="button" onClick={() => { setLoginData({ user: '', pass: '' }); setAdminFieldsUnlocked(false); setLoginMode('admin'); setIsFirstAccess(false); }} className={`flex-1 py-2.5 xl:py-3 text-xs xl:text-sm font-bold rounded-xl transition-all cursor-pointer ${loginMode === 'admin' ? 'bg-white text-indigo-600 shadow-sm' : 'text-slate-500 hover:text-slate-700'}`}>Administração</button>
+                            <button type="button" onClick={() => { setLoginData({ user: '', pass: '' }); setLoginMode('membro'); }} className={`flex-1 py-2.5 xl:py-3 text-xs xl:text-sm font-bold rounded-xl transition-all cursor-pointer ${loginMode === 'membro' ? 'bg-white text-emerald-600 shadow-sm' : 'text-slate-500 hover:text-slate-700'}`}>Sou Membro</button>
                         </div>
                     )}
 
                     <MobilePushCompatibilityCheck />
 
-                    <form onSubmit={handleLogin} autoComplete="off" className="space-y-4 xl:space-y-5" key={loginMode}>
+                    <form onSubmit={handleLogin} autoComplete="off" className="space-y-4 xl:space-y-5" key={`${loginMode}-${loginMode === 'admin' ? adminLoginFormNonce : 'membro'}`}>
                         {!isFirstAccess ? (
                             <>
                                 <div className="space-y-1.5 relative">
@@ -11871,11 +11910,26 @@ export default function App() {
                                     <div className="relative group">
                                         <User className="absolute left-4 xl:left-5 top-3.5 xl:top-4 text-slate-400 group-focus-within:text-indigo-600 transition-colors" size={18}/>
                                         <input 
+                                            type="text"
+                                            id={loginMode === 'admin' ? `gipp_adm_u_${adminLoginFormNonce}` : 'gipp_membro_u'}
+                                            name={loginMode === 'admin' ? `gipp_adm_u_${adminLoginFormNonce}` : 'gipp_membro_u'}
+                                            autoComplete="off"
+                                            autoCorrect="off"
+                                            autoCapitalize="none"
+                                            spellCheck={false}
+                                            readOnly={loginMode === 'admin' && !adminFieldsUnlocked}
+                                            data-lpignore="true"
+                                            data-1p-ignore="true"
+                                            data-bwignore="true"
+                                            data-form-type="other"
                                             className="w-full bg-slate-50 border border-slate-200 rounded-2xl py-3 xl:py-3.5 pl-12 xl:pl-14 pr-5 text-slate-700 font-medium text-sm focus:outline-none focus:ring-4 focus:ring-indigo-500/10 focus:border-indigo-500 transition-all shadow-sm" 
                                             placeholder={loginMode === 'admin' ? "O seu login de acesso" : "Ex: João da Silva"} 
                                             value={loginData.user} 
+                                            onPointerDown={() => { if (loginMode === 'admin' && !adminFieldsUnlocked) setAdminFieldsUnlocked(true); }}
+                                            onTouchStart={() => { if (loginMode === 'admin' && !adminFieldsUnlocked) setAdminFieldsUnlocked(true); }}
+                                            onKeyDown={() => { if (loginMode === 'admin' && !adminFieldsUnlocked) setAdminFieldsUnlocked(true); }}
                                             onChange={e => { setLoginData({...loginData, user: e.target.value}); if(loginMode==='membro') setShowMemberDropdown(true); }} 
-                                            onFocus={() => { if(loginMode==='membro') setShowMemberDropdown(true); }}
+                                            onFocus={() => { if (loginMode === 'admin' && !adminFieldsUnlocked) setAdminFieldsUnlocked(true); if(loginMode==='membro') setShowMemberDropdown(true); }}
                                             onBlur={() => setTimeout(() => setShowMemberDropdown(false), 200)}
                                         />
                                     </div>
@@ -11894,10 +11948,25 @@ export default function App() {
                                     <div className="relative group">
                                         <Lock className="absolute left-4 xl:left-5 top-3.5 xl:top-4 text-slate-400 group-focus-within:text-indigo-600 transition-colors" size={18}/>
                                         <input 
-                                            type="password" 
-                                            className="w-full bg-slate-50 border border-slate-200 rounded-2xl py-3 xl:py-3.5 pl-12 xl:pl-14 pr-5 text-slate-700 font-medium text-sm focus:outline-none focus:ring-4 focus:ring-indigo-500/10 focus:border-indigo-500 transition-all shadow-sm" 
+                                            type={loginMode === 'admin' && supportsAdminTextSecurity ? 'text' : 'password'}
+                                            id={loginMode === 'admin' ? `gipp_adm_p_${adminLoginFormNonce}` : 'gipp_membro_p'}
+                                            name={loginMode === 'admin' ? `gipp_adm_p_${adminLoginFormNonce}` : 'gipp_membro_p'}
+                                            autoComplete={loginMode === 'admin' ? (supportsAdminTextSecurity ? 'off' : 'new-password') : 'current-password'}
+                                            autoCorrect="off"
+                                            autoCapitalize="none"
+                                            spellCheck={false}
+                                            readOnly={loginMode === 'admin' && !adminFieldsUnlocked}
+                                            data-lpignore="true"
+                                            data-1p-ignore="true"
+                                            data-bwignore="true"
+                                            data-form-type="other"
+                                            className={`w-full bg-slate-50 border border-slate-200 rounded-2xl py-3 xl:py-3.5 pl-12 xl:pl-14 pr-5 text-slate-700 font-medium text-sm focus:outline-none focus:ring-4 focus:ring-indigo-500/10 focus:border-indigo-500 transition-all shadow-sm ${loginMode === 'admin' && supportsAdminTextSecurity ? 'gipp-admin-secret-input' : ''}`} 
                                             placeholder={loginMode === 'admin' ? "••••••••" : "A sua senha criada"} 
                                             value={loginData.pass} 
+                                            onPointerDown={() => { if (loginMode === 'admin' && !adminFieldsUnlocked) setAdminFieldsUnlocked(true); }}
+                                            onTouchStart={() => { if (loginMode === 'admin' && !adminFieldsUnlocked) setAdminFieldsUnlocked(true); }}
+                                            onKeyDown={() => { if (loginMode === 'admin' && !adminFieldsUnlocked) setAdminFieldsUnlocked(true); }}
+                                            onFocus={() => { if (loginMode === 'admin' && !adminFieldsUnlocked) setAdminFieldsUnlocked(true); }}
                                             onChange={e => setLoginData({...loginData, pass: e.target.value})} 
                                         />
                                     </div>
@@ -12019,7 +12088,7 @@ export default function App() {
                     {isMobileDevice && loginMode === 'membro' && (
                         <button 
                             type="button" 
-                            onClick={() => { setLoginMode('admin'); setIsFirstAccess(false); }} 
+                            onClick={() => { setLoginData({ user: '', pass: '' }); setAdminFieldsUnlocked(false); setLoginMode('admin'); setIsFirstAccess(false); }} 
                             className="w-full mt-4 text-[10px] font-bold text-slate-300 hover:text-indigo-500 transition-colors uppercase tracking-widest text-center cursor-pointer"
                         >
                         Acesso Administrativo

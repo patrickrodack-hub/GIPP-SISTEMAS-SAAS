@@ -79,6 +79,47 @@ export const PremiumLoginScreen: React.FC<PremiumLoginScreenProps> = ({
   const [showPassword, setShowPassword] = useState(false);
   const [sysLogoError, setSysLogoError] = useState(false);
   const [churchLogoError, setChurchLogoError] = useState(false);
+  const [adminFieldsUnlocked, setAdminFieldsUnlocked] = useState(false);
+  const [adminFormNonce, setAdminFormNonce] = useState(() =>
+    Math.random().toString(36).slice(2, 10)
+  );
+
+  const supportsTextSecurity =
+    typeof window !== 'undefined' &&
+    typeof CSS !== 'undefined' &&
+    typeof CSS.supports === 'function' &&
+    (CSS.supports('-webkit-text-security', 'disc') || CSS.supports('text-security', 'disc'));
+
+  // Garante limpeza completa dos campos administrativos ao abrir a tela, alternar modo ou restaurar do bfcache
+  useEffect(() => {
+    setShowPassword(false);
+    if (loginMode === 'admin') {
+      setAdminFieldsUnlocked(false);
+      setAdminFormNonce(Math.random().toString(36).slice(2, 10));
+      if (!previewMode) {
+        setLoginData({ user: '', pass: '' });
+      }
+    }
+  }, [loginMode, previewMode]);
+
+  useEffect(() => {
+    if (previewMode) return;
+    const handlePageShow = () => {
+      if (loginMode === 'admin') {
+        setAdminFieldsUnlocked(false);
+        setAdminFormNonce(Math.random().toString(36).slice(2, 10));
+        setLoginData({ user: '', pass: '' });
+      }
+    };
+    window.addEventListener('pageshow', handlePageShow);
+    return () => window.removeEventListener('pageshow', handlePageShow);
+  }, [loginMode, previewMode]);
+
+  const unlockAdminFields = () => {
+    if (loginMode === 'admin' && !adminFieldsUnlocked) {
+      setAdminFieldsUnlocked(true);
+    }
+  };
 
   useEffect(() => {
     if (!previewMode || !onClosePreview) return;
@@ -363,6 +404,8 @@ export const PremiumLoginScreen: React.FC<PremiumLoginScreenProps> = ({
                 <button
                   type="button"
                   onClick={() => {
+                    setLoginData({ user: '', pass: '' });
+                    setAdminFieldsUnlocked(false);
                     setLoginMode('admin');
                     setIsFirstAccess(false);
                   }}
@@ -376,7 +419,10 @@ export const PremiumLoginScreen: React.FC<PremiumLoginScreenProps> = ({
                 </button>
                 <button
                   type="button"
-                  onClick={() => setLoginMode('membro')}
+                  onClick={() => {
+                    setLoginData({ user: '', pass: '' });
+                    setLoginMode('membro');
+                  }}
                   className={`flex-1 py-2.5 text-xs xl:text-sm font-semibold rounded-lg transition-all cursor-pointer whitespace-nowrap ${
                     loginMode === 'membro'
                       ? 'bg-emerald-700 text-white shadow-xs'
@@ -402,7 +448,7 @@ export const PremiumLoginScreen: React.FC<PremiumLoginScreenProps> = ({
               }}
               autoComplete="off"
               className="space-y-4"
-              key={loginMode}
+              key={`${loginMode}-${loginMode === 'admin' ? adminFormNonce : 'membro'}`}
             >
               {!isFirstAccess ? (
                 <>
@@ -416,16 +462,32 @@ export const PremiumLoginScreen: React.FC<PremiumLoginScreenProps> = ({
                         size={17}
                       />
                       <input
+                        type="text"
+                        id={loginMode === 'admin' ? `gipp_adm_u_${adminFormNonce}` : 'gipp_membro_u'}
+                        name={loginMode === 'admin' ? `gipp_adm_u_${adminFormNonce}` : 'gipp_membro_u'}
+                        autoComplete="off"
+                        autoCorrect="off"
+                        autoCapitalize="none"
+                        spellCheck={false}
+                        readOnly={loginMode === 'admin' && !adminFieldsUnlocked}
+                        data-lpignore="true"
+                        data-1p-ignore="true"
+                        data-bwignore="true"
+                        data-form-type="other"
                         className="w-full h-12 bg-white border border-slate-200 rounded-xl pl-11 pr-4 text-slate-900 placeholder:text-slate-400 font-medium text-sm focus:outline-none focus:ring-3 focus:ring-[#D4AF37]/20 focus:border-[#B68D40] transition-all"
                         placeholder={
                           loginMode === 'admin' ? 'O seu login de acesso' : 'Ex: João da Silva'
                         }
                         value={loginData.user}
+                        onPointerDown={unlockAdminFields}
+                        onTouchStart={unlockAdminFields}
+                        onKeyDown={unlockAdminFields}
                         onChange={(e) => {
                           setLoginData({ ...loginData, user: e.target.value });
                           if (loginMode === 'membro') setShowMemberDropdown(true);
                         }}
                         onFocus={() => {
+                          unlockAdminFields();
                           if (loginMode === 'membro') setShowMemberDropdown(true);
                         }}
                         onBlur={() => setTimeout(() => setShowMemberDropdown(false), 200)}
@@ -466,10 +528,43 @@ export const PremiumLoginScreen: React.FC<PremiumLoginScreenProps> = ({
                         size={17}
                       />
                       <input
-                        type={showPassword ? 'text' : 'password'}
-                        className="w-full h-12 bg-white border border-slate-200 rounded-xl pl-11 pr-11 text-slate-900 placeholder:text-slate-400 font-medium text-sm focus:outline-none focus:ring-3 focus:ring-[#D4AF37]/20 focus:border-[#B68D40] transition-all"
+                        type={
+                          loginMode === 'admin'
+                            ? showPassword || supportsTextSecurity
+                              ? 'text'
+                              : 'password'
+                            : showPassword
+                              ? 'text'
+                              : 'password'
+                        }
+                        id={loginMode === 'admin' ? `gipp_adm_p_${adminFormNonce}` : 'gipp_membro_p'}
+                        name={loginMode === 'admin' ? `gipp_adm_p_${adminFormNonce}` : 'gipp_membro_p'}
+                        autoComplete={
+                          loginMode === 'admin'
+                            ? supportsTextSecurity
+                              ? 'off'
+                              : 'new-password'
+                            : 'current-password'
+                        }
+                        autoCorrect="off"
+                        autoCapitalize="none"
+                        spellCheck={false}
+                        readOnly={loginMode === 'admin' && !adminFieldsUnlocked}
+                        data-lpignore="true"
+                        data-1p-ignore="true"
+                        data-bwignore="true"
+                        data-form-type="other"
+                        className={`w-full h-12 bg-white border border-slate-200 rounded-xl pl-11 pr-11 text-slate-900 placeholder:text-slate-400 font-medium text-sm focus:outline-none focus:ring-3 focus:ring-[#D4AF37]/20 focus:border-[#B68D40] transition-all ${
+                          loginMode === 'admin' && !showPassword && supportsTextSecurity
+                            ? 'gipp-admin-secret-input'
+                            : ''
+                        }`}
                         placeholder={loginMode === 'admin' ? '••••••••' : 'A sua senha criada'}
                         value={loginData.pass}
+                        onPointerDown={unlockAdminFields}
+                        onTouchStart={unlockAdminFields}
+                        onKeyDown={unlockAdminFields}
+                        onFocus={unlockAdminFields}
                         onChange={(e) => setLoginData({ ...loginData, pass: e.target.value })}
                       />
                       <button
@@ -694,6 +789,8 @@ export const PremiumLoginScreen: React.FC<PremiumLoginScreenProps> = ({
               <button
                 type="button"
                 onClick={() => {
+                  setLoginData({ user: '', pass: '' });
+                  setAdminFieldsUnlocked(false);
                   setLoginMode('admin');
                   setIsFirstAccess(false);
                 }}
