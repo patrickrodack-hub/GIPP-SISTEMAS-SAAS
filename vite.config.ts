@@ -52,7 +52,9 @@ function lucideDirectImportsPlugin(): PluginOption {
       loadExportMap();
     },
     transform(code, id) {
-      if (!code.includes('lucide-react') || id.includes('node_modules')) return null;
+      if (id.includes('node_modules') || !/\.[jt]sx?(?:\?|$)/.test(id) || !code.includes('lucide-react')) {
+        return null;
+      }
       const map = loadExportMap();
       if (map.size === 0) return null;
 
@@ -137,13 +139,24 @@ export default defineConfig(({ command }) => {
     build: {
       outDir: 'dist',
       emptyOutDir: true,
+      target: 'es2020',
       sourcemap: false,
       reportCompressedSize: false,
       minify: 'esbuild',
+      cssMinify: 'esbuild',
+      modulePreload: { polyfill: false },
       chunkSizeWarningLimit: 2500,
+      commonjsOptions: {
+        ignoreDynamicRequires: true,
+      },
       rollupOptions: {
         cache: false,
-        maxParallelFileOps: 4,
+        maxParallelFileOps: 16,
+        treeshake: {
+          preset: 'recommended',
+          propertyReadSideEffects: false,
+          tryCatchDeoptimization: false,
+        },
         output: {
           manualChunks(id) {
             if (id.includes('bibliaArcCompressed')) return 'data-bible-arc';
@@ -167,6 +180,11 @@ export default defineConfig(({ command }) => {
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),
+        ...(isBuild
+          ? {
+              mammoth: path.resolve(__dirname, 'node_modules/mammoth/mammoth.browser.min.js'),
+            }
+          : {}),
       },
       dedupe: ['react', 'react-dom'],
     },

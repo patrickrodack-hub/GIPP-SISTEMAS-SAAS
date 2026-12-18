@@ -45,6 +45,7 @@ import {
 import { ChurchContext } from './context/ChurchContext';
 export { ChurchContext };
 import { PremiumLoginScreen } from './components/PremiumLoginScreen';
+import { DevSupportPresenceBadge } from './components/DevSupportPresenceBadge';
 import { 
   getPersistentDeviceId, 
   resolveClientRealIp, 
@@ -8146,6 +8147,7 @@ const AppLayout = () => {
                             <span className="hidden sm:inline text-slate-300 dark:text-slate-600">/</span>
                             <span className="truncate font-bold text-slate-800 dark:text-white">{getUserModule(user)}</span>
                         </div>
+                        <DevSupportPresenceBadge user={user} variant="inline" />
                     </div>
                     <div className="flex flex-wrap items-center gap-1.5 ml-auto justify-end">
                         <OsThemeToggle />
@@ -12169,6 +12171,13 @@ export default function App() {
         <div className={`screen-content ${user?.tipo === 'membro' ? 'h-[100dvh] overflow-hidden pb-0' : 'pb-16 md:pb-0'}`}>
             {user.tipo === 'membro' ? <MemberPortalLayout /> : <AppLayout />}
         </div>
+
+        {/* LED verde suave de presença oficial (Desenvolvedor / Suporte) nos temas de área de trabalho */}
+        {user &&
+          user.tipo !== 'membro' &&
+          ['gipp_retro', 'win81', 'new_gipp', 'gipp_cpp', 'gipp_clipper', 'macos_tahoe', 'linux', 'win11', 'gipp_cristal'].includes(osTheme) && (
+            <DevSupportPresenceBadge user={user} variant="floating" />
+          )}
 
         {/* Mobile Navigation Dock */}
         {user && user.tipo !== 'membro' && (

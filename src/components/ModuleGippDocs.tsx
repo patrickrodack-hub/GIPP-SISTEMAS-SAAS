@@ -297,7 +297,8 @@ function TextEditor({ initialFile }: TextEditorProps) {
         if (ext === 'docx') {
             try {
                 addToast("Abrindo documento do Word...", "info");
-                const mammoth = await import('mammoth');
+                const mammothMod: any = await import('mammoth');
+                const mammoth = mammothMod?.default || mammothMod;
                 const arrayBuffer = await file.arrayBuffer();
                 const result = await mammoth.convertToHtml({ arrayBuffer });
                 const html = sanitizeHtml(result.value || '<p></p>');
