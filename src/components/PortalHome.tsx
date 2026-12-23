@@ -23,6 +23,7 @@ import { checkIsMusicoOuLouvor } from "../data/repertorioData";
 import { isProdutoExemplo, EXEMPLO_PRODUTO_IDS } from "../data/lojaVirtualData";
 import { CachedImage } from "./CachedImage";
 import { runMemberSmartwatchPassiveCheck } from "../services/smartwatchService";
+import { getMemberPortalPhoto, getMemberPortalPhotoCacheKey } from "../utils/memberPortalPhoto";
 
 const PortalHome = ({ user, db, setView }) => {
     const { notifications, clearAllNotifications, appId } = useContext(ChurchContext);
@@ -476,19 +477,33 @@ const PortalHome = ({ user, db, setView }) => {
                 <div className="relative z-10 shrink-0 flex items-center justify-center p-0.5">
                     <div className="w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32 rounded-full border-2 border-emerald-400/80 overflow-hidden bg-slate-800 flex items-center justify-center shadow-lg relative group/foto shrink-0 ring-4 ring-emerald-500/15">
                         <CachedImage
-                            src={currentUser.foto || currentUser.fotoUrl}
-                            cacheKey={`user_${currentUser.id || 'current'}_foto`}
+                            src={getMemberPortalPhoto(currentUser)}
+                            cacheKey={getMemberPortalPhotoCacheKey(currentUser)}
                             mediaType="avatar"
                             priority
                             alt={currentUser.nome || 'Membro'}
                             className="w-full h-full object-cover"
                             fallback={<User size={48} className="text-slate-400"/>}
                         />
-                        <button onClick={() => setView('portal_perfil')} className="absolute inset-0 bg-slate-950/65 flex flex-col items-center justify-center opacity-0 group-hover/foto:opacity-100 transition-opacity cursor-pointer">
+                        <button
+                            type="button"
+                            onClick={() => setView('portal_perfil')}
+                            title="Alterar foto do perfil no portal"
+                            className="absolute inset-0 bg-slate-950/65 flex flex-col items-center justify-center opacity-0 group-hover/foto:opacity-100 transition-opacity cursor-pointer"
+                        >
                             <Camera size={20} className="text-white mb-0.5"/>
-                            <span className="text-[9px] font-bold uppercase tracking-wider text-white">Editar</span>
+                            <span className="text-[9px] font-bold uppercase tracking-wider text-white">Alterar foto</span>
                         </button>
                     </div>
+                    <button
+                        type="button"
+                        onClick={() => setView('portal_perfil')}
+                        title="Alterar foto do perfil no Portal de Membros"
+                        aria-label="Alterar foto do perfil"
+                        className="absolute bottom-0.5 right-0.5 w-8 h-8 rounded-full bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white border-2 border-slate-900 shadow-md flex items-center justify-center transition-all cursor-pointer"
+                    >
+                        <Camera size={14} />
+                    </button>
                 </div>
                 
                 {/* INFORMAÇÕES ALINHADAS À DIREITA (FLUXO DIREITA PARA ESQUERDA) */}
@@ -505,11 +520,16 @@ const PortalHome = ({ user, db, setView }) => {
                         ))}
                     </div>
 
-                    {/* NOME COMPLETO DA IGREJA (EXTENDIDO SEM CORTES) */}
-                    <div className="flex items-center justify-end gap-1.5 text-slate-300 text-[11px] sm:text-xs font-medium leading-tight w-full text-right">
+                    {/* NOME COMPLETO DA IGREJA (CLICÁVEL PARA ABRIR O MAPA DE IGREJAS E ROTAS) */}
+                    <button
+                        type="button"
+                        onClick={() => setView('portal_mapa')}
+                        className="flex items-center justify-end gap-1.5 text-slate-300 hover:text-emerald-300 text-[11px] sm:text-xs font-medium leading-tight w-full text-right transition-colors cursor-pointer"
+                        title="Abrir mapa da Igreja Sede e Congregações"
+                    >
                         <span className="break-words max-w-full text-right">{db.igreja.nome}</span>
                         <MapPin size={12} className="shrink-0 text-emerald-400"/>
-                    </div>
+                    </button>
                     
                     {/* SAUDAÇÃO COM NOME */}
                     <h2 className="text-lg sm:text-xl md:text-2xl font-extrabold tracking-tight leading-tight text-white">
@@ -620,6 +640,13 @@ const PortalHome = ({ user, db, setView }) => {
             {/* AÇÕES RÁPIDAS (RENDERIZADO NO PAINEL RÁPIDO E NA VISÃO COMPLETA) */}
             {(homeViewTab === 'cockpit' || homeViewTab === 'tudo') && (
             <div className={`grid grid-cols-3 sm:grid-cols-4 ${isProfessor ? 'md:grid-cols-8' : 'md:grid-cols-7'} gap-2 sm:gap-2.5`}>
+                {(!currentUser?.portal_permissoes_personalizadas || allowedModulesHome.includes('portal_mapa')) && (
+                    <button onClick={() => setView('portal_mapa')} className="bg-white dark:bg-slate-900 p-2.5 sm:p-3 rounded-2xl border border-emerald-200/80 dark:border-emerald-900/60 shadow-xs hover:shadow-sm hover:border-emerald-400 dark:hover:border-emerald-700 transition-all flex flex-col items-center text-center group cursor-pointer">
+                        <div className="w-8 h-8 sm:w-9 sm:h-9 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 rounded-xl flex items-center justify-center mb-1.5 group-hover:bg-emerald-600 group-hover:text-white transition-colors"><MapPin size={17} className="sm:w-5 sm:h-5"/></div>
+                        <span className="font-bold text-slate-800 dark:text-slate-100 text-[11px] sm:text-xs truncate max-w-full leading-tight">Igrejas</span>
+                        <span className="text-[9px] font-semibold text-emerald-600 dark:text-emerald-400 uppercase tracking-tight truncate max-w-full">Mapa &amp; Rotas</span>
+                    </button>
+                )}
                 {(!currentUser?.portal_permissoes_personalizadas || allowedModulesHome.includes('portal_gipp_ia')) && (
                     <button onClick={() => setView('portal_gipp_ia')} className="bg-white dark:bg-slate-900 p-2.5 sm:p-3 rounded-2xl border border-indigo-200/80 dark:border-indigo-900/60 shadow-xs hover:shadow-sm hover:border-indigo-400 dark:hover:border-indigo-700 transition-all flex flex-col items-center text-center group cursor-pointer">
                         <div className="w-8 h-8 sm:w-9 sm:h-9 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 rounded-xl flex items-center justify-center mb-1.5 group-hover:bg-indigo-600 group-hover:text-white transition-colors"><Bot size={17} className="sm:w-5 sm:h-5"/></div>

@@ -255,6 +255,7 @@ const ModuleAcessosPortal = () => {
             case 'Shield': return <Shield size={16} />;
             case 'ShieldCheck': return <ShieldCheck size={16} />;
             case 'Bot': return <Sparkles size={16} />;
+            case 'MapPin': return <MapPin size={16} />;
             default: return <BookOpen size={16} />;
         }
     };

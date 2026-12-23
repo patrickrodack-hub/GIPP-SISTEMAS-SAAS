@@ -104,6 +104,7 @@ import { LayoutLoadingFallback, ModernEmptyState, CardSkeleton, TableSkeleton } 
 import { useDebounce } from './hooks/useDebounce';
 import { showSafeNotification } from './utils/safeNotification';
 import { DEFAULT_PORTAL_PERMISSIONS, getMemberFuncoesAdm, getMemberPortalAllowedModules } from './constants/portalPermissions';
+import { getMemberPortalPhoto, getMemberPortalPhotoCacheKey } from './utils/memberPortalPhoto';
 const DashboardModule = lazyWithRetry(() => import('./components/DashboardModule'));
 const TelaoDisplayWindow = lazyWithRetry(() => import('./components/TelaoDisplayWindow').then(m => ({ default: m.TelaoDisplayWindow })));
 const HolyricsOperatorDock = lazyWithRetry(() => import('./components/HolyricsOperatorDock').then(m => ({ default: m.HolyricsOperatorDock })));
@@ -122,6 +123,7 @@ const PortalCarteirinha = lazy(() => import('./components/PortalCarteirinha').th
 // --- PORTAIS DO MEMBRO MODULARIZADOS COM LAZY LOADING ---
 const PortalPerfil = lazy(() => import('./components/PortalPerfil'));
 const PortalHome = lazy(() => import('./components/PortalHome'));
+const PortalMapaIgrejas = lazy(() => import('./components/PortalMapaIgrejas'));
 const PortalFinanceiro = lazy(() => import('./components/PortalFinanceiro'));
 const PortalAgenda = lazy(() => import('./components/PortalAgenda'));
 const PortalTarefas = lazy(() => import('./components/PortalTarefas'));
@@ -4997,6 +4999,7 @@ const MemberPortalLayout = () => {
             ...found,
             foto: found.foto || found.fotoUrl || user?.foto || user?.fotoUrl || '',
             fotoUrl: found.fotoUrl || found.foto || user?.fotoUrl || user?.foto || '',
+            foto_portal: found.foto_portal !== undefined ? found.foto_portal : (user?.foto_portal ?? null),
         };
     }, [db.membros, user]);
     const userRolesNav = getMemberFuncoesAdm(currentUserNav);
@@ -5077,11 +5080,13 @@ const MemberPortalLayout = () => {
         currentUserNav?.id,
         currentUserNav?.foto,
         currentUserNav?.fotoUrl,
+        currentUserNav?.foto_portal,
         db?.membros?.length,
     ]);
 
     const baseNavItems = [
         { id: 'portal_home', icon: LayoutDashboard, label: 'Início', hoverColor: 'group-hover:text-blue-500' },
+        { id: 'portal_mapa', icon: MapPin, label: 'Igrejas & Rotas', hoverColor: 'group-hover:text-emerald-500' },
         { id: 'portal_gipp_ia', icon: Bot, label: 'GIPP IA', hoverColor: 'group-hover:text-indigo-500' },
         { id: 'portal_mural', icon: MessageSquare, label: 'Mural', hoverColor: 'group-hover:text-rose-500' },
         { id: 'portal_informativo', icon: Newspaper, label: 'Informativo', hoverColor: 'group-hover:text-orange-500' },
@@ -5116,9 +5121,13 @@ const MemberPortalLayout = () => {
     ];
 
     const canAccessPortalGippIa = !currentUserNav?.portal_permissoes_personalizadas || allowedModules.includes('portal_gipp_ia');
+    const canAccessPortalMapa = !currentUserNav?.portal_permissoes_personalizadas || allowedModules.includes('portal_mapa');
 
     const filteredBaseNavItems = baseNavItems.filter(item => {
         if (item.id === 'portal_home' || item.id === 'portal_cursos' || item.id === 'portal_interativo' || item.id === 'portal_loja' || item.id === 'portal_inscricoes' || item.id === 'portal_smartwatch') return true;
+        if (item.id === 'portal_mapa') {
+            return canAccessPortalMapa;
+        }
         if (item.id === 'portal_gipp_ia') {
             return canAccessPortalGippIa;
         }
@@ -5211,6 +5220,7 @@ const MemberPortalLayout = () => {
     const renderView = () => {
         switch(view) {
             case 'portal_perfil': return <PortalPerfil user={currentUserNav} db={db} setView={setView} />;
+            case 'portal_mapa': return <PortalMapaIgrejas user={currentUserNav} db={db} setView={setView} />;
             case 'portal_mural': return <PortalMural user={currentUserNav} db={db} />;
             case 'portal_biblia': return <ModuleBiblia />;
             case 'portal_email': return <ModuleEmailMember user={currentUserNav} />;
@@ -5392,11 +5402,16 @@ const MemberPortalLayout = () => {
                         )}
                     </nav>
                     <div className="p-6 border-t border-slate-200/60 shrink-0">
-                        <div className="flex items-center gap-3 mb-6 p-2 rounded-2xl bg-white/60 dark:bg-slate-800/60 border border-white/50 dark:border-white/10 shadow-sm backdrop-blur-xs">
+                        <button
+                            type="button"
+                            onClick={() => setView('portal_perfil')}
+                            title="Abrir meu perfil e foto do portal"
+                            className="w-full text-left flex items-center gap-3 mb-6 p-2 rounded-2xl bg-white/60 dark:bg-slate-800/60 hover:bg-white dark:hover:bg-slate-800 border border-white/50 dark:border-white/10 shadow-sm backdrop-blur-xs transition-colors cursor-pointer"
+                        >
                             <div className="w-10 h-10 bg-emerald-100 text-emerald-700 rounded-xl flex items-center justify-center font-bold overflow-hidden shrink-0">
                               <CachedImage
-                                src={currentUserNav?.fotoUrl || currentUserNav?.foto}
-                                cacheKey={`user_${currentUserNav?.id || 'current'}_foto`}
+                                src={getMemberPortalPhoto(currentUserNav)}
+                                cacheKey={getMemberPortalPhotoCacheKey(currentUserNav)}
                                 mediaType="avatar"
                                 priority
                                 alt={currentUserNav?.nome || 'Usuário'}
@@ -5405,12 +5420,12 @@ const MemberPortalLayout = () => {
                               />
                             </div>
                             <div className="flex-1 min-w-0">
-                                <p className="text-sm font-bold text-slate-800 truncate">{(currentUserNav?.nome || 'Usuário').split(' ')[0]}</p>
+                                <p className="text-sm font-bold text-slate-800 dark:text-slate-100 truncate">{(currentUserNav?.nome || 'Usuário').split(' ')[0]}</p>
                                 <p className="text-[10px] font-bold text-slate-400 uppercase truncate">
                                     {currentUserNav?.funcao_administrativa && currentUserNav.funcao_administrativa !== 'NENHUMA' ? currentUserNav.funcao_administrativa : (currentUserNav?.cargo || 'Membro')}
                                 </p>
                             </div>
-                        </div>
+                        </button>
                         <button onClick={logout} className="w-full flex items-center justify-center gap-3 p-3 rounded-xl text-rose-500 hover:bg-rose-500/10 font-bold transition-colors"><LogOut size={20}/> Terminar Sessão</button>
                     </div>
                 </aside>
@@ -5601,11 +5616,15 @@ const MemberPortalLayout = () => {
                             </div>
                         )}
                         <div className="mt-6 pt-5 border-t border-slate-200/50 flex flex-col gap-3">
-                            <div className="flex items-center gap-3 p-3 rounded-2xl bg-slate-500/5 border border-slate-200/20">
+                            <button
+                                type="button"
+                                onClick={() => { setView('portal_perfil'); setShowMoreMenu(false); }}
+                                className="w-full text-left flex items-center gap-3 p-3 rounded-2xl bg-slate-500/5 hover:bg-slate-500/10 border border-slate-200/20 transition-colors cursor-pointer"
+                            >
                                 <div className="w-10 h-10 bg-emerald-100 text-emerald-700 rounded-xl flex items-center justify-center font-bold font-mono overflow-hidden shrink-0">
                                   <CachedImage
-                                    src={currentUserNav?.fotoUrl || currentUserNav?.foto}
-                                    cacheKey={`user_${currentUserNav?.id || 'current'}_foto`}
+                                    src={getMemberPortalPhoto(currentUserNav)}
+                                    cacheKey={getMemberPortalPhotoCacheKey(currentUserNav)}
                                     mediaType="avatar"
                                     priority
                                     alt={currentUserNav?.nome || 'Usuário'}
@@ -5616,10 +5635,10 @@ const MemberPortalLayout = () => {
                                 <div className="flex-1 min-w-0">
                                     <p className="text-sm font-extrabold text-slate-800 dark:text-slate-200 truncate">{user?.nome || 'Usuário'}</p>
                                     <p className="text-[10px] font-bold text-slate-400 truncate uppercase mt-0.5">
-                                        {user.funcao_administrativa && user.funcao_administrativa !== 'NENHUMA' ? user.funcao_administrativa : (user.cargo || 'Membro')}
+                                        {user.funcao_administrativa && user.funcao_administrativa !== 'NENHUMA' ? user.funcao_administrativa : (user.cargo || 'Membro')} • Alterar foto/perfil
                                     </p>
                                 </div>
-                            </div>
+                            </button>
                             <button onClick={logout} className="w-full flex items-center justify-center gap-3 py-3 rounded-2xl bg-rose-500/10 text-rose-500 font-bold hover:bg-rose-500/20 transition-colors"><LogOut size={16}/> Terminar Sessão</button>
                         </div>
                     </div>
@@ -8758,6 +8777,14 @@ export default function App() {
   // Sentinela DEV 24h: captura passiva (event-driven, zero polling, zero impacto na fluidez)
   useEffect(() => {
     initSystemSentinel();
+  }, []);
+
+  // Defesa de cota Google Maps Platform (Demo Key): estado global para sobreviver à desmontagem de mapas filhos
+  const [gmpQuotaExceeded, setGmpQuotaExceeded] = useState(false);
+  useEffect(() => {
+    const onQuotaExceeded = () => setGmpQuotaExceeded(true);
+    window.addEventListener('gmp-quota-exceeded', onQuotaExceeded);
+    return () => window.removeEventListener('gmp-quota-exceeded', onQuotaExceeded);
   }, []);
   const [isSystemBooting, setIsSystemBooting] = useState(false); // NOVO: Controla a animação inicial antes de tudo
   const [isHalted, setIsHalted] = useState(false);
@@ -12168,6 +12195,22 @@ export default function App() {
         <div className={`print-area ${printOrientation === 'landscape' ? 'print-landscape' : 'print-portrait'} ${(typeof printMode === 'string' && (printMode.startsWith('cert_') || printMode === 'carteirinha' || printMode === 'carteirinha_custom' || printMode === 'credenciais_lote' || printMode === 'carne_print' || printMode === 'arte_studio')) || printPalette !== 'cinza' ? 'cert-colorized' : ''}`}>
             {printMode && <PrintSystem mode={printMode} data={printData} palette={printPalette} marginType={printMarginType} contentScale={printContentScale} orientation={printOrientation} />}
         </div>
+        {gmpQuotaExceeded && (
+          <div className="bg-amber-50 border-b border-amber-200 text-amber-900 px-4 py-2.5 text-xs md:text-sm text-center sticky top-0 z-50 shadow-sm">
+            <span>
+              Google Maps Platform quota reached. If you are the app owner, visit{' '}
+              <a
+                href="https://developers.google.com/maps/ai/ai-studio?utm_campaign=gmp_mcp_codeassist_v1_aistudio#quota_exceeded_errors"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline font-semibold text-amber-950 hover:text-amber-800"
+              >
+                maps developer site
+              </a>{' '}
+              for instructions to update your account.
+            </span>
+          </div>
+        )}
         <div className={`screen-content ${user?.tipo === 'membro' ? 'h-[100dvh] overflow-hidden pb-0' : 'pb-16 md:pb-0'}`}>
             {user.tipo === 'membro' ? <MemberPortalLayout /> : <AppLayout />}
         </div>

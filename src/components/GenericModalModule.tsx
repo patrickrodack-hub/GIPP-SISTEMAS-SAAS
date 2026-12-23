@@ -47,6 +47,8 @@ import {
   CATEGORIA_TIPO_OPTIONS,
   getActiveCategoryNames,
 } from '../data/categoriasData';
+import { LocationPickerMap } from './LocationPickerMap';
+import { lookupBrazilianCep } from '../utils/churchLocationHelpers';
 
 interface GenericModalProps {
   isOpen: boolean;
@@ -1761,9 +1763,38 @@ export const GenericModal: React.FC<GenericModalProps> = ({
 
     // 5. CONGREGAÇÃO
     if (modalType === 'congregacao') {
+      const handleBuscarCepCongregacao = async () => {
+        const cepDigits = String(data.cep || '').replace(/\D/g, '');
+        if (cepDigits.length !== 8) {
+          addToast?.('Informe um CEP válido com 8 dígitos.', 'warning');
+          return;
+        }
+        setLoadingCep(true);
+        try {
+          const found = await lookupBrazilianCep(cepDigits);
+          if (!found) {
+            addToast?.('CEP não encontrado.', 'warning');
+            return;
+          }
+          updateFields({
+            endereco: found.logradouro || data.endereco || '',
+            bairro: found.bairro || data.bairro || '',
+            cidade: found.localidade || data.cidade || '',
+            uf: found.uf || data.uf || '',
+          });
+          addToast?.('Endereço preenchido pelo CEP!', 'success');
+        } finally {
+          setLoadingCep(false);
+        }
+      };
+
       return (
-        <div className="space-y-4">
-          {renderFileUploadBox('logo', 'Brasão / Logo da Congregação', 'image/*', true)}
+        <div className="space-y-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {renderFileUploadBox('logo', 'Brasão / Logo da Congregação', 'image/*', true)}
+            {renderFileUploadBox('foto_fachada', 'Foto da Fachada (Mapa do Portal)', 'image/*', true)}
+          </div>
+
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="sm:col-span-2">
               <FormInput
@@ -1771,6 +1802,7 @@ export const GenericModal: React.FC<GenericModalProps> = ({
                 required
                 value={data.nome}
                 onChange={(v: any) => updateField('nome', v)}
+                placeholder="Ex: Congregação Jardim das Oliveiras"
                 className="!mb-0"
               />
             </div>
@@ -1792,36 +1824,163 @@ export const GenericModal: React.FC<GenericModalProps> = ({
               label="Telefone"
               value={data.telefone}
               onChange={(v: any) => updateField('telefone', v)}
+              placeholder="(00) 0000-0000"
               className="!mb-0"
             />
             <FormInput
-              label="E-mail"
-              type="email"
-              preserveCase
-              value={data.email}
-              onChange={(v: any) => updateField('email', v)}
+              label="WhatsApp da Congregação"
+              value={data.whatsapp}
+              onChange={(v: any) => updateField('whatsapp', v)}
+              placeholder="(00) 90000-0000"
               className="!mb-0"
             />
             <div className="sm:col-span-2">
               <FormInput
-                label="Endereço Completo"
-                value={data.endereco}
-                onChange={(v: any) => updateField('endereco', v)}
+                label="E-mail"
+                type="email"
+                preserveCase
+                value={data.email}
+                onChange={(v: any) => updateField('email', v)}
                 className="!mb-0"
               />
             </div>
+
+            <div className="sm:col-span-2 pt-2 border-t border-slate-200/80 dark:border-slate-700/80">
+              <p className="text-xs font-bold text-indigo-700 dark:text-indigo-400 flex items-center gap-1.5">
+                <MapPin size={14} /> Endereço e Localização no Mapa
+              </p>
+            </div>
+
+            <div className="flex items-end gap-2">
+              <div className="flex-1">
+                <FormInput
+                  label="CEP"
+                  value={data.cep}
+                  onChange={(v: any) => updateField('cep', v)}
+                  placeholder="00000-000"
+                  className="!mb-0"
+                />
+              </div>
+              <button
+                type="button"
+                onClick={handleBuscarCepCongregacao}
+                disabled={loadingCep}
+                className="h-11 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer shrink-0 disabled:opacity-50"
+              >
+                {loadingCep ? <Loader2 size={14} className="animate-spin" /> : <Search size={14} />}
+                CEP
+              </button>
+            </div>
+
+            <FormInput
+              label="Número"
+              value={data.numero}
+              onChange={(v: any) => updateField('numero', v)}
+              placeholder="Ex: 420"
+              className="!mb-0"
+            />
+
+            <div className="sm:col-span-2">
+              <FormInput
+                label="Logradouro / Endereço"
+                value={data.endereco}
+                onChange={(v: any) => updateField('endereco', v)}
+                placeholder="Rua, Avenida, Travessa..."
+                className="!mb-0"
+              />
+            </div>
+
             <FormInput
               label="Bairro"
               value={data.bairro}
               onChange={(v: any) => updateField('bairro', v)}
               className="!mb-0"
             />
+
+            <FormInput
+              label="Ponto de Referência / Complemento"
+              value={data.ponto_referencia}
+              onChange={(v: any) => updateField('ponto_referencia', v)}
+              placeholder="Ex: Em frente à escola municipal"
+              className="!mb-0"
+            />
+
             <FormInput
               label="Cidade"
               value={data.cidade}
               onChange={(v: any) => updateField('cidade', v)}
               className="!mb-0"
             />
+
+            <FormInput
+              label="UF (Estado)"
+              value={data.uf}
+              onChange={(v: any) => updateField('uf', String(v || '').slice(0, 2).toUpperCase())}
+              placeholder="Ex: SP, RJ, MG"
+              className="!mb-0"
+            />
+
+            <div className="sm:col-span-2 space-y-1.5">
+              <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300">
+                Horários dos Cultos
+              </label>
+              <textarea
+                value={data.horarios_cultos || ''}
+                onChange={(e) => updateField('horarios_cultos', e.target.value)}
+                rows={2}
+                placeholder="Ex: Domingos 18h30 • Terças 19h30 (Oração) • Quintas 19h30 (Doutrina)"
+                className="w-full rounded-xl p-3 text-xs font-medium text-slate-800 dark:text-slate-100 placeholder:text-slate-400 bg-slate-50/70 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 focus:border-indigo-500 outline-none"
+              />
+            </div>
+
+            <div className="sm:col-span-2">
+              <LocationPickerMap
+                latitude={data.latitude}
+                longitude={data.longitude}
+                endereco={data.endereco}
+                numero={data.numero}
+                bairro={data.bairro}
+                cidade={data.cidade}
+                uf={data.uf}
+                cep={data.cep}
+                title="Localização GPS da Congregação"
+                isSede={false}
+                onCoordsChange={(lat, lng) => updateFields({ latitude: lat, longitude: lng })}
+                onNotify={(msg, type) => addToast?.(msg, type || 'info')}
+              />
+            </div>
+
+            <FormInput
+              label="Latitude"
+              value={data.latitude ?? ''}
+              onChange={(v: any) => updateField('latitude', v)}
+              placeholder="-23.550520"
+              className="!mb-0"
+            />
+            <FormInput
+              label="Longitude"
+              value={data.longitude ?? ''}
+              onChange={(v: any) => updateField('longitude', v)}
+              placeholder="-46.633308"
+              className="!mb-0"
+            />
+
+            <label className="sm:col-span-2 flex items-center justify-between gap-3 p-3.5 rounded-xl border border-slate-200/80 dark:border-slate-700/80 bg-slate-50/70 dark:bg-slate-800/50 cursor-pointer">
+              <div>
+                <span className="text-xs font-bold text-slate-800 dark:text-slate-100 block">
+                  Exibir no Mapa do Portal de Membros
+                </span>
+                <span className="text-[11px] text-slate-500 dark:text-slate-400">
+                  Permite que os membros visualizem esta congregação e tracem rotas até ela
+                </span>
+              </div>
+              <input
+                type="checkbox"
+                checked={data.ativa_mapa !== false}
+                onChange={(e) => updateField('ativa_mapa', e.target.checked)}
+                className="w-4 h-4 accent-emerald-600 rounded"
+              />
+            </label>
           </div>
         </div>
       );

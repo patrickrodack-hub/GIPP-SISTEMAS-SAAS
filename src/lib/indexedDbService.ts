@@ -519,6 +519,12 @@ export async function preloadAndOptimizePortalMedia(params: {
     criticalTasks.push(getMedia(userKey));
   }
 
+  // Foto personalizada exclusiva do Portal de Membros (chave isolada que nunca sobrescreve a foto oficial do cadastro)
+  const portalPhotoKey = `user_${currentUser?.id || 'current'}_foto_portal`;
+  if (typeof currentUser?.foto_portal === 'string' && currentUser.foto_portal.trim().length > 0) {
+    criticalTasks.push(ensureOptimizedMediaCached(portalPhotoKey, currentUser.foto_portal, 'avatar'));
+  }
+
   if (criticalTasks.length > 0) {
     await Promise.allSettled(criticalTasks);
   }

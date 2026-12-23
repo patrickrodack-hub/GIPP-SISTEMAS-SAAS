@@ -42,6 +42,8 @@ import {
   playMenuSound, playNotificationSound, getTodayDate, formatDateLocal, isValidCPF, formatCPF,
   copyToClipboard, generatePixPayload, safeRender, safeText, ICON_MAP, getIcon, THEME_COLORS, REGRA_DOMINGOS, PortalHeader
 } from '../App';
+import { LocationPickerMap } from './LocationPickerMap';
+import { isValidLatLng, lookupBrazilianCep, parseCoordinate } from '../utils/churchLocationHelpers';
 
 // Cache global para otimizar e evitar transferências repetidas das logos dos bancos
 const bancoLogoCache: Record<string, any> = {};
@@ -52,6 +54,7 @@ const ModuleIgreja = () => {
     const [data, setData] = useState(db.igreja || {});
     const [tab, setTab] = useState(1);
     const [verificandoPix, setVerificandoPix] = useState(false);
+    const [buscandoCepSede, setBuscandoCepSede] = useState(false);
     const [newKeywords, setNewKeywords] = useState("");
     const [newResponse, setNewResponse] = useState("");
 
@@ -345,6 +348,55 @@ const ModuleIgreja = () => {
         }
     };
 
+    const handleFachadaSedeUpload = (e: any) => {
+        if (!requireMasterEdit()) return;
+        const file = e.target.files?.[0];
+        if (!file) return;
+        if (file.size > 10 * 1024 * 1024) {
+            addToast("A foto da fachada deve ter no máximo 10MB.", "error");
+            return;
+        }
+        const reader = new FileReader();
+        reader.onloadend = async () => {
+            try {
+                const rawResult = reader.result as string;
+                const compressed = await resizeImageAndCompress(rawResult, 800, 500, 0.78);
+                setData((prev: any) => ({ ...prev, foto_fachada: compressed }));
+                addToast("Foto da fachada carregada e otimizada!", "success");
+            } catch {
+                addToast("Erro ao processar a foto da fachada.", "error");
+            }
+        };
+        reader.readAsDataURL(file);
+    };
+
+    const handleBuscarCepSede = async () => {
+        if (!requireMasterEdit()) return;
+        const cepLimpo = String(data.cep || '').replace(/\D/g, '');
+        if (cepLimpo.length !== 8) {
+            addToast("Informe um CEP válido com 8 dígitos.", "warning");
+            return;
+        }
+        setBuscandoCepSede(true);
+        try {
+            const found = await lookupBrazilianCep(cepLimpo);
+            if (!found) {
+                addToast("CEP não encontrado.", "warning");
+                return;
+            }
+            setData((prev: any) => ({
+                ...prev,
+                endereco: found.logradouro || prev.endereco || '',
+                bairro: found.bairro || prev.bairro || '',
+                cidade: found.localidade || prev.cidade || '',
+                uf: found.uf || prev.uf || '',
+            }));
+            addToast("Endereço preenchido pelo CEP! Clique em 'Buscar pelo Endereço' para marcar no mapa.", "success");
+        } finally {
+            setBuscandoCepSede(false);
+        }
+    };
+
     const handleIconeSistemaUpload = (e) => {
         if (!requireMasterEdit()) return;
         const file = e.target.files[0];
@@ -564,10 +616,116 @@ const ModuleIgreja = () => {
                                         <FormInput label="Data de Fundação" type="date" value={data.data_fundacao} onChange={v=>setData({...data, data_fundacao:v})} disabled={isReadOnly} />
                                         <FormInput label="Data de Emancipação" type="date" value={data.data_emancipacao} onChange={v=>setData({...data, data_emancipacao:v})} disabled={isReadOnly} />
                                     </div>
-                                    <FormInput label="Endereço Completo" value={data.endereco} onChange={v=>setData({...data, endereco:v})} disabled={isReadOnly} />
+                                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end">
+                                        <FormInput label="CEP" value={data.cep} onChange={v=>setData({...data, cep:v})} placeholder="00000-000" disabled={isReadOnly} className="!mb-0" />
+                                        {!isReadOnly && (
+                                            <button
+                                                type="button"
+                                                onClick={handleBuscarCepSede}
+                                                disabled={buscandoCepSede}
+                                                className="h-11 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-50"
+                                            >
+                                                {buscandoCepSede ? <Loader2 size={14} className="animate-spin" /> : <Search size={14} />}
+                                                Buscar CEP
+                                            </button>
+                                        )}
+                                        <FormInput label="Número" value={data.numero} onChange={v=>setData({...data, numero:v})} placeholder="Ex: 1500" disabled={isReadOnly} className="!mb-0" />
+                                    </div>
+                                    <FormInput label="Logradouro / Endereço" value={data.endereco} onChange={v=>setData({...data, endereco:v})} placeholder="Rua, Avenida..." disabled={isReadOnly} />
+                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                        <FormInput label="Bairro" value={data.bairro} onChange={v=>setData({...data, bairro:v})} placeholder="Ex: Centro" disabled={isReadOnly} className="!mb-0" />
+                                        <FormInput label="Complemento / Referência" value={data.ponto_referencia} onChange={v=>setData({...data, ponto_referencia:v})} placeholder="Ex: Próximo à praça central" disabled={isReadOnly} className="!mb-0" />
+                                    </div>
                                     <div className="grid grid-cols-3 gap-4">
                                         <div className="col-span-2"><FormInput label="Cidade" value={data.cidade} onChange={v=>setData({...data, cidade:v})} disabled={isReadOnly} /></div>
                                         <FormInput label="UF" value={data.uf} onChange={v=>setData({...data, uf:v})} disabled={isReadOnly} />
+                                    </div>
+                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                        <FormInput label="Telefone" value={data.telefone} onChange={v=>setData({...data, telefone:v})} placeholder="(00) 0000-0000" disabled={isReadOnly} className="!mb-0" />
+                                        <FormInput label="WhatsApp da Secretaria" value={data.whatsapp} onChange={v=>setData({...data, whatsapp:v})} placeholder="(00) 90000-0000" disabled={isReadOnly} className="!mb-0" />
+                                    </div>
+                                    <div className="space-y-1.5">
+                                        <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300">Horários dos Cultos (Exibido no Mapa do Portal)</label>
+                                        <textarea
+                                            value={data.horarios_cultos || ''}
+                                            disabled={isReadOnly}
+                                            onChange={e => { if (!isReadOnly) setData({ ...data, horarios_cultos: e.target.value }); }}
+                                            rows={2}
+                                            placeholder="Ex: Domingos 09h (EBD) e 18h30 • Quartas 19h30 (Ensino) • Sextas 19h30 (Oração)"
+                                            className="w-full rounded-xl p-3 text-xs font-medium text-slate-800 dark:text-slate-100 placeholder:text-slate-400 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:border-indigo-500 outline-none transition-colors disabled:opacity-60"
+                                        />
+                                    </div>
+
+                                    {/* Localização GPS & Mapa da Igreja Sede */}
+                                    <div className="space-y-3 pt-2">
+                                        <LocationPickerMap
+                                            latitude={data.latitude}
+                                            longitude={data.longitude}
+                                            endereco={data.endereco}
+                                            numero={data.numero}
+                                            bairro={data.bairro}
+                                            cidade={data.cidade}
+                                            uf={data.uf}
+                                            cep={data.cep}
+                                            title="Localização GPS da Igreja Sede"
+                                            isSede={true}
+                                            disabled={isReadOnly}
+                                            onCoordsChange={(lat, lng) =>
+                                                setData((prev: any) => ({ ...prev, latitude: lat, longitude: lng }))
+                                            }
+                                            onNotify={(msg, type) => addToast(msg, type || 'info')}
+                                        />
+                                        <div className="grid grid-cols-2 gap-3">
+                                            <FormInput
+                                                label="Latitude"
+                                                value={data.latitude ?? ''}
+                                                onChange={v => setData({ ...data, latitude: v })}
+                                                placeholder="-23.550520"
+                                                disabled={isReadOnly}
+                                                className="!mb-0"
+                                            />
+                                            <FormInput
+                                                label="Longitude"
+                                                value={data.longitude ?? ''}
+                                                onChange={v => setData({ ...data, longitude: v })}
+                                                placeholder="-46.633308"
+                                                disabled={isReadOnly}
+                                                className="!mb-0"
+                                            />
+                                        </div>
+                                        <div className="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50/80 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80">
+                                            <div className="flex items-center gap-3 min-w-0">
+                                                {data.foto_fachada ? (
+                                                    <img src={data.foto_fachada} alt="Fachada da Sede" className="w-14 h-10 rounded-lg object-cover border border-slate-200 dark:border-slate-700 shrink-0" />
+                                                ) : (
+                                                    <div className="w-14 h-10 rounded-lg bg-slate-200/70 dark:bg-slate-700 flex items-center justify-center text-slate-400 shrink-0">
+                                                        <Camera size={16} />
+                                                    </div>
+                                                )}
+                                                <div className="min-w-0">
+                                                    <p className="text-xs font-bold text-slate-700 dark:text-slate-200 truncate">Foto da Fachada da Sede (Opcional)</p>
+                                                    <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">Exibida no cartão de localização do Portal de Membros</p>
+                                                </div>
+                                            </div>
+                                            {!isReadOnly && (
+                                                <div className="flex items-center gap-1.5 shrink-0">
+                                                    <label className="px-3 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-500/15 dark:hover:bg-indigo-500/25 text-indigo-700 dark:text-indigo-300 text-xs font-semibold cursor-pointer transition-colors whitespace-nowrap">
+                                                        {data.foto_fachada ? 'Trocar' : 'Enviar Foto'}
+                                                        <input type="file" accept="image/*" className="hidden" onChange={handleFachadaSedeUpload} />
+                                                    </label>
+                                                    {data.foto_fachada && (
+                                                        <button
+                                                            type="button"
+                                                            onClick={() => setData({ ...data, foto_fachada: '' })}
+                                                            className="p-1.5 rounded-lg text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-500/15 cursor-pointer"
+                                                            title="Remover foto da fachada"
+                                                        >
+                                                            <Trash2 size={14} />
+                                                        </button>
+                                                    )}
+                                                </div>
+                                            )}
+                                        </div>
                                     </div>
                                 </div>
 
@@ -762,7 +920,23 @@ const ModuleIgreja = () => {
                                 {header: 'Congregação', key: 'nome', render: c => <span className="font-semibold text-slate-900 dark:text-slate-100">{c.nome}</span>},
                                 {header: 'Dirigente', key: 'dirigente_id', render: c => db.membros.find(m=>m.id===c.dirigente_id)?.nome || <span className="text-slate-400 dark:text-slate-500 italic">Sem Dirigente</span>},
                                 {header: 'Telefone', key: 'telefone'},
-                                {header: 'Endereço', key: 'endereco'},
+                                {header: 'Endereço', key: 'endereco', render: c => (
+                                    <span className="text-xs text-slate-600 dark:text-slate-300">
+                                        {[c.endereco, c.numero ? `nº ${c.numero}` : '', c.bairro, c.cidade].filter(Boolean).join(', ') || '—'}
+                                    </span>
+                                )},
+                                {header: 'Mapa / GPS', key: 'latitude', render: c => {
+                                    const ok = isValidLatLng(parseCoordinate(c.latitude ?? c.lat), parseCoordinate(c.longitude ?? c.lng));
+                                    return ok ? (
+                                        <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 dark:text-emerald-400">
+                                            <MapPin size={13} /> Mapeada
+                                        </span>
+                                    ) : (
+                                        <span className="inline-flex items-center gap-1 text-xs font-medium text-amber-600 dark:text-amber-400">
+                                            Sem GPS
+                                        </span>
+                                    );
+                                }},
                                 {header: 'Abertura', key: 'data_abertura', render: c => <span className="tabular-nums">{formatDateLocal(c.data_abertura)}</span>}
                             ]} 
                         />

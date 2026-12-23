@@ -60,6 +60,13 @@ if (typeof window !== 'undefined' && 'Notification' in window) {
   } catch (_) {}
 }
 
+// Google Maps Platform Tier-1 Quota & Auth Failure Listener (Demo Key Defense)
+if (typeof window !== 'undefined') {
+  (window as any).gm_authFailure = () => {
+    window.dispatchEvent(new CustomEvent('gmp-quota-exceeded'));
+  };
+}
+
 // Proteção contra "TypeError: Cannot convert object to primitive value" em interceptores do iframe
 const patchConsoleMethod = (method: 'error' | 'warn') => {
   const original = console[method];
@@ -80,6 +87,14 @@ const patchConsoleMethod = (method: 'error' | 'warn') => {
         }
         return arg;
       });
+      if (method === 'error' && typeof window !== 'undefined') {
+        try {
+          const msg = sanitizedArgs.map((a) => String(a)).join(' ');
+          if (msg.includes('OverQuotaMapError') || (msg.includes('QuotaExceededError') && msg.toLowerCase().includes('map'))) {
+            window.dispatchEvent(new CustomEvent('gmp-quota-exceeded'));
+          }
+        } catch {}
+      }
       return original.apply(console, sanitizedArgs);
     };
   }

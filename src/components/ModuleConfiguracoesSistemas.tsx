@@ -77,6 +77,7 @@ export const DEFAULT_PORTAL_TESOUREIRO_ROLES = [
 ];
 
 export const PORTAL_MODULES = [
+    { id: 'portal_mapa', label: 'Igrejas & Rotas (Mapa)', desc: 'Mapa interativo do Templo Sede e Congregações (filiais) com endereço, horários de cultos e opção de traçar rotas pelos aplicativos de GPS do celular.', iconId: 'MapPin' },
     { id: 'portal_gipp_ia', label: 'GIPP IA (Assistente Inteligente)', desc: 'Assistente analítico e operacional com linguagem natural, dashboards, relatórios PDF/Excel, controle de permissões e consumo de tokens.', iconId: 'Bot' },
     { id: 'portal_mural', label: 'Mural de Avisos', desc: 'Permite visualizar informações, recados e avisos oficiais da secretaria.', iconId: 'MessageSquare' },
     { id: 'portal_informativo', label: 'Informativo Semanal', desc: 'Permite realizar a leitura direta dos boletins litúrgicos e pastorais do GIPP.', iconId: 'Newspaper' },

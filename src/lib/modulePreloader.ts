@@ -4,6 +4,7 @@ type ModuleLoader = () => Promise<any>;
 const MODULE_IMPORT_MAP: Record<string, ModuleLoader> = {
   // --- MÓDULOS DO PORTAL DO MEMBRO (PRIORIDADE MOBILE) ---
   'portal_home': () => import('../components/PortalHome'),
+  'portal_mapa': () => import('../components/PortalMapaIgrejas'),
   'portal_gipp_ia': () => import('../components/ModuleGippIA'),
   'portal_financas': () => import('../components/PortalFinanceiro'),
   'portal_mural': () => import('../components/PortalMural'),
@@ -239,6 +240,7 @@ export function prefetchPermittedRoutes(
 export function startPortalMemberPreload(allowedModules?: string[]): void {
   const defaultCorePortal = [
     'portal_home',
+    'portal_mapa',
     'portal_gipp_ia',
     'portal_financas',
     'portal_tarefas',
@@ -252,7 +254,7 @@ export function startPortalMemberPreload(allowedModules?: string[]): void {
 
   const permittedList = Array.isArray(allowedModules) && allowedModules.length > 0
     ? [
-        ...defaultCorePortal.filter((id) => allowedModules.includes(id) || id === 'portal_home' || id === 'portal_cursos'),
+        ...defaultCorePortal.filter((id) => allowedModules.includes(id) || id === 'portal_home' || id === 'portal_mapa' || id === 'portal_cursos'),
         ...allowedModules,
         'portal_loja',
         'portal_inscricoes',

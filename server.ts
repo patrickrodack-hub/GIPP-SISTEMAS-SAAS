@@ -5113,6 +5113,186 @@ app.post("/api/admin/trigger-agenda-reminders", async (req, res) => {
     }
 });
 
+// ==========================================
+// GOOGLE MAPS PLATFORM — SERVER-SIDE PROXY & CONFIG (CF1 CORS-SAFE)
+// ==========================================
+function resolveServerMapsApiKey(): string {
+    return (
+        sanitizeEnvKey(process.env.VITE_GOOGLE_MAPS_API_KEY) ||
+        sanitizeEnvKey(process.env.GOOGLE_MAPS_API_KEY) ||
+        sanitizeEnvKey(process.env.VITE_GOOGLE_MAPS_KEY) ||
+        ""
+    );
+}
+
+app.get("/api/maps/client-config", (_req, res) => {
+    const apiKey = resolveServerMapsApiKey();
+    res.json({
+        configured: Boolean(apiKey),
+        apiKey,
+    });
+});
+
+app.post("/api/maps/geocode", async (req, res) => {
+    const t0 = Date.now();
+    const apiKey = resolveServerMapsApiKey();
+    if (!apiKey) {
+        res.status(503).json({
+            success: false,
+            error: "Chave da API do Google Maps Platform não configurada no servidor.",
+            code: "MAPS_KEY_MISSING",
+        });
+        return;
+    }
+
+    try {
+        const {
+            address,
+            addressLines,
+            locality,
+            administrativeArea,
+            postalCode,
+            lat,
+            lng,
+        } = req.body || {};
+
+        const isReverse = Number.isFinite(Number(lat)) && Number.isFinite(Number(lng)) && !address && !addressLines;
+
+        if (!isReverse && !String(address || addressLines || postalCode || "").trim()) {
+            res.status(400).json({
+                success: false,
+                error: "Informe um endereço completo ou coordenadas válidas para geocodificação.",
+            });
+            return;
+        }
+
+        // 1. Tenta Geocoding API v4 (moderno) com X-Goog-FieldMask e X-Goog-Maps-Solution-ID
+        let v4Url = "";
+        if (isReverse) {
+            v4Url = `https://geocode.googleapis.com/v4/geocode/location/${encodeURIComponent(`${Number(lat)},${Number(lng)}`)}?languageCode=pt-BR&regionCode=br`;
+        } else if (address && String(address).trim()) {
+            const cleanAddr = String(address).trim().slice(0, 500);
+            v4Url = `https://geocode.googleapis.com/v4/geocode/address/${encodeURIComponent(cleanAddr)}?languageCode=pt-BR&regionCode=br`;
+        } else {
+            const params = new URLSearchParams();
+            if (addressLines) params.set("address.addressLines", String(addressLines).trim());
+            if (locality) params.set("address.locality", String(locality).trim());
+            if (administrativeArea) params.set("address.administrativeArea", String(administrativeArea).trim());
+            if (postalCode) params.set("address.postalCode", String(postalCode).trim());
+            params.set("address.regionCode", "BR");
+            params.set("languageCode", "pt-BR");
+            params.set("regionCode", "br");
+            v4Url = `https://geocode.googleapis.com/v4/geocode/address?${params.toString()}`;
+        }
+
+        const v4Resp = await fetchWithTimeout(
+            v4Url,
+            {
+                method: "GET",
+                headers: {
+                    "Content-Type": "application/json",
+                    "X-Goog-Api-Key": apiKey,
+                    "X-Goog-FieldMask": "results.placeId,results.location,results.formattedAddress,results.postalAddress",
+                    "X-Goog-Maps-Solution-ID": "gmp_mcp_codeassist_v1_aistudio",
+                },
+            },
+            7500
+        );
+
+        const v4Data: any = await v4Resp.json().catch(() => ({}));
+
+        if (v4Resp.status === 429 || v4Data?.error?.status === "RESOURCE_EXHAUSTED") {
+            trackApiCall("maps", "Geocoding API v4", "error", Date.now() - t0, 0, "Cota atingida (RESOURCE_EXHAUSTED)");
+            res.status(429).json({
+                success: false,
+                error: "Limite de cota da API de Geocodificação atingido.",
+                quotaExceeded: true,
+                status: "RESOURCE_EXHAUSTED",
+            });
+            return;
+        }
+
+        const v4First = Array.isArray(v4Data?.results) ? v4Data.results[0] : null;
+        if (v4Resp.ok && v4First?.location && Number.isFinite(v4First.location.latitude) && Number.isFinite(v4First.location.longitude)) {
+            trackApiCall("maps", "Geocodificação de Endereço (v4)", "success", Date.now() - t0, 0.005, v4First.formattedAddress || "Localizado");
+            res.json({
+                success: true,
+                lat: Number(v4First.location.latitude),
+                lng: Number(v4First.location.longitude),
+                formattedAddress: v4First.formattedAddress || "",
+                placeId: v4First.placeId || "",
+                postalAddress: v4First.postalAddress || null,
+            });
+            return;
+        }
+
+        // 2. Fallback para Geocoding REST API (compatível quando a chave tem Geocoding API padrão habilitada)
+        const legacyParams = new URLSearchParams();
+        if (isReverse) {
+            legacyParams.set("latlng", `${Number(lat)},${Number(lng)}`);
+        } else {
+            const fullQuery = String(address || [addressLines, locality, administrativeArea, postalCode, "Brasil"].filter(Boolean).join(", ")).trim();
+            legacyParams.set("address", fullQuery);
+            legacyParams.set("region", "br");
+        }
+        legacyParams.set("language", "pt-BR");
+        legacyParams.set("key", apiKey);
+
+        const restResp = await fetchWithTimeout(
+            `https://maps.googleapis.com/maps/api/geocode/json?${legacyParams.toString()}`,
+            { method: "GET" },
+            7500
+        );
+        const restData: any = await restResp.json().catch(() => ({}));
+
+        if (restResp.status === 429 || restData?.status === "OVER_QUERY_LIMIT" || restData?.status === "OVER_DAILY_LIMIT") {
+            trackApiCall("maps", "Geocoding REST API", "error", Date.now() - t0, 0, `Cota atingida (${restData?.status || 429})`);
+            res.status(429).json({
+                success: false,
+                error: "Limite de cota da API de Geocodificação atingido.",
+                quotaExceeded: true,
+                status: restData?.status || "RESOURCE_EXHAUSTED",
+            });
+            return;
+        }
+
+        const restFirst = Array.isArray(restData?.results) ? restData.results[0] : null;
+        if (restData?.status === "OK" && restFirst?.geometry?.location) {
+            trackApiCall("maps", "Geocodificação de Endereço", "success", Date.now() - t0, 0.005, restFirst.formatted_address || "Localizado");
+            res.json({
+                success: true,
+                lat: Number(restFirst.geometry.location.lat),
+                lng: Number(restFirst.geometry.location.lng),
+                formattedAddress: restFirst.formatted_address || "",
+                placeId: restFirst.place_id || "",
+            });
+            return;
+        }
+
+        if (restData?.status === "ZERO_RESULTS" || (v4Resp.ok && (!v4Data?.results || v4Data.results.length === 0))) {
+            res.status(404).json({
+                success: false,
+                error: "Endereço não encontrado no mapa. Verifique rua, número, bairro e cidade ou posicione o pino manualmente.",
+                code: "ZERO_RESULTS",
+            });
+            return;
+        }
+
+        trackApiCall("maps", "Geocodificação", "error", Date.now() - t0, 0, restData?.error_message || v4Data?.error?.message || "Falha na consulta");
+        res.status(502).json({
+            success: false,
+            error: restData?.error_message || v4Data?.error?.message || "Não foi possível consultar as coordenadas deste endereço.",
+            code: restData?.status || "GEOCODE_ERROR",
+        });
+    } catch (error: any) {
+        trackApiCall("maps", "Geocodificação", "error", Date.now() - t0, 0, error?.message || "Erro interno");
+        res.status(500).json({
+            success: false,
+            error: "Erro ao consultar coordenadas geográficas no servidor.",
+        });
+    }
+});
+
 // Middleware global para captura e padronização de erros nas rotas de API
 app.use((err: any, _req: express.Request, res: express.Response, next: express.NextFunction) => {
     if (res.headersSent) {
