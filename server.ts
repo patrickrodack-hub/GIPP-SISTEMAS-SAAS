@@ -6,10 +6,12 @@ import http from "http";
 import path from "path";
 import fs from "fs";
 import zlib from "zlib";
+import crypto from "crypto";
 import webpush from "web-push";
 import { GoogleGenAI, Type } from "@google/genai";
 import { initializeApp } from "firebase/app";
-import { getFirestore, collectionGroup, getDocs, getDoc, doc, setDoc, query, limit, setLogLevel } from "firebase/firestore/lite";
+import { getAuth, signInAnonymously } from "firebase/auth";
+import { getFirestore, collection, collectionGroup, getDocs, getDoc, doc, setDoc, query, where, limit, setLogLevel } from "firebase/firestore/lite";
 import { PDFDocument } from 'pdf-lib';
 import QRCode from 'qrcode';
 import { findAuthenticSong, transposeChordsInText } from './src/data/christianSongsDatabase.js';
@@ -108,14 +110,32 @@ const firebaseConfig = {
 };
 
 let dbFirestore: any = null;
+let serverAuth: any = null;
+let serverAuthPromise: Promise<void> | null = null;
 let isFirestoreDisabled = false;
 
 try {
     const firebaseApp = initializeApp(firebaseConfig);
     dbFirestore = getFirestore(firebaseApp);
+    try {
+        serverAuth = getAuth(firebaseApp);
+    } catch {}
 } catch (e: any) {
     console.warn("[Firebase Server] Firestore não inicializado no backend:", e?.message || e);
     isFirestoreDisabled = true;
+}
+
+async function ensureServerFirestoreAuth(): Promise<void> {
+    if (!serverAuth || serverAuth.currentUser) return;
+    if (!serverAuthPromise) {
+        serverAuthPromise = signInAnonymously(serverAuth)
+            .then(() => undefined)
+            .catch(() => undefined)
+            .finally(() => {
+                serverAuthPromise = null;
+            });
+    }
+    await serverAuthPromise;
 }
 
 function getPort(): number {
@@ -4260,30 +4280,290 @@ app.post("/api/financeiro/sondar-dda", async (req, res) => {
     }
 });
 
-// ==================== MOTOR DE PIX DINÂMICO REAL COM BAIXA INSTANTÂNEA & WEBHOOK ====================
+// ==================== MOTOR DE PIX REAL COM PERSISTÊNCIA FIRESTORE, WEBHOOK AUTENTICADO E CONTROLADORIA ====================
 
 interface PixChargeRecord {
-    id: string; // txid
+    id: string; // txid / gateway payment id
     valor: number;
     descricao: string;
-    categoria: string; // 'dizimo' | 'oferta' | 'loja' | 'carne' | 'ebd' | 'geral'
+    categoria: string; // 'dizimo' | 'oferta' | 'loja' | 'carne' | 'ebd' | 'geral' | 'licenca_saas'
     membroId?: string;
     membroNome?: string;
     referenciaId?: string;
+    financeiroDocId?: string;
     chavePix: string;
     beneficiario: string;
     cidade: string;
     status: 'PENDING' | 'RECEIVED' | 'CONFIRMED' | 'OVERDUE';
     origem: 'asaas' | 'brcode_direto';
+    supportsAutoConfirmation: boolean;
+    verificado_em_gateway?: boolean;
+    licenseConsumed?: boolean;
     payload: string; // Copia e Cola
     qrCodeBase64: string;
     appId: string;
     createdAt: string;
     paidAt?: string;
     comprovante?: string;
+    gatewayPaymentId?: string;
 }
 
+const MAX_PIX_CACHE_SIZE = 500;
 const pixChargesStore = new Map<string, PixChargeRecord>();
+
+function sanitizeSafeId(raw: unknown, fallback = "gipp_default"): string {
+    const cleaned = String(raw || "").trim().replace(/[^a-zA-Z0-9_-]/g, "");
+    return cleaned.length > 0 && cleaned.length <= 100 ? cleaned : fallback;
+}
+
+function cachePixCharge(charge: PixChargeRecord): void {
+    if (pixChargesStore.size >= MAX_PIX_CACHE_SIZE && !pixChargesStore.has(charge.id)) {
+        const oldestKey = pixChargesStore.keys().next().value;
+        if (oldestKey) pixChargesStore.delete(oldestKey);
+    }
+    pixChargesStore.set(charge.id, charge);
+}
+
+function stripUndefinedFields(obj: Record<string, any>): Record<string, any> {
+    const out: Record<string, any> = {};
+    for (const [k, v] of Object.entries(obj)) {
+        if (v !== undefined) out[k] = v;
+    }
+    return out;
+}
+
+async function persistPixCharge(charge: PixChargeRecord): Promise<void> {
+    cachePixCharge(charge);
+    if (isFirestoreDisabled || !dbFirestore) return;
+    try {
+        await ensureServerFirestoreAuth();
+        const safeAppId = sanitizeSafeId(charge.appId, "gipp_default");
+        const safeTxid = sanitizeSafeId(charge.id, `pix_${Date.now()}`);
+        const cleanDoc = stripUndefinedFields({
+            ...charge,
+            appId: safeAppId,
+            updatedAt: new Date().toISOString()
+        });
+        // Persist in tenant collection
+        await setDoc(
+            doc(dbFirestore, "artifacts", safeAppId, "public", "data", "pix_charges", safeTxid),
+            cleanDoc,
+            { merge: true }
+        );
+        // Also persist lightweight global index for stateless webhook lookup across serverless instances
+        await setDoc(
+            doc(dbFirestore, "artifacts", "GIPP_MASTER", "public", "data", "pix_charges_index", safeTxid),
+            stripUndefinedFields({
+                id: safeTxid,
+                appId: safeAppId,
+                categoria: charge.categoria,
+                valor: charge.valor,
+                origem: charge.origem,
+                status: charge.status,
+                verificado_em_gateway: Boolean(charge.verificado_em_gateway),
+                financeiroDocId: charge.financeiroDocId,
+                licenseConsumed: Boolean(charge.licenseConsumed),
+                paidAt: charge.paidAt,
+                comprovante: charge.comprovante,
+                gatewayPaymentId: charge.gatewayPaymentId,
+                createdAt: charge.createdAt,
+                updatedAt: new Date().toISOString()
+            }),
+            { merge: true }
+        );
+    } catch (err: any) {
+        console.warn("[PIX Persist] Aviso ao gravar cobrança PIX no Firestore:", err?.message || err);
+    }
+}
+
+async function loadPixCharge(txid: string, appIdHint?: string): Promise<PixChargeRecord | null> {
+    const safeTxid = sanitizeSafeId(txid, "");
+    if (!safeTxid) return null;
+
+    if (!isFirestoreDisabled && dbFirestore) {
+        try {
+            await ensureServerFirestoreAuth();
+            if (appIdHint) {
+                const safeAppId = sanitizeSafeId(appIdHint, "");
+                if (safeAppId) {
+                    const snap = await getDoc(
+                        doc(dbFirestore, "artifacts", safeAppId, "public", "data", "pix_charges", safeTxid)
+                    );
+                    if (snap.exists()) {
+                        const data = snap.data() as PixChargeRecord;
+                        cachePixCharge(data);
+                        return data;
+                    }
+                }
+            }
+            const idxSnap = await getDoc(
+                doc(dbFirestore, "artifacts", "GIPP_MASTER", "public", "data", "pix_charges_index", safeTxid)
+            );
+            if (idxSnap.exists()) {
+                const idxData = idxSnap.data() as any;
+                const resolvedAppId = sanitizeSafeId(idxData.appId, "gipp_default");
+                const fullSnap = await getDoc(
+                    doc(dbFirestore, "artifacts", resolvedAppId, "public", "data", "pix_charges", safeTxid)
+                );
+                if (fullSnap.exists()) {
+                    const data = fullSnap.data() as PixChargeRecord;
+                    cachePixCharge(data);
+                    return data;
+                }
+                return idxData as PixChargeRecord;
+            }
+        } catch (err: any) {
+            console.warn("[PIX Load] Falha ao consultar Firestore, usando cache:", err?.message || err);
+        }
+    }
+
+    return pixChargesStore.get(safeTxid) || null;
+}
+
+function resolveAsaasBaseUrl(apiKey: string, explicitSandbox?: boolean): string {
+    if (explicitSandbox === true) return "https://sandbox.asaas.com/api/v3";
+    if (explicitSandbox === false) return "https://www.asaas.com/api/v3";
+    if (apiKey.includes("hmlg") || apiKey.includes("sandbox")) {
+        return "https://sandbox.asaas.com/api/v3";
+    }
+    return "https://www.asaas.com/api/v3";
+}
+
+function timingSafeTokenEquals(received: string, expected: string): boolean {
+    const a = Buffer.from(received, "utf8");
+    const b = Buffer.from(expected, "utf8");
+    if (a.length !== b.length) return false;
+    return crypto.timingSafeEqual(a, b);
+}
+
+async function queryLiveAsaasPayment(
+    paymentId: string,
+    apiKey: string,
+    explicitSandbox?: boolean
+): Promise<{ ok: boolean; status?: string; value?: number; confirmedDate?: string; id?: string; error?: string }> {
+    if (!apiKey || !paymentId) {
+        return { ok: false, error: "Chave de API Asaas ou ID de cobrança ausente." };
+    }
+    const baseUrl = resolveAsaasBaseUrl(apiKey, explicitSandbox);
+    try {
+        const resp = await fetchWithTimeout(`${baseUrl}/payments/${encodeURIComponent(paymentId)}`, {
+            headers: { "access_token": apiKey }
+        }, 8000);
+        if (!resp.ok) {
+            return { ok: false, error: `Gateway retornou HTTP ${resp.status}` };
+        }
+        const data: any = await resp.json();
+        return {
+            ok: true,
+            id: String(data.id || paymentId),
+            status: String(data.status || "").toUpperCase(),
+            value: typeof data.value === "number" ? data.value : Number(data.value || 0),
+            confirmedDate: data.paymentDate || data.confirmedDate || data.clientPaymentDate || undefined
+        };
+    } catch (err: any) {
+        return { ok: false, error: err?.message || "Erro ao consultar gateway Asaas." };
+    }
+}
+
+async function settleConfirmedPixCharge(
+    charge: PixChargeRecord,
+    verificationSource: "gateway_asaas_webhook" | "gateway_asaas_polling" | "gateway_asaas_conciliacao",
+    gatewayPaymentId?: string,
+    confirmedAtIso?: string
+): Promise<PixChargeRecord> {
+    const nowIso = confirmedAtIso || new Date().toISOString();
+    const todayStr = nowIso.split("T")[0];
+    const resolvedGatewayId = gatewayPaymentId || charge.gatewayPaymentId || charge.id;
+
+    const updated: PixChargeRecord = {
+        ...charge,
+        status: "RECEIVED",
+        verificado_em_gateway: true,
+        paidAt: charge.paidAt || nowIso,
+        gatewayPaymentId: resolvedGatewayId,
+        comprovante: charge.comprovante || `ASAAS-${resolvedGatewayId}`
+    };
+
+    // Se estiver vinculado a um lançamento financeiro pendente no Firestore, concilia automaticamente com trilha real
+    if (updated.financeiroDocId && !isFirestoreDisabled && dbFirestore) {
+        try {
+            await ensureServerFirestoreAuth();
+            const safeAppId = sanitizeSafeId(updated.appId, "gipp_default");
+            const finRef = doc(
+                dbFirestore,
+                "artifacts",
+                safeAppId,
+                "public",
+                "data",
+                "financeiro",
+                sanitizeSafeId(updated.financeiroDocId, updated.financeiroDocId)
+            );
+            await setDoc(finRef, {
+                conciliado: true,
+                status: "pago",
+                verificado_bancario: true,
+                data_conciliacao: todayStr,
+                data_pagamento: todayStr,
+                origem_conciliacao: verificationSource,
+                tx_api_banco: resolvedGatewayId,
+                comprovante_gateway: updated.comprovante,
+                conciliado_por_nome: "Gateway PIX Asaas (Automático Real)",
+                conciliado_em: nowIso
+            }, { merge: true });
+        } catch (err: any) {
+            console.warn("[PIX Settle] Não foi possível conciliar lançamento financeiro vinculado:", err?.message || err);
+        }
+    }
+
+    // Se for renovação de licença SaaS ainda não consumida, libera a licença no servidor com confirmação real
+    if (updated.categoria === "licenca_saas" && !updated.licenseConsumed && !isFirestoreDisabled && dbFirestore) {
+        try {
+            await ensureServerFirestoreAuth();
+            const safeAppId = sanitizeSafeId(updated.appId, "gipp_default");
+            const novoVencimento = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().split("T")[0];
+            const licensePatch = {
+                licenca_status: "ativo",
+                licenca_vencimento: novoVencimento,
+                liberado_por: verificationSource,
+                licenca_txid_confirmado: resolvedGatewayId,
+                licenca_confirmada_em: nowIso,
+                licenca_pagamento_pendente: false
+            };
+
+            await setDoc(
+                doc(dbFirestore, "artifacts", safeAppId, "public", "data", "settings", "config"),
+                licensePatch,
+                { merge: true }
+            );
+            await setDoc(
+                doc(dbFirestore, "artifacts", "GIPP_MASTER", "public", "data", "tenants", safeAppId),
+                licensePatch,
+                { merge: true }
+            );
+            await setDoc(
+                doc(dbFirestore, "artifacts", "GIPP_MASTER", "public", "data", "licenca_pagamentos", sanitizeSafeId(updated.id, `lic_${Date.now()}`)),
+                {
+                    id: updated.id,
+                    appId: safeAppId,
+                    valor: updated.valor,
+                    status: "aprovado_gateway",
+                    origem: verificationSource,
+                    gatewayPaymentId: resolvedGatewayId,
+                    novoVencimento,
+                    confirmadoEm: nowIso,
+                    updatedAt: nowIso
+                },
+                { merge: true }
+            );
+            updated.licenseConsumed = true;
+        } catch (err: any) {
+            console.error("[PIX Licença] Erro ao ativar licença após confirmação real:", err?.message || err);
+        }
+    }
+
+    await persistPixCharge(updated);
+    return updated;
+}
 
 // Cálculo de CRC-16/CCITT-FALSE para conformidade estrita com o padrão BACEN / EMVCo
 function calculateCrc16(payload: string): string {
@@ -4322,83 +4602,88 @@ function generateOfficialPixPayload(params: {
     const cleanCity = params.cidade.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-zA-Z0-9 ]/g, "").substring(0, 15).trim() || "SAO PAULO";
     const cleanTxid = (params.txid || 'GIPP').replace(/[^a-zA-Z0-9]/g, "").substring(0, 25);
 
-    // Merchant Account Information (Tag 26)
     const gui = formatTlv("00", "br.gov.bcb.pix");
     const key = formatTlv("01", cleanKey);
     const info = params.info ? formatTlv("02", params.info.substring(0, 40)) : "";
     const merchantAccount = formatTlv("26", `${gui}${key}${info}`);
 
     let raw = "";
-    raw += formatTlv("00", "01"); // Payload Format Indicator
-    raw += formatTlv("01", "12"); // Point of Initiation: Dinâmico / Multiuso
+    raw += formatTlv("00", "01");
+    raw += formatTlv("01", "11");
     raw += merchantAccount;
-    raw += formatTlv("52", "0000"); // Merchant Category Code
-    raw += formatTlv("53", "986");  // Transaction Currency (BRL)
+    raw += formatTlv("52", "0000");
+    raw += formatTlv("53", "986");
     if (params.valor && params.valor > 0) {
-        raw += formatTlv("54", params.valor.toFixed(2)); // Transaction Amount
+        raw += formatTlv("54", params.valor.toFixed(2));
     }
-    raw += formatTlv("58", "BR"); // Country Code
-    raw += formatTlv("59", cleanName); // Merchant Name
-    raw += formatTlv("60", cleanCity); // Merchant City
-    
-    // Additional Data Field Template (Tag 62)
+    raw += formatTlv("58", "BR");
+    raw += formatTlv("59", cleanName);
+    raw += formatTlv("60", cleanCity);
+
     const txidField = formatTlv("05", cleanTxid);
     raw += formatTlv("62", txidField);
 
-    // CRC16 (Tag 63)
     raw += "6304";
     const crc = calculateCrc16(raw);
     return `${raw}${crc}`;
 }
 
-// 1. ROTA PARA GERAR COBRANÇA PIX DINÂMICA
+// 1. ROTA PARA GERAR COBRANÇA PIX (GATEWAY ASAAS REAL OU BRCODE DIRETO COM CONCILIAÇÃO OBRIGATÓRIA)
 app.post("/api/financeiro/pix/gerar-cobranca", async (req, res) => {
     try {
-        const { 
-            valor, 
-            descricao, 
-            categoria, 
-            membroId, 
-            membroNome, 
-            referenciaId, 
-            chavePix, 
-            beneficiario, 
-            cidade, 
+        const {
+            valor,
+            descricao,
+            categoria,
+            membroId,
+            membroNome,
+            referenciaId,
+            financeiroDocId,
+            chavePix,
+            beneficiario,
+            cidade,
             appId,
             bankApiKey,
             bankSandbox
         } = req.body;
 
-        if (!valor || Number(valor) <= 0) {
-            res.status(400).json({ error: "Valor da cobrança deve ser superior a zero." });
+        const numValor = Number(valor);
+        if (!Number.isFinite(numValor) || numValor <= 0) {
+            res.status(400).json({ success: false, error: "Valor da cobrança deve ser superior a zero." });
             return;
         }
 
-        const numValor = Number(valor);
-        const resolvedKey = (chavePix || "").trim() || "12.345.678/0001-90";
-        const resolvedBeneficiario = (beneficiario || "").trim() || "IGREJA SEDE ASSEMBLEIA DE DEUS";
-        const resolvedCidade = (cidade || "").trim() || "SAO PAULO";
-        const resolvedAppId = (appId || "").trim() || "gipp_default";
-        const uniqueTxid = `GIPP${Date.now().toString().slice(-8)}${Math.random().toString(36).substring(2, 6).toUpperCase()}`;
+        const resolvedKey = String(chavePix || "").trim();
+        const resolvedBeneficiario = String(beneficiario || "").trim() || "IGREJA LOCAL";
+        const resolvedCidade = String(cidade || "").trim() || "SAO PAULO";
+        const resolvedAppId = sanitizeSafeId(appId, "gipp_default");
+        const uniqueTxid = `GIPP${Date.now().toString().slice(-8)}${crypto.randomBytes(3).toString("hex").toUpperCase()}`;
 
-        // Verifica se há chave Asaas configurada
-        const asaasEnvKey = process.env.ASAAS_API_KEY;
-        const asaasKey = (bankApiKey || asaasEnvKey || "").trim();
-        const isSandbox = bankSandbox !== false && !process.env.ASAAS_API_KEY;
+        const asaasEnvKey = sanitizeEnvKey(process.env.ASAAS_API_KEY);
+        const asaasKey = sanitizeEnvKey(bankApiKey) || asaasEnvKey;
+        const explicitSandbox = typeof bankSandbox === "boolean" ? bankSandbox : undefined;
+
+        if (!asaasKey && !resolvedKey) {
+            res.status(400).json({
+                success: false,
+                error: "Nenhuma chave PIX da igreja ou gateway bancário (Asaas) está configurado. Configure em Dados da Igreja."
+            });
+            return;
+        }
 
         let asaasSuccess = false;
         let qrCodeBase64 = "";
         let copiaECola = "";
         let chargeId = uniqueTxid;
         let providerMode: 'asaas' | 'brcode_direto' = 'brcode_direto';
+        let asaasWarning = "";
 
-        // Tenta Asaas se a chave estiver presente
         if (asaasKey) {
             try {
-                const asaasBaseUrl = isSandbox ? "https://sandbox.asaas.com/api/v3" : "https://www.asaas.com/api/v3";
-                console.log(`[PIX Asaas] Gerando cobrança de R$ ${numValor.toFixed(2)} via gateway Asaas...`);
+                const asaasBaseUrl = resolveAsaasBaseUrl(asaasKey, explicitSandbox);
+                console.log(`[PIX Asaas] Gerando cobrança real de R$ ${numValor.toFixed(2)} via gateway Asaas...`);
 
-                const createPaymentResp = await fetch(`${asaasBaseUrl}/payments`, {
+                const createPaymentResp = await fetchWithTimeout(`${asaasBaseUrl}/payments`, {
                     method: "POST",
                     headers: {
                         "access_token": asaasKey,
@@ -4408,42 +4693,52 @@ app.post("/api/financeiro/pix/gerar-cobranca", async (req, res) => {
                         billingType: "PIX",
                         value: numValor,
                         dueDate: new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString().split('T')[0],
-                        description: descricao || `Dízimo/Oferta/Loja - ${resolvedBeneficiario}`,
+                        description: String(descricao || `Contribuição - ${resolvedBeneficiario}`).slice(0, 200),
                         externalReference: uniqueTxid
                     })
-                });
+                }, 10000);
 
                 if (createPaymentResp.ok) {
                     const payData: any = await createPaymentResp.json();
-                    chargeId = payData.id;
+                    chargeId = String(payData.id || uniqueTxid);
 
-                    // Busca o QR Code e payload copia-e-cola gerados pelo Asaas
-                    const qrResp = await fetch(`${asaasBaseUrl}/payments/${payData.id}/pixQrCode`, {
+                    const qrResp = await fetchWithTimeout(`${asaasBaseUrl}/payments/${encodeURIComponent(chargeId)}/pixQrCode`, {
                         headers: { "access_token": asaasKey }
-                    });
+                    }, 10000);
 
                     if (qrResp.ok) {
                         const qrData: any = await qrResp.json();
                         copiaECola = qrData.payload || "";
                         qrCodeBase64 = qrData.encodedImage ? `data:image/png;base64,${qrData.encodedImage}` : "";
-                        asaasSuccess = true;
-                        providerMode = 'asaas';
+                        if (copiaECola) {
+                            asaasSuccess = true;
+                            providerMode = 'asaas';
+                        }
                     }
+                } else {
+                    asaasWarning = `Gateway Asaas indisponível (HTTP ${createPaymentResp.status}).`;
                 }
-            } catch (errAsaas) {
-                console.warn("[PIX Asaas] Falha ao comunicar com API Asaas, utilizando motor de BRCode Dinâmico Nativo:", errAsaas);
+            } catch (errAsaas: any) {
+                asaasWarning = errAsaas?.message || "Falha de comunicação com API Asaas.";
+                console.warn("[PIX Asaas] Falha ao comunicar com API Asaas:", asaasWarning);
             }
         }
 
-        // Fallback robusto: BRCode Dinâmico EMVCo com QRCode em alta definição
         if (!asaasSuccess || !copiaECola) {
+            if (!resolvedKey) {
+                res.status(502).json({
+                    success: false,
+                    error: `Não foi possível gerar a cobrança no gateway Asaas (${asaasWarning || 'verifique a chave de API'}) e não há chave PIX direta configurada.`
+                });
+                return;
+            }
             copiaECola = generateOfficialPixPayload({
                 chave: resolvedKey,
                 nome: resolvedBeneficiario,
                 cidade: resolvedCidade,
                 valor: numValor,
                 txid: uniqueTxid,
-                info: descricao || "GIPP PIX"
+                info: String(descricao || "GIPP PIX").slice(0, 40)
             });
             qrCodeBase64 = await QRCode.toDataURL(copiaECola, {
                 errorCorrectionLevel: 'M',
@@ -4458,26 +4753,30 @@ app.post("/api/financeiro/pix/gerar-cobranca", async (req, res) => {
             providerMode = 'brcode_direto';
         }
 
+        const supportsAutoConfirmation = providerMode === 'asaas';
         const newRecord: PixChargeRecord = {
             id: chargeId,
             valor: numValor,
-            descricao: descricao || "Contribuição eclesiástica / Loja",
-            categoria: categoria || "geral",
-            membroId,
-            membroNome,
-            referenciaId,
-            chavePix: resolvedKey,
+            descricao: String(descricao || "Contribuição eclesiástica / Loja").slice(0, 200),
+            categoria: String(categoria || "geral").slice(0, 50),
+            membroId: membroId ? String(membroId) : undefined,
+            membroNome: membroNome ? String(membroNome) : undefined,
+            referenciaId: referenciaId ? String(referenciaId) : undefined,
+            financeiroDocId: financeiroDocId ? String(financeiroDocId) : undefined,
+            chavePix: resolvedKey || "GATEWAY_ASAAS",
             beneficiario: resolvedBeneficiario,
             cidade: resolvedCidade,
             status: 'PENDING',
             origem: providerMode,
+            supportsAutoConfirmation,
+            verificado_em_gateway: false,
             payload: copiaECola,
             qrCodeBase64,
             appId: resolvedAppId,
             createdAt: new Date().toISOString()
         };
 
-        pixChargesStore.set(chargeId, newRecord);
+        await persistPixCharge(newRecord);
 
         res.json({
             success: true,
@@ -4487,47 +4786,54 @@ app.post("/api/financeiro/pix/gerar-cobranca", async (req, res) => {
             payload: copiaECola,
             qrCodeBase64,
             status: 'PENDING',
-            provider: providerMode === 'asaas' ? 'Asaas Gateway PIX' : 'PIX Dinâmico BACEN (EMVCo)',
-            vencimento: new Date(Date.now() + 30 * 60 * 1000).toISOString() // 30 minutos de validade
+            providerMode,
+            supportsAutoConfirmation,
+            provider: supportsAutoConfirmation
+                ? 'Asaas Gateway PIX (Confirmação Bancária Automática)'
+                : 'Chave PIX Direta EMVCo (Requer Conferência na Conciliação Bancária)',
+            warning: !supportsAutoConfirmation
+                ? 'Sem gateway bancário ativo (Asaas), este PIX não possui baixa automática: após o pagamento, permanecerá como Pendente até confirmação real na Conciliação Bancária.'
+                : undefined,
+            vencimento: new Date(Date.now() + 30 * 60 * 1000).toISOString()
         });
-
     } catch (e: any) {
-        console.error("Erro ao gerar PIX dinâmico:", e);
+        console.error("Erro ao gerar PIX:", e);
         res.status(500).json({ success: false, error: e.message || "Erro interno ao gerar cobrança PIX." });
     }
 });
 
-// 2. ROTA DE CONSULTA DE STATUS EM TEMPO REAL (POLLING INSTANTÂNEO)
+// 2. ROTA DE CONSULTA DE STATUS REAL (CONSULTA FIRESTORE + API ASAAS AO VIVO — SEM SIMULAÇÃO)
 app.get("/api/financeiro/pix/status/:txid", async (req, res) => {
     try {
-        const { txid } = req.params;
-        const charge = pixChargesStore.get(txid);
+        const txid = sanitizeSafeId(req.params.txid, "");
+        const appIdHint = typeof req.query.appId === "string" ? req.query.appId : undefined;
+        if (!txid) {
+            res.status(400).json({ success: false, error: "Identificador TXID inválido." });
+            return;
+        }
 
+        let charge = await loadPixCharge(txid, appIdHint);
         if (!charge) {
             res.status(404).json({ success: false, error: "Cobrança PIX não localizada no servidor." });
             return;
         }
 
-        // Se for do provedor Asaas e ainda estiver pendente, faz checagem ao vivo no Asaas
+        // Apenas cobranças emitidas no gateway Asaas podem ser confirmadas automaticamente via API
         if (charge.origem === 'asaas' && charge.status === 'PENDING') {
-            const asaasEnvKey = process.env.ASAAS_API_KEY;
-            if (asaasEnvKey) {
-                try {
-                    const asaasBaseUrl = asaasEnvKey.startsWith("$") ? "https://sandbox.asaas.com/api/v3" : "https://www.asaas.com/api/v3";
-                    const statusResp = await fetch(`${asaasBaseUrl}/payments/${txid}`, {
-                        headers: { "access_token": asaasEnvKey }
-                    });
-                    if (statusResp.ok) {
-                        const statusData: any = await statusResp.json();
-                        if (statusData.status === 'RECEIVED' || statusData.status === 'CONFIRMED') {
-                            charge.status = 'RECEIVED';
-                            charge.paidAt = new Date().toISOString();
-                            charge.comprovante = `COMP-${Date.now()}-${statusData.id || txid}`;
-                            pixChargesStore.set(txid, charge);
-                        }
-                    }
-                } catch (e) {
-                    console.warn("[PIX Status] Erro checando Asaas ao vivo:", e);
+            const apiKey =
+                charge.categoria === "licenca_saas"
+                    ? (sanitizeEnvKey(process.env.ASAAS_SAAS_API_KEY) || sanitizeEnvKey(process.env.ASAAS_API_KEY))
+                    : sanitizeEnvKey(process.env.ASAAS_API_KEY);
+
+            if (apiKey) {
+                const live = await queryLiveAsaasPayment(txid, apiKey);
+                if (live.ok && (live.status === "RECEIVED" || live.status === "CONFIRMED")) {
+                    charge = await settleConfirmedPixCharge(
+                        charge,
+                        "gateway_asaas_polling",
+                        live.id || txid,
+                        live.confirmedDate ? new Date(live.confirmedDate).toISOString() : new Date().toISOString()
+                    );
                 }
             }
         }
@@ -4536,6 +4842,9 @@ app.get("/api/financeiro/pix/status/:txid", async (req, res) => {
             success: true,
             txid: charge.id,
             status: charge.status,
+            confirmedByGateway: Boolean(charge.verificado_em_gateway && (charge.status === 'RECEIVED' || charge.status === 'CONFIRMED')),
+            supportsAutoConfirmation: charge.origem === 'asaas',
+            providerMode: charge.origem,
             valor: charge.valor,
             paidAt: charge.paidAt,
             comprovante: charge.comprovante,
@@ -4543,68 +4852,519 @@ app.get("/api/financeiro/pix/status/:txid", async (req, res) => {
             categoria: charge.categoria,
             membroNome: charge.membroNome
         });
-
     } catch (e: any) {
-        res.status(500).json({ success: false, error: e.message || "Erro ao consultar status do PIX." });
+        res.status(500).json({ success: false, error: e.message || "Erro ao consultar status real do PIX." });
     }
 });
 
-// 3. WEBHOOK ASSÍNCRONO PARA RECEBER NOTIFICAÇÕES DE PAGAMENTO REAL (ASAAS / BANCOS)
+// 3. WEBHOOK AUTENTICADO PARA NOTIFICAÇÕES REAIS DE PAGAMENTO (ASAAS)
 app.post("/api/financeiro/pix/webhook", async (req, res) => {
     try {
-        const eventData = req.body;
-        console.log("[PIX Webhook] Notificação recebida do Gateway de Pagamento:", JSON.stringify(eventData).substring(0, 300));
+        const expectedWebhookToken = sanitizeEnvKey(process.env.ASAAS_WEBHOOK_TOKEN);
+        const receivedToken = String(req.headers["asaas-access-token"] || "").trim();
 
-        const payment = eventData.payment || eventData.data || eventData;
-        const paymentId = payment?.id || eventData.id;
-        const eventType = eventData.event || eventData.type || "";
-
-        if (paymentId && (eventType.includes("PAYMENT_RECEIVED") || eventType.includes("CONFIRMED") || eventType.includes("LIQUIDATED") || !eventType)) {
-            const charge = pixChargesStore.get(paymentId);
-            if (charge) {
-                charge.status = 'RECEIVED';
-                charge.paidAt = new Date().toISOString();
-                charge.comprovante = `WEBHOOK-${Date.now()}-${paymentId}`;
-                pixChargesStore.set(paymentId, charge);
-                console.log(`[PIX Webhook] Sucesso! Cobrança ${paymentId} confirmada e liquidada instantaneamente via Webhook.`);
+        // Se ASAAS_WEBHOOK_TOKEN estiver configurado, exige correspondência exata em tempo constante
+        if (expectedWebhookToken) {
+            if (!receivedToken || !timingSafeTokenEquals(receivedToken, expectedWebhookToken)) {
+                console.warn("[PIX Webhook] Requisição rejeitada: token asaas-access-token inválido ou ausente.");
+                res.status(401).json({ received: false, error: "Assinatura de webhook inválida." });
+                return;
             }
         }
 
-        // Responde com 200 OK para confirmar o recebimento do webhook junto ao gateway
-        res.status(200).json({ received: true, timestamp: new Date().toISOString() });
-    } catch (e: any) {
-        console.error("[PIX Webhook] Erro ao processar webhook bancário:", e);
-        res.status(200).json({ received: false, error: e.message });
-    }
-});
+        const eventData = req.body || {};
+        const payment = eventData.payment || eventData.data || {};
+        const paymentId = sanitizeSafeId(payment?.id || eventData.id, "");
+        const eventType = String(eventData.event || eventData.type || "").trim().toUpperCase();
 
-// 4. ROTA DE SIMULAÇÃO DE PAGAMENTO INSTANTÂNEO (HOMOLOGAÇÃO / TESTE DE FLUXO)
-app.post("/api/financeiro/pix/simular-pagamento/:txid", (req, res) => {
-    try {
-        const { txid } = req.params;
-        const charge = pixChargesStore.get(txid);
-
-        if (!charge) {
-            res.status(404).json({ success: false, error: "Cobrança PIX não encontrada." });
+        const isPaidEvent = eventType === "PAYMENT_RECEIVED" || eventType === "PAYMENT_CONFIRMED";
+        if (!paymentId || !isPaidEvent) {
+            res.status(200).json({ received: true, ignored: true, reason: "Evento não corresponde a liquidação confirmada." });
             return;
         }
 
-        charge.status = 'RECEIVED';
-        charge.paidAt = new Date().toISOString();
-        charge.comprovante = `SIMULA-PIX-BACEN-${Date.now().toString().slice(-6)}`;
-        pixChargesStore.set(txid, charge);
+        const charge = await loadPixCharge(paymentId);
+        if (!charge) {
+            res.status(200).json({ received: true, ignored: true, reason: "Cobrança não registrada nesta base." });
+            return;
+        }
 
-        console.log(`[PIX Sandbox] Simulação de pagamento concluída com sucesso para txid: ${txid}`);
+        if (charge.origem !== "asaas") {
+            res.status(400).json({ received: false, error: "Cobrança não vinculada a gateway Asaas." });
+            return;
+        }
+
+        // Defesa em profundidade: revalida diretamente na API oficial do Asaas antes de liquidar
+        const apiKey =
+            charge.categoria === "licenca_saas"
+                ? (sanitizeEnvKey(process.env.ASAAS_SAAS_API_KEY) || sanitizeEnvKey(process.env.ASAAS_API_KEY))
+                : sanitizeEnvKey(process.env.ASAAS_API_KEY);
+
+        if (!apiKey && !expectedWebhookToken) {
+            console.warn("[PIX Webhook] Recusado: nem ASAAS_WEBHOOK_TOKEN nem ASAAS_API_KEY estão configurados no servidor.");
+            res.status(401).json({ received: false, error: "Webhook não autenticado (configure ASAAS_WEBHOOK_TOKEN e ASAAS_API_KEY)." });
+            return;
+        }
+
+        if (apiKey) {
+            const live = await queryLiveAsaasPayment(paymentId, apiKey);
+            if (!live.ok || (live.status !== "RECEIVED" && live.status !== "CONFIRMED")) {
+                console.warn(`[PIX Webhook] Revalidação ao vivo no Asaas não confirmou pagamento ${paymentId}: status=${live.status || live.error}`);
+                res.status(409).json({ received: false, error: "Pagamento não confirmado na consulta direta ao gateway." });
+                return;
+            }
+            if (typeof live.value === "number" && Math.abs(live.value - charge.valor) > 0.05) {
+                console.warn(`[PIX Webhook] Divergência de valor em ${paymentId}: esperado=${charge.valor}, gateway=${live.value}`);
+                res.status(409).json({ received: false, error: "Divergência de valor entre gateway e cobrança." });
+                return;
+            }
+        }
+
+        await settleConfirmedPixCharge(charge, "gateway_asaas_webhook", paymentId);
+        console.log(`[PIX Webhook] Pagamento REAL confirmado e conciliado: ${paymentId} (${charge.appId}).`);
+        res.status(200).json({ received: true, confirmed: true, timestamp: new Date().toISOString() });
+    } catch (e: any) {
+        console.error("[PIX Webhook] Erro ao processar webhook bancário:", e);
+        res.status(500).json({ received: false, error: e.message });
+    }
+});
+
+// 4. ROTA DE SIMULAÇÃO DESATIVADA DEFINITIVAMENTE POR CONFORMIDADE DE AUDITORIA FINANCEIRA
+app.post("/api/financeiro/pix/simular-pagamento/:txid", (_req, res) => {
+    res.status(410).json({
+        success: false,
+        error: "A simulação de pagamento PIX foi desativada definitivamente para garantir conformidade de auditoria financeira. Apenas confirmações bancárias reais são aceitas."
+    });
+});
+
+// 5. CONCILIAÇÃO REAL DE PIX PENDENTES VIA GATEWAY (SEM HASHES FICTÍCIOS NEM APROVAÇÃO SIMULADA)
+app.post("/api/financeiro/pix/verificar-conciliacao", async (req, res) => {
+    try {
+        const { appId, items, bankApiKey, bankSandbox } = req.body || {};
+        const safeAppId = sanitizeSafeId(appId, "gipp_default");
+        const pendingList = Array.isArray(items) ? items : [];
+        const apiKey = sanitizeEnvKey(bankApiKey) || sanitizeEnvKey(process.env.ASAAS_API_KEY);
+        const explicitSandbox = typeof bankSandbox === "boolean" ? bankSandbox : undefined;
+
+        const logs: string[] = [];
+        const results: Array<{
+            id: string;
+            txid?: string;
+            confirmed: boolean;
+            gatewayStatus: string;
+            gatewayProvider?: string;
+            gatewayPaymentId?: string;
+            paidAt?: string;
+            comprovante?: string;
+            reason: string;
+        }> = [];
+
+        logs.push(`[AUDITORIA REAL] Iniciando verificação bancária de ${pendingList.length} lançamento(s) PIX pendente(s)...`);
+        if (apiKey) {
+            logs.push(`[GATEWAY] Integração Asaas ativa — consultando confirmações reais por TXID.`);
+        } else {
+            logs.push(`[AVISO CONTROLADORIA] Nenhuma chave ASAAS_API_KEY configurada no servidor. Apenas cobranças já confirmadas via webhook autenticado poderão ser validadas automaticamente; demais itens exigem conferência via Extrato Bancário (OFX/PDF) ou comprovante.`);
+        }
+
+        let confirmedCount = 0;
+        let pendingCount = 0;
+
+        for (const item of pendingList) {
+            const itemId = String(item?.id || "");
+            const txid = sanitizeSafeId(item?.txid || "", "");
+            const itemValor = Number(item?.valor || 0);
+            const label = `${item?.membro_nome || item?.descricao || itemId} (R$ ${itemValor.toFixed(2)})`;
+
+            if (!txid) {
+                pendingCount++;
+                const reason = "Lançamento manual ou PIX por chave estática sem TXID de gateway. Exige conferência real pelo Extrato Bancário (OFX/PDF) ou validação auditada com comprovante na Conciliação.";
+                results.push({ id: itemId, confirmed: false, gatewayStatus: "NO_GATEWAY_TXID", reason });
+                logs.push(`[PENDENTE] ${label}: sem TXID de gateway automático — mantido na fila de conciliação.`);
+                continue;
+            }
+
+            let charge = await loadPixCharge(txid, safeAppId);
+
+            // Se já foi confirmado por webhook/polling real do gateway
+            if (charge && charge.origem === "asaas" && charge.verificado_em_gateway && (charge.status === "RECEIVED" || charge.status === "CONFIRMED")) {
+                if (Math.abs(charge.valor - itemValor) <= 0.05) {
+                    confirmedCount++;
+                    results.push({
+                        id: itemId,
+                        txid,
+                        confirmed: true,
+                        gatewayStatus: charge.status,
+                        gatewayProvider: "asaas",
+                        gatewayPaymentId: charge.gatewayPaymentId || charge.id,
+                        paidAt: charge.paidAt,
+                        comprovante: charge.comprovante,
+                        reason: "Confirmado oficialmente pelo gateway Asaas."
+                    });
+                    logs.push(`[CONFIRMADO] ${label}: liquidação real validada no gateway Asaas (${charge.gatewayPaymentId || txid}).`);
+                    continue;
+                }
+            }
+
+            // Se existe chave Asaas e o TXID parece ser uma cobrança Asaas (ou registrado como origem asaas), consulta ao vivo
+            const isAsaasCharge = charge ? charge.origem === "asaas" : txid.startsWith("pay_");
+            if (apiKey && isAsaasCharge) {
+                const live = await queryLiveAsaasPayment(txid, apiKey, explicitSandbox);
+                if (live.ok && (live.status === "RECEIVED" || live.status === "CONFIRMED")) {
+                    if (typeof live.value === "number" && Math.abs(live.value - itemValor) > 0.05) {
+                        pendingCount++;
+                        const reason = `Divergência de valor: sistema R$ ${itemValor.toFixed(2)} vs gateway R$ ${live.value.toFixed(2)}. Mantido pendente para auditoria manual.`;
+                        results.push({ id: itemId, txid, confirmed: false, gatewayStatus: "AMOUNT_MISMATCH", reason });
+                        logs.push(`[DIVERGÊNCIA] ${label}: ${reason}`);
+                        continue;
+                    }
+
+                    const paidAt = live.confirmedDate ? new Date(live.confirmedDate).toISOString() : new Date().toISOString();
+                    if (charge) {
+                        await settleConfirmedPixCharge({ ...charge, financeiroDocId: itemId }, "gateway_asaas_conciliacao", live.id || txid, paidAt);
+                    }
+                    confirmedCount++;
+                    results.push({
+                        id: itemId,
+                        txid,
+                        confirmed: true,
+                        gatewayStatus: live.status,
+                        gatewayProvider: "asaas",
+                        gatewayPaymentId: live.id || txid,
+                        paidAt,
+                        comprovante: `ASAAS-${live.id || txid}`,
+                        reason: "Liquidado e confirmado em tempo real na API do gateway Asaas."
+                    });
+                    logs.push(`[CONFIRMADO] ${label}: pagamento confirmado ao vivo na API Asaas (Ref: ${live.id || txid}).`);
+                    continue;
+                } else {
+                    pendingCount++;
+                    const gwSt = live.ok ? (live.status || "PENDING") : "GATEWAY_UNAVAILABLE";
+                    const reason = live.ok
+                        ? `Status atual no gateway Asaas: ${gwSt}. Ainda não liquidado.`
+                        : `Não foi possível confirmar no gateway Asaas (${live.error}).`;
+                    results.push({ id: itemId, txid, confirmed: false, gatewayStatus: gwSt, reason });
+                    logs.push(`[AGUARDANDO] ${label}: ${reason}`);
+                    continue;
+                }
+            }
+
+            pendingCount++;
+            const reason = "Cobrança emitida por chave PIX direta (sem gateway automático). Permanece pendente até conferência real no Extrato Bancário (OFX/PDF) ou aprovação auditada pela Tesouraria.";
+            results.push({ id: itemId, txid, confirmed: false, gatewayStatus: "DIRECT_PIX_MANUAL_AUDIT", reason });
+            logs.push(`[PENDENTE] ${label}: PIX direto sem confirmação automática — aguarda extrato bancário/tesouraria.`);
+        }
+
+        logs.push(`[RESUMO] Confirmados via gateway real: ${confirmedCount} | Mantidos pendentes: ${pendingCount}.`);
+
         res.json({
             success: true,
-            txid: charge.id,
-            status: charge.status,
-            paidAt: charge.paidAt,
-            comprovante: charge.comprovante,
-            message: "Pagamento instantâneo baixado com sucesso!"
+            gatewayConfigured: Boolean(apiKey),
+            confirmedCount,
+            pendingCount,
+            results,
+            logs
         });
     } catch (e: any) {
-        res.status(500).json({ success: false, error: e.message || "Erro ao simular liquidação PIX." });
+        console.error("[PIX Conciliação Real] Erro:", e);
+        res.status(500).json({ success: false, error: e.message || "Erro interno na verificação de conciliação PIX." });
+    }
+});
+
+// ==================== CONTROLADORIA REAL DE PAGAMENTO E LIBERAÇÃO DE LICENÇA SAAS ====================
+
+app.post("/api/licenca/gerar-pix", async (req, res) => {
+    try {
+        const { appId, churchName, valor, chavePix, beneficiario, cidade } = req.body || {};
+        const safeAppId = sanitizeSafeId(appId, "gipp_default");
+        const numValor = Number(valor) > 0 ? Number(valor) : 99.90;
+        const resolvedBeneficiario = String(beneficiario || "PATRICK PESSOA").trim();
+        const resolvedCidade = String(cidade || "RIO DE JANEIRO").trim();
+        const resolvedKey = String(chavePix || "").trim();
+        const uniqueTxid = `LIC${Date.now().toString().slice(-8)}${crypto.randomBytes(3).toString("hex").toUpperCase()}`;
+
+        const saasAsaasKey = sanitizeEnvKey(process.env.ASAAS_SAAS_API_KEY) || sanitizeEnvKey(process.env.ASAAS_API_KEY);
+        let providerMode: "asaas" | "brcode_direto" = "brcode_direto";
+        let chargeId = uniqueTxid;
+        let payload = "";
+        let qrCodeBase64 = "";
+
+        if (saasAsaasKey) {
+            try {
+                const asaasBaseUrl = resolveAsaasBaseUrl(saasAsaasKey);
+                const createResp = await fetchWithTimeout(`${asaasBaseUrl}/payments`, {
+                    method: "POST",
+                    headers: { "access_token": saasAsaasKey, "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        billingType: "PIX",
+                        value: numValor,
+                        dueDate: new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString().split("T")[0],
+                        description: `Renovação Licença GIPP - ${String(churchName || safeAppId).slice(0, 120)}`,
+                        externalReference: uniqueTxid
+                    })
+                }, 10000);
+
+                if (createResp.ok) {
+                    const payData: any = await createResp.json();
+                    chargeId = String(payData.id || uniqueTxid);
+                    const qrResp = await fetchWithTimeout(`${asaasBaseUrl}/payments/${encodeURIComponent(chargeId)}/pixQrCode`, {
+                        headers: { "access_token": saasAsaasKey }
+                    }, 10000);
+                    if (qrResp.ok) {
+                        const qrData: any = await qrResp.json();
+                        payload = qrData.payload || "";
+                        qrCodeBase64 = qrData.encodedImage ? `data:image/png;base64,${qrData.encodedImage}` : "";
+                        if (payload) providerMode = "asaas";
+                    }
+                }
+            } catch (err: any) {
+                console.warn("[Licença PIX Asaas] Falha ao criar cobrança no gateway:", err?.message || err);
+            }
+        }
+
+        if (providerMode !== "asaas") {
+            if (!resolvedKey) {
+                res.status(400).json({ success: false, error: "Chave PIX oficial do sistema não configurada." });
+                return;
+            }
+            payload = generateOfficialPixPayload({
+                chave: resolvedKey,
+                nome: resolvedBeneficiario,
+                cidade: resolvedCidade,
+                valor: numValor,
+                txid: uniqueTxid,
+                info: `LICENCA GIPP ${safeAppId}`.slice(0, 40)
+            });
+            qrCodeBase64 = await QRCode.toDataURL(payload, {
+                errorCorrectionLevel: "M",
+                margin: 2,
+                scale: 8,
+                color: { dark: "#0f172a", light: "#FFFFFF" }
+            });
+        }
+
+        const record: PixChargeRecord = {
+            id: chargeId,
+            valor: numValor,
+            descricao: `Renovação de Licença GIPP (${String(churchName || safeAppId).slice(0, 80)})`,
+            categoria: "licenca_saas",
+            chavePix: resolvedKey || "GATEWAY_ASAAS",
+            beneficiario: resolvedBeneficiario,
+            cidade: resolvedCidade,
+            status: "PENDING",
+            origem: providerMode,
+            supportsAutoConfirmation: providerMode === "asaas",
+            verificado_em_gateway: false,
+            licenseConsumed: false,
+            payload,
+            qrCodeBase64,
+            appId: safeAppId,
+            createdAt: new Date().toISOString()
+        };
+
+        await persistPixCharge(record);
+
+        res.json({
+            success: true,
+            txid: chargeId,
+            valor: numValor,
+            payload,
+            qrCodeBase64,
+            providerMode,
+            supportsAutoConfirmation: providerMode === "asaas",
+            chavePix: resolvedKey
+        });
+    } catch (e: any) {
+        res.status(500).json({ success: false, error: e.message || "Erro ao gerar cobrança PIX de licença." });
+    }
+});
+
+app.post("/api/licenca/verificar-pagamento", async (req, res) => {
+    try {
+        const { appId, txid } = req.body || {};
+        const safeAppId = sanitizeSafeId(appId, "gipp_default");
+        const safeTxid = txid ? sanitizeSafeId(txid, "") : "";
+        const todayStr = new Date().toISOString().split("T")[0];
+
+        // 1. Verifica se o Desenvolvedor/Controladoria já liberou oficialmente a licença no banco
+        if (!isFirestoreDisabled && dbFirestore) {
+            try {
+                await ensureServerFirestoreAuth();
+                const tenantSnap = await getDoc(doc(dbFirestore, "artifacts", "GIPP_MASTER", "public", "data", "tenants", safeAppId));
+                if (tenantSnap.exists()) {
+                    const tData = tenantSnap.data() as any;
+                    const venc = String(tData.licenca_vencimento || "");
+                    if (tData.licenca_status === "ativo" && (!venc || venc >= todayStr)) {
+                        // Sincroniza também settings/config do tenant se necessário
+                        await setDoc(doc(dbFirestore, "artifacts", safeAppId, "public", "data", "settings", "config"), {
+                            licenca_status: "ativo",
+                            licenca_vencimento: venc || undefined,
+                            licenca_pagamento_pendente: false
+                        }, { merge: true });
+                        res.json({
+                            success: true,
+                            confirmed: true,
+                            source: "aprovacao_controladoria",
+                            licenca_status: "ativo",
+                            licenca_vencimento: venc,
+                            message: "Licença ativa confirmada no servidor!"
+                        });
+                        return;
+                    }
+                }
+            } catch (err: any) {
+                console.warn("[Licença Verificar] Aviso lendo tenant master:", err?.message || err);
+            }
+        }
+
+        // 2. Se foi informado um TXID gerado no gateway Asaas, consulta ao vivo o status REAL no Asaas
+        if (safeTxid) {
+            let charge = await loadPixCharge(safeTxid, safeAppId);
+            if (charge && charge.appId === safeAppId && charge.categoria === "licenca_saas") {
+                if (charge.origem === "asaas") {
+                    if (charge.verificado_em_gateway && (charge.status === "RECEIVED" || charge.status === "CONFIRMED")) {
+                        if (!charge.licenseConsumed) {
+                            charge = await settleConfirmedPixCharge(charge, "gateway_asaas_polling", charge.gatewayPaymentId || safeTxid);
+                        }
+                        res.json({
+                            success: true,
+                            confirmed: true,
+                            source: "gateway_asaas_real",
+                            txid: charge.id,
+                            message: "Pagamento PIX confirmado pelo banco! Licença liberada por 30 dias."
+                        });
+                        return;
+                    }
+
+                    const saasAsaasKey = sanitizeEnvKey(process.env.ASAAS_SAAS_API_KEY) || sanitizeEnvKey(process.env.ASAAS_API_KEY);
+                    if (saasAsaasKey) {
+                        const live = await queryLiveAsaasPayment(safeTxid, saasAsaasKey);
+                        if (live.ok && (live.status === "RECEIVED" || live.status === "CONFIRMED")) {
+                            await settleConfirmedPixCharge(
+                                charge,
+                                "gateway_asaas_polling",
+                                live.id || safeTxid,
+                                live.confirmedDate ? new Date(live.confirmedDate).toISOString() : new Date().toISOString()
+                            );
+                            res.json({
+                                success: true,
+                                confirmed: true,
+                                source: "gateway_asaas_real",
+                                txid: safeTxid,
+                                message: "Pagamento PIX confirmado ao vivo no gateway bancário! Licença liberada por 30 dias."
+                            });
+                            return;
+                        }
+                    }
+
+                    res.json({
+                        success: true,
+                        confirmed: false,
+                        status: "PENDING",
+                        message: "Pagamento ainda não liquidado no banco. Assim que o banco confirmar o PIX, clique novamente ou aguarde a baixa automática."
+                    });
+                    return;
+                }
+
+                // PIX direto sem gateway Asaas -> NUNCA libera automaticamente!
+                res.json({
+                    success: true,
+                    confirmed: false,
+                    status: "AGUARDANDO_VALIDACAO_MANUAL",
+                    message: "Pagamento via chave PIX direta não possui baixa automática. Envie o comprovante bancário abaixo para conferência e liberação oficial pela controladoria/suporte."
+                });
+                return;
+            }
+        }
+
+        res.json({
+            success: true,
+            confirmed: false,
+            status: "NOT_CONFIRMED",
+            message: "Nenhuma confirmação bancária localizada até o momento. Se você já transferiu via chave PIX direta, envie o comprovante para validação e liberação."
+        });
+    } catch (e: any) {
+        res.status(500).json({ success: false, error: e.message || "Erro ao verificar pagamento da licença." });
+    }
+});
+
+app.post("/api/licenca/enviar-comprovante", async (req, res) => {
+    try {
+        const { appId, churchName, valor, txid, codigoE2E, comprovanteBase64, observacao, usuarioNome } = req.body || {};
+        const safeAppId = sanitizeSafeId(appId, "");
+        if (!safeAppId) {
+            res.status(400).json({ success: false, error: "Identificador da igreja inválido." });
+            return;
+        }
+
+        const cleanE2E = String(codigoE2E || "").trim().slice(0, 80);
+        const cleanProof = String(comprovanteBase64 || "").trim();
+        if (!cleanProof && !cleanE2E) {
+            res.status(400).json({
+                success: false,
+                error: "Anexe o arquivo do comprovante PIX (imagem ou PDF) ou informe o código E2E/autenticação bancária."
+            });
+            return;
+        }
+
+        if (cleanProof) {
+            const validPrefix =
+                cleanProof.startsWith("data:image/png;base64,") ||
+                cleanProof.startsWith("data:image/jpeg;base64,") ||
+                cleanProof.startsWith("data:image/jpg;base64,") ||
+                cleanProof.startsWith("data:image/webp;base64,") ||
+                cleanProof.startsWith("data:application/pdf;base64,");
+            if (!validPrefix) {
+                res.status(400).json({ success: false, error: "Formato de comprovante inválido. Envie PNG, JPG, WEBP ou PDF." });
+                return;
+            }
+            if (cleanProof.length > 1_200_000) {
+                res.status(400).json({ success: false, error: "Comprovante muito grande. Limite máximo de ~850 KB." });
+                return;
+            }
+        }
+
+        const reqId = `lic_proof_${safeAppId}_${Date.now()}`;
+        const nowIso = new Date().toISOString();
+        const proofDoc = stripUndefinedFields({
+            id: reqId,
+            appId: safeAppId,
+            churchName: String(churchName || safeAppId).slice(0, 120),
+            valor: Number(valor) > 0 ? Number(valor) : 99.90,
+            txid: txid ? sanitizeSafeId(txid, "") : undefined,
+            codigoE2E: cleanE2E || undefined,
+            comprovante: cleanProof || undefined,
+            observacao: String(observacao || "").trim().slice(0, 300) || undefined,
+            enviadoPor: String(usuarioNome || "Administrador").slice(0, 100),
+            status: "aguardando_validacao",
+            createdAt: nowIso
+        });
+
+        if (!isFirestoreDisabled && dbFirestore) {
+            await ensureServerFirestoreAuth();
+            await setDoc(
+                doc(dbFirestore, "artifacts", "GIPP_MASTER", "public", "data", "licenca_pagamentos", reqId),
+                proofDoc,
+                { merge: true }
+            );
+            await setDoc(
+                doc(dbFirestore, "artifacts", safeAppId, "public", "data", "settings", "config"),
+                {
+                    licenca_pagamento_pendente: true,
+                    licenca_ultimo_comprovante_em: nowIso,
+                    licenca_ultimo_comprovante_id: reqId
+                },
+                { merge: true }
+            );
+        }
+
+        res.json({
+            success: true,
+            id: reqId,
+            status: "aguardando_validacao",
+            message: "Comprovante enviado com sucesso! O acesso será liberado assim que a controladoria/suporte confirmar o recebimento no extrato bancário."
+        });
+    } catch (e: any) {
+        res.status(500).json({ success: false, error: e.message || "Erro ao registrar comprovante da licença." });
     }
 });
 

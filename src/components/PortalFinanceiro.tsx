@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { ChurchContext } from "../context/ChurchContext";
 import { Button, formatDateLocal, getTodayDate, copyToClipboard } from "../utils/sharedHelpers";
+import { isLancamentoValidado, isLancamentoPendenteConfirmacao } from "../utils/financialAudit";
 
 const PortalFinanceiro = ({ user, db, isTesoureiro }) => {
     const { addToast, dbFirestore, appId, collection, addDoc, logAction, setDoc, doc, setPrintMode, setPrintData, setPreviewOpen } = useContext(ChurchContext);
@@ -103,7 +104,7 @@ const PortalFinanceiro = ({ user, db, isTesoureiro }) => {
     };
 
     // Estado para o fluxo de nova contribuição PIX Inteligente
-    const [novaOferta, setNovaOferta] = useState({ valor: '', categoria: 'Dízimo', etapa: 1, payload: '', descricao: '' });
+    const [novaOferta, setNovaOferta] = useState({ valor: '', categoria: 'Dízimo', etapa: 1, payload: '', descricao: '', e2eId: '', comprovante: '' });
     const [isSaving, setIsSaving] = useState(false);
     const [buscaTermo, setBuscaTermo] = useState('');
     const chavePix = db.igreja?.chave_pix;
@@ -124,11 +125,17 @@ const PortalFinanceiro = ({ user, db, isTesoureiro }) => {
         });
     }, [minhasContribuicoes, buscaTermo]);
 
+    // Controladoria: somente lançamentos confirmados pela Tesouraria/Banco entram nos totais reconhecidos
     const somaFiltrada = useMemo(() => {
-        return minhasContribuicoesFiltradas.reduce((acc, curr) => acc + (parseFloat(curr.valor) || 0), 0);
+        return minhasContribuicoesFiltradas
+            .filter(f => isLancamentoValidado(f))
+            .reduce((acc, curr) => acc + (parseFloat(curr.valor) || 0), 0);
     }, [minhasContribuicoesFiltradas]);
     
-    const totalContribuido = minhasContribuicoes.filter(f => f.status === 'pago').reduce((acc, curr) => acc + (parseFloat(curr.valor) || 0), 0);
+    const contribuicoesValidadas = minhasContribuicoes.filter(f => isLancamentoValidado(f));
+    const contribuicoesPendentes = minhasContribuicoes.filter(f => isLancamentoPendenteConfirmacao(f));
+    const totalContribuido = contribuicoesValidadas.reduce((acc, curr) => acc + (parseFloat(curr.valor) || 0), 0);
+    const totalPendenteValidacao = contribuicoesPendentes.reduce((acc, curr) => acc + (parseFloat(curr.valor) || 0), 0);
 
     // NOVO: Filtrar Carnês/Campanhas do membro logado
     const meusCarnes = (db.carnes || []).filter(c => c.membro_id === user.id);
@@ -141,6 +148,21 @@ const PortalFinanceiro = ({ user, db, isTesoureiro }) => {
         // Gera o payload exato com o valor preenchido pelo membro
         const payload = generatePixPayload(chavePix, db.igreja?.nome, db.igreja?.cidade, numericValue.toString());
         setNovaOferta({ ...novaOferta, etapa: 2, payload });
+    };
+
+    const handleSelectComprovanteEtapa2 = (e: React.ChangeEvent<HTMLInputElement>) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        if (file.size > 500 * 1024) {
+            addToast("O comprovante deve ter no máximo 500KB.", "warning");
+            return;
+        }
+        const reader = new FileReader();
+        reader.onloadend = () => {
+            setNovaOferta(prev => ({ ...prev, comprovante: String(reader.result || '') }));
+            addToast("Comprovante anexado ao aviso de PIX.", "success");
+        };
+        reader.readAsDataURL(file);
     };
 
     const copyPix = () => {
@@ -161,9 +183,15 @@ const PortalFinanceiro = ({ user, db, isTesoureiro }) => {
                 categoria: novaOferta.categoria,
                 descricao: `Contribuição via Portal (${novaOferta.categoria})${descPersonalizada}`,
                 data_competencia: dataAtual,
+                data_pagamento: '',
                 forma_pagamento: 'PIX',
-                status: 'pago',
-                conciliado: false, // CRUCIAL: Isto atira para a Conciliação Bancária
+                status: 'pendente', // Controladoria: permanece pendente até confirmação bancária/tesouraria
+                conciliado: false,
+                verificado_bancario: false,
+                origem_lancamento: 'portal_membro_pix',
+                origem_conciliacao: 'aguardando_conciliacao',
+                codigo_e2e_informado: novaOferta.e2eId.trim(),
+                comprovante: novaOferta.comprovante || null,
                 membro_id: user.id,
                 membro_nome: user.nome,
                 congregacao_id: user.congregacao_id || 'sede',
@@ -171,10 +199,10 @@ const PortalFinanceiro = ({ user, db, isTesoureiro }) => {
             };
 
             const docRef = await addDoc(collection(dbFirestore, 'artifacts', appId, 'public', 'data', 'financeiro'), novaEntrada);
-            logAction('CRIAÇÃO', `Membro enviou notificação de pagamento PIX de ${formatBRL(novaOferta.valor)}`, 'financeiro', docRef.id);
+            logAction('CRIAÇÃO', `Membro enviou aviso de pagamento PIX de ${formatBRL(novaOferta.valor)} (aguardando conciliação)`, 'financeiro', docRef.id);
             
-            addToast('Notificação enviada! A aguardar conferência da Tesouraria.', 'success');
-            setNovaOferta({ valor: '', categoria: 'Dízimo', etapa: 1, payload: '', descricao: '' });
+            addToast('Aviso registrado como PENDENTE! O valor será validado após conferência bancária pela Tesouraria.', 'success');
+            setNovaOferta({ valor: '', categoria: 'Dízimo', etapa: 1, payload: '', descricao: '', e2eId: '', comprovante: '' });
         } catch (e) {
             console.error(e);
             addToast('Erro ao comunicar com a secretaria.', 'error');
@@ -215,9 +243,14 @@ const PortalFinanceiro = ({ user, db, isTesoureiro }) => {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <div className="p-6 sm:p-7 rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-700 text-white shadow-xs flex items-center justify-between border border-emerald-500/40 md:col-span-1">
                     <div className="min-w-0">
-                        <p className="text-emerald-100 text-[11px] font-bold uppercase tracking-wider mb-1.5">Total Reconhecido</p>
+                        <p className="text-emerald-100 text-[11px] font-bold uppercase tracking-wider mb-1.5">Total Confirmado</p>
                         <h3 className="text-3xl font-black truncate tabular-nums tracking-tight">R$ {totalContribuido.toFixed(2)}</h3>
-                        <p className="text-[11px] text-emerald-100/80 font-medium mt-1.5 tabular-nums">{minhasContribuicoes.filter(f => f.status === 'pago').length} contribuição(ões)</p>
+                        <p className="text-[11px] text-emerald-100/80 font-medium mt-1.5 tabular-nums">{contribuicoesValidadas.length} contribuição(ões) validada(s)</p>
+                        {contribuicoesPendentes.length > 0 && (
+                            <p className="text-[10px] text-amber-200 font-bold mt-2 bg-black/15 px-2 py-1 rounded-lg inline-block tabular-nums">
+                                + R$ {totalPendenteValidacao.toFixed(2)} aguardando conciliação ({contribuicoesPendentes.length})
+                            </p>
+                        )}
                     </div>
                     <div className="p-3.5 bg-white/15 rounded-xl border border-white/20 shrink-0"><Heart size={24}/></div>
                 </div>
@@ -320,13 +353,36 @@ const PortalFinanceiro = ({ user, db, isTesoureiro }) => {
                                     <Button onClick={copyPix} variant="secondary" className="w-full justify-center mb-2.5">
                                         <Copy size={16}/> Copiar "PIX Copia e Cola"
                                     </Button>
+
+                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-3 text-left">
+                                        <input
+                                            type="text"
+                                            value={novaOferta.e2eId}
+                                            onChange={(e) => setNovaOferta(prev => ({ ...prev, e2eId: e.target.value }))}
+                                            placeholder="ID E2E do comprovante (opcional)"
+                                            className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs font-mono text-slate-800 dark:text-slate-100 outline-none focus:border-emerald-500"
+                                        />
+                                        <label className="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-dashed border-emerald-300 dark:border-emerald-700 bg-emerald-50/50 dark:bg-emerald-950/20 text-emerald-700 dark:text-emerald-300 text-xs font-bold cursor-pointer hover:bg-emerald-50 transition-colors">
+                                            <Upload size={14} />
+                                            <span>{novaOferta.comprovante ? 'Comprovante anexado' : 'Anexar comprovante'}</span>
+                                            <input
+                                                type="file"
+                                                accept="image/*,application/pdf"
+                                                onChange={handleSelectComprovanteEtapa2}
+                                                className="hidden"
+                                            />
+                                        </label>
+                                    </div>
                                     
                                     <Button onClick={handleConfirmarPagamento} disabled={isSaving} variant="success" className="w-full justify-center">
                                         {isSaving ? <Loader2 size={18} className="animate-spin"/> : <CheckCircle size={18}/>} 
-                                        {isSaving ? 'A Notificar...' : 'Já Paguei! (Notificar Tesouraria)'}
+                                        {isSaving ? 'A Enviar...' : 'Já Paguei — Enviar para Conciliação Bancária'}
                                     </Button>
+                                    <p className="text-[10px] text-slate-500 dark:text-slate-400 mt-2 font-medium">
+                                        O lançamento ficará em <strong>Em Análise</strong> e só entrará no saldo oficial e no informe IRPF após confirmação real pela Tesouraria.
+                                    </p>
                                     
-                                    <button onClick={() => setNovaOferta({...novaOferta, etapa: 1})} className="w-full mt-3 text-[11px] font-bold text-slate-400 hover:text-rose-500 uppercase tracking-wider transition-colors cursor-pointer">
+                                    <button onClick={() => setNovaOferta({...novaOferta, etapa: 1})} className="w-full mt-2.5 text-[11px] font-bold text-slate-400 hover:text-rose-500 uppercase tracking-wider transition-colors cursor-pointer">
                                         Cancelar / Voltar
                                     </button>
                                 </div>
@@ -369,13 +425,13 @@ const PortalFinanceiro = ({ user, db, isTesoureiro }) => {
                             <TrendingUp size={17}/>
                         </span>
                         <div>
-                            <p className="text-[10px] font-bold text-emerald-700 dark:text-emerald-400 uppercase tracking-wider leading-none mb-1">Soma dos Valores Filtrados</p>
-                            <p className="text-xs text-slate-600 dark:text-slate-400">Valor total atualizado conforme o filtro ou pesquisa em tempo real</p>
+                            <p className="text-[10px] font-bold text-emerald-700 dark:text-emerald-400 uppercase tracking-wider leading-none mb-1">Soma dos Valores Confirmados (Filtrados)</p>
+                            <p className="text-xs text-slate-600 dark:text-slate-400">Somente contribuições conciliadas pela Tesouraria entram neste total</p>
                         </div>
                     </div>
                     <div className="text-right flex flex-col items-center sm:items-end tabular-nums">
                         <span className="text-xl font-black text-emerald-700 dark:text-emerald-400 leading-none">R$ {somaFiltrada.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
-                        <span className="text-[11px] text-slate-500 dark:text-slate-400 font-semibold mt-1">{minhasContribuicoesFiltradas.length} lançado(s)</span>
+                        <span className="text-[11px] text-slate-500 dark:text-slate-400 font-semibold mt-1">{minhasContribuicoesFiltradas.filter(f => isLancamentoValidado(f)).length} confirmado(s) de {minhasContribuicoesFiltradas.length}</span>
                     </div>
                 </div>
 
@@ -393,7 +449,7 @@ const PortalFinanceiro = ({ user, db, isTesoureiro }) => {
                             </thead>
                             <tbody className="divide-y divide-slate-100 dark:divide-slate-800/80">
                                 {minhasContribuicoesFiltradas.map((f, i) => {
-                                    const pendenteValidacao = f.conciliado === false;
+                                    const pendenteValidacao = isLancamentoPendenteConfirmacao(f);
                                     return (
                                     <tr key={i} className="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
                                         <td className="py-3.5 pr-4 font-medium text-slate-600 dark:text-slate-300 whitespace-nowrap tabular-nums">{formatDateLocal(f.data_competencia)}</td>

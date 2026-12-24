@@ -109,6 +109,29 @@ const ModuleDesenvolvedor = () => {
     const [previewLoginMode, setPreviewLoginMode] = useState<'admin' | 'membro'>('admin');
     const [previewLoginData, setPreviewLoginData] = useState({ user: '', pass: '' });
 
+    // FILA REAL DE COMPROVANTES PIX DE LICENÇA SAAS AGUARDANDO AUDITORIA
+    const [pendingLicenseProofs, setPendingLicenseProofs] = useState<any[]>([]);
+    const [processingProofId, setProcessingProofId] = useState<string | null>(null);
+
+    useEffect(() => {
+        if (tab !== 'pagamentos' || !dbFirestore) return;
+        const colRef = collection(dbFirestore, 'artifacts', 'GIPP_MASTER', 'public', 'data', 'licenca_pagamentos');
+        const unsub = onSnapshot(
+            colRef,
+            (snap) => {
+                const list = snap.docs
+                    .map(d => ({ id: d.id, ...d.data() }))
+                    .filter((item: any) => item.status === 'aguardando_validacao')
+                    .sort((a: any, b: any) => String(b.enviado_em || '').localeCompare(String(a.enviado_em || '')));
+                setPendingLicenseProofs(list);
+            },
+            (err) => {
+                console.warn('Falha ao ouvir fila de comprovantes de licença:', err);
+            }
+        );
+        return () => unsub();
+    }, [tab, dbFirestore]);
+
     // ESTADOS PARA EMISSÃO DE CONTRATO SAAS
     const [contratoModalOpen, setContratoModalOpen] = useState(false);
     const [selectedTenantContrato, setSelectedTenantContrato] = useState<any>(null);
@@ -1216,18 +1239,116 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                     await setDoc(doc(dbFirestore, 'artifacts', t.id, 'public', 'data', 'settings', 'config'), { 
                         licenca_status: 'ativo',
                         licenca_vencimento: vencimentoStr,
-                        liberado_por: 'desenvolvedor'
+                        licenca_pagamento_pendente: false,
+                        liberado_por: 'desenvolvedor',
+                        licenca_confirmada_em: new Date().toISOString()
                     }, { merge: true });
 
                     await setDoc(doc(dbFirestore, 'artifacts', 'GIPP_MASTER', 'public', 'data', 'tenants', t.id), { 
                         licenca_status: 'ativo',
                         licenca_vencimento: vencimentoStr,
-                        liberado_por: 'desenvolvedor'
+                        licenca_pagamento_pendente: false,
+                        liberado_por: 'desenvolvedor',
+                        licenca_confirmada_em: new Date().toISOString()
                     }, { merge: true });
 
                     addToast("Pagamento confirmado e licença renovada!", "success");
                 } catch(e) {
                     addToast("Erro ao confirmar pagamento.", "error");
+                }
+            }
+        });
+    };
+
+    const handleApproveLicenseProof = async (proof: any) => {
+        if (!proof?.id || !proof?.appId) return;
+        setConfirmDialog({
+            isOpen: true,
+            title: "Aprovar Comprovante PIX de Licença",
+            message: `Você conferiu no extrato bancário o recebimento de R$ ${Number(proof.valor || 0).toFixed(2)} da igreja "${proof.igrejaNome || proof.appId}"? A licença será liberada por +30 dias.`,
+            confirmText: "Confirmar Recebimento e Liberar",
+            cancelText: "Cancelar",
+            variant: "success",
+            onConfirm: async () => {
+                setProcessingProofId(proof.id);
+                try {
+                    const targetTenant = tenants.find(t => t.id === proof.appId);
+                    const hoje = new Date();
+                    let baseDate = hoje;
+                    if (targetTenant?.licenca_vencimento) {
+                        const atual = new Date(`${targetTenant.licenca_vencimento}T12:00:00`);
+                        if (!Number.isNaN(atual.getTime()) && atual > hoje) {
+                            baseDate = atual;
+                        }
+                    }
+                    baseDate.setDate(baseDate.getDate() + 30);
+                    const vencimentoStr = baseDate.toISOString().split('T')[0];
+                    const agoraIso = new Date().toISOString();
+
+                    await setDoc(doc(dbFirestore, 'artifacts', proof.appId, 'public', 'data', 'settings', 'config'), {
+                        licenca_status: 'ativo',
+                        licenca_vencimento: vencimentoStr,
+                        licenca_pagamento_pendente: false,
+                        licenca_ultimo_txid: proof.txid || proof.id,
+                        licenca_confirmada_em: agoraIso,
+                        liberado_por: 'auditoria_comprovante_dev'
+                    }, { merge: true });
+
+                    await setDoc(doc(dbFirestore, 'artifacts', 'GIPP_MASTER', 'public', 'data', 'tenants', proof.appId), {
+                        licenca_status: 'ativo',
+                        licenca_vencimento: vencimentoStr,
+                        licenca_pagamento_pendente: false,
+                        licenca_ultimo_txid: proof.txid || proof.id,
+                        licenca_confirmada_em: agoraIso,
+                        liberado_por: 'auditoria_comprovante_dev'
+                    }, { merge: true });
+
+                    await setDoc(doc(dbFirestore, 'artifacts', 'GIPP_MASTER', 'public', 'data', 'licenca_pagamentos', proof.id), {
+                        status: 'aprovado_manual',
+                        aprovado_em: agoraIso,
+                        novo_vencimento: vencimentoStr
+                    }, { merge: true });
+
+                    addToast(`Comprovante validado! Licença de "${proof.igrejaNome || proof.appId}" liberada até ${formatDateLocal(vencimentoStr)}.`, "success");
+                } catch (e) {
+                    console.error(e);
+                    addToast("Erro ao aprovar comprovante e liberar licença.", "error");
+                } finally {
+                    setProcessingProofId(null);
+                }
+            }
+        });
+    };
+
+    const handleRejectLicenseProof = async (proof: any) => {
+        if (!proof?.id || !proof?.appId) return;
+        setConfirmDialog({
+            isOpen: true,
+            title: "Rejeitar Comprovante PIX",
+            message: `Rejeitar o comprovante enviado por "${proof.igrejaNome || proof.appId}"? A licença permanecerá bloqueada/pendente até o envio de um pagamento válido.`,
+            confirmText: "Rejeitar Comprovante",
+            cancelText: "Cancelar",
+            variant: "danger",
+            onConfirm: async () => {
+                setProcessingProofId(proof.id);
+                try {
+                    const agoraIso = new Date().toISOString();
+                    await setDoc(doc(dbFirestore, 'artifacts', 'GIPP_MASTER', 'public', 'data', 'licenca_pagamentos', proof.id), {
+                        status: 'rejeitado',
+                        rejeitado_em: agoraIso
+                    }, { merge: true });
+
+                    await setDoc(doc(dbFirestore, 'artifacts', proof.appId, 'public', 'data', 'settings', 'config'), {
+                        licenca_pagamento_pendente: false,
+                        licenca_ultimo_rejeitado_em: agoraIso
+                    }, { merge: true });
+
+                    addToast("Comprovante rejeitado. A licença não foi liberada.", "warning");
+                } catch (e) {
+                    console.error(e);
+                    addToast("Erro ao rejeitar comprovante.", "error");
+                } finally {
+                    setProcessingProofId(null);
                 }
             }
         });
@@ -2880,10 +3001,81 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
                         <div className="bg-amber-50 dark:bg-amber-950/40 p-6 rounded-3xl border border-amber-200 dark:border-amber-800/70 flex items-start gap-4">
                             <DollarSign size={24} className="text-amber-500 mt-1 shrink-0"/>
                             <div>
-                                <h4 className="font-black text-amber-800 dark:text-amber-300 text-sm uppercase tracking-widest mb-1">Tesouraria SaaS</h4>
-                                <p className="text-xs text-amber-700 dark:text-amber-300 leading-relaxed font-medium">Se um cliente pagou por fora do sistema (depósito na boca do caixa, dinheiro vivo), utilize o botão "Confirmar Recebimento" para dar baixa. O sistema deles será renovado automaticamente por +30 dias. Para enviar faturação, clique em "Emitir Nota".</p>
+                                <h4 className="font-black text-amber-800 dark:text-amber-300 text-sm uppercase tracking-widest mb-1">Tesouraria & Controladoria SaaS</h4>
+                                <p className="text-xs text-amber-700 dark:text-amber-300 leading-relaxed font-medium">A liberação automática ocorre somente quando o gateway Asaas confirma a liquidação real no servidor. Para PIX direto, o cliente envia o comprovante para a fila de auditoria abaixo — a licença só é liberada após sua conferência no extrato bancário.</p>
                             </div>
                         </div>
+
+                        {pendingLicenseProofs.length > 0 && (
+                            <div className="bg-white dark:bg-slate-900 p-5 rounded-3xl border-2 border-amber-300 dark:border-amber-700/70 shadow-sm space-y-4">
+                                <div className="flex items-center justify-between gap-3">
+                                    <div className="flex items-center gap-2.5">
+                                        <ShieldAlert size={20} className="text-amber-600 dark:text-amber-400" />
+                                        <div>
+                                            <h4 className="font-black text-slate-900 dark:text-white text-sm uppercase tracking-wider">
+                                                Comprovantes PIX de Licença Aguardando Auditoria ({pendingLicenseProofs.length})
+                                            </h4>
+                                            <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">
+                                                Confira o crédito real no extrato da conta antes de aprovar a liberação.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div className="grid gap-3">
+                                    {pendingLicenseProofs.map((proof) => (
+                                        <div key={proof.id} className="p-4 rounded-2xl bg-amber-50/60 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-800/50 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                                            <div className="space-y-1">
+                                                <div className="flex items-center flex-wrap gap-2">
+                                                    <span className="font-black text-slate-900 dark:text-white text-sm">{proof.igrejaNome || proof.appId}</span>
+                                                    <span className="text-[10px] font-mono bg-white dark:bg-slate-800 px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">
+                                                        Tenant: {proof.appId}
+                                                    </span>
+                                                    <span className="text-xs font-black text-emerald-700 dark:text-emerald-400 tabular-nums">
+                                                        R$ {Number(proof.valor || 0).toFixed(2)}
+                                                    </span>
+                                                </div>
+                                                <div className="flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-slate-600 dark:text-slate-400">
+                                                    {proof.txid && <span className="font-mono">TxID: {proof.txid}</span>}
+                                                    {proof.e2eId && <span className="font-mono font-bold text-indigo-700 dark:text-indigo-300">E2E: {proof.e2eId}</span>}
+                                                    {proof.enviado_por && <span>Enviado por: {proof.enviado_por}</span>}
+                                                    {proof.enviado_em && <span>Data: {new Date(proof.enviado_em).toLocaleString('pt-BR')}</span>}
+                                                </div>
+                                            </div>
+
+                                            <div className="flex items-center flex-wrap gap-2">
+                                                {proof.comprovanteBase64 && (
+                                                    <a
+                                                        href={proof.comprovanteBase64}
+                                                        download={`comprovante_licenca_${proof.appId}_${proof.id}`}
+                                                        className="px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-indigo-700 dark:text-indigo-300 text-xs font-bold flex items-center gap-1.5 hover:bg-indigo-50 transition-colors"
+                                                    >
+                                                        <Eye size={14} /> Baixar Comprovante
+                                                    </a>
+                                                )}
+                                                <Button
+                                                    onClick={() => handleRejectLicenseProof(proof)}
+                                                    disabled={processingProofId === proof.id}
+                                                    variant="danger"
+                                                    className="px-3.5 py-2 text-xs"
+                                                >
+                                                    <X size={14} /> Rejeitar
+                                                </Button>
+                                                <Button
+                                                    onClick={() => handleApproveLicenseProof(proof)}
+                                                    disabled={processingProofId === proof.id}
+                                                    variant="success"
+                                                    className="px-4 py-2 text-xs"
+                                                >
+                                                    {processingProofId === proof.id ? <Loader2 size={14} className="animate-spin" /> : <CheckCheck size={14} />}
+                                                    Aprovar e Liberar (+30d)
+                                                </Button>
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        )}
 
                         <div className="grid gap-4">
                             {tenants.map(t => {

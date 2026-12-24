@@ -43,6 +43,7 @@ import {
   copyToClipboard, generatePixPayload, safeRender, safeText, ICON_MAP, getIcon, THEME_COLORS, REGRA_DOMINGOS, PortalHeader
 } from '../App';
 import { MapaEstatisticoConvencional } from './MapaEstatisticoConvencional';
+import { isLancamentoValidado } from '../utils/financialAudit';
 
 // Helper para formatar / resolver valores de campos em formato legível
 const resolveFieldValue = (item: any, key: string, db: any) => {
@@ -1466,16 +1467,17 @@ RESSALTAMOS QUE, A PARTIR DA PRESENTE DATA, O(A) MESMO(A) FICA DESLIGADO(A) DE Q
     const handleGenerateReport = () => { 
         const type = configModal.type; 
         let payload = {}; 
+        const financeiroValidado = (db.financeiro || []).filter((f: any) => isLancamentoValidado(f));
         
         switch(type) { 
             case 'rel_fluxo': 
-                payload = { financeiro: db.financeiro, data_inicio: inputs.data_inicio, data_fim: inputs.data_fim, congregacao_id: inputs.congregacao_id || 'todas' }; 
+                payload = { financeiro: financeiroValidado, data_inicio: inputs.data_inicio, data_fim: inputs.data_fim, congregacao_id: inputs.congregacao_id || 'todas' }; 
                 break; 
             case 'rel_ebd': 
                 payload = { turmas: db.ebd.turmas, alunos: db.ebd.alunos, membros: db.membros }; 
                 break; 
             case 'rel_missoes': 
-                payload = { ...db.missoes, financeiro: db.financeiro.filter(f=>f.categoria==='Missões'), data_inicio: inputs.data_inicio, data_fim: inputs.data_fim, congregacao_id: inputs.congregacao_id || 'todas' }; 
+                payload = { ...db.missoes, financeiro: financeiroValidado.filter(f=>f.categoria==='Missões'), data_inicio: inputs.data_inicio, data_fim: inputs.data_fim, congregacao_id: inputs.congregacao_id || 'todas' }; 
                 break; 
             case 'rel_carnes': 
                 payload = { carnes: db.carnes, membros: db.membros }; 
@@ -1508,7 +1510,7 @@ RESSALTAMOS QUE, A PARTIR DA PRESENTE DATA, O(A) MESMO(A) FICA DESLIGADO(A) DE Q
                 payload = { membros: db.membros.filter(m => ['Auxiliar', 'Diácono', 'Presbítero', 'Evangelista', 'Pastor', 'Missionário'].includes(m.cargo)) };
                 break;
             case 'rel_contador':
-                payload = { financeiro: db.financeiro, fornecedores: db.fornecedores, centro_custo: db.centro_custo, data_inicio: inputs.data_inicio, data_fim: inputs.data_fim, congregacao_id: inputs.congregacao_id || 'todas' };
+                payload = { financeiro: financeiroValidado, fornecedores: db.fornecedores, centro_custo: db.centro_custo, data_inicio: inputs.data_inicio, data_fim: inputs.data_fim, congregacao_id: inputs.congregacao_id || 'todas' };
                 break;
             case 'rel_ata_reuniao':
                 payload = { config: inputs };
@@ -1520,7 +1522,7 @@ RESSALTAMOS QUE, A PARTIR DA PRESENTE DATA, O(A) MESMO(A) FICA DESLIGADO(A) DE Q
                 payload = { 
                     orcamentos: db.orcamentos || [], 
                     centro_custo: db.centro_custo || [], 
-                    financeiro: db.financeiro || [],
+                    financeiro: financeiroValidado,
                     filtro_tipo: inputs.filtro_tipo || 'ano', 
                     ano: inputs.ano || new Date().getFullYear(),
                     mes: inputs.mes || '',

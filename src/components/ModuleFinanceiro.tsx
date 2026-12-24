@@ -44,6 +44,12 @@ import {
 import { ModuloRemessasCongregacoes } from './ModuloRemessasCongregacoes';
 import { InformeRendimentosIRPF } from './InformeRendimentosIRPF';
 import { ModalPixDinamico } from './ModalPixDinamico';
+import {
+    isLancamentoValidado,
+    isEntradaValidada,
+    isSaidaPagaValidada,
+    isLancamentoPendenteConfirmacao
+} from '../utils/financialAudit';
 
 const SyncStatusIndicator = ({ isOnline }: { isOnline: boolean }) => {
     const [lastSync, setLastSync] = useState<Date>(new Date());
@@ -146,7 +152,7 @@ const INITIAL_DDA_SEED = [
 
 // Exporting component
 const ModuleFinanceiro = ({ initialTab = 1 }) => {
-    const { db, openModal, setDoc, doc, dbFirestore, appId, addToast, setPrintMode, setPrintData, setPreviewOpen, logAction, user, isOnline, setDbState, setConfirmDialog } = useContext(ChurchContext);
+    const { db, openModal, setDoc, doc, dbFirestore, appId, addToast, setPrintMode, setPrintData, setPreviewOpen, logAction, user, isOnline, setDbState, setConfirmDialog, setView } = useContext(ChurchContext);
     const [tab, setTab] = useState(initialTab);
     const [filterDate, setFilterDate] = useState(new Date().toISOString().slice(0, 7));
     const [statusFilter, setStatusFilter] = useState('todos');
@@ -213,32 +219,55 @@ const ModuleFinanceiro = ({ initialTab = 1 }) => {
     const handlePixSuccess = async (paymentData: any) => {
         try {
             const selectedMembro = (db.membros || []).find((m: any) => m.id === pixMembroId);
+            const confirmedByGateway = paymentData?.confirmedByGateway === true;
+            const agoraIso = new Date().toISOString();
             const novaEntrada = {
                 tipo: 'entrada',
-                descricao: `${pixDescricao} (PIX Instantâneo liquidado)`,
+                descricao: confirmedByGateway
+                    ? `${pixDescricao} (PIX Liquidado via Gateway)`
+                    : `${pixDescricao} (PIX — Aguardando Confirmação Bancária)`,
                 categoria: pixCategoria === 'dizimo' ? 'Dízimos' : (pixCategoria === 'oferta' ? 'Ofertas' : 'Outras Entradas'),
                 valor: Number(paymentData.valor),
                 data_competencia: getTodayDate(),
-                data_pagamento: getTodayDate(),
-                status: 'pago',
-                conciliado: true,
+                data_pagamento: confirmedByGateway ? getTodayDate() : '',
+                status: confirmedByGateway ? 'pago' : 'pendente',
+                conciliado: confirmedByGateway,
+                verificado_bancario: confirmedByGateway,
+                origem_lancamento: confirmedByGateway ? 'pix_gateway_asaas' : 'pix_direto_admin',
+                origem_conciliacao: confirmedByGateway ? 'gateway_asaas' : 'aguardando_conciliacao',
+                pix_txid: paymentData.txid || '',
+                tx_api_banco: confirmedByGateway ? (paymentData.gatewayPaymentId || paymentData.txid || '') : '',
+                conciliado_em: confirmedByGateway ? (paymentData.paidAt || agoraIso) : null,
                 membro_id: pixMembroId || null,
                 membro_nome: selectedMembro?.nome || 'Contribuinte PIX',
                 congregacao_id: congregacaoFilter === 'todas' ? 'sede' : congregacaoFilter,
-                comprovante: paymentData.comprovante || paymentData.txid,
+                comprovante: paymentData.comprovante || (confirmedByGateway ? paymentData.txid : null),
                 forma_pagamento: 'PIX',
+                created_at: agoraIso,
                 historico: [{
                     usuario_nome: user?.nome || 'Sistema PIX',
-                    usuario_id: user?.id || 'pix-auto',
-                    data: new Date().toISOString(),
-                    descricao: `Liquidado instantaneamente via PIX BACEN (TxID: ${paymentData.txid})`
+                    usuario_id: user?.id || 'pix-gateway',
+                    data: agoraIso,
+                    descricao: confirmedByGateway
+                        ? `Liquidação bancária confirmada pelo gateway Asaas (TxID: ${paymentData.txid})`
+                        : `PIX registrado como pendente de conciliação bancária (TxID: ${paymentData.txid || 'direto'})`
                 }]
             };
 
             const colRef = collection(dbFirestore, 'artifacts', appId, 'public', 'data', 'financeiro');
             await addDoc(colRef, novaEntrada);
-            logAction('PIX_LIQUIDADO_INSTANTANEO', `Recebeu R$ ${Number(paymentData.valor).toFixed(2)} via PIX (${pixDescricao})`, 'financeiro', paymentData.txid);
-            addToast(`Recebimento PIX de R$ ${Number(paymentData.valor).toFixed(2)} computado no caixa com sucesso!`, 'success');
+            logAction(
+                confirmedByGateway ? 'PIX_LIQUIDADO_GATEWAY' : 'PIX_PENDENTE_CONCILIACAO',
+                `${confirmedByGateway ? 'Confirmado no gateway' : 'Registrado como pendente'} R$ ${Number(paymentData.valor).toFixed(2)} via PIX (${pixDescricao})`,
+                'financeiro',
+                paymentData.txid || ''
+            );
+            addToast(
+                confirmedByGateway
+                    ? `Recebimento PIX de R$ ${Number(paymentData.valor).toFixed(2)} confirmado pelo gateway e validado no caixa!`
+                    : `PIX de R$ ${Number(paymentData.valor).toFixed(2)} registrado na fila de Pendências. Ele entrará na planilha validada após confirmação na Conciliação Bancária.`,
+                confirmedByGateway ? 'success' : 'info'
+            );
             setPixCobrarOpen(false);
             setPixInputModal(false);
         } catch (err: any) {
@@ -247,10 +276,59 @@ const ModuleFinanceiro = ({ initialTab = 1 }) => {
         }
     };
 
+    const handlePixPending = async (pendingData: {
+        txid: string;
+        valor: number;
+        e2eId?: string;
+        comprovante?: string | null;
+    }) => {
+        try {
+            const selectedMembro = (db.membros || []).find((m: any) => m.id === pixMembroId);
+            const agoraIso = new Date().toISOString();
+            const novaEntrada = {
+                tipo: 'entrada',
+                descricao: `${pixDescricao} (PIX Direto — Aguardando Conciliação)`,
+                categoria: pixCategoria === 'dizimo' ? 'Dízimos' : (pixCategoria === 'oferta' ? 'Ofertas' : 'Outras Entradas'),
+                valor: Number(pendingData.valor),
+                data_competencia: getTodayDate(),
+                data_pagamento: '',
+                status: 'pendente',
+                conciliado: false,
+                verificado_bancario: false,
+                origem_lancamento: 'pix_direto_admin',
+                origem_conciliacao: 'aguardando_conciliacao',
+                pix_txid: pendingData.txid || '',
+                codigo_e2e_informado: pendingData.e2eId || '',
+                comprovante: pendingData.comprovante || null,
+                membro_id: pixMembroId || null,
+                membro_nome: selectedMembro?.nome || 'Contribuinte PIX',
+                congregacao_id: congregacaoFilter === 'todas' ? 'sede' : congregacaoFilter,
+                forma_pagamento: 'PIX',
+                created_at: agoraIso,
+                historico: [{
+                    usuario_nome: user?.nome || 'Tesouraria',
+                    usuario_id: user?.id || 'admin',
+                    data: agoraIso,
+                    descricao: `PIX direto informado e enviado para Conciliação Bancária (TxID: ${pendingData.txid}${pendingData.e2eId ? `, E2E: ${pendingData.e2eId}` : ''})`
+                }]
+            };
+
+            const colRef = collection(dbFirestore, 'artifacts', appId, 'public', 'data', 'financeiro');
+            const docRef = await addDoc(colRef, novaEntrada);
+            logAction('PIX_PENDENTE_CONCILIACAO', `PIX direto de R$ ${Number(pendingData.valor).toFixed(2)} enviado para Conciliação Bancária`, 'financeiro', docRef.id);
+            addToast(`PIX de R$ ${Number(pendingData.valor).toFixed(2)} registrado como PENDENTE. Confirme na Conciliação Bancária para validar na planilha.`, 'info');
+            setPixCobrarOpen(false);
+            setPixInputModal(false);
+        } catch (err: any) {
+            console.error("Erro ao registrar PIX pendente:", err);
+            addToast("Falha ao registrar PIX pendente no banco.", "error");
+        }
+    };
+
     // DDA Interactive Cash Flow Comparison memo
     const ddaChartData = useMemo(() => {
         const saidasDda = filteredDdaBoletos.filter((b: any) => b.status === 'pendente');
-        const entradasReal = (db.financeiro || []).filter((f: any) => f.tipo === 'entrada');
+        const entradasReal = (db.financeiro || []).filter((f: any) => isEntradaValidada(f));
 
         const daysMap: Record<string, { dia: string, entradas: number, contasDda: number }> = {};
         const days = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
@@ -943,14 +1021,24 @@ const ModuleFinanceiro = ({ initialTab = 1 }) => {
         return map;
     }, [db.fornecedores]);
 
+    // Lançamentos pendentes de confirmação/conciliação (Portal PIX, PIX Direto ou Manual ainda não conciliado)
+    const pendentesConfirmacao = useMemo(() => {
+        return (db.financeiro || []).filter(f => {
+            const congMatch = congregacaoFilter === 'todas' || f.congregacao_id === congregacaoFilter || (!f.congregacao_id && congregacaoFilter === 'sede');
+            return congMatch && isLancamentoPendenteConfirmacao(f);
+        });
+    }, [db.financeiro, congregacaoFilter]);
+
     const baseFinanceiro = useMemo(() => {
         return (db.financeiro || []).filter(f => {
             const congMatch = congregacaoFilter === 'todas' || f.congregacao_id === congregacaoFilter || (!f.congregacao_id && congregacaoFilter === 'sede');
-            
-            // NOVO: Oculta entradas do portal que ainda não foram conciliadas pela tesouraria
-            const isPortalPendente = f.tipo === 'entrada' && f.conciliado === false && String(f.descricao).includes('via Portal');
-            
-            return congMatch && !isPortalPendente;
+            if (!congMatch || f.deleted === true) return false;
+            // Controladoria estrita: entradas só entram na planilha validada após confirmação/conciliação real
+            if (f.tipo === 'entrada') {
+                return isEntradaValidada(f);
+            }
+            // Saídas pagas só entram como confirmadas se validadas; contas a pagar ('pendente') permanecem visíveis na aba de Gestão de Despesas
+            return true;
         });
     }, [db.financeiro, congregacaoFilter]);
 
@@ -986,11 +1074,16 @@ const ModuleFinanceiro = ({ initialTab = 1 }) => {
     }, [baseFinanceiro, searchFiltroData, filterDate, searchFiltroNome, fornecedoresMap]);
 
     const { entradas, saidas, despesasPendentes, saldoAtual, saldoGeral } = useMemo(() => {
-        const ent = financeiroFiltrado.filter(f => f.tipo === 'entrada').reduce((acc, curr) => acc + (parseFloat(curr.valor) || 0), 0);
-        const sai = financeiroFiltrado.filter(f => f.tipo === 'saida' && f.status === 'pago').reduce((acc, curr) => acc + (parseFloat(curr.valor) || 0), 0);
+        const ent = financeiroFiltrado.filter(f => isEntradaValidada(f)).reduce((acc, curr) => acc + (parseFloat(curr.valor) || 0), 0);
+        const sai = financeiroFiltrado.filter(f => isSaidaPagaValidada(f)).reduce((acc, curr) => acc + (parseFloat(curr.valor) || 0), 0);
         const pendentes = (db.financeiro || []).filter(f => f.tipo === 'saida' && f.status === 'pendente' && (congregacaoFilter === 'todas' || f.congregacao_id === congregacaoFilter || (!f.congregacao_id && congregacaoFilter === 'sede'))).reduce((acc, curr) => acc + (parseFloat(curr.valor) || 0), 0);
         const salAtual = ent - sai;
-        const salGeral = (db.financeiro || []).filter(f=>f.tipo==='entrada' && !(f.conciliado === false && String(f.descricao).includes('via Portal')) && (congregacaoFilter === 'todas' || f.congregacao_id === congregacaoFilter || (!f.congregacao_id && congregacaoFilter === 'sede'))).reduce((a,c)=>a+(parseFloat(c.valor)||0),0) - (db.financeiro || []).filter(f=>f.tipo==='saida' && f.status === 'pago' && (congregacaoFilter === 'todas' || f.congregacao_id === congregacaoFilter || (!f.congregacao_id && congregacaoFilter === 'sede'))).reduce((a,c)=>a+(parseFloat(c.valor)||0),0);
+        const salGeral = (db.financeiro || [])
+            .filter(f => isEntradaValidada(f) && (congregacaoFilter === 'todas' || f.congregacao_id === congregacaoFilter || (!f.congregacao_id && congregacaoFilter === 'sede')))
+            .reduce((a, c) => a + (parseFloat(c.valor) || 0), 0)
+          - (db.financeiro || [])
+            .filter(f => isSaidaPagaValidada(f) && (congregacaoFilter === 'todas' || f.congregacao_id === congregacaoFilter || (!f.congregacao_id && congregacaoFilter === 'sede')))
+            .reduce((a, c) => a + (parseFloat(c.valor) || 0), 0);
 
         return {
             entradas: ent,
@@ -1002,9 +1095,11 @@ const ModuleFinanceiro = ({ initialTab = 1 }) => {
     }, [financeiroFiltrado, db.financeiro, congregacaoFilter]);
 
     const exportarExcelFinanceiro = (tipo: 'entrada' | 'saida') => {
-        const registros = tabelaFinanceiroFiltrada.filter(f => f.tipo === tipo);
+        const registros = tipo === 'entrada'
+            ? tabelaFinanceiroFiltrada.filter(f => isEntradaValidada(f))
+            : tabelaFinanceiroFiltrada.filter(f => isSaidaPagaValidada(f));
         if (registros.length === 0) {
-            addToast(`Nenhum lançamento de ${tipo === 'entrada' ? 'entrada' : 'saída'} encontrado para exportar.`, 'info');
+            addToast(`Nenhum lançamento confirmado de ${tipo === 'entrada' ? 'entrada' : 'saída'} encontrado para exportar.`, 'info');
             return;
         }
         
@@ -1087,7 +1182,7 @@ const ModuleFinanceiro = ({ initialTab = 1 }) => {
         const doisMesesAtras = new Date(); doisMesesAtras.setMonth(hoje.getMonth() - 2);
         const quatroMesesAtras = new Date(); quatroMesesAtras.setMonth(hoje.getMonth() - 4);
 
-        const dizimos = db.financeiro.filter(f => f.tipo === 'entrada' && f.categoria?.toLowerCase().includes('dízimo') && !(f.conciliado === false && String(f.descricao).includes('via Portal')));
+        const dizimos = db.financeiro.filter(f => isEntradaValidada(f) && (f.categoria?.toLowerCase().includes('dízimo') || f.categoria?.toLowerCase().includes('dizimo')));
 
         return db.membros.filter(m => m.status !== 'Inativo').map(membro => {
             const dizimosMembro = dizimos.filter(d => d.membro_id === membro.id).sort((a,b) => new Date(b.data_competencia).getTime() - new Date(a.data_competencia).getTime());
@@ -1176,11 +1271,11 @@ const ModuleFinanceiro = ({ initialTab = 1 }) => {
             });
             
             const entradasTotal = mensalTrans
-                .filter((f: any) => f.tipo === 'entrada' && !(f.conciliado === false && String(f.descricao).includes('via Portal')))
+                .filter((f: any) => isEntradaValidada(f))
                 .reduce((acc, curr) => acc + (parseFloat(curr.valor) || 0), 0);
 
             const saidasTotal = mensalTrans
-                .filter((f: any) => f.tipo === 'saida' && f.status === 'pago')
+                .filter((f: any) => isSaidaPagaValidada(f))
                 .reduce((acc, curr) => acc + (parseFloat(curr.valor) || 0), 0);
 
             return {
@@ -1192,7 +1287,7 @@ const ModuleFinanceiro = ({ initialTab = 1 }) => {
     }, [transacoesAnoCorrente, currentYear]);
 
     const categoriaEntradasData = useMemo(() => {
-        const entries = financeiroFiltrado.filter(f => f.tipo === 'entrada');
+        const entries = financeiroFiltrado.filter(f => isEntradaValidada(f));
         const map = new Map();
         entries.forEach(f => {
             const cat = f.categoria || 'Geral/Outros';
@@ -1207,7 +1302,7 @@ const ModuleFinanceiro = ({ initialTab = 1 }) => {
     }, [financeiroFiltrado]);
 
     const categoriaSaidasData = useMemo(() => {
-        const expenses = financeiroFiltrado.filter(f => f.tipo === 'saida' && f.status === 'pago');
+        const expenses = financeiroFiltrado.filter(f => isSaidaPagaValidada(f));
         const map = new Map();
         expenses.forEach(f => {
             const cat = f.categoria || 'Geral/Outros';
@@ -1704,7 +1799,30 @@ const ModuleFinanceiro = ({ initialTab = 1 }) => {
                                 )}
                             </div>
                         </div>
-                        <GenericTable title="" type="entrada" data={tabelaFinanceiroFiltrada.filter(f => f.tipo === 'entrada')} columns={[{header:'Data', key:'data_competencia', render: d=><span className="tabular-nums font-medium">{formatDateLocal(d.data_competencia)}</span>}, {header:'Descrição', key:'descricao', render: f => <div className="flex flex-col"><div className="flex items-center gap-2"><span className="font-semibold text-slate-900 dark:text-slate-100">{f.descricao}</span>{f.comprovante && <button onClick={(e) => { e.stopPropagation(); handleDownloadAnexo(f.comprovante, 'entrada'); }} className="text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 bg-indigo-50 dark:bg-indigo-950/40 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 p-1 rounded-lg border border-indigo-200/70 dark:border-indigo-800/50 transition-colors cursor-pointer" title="Transferir Comprovativo"><Paperclip size={12}/></button>}</div><span className="text-[10px] text-slate-500 dark:text-slate-400 uppercase font-semibold tracking-wider">{!f.congregacao_id || f.congregacao_id === 'sede' ? 'Sede Principal' : db.congregacoes.find(c=>c.id===f.congregacao_id)?.nome}</span></div>}, {header:'Membro', key:'membro_id', render: f => f.membro_nome || f.membro_id ? (db.membros.find(m=>m.id===f.membro_id)?.nome || f.membro_nome) : <span className="text-slate-400 italic">-</span>}, {header:'Categoria', key:'categoria', render: c => <span className="text-[11px] font-semibold bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/50 px-2 py-0.5 rounded-md">{c.categoria}</span>}, {header:'Valor', key:'valor', render: v => <span className="font-bold text-emerald-600 dark:text-emerald-400 tabular-nums whitespace-nowrap">R$ {parseFloat(v.valor).toFixed(2)}</span>}]} customActions={(item) => (
+                        {pendentesConfirmacao.filter(p => p.tipo === 'entrada').length > 0 && (
+                            <div className="mb-4 p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                <div className="flex items-start gap-3">
+                                    <AlertTriangle size={18} className="text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
+                                    <div>
+                                        <p className="text-xs font-black uppercase tracking-wider text-amber-800 dark:text-amber-300">
+                                            {pendentesConfirmacao.filter(p => p.tipo === 'entrada').length} entrada(s) aguardando confirmação bancária (R$ {pendentesConfirmacao.filter(p => p.tipo === 'entrada').reduce((acc, item) => acc + (parseFloat(item.valor) || 0), 0).toLocaleString('pt-BR', { minimumFractionDigits: 2 })})
+                                        </p>
+                                        <p className="text-[11px] text-amber-700 dark:text-amber-400 font-medium mt-0.5">
+                                            Lançamentos PIX e manuais ficam retidos na fila de pendências e só entram nesta planilha validada e no saldo após conferência real na Conciliação Bancária.
+                                        </p>
+                                    </div>
+                                </div>
+                                {setView && (
+                                    <button
+                                        onClick={() => setView('fin_conciliacao')}
+                                        className="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold whitespace-nowrap shadow-xs transition-colors cursor-pointer self-start sm:self-center"
+                                    >
+                                        Ir para Conciliação Bancária
+                                    </button>
+                                )}
+                            </div>
+                        )}
+                        <GenericTable title="" type="entrada" data={tabelaFinanceiroFiltrada.filter(f => isEntradaValidada(f))} columns={[{header:'Data', key:'data_competencia', render: d=><span className="tabular-nums font-medium">{formatDateLocal(d.data_competencia)}</span>}, {header:'Descrição', key:'descricao', render: f => <div className="flex flex-col"><div className="flex items-center gap-2"><span className="font-semibold text-slate-900 dark:text-slate-100">{f.descricao}</span>{f.comprovante && <button onClick={(e) => { e.stopPropagation(); handleDownloadAnexo(f.comprovante, 'entrada'); }} className="text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 bg-indigo-50 dark:bg-indigo-950/40 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 p-1 rounded-lg border border-indigo-200/70 dark:border-indigo-800/50 transition-colors cursor-pointer" title="Transferir Comprovativo"><Paperclip size={12}/></button>}</div><span className="text-[10px] text-slate-500 dark:text-slate-400 uppercase font-semibold tracking-wider">{!f.congregacao_id || f.congregacao_id === 'sede' ? 'Sede Principal' : db.congregacoes.find(c=>c.id===f.congregacao_id)?.nome}</span></div>}, {header:'Membro', key:'membro_id', render: f => f.membro_nome || f.membro_id ? (db.membros.find(m=>m.id===f.membro_id)?.nome || f.membro_nome) : <span className="text-slate-400 italic">-</span>}, {header:'Categoria', key:'categoria', render: c => <span className="text-[11px] font-semibold bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/50 px-2 py-0.5 rounded-md">{c.categoria}</span>}, {header:'Valor', key:'valor', render: v => <span className="font-bold text-emerald-600 dark:text-emerald-400 tabular-nums whitespace-nowrap">R$ {parseFloat(v.valor).toFixed(2)}</span>}]} customActions={(item) => (
                             <div className="flex gap-1.5">
                                 <button onClick={() => { setPrintData({ item, igreja: db.igreja }); setPrintMode('recibo'); setPreviewOpen(true); }} className="p-2 text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/40 rounded-xl transition-colors bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 cursor-pointer" title="Imprimir Recibo"><Receipt size={16}/></button>
                                 <button onClick={() => setSelectedHistoryItem(item)} className="p-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-xl transition-colors bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 cursor-pointer" title="Histórico de Alterações"><History size={16}/></button>
@@ -1745,7 +1863,7 @@ const ModuleFinanceiro = ({ initialTab = 1 }) => {
                                 )}
                             </div>
                         </div>
-                        <GenericTable title="" type="saida" data={tabelaFinanceiroFiltrada.filter(f => f.tipo === 'saida')} columns={[{header:'Vencimento', key:'data_vencimento', render: d=><span className="tabular-nums font-medium">{formatDateLocal(d.data_vencimento)}</span>}, {header:'Descrição', key:'descricao', render: f => <div className="flex flex-col"><div className="flex items-center gap-2"><span className="font-semibold text-slate-900 dark:text-slate-100">{f.descricao}</span>{f.comprovante && <button onClick={(e) => { e.stopPropagation(); handleDownloadAnexo(f.comprovante, 'saida'); }} className="text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 bg-indigo-50 dark:bg-indigo-950/40 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 p-1 rounded-lg border border-indigo-200/70 dark:border-indigo-800/50 transition-colors cursor-pointer" title="Transferir Comprovativo"><Paperclip size={12}/></button>}</div><span className="text-[10px] text-slate-500 dark:text-slate-400 uppercase font-semibold tracking-wider">{!f.congregacao_id || f.congregacao_id === 'sede' ? 'Sede Principal' : db.congregacoes.find(c=>c.id===f.congregacao_id)?.nome}</span></div>}, {header:'Fornecedor', key:'fornecedor_id', render: f => f.fornecedor_id ? (db.fornecedores.find(forn=>forn.id===f.fornecedor_id)?.nome || f.fornecedor_id) : <span className="text-slate-400 italic">-</span>}, {header:'Valor', key:'valor', render: v => <span className="font-bold text-rose-600 dark:text-rose-400 tabular-nums whitespace-nowrap">R$ {parseFloat(v.valor).toFixed(2)}</span>}, {header:'Status', key:'status', render: s => s.status === 'pago' ? <span className="text-[10px] font-bold bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/50 px-2 py-0.5 rounded-md uppercase">Pago</span> : <span className="text-[10px] font-bold bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 border border-rose-200/70 dark:border-rose-800/50 px-2 py-0.5 rounded-md uppercase">Pendente</span>}]} customActions={(item) => (
+                        <GenericTable title="" type="saida" data={tabelaFinanceiroFiltrada.filter(f => f.tipo === 'saida')} columns={[{header:'Vencimento', key:'data_vencimento', render: d=><span className="tabular-nums font-medium">{formatDateLocal(d.data_vencimento)}</span>}, {header:'Descrição', key:'descricao', render: f => <div className="flex flex-col"><div className="flex items-center gap-2"><span className="font-semibold text-slate-900 dark:text-slate-100">{f.descricao}</span>{f.comprovante && <button onClick={(e) => { e.stopPropagation(); handleDownloadAnexo(f.comprovante, 'saida'); }} className="text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 bg-indigo-50 dark:bg-indigo-950/40 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 p-1 rounded-lg border border-indigo-200/70 dark:border-indigo-800/50 transition-colors cursor-pointer" title="Transferir Comprovativo"><Paperclip size={12}/></button>}</div><span className="text-[10px] text-slate-500 dark:text-slate-400 uppercase font-semibold tracking-wider">{!f.congregacao_id || f.congregacao_id === 'sede' ? 'Sede Principal' : db.congregacoes.find(c=>c.id===f.congregacao_id)?.nome}</span></div>}, {header:'Fornecedor', key:'fornecedor_id', render: f => f.fornecedor_id ? (db.fornecedores.find(forn=>forn.id===f.fornecedor_id)?.nome || f.fornecedor_id) : <span className="text-slate-400 italic">-</span>}, {header:'Valor', key:'valor', render: v => <span className="font-bold text-rose-600 dark:text-rose-400 tabular-nums whitespace-nowrap">R$ {parseFloat(v.valor).toFixed(2)}</span>}, {header:'Status', key:'status', render: s => isSaidaPagaValidada(s) ? <span className="text-[10px] font-bold bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/50 px-2 py-0.5 rounded-md uppercase">Pago / Conciliado</span> : s.status === 'pago' && s.conciliado === false ? <span className="text-[10px] font-bold bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border border-amber-200/70 dark:border-amber-800/50 px-2 py-0.5 rounded-md uppercase">Aguard. Conciliação</span> : <span className="text-[10px] font-bold bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 border border-rose-200/70 dark:border-rose-800/50 px-2 py-0.5 rounded-md uppercase">Pendente</span>}]} customActions={(item) => (
                             <div className="flex gap-1.5">
                                 <button onClick={() => { setPrintData({ item, igreja: db.igreja, fornecedores: db.fornecedores }); setPrintMode('recibo'); setPreviewOpen(true); }} className="p-2 text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/40 rounded-xl transition-colors bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 cursor-pointer" title="Imprimir Recibo"><Receipt size={16}/></button>
                                 <button onClick={() => setSelectedHistoryItem(item)} className="p-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-xl transition-colors bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 cursor-pointer" title="Histórico de Alterações"><History size={16}/></button>
@@ -3706,7 +3824,7 @@ const ModuleFinanceiro = ({ initialTab = 1 }) => {
                 document.body
             )}
 
-            {/* MODAL PIX DINÂMICO BACEN COM VERIFICAÇÃO AUTOMÁTICA */}
+            {/* MODAL PIX DINÂMICO COM CONFIRMAÇÃO REAL (GATEWAY OU FILA DE CONCILIAÇÃO) */}
             <ModalPixDinamico 
                 isOpen={pixCobrarOpen}
                 onClose={() => setPixCobrarOpen(false)}
@@ -3715,11 +3833,14 @@ const ModuleFinanceiro = ({ initialTab = 1 }) => {
                 categoria={pixCategoria}
                 membroId={pixMembroId}
                 membroNome={(db.membros || []).find((m: any) => m.id === pixMembroId)?.nome}
-                chavePix={db.igreja?.chave_pix || db.igreja?.cnpj || 'financeiro@igreja.org'}
+                chavePix={db.igreja?.chave_pix || db.igreja?.cnpj || ''}
                 beneficiario={db.igreja?.nome || 'Igreja Evangélica Assembleia de Deus'}
                 cidade={db.igreja?.cidade || 'São Paulo'}
                 appId={appId}
+                bankApiKey={db.igreja?.bank_api_key || ''}
+                bankSandbox={db.igreja?.bank_sandbox}
                 onSuccess={handlePixSuccess}
+                onPendingRegistration={handlePixPending}
             />
         </div>
     );

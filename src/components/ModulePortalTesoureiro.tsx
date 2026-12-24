@@ -42,6 +42,11 @@ import {
 } from '../App';
 import { ModuloRemessasCongregacoes } from './ModuloRemessasCongregacoes';
 import { InformeRendimentosIRPF } from './InformeRendimentosIRPF';
+import {
+  isLancamentoValidado,
+  isLancamentoPendenteConfirmacao,
+  verificarPixPendentesNoGateway
+} from '../utils/financialAudit';
 
 // Exporting component
 const ModulePortalTesoureiro = () => {
@@ -89,10 +94,12 @@ const ModulePortalTesoureiro = () => {
 
     const stats = useMemo(() => {
         const list = db.financeiro || [];
-        const entries = list.filter(item => item.tipo === 'entrada' && item.status === 'pago');
-        const totalEntries = entries.reduce((acc, curr) => acc + (parseFloat(curr.valor) || 0), 0);
+        const entries = list.filter((item: any) => item.tipo === 'entrada' && isLancamentoValidado(item));
+        const totalEntries = entries.reduce((acc: number, curr: any) => acc + (parseFloat(curr.valor) || 0), 0);
         
-        const pendingPix = list.filter(item => item.forma_pagamento === 'PIX' && item.conciliado === false).length;
+        const pendingPix = list.filter((item: any) =>
+            String(item.forma_pagamento || '').toUpperCase().includes('PIX') && isLancamentoPendenteConfirmacao(item)
+        ).length;
         
         return {
             totalEntries,
@@ -101,7 +108,7 @@ const ModulePortalTesoureiro = () => {
     }, [db.financeiro]);
 
     const chartData = useMemo(() => {
-        const list = db.financeiro || [];
+        const list = (db.financeiro || []).filter((item: any) => isLancamentoValidado(item));
         const months = [];
         const now = new Date();
         
@@ -114,13 +121,13 @@ const ModulePortalTesoureiro = () => {
             months.push({ key, label, receitas: 0, despesas: 0 });
         }
 
-        list.forEach(item => {
+        list.forEach((item: any) => {
             if (item.data_competencia) {
                 const ym = item.data_competencia.substring(0, 7);
                 const bucket = months.find(m => m.key === ym);
                 if (bucket) {
                     const value = parseFloat(item.valor) || 0;
-                    if (item.tipo === 'entrada' && item.status === 'pago') {
+                    if (item.tipo === 'entrada') {
                         bucket.receitas += value;
                     } else if (item.tipo === 'saida' && item.status === 'pago') {
                         bucket.despesas += value;
@@ -156,8 +163,10 @@ const ModulePortalTesoureiro = () => {
                 descricao: form.descricao.trim(),
                 data_competencia: form.data_competencia || dataAtual,
                 forma_pagamento: form.forma_pagamento,
-                status: form.status,
-                conciliado: form.status === 'pago',
+                status: form.tipo === 'entrada' ? 'pendente' : form.status,
+                conciliado: false,
+                verificado_bancario: false,
+                origem_lancamento: 'portal_tesoureiro_manual',
                 congregacao_id: form.congregacao_id || 'sede',
                 created_at: new Date().toISOString()
             };
@@ -170,7 +179,7 @@ const ModulePortalTesoureiro = () => {
                 }
             }
 
-            if (form.status === 'pago') {
+            if (form.status === 'pago' && form.tipo === 'saida') {
                 novoItem.data_pagamento = form.data_competencia || dataAtual;
             } else {
                 novoItem.data_vencimento = form.data_competencia || dataAtual;
@@ -178,11 +187,10 @@ const ModulePortalTesoureiro = () => {
 
             const docRef = await addDoc(collection(dbFirestore, 'artifacts', appId, 'public', 'data', 'financeiro'), novoItem);
             
-            logAction('CADASTRO', `Tesoureiro registou ${form.tipo === 'entrada' ? 'Receita' : 'Despesa'} de R$ ${numValor.toFixed(2)} - ${form.descricao}`, 'financeiro', docRef.id);
+            logAction('CADASTRO', `Tesoureiro registou ${form.tipo === 'entrada' ? 'Receita' : 'Despesa'} pendente de conciliação de R$ ${numValor.toFixed(2)} - ${form.descricao}`, 'financeiro', docRef.id);
             playNotificationSound();
-            addToast(`Lançamento de ${form.tipo === 'entrada' ? 'Receita' : 'Despesa'} registrado com sucesso!`, "success");
+            addToast(`Lançamento enviado para pendência na Conciliação Bancária! Só entrará na planilha validada após confirmação real.`, "success");
 
-            // Reset
             setForm({
                 tipo: 'entrada',
                 valor: '',
@@ -190,7 +198,7 @@ const ModulePortalTesoureiro = () => {
                 categoria: 'Dízimo',
                 forma_pagamento: 'PIX',
                 data_competencia: new Date().toISOString().split('T')[0],
-                status: 'pago',
+                status: 'pendente',
                 congregacao_id: user?.congregacao_id || 'sede'
             });
             setSelectedMembro(null);
@@ -224,61 +232,68 @@ const ModulePortalTesoureiro = () => {
         });
     };
 
-    const handleAutoValidatePix = () => {
-        const pendingPix = (db.financeiro || []).filter(item => item.forma_pagamento === 'PIX' && item.conciliado === false);
+    const handleAutoValidatePix = async () => {
+        const pendingPix = (db.financeiro || []).filter((item: any) =>
+            String(item.forma_pagamento || '').toUpperCase().includes('PIX') && isLancamentoPendenteConfirmacao(item)
+        );
         if (pendingPix.length === 0) {
-            return addToast("Não há lançamentos de pagamento PIX pendentes para validação.", "info");
+            return addToast("Não há lançamentos PIX pendentes para consulta no gateway.", "info");
         }
-        
+
         setAutoPixScanning(true);
-        setAutoPixLogs([`[INICIALIZANDO] Contatando gateway de cobrança PIX seguro da instituição...`]);
-        
-        const sequence = [
-            `[AUTENTICAÇÃO] Conexão SSL estabelecida com servidor do Banco Central da Igreja...`,
-            `[API_BANCO] Coletando extrato diário unificado das contas de dízimos/ofertas...`,
-            `[CONGREGACAO_SYNC] Mapeando assinaturas digitais e identidades de membros associados...`,
-            `[CONVERGÊNCIA] Batendo depósitos pendentes com o fluxo financeiro de confirmação...`
-        ];
-        
-        let index = 0;
-        const interval = setInterval(() => {
-            if (index < sequence.length) {
-                setAutoPixLogs(prev => [...prev, sequence[index]]);
-                index++;
-            } else {
-                clearInterval(interval);
-                setTimeout(async () => {
-                    const dataAtual = new Date().toISOString().split('T')[0];
-                    let count = 0;
-                    try {
-                        for (let item of pendingPix) {
-                            const transactionHash = 'TX-AUTO-TES-' + Math.random().toString(36).substring(2, 9).toUpperCase();
-                            setAutoPixLogs(prev => [
-                                ...prev,
-                                `[CONCILIADO] ✔ PIX de R$ ${parseFloat(item.valor).toFixed(2)} (${item.membro_nome || 'Lote Geral'}) conciliado na conta! Hash: ${transactionHash}`
-                            ]);
-                            
-                            await setDoc(doc(dbFirestore, 'artifacts', appId, 'public', 'data', 'financeiro', item.id), {
-                                conciliado: true,
-                                data_conciliacao: dataAtual,
-                                status: 'pago',
-                                auto_validado: true,
-                                tx_api_banco: transactionHash
-                            }, { merge: true });
-                            count++;
-                        }
-                        logAction('CONCILIAÇÃO', `Tesoureiro executou conciliação eletrônica rápida e automatizou ${count} transações PIX.`, 'financeiro', 'sync');
-                        playNotificationSound();
-                        addToast(`${count} transações PIX conciliadas automaticamente!`, "success");
-                    } catch (err) {
-                        console.error(err);
-                        addToast("Erro ao atualizar conciliação no servidor.", "error");
-                    } finally {
-                        setAutoPixScanning(false);
-                    }
-                }, 1000);
+        setAutoPixLogs([`[AUDITORIA REAL] Consultando confirmações bancárias reais para ${pendingPix.length} lançamento(s) PIX...`]);
+
+        try {
+            const resp = await verificarPixPendentesNoGateway({
+                appId,
+                items: pendingPix,
+                bankApiKey: db.igreja?.bank_api_key,
+                bankSandbox: db.igreja?.bank_sandbox
+            });
+
+            setAutoPixLogs(resp.logs || []);
+            const dataAtual = new Date().toISOString().split('T')[0];
+            const nowIso = new Date().toISOString();
+            let count = 0;
+
+            for (const r of resp.results || []) {
+                if (!r.confirmed) continue;
+                const item = pendingPix.find((p: any) => p.id === r.id);
+                if (!item) continue;
+
+                await setDoc(doc(dbFirestore, 'artifacts', appId, 'public', 'data', 'financeiro', item.id), {
+                    conciliado: true,
+                    status: 'pago',
+                    verificado_bancario: true,
+                    data_conciliacao: dataAtual,
+                    data_pagamento: (r.paidAt || nowIso).split('T')[0],
+                    origem_conciliacao: 'gateway_asaas_real',
+                    tx_api_banco: r.gatewayPaymentId || r.txid,
+                    comprovante_gateway: r.comprovante || r.gatewayPaymentId || r.txid,
+                    conciliado_por_nome: user?.nome || 'Gateway PIX Real',
+                    conciliado_por_id: user?.id || 'gateway_real',
+                    conciliado_em: nowIso
+                }, { merge: true });
+                count++;
             }
-        }, 850);
+
+            if (count > 0) {
+                logAction('CONCILIAÇÃO_GATEWAY_PIX_REAL', `Tesoureiro confirmou ${count} transação(ões) PIX via gateway real.`, 'financeiro', 'sync');
+                playNotificationSound();
+                addToast(`${count} transação(ões) PIX confirmada(s) no gateway bancário real!`, "success");
+            } else {
+                addToast(
+                    `Nenhum PIX possui confirmação automática no gateway. Os ${resp.pendingCount} lançamento(s) continuam pendentes até conferência real na Conciliação Bancária.`,
+                    "warning"
+                );
+            }
+        } catch (err: any) {
+            console.error(err);
+            setAutoPixLogs(prev => [...prev, `[ERRO] ${err?.message || 'Erro ao consultar gateway bancário.'}`]);
+            addToast(err?.message || "Erro ao consultar conciliação real no servidor.", "error");
+        } finally {
+            setAutoPixScanning(false);
+        }
     };
 
     return (

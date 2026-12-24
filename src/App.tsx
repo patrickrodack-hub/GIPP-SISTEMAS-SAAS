@@ -63,6 +63,8 @@ export {
     playMenuSound, playNotificationSound 
 } from './utils/sharedHelpers';
 import { logoutAdminSession } from './services/adminSession';
+import { LicensePaymentPanel } from './components/LicensePaymentPanel';
+import { isLancamentoValidado } from './utils/financialAudit';
 import { registerAppDialogs, appAlert } from './utils/appDialogs';
 import { 
     transposeCifraText, transposeChord, isChordLine, CHROMATIC_SCALE_SHARP, getSemitoneDifference, getCapoChordShapeKey 
@@ -4828,22 +4830,26 @@ const MemberPortalLayout = () => {
 
     const isThemeDark = osTheme === 'premium_black' || osTheme === 'gipp_clipper' || osTheme === 'dark' || osTheme === 'futuristic' || osTheme === 'linux' || osTheme === 'gipp_cristal';
 
-    const handleVerificarPagamento = async () => {
+    const handleConsultarStatusLicenca = async () => {
         setVerificandoPix(true);
-        setTimeout(async () => {
-            try {
-                await setDoc(doc(dbFirestore, 'artifacts', appId, 'public', 'data', 'settings', 'config'), { 
-                    licenca_status: 'ativo',
-                    licenca_vencimento: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0] // +30 dias
-                }, { merge: true });
-                addToast("Pagamento Confirmado! Sistema Desbloqueado.", "success");
-            } catch (err) {
-                console.error(err);
-                addToast("Erro ao processar ativação.", "error");
-            } finally {
-                setVerificandoPix(false);
+        try {
+            const resp = await fetch('/api/licenca/verificar-pagamento', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ appId })
+            });
+            const data = await resp.json().catch(() => ({}));
+            if (resp.ok && data.confirmed) {
+                addToast("Licença ativa confirmada pelo servidor! Acesso liberado.", "success");
+            } else {
+                addToast("O acesso ainda aguarda renovação e confirmação bancária pela administração da igreja.", "warning");
             }
-        }, 2500);
+        } catch (err) {
+            console.error(err);
+            addToast("Erro ao consultar status da licença no servidor.", "error");
+        } finally {
+            setVerificandoPix(false);
+        }
     };
 
     const isLicenseValid = () => {
@@ -4869,32 +4875,24 @@ const MemberPortalLayout = () => {
                     <ThemeToggle variant="dark" />
                     <FullScreenToggle variant="dark" />
                 </div>
-                <div className="relative z-10 w-full max-w-xl bg-white/15 backdrop-blur-xl rounded-[2.5rem] shadow-2xl border border-white/25 p-8 flex flex-col items-center text-center">
+                <div className="relative z-10 w-full max-w-lg bg-white/15 backdrop-blur-xl rounded-[2.5rem] shadow-2xl border border-white/25 p-8 flex flex-col items-center text-center">
                     <Lock size={56} className="text-rose-500 mb-4 animate-pulse" />
-                    <h1 className="text-2xl md:text-3xl font-black mb-3 text-white">Sistema de Membros Bloqueado</h1>
+                    <h1 className="text-2xl md:text-3xl font-black mb-3 text-white">Portal de Membros Temporariamente Indisponível</h1>
                     <p className="text-slate-300 text-sm md:text-base mb-6 leading-relaxed font-medium">
-                        A licença de uso deste sistema expirou. Renove a sua assinatura via PIX abaixo para desbloquear o sistema automaticamente.
+                        O acesso está aguardando a renovação e confirmação bancária da licença pela administração da igreja.
                     </p>
                     
-                    <div className="bg-white text-slate-900 p-6 rounded-3xl shadow-xl w-full mb-6">
-                        <div className="p-2 bg-slate-50 rounded-2xl border border-slate-200 mb-4 w-fit mx-auto shadow-inner">
-                            <img src={`https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(generatePixPayload(db.igreja?.saas_chave_pix || '4d9868d2-88f7-4fed-ad87-6dfc3c4ae698', db.igreja?.saas_nome_desenvolvedor || 'PATRICK PESSOA', 'Rio de Janeiro'))}&color=0f172a&bgcolor=ffffff`} alt="PIX" className="w-32 h-32 object-contain"/>
-                        </div>
-                        <div className="bg-slate-100 p-3 rounded-xl border border-slate-200 mb-5">
-                            <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1">Chave PIX Oficial</p>
-                            <div className="flex items-center justify-between gap-2">
-                                <span className="font-mono font-black text-xs sm:text-sm text-slate-800 break-all">{db.igreja?.saas_chave_pix || '4d9868d2-88f7-4fed-ad87-6dfc3c4ae698'}</span>
-                                <button onClick={() => { copyToClipboard(db.igreja?.saas_chave_pix || '4d9868d2-88f7-4fed-ad87-6dfc3c4ae698'); addToast('Chave Copiada!', 'success'); }} className="text-indigo-600 hover:text-indigo-800 bg-indigo-50 p-2 rounded-lg font-bold text-xs transition-colors shrink-0">Copiar</button>
-                            </div>
-                        </div>
-                        
-                        <button onClick={handleVerificarPagamento} disabled={verificandoPix} className="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-3.5 rounded-xl transition-all flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/30">
+                    <div className="bg-white text-slate-900 p-6 rounded-3xl shadow-xl w-full mb-6 space-y-4">
+                        <p className="text-xs text-slate-600 leading-relaxed">
+                            Caso a secretaria/tesouraria da igreja já tenha concluído o pagamento e recebido a confirmação bancária, clique abaixo para atualizar o status.
+                        </p>
+                        <button onClick={handleConsultarStatusLicenca} disabled={verificandoPix} className="w-full bg-indigo-600 hover:bg-indigo-700 disabled:opacity-60 text-white font-bold py-3.5 rounded-xl transition-all flex items-center justify-center gap-2 shadow-md cursor-pointer">
                             {verificandoPix ? <Loader2 size={18} className="animate-spin"/> : <RefreshCw size={18}/>}
-                            {verificandoPix ? 'A verificar...' : 'Já Paguei (Liberar Acesso)'}
+                            {verificandoPix ? 'Consultando servidor...' : 'Atualizar Status da Licença'}
                         </button>
                     </div>
 
-                    <button onClick={handleLogoutRequest} className="text-sm font-bold text-slate-400 hover:text-white transition-colors underline">
+                    <button onClick={handleLogoutRequest} className="text-sm font-bold text-slate-400 hover:text-white transition-colors underline cursor-pointer">
                         Sair da Conta (Fazer Logout)
                     </button>
                 </div>
@@ -7023,24 +7021,6 @@ const AppLayout = () => {
     };
     // --------------------------------------------------
 
-    const handleVerificarPagamento = async () => {
-        setVerificandoPix(true);
-        setTimeout(async () => {
-            try {
-                await setDoc(doc(dbFirestore, 'artifacts', appId, 'public', 'data', 'settings', 'config'), { 
-                    licenca_status: 'ativo',
-                    licenca_vencimento: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0] // +30 dias
-                }, { merge: true });
-                addToast("Pagamento Confirmado! Painel Desbloqueado.", "success");
-            } catch (err) {
-                console.error(err);
-                addToast("Erro ao processar ativação.", "error");
-            } finally {
-                setVerificandoPix(false);
-            }
-        }, 2500);
-    };
-
     const isLicenseValid = () => {
         if (user?.id === 'dev') return true;
         if (db.igreja?.licenca_status === 'bloqueado') return false;
@@ -7064,32 +7044,28 @@ const AppLayout = () => {
                     <ThemeToggle variant="dark" />
                     <FullScreenToggle variant="dark" />
                 </div>
-                <div className="relative z-10 w-full max-w-xl bg-white/15 backdrop-blur-xl rounded-[2.5rem] shadow-2xl border border-white/25 p-8 flex flex-col items-center text-center">
-                    <Lock size={56} className="text-rose-500 mb-4 animate-pulse" />
-                    <h1 className="text-2xl md:text-3xl font-black mb-3 text-white">Painel Administrativo Bloqueado</h1>
-                    <p className="text-slate-300 text-sm md:text-base mb-6 leading-relaxed font-medium">
-                        A licença de uso deste sistema expirou. Renove a sua assinatura via PIX abaixo para desbloquear o sistema automaticamente.
+                <div className="relative z-10 w-full max-w-xl bg-white/15 backdrop-blur-xl rounded-[2.5rem] shadow-2xl border border-white/25 p-6 sm:p-8 flex flex-col items-center text-center my-6">
+                    <Lock size={52} className="text-rose-500 mb-3 animate-pulse" />
+                    <h1 className="text-2xl md:text-3xl font-black mb-2 text-white">Painel Administrativo Bloqueado</h1>
+                    <p className="text-slate-300 text-xs sm:text-sm mb-5 leading-relaxed font-medium">
+                        A licença de uso expirou. Efetue o pagamento via PIX abaixo — a liberação ocorre somente após confirmação bancária real pelo gateway ou validação do comprovante pela controladoria.
                     </p>
                     
-                    <div className="bg-white text-slate-900 p-6 rounded-3xl shadow-xl w-full mb-6">
-                        <div className="p-2 bg-slate-50 rounded-2xl border border-slate-200 mb-4 w-fit mx-auto shadow-inner">
-                            <img src={`https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(generatePixPayload(db.igreja?.saas_chave_pix || '4d9868d2-88f7-4fed-ad87-6dfc3c4ae698', db.igreja?.saas_nome_desenvolvedor || 'PATRICK PESSOA', 'Rio de Janeiro'))}&color=0f172a&bgcolor=ffffff`} alt="PIX" className="w-32 h-32 object-contain"/>
-                        </div>
-                        <div className="bg-slate-100 p-3 rounded-xl border border-slate-200 mb-5">
-                            <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1">Chave PIX Oficial</p>
-                            <div className="flex items-center justify-between gap-2">
-                                <span className="font-mono font-black text-xs sm:text-sm text-slate-800 break-all">{db.igreja?.saas_chave_pix || '4d9868d2-88f7-4fed-ad87-6dfc3c4ae698'}</span>
-                                <button onClick={() => { copyToClipboard(db.igreja?.saas_chave_pix || '4d9868d2-88f7-4fed-ad87-6dfc3c4ae698'); addToast('Chave Copiada!', 'success'); }} className="text-indigo-600 hover:text-indigo-800 bg-indigo-50 p-2 rounded-lg font-bold text-xs transition-colors shrink-0">Copiar</button>
-                            </div>
-                        </div>
-                        
-                        <button onClick={handleVerificarPagamento} disabled={verificandoPix} className="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-3.5 rounded-xl transition-all flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/30">
-                            {verificandoPix ? <Loader2 size={18} className="animate-spin"/> : <RefreshCw size={18}/>}
-                            {verificandoPix ? 'A verificar...' : 'Já Paguei (Liberar Acesso)'}
-                        </button>
+                    <div className="bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 p-5 sm:p-6 rounded-3xl shadow-xl w-full mb-5">
+                        <LicensePaymentPanel
+                            appId={appId}
+                            churchName={db.igreja?.nome || appId}
+                            saasPixKey={db.igreja?.saas_chave_pix}
+                            saasOwnerName={db.igreja?.saas_nome_desenvolvedor || 'PATRICK PESSOA'}
+                            saasValor={Number(db.igreja?.saas_valor_mensalidade) || 99.9}
+                            userName={user?.nome || 'Administrador'}
+                            pagamentoPendenteFlag={Boolean(db.igreja?.licenca_pagamento_pendente)}
+                            addToast={addToast}
+                            compact
+                        />
                     </div>
 
-                    <button onClick={handleLogoutRequest} className="text-sm font-bold text-slate-400 hover:text-white transition-colors underline">
+                    <button onClick={handleLogoutRequest} className="text-sm font-bold text-slate-400 hover:text-white transition-colors underline cursor-pointer">
                         Sair da Conta (Fazer Logout)
                     </button>
                 </div>
@@ -9675,7 +9651,7 @@ export default function App() {
         const dizimos = db.financeiro.filter((f: any) => 
             f.tipo === 'entrada' && 
             f.categoria?.toLowerCase().includes('dízimo') && 
-            !(f.conciliado === false && String(f.descricao).includes('via Portal'))
+            isLancamentoValidado(f)
         );
 
         mAtivos.forEach((membro: any) => {
@@ -11448,25 +11424,37 @@ export default function App() {
 
         if (resolvedModalType === 'fin_entrada_novo' || resolvedModalType === 'entrada') { 
             processedData.tipo = 'entrada'; 
-            if (!processedData.status) processedData.status = 'pago'; 
             if (!processedData.congregacao_id) processedData.congregacao_id = 'sede';
             if(processedData.membro_id) {
                 const mem = db.membros.find(m => m.id === processedData.membro_id);
                 if(mem) processedData.membro_nome = mem.nome;
             }
-            if (!editingItem) processedData.conciliado = false;
+            if (!editingItem) {
+                processedData.status = 'pendente';
+                processedData.conciliado = false;
+                processedData.verificado_bancario = false;
+                processedData.origem_lancamento = 'lancamento_manual';
+            }
         }
         if (resolvedModalType === 'fin_saida_novo' || resolvedModalType === 'saida' || resolvedModalType === 'gestao_despesa') { 
             processedData.tipo = 'saida'; 
             if (!processedData.congregacao_id) processedData.congregacao_id = 'sede';
-            if (!editingItem) processedData.conciliado = false;
+            if (!editingItem) {
+                processedData.conciliado = false;
+                processedData.verificado_bancario = false;
+                processedData.origem_lancamento = 'lancamento_manual';
+            }
         }
         if (resolvedModalType === 'missoes_financeiro') { 
             processedData.categoria = 'Missões';
             if (!processedData.tipo) processedData.tipo = 'entrada';
-            processedData.status = processedData.tipo === 'entrada' ? 'pago' : (processedData.status || 'pendente');
             if (!processedData.congregacao_id) processedData.congregacao_id = 'sede';
-            if (!editingItem) processedData.conciliado = false;
+            if (!editingItem) {
+                processedData.status = 'pendente';
+                processedData.conciliado = false;
+                processedData.verificado_bancario = false;
+                processedData.origem_lancamento = 'lancamento_manual_missoes';
+            }
         }
         
         if (resolvedModalType === 'ministerio_membro') { 

@@ -42,6 +42,7 @@ import {
   playMenuSound, playNotificationSound, getTodayDate, formatDateLocal, isValidCPF, formatCPF,
   copyToClipboard, generatePixPayload, safeRender, safeText, ICON_MAP, getIcon, THEME_COLORS, REGRA_DOMINGOS, PortalHeader
 } from '../App';
+import { isLancamentoValidado } from '../utils/financialAudit';
 
 // Exporting component
 const DashboardModule = () => {
@@ -203,10 +204,10 @@ const DashboardModule = () => {
             const cat = (f.categoria || '').toLowerCase();
             const matchCategory = cat.includes('dízimo') || cat.includes('dizimo');
             const isEntrada = f.tipo === 'entrada';
-            const isPago = f.status === 'pago';
-            const dateStr = f.data_pagamento || f.data_vencimento || f.data || '';
+            const isValidado = isLancamentoValidado(f);
+            const dateStr = f.data_pagamento || f.data_competencia || f.data_vencimento || f.data || '';
             const matchYear = dateStr.startsWith(String(currentYear));
-            return matchCategory && isEntrada && isPago && matchYear;
+            return matchCategory && isEntrada && isValidado && matchYear;
         });
     }, [db.financeiro, currentYear, congregacaoFilter]);
 

@@ -44,6 +44,7 @@ import {
 } from '../App';
 import { LocationPickerMap } from './LocationPickerMap';
 import { isValidLatLng, lookupBrazilianCep, parseCoordinate } from '../utils/churchLocationHelpers';
+import { LicensePaymentPanel } from './LicensePaymentPanel';
 
 // Cache global para otimizar e evitar transferências repetidas das logos dos bancos
 const bancoLogoCache: Record<string, any> = {};
@@ -513,47 +514,7 @@ const ModuleIgreja = () => {
         }
     };
 
-    const handleVerificarPagamento = async () => {
-        const currentMonthStr = new Date().toISOString().slice(0, 7);
-        if (db.igreja?.ultimo_desbloqueio_auto === currentMonthStr) {
-            addToast("Limite de liberação automática atingido neste mês. Por favor, contacte o suporte.", "error");
-            return;
-        }
-
-        setVerificandoPix(true);
-        addToast("A procurar transações via PIX...", "info");
-        
-        setTimeout(async () => {
-            try {
-                // Adiciona 30 dias de licença a partir de hoje
-                const novoVencimento = new Date();
-                novoVencimento.setDate(novoVencimento.getDate() + 30);
-                const vencimentoStr = novoVencimento.toISOString().split('T')[0];
-
-                await setDoc(doc(dbFirestore, 'artifacts', appId, 'public', 'data', 'settings', 'config'), { 
-                    licenca_status: 'ativo',
-                    licenca_vencimento: vencimentoStr,
-                    liberado_por: 'sistema_pix',
-                    ultimo_desbloqueio_auto: currentMonthStr
-                }, { merge: true });
-
-                try {
-                    await setDoc(doc(dbFirestore, 'artifacts', 'GIPP_MASTER', 'public', 'data', 'tenants', appId), {
-                        licenca_status: 'ativo',
-                        licenca_vencimento: vencimentoStr,
-                        liberado_por: 'sistema_pix',
-                        ultimo_desbloqueio_auto: currentMonthStr
-                    }, { merge: true });
-                } catch(e) {}
-
-                addToast("Pagamento reconhecido! Licença renovada por 30 dias.", "success");
-            } catch(e) {
-                console.error(e);
-                addToast("Erro ao comunicar com a base de dados.", "error");
-            }
-            setVerificandoPix(false);
-        }, 3500); // 3.5 segundos de animação simulada
-    };
+    // A renovação de licença é processada exclusivamente por verificação bancária real no LicensePaymentPanel (sem liberação simulada).
 
     const lideresList = [
         { key: 'pastor', label: 'Pastor Presidente', defaultCargo: 'PASTOR PRESIDENTE' },
@@ -973,25 +934,20 @@ const ModuleIgreja = () => {
                                 <h4 className="font-bold text-lg mb-1.5 flex items-center gap-2 justify-center">
                                     <Zap size={20} className="text-emerald-600 dark:text-emerald-400"/> Renovar Assinatura (PIX)
                                 </h4>
-                                <p className="text-xs text-slate-500 dark:text-slate-400 mb-6 max-w-sm">Escaneie o QR Code abaixo pelo aplicativo do seu banco ou utilize a chave PIX oficial.</p>
+                                <p className="text-xs text-slate-500 dark:text-slate-400 mb-6 max-w-md">
+                                    Escaneie o QR Code ou utilize a chave PIX oficial. A renovação só é ativada após confirmação bancária real do gateway ou validação do comprovante pela controladoria.
+                                </p>
                                 
-                                <div className="p-3 bg-white rounded-xl border border-slate-200 mb-6">
-                                    <img src={`https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(generatePixPayload(db.igreja?.saas_chave_pix || '4d9868d2-88f7-4fed-ad87-6dfc3c4ae698', db.igreja?.saas_nome_desenvolvedor || 'PATRICK PESSOA', 'RIO DE JANEIRO'))}&color=0f172a&bgcolor=ffffff`} referrerPolicy="no-referrer" alt={`QR Code PIX ${db.igreja?.saas_nome_desenvolvedor || 'PATRICK PESSOA'}`} className="w-40 h-40 object-contain rounded-lg"/>
-                                </div>
-
-                                <div className="bg-slate-50 dark:bg-slate-800/70 p-4 rounded-xl border border-slate-200 dark:border-slate-700 w-full mb-6 text-left">
-                                    <p className="text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Chave PIX Oficial</p>
-                                    <div className="flex items-center justify-between gap-2">
-                                        <span className="font-mono font-semibold text-xs md:text-sm text-slate-900 dark:text-slate-100 truncate tabular-nums">{db.igreja?.saas_chave_pix || '4d9868d2-88f7-4fed-ad87-6dfc3c4ae698'}</span>
-                                        <button onClick={() => { copyToClipboard(db.igreja?.saas_chave_pix || '4d9868d2-88f7-4fed-ad87-6dfc3c4ae698'); addToast('Chave PIX Copiada!', 'success'); }} className="text-indigo-600 dark:text-indigo-400 hover:bg-indigo-100 dark:hover:bg-indigo-950/60 bg-indigo-50 dark:bg-indigo-950/40 px-3 py-1.5 rounded-lg font-semibold text-xs transition-colors shrink-0 cursor-pointer">Copiar</button>
-                                    </div>
-                                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-2">Titular: {db.igreja?.saas_nome_desenvolvedor || 'PATRICK PESSOA'}</p>
-                                </div>
-
-                                <Button onClick={handleVerificarPagamento} disabled={verificandoPix} variant="success" className="w-full py-3 text-sm font-semibold">
-                                    {verificandoPix ? <Loader2 size={18} className="animate-spin"/> : <RefreshCw size={18}/>}
-                                    {verificandoPix ? 'Verificando pagamento no banco...' : 'Já Paguei (Verificar Automaticamente)'}
-                                </Button>
+                                <LicensePaymentPanel
+                                    appId={appId}
+                                    churchName={db.igreja?.nome || appId}
+                                    saasPixKey={db.igreja?.saas_chave_pix}
+                                    saasOwnerName={db.igreja?.saas_nome_desenvolvedor || 'PATRICK PESSOA'}
+                                    saasValor={Number(db.igreja?.saas_valor_mensalidade) || 99.9}
+                                    userName={user?.nome || 'Administrador'}
+                                    pagamentoPendenteFlag={Boolean(db.igreja?.licenca_pagamento_pendente)}
+                                    addToast={addToast}
+                                />
                             </div>
                         </div>
                     </div>

@@ -7,6 +7,7 @@ import {
   ChevronDown, DollarSign, Award, Landmark, AlertCircle, Copy, Check
 } from 'lucide-react';
 import { ChurchContext, formatDateLocal, formatCPF } from '../App';
+import { isLancamentoValidado } from '../utils/financialAudit';
 
 interface ContribuinteOption {
   id: string;
@@ -118,7 +119,7 @@ export const InformeRendimentosIRPF: React.FC<InformeRendimentosIRPFProps> = ({
 
       if (!matchesMember) return;
       if (item.tipo !== 'entrada') return;
-      if (item.status && item.status !== 'pago' && item.status !== 'confirmado') return;
+      if (!isLancamentoValidado(item)) return;
 
       const dateStr = item.data_competencia || item.data_pagamento || item.created_at;
       if (!dateStr) return;

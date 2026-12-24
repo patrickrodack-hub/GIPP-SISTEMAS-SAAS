@@ -48,6 +48,11 @@ import {
   playMenuSound, playNotificationSound, getTodayDate, formatDateLocal, isValidCPF, formatCPF,
   copyToClipboard, generatePixPayload, safeRender, safeText, ICON_MAP, getIcon, THEME_COLORS, REGRA_DOMINGOS, PortalHeader
 } from '../App';
+import {
+  isLancamentoValidado,
+  isLancamentoPendenteConfirmacao,
+  verificarPixPendentesNoGateway
+} from '../utils/financialAudit';
 
 // Exporting component
 const ModulePortalPastor = () => {
@@ -442,7 +447,7 @@ const ModulePortalPastor = () => {
             const dataAtual = new Date().toISOString().split('T')[0];
             const chosenMember = (db.membros || []).find(m => m.id === pastorFinForm.membro_id);
             
-            const resolvedStatus = pastorFinForm.tipo === 'entrada' ? 'pago' : (pastorFinForm.status || 'pendente').toLowerCase();
+            const resolvedStatus = pastorFinForm.tipo === 'entrada' ? 'pendente' : (pastorFinForm.status || 'pendente').toLowerCase();
 
             const novoItem: any = {
                 tipo: pastorFinForm.tipo,
@@ -453,11 +458,12 @@ const ModulePortalPastor = () => {
                 forma_pagamento: pastorFinForm.forma_pagamento,
                 status: resolvedStatus,
                 conciliado: false,
+                verificado_bancario: false,
+                origem_lancamento: 'portal_pastor_manual',
                 congregacao_id: pastorFinForm.congregacao_id || user.congregacao_id || 'sede',
                 created_at: new Date().toISOString()
             };
 
-            // Se for entrada e tiver membro associado para dízimo/oferta
             if (pastorFinForm.tipo === 'entrada' && chosenMember) {
                 novoItem.membro_id = chosenMember.id;
                 novoItem.membro_nome = chosenMember.nome;
@@ -466,7 +472,6 @@ const ModulePortalPastor = () => {
                 }
             }
 
-            // Se o status for pago, define data_pagamento
             if (resolvedStatus === 'pago') {
                 novoItem.data_pagamento = pastorFinForm.data_competencia || dataAtual;
             } else {
@@ -475,12 +480,10 @@ const ModulePortalPastor = () => {
 
             const docRef = await addDoc(collection(dbFirestore, 'artifacts', appId, 'public', 'data', 'financeiro'), novoItem);
             
-            // Log do sistema
-            logAction('CADASTRO', `Pastor registou ${pastorFinForm.tipo === 'entrada' ? 'Receita' : 'Despesa'} de R$ ${parseFloat(pastorFinForm.valor).toFixed(2)} - ${pastorFinForm.descricao}`, 'financeiro', docRef.id);
+            logAction('CADASTRO', `Pastor registou ${pastorFinForm.tipo === 'entrada' ? 'Receita' : 'Despesa'} pendente de conciliação de R$ ${parseFloat(pastorFinForm.valor).toFixed(2)} - ${pastorFinForm.descricao}`, 'financeiro', docRef.id);
             
-            addToast(`Lançamento de ${pastorFinForm.tipo === 'entrada' ? 'Receita' : 'Despesa'} concluído com sucesso!`, "success");
+            addToast(`Lançamento registrado como Pendente — aguardando confirmação na Conciliação Bancária para entrar na planilha validada.`, "success");
             
-            // Reset do formulário preservando o tipo para lançamentos subsequentes mais rápidos
             setPastorFinForm({
                 tipo: pastorFinForm.tipo,
                 valor: '',
@@ -488,7 +491,7 @@ const ModulePortalPastor = () => {
                 categoria: pastorFinForm.tipo === 'entrada' ? 'Dízimo' : 'Prebenda Pastoral',
                 forma_pagamento: 'PIX',
                 data_competencia: new Date().toISOString().split('T')[0],
-                status: 'pago',
+                status: 'pendente',
                 membro_id: '',
                 congregacao_id: user.congregacao_id || 'sede'
             });
@@ -500,72 +503,66 @@ const ModulePortalPastor = () => {
         }
     };
 
-    const handleAutoValidatePix = () => {
-        const bancoNome = db.igreja?.banco || 'Internet Banking';
-        const pendingPix = (db.financeiro || []).filter(item => item.forma_pagamento === 'PIX' && item.conciliado === false);
+    const handleAutoValidatePix = async () => {
+        const pendingPix = (db.financeiro || []).filter((item: any) =>
+            String(item.forma_pagamento || '').toUpperCase().includes('PIX') && isLancamentoPendenteConfirmacao(item)
+        );
         if (pendingPix.length === 0) {
-            return addToast("Não há lançamentos de pagamento PIX pendentes para validação automática.", "info");
+            return addToast("Não há lançamentos PIX pendentes para consulta no gateway.", "info");
         }
-        
+
         setAutoPixScanning(true);
-        setAutoPixLogs([`[INICIALIZANDO] Estabelecendo handshake seguro de API em tempo real com o ${bancoNome}...`]);
-        
-        const sequence = [
-            `[AUTENTICAÇÃO] Validando chaves mTLS e token oauth_2.0 seguro contínuo do banco...`,
-            `[API_BANCO] Solicitando extrato diário consolidado das contas de dízimos/ofertas...`,
-            `[CONVERGÊNCIA] Verificando novos depósitos PIX instantâneos na rede do Banco Central...`,
-            `[CONVERGÊNCIA] Mapeando metadados de contribuições pendentes com o fluxo financeiro entrante...`
-        ];
-        
-        let index = 0;
-        const interval = setInterval(() => {
-            if (index < sequence.length) {
-                setAutoPixLogs(prev => [...prev, sequence[index]]);
-                index++;
-            } else {
-                clearInterval(interval);
-                // Execute actual Firestore updates
-                setTimeout(async () => {
-                    const dataAtual = new Date().toISOString().split('T')[0];
-                    let count = 0;
-                    try {
-                        for (let item of pendingPix) {
-                            const transactionHash = 'TX-AUTO-' + Math.random().toString(36).substring(2, 9).toUpperCase();
-                            setAutoPixLogs(prev => [
-                                ...prev,
-                                `[CATCH_MATCH] ✔ PIX de R$ ${parseFloat(item.valor).toFixed(2)} (${item.membro_nome || 'Lote Geral'}) conciliado na conta da igreja! Ref: ${transactionHash}`
-                            ]);
-                            
-                            // Write directly to Firebase
-                            await setDoc(doc(dbFirestore, 'artifacts', appId, 'public', 'data', 'financeiro', item.id), {
-                                conciliado: true,
-                                data_conciliacao: dataAtual,
-                                status: 'pago',
-                                auto_validado: true,
-                                tx_api_banco: transactionHash
-                            }, { merge: true });
-                            
-                            logAction('CONCILIAÇÃO_AUTOMATICA_PIX', `Portal do Pastor auto-validou PIX de R$ ${item.valor} (${item.descricao})`, 'financeiro', item.id);
-                            count++;
-                        }
-                        
-                        setAutoPixLogs(prev => [
-                            ...prev,
-                            `[CONCLUÍDO] ✔ Conciliação finalizada! ${count} dízimos e ofertas autenticados no extrato bancário com sucesso.`
-                        ]);
-                        
-                        setTimeout(() => {
-                            setAutoPixScanning(false);
-                            addToast(`${count} transações PIX foram auto-conciliadas consultando o banco em tempo real!`, "success");
-                        }, 1800);
-                    } catch (e) {
-                        console.error(e);
-                        setAutoPixScanning(false);
-                        addToast("Erro na comunicação para auto-validar PIX.", "error");
-                    }
-                }, 805);
+        setAutoPixLogs([`[AUDITORIA REAL] Consultando confirmações reais no gateway para ${pendingPix.length} lançamento(s) PIX...`]);
+
+        try {
+            const resp = await verificarPixPendentesNoGateway({
+                appId,
+                items: pendingPix,
+                bankApiKey: db.igreja?.bank_api_key,
+                bankSandbox: db.igreja?.bank_sandbox
+            });
+
+            setAutoPixLogs(resp.logs || []);
+            const dataAtual = new Date().toISOString().split('T')[0];
+            const nowIso = new Date().toISOString();
+            let count = 0;
+
+            for (const r of resp.results || []) {
+                if (!r.confirmed) continue;
+                const item = pendingPix.find((p: any) => p.id === r.id);
+                if (!item) continue;
+
+                await setDoc(doc(dbFirestore, 'artifacts', appId, 'public', 'data', 'financeiro', item.id), {
+                    conciliado: true,
+                    status: 'pago',
+                    verificado_bancario: true,
+                    data_conciliacao: dataAtual,
+                    data_pagamento: (r.paidAt || nowIso).split('T')[0],
+                    origem_conciliacao: 'gateway_asaas_real',
+                    tx_api_banco: r.gatewayPaymentId || r.txid,
+                    comprovante_gateway: r.comprovante || r.gatewayPaymentId || r.txid,
+                    conciliado_por_nome: user?.nome || 'Gateway PIX Real',
+                    conciliado_por_id: user?.id || 'gateway_real',
+                    conciliado_em: nowIso
+                }, { merge: true });
+
+                logAction('CONCILIAÇÃO_GATEWAY_PIX_REAL', `Portal do Pastor confirmou PIX REAL via gateway de R$ ${item.valor} (${r.gatewayPaymentId || r.txid})`, 'financeiro', item.id);
+                count++;
             }
-        }, 500);
+
+            if (count > 0) {
+                addToast(`${count} transação(ões) PIX confirmada(s) pelo gateway bancário real!`, "success");
+            } else {
+                addToast(
+                    `Nenhum PIX possui confirmação automática do gateway. ${resp.pendingCount} item(ns) permanecem pendentes aguardando conferência no extrato bancário.`,
+                    "warning"
+                );
+            }
+        } catch (e: any) {
+            console.error(e);
+            setAutoPixLogs(prev => [...prev, `[ERRO] ${e?.message || 'Erro ao consultar gateway bancário.'}`]);
+            addToast(e?.message || "Erro na comunicação para verificar PIX no gateway.", "error");
+        }
     };
 
     const handleSaveAta = async (e) => {
@@ -1246,7 +1243,10 @@ const ModulePortalPastor = () => {
                              </div>
 
                             {cofreSubTab === 'financeiro' && (isPastorPresidente ? (() => {
-                                const listFiltered = (db.financeiro || []).filter(item => (item.data_pagamento || item.data_vencimento || item.data_competencia || '').startsWith(finExactDateFilter || finMonthFilter));
+                                const listFiltered = (db.financeiro || []).filter((item: any) =>
+                                    isLancamentoValidado(item) &&
+                                    (item.data_pagamento || item.data_vencimento || item.data_competencia || '').startsWith(finExactDateFilter || finMonthFilter)
+                                );
                                 
                                 // Group logic
                                 const groups: { [key: string]: { category: string; totalEntradas: number; totalSaidas: number; items: any[] } } = {};
@@ -1286,54 +1286,62 @@ const ModulePortalPastor = () => {
                                                 </div>
                                             </div>
 
-                                            {/* Alerta de PIX Pendentes e Conciliação Automática no Extrato */}
+                                            {/* Alerta de PIX Pendentes e Verificação Real no Gateway */}
                                             {(() => {
-                                                const pendingPix = (db.financeiro || []).filter(item => item.forma_pagamento === 'PIX' && item.conciliado === false);
+                                                const pendingPix = (db.financeiro || []).filter((item: any) =>
+                                                    String(item.forma_pagamento || '').toUpperCase().includes('PIX') && isLancamentoPendenteConfirmacao(item)
+                                                );
                                                 if (pendingPix.length === 0) return null;
                                                 return (
-                                                    <div className="bg-emerald-50/80 dark:bg-emerald-950/30 p-4 sm:p-5 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 animate-fadeIn">
+                                                    <div className="bg-amber-50/80 dark:bg-amber-950/30 p-4 sm:p-5 rounded-xl border border-amber-200/80 dark:border-amber-800/60 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 animate-fadeIn">
                                                         <div>
-                                                            <h4 className="font-bold text-emerald-900 dark:text-emerald-200 text-xs sm:text-sm flex items-center gap-1.5 leading-tight tabular-nums">
-                                                                <Zap size={16} className="text-emerald-600 dark:text-emerald-400 shrink-0"/> 
-                                                                Existem {pendingPix.length} contribuições PIX pendentes de validação
+                                                            <h4 className="font-bold text-amber-900 dark:text-amber-200 text-xs sm:text-sm flex items-center gap-1.5 leading-tight tabular-nums">
+                                                                <Clock size={16} className="text-amber-600 dark:text-amber-400 shrink-0"/> 
+                                                                Existem {pendingPix.length} lançamento(s) PIX aguardando confirmação bancária
                                                             </h4>
-                                                            <p className="text-xs text-emerald-700 dark:text-emerald-400 font-medium mt-0.5">O sistema detectou dízimos/ofertas enviados via PIX aguardando conferência no extrato bancário.</p>
+                                                            <p className="text-xs text-amber-800/90 dark:text-amber-300 font-medium mt-0.5">Estes valores permanecem fora dos totais validados até confirmação real no gateway ou na Conciliação Bancária.</p>
                                                         </div>
                                                         <button 
                                                             type="button"
                                                             onClick={handleAutoValidatePix}
                                                             className="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs uppercase tracking-wider rounded-xl transition-all shadow-xs active:scale-95 shrink-0 flex items-center gap-1.5 cursor-pointer"
                                                         >
-                                                            <RefreshCw size={14}/> Conciliador Automático PIX
+                                                            <RefreshCw size={14}/> Consultar Gateway PIX (Real)
                                                         </button>
                                                     </div>
                                                 );
                                             })()}
 
-                                            {/* Terminal Logs Popup de Auto-validação PIX */}
+                                            {/* Relatório Real de Verificação PIX no Gateway */}
                                             {autoPixScanning && createPortal(
                                                 <div className="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-[11000] flex items-center justify-center p-4 shadow-2xl">
-                                                    <div className="bg-[#0c0c0e] text-emerald-400 w-full max-w-lg rounded-2xl border border-slate-800 shadow-2xl flex flex-col overflow-hidden font-mono text-xs sm:text-sm animate-scale-in">
+                                                    <div className="bg-[#0c0c0e] text-slate-100 w-full max-w-xl rounded-2xl border border-slate-800 shadow-2xl flex flex-col overflow-hidden font-mono text-xs animate-scale-in">
                                                         <div className="bg-[#121215] px-4 py-3 flex items-center justify-between border-b border-slate-800">
-                                                            <span className="font-extrabold text-slate-300 flex items-center gap-2 text-[11px] tracking-wider">
-                                                                <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                                                                Módulo de Validação de Extrato Bancário Real-Time
+                                                            <span className="font-extrabold text-slate-200 flex items-center gap-2 text-[11px] tracking-wider">
+                                                                <ShieldCheck size={14} className="text-emerald-400" />
+                                                                AUDITORIA REAL DE CONFIRMAÇÃO PIX (GATEWAY)
                                                             </span>
-                                                            <div className="flex gap-1.5">
-                                                                <span className="w-2 rounded-full h-2 bg-slate-700"></span>
-                                                                <span className="w-2 rounded-full h-2 bg-slate-700"></span>
-                                                                <span className="w-2 rounded-full h-2 bg-slate-700"></span>
-                                                            </div>
+                                                            <button type="button" onClick={() => setAutoPixScanning(false)} className="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-800 cursor-pointer">
+                                                                <X size={16} />
+                                                            </button>
                                                         </div>
-                                                        <div className="p-5 overflow-y-auto max-h-72 flex flex-col gap-2 min-h-[160px]">
+                                                        <div className="p-5 overflow-y-auto max-h-80 flex flex-col gap-2 min-h-[160px]">
                                                             {autoPixLogs.map((log, idx) => (
-                                                                <div key={idx} className="animate-entrance leading-normal text-left">
+                                                                <div key={idx} className={`leading-relaxed text-left ${
+                                                                    log.startsWith('[CONFIRMADO]') ? 'text-emerald-400 font-bold' :
+                                                                    log.startsWith('[ERRO]') || log.startsWith('[DIVERGÊNCIA]') ? 'text-rose-400' :
+                                                                    log.startsWith('[PENDENTE]') || log.startsWith('[AGUARDANDO]') || log.startsWith('[AVISO') ? 'text-amber-300' :
+                                                                    'text-slate-300'
+                                                                }`}>
                                                                     {log}
                                                                 </div>
                                                             ))}
                                                         </div>
-                                                        <div className="bg-[#121215] px-4 py-3 border-t border-slate-800 flex justify-end">
-                                                            <span className="text-[10px] text-slate-500 font-extrabold uppercase tracking-widest">Canal mTLS {db.igreja?.banco || 'Bancário'} Ativado</span>
+                                                        <div className="bg-[#121215] px-4 py-3 border-t border-slate-800 flex items-center justify-between">
+                                                            <span className="text-[10px] text-slate-500 font-extrabold uppercase tracking-widest">Verificação real — sem simulação</span>
+                                                            <button type="button" onClick={() => setAutoPixScanning(false)} className="px-4 py-1.5 bg-slate-800 hover:bg-slate-700 text-white rounded-lg text-xs font-bold cursor-pointer">
+                                                                Fechar
+                                                            </button>
                                                         </div>
                                                     </div>
                                                 </div>,
