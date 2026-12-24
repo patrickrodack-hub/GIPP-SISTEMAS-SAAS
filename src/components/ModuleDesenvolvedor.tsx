@@ -645,6 +645,7 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
 
             const mapsActive = !!(
                 localStorage.getItem('VITE_GOOGLE_MAPS_KEY') ||
+                (import.meta as any).env?.VITE_GOOGLE_MAPS_API_KEY ||
                 (import.meta as any).env?.VITE_GOOGLE_MAPS_KEY
             );
 

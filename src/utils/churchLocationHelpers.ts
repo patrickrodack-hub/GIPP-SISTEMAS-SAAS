@@ -308,11 +308,20 @@ export function buildWhatsAppLink(rawPhone: string, churchName?: string): string
   return `https://wa.me/${withCountry}${text ? `?text=${text}` : ''}`;
 }
 
+export function getClientEnvMapsKey(): string {
+  const env = (import.meta as any)?.env || {};
+  return String(
+    env.VITE_GOOGLE_MAPS_API_KEY ||
+      env.VITE_GOOGLE_MAPS_KEY ||
+      ''
+  ).trim();
+}
+
 export async function resolveGoogleMapsClientKey(): Promise<string> {
-  const envKey = String((import.meta as any)?.env?.VITE_GOOGLE_MAPS_API_KEY || '').trim();
+  const envKey = getClientEnvMapsKey();
   if (envKey) return envKey;
   try {
-    const res = await fetch('/api/maps/client-config');
+    const res = await fetch('/api/maps/client-config', { cache: 'no-store' });
     if (res.ok) {
       const data = await res.json();
       if (data?.apiKey && typeof data.apiKey === 'string') {

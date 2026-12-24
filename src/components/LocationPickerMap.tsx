@@ -10,6 +10,7 @@ import { Crosshair, Loader2, MapPin, Navigation, Search } from 'lucide-react';
 import {
   buildGeocodeQueryAddress,
   geocodeAddressViaProxy,
+  getClientEnvMapsKey,
   isValidLatLng,
   parseCoordinate,
   resolveGoogleMapsClientKey,
@@ -70,9 +71,7 @@ export const LocationPickerMap: React.FC<LocationPickerMapProps> = ({
   onCoordsChange,
   onNotify,
 }) => {
-  const [apiKey, setApiKey] = useState<string>(() =>
-    String((import.meta as any)?.env?.VITE_GOOGLE_MAPS_API_KEY || '').trim()
-  );
+  const [apiKey, setApiKey] = useState<string>(() => getClientEnvMapsKey());
   const [loadingKey, setLoadingKey] = useState<boolean>(!apiKey);
   const [geocoding, setGeocoding] = useState<boolean>(false);
   const [locatingGps, setLocatingGps] = useState<boolean>(false);

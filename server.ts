@@ -4768,7 +4768,7 @@ app.get("/api/admin/api-keys-status", (req, res) => {
     const asaasKey = sanitizeEnvKey(process.env.ASAAS_API_KEY || process.env.VITE_ASAAS_API_KEY);
     const hasPersistentVapid = Boolean(sanitizeEnvKey(process.env.VAPID_PUBLIC_KEY) && sanitizeEnvKey(process.env.VAPID_PRIVATE_KEY));
     const whatsappKey = sanitizeEnvKey(process.env.WHATSAPP_TOKEN || process.env.VITE_WHATSAPP_TOKEN);
-    const mapsKey = sanitizeEnvKey(process.env.GOOGLE_MAPS_API_KEY || process.env.GOOGLE_MAPS_KEY || process.env.VITE_GOOGLE_MAPS_KEY);
+    const mapsKey = resolveClientMapsApiKey() || resolveServerMapsApiKey();
 
     const keys = [
         {
@@ -4931,10 +4931,10 @@ app.post("/api/admin/test-api-connection", async (req, res) => {
                 details: { provider: "Meta Cloud API", format: "Bearer Token" }
             });
         } else if (api === "maps") {
-            const resolvedKey = sanitizeEnvKey(key || process.env.GOOGLE_MAPS_API_KEY || process.env.GOOGLE_MAPS_KEY || process.env.VITE_GOOGLE_MAPS_KEY);
+            const resolvedKey = sanitizeEnvKey(key) || resolveClientMapsApiKey() || resolveServerMapsApiKey();
             if (!resolvedKey) {
                 trackApiCall("maps", "Teste de Conexão", "error", 0, 0, "Chave Google Maps ausente.");
-                return res.json({ success: false, message: "Chave do Google Maps Platform (GOOGLE_MAPS_API_KEY) não configurada.", latency: 0 });
+                return res.json({ success: false, message: "Chave do Google Maps Platform (VITE_GOOGLE_MAPS_API_KEY / GOOGLE_MAPS_API_KEY) não configurada.", latency: 0 });
             }
             const latency = Date.now() - start;
             trackApiCall("maps", "Teste de Conexão", "success", latency, 0, "Chave Google Maps Platform validada.");
@@ -5116,17 +5116,31 @@ app.post("/api/admin/trigger-agenda-reminders", async (req, res) => {
 // ==========================================
 // GOOGLE MAPS PLATFORM — SERVER-SIDE PROXY & CONFIG (CF1 CORS-SAFE)
 // ==========================================
-function resolveServerMapsApiKey(): string {
+function resolveClientMapsApiKey(): string {
     return (
         sanitizeEnvKey(process.env.VITE_GOOGLE_MAPS_API_KEY) ||
-        sanitizeEnvKey(process.env.GOOGLE_MAPS_API_KEY) ||
         sanitizeEnvKey(process.env.VITE_GOOGLE_MAPS_KEY) ||
+        sanitizeEnvKey(process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY) ||
+        sanitizeEnvKey(process.env.GOOGLE_MAPS_API_KEY) ||
+        sanitizeEnvKey(process.env.GOOGLE_MAPS_KEY) ||
+        ""
+    );
+}
+
+function resolveServerMapsApiKey(): string {
+    return (
+        sanitizeEnvKey(process.env.GOOGLE_MAPS_API_KEY) ||
+        sanitizeEnvKey(process.env.GOOGLE_MAPS_KEY) ||
+        sanitizeEnvKey(process.env.VITE_GOOGLE_MAPS_API_KEY) ||
+        sanitizeEnvKey(process.env.VITE_GOOGLE_MAPS_KEY) ||
+        sanitizeEnvKey(process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY) ||
         ""
     );
 }
 
 app.get("/api/maps/client-config", (_req, res) => {
-    const apiKey = resolveServerMapsApiKey();
+    const apiKey = resolveClientMapsApiKey();
+    res.setHeader("Cache-Control", "no-store, no-cache, must-revalidate");
     res.json({
         configured: Boolean(apiKey),
         apiKey,
@@ -5139,7 +5153,7 @@ app.post("/api/maps/geocode", async (req, res) => {
     if (!apiKey) {
         res.status(503).json({
             success: false,
-            error: "Chave da API do Google Maps Platform não configurada no servidor.",
+            error: "Chave da API do Google Maps Platform não configurada no servidor (defina VITE_GOOGLE_MAPS_API_KEY ou GOOGLE_MAPS_API_KEY).",
             code: "MAPS_KEY_MISSING",
         });
         return;
