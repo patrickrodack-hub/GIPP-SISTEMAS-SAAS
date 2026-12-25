@@ -25,13 +25,55 @@ import {
     TheologyDownloadProgress,
     OfflineTheologyImage
 } from '../lib/indexedDbService';
+import { CertificateLayoutSelectorBar } from './CertificateLayoutPicker';
+import {
+    CertificateLayoutId,
+    canManageCertificateLayouts,
+    getChurchCertificateConfig,
+    getCertificateLayoutMeta,
+    resolveCertificateLayoutId,
+    saveChurchCertificateConfig,
+} from '../utils/certificateLayouts';
 
 export default function ModuleTeologia() {
-    const { db, user, addToast, setPrintMode, setPrintData, setPreviewOpen, setConfirmDialog, callGeminiAI } = useContext(ChurchContext);
+    const { db, setDbState, dbFirestore, appId, user, addToast, setPrintMode, setPrintData, setPreviewOpen, setConfirmDialog, callGeminiAI } = useContext(ChurchContext);
+    const canEditLayouts = canManageCertificateLayouts(user);
     const [selectedCourse, setSelectedCourse] = useState<string | null>(null);
     const [activeLesson, setActiveLesson] = useState<number | null>(null);
     const [quizActive, setQuizActive] = useState<boolean>(false);
     const [validatingEbdId, setValidatingEbdId] = useState<string | null>(null);
+    const [teologiaCertLayout, setTeologiaCertLayout] = useState<CertificateLayoutId>(() =>
+        resolveCertificateLayoutId(db?.igreja, 'mod_teologia', null, 'cert_curso')
+    );
+    const [isSavingTeologiaLayout, setIsSavingTeologiaLayout] = useState(false);
+
+    useEffect(() => {
+        setTeologiaCertLayout(resolveCertificateLayoutId(db?.igreja, 'mod_teologia', null, 'cert_curso'));
+    }, [db?.igreja]);
+
+    const handleSaveTeologiaDefaultLayout = async (layoutId: CertificateLayoutId) => {
+        if (!canEditLayouts) {
+            addToast('Você não tem permissão para alterar o layout padrão de certificados.', 'warning');
+            return;
+        }
+        setIsSavingTeologiaLayout(true);
+        const current = getChurchCertificateConfig(db?.igreja);
+        const ok = await saveChurchCertificateConfig(
+            {
+                ...current,
+                moduleLayouts: { ...(current.moduleLayouts || {}), mod_teologia: layoutId },
+            },
+            { dbFirestore, appId, setDbState }
+        );
+        setIsSavingTeologiaLayout(false);
+        const meta = getCertificateLayoutMeta(layoutId);
+        addToast(
+            ok
+                ? `Layout "${meta.nome}" fixado como padrão para a Universidade Teológica!`
+                : `Preferência salva localmente para a Universidade Teológica.`,
+            ok ? 'success' : 'warning'
+        );
+    };
     
     // Interactive Bible Reference Reader Modal
     const [bibleModalOpen, setBibleModalOpen] = useState<boolean>(false);
@@ -4061,6 +4103,19 @@ ${generatedLessonPlan.perguntasDebate.map((q: string, i: number) => `${i + 1}. $
                             </div>
                         </div>
 
+                        {/* Seletor de Layout Oficial para Impressão A4 (restrito ao Master ou usuários liberados) */}
+                        {canEditLayouts && (
+                            <CertificateLayoutSelectorBar
+                                compact
+                                value={teologiaCertLayout}
+                                onChange={setTeologiaCertLayout}
+                                moduleLabel="Universidade Teológica"
+                                onSaveAsModuleDefault={handleSaveTeologiaDefaultLayout}
+                                isSavingDefault={isSavingTeologiaLayout}
+                                churchName={db?.igreja?.nome}
+                            />
+                        )}
+
                         {/* Interactive UI Action bars (Melhoria 2) */}
                         <div className="flex flex-col sm:flex-row gap-3 pt-2 w-full">
                             <Button 
@@ -4085,7 +4140,14 @@ ${generatedLessonPlan.perguntasDebate.map((q: string, i: number) => `${i + 1}. $
                                     setPrintData({
                                         igreja: db?.igreja || { nome: "Assembleia de Deus GIPP", cor_tema: "#4f46e5", cidade: "São Paulo" },
                                         membro: { nome: user?.nome || "Obreiro em Formação Acadêmica" },
-                                        extra: { curso: certifiedCourse?.title || "Teologia Geral" }
+                                        layoutId: teologiaCertLayout,
+                                        moduleKey: 'mod_teologia',
+                                        extra: {
+                                            curso: certifiedCourse?.title || "Teologia Geral",
+                                            nome_curso: certifiedCourse?.title || "Teologia Geral",
+                                            layoutId: teologiaCertLayout,
+                                            moduleKey: 'mod_teologia',
+                                        }
                                     });
                                     setPrintMode('cert_curso');
                                     setPreviewOpen(true);

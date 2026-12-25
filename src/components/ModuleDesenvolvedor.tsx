@@ -60,6 +60,7 @@ import {
     detectCurrentChannelType
 } from '../lib/deviceAuditService';
 import { PremiumLoginScreen } from './PremiumLoginScreen';
+import { SaasPresentationDeck } from './SaasPresentationDeck';
 
 // Exporting component
 const ModuleDesenvolvedor = () => {
@@ -2064,6 +2065,7 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
         {id: 'planos', label: 'Permissões do Plano', icon: Layers},
         {id: 'dispositivos', label: 'Aparelhos Conectados', icon: Smartphone},
         {id: 'divulgacao', label: 'Material de Divulgação', icon: Share2},
+        {id: 'apresentacao_vendas', label: 'Apresentação (Slides)', icon: MonitorPlay},
         {id: 'avisos', label: 'Comunicados Globais', icon: Megaphone},
         {id: 'simulador', label: 'Simulador MRR', icon: TrendingUp},
         {id: 'assistente', label: 'Assistente Virtual (IA)', icon: MessageSquare},
@@ -2216,6 +2218,35 @@ Data: \${new Date().toLocaleDateString('pt-BR')}
 
             <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 md:p-10 rounded-2xl flex-1 overflow-y-auto custom-scrollbar shadow-md relative">
                 
+                {/* === ABA: APRESENTAÇÃO COMERCIAL EM SLIDES === */}
+                {tab === 'apresentacao_vendas' && (
+                    <SaasPresentationDeck
+                        systemName={data.saas_nome_sistema || db.igreja?.saas_nome_sistema || divulgaNomeSistema || 'GIPP'}
+                        systemVersion={data.saas_versao_sistema || db.igreja?.saas_versao_sistema || 'Versão Profissional SaaS'}
+                        systemLogo={data.icone_sistema || db.igreja?.icone_sistema || ''}
+                        systemDescription={data.saas_descricao_sistema || db.igreja?.saas_descricao_sistema || ''}
+                        developerName={data.saas_nome_desenvolvedor || db.igreja?.saas_nome_desenvolvedor || divulgaNomeRevendedor || 'Patrick Pessoa'}
+                        developerPhoto={data.saas_dev_imagem || db.igreja?.saas_dev_imagem || ''}
+                        contactWhatsapp={data.saas_whatsapp || db.igreja?.saas_whatsapp || divulgaWhatsappContato || ''}
+                        contactEmail={data.saas_email || db.igreja?.saas_email || divulgaEmailSaaS || ''}
+                        contactSite={data.saas_site || db.igreja?.saas_site || divulgaUrlSistema || ''}
+                        contactInstagram={data.saas_instagram || db.igreja?.saas_instagram || ''}
+                        pixKey={data.saas_chave_pix || db.igreja?.saas_chave_pix || ''}
+                        planosConfig={planosConfig}
+                        planosValores={planosValores}
+                        allModulesList={allModulesList}
+                        tenantsCount={tenants.length}
+                        liveStats={{
+                            membros: (db.membros || []).length,
+                            congregacoes: (db.congregacoes || []).length,
+                            departamentos: (db.departamentos || []).length,
+                            celulas: (db.celulas || []).length,
+                            modulosTotais: allModulesList.length
+                        }}
+                        addToast={addToast}
+                    />
+                )}
+
                 {/* === ABA: DASHBOARD === */}
                 {tab === 'dashboard' && (
                     <div className="space-y-8 animate-fadeIn">

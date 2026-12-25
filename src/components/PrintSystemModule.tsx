@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import html2canvas from 'html2canvas';
 import jsPDF from 'jspdf';
@@ -20,7 +20,9 @@ import {
   ShieldCheck,
   MessageCircle,
   Mail,
+  LayoutTemplate,
 } from 'lucide-react';
+import { ChurchContext } from '../context/ChurchContext';
 import { safeText } from '../utils/appFormatters';
 import { buildBodaParabensPayload } from '../data/bodasData';
 import {
@@ -39,6 +41,13 @@ import {
   usePrintSealOverride,
 } from './print/SeloOficialGipp';
 import { PrintableArteStudioView } from './ArteStudioRenderer';
+import {
+  CERTIFICATE_LAYOUTS,
+  CertificateLayoutId,
+  canManageCertificateLayouts,
+  resolveCertificateLayoutId,
+  usePrintCertificateLayoutOverride,
+} from '../utils/certificateLayouts';
 
 // Modos que já incluem o Selo Oficial GIPP embutido nativamente no layout
 const NATIVE_SEAL_MODES = new Set([
@@ -396,10 +405,24 @@ export const DocumentPreviewModal: React.FC<{
   const [pdfSuccess, setPdfSuccess] = useState<boolean>(false);
   const [customMargins, setCustomMargins] = useState({ top: 15, bottom: 15, left: 15, right: 15 });
 
+  const churchCtx = useContext(ChurchContext) || {};
+  const canEditCertLayouts = canManageCertificateLayouts(churchCtx?.user);
+
   const [sealOverride, setSealOverride] = usePrintSealOverride();
+  const [certLayoutOverride, setCertLayoutOverride] = usePrintCertificateLayoutOverride();
 
   const modeStr = typeof mode === 'string' ? mode : '';
   const isCert = modeStr.startsWith('cert_');
+  const isAcademicTranscript = modeStr === 'cert_curso' && Array.isArray(data?.extra?.notas);
+  const isCertificateArtwork = isCert && !isAcademicTranscript;
+  const activeCertLayoutId: CertificateLayoutId =
+    (canEditCertLayouts ? certLayoutOverride : null) ||
+    resolveCertificateLayoutId(
+      data?.igreja,
+      data?.moduleKey || data?.extra?.moduleKey || modeStr,
+      data?.layoutId || data?.extra?.layoutId || null,
+      modeStr
+    );
   const isCardOrCarne =
     modeStr === 'carteirinha' ||
     modeStr === 'carteirinha_custom' ||
@@ -411,12 +434,13 @@ export const DocumentPreviewModal: React.FC<{
     typeof data?.incluirSelo === 'boolean' ? data.incluirSelo : hasNativeSeal;
   const effectiveSealEnabled = sealOverride !== null ? sealOverride : defaultSealEnabled;
 
-  // Reinicia o override sempre que abrir um novo documento para respeitar a preferência padrão ou escolhida na tela anterior
+  // Reinicia os overrides sempre que abrir um novo documento para respeitar a preferência padrão ou escolhida na tela anterior
   useEffect(() => {
     if (isOpen) {
       setSealOverride(null);
+      setCertLayoutOverride(null);
     }
-  }, [isOpen, mode, data, setSealOverride]);
+  }, [isOpen, mode, data, setSealOverride, setCertLayoutOverride]);
 
   const docTitle =
     (mode === true || data?.tipo === 'Ponto' ? 'Folha de Registro de Ponto' : MODE_LABELS[modeStr]) ||
@@ -689,9 +713,30 @@ export const DocumentPreviewModal: React.FC<{
             </div>
           )}
 
-          {isCert && (
+          {isCertificateArtwork && canEditCertLayouts && (
+            <div className="flex items-center gap-1.5">
+              <LayoutTemplate size={14} className="text-indigo-500 shrink-0" />
+              <select
+                value={activeCertLayoutId}
+                onChange={(e) => setCertLayoutOverride(e.target.value as CertificateLayoutId)}
+                className="rounded-lg border border-indigo-200 dark:border-indigo-800 bg-white dark:bg-slate-800 px-2.5 py-1.5 text-[11px] font-semibold text-slate-800 dark:text-slate-100 cursor-pointer outline-none focus:border-indigo-500"
+                title="Alternar entre os 8 modelos oficiais de layout do certificado em tempo real"
+              >
+                {CERTIFICATE_LAYOUTS.map((l) => (
+                  <option key={l.id} value={l.id}>
+                    Layout {l.numero}: {l.nome}
+                  </option>
+                ))}
+              </select>
+            </div>
+          )}
+
+          {isCert && (!isCertificateArtwork || !canEditCertLayouts) && (
             <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800/60 text-[11px] font-semibold">
-              <Sparkles size={13} /> Certificado Colorido em Alta Resolução (A4 Paisagem)
+              <Sparkles size={13} />{' '}
+              {isAcademicTranscript
+                ? 'Histórico Acadêmico (A4 Paisagem)'
+                : 'Certificado Oficial (A4 Paisagem)'}
             </span>
           )}
 

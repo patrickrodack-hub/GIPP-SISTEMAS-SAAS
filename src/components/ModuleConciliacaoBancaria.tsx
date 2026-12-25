@@ -64,9 +64,8 @@ const ModuleConciliacaoBancaria = () => {
     const [isSavingAutoTransactions, setIsSavingAutoTransactions] = useState(false);
     const [selectedMissingToImport, setSelectedMissingToImport] = useState<any[]>([]);
     
-    // --- Novos Estados (Animação e Filtro) ---
-    const [connectingPhase, setConnectingPhase] = useState(1); // 1 = GUI Loading, 2 = Terminal, 3 = Concluído
-    const [terminalLines, setTerminalLines] = useState([]);
+    // --- Animação de Abertura com Logo do Banco, Filtros e Verificação PIX ---
+    const [isConnecting, setIsConnecting] = useState(true);
     const [progress, setProgress] = useState(0);
     const [connText, setConnText] = useState("Iniciando conexão segura...");
     const [autoPixScanning, setAutoPixScanning] = useState(false);
@@ -130,17 +129,10 @@ const ModuleConciliacaoBancaria = () => {
 
         if (!cnpj || cnpj.trim() === "" || cnpj === "12.345.678/0001-90") {
             const errorText = "Erro: CNPJ da Igreja inválido ou placeholder padrão. Por favor, configure o CNPJ correto nas Configurações Financeiras.";
-            addToast(errorText, "error");
-            logAction('DDA_FETCH_FAILURE', `Erro de validação de CNPJ: ${cnpj || 'vazio'}. Consulta cancelada.`, 'dda', 'manual_validation_fail');
-            
-            if (!isManualCall) {
-                setTerminalLines(prev => [
-                    ...prev,
-                    `[ERRO] CNPJ DA IGREJA É OBRIGATÓRIO PARA CONSULTA DDA REAL.`,
-                    `[ERRO] CNPJ ATUAL: ${cnpj || 'NÃO CONFIGURADO'}`,
-                    `> CONEXÃO INTEGRAL ABORTADA.`
-                ]);
+            if (isManualCall) {
+                addToast(errorText, "error");
             }
+            logAction('DDA_FETCH_FAILURE', `Erro de validação de CNPJ: ${cnpj || 'vazio'}. Consulta cancelada.`, 'dda', 'manual_validation_fail');
             try {
                 await setDoc(doc(dbFirestore, 'artifacts', appId, 'public', 'data', 'settings', 'config'), {
                     dda_sync_state: "Erro",
@@ -202,15 +194,8 @@ const ModuleConciliacaoBancaria = () => {
                         dda_last_sync: new Date().toLocaleDateString('pt-BR') + ' ' + new Date().toLocaleTimeString('pt-BR')
                     }, { merge: true });
 
-                    addToast(`✔ Sincronização DDA realizada! ${boletosAdicionados.length} boletos novos inseridos.`, "success");
-
-                    if (!isManualCall) {
-                        setTerminalLines(prev => [
-                            ...prev,
-                            `> EFETUANDO VARREDURA REAL NA API DO ${gateway.toUpperCase()}... [OK]`,
-                            `> SUCESSO: ${boletosAdicionados.length} BOLETOS SEGUROS MAPEADOS NO CNPJ ${cnpj}`,
-                            `> TRILHA DE AUDITORIA GRAVADA COM STATUS ${statusCode}.`
-                        ]);
+                    if (isManualCall || boletosAdicionados.length > 0) {
+                        addToast(`✔ Sincronização DDA realizada! ${boletosAdicionados.length} boletos novos inseridos.`, "success");
                     }
                 } else {
                     errMsg = responseData?.error || responseData?.message || "Erro desconhecido na API do banco.";
@@ -247,15 +232,6 @@ const ModuleConciliacaoBancaria = () => {
                     dda_sync_state: "Erro",
                     dda_last_sync: new Date().toLocaleDateString('pt-BR') + ' ' + new Date().toLocaleTimeString('pt-BR')
                 }, { merge: true });
-
-                if (!isManualCall) {
-                    setTerminalLines(prev => [
-                        ...prev,
-                        `[ERRO NA API DO ${gateway.toUpperCase()}] CÓDIGO BANCÁRIO RETORNADO: ${statusCode}`,
-                        `[DETALHE DO ERRO] ${errMsg}`,
-                        `> CONEXÃO ABORTADA.`
-                    ]);
-                }
             }
 
         } catch (err: any) {
@@ -274,14 +250,6 @@ const ModuleConciliacaoBancaria = () => {
                 dda_sync_state: "Erro",
                 dda_last_sync: new Date().toLocaleDateString('pt-BR') + ' ' + new Date().toLocaleTimeString('pt-BR')
             }, { merge: true });
-
-            if (!isManualCall) {
-                setTerminalLines(prev => [
-                    ...prev,
-                    `[EXCEÇÃO SEVERA DE SUB-ROTINA]: ${msg}`,
-                    `> CONEXÃO ABORTADA.`
-                ]);
-            }
         } finally {
             setDdaCheckingReal(false);
         }
@@ -322,71 +290,36 @@ const ModuleConciliacaoBancaria = () => {
     // Logo "Baixada" guardada na DB da Igreja, com fallback infalível para o tema
     const logoBanco = db.igreja?.banco_logo_base64 || db.igreja?.banco_logo || theme.logo;
 
-    // Efeito de Animação de Conexão Bancária - Fase 1 (Interface Gráfica: 5 Segundos)
+    // Animação de conexão com a logo do banco (transita direto para a tela principal sem terminal)
     useEffect(() => {
         if (!db.igreja?.banco) {
-            setConnectingPhase(3);
+            setIsConnecting(false);
             return;
         }
-        if (connectingPhase !== 1) return;
+        if (!isConnecting) return;
 
         const interval = setInterval(() => {
             setProgress(p => {
                 const newP = p + 2; // Incrementa 2% a cada 100ms (Total de 5000ms = 5 segundos)
                 if (newP === 25) setConnText("Autenticando credenciais da igreja...");
                 if (newP === 50) setConnText("Sincronizando extrato e linha DDA...");
-                if (newP === 75) setConnText("Descriptografando ambiente seguro...");
+                if (newP === 75) setConnText("Carregando ambiente de conciliação...");
                 if (newP >= 100) {
                     clearInterval(interval);
-                    setTimeout(() => setConnectingPhase(2), 300); // Remove a tela após 100% e passa para Fase 2
+                    setTimeout(() => setIsConnecting(false), 300);
                 }
                 return newP;
             });
         }, 100);
         return () => clearInterval(interval);
-    }, [db.igreja?.banco, connectingPhase]);
+    }, [db.igreja?.banco, isConnecting]);
 
-    // Efeito de Animação de Conexão Bancária - Fase 2 (Terminal: 5 Segundos)
+    // Sincronização silenciosa de DDA em segundo plano apenas quando CNPJ e chave de API bancária estiverem configurados
     useEffect(() => {
-        if (connectingPhase !== 2) return;
-
-        const logs = [
-            `> INICIANDO TÚNEL SEGURO COM A API ${bancoNome.toUpperCase()}...`,
-            `> ENDEREÇO IP: 192.168.1.104 -- PORTA: 443`,
-            `> PROTOCOLO DE HANDSHAKE: TLSv1.3 [ATIVO]`,
-            `> VERIFICANDO CERTIFICADOS DIGITAIS DA CONTA... [OK]`,
-            `> ESTABELECENDO CONEXÃO DIRETA DDA/PIX...`,
-            `> BUSCANDO TRANSAÇÕES E EXTRATO RECENTE: EM ANDAMENTO...`,
-            `> IMPORTANDO COMPROVANTES E NOTIFICAÇÕES PIX...`,
-            `> DESCRIPTOGRAFANDO PACOTES DE DADOS BANCÁRIOS... [OK]`,
-            `> SINCRONIZANDO COM A BASE GIPP (GESTÃO ECLESIÁSTICA)... [OK]`,
-            `> CONEXÃO BANCÁRIA ESTABELECIDA COM SUCESSO.`
-        ];
-
-        let i = 0;
-        setTerminalLines([logs[0]]);
-        const interval = setInterval(() => {
-            i++;
-            if (i < logs.length) {
-                setTerminalLines(prev => [...prev, logs[i]]);
-            } else {
-                clearInterval(interval);
-                // Conecta e sonda o DDA real na API
-                (async () => {
-                    setTerminalLines(prev => [
-                        ...prev,
-                        `> [INTEGRAÇÃO REAL] INICIANDO VARREDURA DE COMPENSAÇÃO DDA (FEBRABAN)...`,
-                        `> PORTA DE ENTRADA DO GATEWAY: SELECIONADO BANCO DE HOMOLOGAÇÃO/SANDBOX`,
-                        `> SOLICITANDO ACESSO INTEGRAL AOS TÍTULOS DDA DO CNPJ DA IGREJA...`
-                    ]);
-                    await triggerRealDdaSync(false);
-                    setTimeout(() => setConnectingPhase(3), 1800);
-                })();
-            }
-        }, 350); 
-
-        return () => clearInterval(interval);
-    }, [connectingPhase, bancoNome]);
+        if (!isConnecting && db.igreja?.banco && isCnpjConfigured && db.igreja?.bank_api_key) {
+            triggerRealDdaSync(false);
+        }
+    }, [isConnecting, db.igreja?.banco, isCnpjConfigured, db.igreja?.bank_api_key]);
     
     // --- Lógica do Extrato com Filtros ---
     // 1. Pega todo o histórico até a Data Final (Para calcular o saldo evolutivo oficial)
@@ -994,51 +927,27 @@ const ModuleConciliacaoBancaria = () => {
         }
     };
 
-    // --- TELA DE CARREGAMENTO DO BANCO ---
-    if (connectingPhase === 1 || connectingPhase === 2) {
+    // --- TELA DE CARREGAMENTO COM LOGO DO BANCO ---
+    if (isConnecting) {
         return (
             <div className="w-full min-h-[75vh] flex flex-col items-center justify-center animate-entrance relative">
                 <div className="absolute inset-0 opacity-5 pointer-events-none" style={{ backgroundColor: theme.primary }}></div>
-                
-                {connectingPhase === 1 && (
-                    <div className="relative z-10 flex flex-col items-center text-center max-w-sm w-full p-8 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xl">
-                        <div className="w-24 h-24 bg-white dark:bg-slate-800 rounded-2xl shadow-md flex items-center justify-center mb-6 p-4 border border-slate-100 dark:border-slate-700 relative">
-                            <div className="absolute inset-0 rounded-2xl border-4 border-transparent border-t-current animate-spin opacity-25" style={{ color: theme.primary }}></div>
-                            <img src={logoBanco} alt="Logo Banco" className="w-full h-full object-contain relative z-10" onError={(e) => e.target.src = 'https://img.icons8.com/color/96/bank-building.png'} />
-                        </div>
-                        
-                        <h2 className="text-xl font-bold mb-1.5 tracking-tight" style={{ color: theme.primary }}>Conectando...</h2>
-                        <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider h-4 mb-6 transition-all">{connText}</p>
-                        
-                        <div className="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
-                            <div className="h-full rounded-full transition-all duration-100 ease-linear relative overflow-hidden" style={{ width: `${progress}%`, backgroundColor: theme.primary }}>
-                                <div className="absolute inset-0 bg-white/30 w-full h-full" style={{ animation: 'slideRight 1s infinite linear' }}></div>
-                            </div>
-                        </div>
-                        <p className="text-[11px] font-bold text-slate-400 dark:text-slate-500 mt-3 tracking-wider tabular-nums">{progress}% CONCLUÍDO</p>
+                <div className="relative z-10 flex flex-col items-center text-center max-w-sm w-full p-8 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xl">
+                    <div className="w-24 h-24 bg-white dark:bg-slate-800 rounded-2xl shadow-md flex items-center justify-center mb-6 p-4 border border-slate-100 dark:border-slate-700 relative">
+                        <div className="absolute inset-0 rounded-2xl border-4 border-transparent border-t-current animate-spin opacity-25" style={{ color: theme.primary }}></div>
+                        <img src={logoBanco} alt="Logo Banco" className="w-full h-full object-contain relative z-10" onError={(e) => e.target.src = 'https://img.icons8.com/color/96/bank-building.png'} />
                     </div>
-                )}
-
-                {connectingPhase === 2 && (
-                    <div className="relative z-10 w-full max-w-3xl bg-slate-950 rounded-2xl border border-slate-800 shadow-2xl flex flex-col overflow-hidden font-mono text-sm sm:text-base animate-scale-in">
-                        <div className="bg-slate-900 px-4 py-3 flex items-center gap-3 border-b border-slate-800">
-                            <div className="flex gap-2">
-                                <div className="w-3 h-3 rounded-full bg-rose-500"></div>
-                                <div className="w-3 h-3 rounded-full bg-amber-500"></div>
-                                <div className="w-3 h-3 rounded-full bg-emerald-500"></div>
-                            </div>
-                            <span className="text-slate-400 font-semibold ml-2 text-xs tracking-wider uppercase">Terminal Secure Shell — {theme.name}</span>
-                        </div>
-                        <div className="p-6 sm:p-8 text-emerald-400 h-80 overflow-y-auto flex flex-col gap-2">
-                            {terminalLines.map((line, idx) => (
-                                <div key={idx} className="animate-fadeIn">
-                                    {line}
-                                </div>
-                            ))}
-                            <div className="w-2.5 h-5 bg-emerald-400 mt-1"></div>
+                    
+                    <h2 className="text-xl font-bold mb-1.5 tracking-tight" style={{ color: theme.primary }}>Conectando...</h2>
+                    <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider h-4 mb-6 transition-all">{connText}</p>
+                    
+                    <div className="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                        <div className="h-full rounded-full transition-all duration-100 ease-linear relative overflow-hidden" style={{ width: `${progress}%`, backgroundColor: theme.primary }}>
+                            <div className="absolute inset-0 bg-white/30 w-full h-full" style={{ animation: 'slideRight 1s infinite linear' }}></div>
                         </div>
                     </div>
-                )}
+                    <p className="text-[11px] font-bold text-slate-400 dark:text-slate-500 mt-3 tracking-wider tabular-nums">{progress}% CONCLUÍDO</p>
+                </div>
             </div>
         );
     }

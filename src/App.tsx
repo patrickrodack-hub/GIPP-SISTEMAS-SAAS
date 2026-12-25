@@ -10166,6 +10166,8 @@ export default function App() {
       let pendingUpdates = {};
       let updateTimeout = null;
 
+      let latestDedicatedFachada: string | undefined = undefined;
+
       const unsubConfig = onSnapshot(
           doc(dbFirestore, 'artifacts', appId, 'public', 'data', 'settings', 'config'), 
           (docSnap) => {
@@ -10179,11 +10181,16 @@ export default function App() {
                   setDbState(prev => {
                       const nextIcon = resolveOfficialSystemIcon(cfgData.icone_sistema, prev.igreja?.icone_sistema);
                       const nextName = resolveOfficialSystemName(cfgData.saas_nome_sistema, prev.igreja?.saas_nome_sistema);
+                      const resolvedFachada =
+                          latestDedicatedFachada !== undefined
+                              ? latestDedicatedFachada
+                              : (cfgData.foto_fachada !== undefined ? cfgData.foto_fachada : prev.igreja?.foto_fachada);
                       return {
                           ...prev,
                           igreja: {
                               ...prev.igreja,
                               ...cfgData,
+                              ...(resolvedFachada !== undefined ? { foto_fachada: resolvedFachada } : {}),
                               icone_sistema: nextIcon,
                               saas_nome_sistema: nextName,
                           }
@@ -10192,6 +10199,26 @@ export default function App() {
               }
           },
           (error) => console.warn("Sincronização em nuvem (config) em modo local:", error?.message || error)
+      );
+
+      const unsubFachada = onSnapshot(
+          doc(dbFirestore, 'artifacts', appId, 'public', 'data', 'settings', 'fachada'),
+          (fachadaSnap) => {
+              if (fachadaSnap.exists()) {
+                  const fData = fachadaSnap.data() || {};
+                  if (typeof fData.foto_fachada === 'string') {
+                      latestDedicatedFachada = fData.foto_fachada;
+                      setDbState(prev => ({
+                          ...prev,
+                          igreja: {
+                              ...prev.igreja,
+                              foto_fachada: fData.foto_fachada,
+                          }
+                      }));
+                  }
+              }
+          },
+          () => {}
       );
 
       // Sincronização Global com GIPP_MASTER para garantir que o Ícone e Nome do Sistema do Modo Desenvolvedor
@@ -10376,6 +10403,7 @@ export default function App() {
       return () => {
           if (updateTimeout) clearTimeout(updateTimeout);
           unsubConfig();
+          unsubFachada();
           unsubMasterBranding();
           unsubs.forEach(unsub => unsub());
       };
@@ -11567,6 +11595,7 @@ export default function App() {
             try {
                 if (safeData.foto) await storeMedia(`membro_${savedId}_foto`, safeData.foto);
                 if (safeData.logo) await storeMedia(`congregacao_${savedId}_logo`, safeData.logo);
+                if (safeData.foto_fachada) await storeMedia(`congregacao_${savedId}_foto_fachada`, safeData.foto_fachada);
                 if (safeData.imagem) await storeMedia(`agenda_${savedId}_imagem`, safeData.imagem);
                 if (safeData.capa) await storeMedia(`ebd_licao_${savedId}_capa`, safeData.capa);
             } catch (err) {

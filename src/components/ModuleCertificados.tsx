@@ -1,9 +1,9 @@
-import React, { useState, useContext, useMemo } from 'react';
+import React, { useState, useContext, useMemo, useEffect } from 'react';
 import { 
   Award, Droplets, Baby, Heart, Book, Megaphone, GraduationCap, 
   Printer, Edit, Search, CheckCircle, Copy, ExternalLink, ShieldCheck, 
   Calendar, User, Plus, Filter, RefreshCw, QrCode, FileText, Stamp,
-  Clock, Hash, Sparkles, AlertCircle, Gift
+  Clock, Hash, Sparkles, AlertCircle, Gift, LayoutTemplate
 } from 'lucide-react';
 import { collection, doc, addDoc, setDoc } from 'firebase/firestore';
 
@@ -13,13 +13,43 @@ import {
 } from '../App';
 import { SeloOficialGipp } from './print/SeloOficialGipp';
 import { BODAS_CATALOGO, getBodaInfoByYears } from '../data/bodasData';
+import {
+  CertificateLayoutSelectorBar,
+  CertificateLayoutsGallery,
+} from './CertificateLayoutPicker';
+import {
+  CertificateLayoutId,
+  canManageCertificateLayouts,
+  getChurchCertificateConfig,
+  getCertificateLayoutMeta,
+  resolveCertificateLayoutId,
+  saveChurchCertificateConfig,
+} from '../utils/certificateLayouts';
 
 export const ModuleCertificados = () => {
-    const { db, setPrintMode, setPrintData, setPreviewOpen, dbFirestore, appId, addToast, logAction } = useContext(ChurchContext); 
+    const { db, user, setDbState, setPrintMode, setPrintData, setPreviewOpen, dbFirestore, appId, addToast, logAction } = useContext(ChurchContext); 
+    const canEditLayouts = useMemo(() => canManageCertificateLayouts(user), [user]);
     const [selectedType, setSelectedType] = useState<string | null>('cert_batismo');
-    const [viewTab, setViewTab] = useState<'emitir' | 'historico'>('emitir');
+    const [viewTab, setViewTab] = useState<'emitir' | 'modelos' | 'historico'>('emitir');
     const [searchTerm, setSearchTerm] = useState('');
     const [incluirSeloOficial, setIncluirSeloOficial] = useState<boolean>(true);
+    const certConfig = useMemo(() => getChurchCertificateConfig(db.igreja), [db.igreja]);
+    const [selectedLayout, setSelectedLayout] = useState<CertificateLayoutId>(() =>
+        resolveCertificateLayoutId(db.igreja, 'cert_batismo')
+    );
+    const [isSavingLayoutDefault, setIsSavingLayoutDefault] = useState(false);
+
+    useEffect(() => {
+        if (!canEditLayouts && viewTab === 'modelos') {
+            setViewTab('emitir');
+        }
+    }, [canEditLayouts, viewTab]);
+
+    useEffect(() => {
+        if (selectedType) {
+            setSelectedLayout(resolveCertificateLayoutId(db.igreja, selectedType));
+        }
+    }, [selectedType, db.igreja]);
     
     // Estado consolidado para os dados do certificado
     const [certData, setCertData] = useState({
@@ -277,6 +307,8 @@ export const ModuleCertificados = () => {
             }, 
             membro: effectiveMembro, 
             incluirSelo: incluirSeloOficial,
+            layoutId: selectedLayout,
+            moduleKey: selectedType,
             extra: {
                 titular: titularNome,
                 cargo: certData.cargo || 'Obreiro(a)',
@@ -307,7 +339,9 @@ export const ModuleCertificados = () => {
                 folha: certData.folha?.trim() || '',
                 termo: certData.termo?.trim() || '',
                 pastor: certData.pastor_oficiante?.trim() || db.igreja?.pastor || 'Pastor Presidente',
-                docHash: docHash
+                docHash: docHash,
+                layoutId: selectedLayout,
+                moduleKey: selectedType
             } 
         }; 
 
@@ -315,11 +349,13 @@ export const ModuleCertificados = () => {
         try {
             const rawCertDoc = {
                 tipo: selectedType || 'cert_geral',
+                layoutId: selectedLayout,
                 docHash: docHash || '',
                 titular: titularNome || 'Titular',
                 membro_id: cleanId || '',
                 data_emissao: certData.data_evento || new Date().toISOString(),
                 detalhes: {
+                    layoutId: selectedLayout,
                     cargo: certData.cargo || '',
                     nome_crianca: certData.nome_crianca || '',
                     nome_pai: certData.nome_pai || '',
@@ -351,7 +387,7 @@ export const ModuleCertificados = () => {
             // Clean any possible undefined values recursively
             const certDoc = JSON.parse(JSON.stringify(rawCertDoc, (_, v) => v === undefined ? '' : v));
             await addDoc(collection(dbFirestore, 'artifacts', appId, 'public', 'data', 'certificados_emitidos'), certDoc);
-            logAction('CADASTRO', `Emitiu certificado "${selectedType}" Cód: ${docHash} para "${titularNome}"`, 'certificados', docHash);
+            logAction('CADASTRO', `Emitiu certificado "${selectedType}" (${selectedLayout}) Cód: ${docHash} para "${titularNome}"`, 'certificados', docHash);
         } catch (e) {
             console.error("Erro ao registrar histórico do certificado:", e);
         }
@@ -359,6 +395,75 @@ export const ModuleCertificados = () => {
         setPrintData(finalData); 
         setPrintMode(selectedType); 
         setPreviewOpen(true); 
+    };
+
+    const handleSaveTypeDefaultLayout = async (layoutId: CertificateLayoutId) => {
+        if (!selectedType) return;
+        if (!canEditLayouts) {
+            addToast('Você não tem permissão para alterar o layout padrão de certificados.', 'warning');
+            return;
+        }
+        setIsSavingLayoutDefault(true);
+        const nextConfig = {
+            ...certConfig,
+            moduleLayouts: {
+                ...(certConfig.moduleLayouts || {}),
+                [selectedType]: layoutId,
+            },
+        };
+        const ok = await saveChurchCertificateConfig(nextConfig, { dbFirestore, appId, setDbState });
+        setIsSavingLayoutDefault(false);
+        const typeLabel = certTypes.find(c => c.id === selectedType)?.label || 'este certificado';
+        const meta = getCertificateLayoutMeta(layoutId);
+        if (ok) {
+            addToast(`Layout "${meta.nome}" fixado como padrão para ${typeLabel}!`, 'success');
+        } else {
+            addToast(`Preferência salva localmente para ${typeLabel}.`, 'warning');
+        }
+    };
+
+    const handlePreviewSampleLayout = (layoutId: CertificateLayoutId) => {
+        const sampleMode = selectedType || 'cert_batismo';
+        const sampleTitular =
+            certData.nome_titular?.trim() ||
+            db.membros?.[0]?.nome ||
+            'João Batista de Oliveira';
+        setPrintData({
+            igreja: {
+                ...(db.igreja || {}),
+                pastor: certData.pastor_oficiante?.trim() || db.igreja?.pastor || 'Pastor Presidente',
+            },
+            membro: { id: 'PREVIEW', nome: sampleTitular },
+            incluirSelo: incluirSeloOficial,
+            layoutId,
+            moduleKey: sampleMode,
+            extra: {
+                titular: sampleTitular,
+                cargo: certData.cargo || 'Presbítero',
+                data_evento: certData.data_evento || getTodayDate(),
+                data_extenso: formatDataExtenso(certData.data_evento),
+                nome_crianca: certData.nome_crianca?.trim() || 'Samuel Henrique Silva',
+                nome_pai: certData.nome_pai?.trim() || 'Carlos Eduardo Silva',
+                nome_mae: certData.nome_mae?.trim() || 'Ana Paula Silva',
+                nome_noivo: certData.nome_noivo?.trim() || 'Lucas Ferreira',
+                nome_noiva: certData.nome_noiva?.trim() || 'Mariana Costa',
+                anos_casamento: certData.anos_casamento || '25',
+                bodas_nome: certData.bodas_nome || 'Bodas de Prata',
+                curso: certData.curso || 'Teologia Sistemática & Liderança Cristã',
+                nome_curso: certData.curso || 'Teologia Sistemática & Liderança Cristã',
+                carga_horaria: certData.carga_horaria || '120 horas',
+                evento: certData.evento || 'Congresso Geral de Missões e Avivamento',
+                turma: certData.turma_nome || 'Classe Adultos — EBD',
+                professor: certData.professor || 'Pr. Superintendente EBD',
+                trimestre: certData.trimestre || `4º Trimestre / ${new Date().getFullYear()}`,
+                pastor: certData.pastor_oficiante?.trim() || db.igreja?.pastor || 'Pastor Presidente',
+                docHash: `GIPP-PREV-${layoutId.slice(0, 4).toUpperCase()}-${new Date().getFullYear()}`,
+                layoutId,
+                moduleKey: sampleMode,
+            },
+        });
+        setPrintMode(sampleMode);
+        setPreviewOpen(true);
     };
 
     // Histórico de certificados emitidos
@@ -432,6 +537,14 @@ export const ModuleCertificados = () => {
                     >
                         <Sparkles size={14} /> Emitir Novo
                     </button>
+                    {canEditLayouts && (
+                        <button
+                            onClick={() => setViewTab('modelos')}
+                            className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-2 whitespace-nowrap shrink-0 ${viewTab === 'modelos' ? 'bg-white dark:bg-slate-900 text-indigo-700 dark:text-indigo-300 shadow-xs border border-slate-200/80 dark:border-slate-700' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 border border-transparent'}`}
+                        >
+                            <LayoutTemplate size={14} /> Modelos & Layouts (8)
+                        </button>
+                    )}
                     <button
                         onClick={() => setViewTab('historico')}
                         className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-2 whitespace-nowrap shrink-0 ${viewTab === 'historico' ? 'bg-white dark:bg-slate-900 text-indigo-700 dark:text-indigo-300 shadow-xs border border-slate-200/80 dark:border-slate-700' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 border border-transparent'}`}
@@ -446,7 +559,17 @@ export const ModuleCertificados = () => {
                 </div>
             </div>
 
-            {viewTab === 'emitir' ? (
+            {viewTab === 'modelos' && canEditLayouts ? (
+                <CertificateLayoutsGallery
+                    config={certConfig}
+                    churchName={db.igreja?.nome}
+                    dbFirestore={dbFirestore}
+                    appId={appId}
+                    setDbState={setDbState}
+                    onPreviewLayout={handlePreviewSampleLayout}
+                    addToast={addToast}
+                />
+            ) : viewTab === 'emitir' ? (
                 <div className="flex-1 flex flex-col lg:flex-row gap-5 overflow-hidden min-h-[500px]">
                     {/* Lado Esquerdo: Seleção do Modelo */}
                     <div className="w-full lg:w-1/3 flex flex-col gap-2.5 overflow-y-auto custom-scrollbar pr-1">
@@ -497,6 +620,18 @@ export const ModuleCertificados = () => {
                                 </div>
 
                                 <div className="p-6 flex-1 space-y-5">
+                                    {/* Seletor dos 8 Layouts Visuais de Certificado (restrito ao Master ou usuários liberados) */}
+                                    {canEditLayouts && (
+                                        <CertificateLayoutSelectorBar
+                                            value={selectedLayout}
+                                            onChange={setSelectedLayout}
+                                            moduleLabel={certTypes.find(c => c.id === selectedType)?.label}
+                                            onSaveAsModuleDefault={handleSaveTypeDefaultLayout}
+                                            isSavingDefault={isSavingLayoutDefault}
+                                            churchName={db.igreja?.nome}
+                                        />
+                                    )}
+
                                     {/* Bloco Comum: Data do Evento e Pastor Celebrante */}
                                     <div className="p-4 bg-slate-50/80 dark:bg-slate-800/50 rounded-xl border border-slate-200/80 dark:border-slate-700/80 grid grid-cols-1 md:grid-cols-2 gap-4">
                                         <FormInput 
@@ -1142,17 +1277,27 @@ export const ModuleCertificados = () => {
                                             onClick={() => {
                                                 const titularNome = cert.titular || 'Titular';
                                                 const effectiveMembro = (db.membros || []).find((m: any) => String(m.id) === String(cert.membro_id)) || { nome: titularNome };
+                                                const resolvedReprintLayout = resolveCertificateLayoutId(
+                                                    db.igreja,
+                                                    cert.tipo,
+                                                    cert.layoutId || cert.detalhes?.layoutId || null,
+                                                    cert.tipo
+                                                );
                                                 setPrintData({
                                                     igreja: {
                                                         ...(db.igreja || {}),
                                                         pastor: cert.detalhes?.pastor || db.igreja?.pastor || 'Pastor Presidente'
                                                     },
                                                     membro: effectiveMembro,
+                                                    layoutId: resolvedReprintLayout,
+                                                    moduleKey: cert.tipo,
                                                     extra: { 
                                                         ...cert.detalhes, 
                                                         titular: titularNome,
                                                         docHash: cert.docHash,
-                                                        data_extenso: cert.detalhes?.data_extenso || formatDataExtenso(cert.data_emissao)
+                                                        data_extenso: cert.detalhes?.data_extenso || formatDataExtenso(cert.data_emissao),
+                                                        layoutId: resolvedReprintLayout,
+                                                        moduleKey: cert.tipo
                                                     }
                                                 });
                                                 setPrintMode(cert.tipo);

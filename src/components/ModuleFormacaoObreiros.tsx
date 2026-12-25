@@ -51,6 +51,16 @@ import { TabProfessorCorrecoes } from './formacao/TabProfessorCorrecoes';
 import { TabProfessorEstagios } from './formacao/TabProfessorEstagios';
 import { TabProfessorPainel } from './formacao/TabProfessorPainel';
 import { BibleReferenceModal } from './BibleReferenceModal';
+import { CertificateLayoutMiniPreview } from './CertificateLayoutPicker';
+import {
+    CERTIFICATE_LAYOUTS,
+    CertificateLayoutId,
+    canManageCertificateLayouts,
+    getChurchCertificateConfig,
+    getCertificateLayoutMeta,
+    resolveCertificateLayoutId,
+    saveChurchCertificateConfig,
+} from '../utils/certificateLayouts';
 
 interface ModuleFormacaoObreirosProps {
     initialViewMode?: 'coordenador' | 'candidato';
@@ -60,9 +70,45 @@ interface ModuleFormacaoObreirosProps {
 
 export default function ModuleFormacaoObreiros({ initialViewMode = 'coordenador', candidateUser, onClose }: ModuleFormacaoObreirosProps) {
     const { 
-        db, user, addToast, setPrintMode, setPrintData, setPreviewOpen, 
+        db, setDbState, user, addToast, setPrintMode, setPrintData, setPreviewOpen, 
         dbFirestore, appId, logAction 
     } = useContext(ChurchContext);
+    const canEditLayouts = useMemo(() => canManageCertificateLayouts(user), [user]);
+
+    const [obreirosCertLayout, setObreirosCertLayout] = useState<CertificateLayoutId>(() =>
+        resolveCertificateLayoutId(db.igreja, 'mod_formacao_obreiros', null, 'cert_consagracao')
+    );
+    const [isSavingObreirosLayout, setIsSavingObreirosLayout] = useState(false);
+
+    useEffect(() => {
+        setObreirosCertLayout(
+            resolveCertificateLayoutId(db.igreja, 'mod_formacao_obreiros', null, 'cert_consagracao')
+        );
+    }, [db.igreja]);
+
+    const handleSaveObreirosDefaultLayout = async (layoutId: CertificateLayoutId) => {
+        if (!canEditLayouts) {
+            addToast('Você não tem permissão para alterar o layout padrão de certificados.', 'warning');
+            return;
+        }
+        setIsSavingObreirosLayout(true);
+        const current = getChurchCertificateConfig(db.igreja);
+        const ok = await saveChurchCertificateConfig(
+            {
+                ...current,
+                moduleLayouts: { ...(current.moduleLayouts || {}), mod_formacao_obreiros: layoutId },
+            },
+            { dbFirestore, appId, setDbState }
+        );
+        setIsSavingObreirosLayout(false);
+        const meta = getCertificateLayoutMeta(layoutId);
+        addToast(
+            ok
+                ? `Layout "${meta.nome}" fixado como padrão para Formação de Obreiros!`
+                : `Preferência salva localmente para Formação de Obreiros.`,
+            ok ? 'success' : 'warning'
+        );
+    };
 
     // ==========================================
     // ESTADO DA JANELA / MODAL DE REFERÊNCIA BÍBLICA
@@ -1180,6 +1226,8 @@ export default function ModuleFormacaoObreiros({ initialViewMode = 'coordenador'
             }],
             candidato: candidatoAtivo,
             nivel: nivelAtivo,
+            layoutId: obreirosCertLayout,
+            moduleKey: 'mod_formacao_obreiros',
             extra: { 
                 cargo: nivelAtivo.nome.toUpperCase(), 
                 nivel: nivelAtivo.nome,
@@ -1190,7 +1238,9 @@ export default function ModuleFormacaoObreiros({ initialViewMode = 'coordenador'
                 numero_registro: membroVinculado.numero_registro || `OBR-${candidatoAtivo.id.substring(candidatoAtivo.id.length - 4).toUpperCase()}`,
                 docHash: docHash,
                 horasEstagio: totalHorasAprovadas,
-                mediaFinal: (candidatoAtivo.mediaProvas || 9.0).toFixed(1)
+                mediaFinal: (candidatoAtivo.mediaProvas || 9.0).toFixed(1),
+                layoutId: obreirosCertLayout,
+                moduleKey: 'mod_formacao_obreiros'
             },
             dataConsagracao: formatDateLocal(getTodayDate()),
             pastorPresidente: db.igreja?.pastor_presidente || db.igreja?.pastor || user?.nome || 'Pastor Presidente',
@@ -2206,7 +2256,40 @@ export default function ModuleFormacaoObreiros({ initialViewMode = 'coordenador'
                                 </p>
                             </div>
 
-                            <div className="space-y-2">
+                            <div className="space-y-2.5">
+                                {canEditLayouts && (
+                                    <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 space-y-2">
+                                        <div className="flex items-center gap-2">
+                                            <CertificateLayoutMiniPreview layoutId={obreirosCertLayout} size="xs" churchName={db.igreja?.nome} />
+                                            <div className="min-w-0 flex-1">
+                                                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 block">
+                                                    Layout do Certificado
+                                                </span>
+                                                <select
+                                                    value={obreirosCertLayout}
+                                                    onChange={(e) => setObreirosCertLayout(e.target.value as CertificateLayoutId)}
+                                                    className="w-full mt-0.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-2 py-1 text-[11px] font-semibold text-slate-800 dark:text-slate-100 outline-none focus:border-emerald-500 cursor-pointer"
+                                                    aria-label="Selecionar modelo de certificado de consagração"
+                                                >
+                                                    {CERTIFICATE_LAYOUTS.map((l) => (
+                                                        <option key={l.id} value={l.id}>
+                                                            {l.numero}. {l.nome}
+                                                        </option>
+                                                    ))}
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <button
+                                            type="button"
+                                            disabled={isSavingObreirosLayout}
+                                            onClick={() => handleSaveObreirosDefaultLayout(obreirosCertLayout)}
+                                            className="w-full py-1 px-2.5 rounded-lg text-[10px] font-semibold bg-white dark:bg-slate-900 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 transition-colors cursor-pointer disabled:opacity-50"
+                                        >
+                                            {isSavingObreirosLayout ? 'Salvando padrão...' : 'Fixar como padrão de Obreiros'}
+                                        </button>
+                                    </div>
+                                )}
+
                                 <button
                                     onClick={() => handleImprimirCertificadoOuAta('ata')}
                                     className="w-full py-2.5 px-4 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-bold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer"

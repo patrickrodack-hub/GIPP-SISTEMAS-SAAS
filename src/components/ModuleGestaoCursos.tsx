@@ -17,14 +17,32 @@ import {
 
 import { COURSES_METADATA } from './ModuleCoursesData';
 import { SeloOficialGipp } from './print/SeloOficialGipp';
+import { CertificateLayoutSelectorBar } from './CertificateLayoutPicker';
+import {
+  CertificateLayoutId,
+  canManageCertificateLayouts,
+  getChurchCertificateConfig,
+  getCertificateLayoutMeta,
+  resolveCertificateLayoutId,
+  saveChurchCertificateConfig,
+} from '../utils/certificateLayouts';
 
 export default function ModuleGestaoCursos() {
-  const { db, user, dbFirestore, appId, addToast, setPrintMode, setPrintData, setPreviewOpen } = useContext(ChurchContext);
+  const { db, setDbState, user, dbFirestore, appId, addToast, setPrintMode, setPrintData, setPreviewOpen } = useContext(ChurchContext);
+  const canEditLayouts = useMemo(() => canManageCertificateLayouts(user), [user]);
   
   const [search, setSearch] = useState('');
   const [selectedCourse, setSelectedCourse] = useState('todos');
   const [selectedStatus, setSelectedStatus] = useState('todos'); // todos, ativos, pausados, concluidos
   const [incluirSeloCertEad, setIncluirSeloCertEad] = useState<boolean>(true);
+  const [eadCertLayout, setEadCertLayout] = useState<CertificateLayoutId>(() =>
+    resolveCertificateLayoutId(db.igreja, 'mod_ead_cursos', null, 'cert_curso')
+  );
+  const [isSavingEadLayout, setIsSavingEadLayout] = useState(false);
+
+  useEffect(() => {
+    setEadCertLayout(resolveCertificateLayoutId(db.igreja, 'mod_ead_cursos', null, 'cert_curso'));
+  }, [db.igreja]);
   
   // Modals management
   const [incentiveModal, setIncentiveModal] = useState<any>(null); // student data
@@ -334,6 +352,30 @@ export default function ModuleGestaoCursos() {
     }
   };
 
+  const handleSaveEadDefaultLayout = async (layoutId: CertificateLayoutId) => {
+    if (!canEditLayouts) {
+      addToast('Você não tem permissão para alterar o layout padrão de certificados.', 'warning');
+      return;
+    }
+    setIsSavingEadLayout(true);
+    const current = getChurchCertificateConfig(db.igreja);
+    const ok = await saveChurchCertificateConfig(
+      {
+        ...current,
+        moduleLayouts: { ...(current.moduleLayouts || {}), mod_ead_cursos: layoutId },
+      },
+      { dbFirestore, appId, setDbState }
+    );
+    setIsSavingEadLayout(false);
+    const meta = getCertificateLayoutMeta(layoutId);
+    addToast(
+      ok
+        ? `Layout "${meta.nome}" fixado como padrão para Cursos EAD!`
+        : `Preferência salva localmente para Cursos EAD.`,
+      ok ? 'success' : 'warning'
+    );
+  };
+
   const handlePrintCertificate = () => {
     playMenuSound();
     
@@ -341,9 +383,16 @@ export default function ModuleGestaoCursos() {
     const finalData = { 
       igreja: db.igreja, 
       membro: certificateModal.student, 
+      incluirSelo: incluirSeloCertEad,
+      layoutId: eadCertLayout,
+      moduleKey: 'mod_ead_cursos',
       extra: {
         curso: certificateModal.course.title,
-        cargo: certificateModal.student.cargo || 'Membro Ativo'
+        nome_curso: certificateModal.course.title,
+        carga_horaria: '40 horas',
+        cargo: certificateModal.student.cargo || 'Membro Ativo',
+        layoutId: eadCertLayout,
+        moduleKey: 'mod_ead_cursos',
       } 
     }; 
     
@@ -787,6 +836,21 @@ export default function ModuleGestaoCursos() {
               </button>
             </div>
  
+            {/* Seletor de Layout para Certificados EAD (restrito ao Master ou usuários liberados) */}
+            {canEditLayouts && (
+              <div className="px-6 pt-4 pb-2 bg-slate-100/90 dark:bg-slate-950/80 border-b border-slate-200/70 dark:border-slate-800 print:hidden">
+                <CertificateLayoutSelectorBar
+                  compact
+                  value={eadCertLayout}
+                  onChange={setEadCertLayout}
+                  moduleLabel="EAD Cursos"
+                  onSaveAsModuleDefault={handleSaveEadDefaultLayout}
+                  isSavingDefault={isSavingEadLayout}
+                  churchName={db.igreja?.nome}
+                />
+              </div>
+            )}
+
             {/* Scrollable workspace for certificate template page */}
             <div className="p-6 sm:p-8 overflow-y-auto custom-scrollbar flex-1 bg-slate-100/90 dark:bg-slate-950/80 print:p-0 print:bg-white print:overflow-visible text-center">
               

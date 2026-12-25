@@ -616,15 +616,29 @@ export const GenericModal: React.FC<GenericModalProps> = ({
   const handleImageUpload = (field: string, maxW = 400, maxH = 400) => (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
+    if (file.size > 10 * 1024 * 1024) {
+      addToast?.('O arquivo deve ter no máximo 10MB.', 'error');
+      e.target.value = '';
+      return;
+    }
     const reader = new FileReader();
     reader.onload = async (ev) => {
-      const raw = ev.target?.result as string;
-      if (!raw) return;
-      if (file.type.startsWith('image/')) {
-        const compressed = await resizeImageAndCompress(raw, maxW, maxH, 0.78);
-        updateField(field, compressed);
-      } else {
-        updateField(field, raw);
+      try {
+        const raw = ev.target?.result as string;
+        if (!raw) return;
+        if (file.type.startsWith('image/')) {
+          const targetW = field === 'foto_fachada' ? Math.min(maxW, 760) : maxW;
+          const targetH = field === 'foto_fachada' ? Math.min(maxH, 480) : maxH;
+          const compressed = await resizeImageAndCompress(raw, targetW, targetH, 0.72);
+          updateField(field, compressed);
+          if (field === 'foto_fachada') {
+            addToast?.('Foto da fachada carregada! Clique em Salvar para confirmar.', 'success');
+          }
+        } else {
+          updateField(field, raw);
+        }
+      } catch {
+        addToast?.('Erro ao processar o arquivo selecionado.', 'error');
       }
     };
     reader.readAsDataURL(file);

@@ -51,11 +51,12 @@ const bancoLogoCache: Record<string, any> = {};
 
 // Exporting component
 const ModuleIgreja = () => {
-    const { db, setDoc, doc, dbFirestore, appId, addToast, user, openModal } = useContext(ChurchContext);
+    const { db, setDbState, setDoc, doc, dbFirestore, appId, addToast, user, openModal } = useContext(ChurchContext);
     const [data, setData] = useState(db.igreja || {});
     const [tab, setTab] = useState(1);
     const [verificandoPix, setVerificandoPix] = useState(false);
     const [buscandoCepSede, setBuscandoCepSede] = useState(false);
+    const [salvandoFachada, setSalvandoFachada] = useState(false);
     const [newKeywords, setNewKeywords] = useState("");
     const [newResponse, setNewResponse] = useState("");
 
@@ -151,9 +152,32 @@ const ModuleIgreja = () => {
                 bot_faq: db.igreja?.bot_faq || [],
                 ...db.igreja
             };
-            setData(prev => ({ ...defaults, ...prev, ...db.igreja }));
+            setData(prev => ({
+                ...defaults,
+                ...prev,
+                ...db.igreja,
+                foto_fachada:
+                    db.igreja.foto_fachada !== undefined
+                        ? db.igreja.foto_fachada
+                        : (prev.foto_fachada || ''),
+            }));
         }
     }, [db.igreja]);
+
+    useEffect(() => {
+        if (!appId) return;
+        let active = true;
+        if (!db.igreja?.foto_fachada) {
+            getMedia(`igreja_${appId}_foto_fachada`)
+                .then((cached) => {
+                    if (active && cached) {
+                        setData((prev: any) => (prev.foto_fachada ? prev : { ...prev, foto_fachada: cached }));
+                    }
+                })
+                .catch(() => {});
+        }
+        return () => { active = false; };
+    }, [appId, db.igreja?.foto_fachada]);
 
     const menuItems = [
         {id: 1, label: 'Sede e Diretoria', icon: Building2},
@@ -257,11 +281,97 @@ const ModuleIgreja = () => {
         });
     };
 
+    const sanitizeFirestorePayload = (rawObj: any) => {
+        try {
+            return JSON.parse(JSON.stringify(rawObj || {}));
+        } catch {
+            const clean: Record<string, any> = {};
+            Object.entries(rawObj || {}).forEach(([k, v]) => {
+                if (v !== undefined) clean[k] = v;
+            });
+            return clean;
+        }
+    };
+
+    const persistFachadaPhoto = async (photoValue: string) => {
+        setData((prev: any) => ({ ...prev, foto_fachada: photoValue }));
+        if (setDbState) {
+            setDbState((prev: any) => ({
+                ...prev,
+                igreja: { ...(prev?.igreja || {}), foto_fachada: photoValue },
+            }));
+        }
+        try {
+            if (photoValue) {
+                await storeMedia(`igreja_${appId}_foto_fachada`, photoValue);
+            }
+        } catch {}
+
+        let savedCloud = false;
+        // 1. Documento dedicado (imune ao limite de 1MB do settings/config caso haja estatuto PDF ou papel de parede pesado)
+        try {
+            await setDoc(
+                doc(dbFirestore, 'artifacts', appId, 'public', 'data', 'settings', 'fachada'),
+                { foto_fachada: photoValue, updated_at: new Date().toISOString() },
+                { merge: true }
+            );
+            savedCloud = true;
+        } catch (err) {
+            console.warn('Falha ao gravar settings/fachada:', err);
+        }
+
+        // 2. Espelha também em settings/config quando dentro do limite do documento
+        try {
+            await setDoc(
+                doc(dbFirestore, 'artifacts', appId, 'public', 'data', 'settings', 'config'),
+                { foto_fachada: photoValue },
+                { merge: true }
+            );
+            savedCloud = true;
+        } catch (err) {
+            console.warn('settings/config próximo do limite de tamanho; fachada mantida em settings/fachada:', err);
+        }
+
+        return savedCloud;
+    };
+
     const handleSave = async () => {
         if (!requireMasterEdit()) return;
         try {
-            const { icone_sistema: _ignoreSysIcon, saas_nome_sistema: _ignoreSysName, ...churchDataPayload } = data || {};
-            await setDoc(doc(dbFirestore, 'artifacts', appId, 'public', 'data', 'settings', 'config'), churchDataPayload, { merge: true });
+            const { icone_sistema: _ignoreSysIcon, saas_nome_sistema: _ignoreSysName, ...rawPayload } = data || {};
+            const churchDataPayload = sanitizeFirestorePayload(rawPayload);
+
+            // Sempre garante a foto da fachada no documento dedicado antes de gravar o config principal
+            if (typeof churchDataPayload.foto_fachada === 'string') {
+                try {
+                    await setDoc(
+                        doc(dbFirestore, 'artifacts', appId, 'public', 'data', 'settings', 'fachada'),
+                        { foto_fachada: churchDataPayload.foto_fachada, updated_at: new Date().toISOString() },
+                        { merge: true }
+                    );
+                } catch (err) {
+                    console.warn('Sync fachada dedicado falhou:', err);
+                }
+            }
+
+            // Se o documento config estiver muito grande (> 850KB), evita estourar o limite de 1MB do Firestore mantendo a fachada em settings/fachada
+            const serializedBytes = new Blob([JSON.stringify(churchDataPayload)]).size;
+            const configPayload =
+                serializedBytes > 850000
+                    ? (() => {
+                          const { foto_fachada: _keptInDedicatedDoc, ...rest } = churchDataPayload;
+                          return rest;
+                      })()
+                    : churchDataPayload;
+
+            await setDoc(doc(dbFirestore, 'artifacts', appId, 'public', 'data', 'settings', 'config'), configPayload, { merge: true });
+
+            if (setDbState) {
+                setDbState((prev: any) => ({
+                    ...prev,
+                    igreja: { ...(prev?.igreja || {}), ...churchDataPayload },
+                }));
+            }
             
             // --- REGISTO MASTER PARA O DESENVOLVEDOR ---
             try {
@@ -296,7 +406,10 @@ const ModuleIgreja = () => {
             // -------------------------------------------
 
             addToast("Dados da igreja atualizados!", "success");
-        } catch (e) { console.error(e); addToast("Erro ao salvar.", "error"); }
+        } catch (e: any) {
+            console.error(e);
+            addToast("Erro ao salvar os dados da igreja. Verifique o tamanho dos anexos e tente novamente.", "error");
+        }
     };
 
     const handleEstatutoUpload = (e) => {
@@ -351,24 +464,51 @@ const ModuleIgreja = () => {
 
     const handleFachadaSedeUpload = (e: any) => {
         if (!requireMasterEdit()) return;
-        const file = e.target.files?.[0];
+        const inputEl = e.target;
+        const file = inputEl?.files?.[0];
         if (!file) return;
         if (file.size > 10 * 1024 * 1024) {
             addToast("A foto da fachada deve ter no máximo 10MB.", "error");
+            inputEl.value = '';
             return;
         }
+        setSalvandoFachada(true);
         const reader = new FileReader();
         reader.onloadend = async () => {
             try {
                 const rawResult = reader.result as string;
-                const compressed = await resizeImageAndCompress(rawResult, 800, 500, 0.78);
-                setData((prev: any) => ({ ...prev, foto_fachada: compressed }));
-                addToast("Foto da fachada carregada e otimizada!", "success");
+                const compressed = await resizeImageAndCompress(rawResult, 760, 480, 0.72);
+                const savedCloud = await persistFachadaPhoto(compressed);
+                addToast(
+                    savedCloud
+                        ? "Foto da fachada salva com sucesso!"
+                        : "Foto da fachada carregada localmente. Clique em Salvar Alterações para sincronizar.",
+                    savedCloud ? "success" : "warning"
+                );
             } catch {
                 addToast("Erro ao processar a foto da fachada.", "error");
+            } finally {
+                setSalvandoFachada(false);
+                if (inputEl) inputEl.value = '';
             }
         };
+        reader.onerror = () => {
+            setSalvandoFachada(false);
+            if (inputEl) inputEl.value = '';
+            addToast("Não foi possível ler o arquivo selecionado.", "error");
+        };
         reader.readAsDataURL(file);
+    };
+
+    const handleRemoverFachadaSede = async () => {
+        if (!requireMasterEdit()) return;
+        setSalvandoFachada(true);
+        try {
+            await persistFachadaPhoto('');
+            addToast("Foto da fachada removida!", "info");
+        } finally {
+            setSalvandoFachada(false);
+        }
     };
 
     const handleBuscarCepSede = async () => {
@@ -670,15 +810,17 @@ const ModuleIgreja = () => {
                                             </div>
                                             {!isReadOnly && (
                                                 <div className="flex items-center gap-1.5 shrink-0">
-                                                    <label className="px-3 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-500/15 dark:hover:bg-indigo-500/25 text-indigo-700 dark:text-indigo-300 text-xs font-semibold cursor-pointer transition-colors whitespace-nowrap">
-                                                        {data.foto_fachada ? 'Trocar' : 'Enviar Foto'}
-                                                        <input type="file" accept="image/*" className="hidden" onChange={handleFachadaSedeUpload} />
+                                                    <label className={`px-3 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-500/15 dark:hover:bg-indigo-500/25 text-indigo-700 dark:text-indigo-300 text-xs font-semibold cursor-pointer transition-colors whitespace-nowrap inline-flex items-center gap-1.5 ${salvandoFachada ? 'opacity-60 pointer-events-none' : ''}`}>
+                                                        {salvandoFachada && <Loader2 size={12} className="animate-spin" />}
+                                                        {salvandoFachada ? 'Salvando...' : (data.foto_fachada ? 'Trocar' : 'Enviar Foto')}
+                                                        <input type="file" accept="image/*" className="hidden" onChange={handleFachadaSedeUpload} disabled={salvandoFachada} />
                                                     </label>
                                                     {data.foto_fachada && (
                                                         <button
                                                             type="button"
-                                                            onClick={() => setData({ ...data, foto_fachada: '' })}
-                                                            className="p-1.5 rounded-lg text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-500/15 cursor-pointer"
+                                                            disabled={salvandoFachada}
+                                                            onClick={handleRemoverFachadaSede}
+                                                            className="p-1.5 rounded-lg text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-500/15 cursor-pointer disabled:opacity-50"
                                                             title="Remover foto da fachada"
                                                         >
                                                             <Trash2 size={14} />

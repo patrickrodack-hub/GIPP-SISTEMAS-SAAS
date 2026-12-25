@@ -16,6 +16,15 @@ import {
   getBodasLabelFromCatalog,
   buildBodaParabensPayload,
 } from '../data/bodasData';
+import { CertificateLayoutSelectorBar } from './CertificateLayoutPicker';
+import {
+  CertificateLayoutId,
+  canManageCertificateLayouts,
+  getChurchCertificateConfig,
+  getCertificateLayoutMeta,
+  resolveCertificateLayoutId,
+  saveChurchCertificateConfig,
+} from '../utils/certificateLayouts';
 
 const MONTH_NAMES_FAM = [
   'Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho',
@@ -169,12 +178,45 @@ interface MaterialDevocional {
 
 const ModuleFamilia: React.FC = () => {
   const context = useContext(ChurchContext) || {};
-  const { db, addToast = () => {}, callGeminiAI, user, setPrintMode, setPrintData, setPreviewOpen } = context;
+  const { db, setDbState, dbFirestore, appId, addToast = () => {}, callGeminiAI, user, setPrintMode, setPrintData, setPreviewOpen } = context;
+  const canEditLayouts = useMemo(() => canManageCertificateLayouts(user), [user]);
   const churchName = db?.igreja?.nome || 'Assembleia de Deus';
   const dbMembros = db?.membros || [];
 
   const [tab, setTab] = useState<number>(1);
   const [searchTerm, setSearchTerm] = useState<string>('');
+  const [familiaCertLayout, setFamiliaCertLayout] = useState<CertificateLayoutId>(() =>
+    resolveCertificateLayoutId(db?.igreja, 'mod_familia', null, 'cert_curso')
+  );
+  const [isSavingFamiliaLayout, setIsSavingFamiliaLayout] = useState(false);
+
+  useEffect(() => {
+    setFamiliaCertLayout(resolveCertificateLayoutId(db?.igreja, 'mod_familia', null, 'cert_curso'));
+  }, [db?.igreja]);
+
+  const handleSaveFamiliaDefaultLayout = async (layoutId: CertificateLayoutId) => {
+    if (!canEditLayouts) {
+      addToast('Você não tem permissão para alterar o layout padrão de certificados.', 'warning');
+      return;
+    }
+    setIsSavingFamiliaLayout(true);
+    const current = getChurchCertificateConfig(db?.igreja);
+    const ok = await saveChurchCertificateConfig(
+      {
+        ...current,
+        moduleLayouts: { ...(current.moduleLayouts || {}), mod_familia: layoutId },
+      },
+      { dbFirestore, appId, setDbState }
+    );
+    setIsSavingFamiliaLayout(false);
+    const meta = getCertificateLayoutMeta(layoutId);
+    addToast(
+      ok
+        ? `Layout "${meta.nome}" fixado como padrão para o Ministério da Família!`
+        : `Preferência salva localmente para o Ministério da Família.`,
+      ok ? 'success' : 'warning'
+    );
+  };
   
   // Custom delete confirmation modal state
   const [deleteConfirmInfo, setDeleteConfirmInfo] = useState<{
@@ -2242,6 +2284,20 @@ const ModuleFamilia: React.FC = () => {
               </button>
             </div>
 
+            {canEditLayouts && (
+              <div className="mb-5">
+                <CertificateLayoutSelectorBar
+                  compact
+                  value={familiaCertLayout}
+                  onChange={setFamiliaCertLayout}
+                  moduleLabel="Ministério da Família"
+                  onSaveAsModuleDefault={handleSaveFamiliaDefaultLayout}
+                  isSavingDefault={isSavingFamiliaLayout}
+                  churchName={churchName}
+                />
+              </div>
+            )}
+
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               {treinamentos.map(tre => (
                 <div key={tre.id} className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 flex flex-col justify-between gap-4">
@@ -2286,15 +2342,34 @@ const ModuleFamilia: React.FC = () => {
                                         const atualizados = tre.participantes.map((p, idx) => idx === index ? { ...p, certificadoEmitido: true } : p);
                                         const atualTreinamentos = treinamentos.map(t => t.id === tre.id ? { ...t, participantes: atualizados } : t);
                                         saveTreinamentos(atualTreinamentos);
+                                        if (setPrintData && setPrintMode && setPreviewOpen) {
+                                          setPrintData({
+                                            igreja: db?.igreja,
+                                            membro: { nome: part.nome },
+                                            layoutId: familiaCertLayout,
+                                            moduleKey: 'mod_familia',
+                                            extra: {
+                                              titular: part.nome,
+                                              curso: tre.titulo,
+                                              nome_curso: tre.titulo,
+                                              carga_horaria: tre.cargaHoraria ? `${tre.cargaHoraria} horas` : '',
+                                              coordenador_familia: tre.instrutor || 'Ministério da Família',
+                                              layoutId: familiaCertLayout,
+                                              moduleKey: 'mod_familia',
+                                            },
+                                          });
+                                          setPrintMode('cert_curso');
+                                          setPreviewOpen(true);
+                                        }
                                         if (addToast) addToast(`Certificado Digital emitido para ${part.nome}!`, 'success');
                                       }}
-                                      className={`px-2.5 py-1 text-[11px] font-semibold rounded-lg border transition-colors ${
+                                      className={`px-2.5 py-1 text-[11px] font-semibold rounded-lg border transition-colors cursor-pointer ${
                                         part.certificadoEmitido 
-                                          ? 'bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border-amber-200/70 dark:border-amber-800/60' 
+                                          ? 'bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border-amber-200/70 dark:border-amber-800/60 hover:bg-amber-100 dark:hover:bg-amber-900/40' 
                                           : 'bg-indigo-600 text-white border-indigo-600 hover:bg-indigo-700'
                                       }`}
                                     >
-                                      {part.certificadoEmitido ? 'Certificado Emitido' : 'Emitir Certificado'}
+                                      {part.certificadoEmitido ? 'Visualizar Certificado' : 'Emitir Certificado'}
                                     </button>
                                   </>
                                 ) : (

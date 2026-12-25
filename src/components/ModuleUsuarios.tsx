@@ -78,6 +78,7 @@ const CATEGORIAS_PERMISSOES = [
       { id: 'access_sec_agenda', label: 'Secretaria & Agenda de Tarefas' },
       { id: 'access_sec_livro_atas', label: 'Livro Oficial de Atas' },
       { id: 'access_sec_certificados', label: 'Emissão de Certificados' },
+      { id: 'access_certificados_layouts', label: 'Modelos & Layouts de Certificados (Visualizar / Alterar Padrão)' },
       { id: 'access_carteirinha_studio', label: 'Estúdio de Carteirinhas' },
       { id: 'access_credencial_lote', label: 'Credenciais em Lote' },
       { id: 'access_sec_relatorios', label: 'Central de Relatórios Oficiais (PDF)' }
@@ -124,6 +125,11 @@ const CATEGORIAS_PERMISSOES = [
     ]
   }
 ];
+
+const TOTAL_PERMISSOES_DISPONIVEIS = CATEGORIAS_PERMISSOES.reduce(
+  (acc, cat) => acc + cat.opcoes.length,
+  0
+);
 
 const ModuleUsuarios = memo(() => {
   const { db, dbFirestore, appId, addToast, logAction, user, setUser, setConfirmDialog } = useContext(ChurchContext);
@@ -610,7 +616,7 @@ const ModuleUsuarios = memo(() => {
                           </span>
                         ) : (
                           <span className="text-xs text-slate-600 dark:text-slate-400 tabular-nums">
-                            <strong className="text-slate-900 dark:text-slate-100">{operator.permissoes?.length || 0} de 31</strong> módulos concedidos
+                            <strong className="text-slate-900 dark:text-slate-100">{operator.permissoes?.length || 0} de {TOTAL_PERMISSOES_DISPONIVEIS}</strong> módulos concedidos
                           </span>
                         )}
                       </td>

@@ -116,8 +116,15 @@ export const resizeImageAndCompress = (dataUrl: string, maxWidth = 400, maxHeigh
 
                 ctx.drawImage(img, 0, 0, width, height);
                 const result = canvas.toDataURL('image/jpeg', quality);
-                if (result.length > 100000 && quality > 0.3) {
-                    resizeImageAndCompress(processedDataUrl, maxWidth, maxHeight, quality - 0.25).then(resolve);
+                if (result.length > 110000 && quality > 0.35) {
+                    resizeImageAndCompress(processedDataUrl, maxWidth, maxHeight, quality - 0.2).then(resolve);
+                } else if (result.length > 140000 && maxWidth > 420 && maxHeight > 300) {
+                    resizeImageAndCompress(
+                        processedDataUrl,
+                        Math.round(maxWidth * 0.78),
+                        Math.round(maxHeight * 0.78),
+                        Math.max(0.45, quality)
+                    ).then(resolve);
                 } else {
                     resolve(result);
                 }

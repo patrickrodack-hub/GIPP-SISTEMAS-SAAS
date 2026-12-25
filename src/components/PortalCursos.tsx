@@ -9,6 +9,7 @@ import { ChurchContext } from "../context/ChurchContext";
 import { Button, formatDateLocal } from "../utils/sharedHelpers";
 import { COURSES as IMPORTED_COURSES, CURSOS_DISPONIVEIS as IMPORTED_CURSOS_DISPONIVEIS, getCourseCoverImage } from "./ModuleCoursesData";
 import { CachedImage } from "./CachedImage";
+import { resolveCertificateLayoutId } from "../utils/certificateLayouts";
 
 const PortalCursos = ({ user }) => {
     const { db, setPrintMode, setPrintData, setPreviewOpen, setDoc, doc, dbFirestore, appId, addToast } = useContext(ChurchContext); // Adicionado para impressão e salvamento
@@ -257,7 +258,19 @@ const PortalCursos = ({ user }) => {
                                 </div>
                             </div>
                             <Button onClick={() => {
-                                setPrintData({ igreja: db.igreja, membro: user, extra: { nome_curso: selectedCourse.title, curso: selectedCourse.title } });
+                                const resolvedLayout = resolveCertificateLayoutId(db?.igreja, 'mod_ead_cursos', null, 'cert_curso');
+                                setPrintData({
+                                    igreja: db.igreja,
+                                    membro: user,
+                                    layoutId: resolvedLayout,
+                                    moduleKey: 'mod_ead_cursos',
+                                    extra: {
+                                        nome_curso: selectedCourse.title,
+                                        curso: selectedCourse.title,
+                                        layoutId: resolvedLayout,
+                                        moduleKey: 'mod_ead_cursos',
+                                    },
+                                });
                                 setPrintMode('cert_curso');
                                 setPreviewOpen(true);
                             }} variant="success" className="w-full md:w-auto px-5 py-3">
